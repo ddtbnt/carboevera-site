@@ -77,7 +77,10 @@
 (function(){
 var reader=document.getElementById('scrollReader');
 var paras=Array.prototype.slice.call(reader.querySelectorAll('p')).map(function(p){return p.outerHTML;});
-var mode='scroll'; try{mode=localStorage.getItem('ce-read-mode')||'scroll';}catch(e){}
+var mode=null; try{mode=localStorage.getItem('ce-read-mode');}catch(e){}
+var userChoseMode=!!mode;
+function deviceDefaultMode(){return window.innerWidth>=600?'book':'comic';}
+if(!mode)mode=deviceDefaultMode();
 var pages=[],pageIdx=0;
 function isSpread(){return window.innerWidth>=900 && (window.innerWidth/window.innerHeight)>=1.05;}
 function pageHeight(){return Math.max(320, Math.min(window.innerHeight*0.62, 760));}
@@ -131,11 +134,11 @@ document.addEventListener('keydown',function(e){if(mode==='scroll')return;if(e.k
 var tx=null;
 document.getElementById('pagedWrap').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
 document.getElementById('pagedWrap').addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)go(dx<0?1:-1);tx=null;},{passive:true});
-function setMode(m){mode=m;try{localStorage.setItem('ce-read-mode',m);}catch(e){}document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});pageIdx=0;render();}
-document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
-var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(mode!=='scroll')render();},180);});
+function setMode(m,save){mode=m;if(save){userChoseMode=true;try{localStorage.setItem('ce-read-mode',m);}catch(e){}}document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});pageIdx=0;render();}
+document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true);});});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(!userChoseMode){var d=deviceDefaultMode();if(d!==mode){setMode(d,false);return;}}if(mode!=='scroll')render();},180);});
 document.addEventListener('click',function(e){if(e.target.closest('[data-size]')){setTimeout(function(){if(mode!=='scroll')render();},30);}});
-setMode(mode);
+setMode(mode,false);
 })();
 </script>
 

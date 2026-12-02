@@ -5,7 +5,10 @@ var score=0,time=0,timer=null,game='hop',diff=1;
 var AVATARS={'carbo-stardust':'✨','carbo-ember':'🔥','carbo-ocean':'🌊','carbo-bloom':'🌿','carbo-shell':'🐚','carbo-giant':'🦕','carbo-frost':'❄️','carbo-starlight':'🌟','hydra':'💧','oxy':'🫧','nitro':'⚡','helios':'☀️'};
 function charId(){try{return localStorage.getItem('ce-character')||'carbo-starlight';}catch(e){return 'carbo-starlight';}}
 function avatar(){return AVATARS[charId()]||'🌟';}
-var avatarImg=new Image(); if(window.CE_SPRITES&&window.CE_SPRITES[charId()])avatarImg.src=window.CE_SPRITES[charId()];
+function artStyle(){try{return localStorage.getItem('ce-art')||'cartoon';}catch(e){return 'cartoon';}}
+var avatarImg=new Image();
+if(artStyle()==='color'&&window.CE_COLOR&&window.CE_COLOR[charId()])avatarImg.src=window.CE_COLOR[charId()];
+else if(window.CE_SPRITES&&window.CE_SPRITES[charId()])avatarImg.src=window.CE_SPRITES[charId()];
 var jumpImg=new Image(),runImg=new Image(),celebrateImg=new Image();
 if(window.CE_POSES){jumpImg.src=window.CE_POSES['pose-jump'];runImg.src=window.CE_POSES['pose-run'];celebrateImg.src=window.CE_POSES['pose-celebrate'];}
 function isCarbo(){return charId().indexOf('carbo-')===0;}
@@ -31,8 +34,13 @@ function hopGame(){
   (function loop(){if(!alive)return;frame++;x.clearRect(0,0,900,320);x.fillStyle='#FFD98A';for(var i=0;i<40;i++){x.globalAlpha=.5;x.fillRect((i*97-frame*1.2)%900,(i*53)%300,2,2);}x.globalAlpha=1;
   vy+=.55;y+=vy;if(y>240){y=240;vy=0;}
   var spr=avatarImg;
-  if(isCarbo()){spr=(y<238&&jumpImg.complete)?jumpImg:((Math.floor(frame/14)%2===0&&runImg.complete)?runImg:avatarImg);}
-  if(spr.complete&&spr.naturalWidth){var sw=64,sh=64*spr.naturalHeight/spr.naturalWidth;x.drawImage(spr,90-sw/2,y-sh+16,sw,sh);}else{x.font='34px serif';x.fillText(avatar(),90,y);}
+  if(artStyle()==='color'){
+    if(spr.complete&&spr.naturalWidth){x.save();x.beginPath();x.arc(90,y-14,27,0,6.29);x.clip();x.drawImage(spr,63,y-41,54,54);x.restore();x.strokeStyle='#FFD98A';x.lineWidth=3;x.beginPath();x.arc(90,y-14,27,0,6.29);x.stroke();}
+    else{x.font='34px serif';x.fillText(avatar(),90,y);}
+  }else{
+    if(isCarbo()){spr=(y<238&&jumpImg.complete)?jumpImg:((Math.floor(frame/14)%2===0&&runImg.complete)?runImg:avatarImg);}
+    if(spr.complete&&spr.naturalWidth){var sw=64,sh=64*spr.naturalHeight/spr.naturalWidth;x.drawImage(spr,90-sw/2,y-sh+16,sw,sh);}else{x.font='34px serif';x.fillText(avatar(),90,y);}
+  }
   if(frame%70===0)spawn();
   items=items.filter(function(it){it.x-=3.2+diff;if(it.type==='star'){x.fillText('✨',it.x,it.y);if(Math.abs(it.x-90)<34&&Math.abs(it.y-y)<34){score+=25;hud();return false;}}else{x.fillText('🪨',it.x,262);if(Math.abs(it.x-90)<30&&y>215){alive=false;endGame('A rock ended the hop. Final score: '+score+'. Try again, Child of Stars.');return false;}}return it.x>-40;});
   if(score>=300&&alive){alive=false;endGame('You gathered 300 stardust. A new world can begin.');return;}

@@ -40,6 +40,14 @@
 <p class="sub">Play at your own pace. Every finished adventure earns a Discovery Card with a real piece of Earth science. Progress is saved on this device.</p>
 <h3 style="font-family:var(--font-display)">Choose your character</h3>
 <p class="sub">Carbo changes form with every age of Earth. Pick a Carbo form, or play as one of his companions — your character joins every adventure.</p>
+<div class="controls" role="group" aria-label="Art style" style="margin:0 0 14px;max-width:none">
+<span style="font-weight:600">Art style:</span>
+<span class="mode-switch">
+<button data-art="cartoon" aria-pressed="true">🎨 Cartoon</button>
+<button data-art="color" aria-pressed="false">🖼️ Color portraits</button>
+</span>
+<span id="artHint" style="color:var(--muted);font-size:.9rem"></span>
+</div>
 <div class="char-grid" id="charGrid" role="group" aria-label="Choose your character"></div>
 <p id="charStatus" role="status" style="font-weight:600"></p>
 <h3 style="font-family:var(--font-display);margin-top:34px">Choose an adventure</h3>
@@ -79,10 +87,19 @@ var CHARS=[
 ["nitro","⚡","Nitro","Rival and ally — swift and bold"],
 ["helios","☀️","Helios","Father symbol — light of the young Sun"]];
 var saved='carbo-starlight'; try{saved=localStorage.getItem('ce-character')||saved;}catch(e){}
+var art='cartoon'; try{art=localStorage.getItem('ce-art')||'cartoon';}catch(e){}
+var isDesktop=window.matchMedia('(min-width:1024px) and (pointer:fine)').matches;
+document.getElementById('artHint').textContent=isDesktop?'On desktop, color portraits look richest — try them!':'Cartoon style is light and playful on this device.';
 var grid=document.getElementById('charGrid');
-grid.innerHTML=CHARS.map(function(c){return '<button class="char-card" data-char="'+c[0]+'" aria-pressed="'+String(c[0]===saved)+'"><img src="'+(window.CE_CHARS[c[0]]||'')+'" alt="'+c[2]+'" width="96" height="96" loading="lazy"><b>'+c[2]+'</b><small>'+c[3]+'</small></button>';}).join('');
+function renderChars(){
+  var set=(art==='color'&&window.CE_COLOR)?window.CE_COLOR:window.CE_CHARS;
+  grid.innerHTML=CHARS.map(function(c){return '<button class="char-card" data-char="'+c[0]+'" aria-pressed="'+String(c[0]===saved)+'"><img src="'+(set[c[0]]||'')+'" alt="'+c[2]+'" width="110" height="110" loading="lazy"><b>'+c[2]+'</b><small>'+c[3]+'</small></button>';}).join('');
+  grid.querySelectorAll('[data-char]').forEach(function(el){el.addEventListener('click',function(){grid.querySelectorAll('[data-char]').forEach(function(x){x.setAttribute('aria-pressed','false')});el.setAttribute('aria-pressed','true');saved=el.dataset.char;try{localStorage.setItem('ce-character',saved)}catch(e){}announce(saved);});});
+  document.querySelectorAll('[data-art]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.art===art));});
+}
+document.querySelectorAll('[data-art]').forEach(function(b){b.addEventListener('click',function(){art=b.dataset.art;try{localStorage.setItem('ce-art',art)}catch(e){}renderChars();});});
+renderChars();
 function announce(id){var c=CHARS.filter(function(x){return x[0]===id})[0];document.getElementById('charStatus').textContent='You are playing as '+c[2]+' '+c[1]+' — '+c[3]+'.';}
-grid.querySelectorAll('[data-char]').forEach(function(el){el.addEventListener('click',function(){grid.querySelectorAll('[data-char]').forEach(function(x){x.setAttribute('aria-pressed','false')});el.setAttribute('aria-pressed','true');try{localStorage.setItem('ce-character',el.dataset.char)}catch(e){}announce(el.dataset.char);});});
 announce(saved);
 })();
 </script>
