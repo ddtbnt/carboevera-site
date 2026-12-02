@@ -1,0 +1,1 @@
+self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===self.location.origin)e.respondWith(fetch(e.request).catch(()=>caches.match(e.request).then(r=>r||new Response('Offline — save this chapter first.',{status:503}))))});
