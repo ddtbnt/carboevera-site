@@ -99,6 +99,7 @@
     });
     document.addEventListener('click',function(e){if(!themeMenu.contains(e.target)&&e.target!==themeBtn)setThemeMenu(false);});
   }
+  document.querySelectorAll('img[data-icon]').forEach(function(im){if(window.CE_ICONS&&CE_ICONS[im.dataset.icon])im.src=CE_ICONS[im.dataset.icon];});
   window.CE_prefs={get:function(){return prefs},setMode:function(m){prefs.reader.mode=m;save();},storeOK:function(){return storeOK}};
   applyTheme(); applyReader();
   var bar=document.getElementById('readProgress');
