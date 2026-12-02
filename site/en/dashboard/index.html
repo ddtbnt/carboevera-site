@@ -1,1 +1,53 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarboEvera Control Center</title><link rel="stylesheet" href="/reader.css"></head><body><main><h1>CarboEvera Control Center</h1><p>Public status shell. Private reports require provider sign-in.</p><h2>Publishing</h2><p>Indexed English chapter URLs in this build: 0</p><h2>Reports</h2><dl><dt>Traffic</dt><dd>Not connected</dd><dt>Pageviews</dt><dd>Not connected</dd><dt>Search &amp; AI Discovery</dt><dd>Not connected</dd><dt>PDF Downloads</dt><dd>Not connected</dd><dt>Game Sessions</dt><dd>Not connected</dd><dt>Monetization</dt><dd>Not connected</dd><dt>Finance</dt><dd>Not connected</dd></dl><h2>Translations</h2><p>Published translated chapter editions: 0</p><p>Analytics and GA4 disabled. Advertising disabled.</p><h2>Traffic and discovery</h2><p>Visitors, pageviews, PDF downloads, game sessions and revenue: Not connected.</p><ul><li><a href="https://dash.cloudflare.com/">Cloudflare Web Analytics</a> — provider sign-in required</li><li><a href="https://search.google.com/search-console/">Google Search Console</a> — provider sign-in required</li><li><a href="https://www.bing.com/webmasters/">Bing Webmaster Tools</a> — provider sign-in required</li><li><a href="https://analytics.google.com/">Google Analytics</a> — provider sign-in required</li><li><a href="https://lookerstudio.google.com/">Looker Studio</a> — provider sign-in required</li></ul><h2>System health</h2><p>Static build generated. Live deployment not verified here.</p><a href="/en/">Library</a></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard | CarboEvera</title>
+<meta name="description" content="Your CarboEvera reading and discovery statistics.">
+<link rel="canonical" href="https://carboevera.com/en/dashboard/">
+<meta property="og:title" content="Dashboard"><meta property="og:description" content="Your CarboEvera reading and discovery statistics.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css"><link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body data-era="brand">
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/en/">Carbo<span>Evera</span></a>
+<nav aria-label="Main">
+<a href="/en/">Library</a><a href="/en/read/">Read</a><a href="/adventure/">Play &amp; Discover</a><a href="/en/dashboard/">Dashboard</a><a href="/en/about/">About</a>
+<label style="color:#E9E4FF;font-size:.9rem">Language <select id="locale" aria-label="Language"><option value="/en/" selected>English</option><option value="/vi/">Tiếng Việt</option><option value="/fr/">Français</option><option value="/zh-Hans/">简体中文</option><option value="/ja/">日本語</option></select></label>
+</nav></div></header>
+
+<main><section class="block"><div class="wrap">
+<p class="eyebrow" style="color:var(--gold2)">Dashboard</p>
+<h2 class="sec">Your CarboEvera journey</h2>
+<p class="sub">Reading and discovery statistics, kept privately on this device. Account sign-in for syncing across devices arrives with the first published chapters.</p>
+<div class="kpi">
+<div class="box"><span>Adventures played</span><b id="kGames">0</b><div class="bar"><i id="kGamesBar" style="width:0%"></i></div><small>Play in Play &amp; Discover to grow this.</small></div>
+<div class="box"><span>Best game score</span><b id="kBest">0</b><div class="bar"><i id="kBestBar" style="width:0%"></i></div><small>Your highest single-game score.</small></div>
+<div class="box"><span>Volumes explored</span><b>10</b><div class="bar"><i style="width:100%"></i></div><small>All ten ages are open to explore.</small></div>
+<div class="box"><span>Chapters published</span><b>0</b><div class="bar"><i style="width:2%"></i></div><small>Volume 1 is in preparation.</small></div>
+</div>
+<div class="split" style="margin-top:26px">
+<div class="panel"><h3 style="font-family:var(--font-display);margin-top:0">The ten ages at a glance</h3>
+<table class="tbl"><thead><tr><th>Volume</th><th>Age</th><th>When</th><th>Status</th></tr></thead><tbody id="ageRows"></tbody></table></div>
+<div class="panel"><h3 style="font-family:var(--font-display);margin-top:0">Sign-in</h3>
+<p>Accounts will let your reading place, game discoveries and family profiles follow you between phone, tablet and computer.</p>
+<p class="notice">Sign-in opens with the first published chapters. Until then, everything works without an account — your progress lives safely on this device.</p>
+<p><a class="btn btn-gold" href="/en/read/">Continue reading</a> <a class="btn btn-ink" href="/adventure/">Play an adventure</a></p></div>
+</div>
+</div></section></main>
+<script>
+(function(){
+var ages=[["Volume 1","Before Earth","4.6 billion years ago"],["Volume 2","Hadean","4.6 – 4.0 billion years ago"],["Volume 3","Archean","4.0 – 2.5 billion years ago"],["Volume 4","Proterozoic","2.5 billion – 541 million years ago"],["Volume 5","Paleozoic","541 – 252 million years ago"],["Volume 6","Mesozoic","252 – 66 million years ago"],["Volume 7","Paleogene","66 – 23 million years ago"],["Volume 8","Neogene","23 – 2.6 million years ago"],["Volume 9","Quaternary","2.6 million years ago – today"],["Volume 10","Humanity & Beyond","Today – tomorrow"]];
+document.getElementById('ageRows').innerHTML=ages.map(function(a,i){return '<tr><td>'+a[0]+'</td><td><a href="/en/ages/vol-00'+i+'/">'+a[1]+'</a></td><td>'+a[2]+'</td><td>In preparation</td></tr>';}).join('');
+try{var st=JSON.parse(localStorage.getItem('ce-stats')||'{}');var g=st.games||0,b=st.best||0;document.getElementById('kGames').textContent=g;document.getElementById('kBest').textContent=b;document.getElementById('kGamesBar').style.width=Math.min(100,g*10)+'%';document.getElementById('kBestBar').style.width=Math.min(100,b/3)+'%';}catch(e){}
+})();
+</script>
+
+<footer class="site"><div class="wrap foot">
+<div><strong style="color:#fff;font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Free to read · All rights reserved.</div>
+<div><a href="/en/about/">About &amp; privacy</a> · <a href="/adventure/">Play &amp; Discover</a> · <a href="/en/dashboard/">Dashboard</a></div>
+</div></footer>
+<script src="/reader.js" defer></script>
+</body></html>

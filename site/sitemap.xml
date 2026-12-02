@@ -1,1 +1,18 @@
-<ns0:urlset xmlns:ns0="http://www.sitemaps.org/schemas/sitemap/0.9" />
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://carboevera.com/en/</loc></url>
+<url><loc>https://carboevera.com/en/read/</loc></url>
+<url><loc>https://carboevera.com/en/about/</loc></url>
+<url><loc>https://carboevera.com/en/dashboard/</loc></url>
+<url><loc>https://carboevera.com/adventure/</loc></url>
+<url><loc>https://carboevera.com/en/ages/vol-000/</loc></url>
+<url><loc>https://carboevera.com/en/ages/vol-001/</loc></url>
+<url><loc>https://carboevera.com/en/ages/vol-002/</loc></url>
+<url><loc>https://carboevera.com/en/ages/vol-003/</loc></url>
+<url><loc>https://carboevera.com/en/ages/vol-004/</loc></url>
+<url><loc>https://carboevera.com/en/ages/vol-005/</loc></url>
+<url><loc>https://carboevera.com/en/ages/vol-006/</loc></url>
+<url><loc>https://carboevera.com/en/ages/vol-007/</loc></url>
+<url><loc>https://carboevera.com/en/ages/vol-008/</loc></url>
+<url><loc>https://carboevera.com/en/ages/vol-009/</loc></url>
+</urlset>

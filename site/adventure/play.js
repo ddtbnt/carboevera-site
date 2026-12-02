@@ -1,24 +1,55 @@
-'use strict';
-const $=s=>document.querySelector(s), board=$('#board'), game=$('#game');
-let dispose=()=>{}, paused=false, level=1, won=false, resumeStatus='Ready.';
-const say=t=>$('#status').textContent=t;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(!paused&&!won)fn(b)};board.append(b);return b}
-const info={
-hop:['Carbo Star Hop','Collect five golden stars per level. Use Jump, tap the sky, or focus the sky and press Space. Avoid the blue barriers.','Stars produce elements through nuclear processes. Carbo is a fictional personification, not an individual atom.'],
-puzzle:['Pieces of Earth','Select two numbered pieces to swap. Put all pieces in number order to complete the symbolic banner.','The banner combines different eras artistically; it does not depict a single historical scene.'],
-elements:['Element Friends','Build the named formula. Choose the correct number of H, C, O and N tokens. Order does not matter.','Tokens count atoms in a formula. This activity does not simulate bonds, reactions or family relationships.'],
-find:["Find Carbo’s Friends",'Find each requested name among the scattered symbols. Use Tab and Enter or tap a symbol.','Carbo, Hydra, Helios, Oxy and Nitro are fictional characters. Helios represents an ancient star, not our Sun.'],
-time:['Time Traveler','Choose the events from oldest to newest. A wrong choice lets you try again.','This is relative chronology, not a scale drawing of geological time.'],
-earth:['Little Earth Guardian','Restore a modern habitat: gather water, grow at least three plants, then support two animals. Plants and animals use water.','This resource game is a simplified modern habitat model. It does not represent an ancient ecosystem or predict real populations.']};
-function complete(){won=true;$('#discovery').hidden=false;$('#card').textContent=info[game.value][2];say('Level '+level+' complete. Discovery Card unlocked.');const b=document.createElement('button');b.textContent='Next level';b.onclick=()=>{level++;start(false)};board.append(b)}
-function puzzle(){let n=level>2?4:3,a=shuffle([...Array(n*n).keys()]),selected=-1;if(a.every((v,i)=>v===i))[a[0],a[1]]=[a[1],a[0]];function draw(){board.replaceChildren();board.style.display='grid';board.style.gridTemplateColumns=`repeat(${n},1fr)`;a.forEach((v,i)=>{const b=button(String(v+1),()=>{if(selected<0)selected=i;else{[a[selected],a[i]]=[a[i],a[selected]];selected=-1}draw();if(a.every((v,i)=>v===i))complete()});b.className='tile'+(selected===i?' chosen':'');b.setAttribute('aria-label',`Piece ${v+1}, position ${i+1}`);b.style.backgroundImage='url(/adventure/banner-768.webp)';b.style.backgroundSize=`${n*100}% ${n*100}%`;b.style.backgroundPosition=`${v%n*100/(n-1)}% ${Math.floor(v/n)*100/(n-1)}%`})}draw()}
-function elements(){const list=[['Water','HHO'],['Carbon dioxide','COO'],['Methane','CHHHH'],['Ammonia','NHHH']];let i=0,s='';function draw(){board.replaceChildren();const [name,f]=list[i];say(`${name}: ${s||'Choose tokens'} · ${f.length} atoms total`);for(const c of 'HCON')button(c,()=>{s+=c;if(s.length===f.length){if([...s].sort().join('')===[...f].sort().join('')){i++;s='';if(i===Math.min(4,level+1)){complete();return}}else{s='';say('Try again: check each atom count.');return}}draw()});button('Clear',()=>{s='';draw()})}draw()}
-function find(){const names=['Carbo','Hydra','Helios','Oxy','Nitro'];let remaining=shuffle([...names]),target=remaining[0];board.classList.add('search-scene');const items=shuffle([...names,...Array.from({length:level*3},(_,i)=>'Star '+(i+1))]);items.forEach((name,i)=>{const b=button(name,()=>{if(name!==target){say('Look for '+target+'.');return}b.disabled=true;remaining.shift();if(!remaining.length){complete();return}target=remaining[0];say('Find '+target+'.')});b.style.marginTop=(i%3)*18+'px'});say('Find '+target+'.')}
-function time(){const events=['Earth forms','Early life','Dinosaurs appear','Non-avian dinosaurs disappear','Modern humans appear'];let i=0;shuffle([...events]).forEach(v=>button(v,b=>{if(v===events[i]){b.disabled=true;i++;if(i===events.length)complete();else say('Correct. What comes next?')}else say('Try an earlier event.')}));say('Choose the oldest event first.')}
-function earth(){let water=3,plants=0,animals=0,turn=0;const max=18+level*2;function draw(message=''){say(`${message} Water: ${water} · Plants: ${plants} · Animals: ${animals} · Turn ${turn}/${max}`);if(plants>=3&&animals>=2)complete();else if(turn>=max){won=true;say('Season ended. Restart and plan your water use.')}}function act(fn){fn();turn++;draw()}button('Gather water (+3)',()=>act(()=>water=Math.min(12,water+3)));button('Grow a plant (2 water)',()=>{if(water<2){draw('Gather water first.');return}act(()=>{water-=2;plants++})});button('Support an animal (1 water, 2 plants needed)',()=>{if(water<1||plants<2){draw('Animals need water and plant habitat.');return}act(()=>{water--;animals++})});draw()}
-function hop(){const c=document.createElement('canvas');c.width=640;c.height=320;c.tabIndex=0;c.setAttribute('aria-label','Star course. Press Space to jump; an alternative turn-based route is available below.');board.append(c);const ctx=c.getContext('2d');let y=160,v=0,x=640,stars=0,last=0,raf,alive=true;const speed=100+20*Number($('#difficulty').value)+Math.min(level,10)*5;let collected=false;function jump(){if(!paused&&alive)v=-210}const jumpButton=button('Jump',jump);button('Accessible star route',()=>{dispose();board.replaceChildren();let count=0;button('Collect the next star',()=>{count++;say(`${count}/5 stars collected.`);if(count===5)complete()});say('Turn-based route: collect five stars at your own pace.')});c.onpointerdown=jump;const key=e=>{if(e.code==='Space'&&e.target===c){e.preventDefault();jump()}};c.addEventListener('keydown',key);function frame(t){if(!alive)return;const dt=last?Math.min(.035,(t-last)/1000):0;last=t;if(!paused){v+=360*dt;y+=v*dt;x-=speed*dt;if(x< -40){x=640;collected=false}if(!collected&&Math.abs(x-90)<26&&Math.abs(y-160)<48){collected=true;stars++;say(`${stars}/5 stars`);if(stars===5){alive=false;complete();return}}if(y<14||y>306||(Math.abs(x-90)<28&&(y<85||y>235))){alive=false;say(`Journey ended: ${stars}/5 stars. Restart to try again.`);return}}ctx.clearRect(0,0,640,320);ctx.fillStyle='#ffe39a';ctx.beginPath();ctx.arc(90,y,14,0,Math.PI*2);ctx.fill();ctx.fillStyle='#88baff';ctx.fillRect(x,0,22,70);ctx.fillRect(x,250,22,70);if(!collected){ctx.fillStyle='#ffe39a';ctx.font='28px sans-serif';ctx.fillText('★',x-4,170)}raf=requestAnimationFrame(frame)}raf=requestAnimationFrame(frame);dispose=()=>{alive=false;cancelAnimationFrame(raf);c.removeEventListener('keydown',key)};say('Collect five stars. Space works when the sky has focus.')}
-function pause(on){if(on&&!paused)resumeStatus=$('#status').textContent;paused=on;board.inert=on;$('#pause').textContent=on?'Resume':'Pause';$('#pause').setAttribute('aria-pressed',String(on));if(on)say('Paused. Resume when ready.');else say(resumeStatus)}
-function start(reset=true){dispose();dispose=()=>{};if(reset)level=Number($('#difficulty').value);won=false;pause(false);board.replaceChildren();board.className='';board.style.display='flex';board.style.gridTemplateColumns='';$('#discovery').hidden=true;$('#instructions').textContent=info[game.value][1];$('#level').textContent=info[game.value][0]+' · Level '+level;say('Ready.');({hop,puzzle,elements,find,time,earth})[game.value]()}
-$('#start').onclick=()=>start();game.onchange=()=>start();$('#difficulty').onchange=()=>start();$('#pause').onclick=()=>pause(!paused);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
-fetch('/adventure/eras.json').then(r=>r.json()).then(eras=>{for(const [id,era] of Object.entries(eras)){const o=document.createElement('option');o.value=id;o.textContent=`Volume ${era.display_number} · ${era.title}`;$('#era').append(o)}$('#era').onchange=()=>{const e=eras[$('#era').value];document.body.style.setProperty('--accent',e.accent);document.body.style.setProperty('--deep',e.deep);document.body.style.setProperty('--era-paper',e.paper)};$('#era').onchange()}).catch(()=>{$('#era').parentElement.hidden=true});game.value='puzzle';start();
+
+(function(){
+var board=document.getElementById('board'),statusEl=document.getElementById('status'),scoreEl=document.getElementById('score'),timerEl=document.getElementById('timer'),levelEl=document.getElementById('level'),card=document.getElementById('discovery');
+var score=0,time=0,timer=null,game='hop',diff=1;
+var FACTS={hop:'Star Hop — Gravity pulls stardust together. Given enough time, dust becomes worlds.',puzzle:'Pieces of Earth — Earth formed about 4.54 billion years ago from a disk of gas and dust.',elements:'Element Friends — The first stars forged carbon, oxygen and iron in their cores.',find:'Find Friends — Early life hid in warm shallow seas more than 3.5 billion years ago.',time:'Time Traveler — Earth history spans 4.54 billion years across ten great ages.',earth:'Earth Guardian — Photosynthesis filled the air with oxygen about 2.4 billion years ago.'};
+function hud(){scoreEl.textContent='Score: '+score;timerEl.textContent='Time: '+time+'s';}
+function setStatus(s){statusEl.textContent=s;}
+function discover(){card.hidden=false;document.getElementById('cardText').textContent=FACTS[game];try{var st=JSON.parse(localStorage.getItem('ce-stats')||'{}');st.games=(st.games||0)+1;st.best=Math.max(st.best||0,score);localStorage.setItem('ce-stats',JSON.stringify(st));}catch(e){}}
+function startTimer(){clearInterval(timer);time=0;timer=setInterval(function(){time++;hud();},1000);}
+function endGame(msg){clearInterval(timer);setStatus(msg);discover();}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function memoryGame(symbols,label){
+  var deck=shuffle(symbols.concat(symbols)),open=[],matched=0,moves=0;
+  board.innerHTML='<p>'+label+'</p>';
+  deck.forEach(function(sym,idx){var b=document.createElement('button');b.className='tile';b.textContent='✦';b.dataset.sym=sym;b.setAttribute('aria-label','Hidden card');b.onclick=function(){if(b.classList.contains('open')||b.classList.contains('done')||open.length===2)return;b.classList.add('open');b.textContent=sym;open.push(b);if(open.length===2){moves++;if(open[0].dataset.sym===open[1].dataset.sym){open.forEach(function(x){x.classList.add('done')});matched+=2;score+=100;open=[];hud();if(matched===deck.length)endGame('You matched every pair in '+moves+' moves. Beautiful work, explorer.');}else{var pair=open.slice();open=[];setTimeout(function(){pair.forEach(function(x){x.classList.remove('open');x.textContent='✦'});},700);}}};board.appendChild(b);});
+  setStatus('Find the matching pairs.');
+}
+function hopGame(){
+  board.innerHTML='<canvas id="gameCanvas" width="900" height="320" aria-label="Star Hop game canvas"></canvas><p>Press Space or tap to hop. Collect stardust, avoid the drifting rocks.</p>';
+  var cv=document.getElementById('gameCanvas'),x=cv.getContext('2d'),y=240,vy=0,items=[],frame=0,alive=true;
+  function spawn(){items.push({x:920,y:180+Math.random()*110,type:Math.random()<.65?'star':'rock'});}
+  function jump(){if(y>=238)vy=-11;}
+  cv.addEventListener('pointerdown',jump);document.onkeydown=function(e){if(e.code==='Space'){e.preventDefault();jump();}};
+  (function loop(){if(!alive)return;frame++;x.clearRect(0,0,900,320);x.fillStyle='#FFD98A';for(var i=0;i<40;i++){x.globalAlpha=.5;x.fillRect((i*97-frame*1.2)%900,(i*53)%300,2,2);}x.globalAlpha=1;
+  vy+=.55;y+=vy;if(y>240){y=240;vy=0;}
+  x.font='34px serif';x.fillText('🌟',90,y);
+  if(frame%70===0)spawn();
+  items=items.filter(function(it){it.x-=3.2+diff;if(it.type==='star'){x.fillText('✨',it.x,it.y);if(Math.abs(it.x-90)<34&&Math.abs(it.y-y)<34){score+=25;hud();return false;}}else{x.fillText('🪨',it.x,262);if(Math.abs(it.x-90)<30&&y>215){alive=false;endGame('A rock ended the hop. Final score: '+score+'. Try again, Child of Stars.');return false;}}return it.x>-40;});
+  if(score>=300&&alive){alive=false;endGame('You gathered 300 stardust. A new world can begin.');return;}
+  requestAnimationFrame(loop);})();
+  setStatus('Hop with Space or tap. Reach 300 stardust to win.');
+}
+function findGame(){
+  var icons=['🐚','🦠','🌿','🐠','🦕','🦋','🌸','🐙'];var target=icons[Math.floor(Math.random()*icons.length)];
+  board.innerHTML='<p>Find the '+target+' hiding among the ancient sea creatures.</p>';
+  shuffle(icons.concat(icons).concat(icons)).forEach(function(ic){var b=document.createElement('button');b.className='tile';b.textContent='🌊';b.onclick=function(){b.textContent=ic;if(ic===target){score+=150;hud();endGame('Found it! The '+target+' was resting in the warm Archean sea.');}else{score=Math.max(0,score-10);hud();setStatus('Not here — keep searching the shallows.');}};board.appendChild(b);});
+  setStatus('One of these waves hides the '+target+'.');
+}
+function timeGame(){
+  var ages=['Before Earth','Hadean','Archean','Proterozoic','Paleozoic','Mesozoic','Paleogene','Neogene','Quaternary','Humanity & Beyond'];
+  var order=ages.slice(),shuffled=shuffle(ages.slice()),picked=[];
+  board.innerHTML='<p>Tap the ages of Earth in order, from oldest to newest.</p>';
+  shuffled.forEach(function(name){var b=document.createElement('button');b.className='tile';b.style.width='auto';b.style.padding='0 14px';b.style.fontSize='1rem';b.textContent=name;b.onclick=function(){if(b.disabled)return;if(name===order[picked.length]){b.classList.add('done');b.disabled=true;picked.push(name);score+=50;hud();setStatus('Correct — '+picked.length+' of 10 ages placed.');if(picked.length===10)endGame('You walked the whole story of Earth, from stardust to humanity.');}else{score=Math.max(0,score-15);hud();setStatus('That age comes later. Think about what had to happen first.');}};board.appendChild(b);});
+  setStatus('Begin with the age before Earth existed.');
+}
+function guardianGame(){
+  var hits=0,missed=0;board.innerHTML='<p>Tap the green sprouts to help life spread. Avoid the grey ash clouds.</p>';
+  function spawn(){if(hits+missed>=20)return;var good=Math.random()<.7;var b=document.createElement('button');b.className='tile';b.textContent=good?'🌱':'🌫️';b.style.position='absolute';b.style.left=(5+Math.random()*85)+'%';b.style.top=(10+Math.random()*70)+'%';b.onclick=function(){if(good){hits++;score+=30;}else{missed++;score=Math.max(0,score-20);}b.remove();hud();setStatus('Sprouts helped: '+hits+' · Ash touched: '+missed);if(hits>=12)endGame('The young Earth breathes green again. Guardian work, well done.');};board.appendChild(b);setTimeout(function(){if(b.parentNode){b.remove();if(good){missed++;} }},1600);}
+  var iv=setInterval(function(){spawn();if(hits>=12||time>60){clearInterval(iv);if(time>60&&hits<12)endGame('Time! You helped '+hits+' sprouts grow.');}},800);
+  setStatus('Help 12 sprouts grow before time runs out.');
+}
+var GAMES={hop:hopGame,puzzle:function(){memoryGame(['🌍','🌋','🌊','☄️','🌙','⭐'].slice(0,3+diff*2),'Pieces of Earth — match the pieces of a young planet.');},elements:function(){memoryGame(['H','O','C','Fe','Si','N'].slice(0,3+diff*2),'Element Friends — match the elements stars forged.');},find:findGame,time:timeGame,earth:guardianGame};
+document.getElementById('start').addEventListener('click',function(){game=document.getElementById('game').value;diff=parseInt(document.getElementById('difficulty').value,10);score=0;card.hidden=true;document.onkeydown=null;hud();startTimer();GAMES[game]();});
+hud();
+})();

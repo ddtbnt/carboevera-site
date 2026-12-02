@@ -1,1 +1,50 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Play & Discover | CarboEvera</title><link rel="stylesheet" href="/reader.css"><link rel="stylesheet" href="/adventure/play.css"><body><header><nav><a href="/en/">CarboEvera · Library</a></nav></header><main><h1>Play & Discover</h1><p>Six little adventures. Play at your own pace.</p><label>Adventure <select id="game"><option value="hop">Star Hop</option><option value="puzzle">Pieces of Earth</option><option value="elements">Element Friends</option><option value="find">Find Friends</option><option value="time">Time Traveler</option><option value="earth">Earth Guardian</option></select></label> <label>Difficulty <select id="difficulty"><option value="1">Gentle</option><option value="2">Explorer</option><option value="3">Challenge</option></select></label> <label>Volume palette <select id="era"></select></label> <button id="pause" aria-pressed="false">Pause</button> <button id="start">Start / Restart</button><p id="instructions"></p><p id="level" role="status"></p><section id="board" aria-label="Game area"></section><p id="status" role="status" aria-live="polite"></p><aside id="discovery" hidden><h2>Discovery Card</h2><p id="card"></p><p>Fiction &amp; simplified learning</p></aside><p>These are fictional games and simplified learning models, not simulations of actual geological events.</p></main><script src="/adventure/play.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play & Discover | CarboEvera</title>
+<meta name="description" content="Six gentle science adventures through the ages of Earth — CarboEvera.">
+<link rel="canonical" href="https://carboevera.com/adventure/">
+<meta property="og:title" content="Play & Discover"><meta property="og:description" content="Six gentle science adventures through the ages of Earth — CarboEvera.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css"><link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body data-era="brand">
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/en/">Carbo<span>Evera</span></a>
+<nav aria-label="Main">
+<a href="/en/">Library</a><a href="/en/read/">Read</a><a href="/adventure/">Play &amp; Discover</a><a href="/en/dashboard/">Dashboard</a><a href="/en/about/">About</a>
+<label style="color:#E9E4FF;font-size:.9rem">Language <select id="locale" aria-label="Language"><option value="/en/" selected>English</option><option value="/vi/">Tiếng Việt</option><option value="/fr/">Français</option><option value="/zh-Hans/">简体中文</option><option value="/ja/">日本語</option></select></label>
+</nav></div></header>
+
+<main><section class="block"><div class="wrap">
+<p class="eyebrow" style="color:var(--gold2)">Play &amp; Discover</p>
+<h2 class="sec">Six little adventures through deep time</h2>
+<p class="sub">Play at your own pace. Every finished adventure earns a Discovery Card with a real piece of Earth science. Progress is saved on this device and celebrated on your <a href="/en/dashboard/">dashboard</a>.</p>
+<div class="game-grid" id="gameGrid"></div>
+<div class="panel" style="margin-top:26px">
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<label>Adventure <select id="game"><option value="hop">Star Hop</option><option value="puzzle">Pieces of Earth</option><option value="elements">Element Friends</option><option value="find">Find Friends</option><option value="time">Time Traveler</option><option value="earth">Earth Guardian</option></select></label>
+<label>Difficulty <select id="difficulty"><option value="1">Gentle</option><option value="2">Explorer</option><option value="3">Challenge</option></select></label>
+<button class="btn btn-gold" id="start" style="border:0;cursor:pointer">Start / Restart</button>
+</div>
+<div class="hud"><span id="score">Score: 0</span><span id="timer">Time: 0s</span><span id="level" role="status"></span></div>
+<section id="board" aria-label="Game area"><p>Choose an adventure above, then press Start.</p></section>
+<p id="status" role="status" aria-live="polite" style="font-weight:600"></p>
+<aside id="discovery" class="notice" hidden><h3 style="margin:.2em 0;font-family:var(--font-display)">Discovery Card</h3><p id="cardText"></p><p><small>Fiction &amp; simplified learning — real science, gently told.</small></p></aside>
+<p><small>These are fictional games and simplified learning models, not simulations of actual geological events.</small></p>
+</div>
+</div></section></main>
+<script>
+(function(){var games=[["hop","🌟","Star Hop","Hop through the young solar system gathering stardust."],["puzzle","🧩","Pieces of Earth","Match the pieces of a planet being born."],["elements","⚗️","Element Friends","Befriend the elements forged inside stars."],["find","🐚","Find Friends","Search warm Archean seas for early life."],["time","⏳","Time Traveler","Walk the ten ages of Earth in order."],["earth","🌱","Earth Guardian","Help the first green life spread."]];
+document.getElementById('gameGrid').innerHTML=games.map(function(g){return '<a class="game-card" href="#board" data-game="'+g[0]+'"><div class="icon">'+g[1]+'</div><h3 style="font-family:var(--font-display);margin:.4em 0">'+g[2]+'</h3><p style="color:var(--muted);margin:0">'+g[3]+'</p></a>';}).join('');
+document.querySelectorAll('[data-game]').forEach(function(el){el.addEventListener('click',function(){document.getElementById('game').value=el.dataset.game;document.getElementById('start').click();});});})();
+</script>
+
+<footer class="site"><div class="wrap foot">
+<div><strong style="color:#fff;font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Free to read · All rights reserved.</div>
+<div><a href="/en/about/">About &amp; privacy</a> · <a href="/adventure/">Play &amp; Discover</a> · <a href="/en/dashboard/">Dashboard</a></div>
+</div></footer>
+<script src="/reader.js" defer></script><script src="/adventure/play.js" defer></script>
+</body></html>
