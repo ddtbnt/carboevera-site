@@ -2,8 +2,10 @@
 (function(){
 var board=document.getElementById('board'),statusEl=document.getElementById('status'),scoreEl=document.getElementById('score'),timerEl=document.getElementById('timer'),levelEl=document.getElementById('level'),card=document.getElementById('discovery');
 var score=0,time=0,timer=null,game='hop',diff=1;
+var AVATARS={'carbo-stardust':'✨','carbo-ember':'🔥','carbo-ocean':'🌊','carbo-bloom':'🌿','carbo-shell':'🐚','carbo-giant':'🦕','carbo-frost':'❄️','carbo-starlight':'🌟','hydra':'💧','oxy':'🫧','nitro':'⚡','helios':'☀️'};
+function avatar(){try{return AVATARS[localStorage.getItem('ce-character')]||'🌟';}catch(e){return '🌟';}}
 var FACTS={hop:'Star Hop — Gravity pulls stardust together. Given enough time, dust becomes worlds.',puzzle:'Pieces of Earth — Earth formed about 4.54 billion years ago from a disk of gas and dust.',elements:'Element Friends — The first stars forged carbon, oxygen and iron in their cores.',find:'Find Friends — Early life hid in warm shallow seas more than 3.5 billion years ago.',time:'Time Traveler — Earth history spans 4.54 billion years across ten great ages.',earth:'Earth Guardian — Photosynthesis filled the air with oxygen about 2.4 billion years ago.'};
-function hud(){scoreEl.textContent='Score: '+score;timerEl.textContent='Time: '+time+'s';}
+function hud(){scoreEl.textContent=avatar()+' Score: '+score;timerEl.textContent='Time: '+time+'s';}
 function setStatus(s){statusEl.textContent=s;}
 function discover(){card.hidden=false;document.getElementById('cardText').textContent=FACTS[game];try{var st=JSON.parse(localStorage.getItem('ce-stats')||'{}');st.games=(st.games||0)+1;st.best=Math.max(st.best||0,score);localStorage.setItem('ce-stats',JSON.stringify(st));}catch(e){}}
 function startTimer(){clearInterval(timer);time=0;timer=setInterval(function(){time++;hud();},1000);}
@@ -23,7 +25,7 @@ function hopGame(){
   cv.addEventListener('pointerdown',jump);document.onkeydown=function(e){if(e.code==='Space'){e.preventDefault();jump();}};
   (function loop(){if(!alive)return;frame++;x.clearRect(0,0,900,320);x.fillStyle='#FFD98A';for(var i=0;i<40;i++){x.globalAlpha=.5;x.fillRect((i*97-frame*1.2)%900,(i*53)%300,2,2);}x.globalAlpha=1;
   vy+=.55;y+=vy;if(y>240){y=240;vy=0;}
-  x.font='34px serif';x.fillText('🌟',90,y);
+  x.font='34px serif';x.fillText(avatar(),90,y);
   if(frame%70===0)spawn();
   items=items.filter(function(it){it.x-=3.2+diff;if(it.type==='star'){x.fillText('✨',it.x,it.y);if(Math.abs(it.x-90)<34&&Math.abs(it.y-y)<34){score+=25;hud();return false;}}else{x.fillText('🪨',it.x,262);if(Math.abs(it.x-90)<30&&y>215){alive=false;endGame('A rock ended the hop. Final score: '+score+'. Try again, Child of Stars.');return false;}}return it.x>-40;});
   if(score>=300&&alive){alive=false;endGame('You gathered 300 stardust. A new world can begin.');return;}

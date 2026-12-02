@@ -93,3 +93,46 @@ canvas#gameCanvas{width:100%;height:320px;display:block;border-radius:14px;backg
 .notice{border-left:4px solid var(--gold);background:#FFF8E6;padding:14px 18px;border-radius:0 14px 14px 0;color:#5C4A12}
 body[data-theme="dark"] .notice{background:#2A2F55;color:#FFD98A}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Mega menu + drawer + flag menu + characters + login */
+.menu-btn{background:none;border:0;color:#E9E4FF;font:inherit;font-weight:600;cursor:pointer;padding:.3rem .2rem}
+.menu-btn:hover{color:var(--gold)}
+.has-menu{position:relative}
+.mega{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:min(920px,94vw);background:#101736;border:1px solid rgba(232,179,75,.4);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:20px;display:none;z-index:60}
+.mega.open{display:block}
+.mega-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-height:62vh;overflow:auto}
+.mega-vol{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+.mega-vol>a{color:#FFD98A;font-weight:700;text-decoration:none;font-family:var(--font-display)}
+.mega-vol ul{list-style:none;margin:8px 0 0;padding:0}
+.mega-vol li a{color:#D9DEFF;text-decoration:none;font-size:.88rem;display:block;padding:3px 0}
+.mega-vol li a:hover{color:#fff;text-decoration:underline}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;cursor:pointer}
+.drawer{position:fixed;inset:0 auto 0 0;width:min(340px,88vw);background:#0B1026;color:#E9E4FF;z-index:80;transform:translateX(-105%);transition:transform .3s ease;overflow:auto;padding:18px;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.drawer.open{transform:none}
+.drawer h3{font-family:var(--font-display);color:#FFD98A;margin:16px 0 6px}
+.drawer a{color:#D9DEFF;text-decoration:none;display:block;padding:7px 4px;border-radius:8px}
+.drawer a:hover{background:rgba(255,255,255,.08)}
+.drawer .saga{padding-left:18px;font-size:.9rem;color:#A9B0D8}
+.scrim{position:fixed;inset:0;background:rgba(5,8,20,.55);z-index:70;display:none}
+.scrim.open{display:block}
+@media(max-width:900px){.nav nav .desk{display:none}.burger{display:block}.nav nav{margin-left:auto}}
+.flag-wrap{position:relative}
+.flag-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;padding:.4rem .7rem;cursor:pointer;font-size:1rem;display:flex;gap:.35rem;align-items:center}
+.flag-menu{position:absolute;right:0;top:calc(100% + 8px);background:#101736;border:1px solid rgba(232,179,75,.4);border-radius:14px;padding:8px;display:none;min-width:190px;z-index:60;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.flag-menu.open{display:block}
+.flag-menu a{display:flex;gap:10px;align-items:center;color:#E9E4FF;text-decoration:none;padding:8px 10px;border-radius:10px;font-size:.92rem}
+.flag-menu a:hover{background:rgba(255,255,255,.09)}
+.flag-menu a[aria-current="true"]{background:rgba(232,179,75,.18)}
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.char-card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 12px;text-align:center;cursor:pointer;color:inherit;font:inherit;transition:transform .2s,border-color .2s,box-shadow .2s}
+.char-card:hover{transform:translateY(-4px)}
+.char-card[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 12px 28px rgba(201,143,45,.3)}
+.char-card .face{font-size:2.6rem;line-height:1.1}
+.char-card b{display:block;font-family:var(--font-display);margin-top:6px}
+.char-card small{color:var(--muted);display:block;font-size:.8rem}
+.login-card{max-width:420px;margin:8vh auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:var(--shadow)}
+.login-card label{display:block;font-weight:600;margin:14px 0 6px}
+.login-card input{width:100%;padding:.75rem .9rem;border-radius:12px;border:1px solid var(--line);font:inherit;background:var(--paper2);color:var(--text)}
+.saga-list{display:grid;gap:12px}
+.saga-item{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:inherit}
+.saga-item:hover{box-shadow:var(--shadow)}
+.saga-item .num{font-family:var(--font-display);font-size:1.5rem;color:var(--gold2);min-width:2.2em}

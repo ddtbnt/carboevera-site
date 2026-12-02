@@ -14,14 +14,35 @@
 <header class="site"><div class="wrap nav">
 <a class="logo" href="/en/">Carbo<span>Evera</span></a>
 <nav aria-label="Main">
-<a href="/en/">Library</a><a href="/en/read/">Read</a><a href="/adventure/">Play &amp; Discover</a><a href="/en/dashboard/">Dashboard</a><a href="/en/about/">About</a>
-<label style="color:#E9E4FF;font-size:.9rem">Language <select id="locale" aria-label="Language"><option value="/en/" selected>English</option><option value="/vi/">Tiếng Việt</option><option value="/fr/">Français</option><option value="/zh-Hans/">简体中文</option><option value="/ja/">日本語</option></select></label>
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Library ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Volumes and sagas"><div class="mega-grid"><div class="mega-vol"><a href="/en/ages/vol-000/">Volume 1 — Before Earth</a><ul><li><a href="/en/sagas/saga-001/">1. The Star That Made Us</a></li><li><a href="/en/sagas/saga-002/">2. The Gathering Dust</a></li><li><a href="/en/sagas/saga-003/">3. A Young Yellow Sun</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-001/">Volume 2 — Hadean</a><ul><li><a href="/en/sagas/saga-004/">4. The Molten World</a></li><li><a href="/en/sagas/saga-005/">5. When Oceans Fell</a></li><li><a href="/en/sagas/saga-006/">6. The First Quiet Shore</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-002/">Volume 3 — Archean</a><ul><li><a href="/en/sagas/saga-007/">7. The Warm Shallow Sea</a></li><li><a href="/en/sagas/saga-008/">8. The First Copy</a></li><li><a href="/en/sagas/saga-009/">9. Mats of Green</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-003/">Volume 4 — Proterozoic</a><ul><li><a href="/en/sagas/saga-010/">10. The Great Breath</a></li><li><a href="/en/sagas/saga-011/">11. Cells Within Cells</a></li><li><a href="/en/sagas/saga-012/">12. The Frozen World</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-004/">Volume 5 — Paleozoic</a><ul><li><a href="/en/sagas/saga-013/">13. Shells and Eyes</a></li><li><a href="/en/sagas/saga-014/">14. The First Forests</a></li><li><a href="/en/sagas/saga-015/">15. Feet on the Shore</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-005/">Volume 6 — Mesozoic</a><ul><li><a href="/en/sagas/saga-016/">16. The Age of Giants</a></li><li><a href="/en/sagas/saga-017/">17. Wings</a></li><li><a href="/en/sagas/saga-018/">18. The Day the Sky Fell</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-006/">Volume 7 — Paleogene</a><ul><li><a href="/en/sagas/saga-019/">19. Small and Warm</a></li><li><a href="/en/sagas/saga-020/">20. Forests Return</a></li><li><a href="/en/sagas/saga-021/">21. The First Primates</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-007/">Volume 8 — Neogene</a><ul><li><a href="/en/sagas/saga-022/">22. The Spreading Grass</a></li><li><a href="/en/sagas/saga-023/">23. Standing Up</a></li><li><a href="/en/sagas/saga-024/">24. The Curious Ape</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-008/">Volume 9 — Quaternary</a><ul><li><a href="/en/sagas/saga-025/">25. Fire and Ice</a></li><li><a href="/en/sagas/saga-026/">26. The Storytellers</a></li><li><a href="/en/sagas/saga-027/">27. The Child of Stars</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-009/">Volume 10 — Humanity & Beyond</a><ul><li><a href="/en/sagas/saga-028/">28. The Woven World</a></li><li><a href="/en/sagas/saga-029/">29. Guardians</a></li><li><a href="/en/sagas/saga-030/">30. Beyond</a></li></ul></div></div></div></span>
+<a class="desk" href="/en/read/">Read</a><a class="desk" href="/adventure/">Play &amp; Discover</a><a class="desk" href="/en/about/">About</a>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">🇬🇧 <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Choose language">
+<a href="/en/" aria-current="true">🇬🇧 English</a>
+<a href="/vi/">🇻🇳 Tiếng Việt</a>
+<a href="/fr/">🇫🇷 Français</a>
+<a href="/zh-Hans/">🇨🇳 简体中文</a>
+<a href="/ja/">🇯🇵 日本語</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
 </nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Close menu">✕</button>
+<h3 style="margin-top:0">CarboEvera</h3>
+<a href="/en/">Library home</a><a href="/en/read/">Reading room</a><a href="/adventure/">Play &amp; Discover</a><a href="/en/about/">About</a><h3>Volume 1 — Before Earth</h3><a href="/en/ages/vol-000/">Volume page</a><a class="saga" href="/en/sagas/saga-001/">1. The Star That Made Us</a><a class="saga" href="/en/sagas/saga-002/">2. The Gathering Dust</a><a class="saga" href="/en/sagas/saga-003/">3. A Young Yellow Sun</a><h3>Volume 2 — Hadean</h3><a href="/en/ages/vol-001/">Volume page</a><a class="saga" href="/en/sagas/saga-004/">4. The Molten World</a><a class="saga" href="/en/sagas/saga-005/">5. When Oceans Fell</a><a class="saga" href="/en/sagas/saga-006/">6. The First Quiet Shore</a><h3>Volume 3 — Archean</h3><a href="/en/ages/vol-002/">Volume page</a><a class="saga" href="/en/sagas/saga-007/">7. The Warm Shallow Sea</a><a class="saga" href="/en/sagas/saga-008/">8. The First Copy</a><a class="saga" href="/en/sagas/saga-009/">9. Mats of Green</a><h3>Volume 4 — Proterozoic</h3><a href="/en/ages/vol-003/">Volume page</a><a class="saga" href="/en/sagas/saga-010/">10. The Great Breath</a><a class="saga" href="/en/sagas/saga-011/">11. Cells Within Cells</a><a class="saga" href="/en/sagas/saga-012/">12. The Frozen World</a><h3>Volume 5 — Paleozoic</h3><a href="/en/ages/vol-004/">Volume page</a><a class="saga" href="/en/sagas/saga-013/">13. Shells and Eyes</a><a class="saga" href="/en/sagas/saga-014/">14. The First Forests</a><a class="saga" href="/en/sagas/saga-015/">15. Feet on the Shore</a><h3>Volume 6 — Mesozoic</h3><a href="/en/ages/vol-005/">Volume page</a><a class="saga" href="/en/sagas/saga-016/">16. The Age of Giants</a><a class="saga" href="/en/sagas/saga-017/">17. Wings</a><a class="saga" href="/en/sagas/saga-018/">18. The Day the Sky Fell</a><h3>Volume 7 — Paleogene</h3><a href="/en/ages/vol-006/">Volume page</a><a class="saga" href="/en/sagas/saga-019/">19. Small and Warm</a><a class="saga" href="/en/sagas/saga-020/">20. Forests Return</a><a class="saga" href="/en/sagas/saga-021/">21. The First Primates</a><h3>Volume 8 — Neogene</h3><a href="/en/ages/vol-007/">Volume page</a><a class="saga" href="/en/sagas/saga-022/">22. The Spreading Grass</a><a class="saga" href="/en/sagas/saga-023/">23. Standing Up</a><a class="saga" href="/en/sagas/saga-024/">24. The Curious Ape</a><h3>Volume 9 — Quaternary</h3><a href="/en/ages/vol-008/">Volume page</a><a class="saga" href="/en/sagas/saga-025/">25. Fire and Ice</a><a class="saga" href="/en/sagas/saga-026/">26. The Storytellers</a><a class="saga" href="/en/sagas/saga-027/">27. The Child of Stars</a><h3>Volume 10 — Humanity & Beyond</h3><a href="/en/ages/vol-009/">Volume page</a><a class="saga" href="/en/sagas/saga-028/">28. The Woven World</a><a class="saga" href="/en/sagas/saga-029/">29. Guardians</a><a class="saga" href="/en/sagas/saga-030/">30. Beyond</a>
+</aside>
 
 <main><section class="block"><div class="wrap">
 <p class="eyebrow" style="color:var(--gold2)">Play &amp; Discover</p>
 <h2 class="sec">Six little adventures through deep time</h2>
-<p class="sub">Play at your own pace. Every finished adventure earns a Discovery Card with a real piece of Earth science. Progress is saved on this device and celebrated on your <a href="/en/dashboard/">dashboard</a>.</p>
+<p class="sub">Play at your own pace. Every finished adventure earns a Discovery Card with a real piece of Earth science. Progress is saved on this device.</p>
+<h3 style="font-family:var(--font-display)">Choose your character</h3>
+<p class="sub">Carbo changes form with every age of Earth. Pick a Carbo form, or play as one of his companions — your character joins every adventure.</p>
+<div class="char-grid" id="charGrid" role="group" aria-label="Choose your character"></div>
+<p id="charStatus" role="status" style="font-weight:600"></p>
+<h3 style="font-family:var(--font-display);margin-top:34px">Choose an adventure</h3>
 <div class="game-grid" id="gameGrid"></div>
 <div class="panel" style="margin-top:26px">
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
@@ -41,10 +62,33 @@
 document.getElementById('gameGrid').innerHTML=games.map(function(g){return '<a class="game-card" href="#board" data-game="'+g[0]+'"><div class="icon">'+g[1]+'</div><h3 style="font-family:var(--font-display);margin:.4em 0">'+g[2]+'</h3><p style="color:var(--muted);margin:0">'+g[3]+'</p></a>';}).join('');
 document.querySelectorAll('[data-game]').forEach(function(el){el.addEventListener('click',function(){document.getElementById('game').value=el.dataset.game;document.getElementById('start').click();});});})();
 </script>
+<script>
+(function(){
+var CHARS=[
+["carbo-stardust","✨","Carbo · Stardust","Before Earth — curious and bright"],
+["carbo-ember","🔥","Carbo · Ember","Hadean — brave in the fire"],
+["carbo-ocean","🌊","Carbo · Ocean","Archean — gentle explorer of seas"],
+["carbo-bloom","🌿","Carbo · Bloom","Proterozoic — keeper of first green"],
+["carbo-shell","🐚","Carbo · Shell","Paleozoic — armored and kind"],
+["carbo-giant","🦕","Carbo · Giant","Mesozoic — mighty friend of giants"],
+["carbo-frost","❄️","Carbo · Frost","Quaternary — resilient in the ice"],
+["carbo-starlight","🌟","Carbo · Starlight","Humanity & Beyond — the Child of Stars"],
+["hydra","💧","Hydra","Mother of Carbo — water and care"],
+["oxy","🫧","Oxy","Independent friend — breath of life"],
+["nitro","⚡","Nitro","Rival and ally — swift and bold"],
+["helios","☀️","Helios","Father symbol — light of the young Sun"]];
+var saved='carbo-starlight'; try{saved=localStorage.getItem('ce-character')||saved;}catch(e){}
+var grid=document.getElementById('charGrid');
+grid.innerHTML=CHARS.map(function(c){return '<button class="char-card" data-char="'+c[0]+'" aria-pressed="'+String(c[0]===saved)+'"><span class="face">'+c[1]+'</span><b>'+c[2]+'</b><small>'+c[3]+'</small></button>';}).join('');
+function announce(id){var c=CHARS.filter(function(x){return x[0]===id})[0];document.getElementById('charStatus').textContent='You are playing as '+c[2]+' '+c[1]+' — '+c[3]+'.';}
+grid.querySelectorAll('[data-char]').forEach(function(el){el.addEventListener('click',function(){grid.querySelectorAll('[data-char]').forEach(function(x){x.setAttribute('aria-pressed','false')});el.setAttribute('aria-pressed','true');try{localStorage.setItem('ce-character',el.dataset.char)}catch(e){}announce(el.dataset.char);});});
+announce(saved);
+})();
+</script>
 
 <footer class="site"><div class="wrap foot">
 <div><strong style="color:#fff;font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Free to read · All rights reserved.</div>
-<div><a href="/en/about/">About &amp; privacy</a> · <a href="/adventure/">Play &amp; Discover</a> · <a href="/en/dashboard/">Dashboard</a></div>
+<div><a href="/en/about/">About &amp; privacy</a> · <a href="/adventure/">Play &amp; Discover</a> · <a href="/en/dashboard/" rel="nofollow">Admin</a></div>
 </div></footer>
 <script src="/reader.js" defer></script><script src="/adventure/play.js" defer></script>
 </body></html>
