@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'paper',sepia:'sepia',night:'dark',dark:'dark',light:'light'}[l.theme]||'blue';}var r=t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'blue'):t;if(['blue','light','paper','sepia','dark'].indexOf(r)<0)r='blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
 <title>Reading room | CarboEvera</title>
 <meta name="description" content="Read a preview opening of The Child of Stars, Volume 1 — Before Earth.">
 <link rel="canonical" href="https://carboevera.com/en/read/">
@@ -11,12 +13,17 @@
 <link rel="stylesheet" href="/reader.css"><link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body data-era="brand">
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site"><div class="wrap nav">
 <a class="logo" href="/en/">Carbo<span>Evera</span></a>
 <nav aria-label="Main">
 <span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Library ▾</button>
 <div class="mega" id="megaMenu" role="menu" aria-label="Volumes and sagas"><div class="mega-grid"><div class="mega-vol"><a href="/en/ages/vol-000/">Volume 1 — Before Earth</a><ul><li><a href="/en/sagas/saga-001/">1. The Star That Made Us</a></li><li><a href="/en/sagas/saga-002/">2. The Gathering Dust</a></li><li><a href="/en/sagas/saga-003/">3. A Young Yellow Sun</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-001/">Volume 2 — Hadean</a><ul><li><a href="/en/sagas/saga-004/">4. The Molten World</a></li><li><a href="/en/sagas/saga-005/">5. When Oceans Fell</a></li><li><a href="/en/sagas/saga-006/">6. The First Quiet Shore</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-002/">Volume 3 — Archean</a><ul><li><a href="/en/sagas/saga-007/">7. The Warm Shallow Sea</a></li><li><a href="/en/sagas/saga-008/">8. The First Copy</a></li><li><a href="/en/sagas/saga-009/">9. Mats of Green</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-003/">Volume 4 — Proterozoic</a><ul><li><a href="/en/sagas/saga-010/">10. The Great Breath</a></li><li><a href="/en/sagas/saga-011/">11. Cells Within Cells</a></li><li><a href="/en/sagas/saga-012/">12. The Frozen World</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-004/">Volume 5 — Paleozoic</a><ul><li><a href="/en/sagas/saga-013/">13. Shells and Eyes</a></li><li><a href="/en/sagas/saga-014/">14. The First Forests</a></li><li><a href="/en/sagas/saga-015/">15. Feet on the Shore</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-005/">Volume 6 — Mesozoic</a><ul><li><a href="/en/sagas/saga-016/">16. The Age of Giants</a></li><li><a href="/en/sagas/saga-017/">17. Wings</a></li><li><a href="/en/sagas/saga-018/">18. The Day the Sky Fell</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-006/">Volume 7 — Paleogene</a><ul><li><a href="/en/sagas/saga-019/">19. Small and Warm</a></li><li><a href="/en/sagas/saga-020/">20. Forests Return</a></li><li><a href="/en/sagas/saga-021/">21. The First Primates</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-007/">Volume 8 — Neogene</a><ul><li><a href="/en/sagas/saga-022/">22. The Spreading Grass</a></li><li><a href="/en/sagas/saga-023/">23. Standing Up</a></li><li><a href="/en/sagas/saga-024/">24. The Curious Ape</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-008/">Volume 9 — Quaternary</a><ul><li><a href="/en/sagas/saga-025/">25. Fire and Ice</a></li><li><a href="/en/sagas/saga-026/">26. The Storytellers</a></li><li><a href="/en/sagas/saga-027/">27. The Child of Stars</a></li></ul></div><div class="mega-vol"><a href="/en/ages/vol-009/">Volume 10 — Humanity & Beyond</a><ul><li><a href="/en/sagas/saga-028/">28. The Woven World</a></li><li><a href="/en/sagas/saga-029/">29. Guardians</a></li><li><a href="/en/sagas/saga-030/">30. Beyond</a></li></ul></div></div></div></span>
 <a class="desk" href="/en/read/">Read</a><a class="desk" href="/en/learn/">Learn</a><a class="desk" href="/adventure/">Play &amp; Discover</a><a class="desk" href="/en/feedback/">Feedback</a><a class="desk" href="/en/about/">About</a>
+<span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose theme">🎨 <span class="tlabel">Theme</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Choose theme">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#2583D5"></span>Classic Blue<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="light"><span class="sw" style="background:#F5F6F8"></span>Pure Light<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="paper"><span class="sw" style="background:#F3EEE4"></span>Warm Paper<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="sepia"><span class="sw" style="background:#E8D9BC"></span>Sepia<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Midnight<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="system"><span class="sw" style="background:linear-gradient(90deg,#F0F7FF 50%,#111827 50%)"></span>System<span class="check" aria-hidden="true"></span></button>
+</span></span>
 <span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">🇺🇸 EN <span aria-hidden="true">▾</span></button>
 <span class="flag-menu" id="flagMenu" role="menu" aria-label="Choose language">
 <a href="/en/read/" aria-current="true">🇺🇸 English (US)</a>
@@ -34,22 +41,30 @@
 <a href="/en/">Library home</a><a href="/en/read/">Reading room</a><a href="/adventure/">Play &amp; Discover</a><a href="/en/about/">About</a><h3>Volume 1 — Before Earth</h3><a href="/en/ages/vol-000/">Volume page</a><a class="saga" href="/en/sagas/saga-001/">1. The Star That Made Us</a><a class="saga" href="/en/sagas/saga-002/">2. The Gathering Dust</a><a class="saga" href="/en/sagas/saga-003/">3. A Young Yellow Sun</a><h3>Volume 2 — Hadean</h3><a href="/en/ages/vol-001/">Volume page</a><a class="saga" href="/en/sagas/saga-004/">4. The Molten World</a><a class="saga" href="/en/sagas/saga-005/">5. When Oceans Fell</a><a class="saga" href="/en/sagas/saga-006/">6. The First Quiet Shore</a><h3>Volume 3 — Archean</h3><a href="/en/ages/vol-002/">Volume page</a><a class="saga" href="/en/sagas/saga-007/">7. The Warm Shallow Sea</a><a class="saga" href="/en/sagas/saga-008/">8. The First Copy</a><a class="saga" href="/en/sagas/saga-009/">9. Mats of Green</a><h3>Volume 4 — Proterozoic</h3><a href="/en/ages/vol-003/">Volume page</a><a class="saga" href="/en/sagas/saga-010/">10. The Great Breath</a><a class="saga" href="/en/sagas/saga-011/">11. Cells Within Cells</a><a class="saga" href="/en/sagas/saga-012/">12. The Frozen World</a><h3>Volume 5 — Paleozoic</h3><a href="/en/ages/vol-004/">Volume page</a><a class="saga" href="/en/sagas/saga-013/">13. Shells and Eyes</a><a class="saga" href="/en/sagas/saga-014/">14. The First Forests</a><a class="saga" href="/en/sagas/saga-015/">15. Feet on the Shore</a><h3>Volume 6 — Mesozoic</h3><a href="/en/ages/vol-005/">Volume page</a><a class="saga" href="/en/sagas/saga-016/">16. The Age of Giants</a><a class="saga" href="/en/sagas/saga-017/">17. Wings</a><a class="saga" href="/en/sagas/saga-018/">18. The Day the Sky Fell</a><h3>Volume 7 — Paleogene</h3><a href="/en/ages/vol-006/">Volume page</a><a class="saga" href="/en/sagas/saga-019/">19. Small and Warm</a><a class="saga" href="/en/sagas/saga-020/">20. Forests Return</a><a class="saga" href="/en/sagas/saga-021/">21. The First Primates</a><h3>Volume 8 — Neogene</h3><a href="/en/ages/vol-007/">Volume page</a><a class="saga" href="/en/sagas/saga-022/">22. The Spreading Grass</a><a class="saga" href="/en/sagas/saga-023/">23. Standing Up</a><a class="saga" href="/en/sagas/saga-024/">24. The Curious Ape</a><h3>Volume 9 — Quaternary</h3><a href="/en/ages/vol-008/">Volume page</a><a class="saga" href="/en/sagas/saga-025/">25. Fire and Ice</a><a class="saga" href="/en/sagas/saga-026/">26. The Storytellers</a><a class="saga" href="/en/sagas/saga-027/">27. The Child of Stars</a><h3>Volume 10 — Humanity & Beyond</h3><a href="/en/ages/vol-009/">Volume page</a><a class="saga" href="/en/sagas/saga-028/">28. The Woven World</a><a class="saga" href="/en/sagas/saga-029/">29. Guardians</a><a class="saga" href="/en/sagas/saga-030/">30. Beyond</a>
 </aside>
 
-<main><section class="block"><div class="wrap">
+<main id="main"><section class="block"><div class="wrap">
 <p class="eyebrow" style="color:var(--gold2)">Reading room · Preview</p>
 <h2 class="sec">Before Earth — an opening</h2>
 <p class="sub">A short preview while Volume 1 chapters are prepared and reviewed. Approved chapters will replace this preview as they are released.</p>
-<div class="controls" role="group" aria-label="Reading preferences">
+<div class="resume-banner" id="resumeBanner" hidden><span id="resumeText"></span><button class="btn btn-gold" id="resumeBtn" type="button">Continue reading</button><button class="btn btn-ink" id="resumeDismiss" type="button">Start over</button></div>
+<div class="controls" role="group" aria-label="Reading settings">
 <span class="mode-switch" role="group" aria-label="Reading mode">
-<button data-mode="scroll" aria-pressed="true">📜 Scroll</button>
-<button data-mode="book" aria-pressed="false">📖 Book</button>
+<button data-mode="continuous" aria-pressed="true">📜 Continuous</button>
+<button data-mode="page" aria-pressed="false">📖 Page</button>
 <button data-mode="comic" aria-pressed="false">🗨️ Comic</button>
 </span>
-<button data-set-theme="paper" aria-pressed="true">Paper</button>
-<button data-set-theme="sepia" aria-pressed="false">Sepia</button>
-<button data-set-theme="dark" aria-pressed="false">Night</button>
-<button data-size="-1" aria-label="Smaller text">A−</button>
-<button data-size="1" aria-label="Larger text">A+</button>
+<button id="focusBtn" aria-pressed="false">🎯 Focus</button>
+<button id="bookmarkBtn" aria-pressed="false">🔖 Bookmark</button>
+<button id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">Aa Settings</button>
 </div>
+<div class="settings-panel" id="settingsPanel" hidden>
+<div class="row"><span class="lbl">Theme</span><button data-set-theme="blue">Classic Blue</button><button data-set-theme="light">Pure Light</button><button data-set-theme="paper">Warm Paper</button><button data-set-theme="sepia">Sepia</button><button data-set-theme="dark">Midnight</button><button data-set-theme="system">System</button></div>
+<div class="row"><span class="lbl">Text size</span><button data-size="-1" aria-label="Smaller text">A−</button><span id="scaleVal">100%</span><button data-size="1" aria-label="Larger text">A+</button><button data-rset="scale" data-rval="auto">Auto</button></div>
+<div class="row"><span class="lbl">Line spacing</span><button data-rset="lineHeight" data-rval="compact">Compact</button><button data-rset="lineHeight" data-rval="comfortable">Comfortable</button><button data-rset="lineHeight" data-rval="relaxed">Relaxed</button></div>
+<div class="row"><span class="lbl">Reading width</span><button data-rset="width" data-rval="narrow">Narrow</button><button data-rset="width" data-rval="comfortable">Comfortable</button><button data-rset="width" data-rval="wide">Wide</button></div>
+<div class="row"><span class="lbl">Font</span><button data-rset="fontFamily" data-rval="serif">Serif</button><button data-rset="fontFamily" data-rval="sans">Sans</button></div>
+<div class="row"><span class="lbl">Reset</span><button data-reset="reading">Reset reading settings</button><button data-reset="theme">Reset theme</button><button data-reset="all">Reset all appearance</button></div>
+</div>
+<button class="btn btn-gold focus-exit" id="focusExit" type="button">Exit focus (Esc)</button>
 <div class="progress" aria-hidden="true"><i id="readProgress"></i></div>
 <div id="pagedWrap" hidden>
 <div class="book-stage" id="bookStage"><div class="book" id="bookEl"></div></div>
@@ -72,25 +87,68 @@
 <p style="text-align:center;color:var(--muted)">— Preview ends. Volume 1, Chapter 1 is in preparation. —</p>
 </article>
 <p style="text-align:center"><a class="btn btn-gold" href="/en/ages/vol-000/">Visit Volume 1 — Before Earth</a> <a class="btn btn-ink" href="/adventure/">Play an adventure</a></p>
+<nav class="bottom-nav" aria-label="Chapter navigation"><span aria-disabled="true">← Previous chapter</span><a href="/en/ages/vol-000/">Contents</a><span aria-disabled="true">Next chapter →</span></nav>
+<p style="text-align:center;color:var(--muted)">You are reading the latest preview. Approved chapters will appear here in order.</p>
 </div></section></main>
 <script>
 (function(){
 var reader=document.getElementById('scrollReader');
 var paras=Array.prototype.slice.call(reader.querySelectorAll('p')).map(function(p){return p.outerHTML;});
-var mode=null; try{mode=localStorage.getItem('ce-read-mode');}catch(e){}
-var userChoseMode=!!mode;
-function deviceDefaultMode(){return window.innerWidth>=600?'book':'comic';}
-if(!mode)mode=deviceDefaultMode();
+/* V3.8: modes continuous/page/comic from shared preferences; Continuous is the default everywhere */
+var mode='continuous';
+try{var _p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(_p&&_p.reader&&['continuous','page','comic'].indexOf(_p.reader.mode)>=0)mode=_p.reader.mode;else{var _l=localStorage.getItem('ce-read-mode');if(_l==='book')mode='page';else if(_l==='comic')mode='comic';}}catch(e){}
+var userChoseMode=true;
+function deviceDefaultMode(){return 'continuous';}
+var anchorIdx=0;
+function currentAnchor(){
+  if(mode!=='continuous'){var flat=0;for(var i=0;i<pageIdx&&i<pages.length;i++)flat+=pages[i].length;return flat;}
+  var ps=reader.querySelectorAll('p');var y=window.scrollY+120;
+  for(var j=0;j<ps.length;j++){if(ps[j].getBoundingClientRect().top+window.scrollY>=y-40)return j;}
+  return ps.length-1;
+}
+function gotoAnchor(idx){
+  anchorIdx=Math.max(0,Math.min(paras.length-1,idx||0));
+  if(mode==='continuous'){var ps=reader.querySelectorAll('p');if(ps[anchorIdx])window.scrollTo(0,ps[anchorIdx].getBoundingClientRect().top+window.scrollY-90);}
+  else{paginate();var flat=0;pageIdx=0;for(var i=0;i<pages.length;i++){if(anchorIdx<flat+pages[i].length){pageIdx=i;break;}flat+=pages[i].length;}render();}
+}
+/* Bookmarks + reading position (separate from preferences; never erased by appearance resets) */
+var RKEY='carboevera.reading.v1';
+function loadReading(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){return {}}}
+function saveReading(){var all=loadReading();var h=document.documentElement;all[location.pathname]={chapterId:location.pathname,locale:document.documentElement.lang,anchor:currentAnchor(),ratio:h.scrollTop/((h.scrollHeight-h.clientHeight)||1),bookmarked:bookmarked,ts:Date.now()};try{localStorage.setItem(RKEY,JSON.stringify(all))}catch(e){}}
+var savedPos=loadReading()[location.pathname];
+var bookmarked=!!(savedPos&&savedPos.bookmarked);
+var bmBtn=document.getElementById('bookmarkBtn');
+function paintBookmark(){if(bmBtn){bmBtn.setAttribute('aria-pressed',String(bookmarked));bmBtn.textContent=bookmarked?'🔖 Bookmarked':'🔖 Bookmark';}}
+if(bmBtn)bmBtn.addEventListener('click',function(){bookmarked=!bookmarked;paintBookmark();saveReading();});
+paintBookmark();
+if(savedPos&&savedPos.anchor>0){var rb=document.getElementById('resumeBanner');if(rb){rb.hidden=false;document.getElementById('resumeText').textContent='Welcome back — continue where you left off?';
+document.getElementById('resumeBtn').addEventListener('click',function(){rb.hidden=true;gotoAnchor(savedPos.anchor);});
+document.getElementById('resumeDismiss').addEventListener('click',function(){rb.hidden=true;});}}
+var saveT;addEventListener('scroll',function(){clearTimeout(saveT);saveT=setTimeout(saveReading,400);},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveReading();});
+/* Focus overlay (independent of theme/mode; session-scoped) */
+var focusBtn=document.getElementById('focusBtn'),focusExit=document.getElementById('focusExit'),lastFocusEl=null;
+function setFocus(on){document.body.classList.toggle('focus-mode',on);if(focusBtn)focusBtn.setAttribute('aria-pressed',String(on));if(on){lastFocusEl=document.activeElement;if(focusExit)focusExit.focus();}else if(lastFocusEl)lastFocusEl.focus();}
+if(focusBtn)focusBtn.addEventListener('click',function(){setFocus(!document.body.classList.contains('focus-mode'));});
+if(focusExit)focusExit.addEventListener('click',function(){setFocus(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('focus-mode'))setFocus(false);});
+/* Settings panel */
+var sBtn=document.getElementById('settingsBtn'),sPanel=document.getElementById('settingsPanel');
+if(sBtn)sBtn.addEventListener('click',function(){var open=sPanel.hidden;sPanel.hidden=!open;sBtn.setAttribute('aria-expanded',String(open));});
+window.CE_reflow=function(){var a=currentAnchor();if(mode!=='continuous'){paginate();gotoAnchor(a);}else gotoAnchor(a);};
+window.CE_applyMode=function(m){if(m&&m!==mode)setMode(m,false);};
 var pages=[],pageIdx=0;
 function isSpread(){return window.innerWidth>=900 && (window.innerWidth/window.innerHeight)>=1.05;}
 function pageHeight(){return Math.max(320, Math.min(window.innerHeight*0.62, 760));}
 function paginate(){
   var meas=document.createElement('div');
   meas.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;';
-  var w = mode==='book' ? (isSpread()? Math.min(1020,window.innerWidth-32)/2-70 : Math.min(1020,window.innerWidth-32)-70) : Math.min(760,window.innerWidth-32)-70;
+  var w = mode==='page' ? (isSpread()? Math.min(1020,window.innerWidth-32)/2-70 : Math.min(1020,window.innerWidth-32)-70) : Math.min(760,window.innerWidth-32)-70;
   meas.style.width=Math.max(240,w)+'px';
-  meas.style.fontFamily='Georgia,serif'; meas.style.lineHeight='1.8';
-  var size=20; try{var pf=JSON.parse(localStorage.getItem('ce-prefs')||'{}'); if(pf.size)size=pf.size;}catch(e){}
+  var cs=getComputedStyle(document.documentElement);
+  meas.style.fontFamily=cs.getPropertyValue('--font-read')||'Georgia,serif';
+  meas.style.lineHeight=cs.getPropertyValue('--reader-lh')||'1.75';
+  var size=parseFloat(getComputedStyle(reader).fontSize)||20;
   meas.style.fontSize=size+'px';
   document.body.appendChild(meas);
   pages=[]; var cur=[],h=0,limit=pageHeight()-90;
@@ -99,14 +157,14 @@ function paginate(){
   document.body.removeChild(meas);
   if(pageIdx>=pages.length)pageIdx=pages.length-1; if(pageIdx<0)pageIdx=0;
 }
-function step(){return (mode==='book'&&isSpread())?2:1;}
+function step(){return (mode==='page'&&isSpread())?2:1;}
 function render(anim){
   var pagedWrap=document.getElementById('pagedWrap'),bookStage=document.getElementById('bookStage'),comicStage=document.getElementById('comicStage');
-  if(mode==='scroll'){reader.hidden=false;pagedWrap.hidden=true;return;}
+  if(mode==='continuous'){reader.hidden=false;pagedWrap.hidden=true;return;}
   reader.hidden=true;pagedWrap.hidden=false;
   paginate();
   var info=document.getElementById('pageInfo');
-  if(mode==='book'){
+  if(mode==='page'){
     bookStage.hidden=false;comicStage.hidden=true;
     var book=document.getElementById('bookEl');var spread=isSpread();
     book.className='book'+(spread?' spread':'')+(anim==='next'?' flip-next':anim==='prev'?' flip-prev':'');
@@ -130,14 +188,14 @@ document.getElementById('nextPage').addEventListener('click',function(){go(1);})
 document.getElementById('prevPage').addEventListener('click',function(){go(-1);});
 document.getElementById('tapNext').addEventListener('click',function(){go(1);});
 document.getElementById('tapPrev').addEventListener('click',function(){go(-1);});
-document.addEventListener('keydown',function(e){if(mode==='scroll')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+document.addEventListener('keydown',function(e){if(mode==='continuous')return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
 var tx=null;
 document.getElementById('pagedWrap').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
 document.getElementById('pagedWrap').addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)go(dx<0?1:-1);tx=null;},{passive:true});
-function setMode(m,save){mode=m;if(save){userChoseMode=true;try{localStorage.setItem('ce-read-mode',m);}catch(e){}}document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});pageIdx=0;render();}
+function setMode(m,save){var a=currentAnchor();mode=m;if(save&&window.CE_prefs)CE_prefs.setMode(m);document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});gotoAnchor(a);saveReading();}
 document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true);});});
-var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(!userChoseMode){var d=deviceDefaultMode();if(d!==mode){setMode(d,false);return;}}if(mode!=='scroll')render();},180);});
-document.addEventListener('click',function(e){if(e.target.closest('[data-size]')){setTimeout(function(){if(mode!=='scroll')render();},30);}});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var a=currentAnchor();if(mode!=='continuous')render();gotoAnchor(a);},180);});
+document.addEventListener('click',function(e){if(e.target.closest('[data-size]')){setTimeout(function(){if(mode!=='continuous')render();},30);}});
 setMode(mode,false);
 })();
 </script>
@@ -146,5 +204,6 @@ setMode(mode,false);
 <div><strong style="color:#fff;font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Free to read · All rights reserved.</div>
 <div><a href="/en/about/">About &amp; privacy</a> · <a href="/adventure/">Play &amp; Discover</a> · <a href="/en/feedback/">Reader feedback</a> · <a href="/en/dashboard/" rel="nofollow">Admin</a></div>
 </div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
 <script src="/reader.js" defer></script>
 </body></html>
