@@ -62,6 +62,7 @@
 document.getElementById('gameGrid').innerHTML=games.map(function(g){return '<a class="game-card" href="#board" data-game="'+g[0]+'"><div class="icon">'+g[1]+'</div><h3 style="font-family:var(--font-display);margin:.4em 0">'+g[2]+'</h3><p style="color:var(--muted);margin:0">'+g[3]+'</p></a>';}).join('');
 document.querySelectorAll('[data-game]').forEach(function(el){el.addEventListener('click',function(){document.getElementById('game').value=el.dataset.game;document.getElementById('start').click();});});})();
 </script>
+<script src="/adventure/chars-data.js"></script>
 <script>
 (function(){
 var CHARS=[
@@ -79,7 +80,7 @@ var CHARS=[
 ["helios","☀️","Helios","Father symbol — light of the young Sun"]];
 var saved='carbo-starlight'; try{saved=localStorage.getItem('ce-character')||saved;}catch(e){}
 var grid=document.getElementById('charGrid');
-grid.innerHTML=CHARS.map(function(c){return '<button class="char-card" data-char="'+c[0]+'" aria-pressed="'+String(c[0]===saved)+'"><span class="face">'+c[1]+'</span><b>'+c[2]+'</b><small>'+c[3]+'</small></button>';}).join('');
+grid.innerHTML=CHARS.map(function(c){return '<button class="char-card" data-char="'+c[0]+'" aria-pressed="'+String(c[0]===saved)+'"><img src="'+(window.CE_CHARS[c[0]]||'')+'" alt="'+c[2]+'" width="96" height="96" loading="lazy"><b>'+c[2]+'</b><small>'+c[3]+'</small></button>';}).join('');
 function announce(id){var c=CHARS.filter(function(x){return x[0]===id})[0];document.getElementById('charStatus').textContent='You are playing as '+c[2]+' '+c[1]+' — '+c[3]+'.';}
 grid.querySelectorAll('[data-char]').forEach(function(el){el.addEventListener('click',function(){grid.querySelectorAll('[data-char]').forEach(function(x){x.setAttribute('aria-pressed','false')});el.setAttribute('aria-pressed','true');try{localStorage.setItem('ce-character',el.dataset.char)}catch(e){}announce(el.dataset.char);});});
 announce(saved);
