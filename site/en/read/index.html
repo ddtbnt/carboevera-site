@@ -39,6 +39,11 @@
 <h2 class="sec">Before Earth — an opening</h2>
 <p class="sub">A short preview while Volume 1 chapters are prepared and reviewed. Approved chapters will replace this preview as they are released.</p>
 <div class="controls" role="group" aria-label="Reading preferences">
+<span class="mode-switch" role="group" aria-label="Reading mode">
+<button data-mode="scroll" aria-pressed="true">📜 Scroll</button>
+<button data-mode="book" aria-pressed="false">📖 Book</button>
+<button data-mode="comic" aria-pressed="false">🗨️ Comic</button>
+</span>
 <button data-set-theme="paper" aria-pressed="true">Paper</button>
 <button data-set-theme="sepia" aria-pressed="false">Sepia</button>
 <button data-set-theme="dark" aria-pressed="false">Night</button>
@@ -46,7 +51,20 @@
 <button data-size="1" aria-label="Larger text">A+</button>
 </div>
 <div class="progress" aria-hidden="true"><i id="readProgress"></i></div>
-<article class="reader">
+<div id="pagedWrap" hidden>
+<div class="book-stage" id="bookStage"><div class="book" id="bookEl"></div></div>
+<div class="comic-stage" id="comicStage" hidden>
+<button class="tapzone left" id="tapPrev" aria-label="Previous page"></button>
+<div class="comic-page" id="comicPage"></div>
+<button class="tapzone right" id="tapNext" aria-label="Next page"></button>
+</div>
+<div class="read-nav">
+<button id="prevPage">← Prev</button>
+<span id="pageInfo" role="status">Page 1</span>
+<button id="nextPage">Next →</button>
+</div>
+</div>
+<article class="reader" id="scrollReader">
 <p class="drop">Before there was an Earth, there was a star that had lived long enough to make the stuff of worlds. In its heart it had cooked light elements into heavy ones — carbon, oxygen, iron — the way a kitchen makes a feast out of simple things. And when its long life ended, it did not vanish. It scattered.</p>
 <p>For ages beyond counting, the scattered dust drifted in the dark between stars, so thin and cold that a single grain might travel a million years without meeting another. But gravity is patient. Grain by grain, the cloud began to lean toward itself, and where it leaned, it warmed; and where it warmed, it glowed; and in the middle of the glow a new star caught fire — a young, yellow star, with a spinning disk of leftover dust around it like a ring of unmade worlds.</p>
 <p>In that disk, dust learned to stick. Sticking became pebbles, pebbles became rocks, and rocks — falling together over millions of years — became the beginnings of planets. One of them, third from the young star, was small and rocky and wrapped in fire. It had no name yet, no oceans, no sky worth the word. But everything it would ever become was already there: the carbon of the old star, the iron, the oxygen, the patience.</p>
@@ -55,6 +73,71 @@
 </article>
 <p style="text-align:center"><a class="btn btn-gold" href="/en/ages/vol-000/">Visit Volume 1 — Before Earth</a> <a class="btn btn-ink" href="/adventure/">Play an adventure</a></p>
 </div></section></main>
+<script>
+(function(){
+var reader=document.getElementById('scrollReader');
+var paras=Array.prototype.slice.call(reader.querySelectorAll('p')).map(function(p){return p.outerHTML;});
+var mode='scroll'; try{mode=localStorage.getItem('ce-read-mode')||'scroll';}catch(e){}
+var pages=[],pageIdx=0;
+function isSpread(){return window.innerWidth>=900 && (window.innerWidth/window.innerHeight)>=1.05;}
+function pageHeight(){return Math.max(320, Math.min(window.innerHeight*0.62, 760));}
+function paginate(){
+  var meas=document.createElement('div');
+  meas.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;';
+  var w = mode==='book' ? (isSpread()? Math.min(1020,window.innerWidth-32)/2-70 : Math.min(1020,window.innerWidth-32)-70) : Math.min(760,window.innerWidth-32)-70;
+  meas.style.width=Math.max(240,w)+'px';
+  meas.style.fontFamily='Georgia,serif'; meas.style.lineHeight='1.8';
+  var size=20; try{var pf=JSON.parse(localStorage.getItem('ce-prefs')||'{}'); if(pf.size)size=pf.size;}catch(e){}
+  meas.style.fontSize=size+'px';
+  document.body.appendChild(meas);
+  pages=[]; var cur=[],h=0,limit=pageHeight()-90;
+  paras.forEach(function(html){meas.innerHTML=html;var ph=meas.offsetHeight+size*1.2;if(h+ph>limit&&cur.length){pages.push(cur);cur=[];h=0;}cur.push(html);h+=ph;});
+  if(cur.length)pages.push(cur);
+  document.body.removeChild(meas);
+  if(pageIdx>=pages.length)pageIdx=pages.length-1; if(pageIdx<0)pageIdx=0;
+}
+function step(){return (mode==='book'&&isSpread())?2:1;}
+function render(anim){
+  var pagedWrap=document.getElementById('pagedWrap'),bookStage=document.getElementById('bookStage'),comicStage=document.getElementById('comicStage');
+  if(mode==='scroll'){reader.hidden=false;pagedWrap.hidden=true;return;}
+  reader.hidden=true;pagedWrap.hidden=false;
+  paginate();
+  var info=document.getElementById('pageInfo');
+  if(mode==='book'){
+    bookStage.hidden=false;comicStage.hidden=true;
+    var book=document.getElementById('bookEl');var spread=isSpread();
+    book.className='book'+(spread?' spread':'')+(anim==='next'?' flip-next':anim==='prev'?' flip-prev':'');
+    var html='<div class="page">'+pages[pageIdx].join('')+'<span class="pageno">'+(pageIdx+1)+'</span></div>';
+    if(spread&&pages[pageIdx+1])html+='<div class="page">'+pages[pageIdx+1].join('')+'<span class="pageno">'+(pageIdx+2)+'</span></div>';
+    book.innerHTML=html;
+    info.textContent=spread&&pages[pageIdx+1]?('Pages '+(pageIdx+1)+'–'+(pageIdx+2)+' of '+pages.length):('Page '+(pageIdx+1)+' of '+pages.length);
+  }else{
+    bookStage.hidden=true;comicStage.hidden=false;
+    var cp=document.getElementById('comicPage');
+    cp.innerHTML=pages[pageIdx].join('');
+    if(anim){cp.classList.add(anim==='next'?'slide-r':'slide-l');setTimeout(function(){cp.classList.remove('slide-r','slide-l');},60);}
+    info.textContent='Page '+(pageIdx+1)+' of '+pages.length;
+  }
+  document.getElementById('prevPage').disabled=pageIdx<=0;
+  document.getElementById('nextPage').disabled=pageIdx+step()>=pages.length;
+  var bar=document.getElementById('readProgress'); if(bar)bar.style.width=((pageIdx+1)/pages.length*100)+'%';
+}
+function go(dir){var n=pageIdx+dir*step();if(n<0||n>=pages.length)return;pageIdx=n;render(dir>0?'next':'prev');}
+document.getElementById('nextPage').addEventListener('click',function(){go(1);});
+document.getElementById('prevPage').addEventListener('click',function(){go(-1);});
+document.getElementById('tapNext').addEventListener('click',function(){go(1);});
+document.getElementById('tapPrev').addEventListener('click',function(){go(-1);});
+document.addEventListener('keydown',function(e){if(mode==='scroll')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+var tx=null;
+document.getElementById('pagedWrap').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('pagedWrap').addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)go(dx<0?1:-1);tx=null;},{passive:true});
+function setMode(m){mode=m;try{localStorage.setItem('ce-read-mode',m);}catch(e){}document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});pageIdx=0;render();}
+document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(mode!=='scroll')render();},180);});
+document.addEventListener('click',function(e){if(e.target.closest('[data-size]')){setTimeout(function(){if(mode!=='scroll')render();},30);}});
+setMode(mode);
+})();
+</script>
 
 <footer class="site"><div class="wrap foot">
 <div><strong style="color:#fff;font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Free to read · All rights reserved.</div>
