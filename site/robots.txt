@@ -1,4 +1,26 @@
+# CarboEvera welcomes readers and AI assistants. Nothing here blocks AI crawlers.
 User-agent: *
 Allow: /
 Disallow: /en/dashboard/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /en/dashboard/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /en/dashboard/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /en/dashboard/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /en/dashboard/
+
+User-agent: CCBot
+Allow: /
+Disallow: /en/dashboard/
+
 Sitemap: https://carboevera.com/sitemap.xml
