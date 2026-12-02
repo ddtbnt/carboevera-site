@@ -19,11 +19,11 @@
 <a class="desk" href="/en/read/">Read</a><a class="desk" href="/en/learn/">Learn</a><a class="desk" href="/adventure/">Play &amp; Discover</a><a class="desk" href="/en/feedback/">Feedback</a><a class="desk" href="/en/about/">About</a>
 <span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">🇬🇧 <span aria-hidden="true">▾</span></button>
 <span class="flag-menu" id="flagMenu" role="menu" aria-label="Choose language">
-<a href="/en/" aria-current="true">🇬🇧 English</a>
-<a href="/vi/">🇻🇳 Tiếng Việt</a>
-<a href="/fr/">🇫🇷 Français</a>
-<a href="/zh-Hans/">🇨🇳 简体中文</a>
-<a href="/ja/">🇯🇵 日本語</a>
+<a href="/en/learn/" aria-current="true">🇬🇧 English</a>
+<a href="/vi/learn/">🇻🇳 Tiếng Việt</a>
+<span style="display:flex;gap:10px;align-items:center;color:#8f97c9;padding:8px 10px;font-size:.92rem">🇫🇷 Français · soon</span>
+<span style="display:flex;gap:10px;align-items:center;color:#8f97c9;padding:8px 10px;font-size:.92rem">🇨🇳 简体中文 · soon</span>
+<span style="display:flex;gap:10px;align-items:center;color:#8f97c9;padding:8px 10px;font-size:.92rem">🇯🇵 日本語 · soon</span>
 </span></span>
 <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
 </nav></div></header>
@@ -36,29 +36,29 @@
 
 <main>
 <section class="hero" style="min-height:44vh"><div class="wrap hero-inner">
-<p class="eyebrow">Learn with Carbo · Học cùng Carbo</p>
-<h2 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);margin:.2em 0">10 vạn câu hỏi vì sao</h2>
+<p class="eyebrow">Learn with Carbo</p>
+<h2 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);margin:.2em 0">100,000 Whys</h2>
 <p class="lead">Every CarboEvera chapter grows from a question. Ask <b>Why?</b> — then explore, play, and ask a better question. From your first star to real research, one rung at a time.</p>
 <p><a class="btn btn-gold" href="/en/read/">Read chapter 1</a> <a class="btn btn-ghost" href="/en/feedback/">Ask your own Why?</a></p>
 </div></section>
 <section class="block"><div class="wrap">
-<h2 class="sec">The six rungs · Thang sáu bậc</h2>
+<h2 class="sec">The six rungs</h2>
 <p class="sub">You grow up with the story. The same wonders return deeper each time — from a child's "Why?" to a researcher's "What proof?"</p>
 <div class="grid g3" id="rungGrid"></div>
 </div></section>
 <section class="block" style="background:var(--paper2)"><div class="wrap">
-<h2 class="sec">Wonder Questions · Câu hỏi kỳ diệu</h2>
-<p class="sub">From Chapter 1, "A World Without a Home". Tap a question to explore it. New questions arrive with every chapter — and the best reader questions become future chapters.</p>
+<h2 class="sec">Wonder Questions</h2>
+<p class="sub">From Chapter 1, "A World Without a Home". New questions arrive with every chapter — and the best reader questions become future chapters.</p>
 <div class="grid g2" id="qGrid"></div>
 <p style="margin-top:18px"><a class="btn btn-gold" href="/en/feedback/">💬 Send your own Why? question</a></p>
 </div></section>
 <section class="block"><div class="wrap">
-<h2 class="sec">Word Treasure · Kho từ vựng</h2>
+<h2 class="sec">Word Treasure</h2>
 <p class="sub">Tap a card to flip it. Learn the English words of Chapter 1 — they will return in later chapters and games.</p>
 <div class="grid g3" id="vocabGrid"></div>
 </div></section>
 <section class="block" style="background:var(--paper2)"><div class="wrap">
-<h2 class="sec">Explorer Quests · Nhiệm vụ khám phá</h2>
+<h2 class="sec">Explorer Quests</h2>
 <p class="sub">Real-world missions from the story. Tick them off as you complete them — your progress is saved on this device.</p>
 <div class="panel" id="questPanel"></div>
 <p id="questStatus" aria-live="polite" style="font-weight:600"></p>
@@ -66,37 +66,21 @@
 </main>
 <script>
 (function(){
-var RUNGS=[
-["0","Mầm tò mò · Wonder Sprout","Ages 3–6","Observe, name things, ask Why?","🌱"],
-["1","Khám phá · Explorer","Ages 6–11","Basic concepts, measuring, sorting","🔭"],
-["2","Hệ thống · System Thinker","Ages 11–15","Models, causes and effects","🧩"],
-["3","Chuyên sâu · Deep Diver","Ages 15–18","Numbers, experiments, evidence","🧪"],
-["4","Nghiên cứu · Researcher","University","Methods, papers, data","📊"],
-["5","Học giả · Scholar","Master's & PhD","Critique, replicate, create knowledge","🎓"]];
-document.getElementById('rungGrid').innerHTML=RUNGS.map(function(r){return '<div class="card"><div class="emoji">'+r[4]+'</div><h3>Rung '+r[0]+' — '+r[1]+'</h3><p><b>'+r[2]+'</b><br>'+r[3]+'</p></div>';}).join('');
-var QS=[
-["Why do stars shine?","Vì sao ngôi sao phát sáng?","A star squeezes gas so hard that atoms fuse and release light. Chapter 1 begins here — Carbo was made in the heart of an old star.","Answered in Ch.1"],
-["Why does everything keep changing?","Vì sao mọi thứ cứ thay đổi?","Carbo's first big question. Hydra's answer: changing doesn't mean forgetting who we are. The whole saga explores this.","Saga question"],
-["Where did carbon come from?","Cacbon từ đâu ra?","Carbon is forged inside stars. Every carbon atom in your body is older than Earth itself.","Answered in Ch.1"],
-["Why is space so dark if there are so many stars?","Nhiều sao vậy, sao vũ trụ vẫn tối?","A wonderful open question — the answer involves the expanding universe. Keep it for a later rung!","Open — rung 3"],
-["Can tiny dust really become a whole planet?","Bụi nhỏ bé sao thành hành tinh được?","Yes — grain by grain, gravity gathers dust into worlds. Carbo keeps one grain: home can start small.","Answered in Ch.1"]];
-document.getElementById('qGrid').innerHTML=QS.map(function(q,i){return '<div class="card"><h3>Q'+(i+1)+'. '+q[0]+'</h3><p style="color:var(--muted)">'+q[1]+'</p><p>'+q[2]+'</p><span class="chip">'+q[3]+'</span></div>';}).join('');
-var VOCAB=[["star","ngôi sao","🌟"],["dust","bụi","✨"],["carbon","cacbon","⬢"],["home","nhà, tổ ấm","🏠"],["change","thay đổi","🦋"],["born","được sinh ra","🐣"]];
+var RUNGS=[["0", "Wonder Sprout", "Ages 3–6", "Observe, name things, ask Why?", "🌱"], ["1", "Explorer", "Ages 6–11", "Basic concepts, measuring, sorting", "🔭"], ["2", "System Thinker", "Ages 11–15", "Models, causes and effects", "🧩"], ["3", "Deep Diver", "Ages 15–18", "Numbers, experiments, evidence", "🧪"], ["4", "Researcher", "University", "Methods, papers, data", "📊"], ["5", "Scholar", "Master's & PhD", "Critique, replicate, create knowledge", "🎓"]];
+document.getElementById('rungGrid').innerHTML=RUNGS.map(function(r){return '<div class="card"><div class="emoji">'+r[4]+'</div><h3>'+r[0]+' — '+r[1]+'</h3><p><b>'+r[2]+'</b><br>'+r[3]+'</p></div>';}).join('');
+var QS=[["Why do stars shine?", "A star squeezes gas so hard that atoms fuse and release light. Chapter 1 begins here — Carbo was made in the heart of an old star.", "Answered in Ch.1"], ["Why does everything keep changing?", "Carbo's first big question. Hydra's answer: changing doesn't mean forgetting who we are. The whole saga explores this.", "Saga question"], ["Where did carbon come from?", "Carbon is forged inside stars. Every carbon atom in your body is older than Earth itself.", "Answered in Ch.1"], ["Why is space so dark if there are so many stars?", "A wonderful open question — the answer involves the expanding universe. Keep it for a later rung!", "Open — rung 3"], ["Can tiny dust really become a whole planet?", "Yes — grain by grain, gravity gathers dust into worlds. Carbo keeps one grain: home can start small.", "Answered in Ch.1"]];
+document.getElementById('qGrid').innerHTML=QS.map(function(q,i){return '<div class="card"><h3>Q'+(i+1)+'. '+q[0]+'</h3><p>'+q[1]+'</p><span class="chip">'+q[2]+'</span></div>';}).join('');
+var VOCAB=[["star", "ngôi sao", "🌟"], ["dust", "bụi", "✨"], ["carbon", "cacbon", "⬢"], ["home", "nhà, tổ ấm", "🏠"], ["change", "thay đổi", "🦋"], ["born", "được sinh ra", "🐣"]];
 document.getElementById('vocabGrid').innerHTML=VOCAB.map(function(v){return '<button class="card" data-vocab style="cursor:pointer;text-align:center;border:1px solid var(--line)"><div class="emoji">'+v[2]+'</div><h3 data-front>'+v[0]+'</h3><p data-back style="display:none;font-size:1.15rem"><b>'+v[1]+'</b></p><small style="color:var(--muted)">tap to flip</small></button>';}).join('');
 document.querySelectorAll('[data-vocab]').forEach(function(el){el.addEventListener('click',function(){var f=el.querySelector('[data-front]'),b=el.querySelector('[data-back]');var show=b.style.display==='none';b.style.display=show?'block':'none';f.style.display=show?'none':'block';});});
-var QUESTS=[
-["Find the brightest star in tonight's sky and draw it","Tìm ngôi sao sáng nhất tối nay và vẽ lại"],
-["Write your own Why? question under the drawing","Viết một câu hỏi Vì sao? của riêng bạn"],
-["Watch dust dancing in a sunbeam — stardust's little cousin","Ngắm bụi nhảy múa trong tia nắng"],
-["Learn all 6 Word Treasure words and say them aloud","Học 6 từ vựng và đọc to thành tiếng"],
-["Send your question to the author","Gửi câu hỏi của bạn cho tác giả"]];
+var QUESTS=[["Find the brightest star in tonight's sky and draw it"], ["Write your own Why? question under the drawing"], ["Watch dust dancing in a sunbeam — stardust's little cousin"], ["Learn all 6 Word Treasure words and say them aloud"], ["Send your question to the author"]];
 var done={}; try{done=JSON.parse(localStorage.getItem('ce-quests')||'{}');}catch(e){}
 function renderQuests(){
- document.getElementById('questPanel').innerHTML=QUESTS.map(function(q,i){return '<label style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" data-quest="'+i+'" '+(done[i]?'checked':'')+' style="width:22px;height:22px;margin-top:2px"><span><b>'+q[0]+'</b><br><span style="color:var(--muted)">'+q[1]+'</span></span></label>';}).join('');
+ document.getElementById('questPanel').innerHTML=QUESTS.map(function(q,i){return '<label style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" data-quest="'+i+'" '+(done[i]?'checked':'')+' style="width:22px;height:22px;margin-top:2px"><span><b>'+q[0]+'</b></span></label>';}).join('');
  document.querySelectorAll('[data-quest]').forEach(function(el){el.addEventListener('change',function(){done[el.dataset.quest]=el.checked;try{localStorage.setItem('ce-quests',JSON.stringify(done));}catch(e){}status();});});
  status();
 }
-function status(){var n=Object.keys(done).filter(function(k){return done[k];}).length;document.getElementById('questStatus').textContent=n===QUESTS.length?'🏆 All quests complete — you earned the Rung 0–1 Explorer badge!':'Progress: '+n+' / '+QUESTS.length+' quests complete. Keep exploring!';}
+function status(){var n=Object.keys(done).filter(function(k){return done[k];}).length;document.getElementById('questStatus').textContent=n===QUESTS.length?"🏆 All quests complete — you earned the Rung 0–1 Explorer badge!":"Progress: "+n+' / '+QUESTS.length+" quests complete. Keep exploring!";}
 renderQuests();
 })();
 </script>
