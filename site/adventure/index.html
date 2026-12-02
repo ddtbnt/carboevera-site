@@ -37,7 +37,34 @@
 <main><section class="block"><div class="wrap">
 <p class="eyebrow" style="color:var(--gold2)">Play &amp; Discover</p>
 <h2 class="sec">Six little adventures through deep time</h2>
-<p class="sub">Play at your own pace. Every finished adventure earns a Discovery Card with a real piece of Earth science. Progress is saved on this device.</p>
+<p class="sub">An exploration universe that grows with the story: meet the characters, journey through 4.54 billion years, explore the elements and the stars — and play expedition games along the way. New expeditions unlock with every saga. Progress is saved on this device.</p>
+
+<h3 style="font-family:var(--font-display)">🗺️ Choose your exploration path</h3>
+<div class="grid g3" style="margin-bottom:8px">
+<div class="card"><div class="emoji">🧑‍🚀</div><h3>Character Exploration</h3><p>Meet Carbo and his companions, collect their era forms, and learn the real science each character carries.</p><p><a href="#codex">Open the Character Codex ↓</a></p></div>
+<div class="card"><div class="emoji">🌌</div><h3>Universe Exploration</h3><p>Travel 4.54 billion years from the first stars to humanity's future, and visit the elements that built everything.</p><p><a href="#timeline">Start the Time Journey ↓</a></p></div>
+<div class="card"><div class="emoji">🎮</div><h3>Expedition Games</h3><p>Playable missions inside the story world. The first expeditions are open now; every new saga unlocks more.</p><p><a href="#games">Play the first expeditions ↓</a></p></div>
+</div>
+
+<h3 id="codex" style="font-family:var(--font-display);margin-top:26px">🧑‍🚀 Character Codex — khám phá nhân vật</h3>
+<p class="sub">Tap a character to open their codex page: who they are, the real science they carry, and a Wonder Question to explore.</p>
+<div class="grid g3" id="codexGrid"></div>
+<div class="panel" id="codexDetail" hidden></div>
+
+<h3 id="timeline" style="font-family:var(--font-display);margin-top:26px">🌌 Time Journey — hành trình 4,54 tỷ năm</h3>
+<p class="sub">Slide through Earth's ages. Each stop is a volume of the story — and a real chapter of our planet's history.</p>
+<div class="panel">
+<input type="range" id="timeSlider" min="0" max="9" step="1" value="0" style="width:100%" aria-label="Journey through Earth's ages">
+<div id="timeDetail" aria-live="polite"></div>
+</div>
+
+<h3 id="elements" style="font-family:var(--font-display);margin-top:26px">⚛️ Element Explorer — khám phá nguyên tố</h3>
+<p class="sub">Carbo and his friends <i>are</i> elements. Tap one to discover where it was born and why life needs it.</p>
+<div class="grid g3" id="elementGrid"></div>
+<div class="panel" id="elementDetail" hidden></div>
+
+<h3 id="games" style="font-family:var(--font-display);margin-top:26px">🎮 Expedition Games — các chuyến thám hiểm đầu tiên</h3>
+<p class="sub">The first playable expeditions of the CarboEvera universe. Every finished expedition earns a Discovery Card — and new expeditions unlock with every saga.</p>
 <h3 style="font-family:var(--font-display)">Choose your character</h3>
 <p class="sub">Carbo changes form with every age of Earth. Pick a Carbo form, or play as one of his companions — your character joins every adventure.</p>
 <div class="controls" role="group" aria-label="Art style" style="margin:0 0 14px;max-width:none">
@@ -101,6 +128,45 @@ document.querySelectorAll('[data-art]').forEach(function(b){b.addEventListener('
 renderChars();
 function announce(id){var c=CHARS.filter(function(x){return x[0]===id})[0];document.getElementById('charStatus').textContent='You are playing as '+c[2]+' '+c[1]+' — '+c[3]+'.';}
 announce(saved);
+
+// Exploration: Character Codex
+var CODEX=[
+['carbo-starlight','Carbo','Carbon · C','Born in the heart of an ancient star, Carbo searches for a home across 4.54 billion years. Curious, resilient, stubborn — he changes form with every age of Earth.','Carbon is forged inside stars and can bond into more compounds than any other element — the backbone of all known life.','Why can carbon build so many different things?'],
+['hydra','Hydra','Water · H₂O','Carbo's mother and protector. She carries an old sorrow she never names, and teaches Carbo that changing does not mean forgetting who we are.','Water covers most of Earth and every living cell needs it. Earth's water likely arrived with asteroids and comets.','Where did Earth's water come from?'],
+['oxy','Oxy','Oxygen · O','Independent and bright, Oxy becomes Carbo's closest friend. Her arrival changes the whole world — just as oxygen once did.','Photosynthesis by ancient microbes filled the air with oxygen about 2.4 billion years ago, making complex life possible.','Why did oxygen change everything?'],
+['nitro','Nitro','Nitrogen · N','Rival and ally, quick and proud. Nitro challenges Carbo to grow — and nitrogen challenges life to build proteins and DNA.','Nitrogen makes up 78% of Earth's air and is essential for proteins, yet most life cannot use it directly from the air.','If air is full of nitrogen, why do plants hunger for it?'],
+['helios','Helios','The Sun · star','The golden father-symbol, a legend from before Carbo's birth. His light is the energy every Earth story runs on.','The Sun fuses hydrogen into helium, turning mass into light — the same star-fire that forged carbon long before.','Why does the Sun shine?']];
+var cg=document.getElementById('codexGrid');
+cg.innerHTML=CODEX.map(function(c,i){return '<button class="card" data-codex="'+i+'" style="cursor:pointer;text-align:center;border:1px solid var(--line)"><img src="'+((window.CE_CHARS&&window.CE_CHARS[c[0]])||'')+'" alt="'+c[1]+'" width="110" height="110" loading="lazy"><h3>'+c[1]+'</h3><p>'+c[2]+'</p></button>';}).join('');
+cg.querySelectorAll('[data-codex]').forEach(function(el){el.addEventListener('click',function(){var c=CODEX[+el.dataset.codex];var d=document.getElementById('codexDetail');d.hidden=false;d.innerHTML='<h3 style="font-family:var(--font-display);margin-top:0">'+c[1]+' — '+c[2]+'</h3><p>'+c[3]+'</p><p><b>Real science:</b> '+c[4]+'</p><p><b>Wonder Question:</b> '+c[5]+'</p><p><a href="/en/learn/">Explore more questions in Learn →</a></p>';d.scrollIntoView({behavior:'smooth',block:'nearest'});});});
+
+// Exploration: Time Journey
+var ERAS=[
+['Before Earth','13.8 – 4.6 billion years ago','Stars are born and die. Inside an old star, carbon is forged — Carbo's story begins before Earth exists.'],
+['Hadean','4.54 – 4.0 billion years ago','A molten young Earth cools. Oceans arrive. Carbo and Hydra search for a home in a forming solar system.'],
+['Archean','4.0 – 2.5 billion years ago','The first life stirs in warm shallow seas. Tiny cells learn to copy themselves.'],
+['Proterozoic','2.5 billion – 541 million years ago','Oxygen fills the air. Cells join together. Earth freezes — and thaws.'],
+['Paleozoic','541 – 252 million years ago','Shells, eyes, forests, and the first feet on shore. Life explodes into shapes.'],
+['Mesozoic','252 – 66 million years ago','Giants rule, wings take flight — until a rock from the sky changes everything.'],
+['Paleogene','66 – 23 million years ago','Small warm mammals rise. Forests return. The first primates open their eyes.'],
+['Neogene','23 – 2.6 million years ago','Grass spreads, ancestors stand up, curiosity grows a bigger brain.'],
+['Quaternary','2.6 million years ago – today','Fire, ice, language, storytellers. Humanity learns to ask Why?'],
+['Humanity & Beyond','Today – tomorrow','A connected world, guardians of a planet, and the next journey: the stars.']];
+var ts=document.getElementById('timeSlider');
+function showEra(){var e=ERAS[+ts.value];document.getElementById('timeDetail').innerHTML='<h3 style="font-family:var(--font-display);margin:.4em 0">'+(+ts.value+1)+'. '+e[0]+'</h3><p><b>'+e[1]+'</b></p><p>'+e[2]+'</p><p><a href="/en/ages/vol-00'+ts.value+'/">Read this age →</a></p>';}
+ts.addEventListener('input',showEra);showEra();
+
+// Exploration: Element Explorer
+var ELS=[
+['C','Carbon','⬢','Forged in stars','Backbone of all known life; bonds into millions of compounds. Carbo himself.'],
+['H','Hydrogen','💧','Born in the Big Bang','The lightest and most abundant element; two hydrogens plus oxygen make water — Hydra's gift.'],
+['O','Oxygen','🫧','Made by stars, freed by life','Fills our air thanks to photosynthesis; every breath is ancient sunlight. Oxy's power.'],
+['N','Nitrogen','🌿','Forged in stars','78% of the air, essential for proteins and DNA, yet hard for life to capture. Nitro's challenge.'],
+['Fe','Iron','🧲','Forged in dying stars','Earth's core is iron; its magnetic field shields life. Your blood carries iron from a star.'],
+['Si','Silicon','💎','Forged in stars','Sand, stone and computer chips — the element of Earth's crust and our digital age.']];
+var eg=document.getElementById('elementGrid');
+eg.innerHTML=ELS.map(function(e,i){return '<button class="card" data-el="'+i+'" style="cursor:pointer;text-align:center;border:1px solid var(--line)"><div class="emoji">'+e[2]+'</div><h3>'+e[0]+' — '+e[1]+'</h3><p>'+e[3]+'</p></button>';}).join('');
+eg.querySelectorAll('[data-el]').forEach(function(el){el.addEventListener('click',function(){var e=ELS[+el.dataset.el];var d=document.getElementById('elementDetail');d.hidden=false;d.innerHTML='<h3 style="font-family:var(--font-display);margin-top:0">'+e[0]+' — '+e[1]+'</h3><p><b>Born:</b> '+e[3]+'</p><p>'+e[4]+'</p>';d.scrollIntoView({behavior:'smooth',block:'nearest'});});});
 })();
 </script>
 
