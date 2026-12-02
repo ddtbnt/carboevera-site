@@ -106,6 +106,7 @@
   function toggle(el,btn){if(!el)return;var open=el.classList.toggle('open');if(btn)btn.setAttribute('aria-expanded',String(open));}
   var megaBtn=document.getElementById('megaBtn'),mega=document.getElementById('megaMenu');
   if(megaBtn)megaBtn.addEventListener('click',function(e){e.stopPropagation();toggle(mega,megaBtn);});
+  var megaClose=document.getElementById('megaClose'); if(megaClose)megaClose.addEventListener('click',function(){mega.classList.remove('open');if(megaBtn){megaBtn.setAttribute('aria-expanded','false');megaBtn.focus();}});
   var flagBtn=document.getElementById('flagBtn'),flagMenu=document.getElementById('flagMenu');
   if(flagBtn)flagBtn.addEventListener('click',function(e){e.stopPropagation();toggle(flagMenu,flagBtn);});
   document.addEventListener('click',function(e){if(mega&&!mega.contains(e.target)){mega.classList.remove('open');if(megaBtn)megaBtn.setAttribute('aria-expanded','false');}if(flagMenu&&!flagMenu.contains(e.target)){flagMenu.classList.remove('open');if(flagBtn)flagBtn.setAttribute('aria-expanded','false');}});
