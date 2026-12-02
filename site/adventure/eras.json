@@ -1,0 +1,72 @@
+{
+  "VOL-000": {
+    "title": "Before Earth",
+    "accent": "#6546A5",
+    "deep": "#181A40",
+    "paper": "#F3EFFF",
+    "display_number": 1
+  },
+  "VOL-001": {
+    "title": "Hadean",
+    "accent": "#A83E30",
+    "deep": "#4A1B22",
+    "paper": "#FFF4EF",
+    "display_number": 2
+  },
+  "VOL-002": {
+    "title": "Archean",
+    "accent": "#176C86",
+    "deep": "#12495C",
+    "paper": "#EAF7FA",
+    "display_number": 3
+  },
+  "VOL-003": {
+    "title": "Proterozoic",
+    "accent": "#41698F",
+    "deep": "#294B6B",
+    "paper": "#F0F7FC",
+    "display_number": 4
+  },
+  "VOL-004": {
+    "title": "Paleozoic",
+    "accent": "#365C45",
+    "deep": "#294635",
+    "paper": "#F0F7EE",
+    "display_number": 5
+  },
+  "VOL-005": {
+    "title": "Mesozoic",
+    "accent": "#8A6030",
+    "deep": "#64452D",
+    "paper": "#FCF5E9",
+    "display_number": 6
+  },
+  "VOL-006": {
+    "title": "Paleogene",
+    "accent": "#A85B36",
+    "deep": "#663820",
+    "paper": "#FFF4EB",
+    "display_number": 7
+  },
+  "VOL-007": {
+    "title": "Neogene",
+    "accent": "#77623D",
+    "deep": "#55492E",
+    "paper": "#FAF7EB",
+    "display_number": 8
+  },
+  "VOL-008": {
+    "title": "Quaternary",
+    "accent": "#326891",
+    "deep": "#274B68",
+    "paper": "#F0F8FF",
+    "display_number": 9
+  },
+  "VOL-009": {
+    "title": "Humanity & Beyond",
+    "accent": "#485CC0",
+    "deep": "#23396C",
+    "paper": "#F0F1FF",
+    "display_number": 10
+  }
+}
