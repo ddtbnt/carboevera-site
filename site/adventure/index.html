@@ -59,12 +59,12 @@
 </div>
 
 <h3 id="elements" style="font-family:var(--font-display);margin-top:26px">⚛️ Element Explorer — khám phá nguyên tố</h3>
-<p class="sub">Carbo and his friends <i>are</i> elements. Tap one to discover where it was born and why life needs it.</p>
+<p class="sub">Carbo and his friends <i>are</i> elements. Finish any expedition and a random element from the periodic table reveals its discovery story — collect all 24. <b id="elementCount"></b></p>
 <div class="grid g3" id="elementGrid"></div>
 <div class="panel" id="elementDetail" hidden></div>
 
 <h3 id="games" style="font-family:var(--font-display);margin-top:26px">🎮 Expedition Games — các chuyến thám hiểm đầu tiên</h3>
-<p class="sub">The first playable expeditions of the CarboEvera universe. Every finished expedition earns a Discovery Card — and new expeditions unlock with every saga.</p>
+<p class="sub">The first playable expeditions of the CarboEvera universe. Every finished expedition earns a Discovery Card <b>and unlocks a random element discovery story</b> from the periodic table — collect all 24. New expeditions unlock with every saga.</p>
 <h3 style="font-family:var(--font-display)">Choose your character</h3>
 <p class="sub">Carbo changes form with every age of Earth. Pick a Carbo form, or play as one of his companions — your character joins every adventure.</p>
 <div class="controls" role="group" aria-label="Art style" style="margin:0 0 14px;max-width:none">
@@ -88,7 +88,7 @@
 <div class="hud"><span id="score">Score: 0</span><span id="timer">Time: 0s</span><span id="level" role="status"></span></div>
 <section id="board" aria-label="Game area"><p>Choose an adventure above, then press Start.</p></section>
 <p id="status" role="status" aria-live="polite" style="font-weight:600"></p>
-<aside id="discovery" class="notice" hidden><h3 style="margin:.2em 0;font-family:var(--font-display)">Discovery Card</h3><p id="cardText"></p><p><small>Fiction &amp; simplified learning — real science, gently told.</small></p></aside>
+<aside id="discovery" class="notice" hidden><h3 style="margin:.2em 0;font-family:var(--font-display)">Discovery Card</h3><p id="cardText"></p><div id="elementStory"></div><p><small>Fiction &amp; simplified learning — real science, gently told.</small></p></aside>
 <p><small>These are fictional games and simplified learning models, not simulations of actual geological events.</small></p>
 </div>
 </div></section></main>
@@ -156,17 +156,16 @@ var ts=document.getElementById('timeSlider');
 function showEra(){var e=ERAS[+ts.value];document.getElementById('timeDetail').innerHTML='<h3 style="font-family:var(--font-display);margin:.4em 0">'+(+ts.value+1)+'. '+e[0]+'</h3><p><b>'+e[1]+'</b></p><p>'+e[2]+'</p><p><a href="/en/ages/vol-00'+ts.value+'/">Read this age →</a></p>';}
 ts.addEventListener('input',showEra);showEra();
 
-// Exploration: Element Explorer
-var ELS=[
-['C','Carbon','⬢','Forged in stars','Backbone of all known life; bonds into millions of compounds. Carbo himself.'],
-['H','Hydrogen','💧','Born in the Big Bang','The lightest and most abundant element; two hydrogens plus oxygen make water — Hydra's gift.'],
-['O','Oxygen','🫧','Made by stars, freed by life','Fills our air thanks to photosynthesis; every breath is ancient sunlight. Oxy's power.'],
-['N','Nitrogen','🌿','Forged in stars','78% of the air, essential for proteins and DNA, yet hard for life to capture. Nitro's challenge.'],
-['Fe','Iron','🧲','Forged in dying stars','Earth's core is iron; its magnetic field shields life. Your blood carries iron from a star.'],
-['Si','Silicon','💎','Forged in stars','Sand, stone and computer chips — the element of Earth's crust and our digital age.']];
-var eg=document.getElementById('elementGrid');
-eg.innerHTML=ELS.map(function(e,i){return '<button class="card" data-el="'+i+'" style="cursor:pointer;text-align:center;border:1px solid var(--line)"><div class="emoji">'+e[2]+'</div><h3>'+e[0]+' — '+e[1]+'</h3><p>'+e[3]+'</p></button>';}).join('');
-eg.querySelectorAll('[data-el]').forEach(function(el){el.addEventListener('click',function(){var e=ELS[+el.dataset.el];var d=document.getElementById('elementDetail');d.hidden=false;d.innerHTML='<h3 style="font-family:var(--font-display);margin-top:0">'+e[0]+' — '+e[1]+'</h3><p><b>Born:</b> '+e[3]+'</p><p>'+e[4]+'</p>';d.scrollIntoView({behavior:'smooth',block:'nearest'});});});
+// Exploration: Element Explorer — periodic-table collection unlocked by expeditions
+window.renderElements=function(){
+ var bank=window.ELEMENT_STORIES; if(!bank)return;
+ var got=[]; try{got=JSON.parse(localStorage.getItem('ce-elements')||'[]');}catch(e){}
+ var eg=document.getElementById('elementGrid');
+ eg.innerHTML=bank.map(function(e,i){var has=got.indexOf(e[0])>=0;return '<button class="card" data-el="'+i+'" style="cursor:pointer;text-align:center;border:1px solid var(--line);'+(has?'':'opacity:.55')+'"><div style="font-family:var(--font-display);font-size:2rem;font-weight:800">'+(has?e[0]:'?')+'</div><h3>'+(has?e[1]:'Undiscovered')+'</h3><p>'+(has?e[2]:'Finish an expedition to reveal')+'</p></button>';}).join('');
+ eg.querySelectorAll('[data-el]').forEach(function(el){el.addEventListener('click',function(){var e=bank[+el.dataset.el];var d=document.getElementById('elementDetail');d.hidden=false;if(got.indexOf(e[0])>=0){d.innerHTML='<h3 style="font-family:var(--font-display);margin-top:0">'+e[0]+' — '+e[1]+' ('+e[2]+')</h3><p>'+e[3]+'</p><p><b>Wonder Question:</b> '+e[4]+'</p>';}else{d.innerHTML='<h3 style="font-family:var(--font-display);margin-top:0">🔒 Still undiscovered</h3><p>Finish any expedition game below and a random element discovery story will unlock — just as real scientists found them, one surprise at a time.</p>';}d.scrollIntoView({behavior:'smooth',block:'nearest'});});});
+ var sub=document.getElementById('elementCount'); if(sub)sub.textContent='Your collection: '+got.length+' / '+bank.length+' elements discovered.';
+};
+window.addEventListener('load',function(){window.renderElements();});
 })();
 </script>
 

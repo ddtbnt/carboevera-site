@@ -15,7 +15,43 @@ function isCarbo(){return charId().indexOf('carbo-')===0;}
 var FACTS={hop:'Star Hop — Gravity pulls stardust together. Given enough time, dust becomes worlds.',puzzle:'Pieces of Earth — Earth formed about 4.54 billion years ago from a disk of gas and dust.',elements:'Element Friends — The first stars forged carbon, oxygen and iron in their cores.',find:'Find Friends — Early life hid in warm shallow seas more than 3.5 billion years ago.',time:'Time Traveler — Earth history spans 4.54 billion years across ten great ages.',earth:'Earth Guardian — Photosynthesis filled the air with oxygen about 2.4 billion years ago.'};
 function hud(){scoreEl.textContent=avatar()+' Score: '+score;timerEl.textContent='Time: '+time+'s';}
 function setStatus(s){statusEl.textContent=s;}
-function discover(){card.hidden=false;document.getElementById('cardText').textContent=FACTS[game];try{var st=JSON.parse(localStorage.getItem('ce-stats')||'{}');st.games=(st.games||0)+1;st.best=Math.max(st.best||0,score);localStorage.setItem('ce-stats',JSON.stringify(st));}catch(e){}}
+var ELEMENT_STORIES=[
+['H','Hydrogen','Hiđrô','In 1766 Henry Cavendish collected the gas that made water when it burned — hydrogen, born in the Big Bang itself, is the oldest element of all.','Why is hydrogen the most common element in the universe?'],
+['He','Helium','Heli','In 1868 astronomers saw a strange yellow line in sunlight during an eclipse — an element found in the Sun before it was ever found on Earth.','How can we discover elements in stars without touching them?'],
+['C','Carbon','Cacbon','Known since ancient charcoal fires, carbon was recognized as an element in the 1700s. Every carbon atom was forged inside a star — Carbo himself.','Why can carbon build so many different things?'],
+['N','Nitrogen','Nitơ','In 1772 Daniel Rutherford found the part of air that does not support life — yet nitrogen is essential for proteins and DNA. Nitro carries this puzzle.','If air is full of nitrogen, why do plants hunger for it?'],
+['O','Oxygen','Oxy','In 1774 Joseph Priestley heated a red powder and released a gas that made flames blaze brighter. Two billion years earlier, microbes had filled Earth\'s air with it.','Why did oxygen change the whole world?'],
+['Na','Sodium','Natri','In 1807 Humphry Davy used electricity to tear a shining metal out of soda — so reactive it bursts into flame in water. With chlorine it makes table salt.','Why does a metal that explodes in water sit safely in salt?'],
+['Mg','Magnesium','Magie','Identified in 1755 by Joseph Black, magnesium burns with a brilliant white light and sits at the heart of chlorophyll, the green of leaves.','Why do leaves need magnesium to catch sunlight?'],
+['Al','Aluminium','Nhôm','Once more precious than gold, aluminium was freed in 1825 by Hans Christian Ørsted. Napoleon served guests on aluminium plates to show off.','How did the most precious metal become the cheapest?'],
+['Si','Silicon','Silic','Isolated in 1824 by Jöns Jacob Berzelius, silicon is the element of sand, stone — and computer chips. Earth\'s crust is built on it.','Why does sand run our digital world?'],
+['P','Phosphorus','Phốtpho','In 1669 alchemist Hennig Brand boiled down urine hunting for gold — and found a substance that glowed in the dark instead. Phosphorus lights life\'s energy currency, ATP.','Why does phosphorus glow?'],
+['S','Sulfur','Lưu huỳnh','Known since antiquity as brimstone near volcanoes, sulfur smells of rotten eggs and helps build proteins in every living cell.','Why do volcanoes smell of sulfur?'],
+['Cl','Chlorine','Clo','In 1774 Carl Wilhelm Scheele produced a greenish gas from acid — chlorine, which with sodium makes salt and keeps drinking water safe.','How can a poisonous gas make water safe?'],
+['K','Potassium','Kali','In 1807 Humphry Davy pulled potassium from potash with electricity. It bursts into violet flame in water, yet your nerves need it to fire.','Why do your nerves run on potassium?'],
+['Ca','Calcium','Canxi','Isolated in 1808 by Davy, calcium builds bones, shells and limestone cliffs — ancient seas turned to stone.','How did seashells become mountains?'],
+['Fe','Iron','Sắt','Humans first used iron fallen from the sky in meteorites. Earth\'s core is iron, and the iron in your blood was forged in a dying star.','Why is there star-iron in your blood?'],
+['Cu','Copper','Đồng','Worked for over 10,000 years, copper began the age of metals. It carries electricity through our wires and warmth through our pans.','Why did copper start the age of metals?'],
+['Zn','Zinc','Kẽm','Recognized in 1746 by Andreas Marggraf, zinc protects iron from rust and helps hundreds of enzymes in your body work.','Why does zinc stop rust?'],
+['Ag','Silver','Bạc','Treasured since ancient times, silver is the best electrical conductor of all metals and turns black when it meets sulfur in the air.','Why does silver tarnish?'],
+['Au','Gold','Vàng','Gold does not rust or tarnish, so ancient gold still shines today. It was forged when neutron stars collided, long before Earth.','Why does gold never rust?'],
+['Hg','Mercury','Thủy ngân','The only metal liquid at room temperature, mercury was known to ancient alchemists as quicksilver — beautiful, useful, and poisonous.','Why is mercury liquid when other metals are solid?'],
+['Pb','Lead','Chì','Soft and heavy, lead was used by Romans for pipes — and its poison taught humanity hard lessons about invisible dangers.','How did lead teach us about poison?'],
+['I','Iodine','Iốt','In 1811 Bernard Courtois burned seaweed ash and saw violet vapor rise — iodine, named from the Greek for violet. Your thyroid needs it.','Why does seaweed hold a violet secret?'],
+['Ti','Titanium','Titan','Found in 1791 by William Gregor in black sand and named for the Titans of myth, titanium is as strong as steel but far lighter.','Why is titanium strong yet light?'],
+['U','Uranium','Urani','Discovered in 1789 by Martin Klaproth and named for the planet Uranus, uranium\'s slow decay keeps Earth\'s interior warm — and powers stars\' furnaces in reverse.','Why is Earth\'s heart still hot?']];
+window.ELEMENT_STORIES=ELEMENT_STORIES;
+function drawElement(){
+ var got=[]; try{got=JSON.parse(localStorage.getItem('ce-elements')||'[]');}catch(e){}
+ var pool=ELEMENT_STORIES.filter(function(e){return got.indexOf(e[0])<0;});
+ if(!pool.length)pool=ELEMENT_STORIES;
+ var e=pool[Math.floor(Math.random()*pool.length)];
+ var isNew=got.indexOf(e[0])<0;
+ if(isNew){got.push(e[0]);try{localStorage.setItem('ce-elements',JSON.stringify(got));}catch(err){}}
+ document.getElementById('elementStory').innerHTML='<h3 style="font-family:var(--font-display);margin:.6em 0 .2em">⚛️ Element Discovery — '+e[0]+' · '+e[1]+' ('+e[2]+')</h3><p>'+e[3]+'</p><p><b>Wonder Question:</b> '+e[4]+'</p><p><b>Your element collection: '+got.length+' / '+ELEMENT_STORIES.length+'</b>'+(isNew?' — new element unlocked! 🎉':'')+' See them all in the <a href="#elements">Element Explorer</a>.</p>';
+ if(window.renderElements)window.renderElements();
+}
+function discover(){card.hidden=false;document.getElementById('cardText').textContent=FACTS[game];drawElement();try{var st=JSON.parse(localStorage.getItem('ce-stats')||'{}');st.games=(st.games||0)+1;st.best=Math.max(st.best||0,score);localStorage.setItem('ce-stats',JSON.stringify(st));}catch(e){}}
 function startTimer(){clearInterval(timer);time=0;timer=setInterval(function(){time++;hud();},1000);}
 function endGame(msg){clearInterval(timer);setStatus(msg);discover();}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
