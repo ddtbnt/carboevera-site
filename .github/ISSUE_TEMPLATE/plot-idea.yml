@@ -1,0 +1,29 @@
+name: Story / plot idea
+description: Propose a plot idea, scene, character moment or twist
+title: "[Plot idea] "
+labels: ["plot-idea"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where does it fit?
+      description: Saga, volume, or "new thread"
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: Describe the scene, event or development. What changes for Carbo or the companions?
+    validations:
+      required: true
+  - type: textarea
+    id: science
+    attributes:
+      label: Science behind it (optional)
+      description: CarboEvera is researched against real geology, astronomy and biology. Link sources if you have them.
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Contribution terms
+      options:
+        - label: I understand the author may adapt this idea freely in the story, and published chapters remain the author's work.
+          required: true

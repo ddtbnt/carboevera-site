@@ -1,0 +1,40 @@
+name: Chapter review (AI & human reviewers)
+description: Structured review of a draft chapter — for AI agents and human beta readers
+title: "[Review] Chapter "
+labels: ["review"]
+body:
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter ID
+      placeholder: "CH-000-001"
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Overall verdict
+      options:
+        - "Ready after minor edits"
+        - "Needs revision"
+        - "Needs major rework"
+  - type: textarea
+    id: continuity
+    attributes:
+      label: Continuity & canon
+      description: Character state, knowledge, form and era consistent with canon? Any contradictions?
+  - type: textarea
+    id: science
+    attributes:
+      label: Science accuracy
+      description: Claims checked? Errors or simplifications that mislead?
+  - type: textarea
+    id: craft
+    attributes:
+      label: Story craft
+      description: Pacing, clarity for family readers, emotional beats, dialogue.
+  - type: textarea
+    id: edits
+    attributes:
+      label: Concrete suggested edits
+      description: Quote the passage and propose replacement text, or link a pull request with the edits.

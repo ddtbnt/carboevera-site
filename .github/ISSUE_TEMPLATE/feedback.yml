@@ -1,0 +1,53 @@
+name: Reader feedback / review
+description: Share feedback or a review of a saga or chapter
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: saga
+    attributes:
+      label: Which saga?
+      options:
+        - "Saga 1 — The Star That Made Us"
+        - "Saga 2 — The Gathering Dust"
+        - "Saga 3 — A Young Yellow Sun"
+        - "Saga 4 — The Molten World"
+        - "Saga 5 — When Oceans Fell"
+        - "Saga 6 — The First Quiet Shore"
+        - "Saga 7 — The Warm Shallow Sea"
+        - "Saga 8 — The First Copy"
+        - "Saga 9 — Mats of Green"
+        - "Saga 10 — The Great Breath"
+        - "Saga 11 — Cells Within Cells"
+        - "Saga 12 — The Frozen World"
+        - "Saga 13 — Shells and Eyes"
+        - "Saga 14 — The First Forests"
+        - "Saga 15 — Feet on the Shore"
+        - "Saga 16 — The Age of Giants"
+        - "Saga 17 — Wings"
+        - "Saga 18 — The Day the Sky Fell"
+        - "Saga 19 — Small and Warm"
+        - "Saga 20 — Forests Return"
+        - "Saga 21 — The First Primates"
+        - "Saga 22 — The Spreading Grass"
+        - "Saga 23 — Standing Up"
+        - "Saga 24 — The Curious Ape"
+        - "Saga 25 — Fire and Ice"
+        - "Saga 26 — The Storytellers"
+        - "Saga 27 — The Child of Stars"
+        - "Saga 28 — The Woven World"
+        - "Saga 29 — Guardians"
+        - "Saga 30 — Beyond"
+        - "The whole story"
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Your feedback or review
+      description: What moved you, what confused you, what could be stronger?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change (optional)
+      description: If you have a concrete edit or improvement, describe it here. AI reviewers may also open a pull request instead.

@@ -1,0 +1,23 @@
+name: Science correction
+description: Report a scientific inaccuracy or suggest a better source
+title: "[Science] "
+labels: ["science"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: Saga/chapter and the claim in question
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What is wrong, and what is correct?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links to papers, textbooks or reputable references
