@@ -10,6 +10,22 @@
 .preface-card{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin:0 0 20px}
 .preface-card .ic{font-size:1.7rem}
 .mega-preface{display:block;padding:10px 14px;margin:0 0 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface-muted);font-weight:700}
+.rv-wrap{margin:26px 0}
+.rv-toggle{cursor:pointer}
+.rv-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-top:14px}
+.rv-panel .rv-intro{color:var(--text-muted);margin-top:0}
+.rv-label{font-weight:600;display:block;margin:14px 0 6px}
+.rv-input{width:100%;padding:.7rem;border-radius:12px;border:1px solid var(--border);font:inherit;background:var(--surface-raised);color:var(--text)}
+.rv-input:focus{outline:3px solid var(--focus-ring);outline-offset:2px}
+.rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.rv-grid{grid-template-columns:1fr}}
+.rv-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.rv-success{border:1px solid var(--success);border-radius:12px;padding:14px 16px;margin-top:14px}
+.rv-success strong{color:var(--success)}
+.rv-error{border:1px solid var(--error);border-radius:12px;padding:14px 16px;margin-top:14px}
+.rv-error strong{color:var(--error)}
+.rv-honey{position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;overflow:hidden}
+.rv-note{color:var(--text-muted);font-size:.92em;margin-top:10px}
 
 :root{
   --radius:20px; --shadow:0 18px 40px rgba(11,16,38,.16);

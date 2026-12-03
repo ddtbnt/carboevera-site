@@ -54,6 +54,119 @@
 <p class="notice">This saga is being written. Chapters will appear here once they are drafted, science-checked and approved by the author.</p>
 <p>Step into the <a href="/en/read/">reading room</a> for the opening preview, or meet this age through <a href="/adventure/">Play &amp; Discover</a>.</p>
 <p><a class="btn btn-gold" href="/en/feedback/?saga=25">💬 Share feedback or a story idea for this saga</a></p>
+
+<div class="rv-wrap" data-title="Saga 25 — Fire and Ice" data-path="/en/sagas/saga-025/" data-lang="en" data-sending="Sending…" data-copy="Copy your review" data-copied="Copied!" data-limit-left="{n} of 3 reviews left today" data-limit-reached="You've sent 3 reviews today — thank you! Please come back tomorrow.">
+<button class="btn btn-ink rv-toggle" type="button" aria-expanded="false" aria-controls="rvPanel">✏️ Review this page — suggest a fix</button>
+<div class="rv-panel" id="rvPanel" hidden>
+<p class="rv-intro">Spotted a science error, an awkward sentence, or something unclear? Point to the exact passage — your review goes straight to the author. Tip: select the text on the page first, then open this panel and it will be filled in for you.</p>
+<form class="rv-form" novalidate>
+<label class="rv-label" for="rvName">Your name or AI model (optional)</label>
+<input class="rv-input rv-name" id="rvName" type="text" autocomplete="name" placeholder="e.g. Linh, or Gemini, ChatGPT, Claude…">
+<label class="rv-label" for="rvPassage">Passage</label>
+<textarea class="rv-input rv-passage" id="rvPassage" rows="3" required placeholder="Paste the exact sentence or passage"></textarea>
+<label class="rv-label" for="rvProblem">What's wrong?</label>
+<textarea class="rv-input rv-problem" id="rvProblem" rows="3" required placeholder="What is wrong, unclear, or could be better?"></textarea>
+<label class="rv-label" for="rvRewrite">Suggested rewrite (optional)</label>
+<textarea class="rv-input rv-rewrite" id="rvRewrite" rows="3" placeholder="How would you write it instead?"></textarea>
+<div class="rv-grid">
+<div><label class="rv-label" for="rvSeverity">Severity</label>
+<select class="rv-input rv-severity" id="rvSeverity"><option value="Critical">Critical</option><option value="Important">Important</option><option value="Minor">Minor</option></select></div>
+<div><label class="rv-label" for="rvCategory">Category</label>
+<select class="rv-input rv-category" id="rvCategory"><option value="Science accuracy">Science accuracy</option><option value="Wording & language">Wording & language</option><option value="Story & clarity">Story & clarity</option><option value="Other">Other</option></select></div>
+</div>
+<input class="rv-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="rv-note">Passage and “What's wrong?” are required.</p>
+<div class="rv-actions"><button class="btn btn-gold rv-send" type="submit">Send review</button><span class="rv-note rv-limit" aria-live="polite" style="margin-top:0"></span></div>
+</form>
+<div class="rv-success" hidden tabindex="-1"><strong>Thank you — your review was sent.</strong><br>The author reads every review. Accepted fixes are applied to the live text.<br><button class="btn btn-ink rv-another" type="button" style="margin-top:10px">Send another review</button></div>
+<div class="rv-error" hidden><strong>Something went wrong and your review was not sent.</strong><br><button class="btn btn-ink rv-copy" type="button" style="margin-top:10px">Copy your review</button> <a href="/en/feedback/">or use the feedback form</a></div>
+</div>
+</div>
+
+<script>
+(function(){
+var root=document.querySelector('.rv-wrap');if(!root)return;
+var toggle=root.querySelector('.rv-toggle'),panel=root.querySelector('.rv-panel'),form=root.querySelector('.rv-form');
+var passage=root.querySelector('.rv-passage'),problem=root.querySelector('.rv-problem');
+var sendBtn=root.querySelector('.rv-send'),successBox=root.querySelector('.rv-success'),errorBox=root.querySelector('.rv-error');
+var limitNote=root.querySelector('.rv-limit');
+var capturedSel='';
+var RV_TOK=[];
+function rvToken(){try{return RV_TOK.map(function(c){return atob(c.split('').reverse().join(''));}).join('');}catch(e){return '';}}
+function todayStr(){var d=new Date();function p(x){return (x<10?'0':'')+x;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function readLimit(){try{var o=JSON.parse(localStorage.getItem('ce-review-limit')||'{}');if(o&&o.date===todayStr()&&typeof o.count==='number')return o.count;}catch(e){}return 0;}
+function writeLimit(n){try{localStorage.setItem('ce-review-limit',JSON.stringify({date:todayStr(),count:n}));}catch(e){}}
+function updateLimitUI(){
+  var left=3-readLimit();
+  if(left<=0){sendBtn.disabled=true;limitNote.textContent=root.dataset.limitReached;}
+  else{sendBtn.disabled=false;limitNote.textContent=root.dataset.limitLeft.replace('{n}',String(left));}
+}
+function captureSel(){try{var s=window.getSelection?String(window.getSelection()):'';if(s&&s.trim())capturedSel=s.trim();}catch(e){}}
+toggle.addEventListener('mousedown',captureSel);
+toggle.addEventListener('touchstart',captureSel,{passive:true});
+toggle.addEventListener('click',function(){
+  var open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(open){captureSel();if(capturedSel&&!passage.value.trim()){passage.value=capturedSel;}updateLimitUI();passage.focus();}
+});
+function fields(){
+  return {
+    name:root.querySelector('.rv-name').value.trim()||'(not given)',
+    cat:root.querySelector('.rv-category').value,
+    sev:root.querySelector('.rv-severity').value,
+    rewrite:root.querySelector('.rv-rewrite').value.trim()||'(none)',
+    ts:new Date().toISOString()
+  };
+}
+function buildMessage(){
+  var f=fields();
+  return 'Reviewer: '+f.name+'\nPage: '+root.dataset.title+' ('+root.dataset.path+')\nURL: https://carboevera.com'+root.dataset.path+'\nLanguage: '+root.dataset.lang+'\nCategory: '+f.cat+'\nSeverity: '+f.sev+'\nTimestamp: '+f.ts+'\n\nPassage:\n'+passage.value.trim()+'\n\nWhat is wrong:\n'+problem.value.trim()+'\n\nSuggested rewrite:\n'+f.rewrite;
+}
+function buildIssueBody(){
+  var f=fields();
+  var quoted=passage.value.trim().split('\n').map(function(l){return '> '+l;}).join('\n');
+  return '**Reviewer:** '+f.name+'\n**Page:** '+root.dataset.title+' ('+root.dataset.path+')\n**URL:** https://carboevera.com'+root.dataset.path+'\n**Language:** '+root.dataset.lang+'\n**Category:** '+f.cat+'\n**Severity:** '+f.sev+'\n**Timestamp:** '+f.ts+'\n\n## Passage\n\n'+quoted+'\n\n## What is wrong\n\n'+problem.value.trim()+'\n\n## Suggested rewrite\n\n'+f.rewrite+'\n\n---\nSubmitted from the in-page review form on carboevera.com.';
+}
+function tryGitHub(){
+  var tok=rvToken();if(!tok)return Promise.reject(new Error('no token'));
+  return fetch('https://api.github.com/repos/ddtbnt/carboevera-site/issues',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({title:'Review: '+root.dataset.title+' ('+root.dataset.path+')',labels:['review','site-review'],body:buildIssueBody()})})
+  .then(function(res){if(res.status===201)return true;throw new Error('gh '+res.status);});
+}
+function tryEmail(){
+  var payload={_subject:'CarboEvera review: '+root.dataset.title+' ('+root.dataset.path+')',message:buildMessage()};
+  return fetch('https://formsubmit.co/ajax/ddtbnt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  .then(function(res){return res.json().catch(function(){return {};}).then(function(data){return {ok:res.ok,data:data};});})
+  .then(function(r){if(r.ok&&(r.data.success===true||r.data.success==='true'))return true;throw new Error('mail');});
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(root.querySelector('.rv-honey').value){form.hidden=true;successBox.hidden=false;return;}
+  if(!passage.value.trim()){passage.focus();return;}
+  if(!problem.value.trim()){problem.focus();return;}
+  if(readLimit()>=3){updateLimitUI();return;}
+  errorBox.hidden=true;
+  sendBtn.disabled=true;var oldLabel=sendBtn.textContent;sendBtn.textContent=root.dataset.sending;
+  function done(ok){
+    sendBtn.textContent=oldLabel;
+    if(ok){writeLimit(readLimit()+1);form.hidden=true;successBox.hidden=false;successBox.focus&&successBox.focus();updateLimitUI();}
+    else{sendBtn.disabled=false;errorBox.hidden=false;updateLimitUI();}
+  }
+  tryGitHub().then(function(){done(true);}).catch(function(){tryEmail().then(function(){done(true);}).catch(function(){done(false);});});
+});
+root.querySelector('.rv-copy').addEventListener('click',function(){
+  var btn=this,txt=buildMessage();
+  function done(){btn.textContent=root.dataset.copied;setTimeout(function(){btn.textContent=root.dataset.copy;},2500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+});
+root.querySelector('.rv-another').addEventListener('click',function(){
+  form.reset();form.hidden=false;successBox.hidden=true;errorBox.hidden=true;updateLimitUI();passage.focus();
+});
+updateLimitUI();
+})();
+</script>
+
+
 </div>
 <p style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px"><span><a href="/en/sagas/saga-024/">← Saga 24: The Curious Ape</a></span><span><a href="/en/ages/vol-008/">Book 9 — Quaternary</a></span><span><a href="/en/sagas/saga-026/">Saga 26: The Storytellers →</a></span></p>
 </div></section></main>
