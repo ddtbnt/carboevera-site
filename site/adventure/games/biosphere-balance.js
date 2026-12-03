@@ -48,7 +48,7 @@ window.CE_GAME = {
       leverHint: "Use − and + (or ← → to choose a lever, ↑ ↓ to adjust, Space for next cycle). Watch out: effects arrive with delays!"
     },
     vi: {
-      cycle: "Chu kỳ", oxygen: "Oxy", carbon: "Cacbon điôxit", temperature: "Nhiệt độ",
+      cycle: "Chu kỳ", oxygen: "Oxi", carbon: "Cacbon điôxit", temperature: "Nhiệt độ",
       safe: "An toàn", okWord: "✓ cân bằng", warnWord: "⚠ mất cân bằng",
       leverPhoto: "Quang hợp", leverVolcano: "Núi lửa", leverOcean: "Đại dương", leverLife: "Sự sống",
       delayPhoto: "tác động chu kỳ sau: +O₂, −CO₂", delayVolcano: "tác động chu kỳ sau: +CO₂, ấm hơn",
@@ -68,8 +68,8 @@ window.CE_GAME = {
     }
   },
   rules: {
-    en: "<p>You are the guardian of a young planet. For <b>20 cycles</b>, keep <b>oxygen</b>, <b>carbon dioxide</b> and <b>temperature</b> inside their green safe zones.</p><p>Each cycle set four levers — 🌿 Photosynthesis, 🌋 Volcanoes, 🌊 Ocean, 🐾 Life — then press <b>Next cycle</b>. Effects arrive with <b>delays</b>: plants and volcanoes act next cycle, the ocean in 2 cycles, life right away (and it boosts plants).</p><p>A cycle with all gauges safe earns <b>+100</b>; each unsafe gauge costs <b>−40</b>. If any gauge goes extreme, the biosphere collapses. Gentle surprise events may visit every few cycles — and the young world slowly warms while CO₂ creeps up, so doing nothing won't work for long. Think ahead!</p>",
-    vi: "<p>Bạn là người bảo hộ của một hành tinh trẻ. Trong <b>20 chu kỳ</b>, hãy giữ <b>oxy</b>, <b>cacbon điôxit</b> và <b>nhiệt độ</b> trong vùng xanh an toàn.</p><p>Mỗi chu kỳ, chỉnh bốn cần — 🌿 Quang hợp, 🌋 Núi lửa, 🌊 Đại dương, 🐾 Sự sống — rồi nhấn <b>Chu kỳ tiếp</b>. Tác động <b>không đến ngay</b>: cây và núi lửa tác động chu kỳ sau, đại dương sau 2 chu kỳ, sự sống tác động ngay (và giúp cây mạnh hơn).</p><p>Chu kỳ mà mọi thước đo an toàn được <b>+100</b>; mỗi thước đo mất an toàn trừ <b>−40</b>. Nếu một thước đo vượt ngưỡng cực đoan, sinh quyển sẽ sụp đổ. Thỉnh thoảng sẽ có sự kiện bất ngờ nhẹ nhàng — và thế giới trẻ ấm dần trong khi CO₂ cứ tăng, nên đứng yên sẽ không ổn lâu đâu. Hãy nghĩ trước!</p>"
+    en: "<p>You are the guardian of a young planet. For <b>20 cycles</b>, keep <b>oxygen</b>, <b>carbon dioxide</b>, and <b>temperature</b> inside their green safe zones.</p><p>Each cycle set four levers — 🌿 Photosynthesis, 🌋 Volcanoes, 🌊 Ocean, 🐾 Life — then press <b>Next cycle</b>. Effects arrive with <b>delays</b>: plants and volcanoes act next cycle, the ocean in 2 cycles, life right away (and it boosts plants).</p><p>A cycle with all gauges safe earns <b>+100</b>; each unsafe gauge costs <b>−40</b>. If any gauge goes extreme, the biosphere collapses. Gentle surprise events may visit every few cycles — and the young world slowly warms while CO₂ creeps up, so doing nothing won't work for long. Think ahead!</p>",
+    vi: "<p>Bạn là người gìn giữ của một hành tinh trẻ. Trong <b>20 chu kỳ</b>, hãy giữ <b>oxi</b>, <b>cacbon điôxit</b> và <b>nhiệt độ</b> trong vùng xanh an toàn.</p><p>Mỗi chu kỳ, chỉnh bốn cần — 🌿 Quang hợp, 🌋 Núi lửa, 🌊 Đại dương, 🐾 Sự sống — rồi nhấn <b>Chu kỳ tiếp</b>. Tác động <b>không đến ngay</b>: cây và núi lửa tác động chu kỳ sau, đại dương sau 2 chu kỳ, sự sống tác động ngay (và giúp cây mạnh hơn).</p><p>Chu kỳ mà mọi thước đo an toàn được <b>+100</b>; mỗi thước đo mất an toàn trừ <b>−40</b>. Nếu một thước đo vượt ngưỡng cực đoan, sinh quyển sẽ sụp đổ. Thỉnh thoảng sẽ có sự kiện bất ngờ nhẹ nhàng — và thế giới trẻ ấm dần trong khi CO₂ cứ tăng, nên đứng yên sẽ không ổn lâu đâu. Hãy nghĩ trước!</p>"
   },
   create: function (ctx) {
     var g = ctx.g, W = ctx.W, H = ctx.H;

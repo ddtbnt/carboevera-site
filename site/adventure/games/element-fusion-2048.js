@@ -24,16 +24,16 @@ window.CE_GAME = {
     en: {
       elH: "Hydrogen", elHe: "Helium", elC: "Carbon", elO: "Oxygen",
       elNe: "Neon", elSi: "Silicon", elS: "Sulfur", elFe: "Iron",
-      modeEndless: "Endless", modeLimit: "Move limit 60", modeHard: "Hard: heat tile",
+      modeEndless: "Endless", modeLimit: "Move limit 60", modeHard: "Challenge: heat tile",
       modeWord: "Mode", moves: "Moves", movesLeft: "moves left", highest: "Highest",
       swipeHint: "Slide with arrow keys, WASD, a swipe, or the touch buttons. Two equal elements fuse into the next one!",
       heatNote: "The heat tile 🔥 blocks the board — tiles cannot enter it or fuse across it.",
       goalFe: "Goal: fuse your way to Iron (Fe)!"
     },
     vi: {
-      elH: "Hiđrô", elHe: "Heli", elC: "Cacbon", elO: "Oxy",
+      elH: "Hiđrô", elHe: "Heli", elC: "Cacbon", elO: "Oxi",
       elNe: "Neon", elSi: "Silic", elS: "Lưu huỳnh", elFe: "Sắt",
-      modeEndless: "Không giới hạn", modeLimit: "Giới hạn 60 lượt", modeHard: "Khó: ô lửa",
+      modeEndless: "Không giới hạn", modeLimit: "Giới hạn 60 lượt", modeHard: "Thử thách: ô lửa",
       modeWord: "Chế độ", moves: "Số lượt", movesLeft: "lượt còn lại", highest: "Cao nhất",
       swipeHint: "Trượt bằng phím mũi tên, WASD, vuốt màn hình hoặc nút chạm. Hai nguyên tố giống nhau sẽ hợp nhất thành nguyên tố tiếp theo!",
       heatNote: "Ô lửa 🔥 chặn bảng — các ô không thể vào ô lửa hay hợp nhất xuyên qua nó.",
@@ -41,8 +41,8 @@ window.CE_GAME = {
     }
   },
   rules: {
-    en: "<p>Slide all tiles with the <b>arrow keys / WASD</b>, a <b>swipe</b>, or the touch buttons. When two equal elements touch, they <b>fuse</b> into the next element: H → He → C → O → Ne → Si → S → Fe.</p><p>Each fusion earns points. After every move a new Hydrogen (sometimes Helium) appears. Create <b>Iron (Fe)</b> to win — but if the board fills up with no fusion left, the star cools down.</p><p>Modes: <b>Endless</b>, <b>Move limit 60</b>, or <b>Hard</b> with a heat tile 🔥 that blocks one cell.</p>",
-    vi: "<p>Trượt mọi ô bằng <b>phím mũi tên / WASD</b>, <b>vuốt màn hình</b> hoặc nút chạm. Khi hai nguyên tố giống nhau chạm nhau, chúng <b>hợp nhất</b> thành nguyên tố tiếp theo: H → He → C → O → Ne → Si → S → Fe.</p><p>Mỗi lần hợp nhất được cộng điểm. Sau mỗi lượt, một Hiđrô mới (đôi khi là Heli) xuất hiện. Tạo ra <b>Sắt (Fe)</b> để thắng — nhưng nếu bảng đầy và không còn nước hợp nhất, ngôi sao sẽ nguội dần.</p><p>Chế độ: <b>Không giới hạn</b>, <b>Giới hạn 60 lượt</b>, hoặc <b>Khó</b> với ô lửa 🔥 chặn một ô.</p>"
+    en: "<p>Slide all tiles with the <b>arrow keys / WASD</b>, a <b>swipe</b>, or the touch buttons. When two equal elements touch, they <b>fuse</b> into the next element: H → He → C → O → Ne → Si → S → Fe.</p><p>Each fusion earns points. After every move a new Hydrogen (sometimes Helium) appears. Create <b>Iron (Fe)</b> to win — but if the board fills up with no fusion left, the star cools down.</p><p>Modes: <b>Endless</b>, <b>Move limit 60</b>, or <b>Challenge</b> with a heat tile 🔥 that blocks one cell.</p>",
+    vi: "<p>Trượt mọi ô bằng <b>phím mũi tên / WASD</b>, <b>vuốt màn hình</b> hoặc nút chạm. Khi hai nguyên tố giống nhau chạm nhau, chúng <b>hợp nhất</b> thành nguyên tố tiếp theo: H → He → C → O → Ne → Si → S → Fe.</p><p>Mỗi lần hợp nhất được cộng điểm. Sau mỗi lượt, một Hiđrô mới (đôi khi là Heli) xuất hiện. Tạo ra <b>Sắt (Fe)</b> để thắng — nhưng nếu bảng đầy và không còn nước hợp nhất, ngôi sao sẽ nguội dần.</p><p>Chế độ: <b>Không giới hạn</b>, <b>Giới hạn 60 lượt</b>, hoặc <b>Thử thách</b> với ô lửa 🔥 chặn một ô.</p>"
   },
   create: function (ctx) {
     var g = ctx.g, W = ctx.W, H = ctx.H;
