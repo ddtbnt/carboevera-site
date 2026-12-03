@@ -50,7 +50,7 @@ function boot(){
    '<button id="ceSound" type="button" data-label="'+t("sound")+'" aria-label="'+t("sound")+'">🔊</button>'+
    '<button id="ceRules" type="button" data-label="'+t("rules")+'" aria-label="'+t("rules")+'">?</button>'+
    '<button id="ceFull" type="button" data-label="'+t("fullscreen")+'" aria-label="'+t("fullscreen")+'">⛶</button>'+
-   '<button id="ceExit" type="button" class="ce-exitbtn" aria-label="'+t("exitGame")+'" hidden>✕</button>'+
+   '<button id="ceExit" type="button" class="ce-exitbtn" data-label="'+t("exitGame")+'" aria-label="'+t("exitGame")+'">✕</button>'+
   '</div>'+
   '<div class="ce-stage" id="ceStage"><canvas id="ceCanvas" width="'+W+'" height="'+H+'" aria-label="'+meta.title[lang]+'"></canvas>'+
    '<div class="ce-overlay" id="ceOverlay"></div></div>'+
@@ -100,14 +100,13 @@ function boot(){
  document.getElementById("ceRotate").addEventListener("click",function(){rotateDismissed=true;updateRotateHint();});
  function enterImmersive(){
    root.classList.add("ce-immersive"); document.body.classList.add("ce-playing");
-   document.getElementById("ceExit").hidden=false;
    setTimeout(fitCanvas,30); setTimeout(fitCanvas,160);
  }
  function exitImmersive(){
    root.classList.remove("ce-immersive"); document.body.classList.remove("ce-playing");
-   document.getElementById("ceExit").hidden=true;
    setTimeout(fitCanvas,30);
  }
+ function exitToHub(){sound("click");window.location.href=hubHref;}
  /* Fit the canvas inside the stage keeping the logical aspect ratio.
     Immersive/fullscreen: stage flexes to the viewport, fit both axes.
     Small screens in-page: also cap height so the stage + controls stay
@@ -190,7 +189,7 @@ function boot(){
     "<h2>"+meta.title[lang]+"</h2><p>"+meta.desc[lang]+"</p>"+challengeBanner()+
     (daily?'<div class="ce-challenge">📅 '+t("daily")+"</div>":"")+
     "<p>"+t("best")+": <b>"+(r.best||0)+"</b> · <span class=\"stars-big\" style=\"font-size:1.2rem\">"+starsText(r.stars||0)+"</span></p>"+
-    '<div class="btnrow"><button class="btn btn-gold" id="cePlay" type="button">▶ '+t("play")+'</button><button class="btn btn-ink" id="ceRules2" type="button">'+t("rules")+"</button></div>"+
+    '<div class="btnrow"><button class="btn btn-gold" id="cePlay" type="button">▶ '+t("play")+'</button><button class="btn btn-ink" id="ceRules2" type="button">'+t("rules")+'</button><a class="btn btn-exit" href="'+hubHref+'">🚪 '+t("exitGame")+"</a></div>"+
     "<p><small>"+t("tapStart")+"</small></p></div>");
    document.getElementById("cePlay").addEventListener("click",function(){sound("click");startGame();});
    document.getElementById("ceRules2").addEventListener("click",showRules);
@@ -222,7 +221,7 @@ function boot(){
    var dt=lastTs?Math.min((ts-lastTs)/1000,0.05):0.016; lastTs=ts;
    if(loopFn)loopFn(dt);
  }
- function setPaused(p){if(!started||ended)return;paused=p;document.getElementById("cePause").textContent=p?"▶":"⏸";if(p){showOverlay('<div class="ce-panel"><h2>⏸ '+t("pause")+'</h2><div class="btnrow"><button class="btn btn-gold" id="ceResume" type="button">'+t("resume")+'</button><button class="btn btn-ink" id="ceQuit" type="button">'+t("exitGame")+'</button></div></div>');document.getElementById("ceResume").addEventListener("click",function(){setPaused(false);hideOverlay();});document.getElementById("ceQuit").addEventListener("click",function(){sound("click");exitImmersive();showStart();});}}
+ function setPaused(p){if(!started||ended)return;paused=p;document.getElementById("cePause").textContent=p?"▶":"⏸";if(p){showOverlay('<div class="ce-panel"><h2>⏸ '+t("pause")+'</h2><div class="btnrow"><button class="btn btn-gold" id="ceResume" type="button">'+t("resume")+'</button><button class="btn btn-ink" id="ceQuit" type="button">'+t("exitGame")+'</button></div></div>');document.getElementById("ceResume").addEventListener("click",function(){setPaused(false);hideOverlay();});document.getElementById("ceQuit").addEventListener("click",exitToHub);}}
 
  function computeStars(sc,won,explicit){
    if(typeof explicit==="number")return Math.max(0,Math.min(3,explicit));
@@ -289,14 +288,14 @@ function boot(){
     '<div class="ce-endmain"><div class="ce-bigscore">'+sc+"</div>"+
     '<p class="ce-scorelabel">'+t("yourScore")+(newBest?' · 🌟 '+t("newBest"):"")+"</p>"+
     '<div class="stars-big">'+starsText(st)+'</div><p class="ce-rank">'+rankName(st)+"</p>"+
-    causeHtml+statsHtml+
-    '<div class="btnrow"><button class="btn btn-gold" id="ceAgain" type="button">↻ '+t("playAgain")+'</button>'+
+    causeHtml+statsHtml+"</div>"+
+    '<div class="ce-endcards"><div class="ce-science"><h3>🔬 '+t("science")+"</h3><p>"+meta.science[lang]+"</p><p><a href=\""+learnHref+"\">"+t("learnMore")+"</a> · <a href=\""+readHref+"\">"+t("readChapter")+"</a></p></div>"+
+    discoverElement()+"</div>"+
+    '<div class="ce-endactions"><button class="btn btn-gold" id="ceAgain" type="button">↻ '+t("playAgain")+'</button>'+
     '<button class="btn btn-ink" id="ceShare" type="button">📤 '+t("share")+'</button>'+
     '<button class="btn btn-ink" id="ceDownload" type="button">⬇ '+t("download")+'</button>'+
-    '<button class="btn btn-ink" id="ceCopy" type="button">🔗 '+t("copyChallenge")+'</button></div>'+
-    '<p><a href="'+hubHref+'">← '+t("backHub")+"</a></p></div>"+
-    '<div class="ce-endcards"><div class="ce-science"><h3>🔬 '+t("science")+"</h3><p>"+meta.science[lang]+"</p><p><a href=\""+learnHref+"\">"+t("learnMore")+"</a> · <a href=\""+readHref+"\">"+t("readChapter")+"</a></p></div>"+
-    discoverElement()+"</div></div>",true);
+    '<button class="btn btn-ink" id="ceCopy" type="button">🔗 '+t("copyChallenge")+'</button>'+
+    '<a class="btn btn-exit" id="ceExitGame" href="'+hubHref+'">🚪 '+t("exitGame")+"</a></div></div>",true);
    document.getElementById("ceAgain").addEventListener("click",function(){sound("click");startGame();});
    document.getElementById("ceClose").addEventListener("click",function(){sound("click");exitImmersive();showStart();});
    document.getElementById("ceDownload").addEventListener("click",function(){
@@ -344,6 +343,7 @@ function boot(){
  /* input */
  var KEYMAP={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down",Space:"action"};
  document.addEventListener("keydown",function(e){
+   if(e.code==="Escape"){if(ended){exitImmersive();showStart();}else if(paused){setPaused(false);hideOverlay();}return;}
    if(e.code==="KeyP"){setPaused(!paused);if(!paused)hideOverlay();return;}
    if(e.code==="KeyR"){if(started||ended)startGame();return;}
    if(e.code==="KeyM"){toggleMute();return;}
@@ -363,7 +363,7 @@ function boot(){
  document.getElementById("ceRestart").addEventListener("click",function(){sound("click");startGame();});
  soundBtn.addEventListener("click",toggleMute);
  document.getElementById("ceRules").addEventListener("click",showRules);
- document.getElementById("ceExit").addEventListener("click",function(){sound("click");if(started&&!ended)setPaused(true);exitImmersive();});
+ document.getElementById("ceExit").addEventListener("click",exitToHub);
  document.getElementById("ceFull").addEventListener("click",function(){
    if(document.fullscreenElement){document.exitFullscreen();return;}
    if(root.classList.contains("ce-immersive")&&!root.requestFullscreen){exitImmersive();return;}

@@ -60,6 +60,15 @@
 .ce-overlay.ce-modal{position:fixed;inset:0;z-index:80;background:rgba(5,8,20,.66);backdrop-filter:blur(3px);padding:14px}
 .ce-panel.ce-endpanel{max-width:800px;max-height:94dvh;overflow-y:auto;animation:cePop .45s cubic-bezier(.2,1.4,.4,1);border:2px solid var(--gold2);background:linear-gradient(180deg,var(--surface-raised),var(--surface));padding:14px 18px}
 .ce-endpanel .btnrow{margin-top:8px}
+/* End-of-run action bar: always visible at the popup bottom (Play again,
+   Share, Download, Copy, Exit) — the exit path is never scrolled away. */
+.ce-endactions{position:sticky;bottom:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--surface);border-top:1px solid var(--border);padding:10px 2px calc(6px + env(safe-area-inset-bottom));margin:12px -2px 0;z-index:3}
+.ce-endactions .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+.btn-exit{border:2px solid var(--gold2)!important;background:color-mix(in srgb,var(--gold) 14%,var(--surface-raised));color:var(--text);font-weight:800}
+.btn-exit:hover,.btn-exit:focus-visible{outline:2px solid var(--gold2);outline-offset:1px}
+.ce-panel .btnrow a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+/* Desktop HUD exit carries its text label; small screens keep the ✕ icon */
+@media(min-width:681px){#ceExit::after{content:" " attr(data-label);font-size:.82rem;font-weight:700}}
 .ce-endcards .ce-science{font-size:.86rem;line-height:1.42;padding:9px 12px}
 @keyframes cePop{from{transform:scale(.85) translateY(16px);opacity:0}to{transform:none;opacity:1}}
 .ce-endhead h2{color:var(--gold2);margin:.1em 0}
@@ -69,6 +78,7 @@
  .ce-endpanel{display:grid;grid-template-columns:300px 1fr;column-gap:18px;align-items:start}
  .ce-endhead{grid-column:1/-1}
  .ce-endcards{margin-top:0}
+ .ce-endactions{grid-column:1/-1}
 }
 .ce-bigscore{font-family:var(--font-display);font-size:2.35rem;font-weight:800;line-height:1.05;color:var(--gold2)}
 .ce-scorelabel{margin:.1em 0;color:var(--text-muted);font-weight:700}
@@ -147,8 +157,12 @@ body.ce-playing{overflow:hidden;overscroll-behavior:none}
  .ce-panel.ce-endpanel{display:flex;flex-direction:column;max-width:100%;width:100%;max-height:94dvh;border-radius:22px 22px 0 0;border-bottom:0;padding:16px 16px calc(8px + env(safe-area-inset-bottom))}
  .ce-endpanel .ce-endmain{display:contents}
  .ce-endpanel .ce-endcards{order:5}
- .ce-endpanel .btnrow{order:10;position:sticky;bottom:0;background:var(--surface);padding:10px 2px calc(4px + env(safe-area-inset-bottom));margin:10px -2px 0;border-top:1px solid var(--border)}
- .ce-endpanel .btnrow .btn{flex:1 1 44%;min-height:54px;font-size:1rem}
+ .ce-endpanel .ce-endactions{order:10;padding:10px 2px calc(4px + env(safe-area-inset-bottom));margin:10px -2px 0}
+ /* Secondary actions share the top row; Play again + Exit sit in the
+    bottom thumb row so both primary paths are one tap from the thumb. */
+ .ce-endpanel .ce-endactions .btn{flex:1 1 31%;min-height:54px;font-size:.92rem}
+ .ce-endpanel .ce-endactions #ceAgain{order:10;flex:1 1 44%;font-size:1rem}
+ .ce-endpanel .ce-endactions .btn-exit{order:11;flex:1 1 44%;min-height:56px;font-size:1.02rem}
  .ce-endpanel .ce-bigscore{font-size:2.6rem}
  .ce-endpanel .ce-stats{gap:6px}
  .ce-endpanel .ce-stat{min-width:0;flex:1 1 28%;padding:6px 6px}
