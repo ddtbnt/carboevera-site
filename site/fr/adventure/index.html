@@ -93,11 +93,13 @@
 </div>
 <div class="char-grid" id="charGrid" role="group" aria-label="🧑‍🚀 Choisissez votre personnage"></div>
 <p id="charStatus" role="status" style="font-weight:600"></p>
-<div class="panel" style="margin-top:26px">
+<div class="panel" id="classicPanel" style="margin-top:26px">
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
 <label><span class="desc">Expédition</span> <select id="game"><option value="hop">Saut d’étoile</option><option value="puzzle">Les morceaux de la Terre</option><option value="elements">Amis des éléments</option><option value="find">Trouve tes amis</option><option value="time">Voyageur du temps</option><option value="earth">Gardien de la Terre</option></select></label>
 <label><span class="desc">Difficulté</span> <select id="difficulty"><option value="1">Doux</option><option value="2">Équilibré</option><option value="3">Défi</option></select></label>
 <button class="btn btn-gold" id="start" style="border:0;cursor:pointer">Commencer / Recommencer</button>
+<button class="btn btn-ink" id="classicRules" type="button" style="border:0;cursor:pointer">? Règles</button>
+<button class="btn btn-ink" id="classicFull" type="button" style="border:0;cursor:pointer">⛶ Plein écran</button>
 </div>
 <div class="hud"><span id="score">Score : 0</span><span id="timer">Temps : 0 s</span><span id="level" role="status"></span></div>
 <section id="board" aria-label="Game area"><p>Choisissez une expédition ci-dessus, puis appuyez sur Commencer.</p></section>

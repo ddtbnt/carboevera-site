@@ -93,11 +93,13 @@
 </div>
 <div class="char-grid" id="charGrid" role="group" aria-label="🧑‍🚀 Chọn nhân vật của bạn"></div>
 <p id="charStatus" role="status" style="font-weight:600"></p>
-<div class="panel" style="margin-top:26px">
+<div class="panel" id="classicPanel" style="margin-top:26px">
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
 <label><span class="desc">Thám hiểm</span> <select id="game"><option value="hop">Nhảy sao</option><option value="puzzle">Mảnh ghép Trái Đất</option><option value="elements">Bạn nguyên tố</option><option value="find">Tìm bạn nhỏ</option><option value="time">Du hành thời gian</option><option value="earth">Người gìn giữ Trái Đất</option></select></label>
 <label><span class="desc">Độ khó</span> <select id="difficulty"><option value="1">Nhẹ nhàng</option><option value="2">Vừa sức</option><option value="3">Thử thách</option></select></label>
 <button class="btn btn-gold" id="start" style="border:0;cursor:pointer">Bắt đầu / Chơi lại</button>
+<button class="btn btn-ink" id="classicRules" type="button" style="border:0;cursor:pointer">? Luật chơi</button>
+<button class="btn btn-ink" id="classicFull" type="button" style="border:0;cursor:pointer">⛶ Toàn màn hình</button>
 </div>
 <div class="hud"><span id="score">Điểm: 0</span><span id="timer">Thời gian: 0 giây</span><span id="level" role="status"></span></div>
 <section id="board" aria-label="Game area"><p>Chọn một chuyến thám hiểm ở trên, rồi bấm Bắt đầu.</p></section>

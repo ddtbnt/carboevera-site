@@ -54,6 +54,7 @@ function boot(){
   '</div>'+
   '<div class="ce-stage" id="ceStage"><canvas id="ceCanvas" width="'+W+'" height="'+H+'" aria-label="'+meta.title[lang]+'"></canvas>'+
    '<div class="ce-overlay" id="ceOverlay"></div></div>'+
+  '<div class="ce-rules-overlay" id="ceRulesOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="ceRulesTitle"></div>'+
   '<div class="ce-mobilebar" id="ceMobileBar"></div>'+
   '<div class="ce-dom" id="ceDom"></div>'+
   '<div class="ce-touch" id="ceTouch"></div>'+
@@ -98,14 +99,38 @@ function boot(){
    el.hidden=!(isSmall()&&portrait&&W>H&&!rotateDismissed);
  }
  document.getElementById("ceRotate").addEventListener("click",function(){rotateDismissed=true;updateRotateHint();});
+ var immersiveManualOff=false;
+ function wantImmersive(){
+   /* Phones always; tablets/landscape touch screens when sideways, so the
+      playfield owns the screen and only the control bar floats above it. */
+   return isSmall()||(mqCoarse.matches&&window.innerWidth>window.innerHeight&&window.innerHeight<=900);
+ }
  function enterImmersive(){
    root.classList.add("ce-immersive"); document.body.classList.add("ce-playing");
-   setTimeout(fitCanvas,30); setTimeout(fitCanvas,160);
+   setTimeout(fitCanvas,30); setTimeout(fitCanvas,160); wakeHud();
  }
  function exitImmersive(){
-   root.classList.remove("ce-immersive"); document.body.classList.remove("ce-playing");
+   root.classList.remove("ce-immersive"); root.classList.remove("ce-hud-idle");
+   if(!document.fullscreenElement)document.body.classList.remove("ce-playing");
    setTimeout(fitCanvas,30);
  }
+ function syncImmersive(){
+   if(!started||ended||immersiveManualOff)return;
+   if(wantImmersive()&&!root.classList.contains("ce-immersive"))enterImmersive();
+   else if(!wantImmersive()&&!isSmall()&&root.classList.contains("ce-immersive")&&!document.fullscreenElement)exitImmersive();
+ }
+ /* Floating control bar fades while playing so it never covers the action;
+    any pointer/key activity wakes it. Exit stays fully visible. */
+ var hudIdleTimer=0;
+ function wakeHud(){
+   root.classList.remove("ce-hud-idle");
+   clearTimeout(hudIdleTimer);
+   if(started&&!ended&&!paused&&!rulesOpen&&(root.classList.contains("ce-immersive")||document.fullscreenElement)){
+     hudIdleTimer=setTimeout(function(){root.classList.add("ce-hud-idle");},2600);
+   }
+ }
+ root.addEventListener("pointermove",wakeHud);
+ root.addEventListener("pointerdown",wakeHud);
  function exitToHub(){sound("click");window.location.href=hubHref;}
  /* Fit the canvas inside the stage keeping the logical aspect ratio.
     Immersive/fullscreen: stage flexes to the viewport, fit both axes.
@@ -119,7 +144,7 @@ function boot(){
    if(immersive){ah=st.clientHeight||Math.round(aw*H/W);}
    else{
      ah=Math.round(aw*H/W);
-     if(isSmall()||isFold()){
+     if(isSmall()||isFold()||mqCoarse.matches){
        var hudH=(document.getElementById("ceHud")||{}).offsetHeight||0;
        var barH=(document.getElementById("ceMobileBar")||{}).offsetHeight||0;
        var touchH=(document.getElementById("ceTouch")||{}).offsetHeight||0;
@@ -134,12 +159,13 @@ function boot(){
  }
  var fitQueued=false;
  function queueFit(){if(fitQueued)return;fitQueued=true;requestAnimationFrame(function(){fitQueued=false;layoutButtons();fitCanvas();});}
- window.addEventListener("resize",queueFit);
- window.addEventListener("orientationchange",function(){setTimeout(queueFit,60);setTimeout(queueFit,250);});
+ window.addEventListener("resize",function(){queueFit();syncImmersive();});
+ window.addEventListener("orientationchange",function(){setTimeout(function(){queueFit();syncImmersive();},60);setTimeout(function(){queueFit();syncImmersive();},250);});
  if(window.visualViewport)window.visualViewport.addEventListener("resize",queueFit);
  document.addEventListener("fullscreenchange",function(){
-   document.body.classList.toggle("ce-playing",!!document.fullscreenElement);
-   setTimeout(fitCanvas,30);setTimeout(fitCanvas,160);
+   document.body.classList.toggle("ce-playing",!!document.fullscreenElement||root.classList.contains("ce-immersive"));
+   if(!document.fullscreenElement)root.classList.remove("ce-hud-idle");
+   setTimeout(fitCanvas,30);setTimeout(fitCanvas,160); wakeHud();
  });
  layoutButtons(); fitCanvas();
 
@@ -194,13 +220,45 @@ function boot(){
    document.getElementById("cePlay").addEventListener("click",function(){sound("click");startGame();});
    document.getElementById("ceRules2").addEventListener("click",showRules);
  }
+ /* Rules live in their own full-screen layer above the stage, so they are
+    never squeezed under the game frame: big readable text, internal
+    scroll, close by button / Escape / backdrop tap. */
+ var rulesOverlay=document.getElementById("ceRulesOverlay");
+ var rulesOpen=false, rulesPrevPaused=false, rulesReturnFocus=null;
  function showRules(){
    var rules=(G.rules&&(G.rules[lang]||G.rules.en))||"";
-   showOverlay('<div class="ce-panel ce-rules"><h2>'+t("rules")+" — "+meta.title[lang]+"</h2>"+rules+
-    '<div class="btnrow"><button class="btn btn-gold" id="ceRulesClose" type="button">'+t("close")+"</button></div></div>");
-   document.getElementById("ceRulesClose").addEventListener("click",function(){sound("click");if(started&&!ended){hideOverlay();paused=false;}else showStart();});
+   rulesReturnFocus=document.activeElement;
+   rulesPrevPaused=paused;
    if(started&&!ended)paused=true;
+   rulesOpen=true;
+   document.body.classList.add("ce-rules-open");
+   root.classList.remove("ce-hud-idle");
+   rulesOverlay.innerHTML='<div class="ce-rules-panel"><div class="ce-rules-head"><h2 id="ceRulesTitle">'+t("rules")+" — "+meta.title[lang]+'</h2>'+
+    '<button class="ce-rules-close" id="ceRulesClose" type="button" aria-label="'+t("close")+'">✕ '+t("close")+"</button></div>"+
+    '<div class="ce-rules-body">'+rules+"</div>"+
+    '<div class="ce-rules-foot"><button class="btn btn-gold" id="ceRulesClose2" type="button">'+t("close")+"</button></div></div>";
+   rulesOverlay.hidden=false;
+   document.getElementById("ceRulesClose").addEventListener("click",function(){sound("click");closeRules();});
+   document.getElementById("ceRulesClose2").addEventListener("click",function(){sound("click");closeRules();});
+   var cb=document.getElementById("ceRulesClose"); if(cb)cb.focus();
  }
+ function hideRulesOverlay(){
+   rulesOpen=false;
+   rulesOverlay.hidden=true;
+   rulesOverlay.innerHTML="";
+   document.body.classList.remove("ce-rules-open");
+ }
+ function closeRules(){
+   if(!rulesOpen)return;
+   hideRulesOverlay();
+   if(started&&!ended){
+     if(rulesPrevPaused){setPaused(true);}
+     else{paused=false;hideOverlay();}
+   }else showStart();
+   if(rulesReturnFocus&&rulesReturnFocus.focus)try{rulesReturnFocus.focus();}catch(e){}
+   wakeHud();
+ }
+ rulesOverlay.addEventListener("click",function(e){if(e.target===rulesOverlay){sound("click");closeRules();}});
 
  var game=null;
  var lastStartCountAt=0;
@@ -210,7 +268,7 @@ function boot(){
  function ceTrack(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}
  function ceEntryPoint(){try{if(daily)return "daily_challenge";var rp="";try{rp=document.referrer?new URL(document.referrer).pathname:"";}catch(e){}if(!rp)return "direct";if(rp.indexOf("/ages/")>=0)return "volume_page";if(rp.indexOf("/adventure")>=0)return "play_hub";return "other";}catch(e){return "other";}}
  function startGame(){
-   hideOverlay(); if(isSmall())enterImmersive(); fitCanvas(); setScore(0); setLevel("—");
+   hideOverlay(); hideRulesOverlay(); if(wantImmersive()&&!immersiveManualOff)enterImmersive(); fitCanvas(); setScore(0); setLevel("—"); wakeHud();
    /* Count exactly one start per play-session transition: a fresh start or an
       explicit restart/again counts once; a double-fired click within 800 ms
       (synthetic + real click landing together) must not count twice. */
@@ -241,7 +299,7 @@ function boot(){
    var dt=lastTs?Math.min((ts-lastTs)/1000,0.05):0.016; lastTs=ts;
    if(loopFn)loopFn(dt);
  }
- function setPaused(p){if(!started||ended)return;paused=p;document.getElementById("cePause").textContent=p?"▶":"⏸";if(p){showOverlay('<div class="ce-panel"><h2>⏸ '+t("pause")+'</h2><div class="btnrow"><button class="btn btn-gold" id="ceResume" type="button">'+t("resume")+'</button><button class="btn btn-ink" id="ceQuit" type="button">'+t("exitGame")+'</button></div></div>');document.getElementById("ceResume").addEventListener("click",function(){setPaused(false);hideOverlay();});document.getElementById("ceQuit").addEventListener("click",exitToHub);}}
+ function setPaused(p){if(!started||ended)return;paused=p;document.getElementById("cePause").textContent=p?"▶":"⏸";wakeHud();if(p){showOverlay('<div class="ce-panel"><h2>⏸ '+t("pause")+'</h2><div class="btnrow"><button class="btn btn-gold" id="ceResume" type="button">'+t("resume")+'</button><button class="btn btn-ink" id="ceQuit" type="button">'+t("exitGame")+'</button></div></div>');document.getElementById("ceResume").addEventListener("click",function(){setPaused(false);hideOverlay();});document.getElementById("ceQuit").addEventListener("click",exitToHub);}}
 
  function computeStars(sc,won,explicit){
    if(typeof explicit==="number")return Math.max(0,Math.min(3,explicit));
@@ -284,7 +342,7 @@ function boot(){
  }
 
  function endGame(sc,opts){
-   if(ended)return; ended=true; started=false; cancelAnimationFrame(rafId);
+   if(ended)return; ended=true; started=false; cancelAnimationFrame(rafId); hideRulesOverlay(); wakeHud();
    opts=opts||{}; var won=!!opts.won; var st=computeStars(sc,won,opts.stars);
    var all=lsGet(LS_GAMES,{}); var r=all[gameId]||{best:0,stars:0,plays:0,lastPlayed:0};
    var newBest=sc>(r.best||0);
@@ -367,8 +425,12 @@ function boot(){
  /* input */
  var KEYMAP={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down",Space:"action"};
  document.addEventListener("keydown",function(e){
-   if(e.code==="Escape"){if(ended){exitImmersive();showStart();}else if(paused){setPaused(false);hideOverlay();}return;}
-   if(e.code==="KeyP"){setPaused(!paused);if(!paused)hideOverlay();return;}
+   wakeHud();
+   if(rulesOpen){if(e.code==="Escape"){closeRules();}return;}
+   if(e.code==="Escape"){if(ended){exitImmersive();showStart();}else if(paused){setPaused(false);hideOverlay();}else if(root.classList.contains("ce-immersive")){immersiveManualOff=true;exitImmersive();}return;}
+   if(e.code==="KeyP"){setPaused(!paused);if(!paused)hideOverlay();wakeHud();return;}
+   if(e.code==="Space"&&paused){e.preventDefault();setPaused(false);hideOverlay();wakeHud();return;}
+   if(e.code==="KeyF"){toggleFullscreen();return;}
    if(e.code==="KeyR"){if(started||ended)startGame();return;}
    if(e.code==="KeyM"){toggleMute();return;}
    var k=KEYMAP[e.code]; if(!k)return;
@@ -388,23 +450,26 @@ function boot(){
  soundBtn.addEventListener("click",toggleMute);
  document.getElementById("ceRules").addEventListener("click",showRules);
  document.getElementById("ceExit").addEventListener("click",exitToHub);
- document.getElementById("ceFull").addEventListener("click",function(){
+ function toggleFullscreen(){
+   sound("click");
    if(document.fullscreenElement){document.exitFullscreen();return;}
-   if(root.classList.contains("ce-immersive")&&!root.requestFullscreen){exitImmersive();return;}
+   if(root.classList.contains("ce-immersive")){immersiveManualOff=true;exitImmersive();return;}
+   immersiveManualOff=false;
    if(root.requestFullscreen){
      var p=root.requestFullscreen(); if(p&&p.catch)p.catch(function(){enterImmersive();});
    }else enterImmersive();
- });
+ }
+ document.getElementById("ceFull").addEventListener("click",toggleFullscreen);
  /* Keep the page still while playing: no scroll-chaining, pull-to-refresh,
     long-press callouts or double-tap zoom fighting the controls. */
  canvas.addEventListener("touchmove",function(e){if(started)e.preventDefault();},{passive:false});
  document.getElementById("ceStage").addEventListener("touchmove",function(e){if(started&&e.target===canvas)e.preventDefault();},{passive:false});
  canvas.addEventListener("contextmenu",function(e){e.preventDefault();});
- document.addEventListener("touchmove",function(e){if(document.body.classList.contains("ce-playing")&&root.contains(e.target)&&!e.target.closest(".ce-panel"))e.preventDefault();},{passive:false});
+ document.addEventListener("touchmove",function(e){if(document.body.classList.contains("ce-playing")&&root.contains(e.target)&&!e.target.closest(".ce-panel,.ce-rules-panel"))e.preventDefault();},{passive:false});
 
  showStart();
  /* expose for tests */
- window.CE_ENGINE={start:startGame,end:endGame,ctx:ctx,gameRecord:gameRecord};
+ window.CE_ENGINE={start:startGame,end:endGame,ctx:ctx,gameRecord:gameRecord,showRules:showRules,closeRules:closeRules,toggleFullscreen:toggleFullscreen};
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();

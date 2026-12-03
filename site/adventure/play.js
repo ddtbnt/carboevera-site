@@ -4,6 +4,7 @@ var score=0,time=0,timer=null,game='hop',diff=1;
 var LANG=(function(){var l=(document.documentElement.lang||'en').toLowerCase();return l.indexOf('vi')===0?'vi':l.indexOf('fr')===0?'fr':'en';})();
 var STR={
 en:{
+ rules:'Rules',close:'Close',fullscreen:'Fullscreen',
  score:' Score: {score}',time:'Time: {time}s',
  fact_hop:'Star Hop — Gravity pulls stardust together. Given enough time, dust becomes worlds.',
  fact_puzzle:'Pieces of Earth — Earth formed about 4.54 billion years ago from a disk of gas and dust.',
@@ -40,6 +41,7 @@ en:{
  elementsLabel:'Element Friends — match the elements stars forged.'
 },
 vi:{
+ rules:'Luật chơi',close:'Đóng',fullscreen:'Toàn màn hình',
  score:' Điểm: {score}',time:'Thời gian: {time} giây',
  fact_hop:'Nhảy sao — Trọng lực kéo bụi sao lại với nhau. Đủ thời gian, bụi thành thế giới.',
  fact_puzzle:'Mảnh ghép Trái Đất — Trái Đất hình thành khoảng 4,54 tỷ năm trước từ đĩa khí và bụi.',
@@ -76,6 +78,7 @@ vi:{
  elementsLabel:'Bạn nguyên tố — ghép các nguyên tố mà sao đã rèn.'
 },
 fr:{
+ rules:'Règles',close:'Fermer',fullscreen:'Plein écran',
  score:' Score : {score}',
  time:'Temps : {time} s',
  fact_hop:'Saut d’étoile — La gravité rassemble la poussière d’étoiles. Avec le temps, la poussière devient des mondes.',
@@ -202,5 +205,58 @@ function guardianGame(){
 var GAMES={hop:hopGame,puzzle:function(){memoryGame(['🌍','🌋','🌊','☄️','🌙','⭐'].slice(0,3+diff*2),T('puzzleLabel'));},elements:function(){memoryGame(['H','O','C','Fe','Si','N'].slice(0,3+diff*2),T('elementsLabel'));},find:findGame,time:timeGame,earth:guardianGame};
 var lastStartCountAt=0,lastStartGame='',sessionRunning=false;
 document.getElementById('start').addEventListener('click',function(){game=document.getElementById('game').value;diff=parseInt(document.getElementById('difficulty').value,10);score=0;card.hidden=true;document.onkeydown=null;hud();startTimer();var nowMs=Date.now();_runStartedAt=nowMs;var freshTransition=!sessionRunning||game!==lastStartGame;if(freshTransition||nowMs-lastStartCountAt>=800){lastStartCountAt=nowMs;lastStartGame=game;try{var _all={};try{_all=JSON.parse(localStorage.getItem('ce-games-v1')||'{}');}catch(e){_all={};}if(!_all||typeof _all!=='object')_all={};var _r=_all[game]||{};_r.starts=(+_r.starts||0)+1;_r.lastPlayed=nowMs;_all[game]=_r;localStorage.setItem('ce-games-v1',JSON.stringify(_all));}catch(e){}try{if(window.CE_act)CE_act('play');}catch(e){}if(_classicHasRun&&game===_classicLastGame)ceTrack('game_restart',{content_id:game,restart_from:_classicEnded?'game_over':'hud'});ceTrack('game_start',{content_id:game,entry_point:'play_hub',challenge:'none'});_classicHasRun=true;_classicLastGame=game;_classicEnded=false;}sessionRunning=true;GAMES[game]();});
+/* ---- Rules overlay (full-screen reading layer) + fullscreen panel ---- */
+function classicRulesHtml(g){
+ var body='';
+ if(g==='hop')body='<p>'+T('hopHelp')+'</p><p>'+T('hopStatus')+'</p>';
+ else if(g==='puzzle')body='<p>'+T('puzzleLabel')+'</p><p>'+T('memoryFind')+'</p>';
+ else if(g==='elements')body='<p>'+T('elementsLabel')+'</p><p>'+T('memoryFind')+'</p>';
+ else if(g==='find')body='<p>'+T('findPrompt',{target:'🐚'})+'</p><p>'+T('findStatus',{target:'🐚'})+'</p>';
+ else if(g==='time')body='<p>'+T('timePrompt')+'</p><p>'+T('timeStart')+'</p>';
+ else if(g==='earth')body='<p>'+T('earthPrompt')+'</p><p>'+T('earthStart')+'</p>';
+ return body+'<div class="ce-science"><p>'+FACTS[g]+'</p></div>';
+}
+var rulesOv=document.createElement('div');
+rulesOv.className='ce-rules-overlay';rulesOv.id='classicRulesOverlay';rulesOv.hidden=true;
+rulesOv.setAttribute('role','dialog');rulesOv.setAttribute('aria-modal','true');rulesOv.setAttribute('aria-labelledby','classicRulesTitle');
+document.body.appendChild(rulesOv);
+var classicRulesOpen=false,classicTimerPaused=false,classicReturnFocus=null;
+function resumeClassicTimer(){clearInterval(timer);timer=setInterval(function(){time++;hud();},1000);}
+function openClassicRules(){
+ var sel=document.getElementById('game');var g=sel?sel.value:game;
+ var title=sel&&sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:g;
+ classicReturnFocus=document.activeElement;
+ if(sessionRunning&&timer){clearInterval(timer);classicTimerPaused=true;}
+ classicRulesOpen=true;document.body.classList.add('ce-rules-open');
+ rulesOv.innerHTML='<div class="ce-rules-panel"><div class="ce-rules-head"><h2 id="classicRulesTitle">'+T('rules')+' — '+title+'</h2>'+
+  '<button class="ce-rules-close" id="classicRulesClose" type="button" aria-label="'+T('close')+'">✕ '+T('close')+'</button></div>'+
+  '<div class="ce-rules-body">'+classicRulesHtml(g)+'</div>'+
+  '<div class="ce-rules-foot"><button class="btn btn-gold" id="classicRulesClose2" type="button">'+T('close')+'</button></div></div>';
+ rulesOv.hidden=false;
+ document.getElementById('classicRulesClose').addEventListener('click',closeClassicRules);
+ document.getElementById('classicRulesClose2').addEventListener('click',closeClassicRules);
+ var cb=document.getElementById('classicRulesClose');if(cb)cb.focus();
+}
+function closeClassicRules(){
+ if(!classicRulesOpen)return;
+ classicRulesOpen=false;rulesOv.hidden=true;rulesOv.innerHTML='';document.body.classList.remove('ce-rules-open');
+ if(classicTimerPaused){classicTimerPaused=false;if(sessionRunning)resumeClassicTimer();}
+ if(classicReturnFocus&&classicReturnFocus.focus)try{classicReturnFocus.focus();}catch(e){}
+}
+rulesOv.addEventListener('click',function(e){if(e.target===rulesOv)closeClassicRules();});
+document.addEventListener('keydown',function(e){
+ if(classicRulesOpen&&e.code==='Escape'){closeClassicRules();return;}
+ var panel=document.getElementById('classicPanel');
+ if(e.code==='Escape'&&panel&&panel.classList.contains('ce-classic-immersive')){panel.classList.remove('ce-classic-immersive');document.body.classList.remove('ce-playing');}
+});
+var crBtn=document.getElementById('classicRules');if(crBtn)crBtn.addEventListener('click',openClassicRules);
+var cfBtn=document.getElementById('classicFull');
+if(cfBtn)cfBtn.addEventListener('click',function(){
+ var panel=document.getElementById('classicPanel');if(!panel)return;
+ if(document.fullscreenElement){document.exitFullscreen();return;}
+ if(panel.classList.contains('ce-classic-immersive')){panel.classList.remove('ce-classic-immersive');document.body.classList.remove('ce-playing');return;}
+ if(panel.requestFullscreen){var p=panel.requestFullscreen();if(p&&p.catch)p.catch(function(){panel.classList.add('ce-classic-immersive');document.body.classList.add('ce-playing');});}
+ else{panel.classList.add('ce-classic-immersive');document.body.classList.add('ce-playing');}
+});
 hud();
 })();

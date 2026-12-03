@@ -204,3 +204,44 @@ body.ce-playing{overflow:hidden;overscroll-behavior:none}
 #board{touch-action:manipulation}
 #board .tile{min-width:48px;min-height:48px}
 #gameCanvas{max-width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+/* ---- Rules overlay: a full-screen reading layer above everything ---- */
+.ce-rules-overlay{position:fixed;inset:0;z-index:95;background:rgba(5,8,20,.78);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+.ce-rules-overlay[hidden]{display:none}
+.ce-rules-panel{position:relative;background:var(--surface-raised);color:var(--text);border:1px solid var(--border);border-radius:18px;width:100%;max-width:760px;max-height:94dvh;display:flex;flex-direction:column;box-shadow:var(--shadow);animation:cePop .35s cubic-bezier(.2,1.4,.4,1);overflow:hidden}
+.ce-rules-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);background:var(--surface)}
+.ce-rules-head h2{flex:1;margin:0;font-family:var(--font-display);font-size:1.25rem;text-align:left}
+.ce-rules-close{font:inherit;font-weight:800;border:2px solid var(--gold2);background:color-mix(in srgb,var(--gold) 14%,var(--surface-raised));color:var(--text);border-radius:12px;padding:.55rem .9rem;min-height:48px;min-width:48px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ce-rules-close:hover,.ce-rules-close:focus-visible{outline:2px solid var(--gold2);outline-offset:1px}
+.ce-rules-body{overflow-y:auto;padding:16px 22px 20px;font-size:1.06rem;line-height:1.65;text-align:left;-webkit-overflow-scrolling:touch}
+.ce-rules-body p{margin:.55em 0}
+.ce-rules-body h3{font-family:var(--font-display);margin:1em 0 .35em}
+.ce-rules-body ul,.ce-rules-body ol{margin:.4em 0 .8em;padding-left:1.4em}
+.ce-rules-body li{margin:.3em 0}
+.ce-rules-foot{border-top:1px solid var(--border);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;background:var(--surface)}
+.ce-rules-foot .btn{min-height:52px;min-width:min(320px,100%);font-size:1.02rem}
+body.ce-rules-open{overflow:hidden}
+@media(max-width:680px){
+ .ce-rules-overlay{padding:0;align-items:stretch}
+ .ce-rules-panel{max-width:100%;max-height:100dvh;height:100dvh;border-radius:0;border:0}
+ .ce-rules-body{font-size:1.04rem;padding:14px 18px 18px}
+ .ce-rules-head h2{font-size:1.12rem}
+}
+.ce-fold .ce-rules-overlay{justify-content:flex-start}
+.ce-fold .ce-rules-panel{max-width:min(640px,46vw)}
+@media(horizontal-viewport-segments:2){.ce-rules-panel{max-width:calc(env(viewport-segment-width 0 0) - 20px)}}
+/* ---- Fullscreen / immersive play: floating control bar over the stage ---- */
+#ceGame:fullscreen{position:relative}
+.ce-game.ce-immersive .ce-hud,#ceGame:fullscreen .ce-hud{position:absolute;top:calc(6px + env(safe-area-inset-top));left:calc(6px + env(safe-area-inset-left));right:calc(6px + env(safe-area-inset-right));z-index:6;margin:0;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(4px);box-shadow:0 4px 18px rgba(5,8,20,.25)}
+.ce-game.ce-immersive .ce-stage,#ceGame:fullscreen .ce-stage{flex:1 1 auto;min-height:0}
+.ce-hud{transition:background .35s ease}
+.ce-hud button,.ce-hud .stat2,.ce-mobilebar button{transition:opacity .35s ease}
+.ce-game.ce-hud-idle .ce-hud{background:color-mix(in srgb,var(--surface) 45%,transparent)}
+.ce-game.ce-hud-idle .ce-hud button,.ce-game.ce-hud-idle .ce-hud .stat2{opacity:.38}
+.ce-game.ce-hud-idle .ce-hud #ceExit{opacity:1}
+.ce-game.ce-hud-idle .ce-mobilebar button{opacity:.45}
+.ce-game.ce-hud-idle .ce-mobilebar #ceFull{opacity:1}
+@media(pointer:coarse) and (min-width:681px){.ce-hud button{min-height:48px;min-width:48px;padding:.55rem .85rem}}
+/* Classic hub games: fullscreen panel */
+#classicPanel:fullscreen{background:var(--bg,#0B1026);color:var(--text);overflow-y:auto;padding:14px;box-sizing:border-box}
+#classicPanel.ce-classic-immersive{position:fixed;inset:0;z-index:60;background:var(--bg,#0B1026);overflow-y:auto;padding:12px;box-sizing:border-box}
+#classicPanel:fullscreen #board,#classicPanel.ce-classic-immersive #board{min-height:58dvh}
