@@ -6,11 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for reviewing the CarboEvera Preface. Pages under review:
-        - English: https://carboevera.com/en/preface/
-        - Vietnamese: https://carboevera.com/vi/preface/
-
-        Please write in native, standard American English. For every finding, quote the exact sentence, explain the problem briefly, rate severity (Critical / Important / Minor), and give a concrete before → after rewrite. Accepted fixes are applied by the author's AI editor and published on the live site.
+        Read the Preface (English: https://carboevera.com/en/preface/ ·
+        Vietnamese: https://carboevera.com/vi/preface/), then fill in the
+        fields below and submit. That's all — the form guides you.
   - type: input
     id: reviewer
     attributes:

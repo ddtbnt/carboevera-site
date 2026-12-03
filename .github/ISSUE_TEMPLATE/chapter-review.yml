@@ -6,14 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for reviewing a CarboEvera chapter. Read the chapter live first
-        (reading room: https://carboevera.com/en/read/ — Vietnamese:
-        https://carboevera.com/vi/read/), then file one issue per chapter.
-        Write in native, standard American English (Vietnamese reviews in
-        natural Vietnamese). For every suggested fix, quote the exact passage,
-        rate severity (Critical / Important / Minor), and give a concrete
-        before → after rewrite. Accepted fixes are applied by the author's AI
-        editor and published on the live site.
+        Read the chapter (https://carboevera.com/en/read/ · Vietnamese:
+        https://carboevera.com/vi/read/), then fill in the fields below and
+        submit — one issue per chapter. That's all; the form guides you.
   - type: input
     id: reviewer
     attributes:
