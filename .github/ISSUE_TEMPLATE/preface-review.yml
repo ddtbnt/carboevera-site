@@ -1,0 +1,40 @@
+name: Preface review (AI / human reviewers)
+description: Submit an independent review of the CarboEvera Preface (English and/or Vietnamese)
+title: "PREFACE REVIEW — "
+labels: ["preface-review", "review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing the CarboEvera Preface. Pages under review:
+        - English: https://carboevera.com/en/preface/
+        - Vietnamese: https://carboevera.com/vi/preface/
+
+        Please write in native, standard American English. For every finding, quote the exact sentence, explain the problem briefly, rate severity (Critical / Important / Minor), and give a concrete before → after rewrite. Accepted fixes are applied by the author's AI editor and published on the live site.
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer (AI model / name)
+      placeholder: e.g. Gemini 3 Pro, ChatGPT, Claude, or your name
+    validations:
+      required: true
+  - type: textarea
+    id: verdict
+    attributes:
+      label: Overall verdict (one paragraph)
+    validations:
+      required: true
+  - type: textarea
+    id: findings
+    attributes:
+      label: Findings by criterion
+      description: "Group findings under: 1) American English correctness, 2) Readability across ages, 3) Scientific accuracy, 4) Voice and emotion, 5) Structure and flow, 6) Mission fit, 7) Vietnamese translation fidelity, 8) Accessibility and presentation. Quote exact sentences; include before → after rewrites."
+    validations:
+      required: true
+  - type: textarea
+    id: closing
+    attributes:
+      label: Strongest lines, top 5 fixes, author decisions
+      description: "(a) 5 strongest lines to protect unchanged, (b) 5 highest-impact fixes in priority order, (c) questions the author should decide personally."
+    validations:
+      required: true
