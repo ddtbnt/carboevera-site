@@ -212,11 +212,15 @@ function boot(){
        return '<div class="ce-stat"><b>'+String(s.value).replace(/[<>&"]/g,"")+'</b><small>'+String(s.label).replace(/[<>&"]/g,"")+"</small></div>";
      }).join("")+"</div>";
    }
+   var causeHtml="";
+   if(opts.cause&&opts.cause.title){
+     causeHtml='<div class="ce-cause"><div class="ce-cause-icon" aria-hidden="true">'+String(opts.cause.icon||"🌌")+'</div><div class="ce-cause-text"><b>'+String(opts.cause.title).replace(/[<>&"]/g,"")+"</b>"+(opts.cause.fact?"<p>"+String(opts.cause.fact).replace(/[<>&"]/g,"")+"</p>":"")+"</div></div>";
+   }
    showOverlay('<div class="ce-panel ce-endpanel"><div class="ce-endhead"><h2>'+(won?"🎉 "+t("youWin"):t("gameOver"))+"</h2>"+beatMsg+"</div>"+
     '<div class="ce-endmain"><div class="ce-bigscore">'+sc+"</div>"+
     '<p class="ce-scorelabel">'+t("yourScore")+(newBest?' · 🌟 '+t("newBest"):"")+"</p>"+
     '<div class="stars-big">'+starsText(st)+'</div><p class="ce-rank">'+rankName(st)+"</p>"+
-    statsHtml+
+    causeHtml+statsHtml+
     '<div class="btnrow"><button class="btn btn-gold" id="ceAgain" type="button">↻ '+t("playAgain")+'</button>'+
     '<button class="btn btn-ink" id="ceShare" type="button">📤 '+t("share")+'</button>'+
     '<button class="btn btn-ink" id="ceDownload" type="button">⬇ '+t("download")+'</button>'+

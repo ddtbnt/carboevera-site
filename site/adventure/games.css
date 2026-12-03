@@ -58,7 +58,9 @@
 .ce-overlay[hidden]{display:none}
 /* End-of-run celebratory modal: floats over the whole viewport, never scrolls the stage */
 .ce-overlay.ce-modal{position:fixed;inset:0;z-index:80;background:rgba(5,8,20,.66);backdrop-filter:blur(3px);padding:14px}
-.ce-panel.ce-endpanel{max-width:800px;max-height:94dvh;overflow-y:auto;animation:cePop .45s cubic-bezier(.2,1.4,.4,1);border:2px solid var(--gold2);background:linear-gradient(180deg,var(--surface-raised),var(--surface))}
+.ce-panel.ce-endpanel{max-width:800px;max-height:94dvh;overflow-y:auto;animation:cePop .45s cubic-bezier(.2,1.4,.4,1);border:2px solid var(--gold2);background:linear-gradient(180deg,var(--surface-raised),var(--surface));padding:14px 18px}
+.ce-endpanel .btnrow{margin-top:8px}
+.ce-endcards .ce-science{font-size:.86rem;line-height:1.42;padding:9px 12px}
 @keyframes cePop{from{transform:scale(.85) translateY(16px);opacity:0}to{transform:none;opacity:1}}
 .ce-endhead h2{color:var(--gold2);margin:.1em 0}
 .ce-endcards{text-align:left;display:grid;gap:10px;margin-top:12px}
@@ -68,10 +70,17 @@
  .ce-endhead{grid-column:1/-1}
  .ce-endcards{margin-top:0}
 }
-.ce-bigscore{font-family:var(--font-display);font-size:2.9rem;font-weight:800;line-height:1.05;color:var(--gold2)}
+.ce-bigscore{font-family:var(--font-display);font-size:2.35rem;font-weight:800;line-height:1.05;color:var(--gold2)}
 .ce-scorelabel{margin:.1em 0;color:var(--text-muted);font-weight:700}
 .ce-endpanel .stars-big{font-size:2.3rem;text-shadow:0 2px 16px rgba(232,179,75,.5)}
 .ce-rank{margin:.15em 0 .3em;font-family:var(--font-display);font-size:1.05rem}
+.ce-cause{display:flex;gap:9px;align-items:flex-start;text-align:left;background:color-mix(in srgb,var(--gold) 14%,var(--surface));border:1px solid var(--gold2);border-radius:14px;padding:8px 11px;margin:8px 0 2px}
+.ce-cause-icon{font-size:1.45rem;line-height:1.1}
+.ce-cause-text b{font-family:var(--font-display);font-size:.98rem}
+.ce-cause-text p{margin:.2em 0 0;font-size:.85rem;line-height:1.4;color:var(--text-muted)}
+.ce-endpanel .stars-big{font-size:1.9rem}
+.ce-endpanel .ce-stat{padding:5px 11px}
+.ce-endpanel .ce-stat b{font-size:1.1rem}
 .ce-stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
 .ce-stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:7px 14px;min-width:92px}
 .ce-stat b{display:block;font-size:1.25rem;font-family:var(--font-display)}

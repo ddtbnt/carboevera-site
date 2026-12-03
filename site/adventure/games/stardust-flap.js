@@ -13,7 +13,25 @@
         tapHint: "Tap or press Space to flap — catch the stars!",
         starsCollected: "Stars caught",
         bestCombo: "Best combo",
-        distance: "Distance"
+        distance: "Distance",
+        cometWarn: "Comet coming!",
+        bh_stellar: "Stellar black hole!",
+        bh_intermediate: "Intermediate black hole!",
+        bh_supermassive: "Supermassive black hole!",
+        death_blackhole_stellar_title: "Swallowed by a stellar black hole!",
+        death_blackhole_stellar_fact: "Stellar black holes are born when a giant star collapses under its own weight at the end of its life.",
+        death_blackhole_intermediate_title: "Caught by an intermediate black hole!",
+        death_blackhole_intermediate_fact: "Intermediate-mass black holes are rare middleweights — heavier than star-born ones, far lighter than the giants in galaxy centers. Astronomers are still hunting for them!",
+        death_blackhole_supermassive_title: "Lost in a supermassive black hole!",
+        death_blackhole_supermassive_fact: "At the center of our Milky Way sits Sagittarius A*, a supermassive black hole weighing as much as 4 million Suns!",
+        death_comet_title: "Hit by a comet!",
+        death_comet_fact: "Comets are icy space rocks. When one nears the Sun, its ice turns to gas and forms a glowing tail that always points away from the Sun.",
+        death_dwarf_title: "Touched a dwarf star!",
+        death_dwarf_fact: "A white dwarf packs almost a whole Sun's mass into a ball the size of Earth — tiny, but incredibly heavy!",
+        death_pulsar_title: "Caught by the pulsar beam!",
+        death_pulsar_fact: "Pulsars are spinning star cores that sweep beams of light around like a lighthouse — some spin hundreds of times every second!",
+        death_drift_title: "Drifted away into space!",
+        death_drift_fact: "In space there is no up or down. The gravity of stars and planets is what holds worlds — and travelers — in their paths."
       },
       vi: {
         flapBtn: "Vỗ cánh",
@@ -21,7 +39,25 @@
         tapHint: "Chạm hoặc nhấn Space để vỗ cánh — bắt các ngôi sao nhé!",
         starsCollected: "Sao đã bắt",
         bestCombo: "Combo cao nhất",
-        distance: "Quãng đường"
+        distance: "Quãng đường",
+        cometWarn: "Sao chổi tới!",
+        bh_stellar: "Hố đen sao!",
+        bh_intermediate: "Hố đen trung gian!",
+        bh_supermassive: "Hố đen siêu khối!",
+        death_blackhole_stellar_title: "Bị hố đen sao nuốt!",
+        death_blackhole_stellar_fact: "Hố đen sao sinh ra khi một ngôi sao khổng lồ sụp đổ dưới chính trọng lượng của mình vào cuối đời.",
+        death_blackhole_intermediate_title: "Lọt vào hố đen trung gian!",
+        death_blackhole_intermediate_fact: "Hố đen khối lượng trung gian là những 'hạng trung' hiếm gặp — nặng hơn hố đen sao nhưng nhẹ hơn nhiều so với những gã khổng lồ ở trung tâm thiên hà. Các nhà thiên văn vẫn đang săn tìm chúng!",
+        death_blackhole_supermassive_title: "Lọt vào hố đen siêu khối!",
+        death_blackhole_supermassive_fact: "Ở trung tâm Dải Ngân Hà của chúng ta có Sagittarius A*, một hố đen siêu khối nặng gấp 4 triệu lần Mặt Trời!",
+        death_comet_title: "Va vào sao chổi!",
+        death_comet_fact: "Sao chổi là những tảng đá băng trong vũ trụ. Khi đến gần Mặt Trời, băng biến thành khí tạo thành chiếc đuôi sáng luôn hướng ra xa Mặt Trời.",
+        death_dwarf_title: "Chạm vào sao lùn!",
+        death_dwarf_fact: "Sao lùn trắng nén gần như toàn bộ khối lượng của Mặt Trời vào một quả cầu chỉ bằng Trái Đất — nhỏ xíu mà nặng khủng khiếp!",
+        death_pulsar_title: "Bị tia pulsar quét trúng!",
+        death_pulsar_fact: "Pulsar là lõi sao quay tròn, quét các tia sáng quanh như ngọn hải đăng — có pulsar quay hàng trăm vòng mỗi giây!",
+        death_drift_title: "Trôi lạc vào vũ trụ!",
+        death_drift_fact: "Trong vũ trụ không có trên hay dưới. Chính trọng lực của các ngôi sao và hành tinh giữ các thế giới — và những kẻ du hành — trên quỹ đạo của chúng."
       },
       fr: {
         flapBtn: "Coup d’aile",
@@ -29,21 +65,42 @@
         tapHint: "Touche l’écran ou appuie sur Espace — attrape les étoiles !",
         starsCollected: "Étoiles attrapées",
         bestCombo: "Meilleur combo",
-        distance: "Distance"
+        distance: "Distance",
+        cometWarn: "Comète en approche !",
+        bh_stellar: "Trou noir stellaire !",
+        bh_intermediate: "Trou noir intermédiaire !",
+        bh_supermassive: "Trou noir supermassif !",
+        death_blackhole_stellar_title: "Avalé par un trou noir stellaire !",
+        death_blackhole_stellar_fact: "Les trous noirs stellaires naissent quand une étoile géante s’effondre sous son propre poids à la fin de sa vie.",
+        death_blackhole_intermediate_title: "Pris par un trou noir intermédiaire !",
+        death_blackhole_intermediate_fact: "Les trous noirs de masse intermédiaire sont des poids moyens très rares — plus lourds que ceux nés d’étoiles, bien plus légers que les géants au centre des galaxies. Les astronomes les recherchent encore !",
+        death_blackhole_supermassive_title: "Perdu dans un trou noir supermassif !",
+        death_blackhole_supermassive_fact: "Au centre de notre Voie lactée se trouve Sagittarius A*, un trou noir supermassif aussi lourd que 4 millions de Soleils !",
+        death_comet_title: "Percuté par une comète !",
+        death_comet_fact: "Les comètes sont des roches de glace. Près du Soleil, leur glace se transforme en gaz et forme une queue lumineuse toujours tournée à l’opposé du Soleil.",
+        death_dwarf_title: "Tu as touché une naine blanche !",
+        death_dwarf_fact: "Une naine blanche concentre presque toute la masse du Soleil dans une boule de la taille de la Terre — minuscule, mais incroyablement lourde !",
+        death_pulsar_title: "Pris dans le faisceau du pulsar !",
+        death_pulsar_fact: "Les pulsars sont des cœurs d’étoiles qui tournent et balayent des faisceaux de lumière comme un phare — certains tournent des centaines de fois par seconde !",
+        death_drift_title: "Perdu dans l’espace !",
+        death_drift_fact: "Dans l’espace, il n’y a ni haut ni bas. C’est la gravité des étoiles et des planètes qui maintient les mondes — et les voyageurs — sur leur trajectoire."
       }
     },
     rules: {
-      en: "<p>Carbo is a tiny grain of stardust flying through a young solar system. Catch the stars streaming toward you!</p><p><b>How to play:</b> Tap the canvas, press <b>Space</b>, or use the <b>Flap</b> button to flap upward. Gravity pulls you down between flaps.</p><p><b>Stars</b> score points. Catch them one after another to build a <b>combo</b> — up to <b>×5</b>! Rare <b>golden stars</b> are worth 5. Flying farther also adds points.</p><p><b>Nebula clouds</b> are soft and dreamy: inside one you drift slowly, your combo fades, and distance points pause. Float through or steer around them.</p><p><b>Black holes</b> are hungry! The glowing ring shows how far their gravity reaches — brighter rings pull harder. Flap to escape the pull, and never touch the dark core. Touching the top or bottom edge also ends the flight.</p><p><b>Stars:</b> score 50 for 1 star, 140 for 2 stars, and 300 for 3 stars.</p>",
-      vi: "<p>Carbo là một hạt bụi sao nhỏ bé bay qua hệ Mặt Trời trẻ. Hãy bắt những ngôi sao đang bay về phía bạn!</p><p><b>Cách chơi:</b> Chạm vào màn hình, nhấn phím <b>Space</b>, hoặc dùng nút <b>Vỗ cánh</b> để vỗ cánh bay lên. Trọng lực sẽ kéo bạn xuống giữa các lần vỗ cánh.</p><p><b>Ngôi sao</b> cho điểm. Bắt sao liên tiếp để xây <b>combo</b> — tối đa <b>×5</b>! <b>Sao vàng</b> hiếm được 5 điểm. Bay càng xa càng thêm điểm.</p><p><b>Đám mây tinh vân</b> mềm và mơ màng: ở trong đó bạn trôi chậm lại, combo mờ dần và điểm quãng đường tạm dừng. Hãy trôi qua hoặc lách vòng qua.</p><p><b>Hố đen</b> rất háu ăn! Vòng sáng cho biết lực hút vươn tới đâu — vòng càng sáng, hút càng mạnh. Vỗ cánh để thoát khỏi lực hút, và đừng bao giờ chạm vào lõi đen. Chạm mép trên hoặc mép dưới cũng kết thúc chuyến bay.</p><p><b>Sao:</b> đạt 50 điểm được 1 sao, 140 điểm được 2 sao, và 300 điểm được 3 sao.</p>",
-      fr: "<p>Carbo est un minuscule grain de poussière d’étoiles qui vole dans un jeune système solaire. Attrape les étoiles qui foncent vers toi !</p><p><b>Comment jouer :</b> touche l’écran, appuie sur <b>Espace</b> ou utilise le bouton <b>Coup d’aile</b> pour monter. La gravité te tire vers le bas entre deux coups d’aile.</p><p>Les <b>étoiles</b> rapportent des points. Attrape-les les unes après les autres pour construire un <b>combo</b> — jusqu’à <b>×5</b> ! Les rares <b>étoiles dorées</b> valent 5 points. Voler plus loin rapporte aussi des points.</p><p>Les <b>nuages de nébuleuse</b> sont doux et rêveurs : à l’intérieur, tu dérives lentement, ton combo s’efface et les points de distance se mettent en pause. Traverse-les ou contourne-les.</p><p>Les <b>trous noirs</b> ont très faim ! L’anneau lumineux montre jusqu’où leur gravité t’attire — plus l’anneau brille, plus l’attraction est forte. Donne des coups d’aile pour t’échapper, et ne touche jamais le cœur noir. Toucher le bord du haut ou du bas met aussi fin au vol.</p><p><b>Étoiles :</b> 50 points pour 1 étoile, 140 points pour 2 étoiles et 300 points pour 3 étoiles.</p>"
+      en: "<p>Carbo is a tiny grain of stardust flying through a young solar system. Catch the stars streaming toward you!</p><p><b>How to play:</b> Tap the canvas, press <b>Space</b>, or use the <b>Flap</b> button to flap upward. Gravity pulls you down between flaps.</p><p><b>Stars</b> score points. Catch them one after another to build a <b>combo</b> — up to <b>×5</b>! Rare <b>golden stars</b> are worth 5. Flying farther also adds points.</p><p><b>Nebula clouds</b> are soft and dreamy: inside one you drift slowly, your combo fades, and distance points pause. Float through or steer around them.</p><p><b>Black holes</b> come in three kinds: small <b>stellar</b> ones that yank hard up close, wide <b>intermediate</b> ones, and rare giant <b>supermassive</b> ones whose pull reaches far and slows everything near them. Inside a gravity ring your flaps grow weaker and your grain stretches — flap fast and cleverly to escape, and never touch the dark core! Touching the top or bottom edge also ends the flight.</p><p>Watch out for <b>comets</b>: a warning glint shows their path just before they streak across — dodge them! Small <b>dwarf stars</b> drift by with a strong pull in a tiny ring, and sometimes a <b>pulsar</b> sweeps its light beam across the sky — stay out of the beam!</p><p><b>Stars:</b> score 50 for 1 star, 140 for 2 stars, and 300 for 3 stars.</p>",
+      vi: "<p>Carbo là một hạt bụi sao nhỏ bé bay qua hệ Mặt Trời trẻ. Hãy bắt những ngôi sao đang bay về phía bạn!</p><p><b>Cách chơi:</b> Chạm vào màn hình, nhấn phím <b>Space</b>, hoặc dùng nút <b>Vỗ cánh</b> để vỗ cánh bay lên. Trọng lực sẽ kéo bạn xuống giữa các lần vỗ cánh.</p><p><b>Ngôi sao</b> cho điểm. Bắt sao liên tiếp để xây <b>combo</b> — tối đa <b>×5</b>! <b>Sao vàng</b> hiếm được 5 điểm. Bay càng xa càng thêm điểm.</p><p><b>Đám mây tinh vân</b> mềm và mơ màng: ở trong đó bạn trôi chậm lại, combo mờ dần và điểm quãng đường tạm dừng. Hãy trôi qua hoặc lách vòng qua.</p><p><b>Hố đen</b> có ba loại: <b>hố đen sao</b> nhỏ mà kéo gắt khi ở gần, <b>hố đen trung gian</b> vùng hút rộng, và <b>hố đen siêu khối</b> khổng lồ hiếm gặp với lực hút vươn xa, làm mọi thứ gần nó chậm lại. Ở trong vòng trọng lực, vỗ cánh sẽ yếu đi và hạt bụi bị kéo giãn — hãy vỗ cánh liên tục và khéo léo để thoát, và đừng bao giờ chạm vào lõi đen! Chạm mép trên hoặc mép dưới cũng kết thúc chuyến bay.</p><p>Hãy coi chừng <b>sao chổi</b>: một tia sáng cảnh báo hiện đường bay ngay trước khi chúng vụt qua — né ra nhé! <b>Sao lùn</b> nhỏ trôi qua với lực hút mạnh trong vòng hẹp, và đôi khi <b>pulsar</b> quét tia sáng ngang bầu trời — đừng ở trong tia sáng đó!</p><p><b>Sao:</b> đạt 50 điểm được 1 sao, 140 điểm được 2 sao, và 300 điểm được 3 sao.</p>",
+      fr: "<p>Carbo est un minuscule grain de poussière d’étoiles qui vole dans un jeune système solaire. Attrape les étoiles qui foncent vers toi !</p><p><b>Comment jouer :</b> touche l’écran, appuie sur <b>Espace</b> ou utilise le bouton <b>Coup d’aile</b> pour monter. La gravité te tire vers le bas entre deux coups d’aile.</p><p>Les <b>étoiles</b> rapportent des points. Attrape-les les unes après les autres pour construire un <b>combo</b> — jusqu’à <b>×5</b> ! Les rares <b>étoiles dorées</b> valent 5 points. Voler plus loin rapporte aussi des points.</p><p>Les <b>nuages de nébuleuse</b> sont doux et rêveurs : à l’intérieur, tu dérives lentement, ton combo s’efface et les points de distance se mettent en pause. Traverse-les ou contourne-les.</p><p>Il existe trois sortes de <b>trous noirs</b> : les petits <b>stellaires</b>, qui tirent fort de près ; les <b>intermédiaires</b>, à l’attraction large ; et les rares géants <b>supermassifs</b>, dont la gravité va loin et ralentit tout ce qui les approche. Dans un anneau de gravité, tes coups d’aile faiblissent et ton grain s’étire — bats des ailes vite et habilement pour t’échapper, et ne touche jamais le cœur noir ! Toucher le bord du haut ou du bas met aussi fin au vol.</p><p>Attention aux <b>comètes</b> : un éclat d’alerte montre leur trajectoire juste avant qu’elles ne foncent — esquive-les ! De petites <b>naines blanches</b> dérivent avec une forte attraction dans un anneau minuscule, et parfois un <b>pulsar</b> balaye son faisceau de lumière dans le ciel — reste hors du faisceau !</p><p><b>Étoiles :</b> 50 points pour 1 étoile, 140 points pour 2 étoiles et 300 points pour 3 étoiles.</p>"
     },
     create: function (ctx) {
       var g = ctx.g, W = ctx.W, H = ctx.H;
       var alive = true, finished = false, flying = false;
       var time = 0, scroll = 0, dist = 0;
       var player = null, starItems = [], nebulae = [], holes = [], floats = [], trail = [], bgStars = [], sparks = [];
+      var comets = [], dwarfs = [], cometWarn = null, pulsar = null;
       var starsCaught = 0, starScore = 0, streak = 0, comboTimer = 0, bestMult = 1;
       var starT = 0.6, nebT = 5, bhT = 7, wingT = 0, shieldT = 0, inNebula = false;
+      var cometT = 11, dwarfT = 17, pulsarT = 26, deathCause = null;
+      var gravityDepth = 0, superDepth = 0, nearHoleAngle = 0, timeScale = 1;
       var lastHud = "", shooting = null;
       var BASE_X = 210;
       var GRAV = 880, FLAP_V = -335;
@@ -96,33 +153,68 @@
           vy: (ctx.rng() - 0.5) * 26, hue: NEB_HUES[Math.floor(ctx.rng() * 3)], puffs: puffs
         });
       }
-      function spawnHole() {
-        var strongP = Math.min(0.35, 0.08 + time * 0.003);
-        var r = ctx.rng();
-        var tier = r < strongP ? 2 : r < strongP + 0.38 ? 1 : 0;
-        var conf = [
-          { R: 150, pull: 310 },
-          { R: 185, pull: 530 },
-          { R: 222, pull: 770 }
-        ][tier];
+      var BH_TYPES = {
+        stellar:      { R: 118, pull: 560, coreR: 12, disk: 2.7, label: "bh_stellar" },
+        intermediate: { R: 188, pull: 540, coreR: 18, disk: 3.4, label: "bh_intermediate" },
+        supermassive: { R: 268, pull: 460, coreR: 27, disk: 4.3, label: "bh_supermassive" }
+      };
+      function spawnHole(forceType) {
+        var type = forceType;
+        if (!type) {
+          var superP = Math.min(0.22, 0.02 + time * 0.0016); // rare, likelier late-game
+          var r = ctx.rng();
+          type = r < superP ? "supermassive" : r < superP + 0.32 ? "intermediate" : "stellar";
+        }
+        var conf = BH_TYPES[type];
         var parts = [];
         for (var i = 0; i < 12; i++) parts.push({ a: ctx.rng() * 6.28, d: 0.25 + ctx.rng() * 0.75, s: 0.6 + ctx.rng() * 1.4 });
         holes.push({
-          x: W + 260, y: 95 + ctx.rng() * (H - 190), tier: tier,
-          R: conf.R, pull: conf.pull, coreR: 17, spin: ctx.rng() * 6.28, parts: parts
+          x: W + 280, y: 100 + ctx.rng() * (H - 200), type: type,
+          tier: type === "supermassive" ? 2 : type === "intermediate" ? 1 : 0,
+          R: conf.R, pull: conf.pull, coreR: conf.coreR, disk: conf.disk,
+          spin: ctx.rng() * 6.28, parts: parts, labelT: 2.4
         });
+      }
+      function spawnCometWarn() {
+        // Telegraph: glint + dashed path at the right edge for ~0.6s.
+        var y0 = 60 + ctx.rng() * (H - 120);
+        var vy = (ctx.rng() - 0.5) * 2 * (150 + ctx.rng() * 170);
+        cometWarn = { t: 0.62, y0: y0, vy: vy, vx: -(660 + ctx.rng() * 260) };
+      }
+      function launchComet() {
+        if (!cometWarn) return;
+        comets.push({ x: W + 30, y: cometWarn.y0, vx: cometWarn.vx, vy: cometWarn.vy, r: 13 });
+        cometWarn = null;
+        ctx.sound("shoot");
+      }
+      function spawnDwarf() {
+        dwarfs.push({
+          x: W + 160, y: 80 + ctx.rng() * (H - 160),
+          vy: (ctx.rng() - 0.5) * 22, R: 118, pull: 980, coreR: 13, spin: ctx.rng() * 6.28
+        });
+      }
+      function spawnPulsar() {
+        pulsar = {
+          x: W - 34, y: 90 + ctx.rng() * (H - 180),
+          t: 0, warnT: 0.85, activeT: 4.4, baseA: Math.PI, sweep: 0.5 + ctx.rng() * 0.25,
+          phase: ctx.rng() * 6.28
+        };
       }
       function flap() {
         if (!alive || finished || !player) return;
         flying = true;
-        player.vy = inNebula ? -245 : FLAP_V;
+        // Inside a gravity well, flaps weaken with depth (spaghettification zone).
+        var lift = (inNebula ? -245 : FLAP_V) * (1 - 0.58 * gravityDepth);
+        player.vy = lift;
         wingT = 0.2;
-        shieldT = 0.28; // brief gravity shield makes escapes feel fair
+        shieldT = 0.28; // brief gravity shield makes escapes feel fair (weaker when deep)
         ctx.sound("pop");
       }
-      function endRun() {
+      var CAUSE_ICONS = { blackhole_stellar: "🕳️", blackhole_intermediate: "🕳️", blackhole_supermassive: "🕳️", comet: "☄️", dwarf: "⭐", pulsar: "📡", drift: "🌌" };
+      function endRun(cause) {
         if (finished) return;
         finished = true;
+        deathCause = cause || "drift";
         ctx.sound("hit");
         for (var i = 0; i < 22; i++) {
           sparks.push({ x: player.x, y: player.y, vx: (Math.random() - 0.5) * 260, vy: (Math.random() - 0.5) * 260, life: 0.7 + Math.random() * 0.5 });
@@ -130,14 +222,23 @@
         var s = currentScore();
         var st = s >= 300 ? 3 : s >= 140 ? 2 : s >= 50 ? 1 : 0;
         var meters = Math.round(dist / 50);
+        var causeTitle = ctx.t("death_" + deathCause + "_title");
         ctx.end(s, {
           won: false, stars: st,
+          cause: {
+            icon: CAUSE_ICONS[deathCause] || "🌌",
+            title: causeTitle,
+            fact: ctx.t("death_" + deathCause + "_fact")
+          },
           stats: [
             { label: ctx.t("starsCollected"), value: "★ " + starsCaught },
             { label: ctx.t("bestCombo"), value: "×" + bestMult },
             { label: ctx.t("distance"), value: meters + " m" }
           ],
-          cardLines: [ctx.t("starsCollected") + ": " + starsCaught + " · " + ctx.t("bestCombo") + " ×" + bestMult + " · " + meters + " m"]
+          cardLines: [
+            ctx.t("starsCollected") + ": " + starsCaught + " · " + ctx.t("bestCombo") + " ×" + bestMult + " · " + meters + " m",
+            (CAUSE_ICONS[deathCause] || "") + " " + causeTitle
+          ]
         });
       }
 
@@ -191,7 +292,8 @@
           return;
         }
 
-        scroll += spd * dt;
+        var dtw = dt * timeScale; // world slows near a supermassive black hole
+        scroll += spd * dtw;
         // Nebula membership first (affects physics below).
         inNebula = false;
         for (i = 0; i < nebulae.length; i++) {
@@ -199,7 +301,7 @@
           var ex = (player.x - nb.x) / nb.rx, ey = (player.y - nb.y) / nb.ry;
           if (ex * ex + ey * ey < 1) { inNebula = true; break; }
         }
-        if (!inNebula) dist += spd * dt;
+        if (!inNebula) dist += spd * dtw;
 
         // Combo timer.
         if (comboTimer > 0) {
@@ -207,9 +309,36 @@
           if (comboTimer <= 0 && streak > 0) { streak = 0; syncHud(); }
         }
 
+        // Gravity depth first: controls degrade the deeper you are in a well.
+        gravityDepth = 0;
+        superDepth = 0;
+        var nearD = 1e9;
+        for (i = 0; i < holes.length; i++) {
+          var bh0 = holes[i];
+          var dx0 = bh0.x - player.x, dy0 = bh0.y - player.y;
+          var d0 = Math.sqrt(dx0 * dx0 + dy0 * dy0) || 1;
+          if (d0 < bh0.R) {
+            var f0 = 1 - d0 / bh0.R;
+            if (f0 > gravityDepth) gravityDepth = f0;
+            if (bh0.type === "supermassive" && f0 > superDepth) superDepth = f0;
+            if (d0 < nearD) { nearD = d0; nearHoleAngle = Math.atan2(dy0, dx0); }
+          }
+        }
+        for (i = 0; i < dwarfs.length; i++) {
+          var dw0 = dwarfs[i];
+          var ddx0 = dw0.x - player.x, ddy0 = dw0.y - player.y;
+          var dd0 = Math.sqrt(ddx0 * ddx0 + ddy0 * ddy0) || 1;
+          if (dd0 < dw0.R) {
+            var df0 = 1 - dd0 / dw0.R;
+            if (df0 > gravityDepth) gravityDepth = df0;
+            if (dd0 < nearD) { nearD = dd0; nearHoleAngle = Math.atan2(ddy0, ddx0); }
+          }
+        }
+        timeScale = 1 - 0.32 * superDepth;
+        // Flap shield still helps, but weakens when deep in a well.
+        var shield = shieldT > 0 ? 0.45 + 0.42 * gravityDepth : 1;
         // Black-hole gravity.
         var ax = 0, ay = 0;
-        var shield = shieldT > 0 ? 0.45 : 1;
         for (i = 0; i < holes.length; i++) {
           var bh = holes[i];
           var dx = bh.x - player.x, dy = bh.y - player.y;
@@ -220,7 +349,20 @@
             ax += (dx / d) * a + (-dy / d) * a * 0.32;
             ay += (dy / d) * a + (dx / d) * a * 0.32;
           }
-          if (d < bh.coreR + player.r * 0.62) { endRun(); return; }
+          if (d < bh.coreR + player.r * 0.62) { endRun("blackhole_" + bh.type); return; }
+        }
+        // Dwarf-star gravity: tight radius, strong localized pull.
+        for (i = 0; i < dwarfs.length; i++) {
+          var dw = dwarfs[i];
+          var ddx = dw.x - player.x, ddy = dw.y - player.y;
+          var dd = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+          if (dd < dw.R) {
+            var df = 1 - dd / dw.R;
+            var da = dw.pull * df * df * 1.9 * shield;
+            ax += (ddx / dd) * da;
+            ay += (ddy / dd) * da;
+          }
+          if (dd < dw.coreR + player.r * 0.62) { endRun("dwarf"); return; }
         }
 
         // Player physics.
@@ -237,7 +379,7 @@
         player.y += player.vy * dt;
         if (player.y - player.r <= 2 || player.y + player.r >= H - 4) {
           player.y = clamp(player.y, player.r + 2, H - player.r - 4);
-          endRun();
+          endRun("drift");
           return;
         }
 
@@ -254,11 +396,29 @@
           spawnHole();
           bhT = Math.max(3.4, 7.5 - time * 0.045) * (0.75 + ctx.rng() * 0.6);
         }
+        // Comets: telegraphed, occasional, faster cadence late-game.
+        if (cometWarn) {
+          cometWarn.t -= dt;
+          if (cometWarn.t <= 0) launchComet();
+        } else {
+          cometT -= dt;
+          if (cometT <= 0) {
+            spawnCometWarn();
+            var late = Math.min(1, time / 90);
+            cometT = (12 + ctx.rng() * 8) * (1 - late * 0.35);
+          }
+        }
+        dwarfT -= dt;
+        if (dwarfT <= 0) { spawnDwarf(); dwarfT = 18 + ctx.rng() * 12; }
+        if (!pulsar) {
+          pulsarT -= dt;
+          if (pulsarT <= 0) { spawnPulsar(); pulsarT = 26 + ctx.rng() * 14; }
+        }
 
         // Stars.
         for (i = starItems.length - 1; i >= 0; i--) {
           p = starItems[i];
-          p.x -= spd * p.spd * dt;
+          p.x -= spd * p.spd * dtw;
           p.y = p.baseY + Math.sin(time * p.freq + p.phase) * p.amp;
           var sdx = p.x - player.x, sdy = p.y - player.y;
           var cr = p.r + player.r + 7;
@@ -283,7 +443,7 @@
         // Nebulae drift.
         for (i = nebulae.length - 1; i >= 0; i--) {
           p = nebulae[i];
-          p.x -= spd * 0.5 * dt;
+          p.x -= spd * 0.5 * dtw;
           p.y += p.vy * dt;
           if (p.y < p.ry * 0.6) { p.y = p.ry * 0.6; p.vy = Math.abs(p.vy); }
           if (p.y > H - p.ry * 0.6) { p.y = H - p.ry * 0.6; p.vy = -Math.abs(p.vy); }
@@ -292,11 +452,50 @@
         // Black holes drift + core re-check after movement.
         for (i = holes.length - 1; i >= 0; i--) {
           p = holes[i];
-          p.x -= spd * 0.82 * dt;
+          p.x -= spd * 0.82 * dtw;
           p.spin += dt * (1.6 + p.tier * 0.7);
+          if (p.labelT > 0) p.labelT -= dt;
           var hdx = p.x - player.x, hdy = p.y - player.y;
-          if (hdx * hdx + hdy * hdy < Math.pow(p.coreR + player.r * 0.62, 2)) { endRun(); return; }
+          if (hdx * hdx + hdy * hdy < Math.pow(p.coreR + player.r * 0.62, 2)) { endRun("blackhole_" + p.type); return; }
           if (p.x + p.R < -80) holes.splice(i, 1);
+        }
+        // Comets streak diagonally; forgiving hitbox.
+        for (i = comets.length - 1; i >= 0; i--) {
+          p = comets[i];
+          p.x += p.vx * dtw;
+          p.y += p.vy * dtw;
+          var cdx = p.x - player.x, cdy = p.y - player.y;
+          if (cdx * cdx + cdy * cdy < Math.pow(p.r + player.r * 0.55, 2)) { endRun("comet"); return; }
+          if (p.x < -120 || p.y < -80 || p.y > H + 80) comets.splice(i, 1);
+        }
+        // Dwarf stars drift slowly; solid core.
+        for (i = dwarfs.length - 1; i >= 0; i--) {
+          p = dwarfs[i];
+          p.x -= spd * 0.55 * dtw;
+          p.y += p.vy * dt;
+          p.spin += dt * 2.2;
+          if (p.y < 50) { p.y = 50; p.vy = Math.abs(p.vy); }
+          if (p.y > H - 50) { p.y = H - 50; p.vy = -Math.abs(p.vy); }
+          var wdx = p.x - player.x, wdy = p.y - player.y;
+          if (wdx * wdx + wdy * wdy < Math.pow(p.coreR + player.r * 0.62, 2)) { endRun("dwarf"); return; }
+          if (p.x + p.R < -60) dwarfs.splice(i, 1);
+        }
+        // Pulsar: telegraph beam, then a slow vertical sweep.
+        if (pulsar) {
+          pulsar.t += dt;
+          var pa = pulsar.baseA + Math.sin(pulsar.t * 0.55 + pulsar.phase) * pulsar.sweep;
+          pulsar.angle = pa;
+          if (pulsar.t > pulsar.warnT && pulsar.t < pulsar.warnT + pulsar.activeT) {
+            // Distance from player to beam ray.
+            var bx = Math.cos(pa), by = Math.sin(pa);
+            var px = player.x - pulsar.x, py = player.y - pulsar.y;
+            var proj = px * bx + py * by;
+            if (proj > 0) {
+              var perp = Math.abs(px * by - py * bx);
+              if (perp < 11 + player.r * 0.45) { endRun("pulsar"); return; }
+            }
+          }
+          if (pulsar.t >= pulsar.warnT + pulsar.activeT) pulsar = null;
         }
         syncHud();
       }
@@ -406,7 +605,7 @@
         g.save();
         g.translate(bh.x, bh.y);
         g.rotate(-0.32);
-        var dg = g.createLinearGradient(-bh.coreR * 3.4, 0, bh.coreR * 3.4, 0);
+        var dg = g.createLinearGradient(-bh.coreR * bh.disk, 0, bh.coreR * bh.disk, 0);
         dg.addColorStop(0, "rgba(255,140,80,0)");
         dg.addColorStop(0.3, "rgba(255,160,90,0.85)");
         dg.addColorStop(0.5, "rgba(255,225,170,0.95)");
@@ -414,14 +613,14 @@
         dg.addColorStop(1, "rgba(150,90,255,0)");
         g.fillStyle = dg;
         g.beginPath();
-        g.ellipse(0, 0, bh.coreR * 3.4, bh.coreR * 0.85, 0, 0, 6.29);
+        g.ellipse(0, 0, bh.coreR * bh.disk, bh.coreR * 0.85, 0, 0, 6.29);
         g.fill();
         g.strokeStyle = "rgba(255,200,140,0.7)";
         g.lineWidth = 2;
         g.setLineDash([14, 10]);
         g.lineDashOffset = -time * 60;
         g.beginPath();
-        g.ellipse(0, 0, bh.coreR * 2.5, bh.coreR * 0.62, 0, 0, 6.29);
+        g.ellipse(0, 0, bh.coreR * bh.disk * 0.74, bh.coreR * 0.62, 0, 0, 6.29);
         g.stroke();
         g.setLineDash([]);
         g.restore();
@@ -434,6 +633,144 @@
         g.strokeStyle = "rgba(255,205,150,0.95)";
         g.lineWidth = 2.4;
         g.beginPath(); g.arc(bh.x, bh.y, bh.coreR + 1.5, 0, 6.29); g.stroke();
+        // Type label when the hole first appears.
+        if (bh.labelT > 0) {
+          var la = clamp(bh.labelT, 0, 1);
+          g.font = "800 16px system-ui, sans-serif";
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          var label = ctx.t(BH_TYPES[bh.type].label);
+          var lw = g.measureText(label).width + 26;
+          var lx = clamp(bh.x, lw / 2 + 6, W - lw / 2 - 6), ly = bh.y - bh.coreR - 34;
+          g.fillStyle = "rgba(11,16,38," + (0.82 * la).toFixed(3) + ")";
+          rr(lx - lw / 2, ly - 14, lw, 28, 14); g.fill();
+          g.strokeStyle = "rgba(190,150,255," + (0.8 * la).toFixed(3) + ")";
+          g.lineWidth = 1.5;
+          rr(lx - lw / 2, ly - 14, lw, 28, 14); g.stroke();
+          g.fillStyle = "rgba(255,243,214," + la.toFixed(3) + ")";
+          g.fillText(label, lx, ly + 1);
+        }
+      }
+      function drawCometWarn() {
+        if (!cometWarn) return;
+        var cw = cometWarn;
+        var blink = 0.55 + 0.45 * Math.sin(time * 18);
+        // Dashed predicted path.
+        g.strokeStyle = "rgba(255,170,120," + (0.5 * blink).toFixed(3) + ")";
+        g.lineWidth = 2.5;
+        g.setLineDash([12, 10]);
+        g.beginPath();
+        g.moveTo(W, cw.y0);
+        g.lineTo(W + cw.vx * 1.15, cw.y0 + cw.vy * 1.15);
+        g.stroke();
+        g.setLineDash([]);
+        // Warning glint + label at the edge.
+        g.save();
+        g.translate(W - 16, cw.y0);
+        g.rotate(time * 3);
+        g.fillStyle = "rgba(255,205,120," + blink.toFixed(3) + ")";
+        starPath(0, 0, 13, 0);
+        g.fill();
+        g.restore();
+        g.font = "800 15px system-ui, sans-serif";
+        g.textAlign = "right";
+        g.textBaseline = "middle";
+        g.fillStyle = "rgba(255,205,120," + blink.toFixed(3) + ")";
+        g.fillText(ctx.t("cometWarn"), W - 38, cw.y0 - 20);
+        g.textAlign = "center";
+      }
+      function drawComet(c) {
+        var ang = Math.atan2(c.vy, c.vx);
+        var tailLen = 110;
+        var tx = c.x - Math.cos(ang) * tailLen, ty = c.y - Math.sin(ang) * tailLen;
+        var tg = g.createLinearGradient(c.x, c.y, tx, ty);
+        tg.addColorStop(0, "rgba(200,240,255,0.85)");
+        tg.addColorStop(0.4, "rgba(140,210,255,0.4)");
+        tg.addColorStop(1, "rgba(140,210,255,0)");
+        g.strokeStyle = tg;
+        g.lineWidth = 7;
+        g.lineCap = "round";
+        g.beginPath(); g.moveTo(c.x, c.y); g.lineTo(tx, ty); g.stroke();
+        g.lineWidth = 3;
+        g.beginPath(); g.moveTo(c.x, c.y); g.lineTo(tx * 0.7 + c.x * 0.3, ty + 10); g.stroke();
+        g.shadowBlur = 18;
+        g.shadowColor = "#BEE8FF";
+        var cg = g.createRadialGradient(c.x - 3, c.y - 3, 2, c.x, c.y, c.r + 4);
+        cg.addColorStop(0, "#FFFFFF");
+        cg.addColorStop(0.6, "#CFEFFE");
+        cg.addColorStop(1, "#7FB8D8");
+        g.fillStyle = cg;
+        g.beginPath(); g.arc(c.x, c.y, c.r, 0, 6.29); g.fill();
+        g.shadowBlur = 0;
+        g.fillStyle = "rgba(90,140,170,0.55)";
+        g.beginPath(); g.arc(c.x + 3, c.y + 3, 3.4, 0, 6.29); g.fill();
+        g.beginPath(); g.arc(c.x - 4, c.y - 2, 2.4, 0, 6.29); g.fill();
+      }
+      function drawDwarf(dw) {
+        // Tight gravity ring (compact but strong).
+        g.strokeStyle = "rgba(160,220,255," + (0.3 + 0.08 * Math.sin(time * 3.4)).toFixed(3) + ")";
+        g.lineWidth = 2;
+        g.setLineDash([8, 8]);
+        g.lineDashOffset = -time * 30;
+        g.beginPath(); g.arc(dw.x, dw.y, dw.R, 0, 6.29); g.stroke();
+        g.setLineDash([]);
+        // Compact glow.
+        var dg2 = g.createRadialGradient(dw.x, dw.y, 2, dw.x, dw.y, dw.coreR * 3.2);
+        dg2.addColorStop(0, "rgba(220,245,255,0.75)");
+        dg2.addColorStop(0.5, "rgba(160,220,255,0.28)");
+        dg2.addColorStop(1, "rgba(160,220,255,0)");
+        g.fillStyle = dg2;
+        g.beginPath(); g.arc(dw.x, dw.y, dw.coreR * 3.2, 0, 6.29); g.fill();
+        // Bright white-blue star with sparkle cross.
+        g.shadowBlur = 20;
+        g.shadowColor = "#DFF4FF";
+        g.fillStyle = "#F4FCFF";
+        g.beginPath(); g.arc(dw.x, dw.y, dw.coreR, 0, 6.29); g.fill();
+        g.shadowBlur = 0;
+        g.strokeStyle = "rgba(220,245,255,0.9)";
+        g.lineWidth = 2.2;
+        g.lineCap = "round";
+        var sp = dw.coreR * (1.7 + 0.25 * Math.sin(time * 5 + dw.spin));
+        g.beginPath();
+        g.moveTo(dw.x - sp, dw.y); g.lineTo(dw.x + sp, dw.y);
+        g.moveTo(dw.x, dw.y - sp); g.lineTo(dw.x, dw.y + sp);
+        g.stroke();
+        g.fillStyle = "#BFE6FF";
+        g.beginPath(); g.arc(dw.x, dw.y, dw.coreR * 0.45, 0, 6.29); g.fill();
+      }
+      function drawPulsar() {
+        if (!pulsar) return;
+        var pu = pulsar;
+        var active = pu.t > pu.warnT;
+        var a = pu.angle != null ? pu.angle : pu.baseA;
+        var len = W + 120;
+        var ex = pu.x + Math.cos(a) * len, ey = pu.y + Math.sin(a) * len;
+        // Beam (faint telegraph, bright when active).
+        g.lineCap = "round";
+        g.strokeStyle = active ? "rgba(140,230,255,0.32)" : "rgba(140,230,255,0.14)";
+        g.lineWidth = active ? 22 : 12;
+        g.beginPath(); g.moveTo(pu.x, pu.y); g.lineTo(ex, ey); g.stroke();
+        g.strokeStyle = active ? "rgba(220,250,255,0.9)" : "rgba(220,250,255,0.35)";
+        g.lineWidth = active ? 4 : 2;
+        if (!active) g.setLineDash([14, 12]);
+        g.beginPath(); g.moveTo(pu.x, pu.y); g.lineTo(ex, ey); g.stroke();
+        g.setLineDash([]);
+        // Pulsar star with rotating sparkle.
+        g.shadowBlur = 16;
+        g.shadowColor = "#8CE8FF";
+        g.fillStyle = "#EAFBFF";
+        g.beginPath(); g.arc(pu.x, pu.y, 10, 0, 6.29); g.fill();
+        g.shadowBlur = 0;
+        g.save();
+        g.translate(pu.x, pu.y);
+        g.rotate(time * 4);
+        g.strokeStyle = "rgba(190,240,255,0.85)";
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(-17, 0); g.lineTo(17, 0);
+        g.moveTo(0, -17); g.lineTo(0, 17);
+        g.stroke();
+        g.restore();
       }
       function drawStarItem(p) {
         var pulse = 1 + Math.sin(time * 4 + p.phase) * 0.1;
@@ -464,7 +801,16 @@
         }
         g.globalAlpha = 1;
         g.save();
-        g.translate(player.x, player.y);
+        // In a gravity well the grain wobbles and stretches toward the hole
+        // (gentle, kid-friendly spaghettification).
+        var wobX = gravityDepth > 0.1 ? Math.sin(time * 42) * gravityDepth * 3.2 : 0;
+        var wobY = gravityDepth > 0.1 ? Math.cos(time * 37) * gravityDepth * 2.6 : 0;
+        g.translate(player.x + wobX, player.y + wobY);
+        if (gravityDepth > 0.06) {
+          g.rotate(nearHoleAngle);
+          g.scale(1 + 0.38 * gravityDepth, 1 - 0.2 * gravityDepth);
+          g.rotate(-nearHoleAngle);
+        }
         g.rotate(clamp(player.vy / 950, -0.42, 0.52));
         // Wing (fast flutter right after a flap).
         var wingA = wingT > 0 ? -0.9 + Math.sin(time * 46) * 0.55 : -0.45 + Math.sin(time * 9) * 0.18;
@@ -512,8 +858,12 @@
         drawBackground();
         var i;
         for (i = 0; i < nebulae.length; i++) drawNebula(nebulae[i]);
+        drawPulsar();
         for (i = 0; i < holes.length; i++) drawHole(holes[i]);
+        for (i = 0; i < dwarfs.length; i++) drawDwarf(dwarfs[i]);
         for (i = 0; i < starItems.length; i++) drawStarItem(starItems[i]);
+        drawCometWarn();
+        for (i = 0; i < comets.length; i++) drawComet(comets[i]);
         drawPlayer();
         // End sparks.
         g.fillStyle = "#FFE9B0";
@@ -584,8 +934,37 @@
           stars: starsCaught, score: currentScore(), flying: flying, inNebula: inNebula,
           holes: holes.length, nebulae: nebulae.length, starItems: starItems.length,
           holeX: nh ? nh.x : null, holeY: nh ? nh.y : null, holeTier: nh ? nh.tier : null,
-          starX: ns ? ns.x : null, starY: ns ? ns.y : null
+          starX: ns ? ns.x : null, starY: ns ? ns.y : null,
+          comets: comets.length, cometWarn: !!cometWarn, dwarfs: dwarfs.length,
+          pulsar: !!pulsar, pulsarActive: pulsar ? pulsar.t > pulsar.warnT : false,
+          deathCause: deathCause, finished: finished,
+          holeType: nh ? nh.type : null, holeR: nh ? nh.R : null, holeCoreR: nh ? nh.coreR : null,
+          gravityDepth: gravityDepth, superDepth: superDepth, timeScale: timeScale
         };
+      };
+      window.CE_FLAP_DEBUG = {
+        spawnComet: function () { spawnCometWarn(); },
+        spawnDwarf: function () { spawnDwarf(); },
+        spawnPulsar: function () { spawnPulsar(); },
+        spawnHole: function () { spawnHole(); },
+        spawnHoleType: function (type) { spawnHole(type); },
+        placeHole: function (type, x, y) {
+          spawnHole(type);
+          var h = holes[holes.length - 1];
+          h.x = x; h.y = y;
+          return { x: h.x, y: h.y, R: h.R, coreR: h.coreR };
+        },
+        flap: function () { flap(); },
+        holeInfo: function () {
+          return holes.map(function (h) { return { type: h.type, x: h.x, y: h.y, R: h.R, coreR: h.coreR, pull: h.pull }; });
+        },
+        setPlayer: function (x, y) { if (player) { player.x = x; player.y = y; player.vx = 0; player.vy = 0; } },
+        aimCometAtPlayer: function () {
+          if (!player) return;
+          cometWarn = { t: 0.62, y0: player.y, vy: 0, vx: -760 };
+        },
+        kill: function (cause) { endRun(cause); },
+        clearHazards: function () { holes = []; dwarfs = []; comets = []; cometWarn = null; pulsar = null; gravityDepth = 0; superDepth = 0; timeScale = 1; }
       };
 
       ctx.onKey(function (e) {
@@ -614,15 +993,23 @@
           starT = 0.6;
           nebT = 5;
           bhT = 7;
+          cometT = 11;
+          dwarfT = 17;
+          pulsarT = 26;
           wingT = 0;
           shieldT = 0;
           inNebula = false;
+          deathCause = null;
           lastHud = "";
           shooting = null;
           player = { x: BASE_X, y: H / 2, vx: 0, vy: 0, r: 15 };
           starItems = [];
           nebulae = [];
           holes = [];
+          comets = [];
+          dwarfs = [];
+          cometWarn = null;
+          pulsar = null;
           floats = [];
           trail = [];
           sparks = [];
