@@ -30,9 +30,9 @@
 </span></span>
 <span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> EN <span aria-hidden="true">▾</span></button>
 <span class="flag-menu" id="flagMenu" role="menu" aria-label="Choose language">
-<a href="/en/ages/vol-003/" aria-current="true"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
-<a href="/vi/ages/vol-003/"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
-<a href="/fr/ages/vol-003/"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<a href="/en/ages/vol-003/" data-ce-lang="en" aria-current="true"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/ages/vol-003/" data-ce-lang="vi"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/ages/vol-003/" data-ce-lang="fr"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
 <hr class="lang-div">
 <div class="lang-soon-label">Coming soon</div>
 <span class="lang-soon">🇨🇳 简体中文</span>
@@ -74,5 +74,5 @@
 </div></footer>
 <span id="themeLive" class="sr-only" aria-live="polite"></span>
 <script src="/icons-data.js" defer></script>
-<script src="/reader.js" defer></script>
+<script src="/reader.js" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
 </body></html>
