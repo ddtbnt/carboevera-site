@@ -1,50 +1,59 @@
-/* CarboEvera — Primeval Drop (Hydra). Canvas game for games-engine.js. */
+/* CarboEvera — Primeval Drop (Hydra). Endless descent edition.
+   The droplet starts with 100% water. Collect small droplets (+1–5%),
+   dodge suns, meteors, flying rocks and black holes that drain your water.
+   At 0% you evaporate; stray too close to a black hole and you are swallowed. */
 (function () {
   "use strict";
   window.CE_GAME = {
     size: { w: 800, h: 500 },
     strings: {
       en: {
-        depth: "Depth",
         water: "Water",
-        evap: "Evaporation",
-        splash: "Splash! You reached the ocean!",
-        hotText: "Hot!"
+        depth: "Depth",
+        hotText: "Hot!",
+        evaporated: "Evaporated…",
+        swallowed: "Swallowed by the black hole!",
+        plusWater: "+{n}% water",
+        minusWater: "−{n}%"
       },
       vi: {
-        depth: "Độ sâu",
         water: "Nước còn",
-        evap: "Bốc hơi",
-        splash: "Ùm! Bạn đã tới đại dương!",
-        hotText: "Nóng quá!"
+        depth: "Độ sâu",
+        hotText: "Nóng quá!",
+        evaporated: "Bốc hơi mất rồi…",
+        swallowed: "Bị hố đen nuốt chửng!",
+        plusWater: "+{n}% nước",
+        minusWater: "−{n}%"
       },
       fr: {
-        depth: "Profondeur",
         water: "Eau restante",
-        evap: "Évaporation",
-        splash: "Plouf ! Tu as atteint l’océan !",
-        hotText: "Chaud !"
+        depth: "Profondeur",
+        hotText: "Chaud !",
+        evaporated: "Évaporée…",
+        swallowed: "Avalée par le trou noir !",
+        plusWater: "+{n} % d’eau",
+        minusWater: "−{n} %"
       }
     },
     rules: {
-      en: "<p>Hydra sends a brave droplet down to the first ocean of young Earth. Guide it past hot rock and steam — do not let it evaporate!</p><p><b>Controls:</b> Steer with <b>◀ ▶</b>, drag on the canvas, or use the touch buttons. Press <b>▲</b> to fall slowly and <b>▼</b> to fall faster.</p><p>Hot rock ledges bounce you and heat you up. Steam jets push you upward but add heat too. Watch the <b>evaporation meter</b>: in open air the droplet cools down, but at 100 it evaporates! Reach the ocean at the bottom with as much water left as you can, and as quickly as you can.</p><p><b>Stars:</b> reaching the ocean earns 1 star, 600 points earns 2 stars, and 900 points earns 3 stars.</p>",
-      vi: "<p>Hydra gửi một giọt nước dũng cảm xuống đại dương đầu tiên của Trái Đất trẻ. Hãy dẫn giọt nước qua đá nóng và hơi bốc — đừng để nó bốc hơi!</p><p><b>Điều khiển:</b> Lái bằng phím <b>◀ ▶</b>, kéo trên màn hình, hoặc dùng các nút cảm ứng. Nhấn <b>▲</b> để rơi chậm và <b>▼</b> để rơi nhanh hơn.</p><p>Gờ đá nóng sẽ hất bạn ra và làm bạn nóng lên. Luồng hơi bốc đẩy bạn lên nhưng cũng thêm nhiệt. Hãy canh <b>thước bốc hơi</b>: ở vùng không khí thoáng, giọt nước sẽ nguội dần, nhưng khi thước đầy 100, giọt nước sẽ bốc hơi! Hãy tới đại dương ở đáy với càng nhiều nước còn lại càng tốt, và càng nhanh càng tốt.</p><p><b>Sao:</b> tới được đại dương được 1 sao, đạt 600 điểm được 2 sao, và 900 điểm được 3 sao.</p>",
-      fr: "<p>Hydra envoie une gouttelette courageuse vers le premier océan de la jeune Terre. Guide-la entre les rochers chauds et la vapeur — ne la laisse pas s’évaporer !</p><p><b>Commandes :</b> dirige-la avec <b>◀ ▶</b>, fais glisser ton doigt sur l’écran ou utilise les boutons tactiles. Appuie sur <b>▲</b> pour tomber lentement et sur <b>▼</b> pour tomber plus vite.</p><p>Les rebords de roche chaude te font rebondir et te réchauffent. Les jets de vapeur te poussent vers le haut, mais ils ajoutent aussi de la chaleur. Surveille la <b>jauge d’évaporation</b> : à l’air libre, la gouttelette refroidit, mais à 100, elle s’évapore ! Atteins l’océan tout en bas en gardant le plus d’eau possible, et le plus vite possible.</p><p><b>Étoiles :</b> atteindre l’océan donne 1 étoile, 600 points donnent 2 étoiles et 900 points donnent 3 étoiles.</p>"
+      en: "<p>Hydra's droplet falls forever toward the heart of young Earth. You begin with <b>100% water</b> — how deep can you go?</p><p><b>Controls:</b> Steer with <b>◀ ▶</b>, drag on the canvas, or use the touch buttons. Press <b>▲</b> to fall slowly and <b>▼</b> to fall faster.</p><p>Catch the <b>small droplets</b> drifting down: each one gives back <b>1–5% water</b>. But beware the hazards swimming across your path: <b>suns</b> scorch you with heat, <b>meteors</b> and <b>flying rocks</b> knock water out of you, hot ledges burn, and <b>black holes</b> pull you in — stray too close and you are swallowed at once! When your water reaches <b>0%</b>, the droplet evaporates and the journey ends.</p><p><b>Stars:</b> reach 400 m for 1 star, 900 m for 2 stars, and 1,600 m for 3 stars. The deeper you fall, the faster and hotter it gets!</p>",
+      vi: "<p>Giọt nước của Hydra rơi mãi xuống lòng Trái Đất trẻ. Bạn bắt đầu với <b>100% nước</b> — bạn xuống được sâu tới đâu?</p><p><b>Điều khiển:</b> Lái bằng phím <b>◀ ▶</b>, kéo trên màn hình, hoặc dùng các nút cảm ứng. Nhấn <b>▲</b> để rơi chậm và <b>▼</b> để rơi nhanh hơn.</p><p>Hãy hứng những <b>giọt nước nhỏ</b> trôi xuống: mỗi giọt hồi lại <b>1–5% nước</b>. Nhưng hãy coi chừng những hiểm họa bơi ngang đường rơi: <b>mặt trời</b> thiêu nóng bạn, <b>thiên thạch</b> và <b>đá bay</b> hất văng nước của bạn, gờ đá nóng đốt rát, còn <b>hố đen</b> sẽ hút bạn vào — đến quá gần là bị nuốt chửng ngay! Khi nước còn <b>0%</b>, giọt nước bốc hơi và hành trình kết thúc.</p><p><b>Sao:</b> xuống tới 400 m được 1 sao, 900 m được 2 sao, 1.600 m được 3 sao. Càng xuống sâu, càng nhanh và càng nóng!</p>",
+      fr: "<p>La gouttelette d’Hydra tombe sans fin vers le cœur de la jeune Terre. Tu commences avec <b>100 % d’eau</b> — jusqu’où descendras-tu ?</p><p><b>Commandes :</b> dirige-la avec <b>◀ ▶</b>, fais glisser ton doigt sur l’écran ou utilise les boutons tactiles. Appuie sur <b>▲</b> pour tomber lentement et sur <b>▼</b> pour tomber plus vite.</p><p>Attrape les <b>petites gouttelettes</b> qui descendent : chacune rend <b>1 à 5 % d’eau</b>. Mais attention aux dangers qui traversent ton chemin : les <b>soleils</b> te brûlent, les <b>météorites</b> et les <b>rochers volants</b> te font perdre de l’eau, les rebords chauds te roussissent, et les <b>trous noirs</b> t’attirent — trop près, et tu es avalée d’un coup ! Quand ton eau tombe à <b>0 %</b>, la gouttelette s’évapore et le voyage se termine.</p><p><b>Étoiles :</b> 400 m pour 1 étoile, 900 m pour 2 étoiles, 1 600 m pour 3 étoiles. Plus tu descends, plus c’est rapide et chaud !</p>"
     },
     create: function (ctx) {
       var g = ctx.g, W = ctx.W, H = ctx.H;
       var alive = true, finished = false;
       var time = 0, elapsed = 0;
-      var WORLD_H = 1500; // about three screens tall
-      var OCEAN_TOP = WORLD_H - 150;
       var START_Y = 70;
-      var d = null, ledges = [], vents = [], clouds = [], stars = [];
-      var particles = [], floats = [];
-      var meter = 0, prevMeter = 0, camY = 0;
-      var state = "play"; // play | winAnim | loseAnim
-      var animT = 0, touchCd = 0, finalPct = 0;
+      var d = null;
+      var ledges = [], vents = [], clouds = [], bgStars = [];
+      var drops = [], hazards = [], particles = [], floats = [];
+      var water = 100, camY = 0, genY = 0;
+      var state = "play"; // play | evapAnim | swallowAnim
+      var animT = 0, touchCd = 0, swallowedBy = null;
       var pointerDown = false, pointerX = 0, pointerY = 0;
       var lastScore = -1, lastLevel = "";
+      var dropTimer = 0, hazardTimer = 1.2;
 
       function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
       function rr(x, y, w, h, r) {
@@ -57,23 +66,14 @@
         g.arcTo(x, y, x + w, y, r);
         g.closePath();
       }
-      function lerpColor(c1, c2, f) {
-        var r = Math.round(c1[0] + (c2[0] - c1[0]) * f);
-        var gg = Math.round(c1[1] + (c2[1] - c1[1]) * f);
-        var b = Math.round(c1[2] + (c2[2] - c1[2]) * f);
-        return "rgb(" + r + "," + gg + "," + b + ")";
-      }
-      function depthPct() {
-        return clamp((d.y - START_Y) / (OCEAN_TOP - START_Y) * 100, 0, 100);
-      }
+      function depthM() { return Math.max(0, Math.floor((d.y - START_Y) / 10)); }
+      function difficulty() { return clamp(depthM() / 1600, 0, 1); } // 0 → 1 over 1600 m
+      function scoreNow() { return depthM() + Math.round(water); }
       function syncHud() {
-        var pct = depthPct();
-        if (state === "play") {
-          var s = Math.floor(pct * 3);
-          if (s !== lastScore) { lastScore = s; ctx.setScore(s); }
-        }
+        var s = scoreNow();
+        if (s !== lastScore) { lastScore = s; ctx.setScore(s); }
         var pctUnit = ctx.lang === "fr" ? " %" : "%";
-        var lv = ctx.t("depth") + ": " + Math.round(pct) + pctUnit + " · " + ctx.t("water") + ": " + Math.round(100 - meter) + pctUnit;
+        var lv = ctx.t("depth") + ": " + depthM() + " m · " + ctx.t("water") + ": " + Math.round(water) + pctUnit;
         if (lv !== lastLevel) { lastLevel = lv; ctx.setLevel(lv); }
       }
       function spawnParticles(x, y, color, n, spd, grav) {
@@ -86,57 +86,78 @@
           });
         }
       }
+      function addWater(n, x, y) {
+        water = clamp(water + n, 0, 100);
+        var txt = n >= 0
+          ? ctx.t("plusWater").replace("{n}", Math.abs(Math.round(n)))
+          : ctx.t("minusWater").replace("{n}", Math.abs(Math.round(n)));
+        floats.push({ x: x, y: y - 24, text: txt, life: 1, color: n >= 0 ? "#8FE3FF" : "#FFB37A" });
+      }
 
-      function genWorld() {
-        ledges = [];
-        vents = [];
-        clouds = [];
-        stars = [];
-        var y = 235;
-        while (y < OCEAN_TOP - 150) {
+      function genChunk(fromY, toY) {
+        var y = fromY;
+        while (y < toY) {
           var h = 24 + ctx.rng() * 9;
-          if (ctx.rng() < 0.6) {
-            // Two ledges with a clear gap between them.
-            var gapW = 200 + ctx.rng() * 70;
+          if (ctx.rng() < 0.55) {
+            var gapW = 210 + ctx.rng() * 70;
             var gapC = gapW / 2 + 30 + ctx.rng() * (W - gapW - 60);
             var lw = gapC - gapW / 2, rx = gapC + gapW / 2, rw = W - rx;
             if (lw > 46) ledges.push({ x: 0, y: y, w: lw, h: h });
             if (rw > 46) ledges.push({ x: rx, y: y, w: rw, h: h });
           } else {
-            // One floating ledge, sometimes with a small partner.
             var w = 150 + ctx.rng() * 140;
             var x = 30 + ctx.rng() * (W - w - 60);
             ledges.push({ x: x, y: y, w: w, h: h });
-            if (ctx.rng() < 0.5) {
+            if (ctx.rng() < 0.45) {
               var w2 = 90 + ctx.rng() * 80;
               var x2 = x > W / 2 ? 20 + ctx.rng() * 60 : W - w2 - 20 - ctx.rng() * 60;
               ledges.push({ x: x2, y: y + 6, w: w2, h: h });
             }
           }
-          y += 132 + ctx.rng() * 48;
+          y += 150 + ctx.rng() * 60;
         }
-        // Steam vents rise from some ledges.
-        for (var i = 0; i < ledges.length && vents.length < 8; i++) {
+        for (var i = 0; i < ledges.length; i++) {
           var L = ledges[i];
-          if (L.w > 90 && ctx.rng() < 0.34) {
-            vents.push({
-              x: L.x + 30 + ctx.rng() * (L.w - 60), y: L.y,
-              h: 190 + ctx.rng() * 80, w: 46, phase: ctx.rng() * 6.28
-            });
+          if (L.y >= fromY && L.y < toY && L.w > 90 && ctx.rng() < 0.22) {
+            vents.push({ x: L.x + 30 + ctx.rng() * (L.w - 60), y: L.y, h: 190 + ctx.rng() * 80, w: 46, phase: ctx.rng() * 6.28 });
           }
         }
-        for (i = 0; i < 14; i++) {
-          clouds.push({ x: ctx.rng() * W, y: ctx.rng() * WORLD_H, s: 30 + ctx.rng() * 50, a: 0.05 + ctx.rng() * 0.08 });
-        }
-        for (i = 0; i < 60; i++) {
-          stars.push({ x: ctx.rng() * W, y: ctx.rng() * H, r: 0.8 + ctx.rng() * 1.4, tw: ctx.rng() * 6.28 });
+        for (i = 0; i < 4; i++) {
+          clouds.push({ x: ctx.rng() * W, y: fromY + ctx.rng() * (toY - fromY), s: 30 + ctx.rng() * 50, a: 0.05 + ctx.rng() * 0.08 });
         }
       }
 
-      function touchHeat() {
+      function spawnDrop() {
+        drops.push({
+          x: 30 + ctx.rng() * (W - 60),
+          y: camY - 30,
+          vy: 55 + ctx.rng() * 40,
+          r: 6 + ctx.rng() * 3,
+          value: 1 + Math.floor(ctx.rng() * 5), // 1–5%
+          wob: ctx.rng() * 6.28
+        });
+      }
+      function spawnHazard() {
+        var diff = difficulty();
+        var roll = ctx.rng();
+        var fromLeft = ctx.rng() < 0.5;
+        var y = camY + 40 + ctx.rng() * (H - 120);
+        if (roll < 0.30) {
+          hazards.push({ kind: "sun", x: fromLeft ? -40 : W + 40, y: y, vx: (fromLeft ? 1 : -1) * (42 + ctx.rng() * 30 + diff * 30), vy: 0, r: 24, phase: ctx.rng() * 6.28 });
+        } else if (roll < 0.58) {
+          var dir = fromLeft ? 1 : -1;
+          hazards.push({ kind: "meteor", x: fromLeft ? -40 : W + 40, y: camY - 20 + ctx.rng() * 80, vx: dir * (190 + ctx.rng() * 90 + diff * 80), vy: 120 + ctx.rng() * 70, r: 13, phase: ctx.rng() * 6.28 });
+        } else if (roll < 0.84) {
+          hazards.push({ kind: "rock", x: fromLeft ? -40 : W + 40, y: y, vx: (fromLeft ? 1 : -1) * (60 + ctx.rng() * 40 + diff * 40), vy: (ctx.rng() - 0.5) * 30, r: 16 + ctx.rng() * 6, rot: ctx.rng() * 6.28, vr: (ctx.rng() - 0.5) * 2.4 });
+        } else {
+          hazards.push({ kind: "hole", x: 70 + ctx.rng() * (W - 140), y: camY + H + 60, vx: (ctx.rng() - 0.5) * 24, vy: 0, r: 20, pullR: 150 + diff * 30, phase: ctx.rng() * 6.28 });
+        }
+      }
+
+      function touchLedge() {
         if (touchCd > 0) return;
         touchCd = 0.6;
-        meter = Math.min(100, meter + 5);
+        addWater(-4, d.x, d.y);
         ctx.sound("pop");
         spawnParticles(d.x, d.y, "#BFE9FF", 6, 90, 200);
       }
@@ -148,22 +169,18 @@
         if (distSq >= d.r * d.r) return;
         var dist = Math.sqrt(distSq);
         if (dist < 0.001) {
-          // Center inside the rock: pop out on top with a bounce.
           d.y = L.y - d.r;
           d.vy = -Math.max(70, Math.abs(d.vy) * 0.45);
-          touchHeat();
+          touchLedge();
           return;
         }
         var ux = dx / dist, uy = dy / dist;
         d.x = nx + ux * d.r;
         d.y = ny + uy * d.r;
         var vn = d.vx * ux + d.vy * uy;
-        if (vn < 0) {
-          d.vx -= 1.55 * vn * ux; // reflect with a soft bounce
-          d.vy -= 1.55 * vn * uy;
-        }
-        if (uy < -0.6 && d.vy > -70) d.vy = -70; // bounce off the top
-        touchHeat();
+        if (vn < 0) { d.vx -= 1.55 * vn * ux; d.vy -= 1.55 * vn * uy; }
+        if (uy < -0.6 && d.vy > -70) d.vy = -70;
+        touchLedge();
       }
       function distToLedge(L) {
         var nx = clamp(d.x, L.x, L.x + L.w);
@@ -179,20 +196,14 @@
         return false;
       }
 
-      function finishWin() {
+      function finish() {
         if (finished) return;
         finished = true;
-        var s = Math.round((100 - meter) * 8 + Math.max(0, 600 - elapsed * 5));
+        var m = depthM();
+        var s = scoreNow();
         ctx.setScore(s);
-        var st = s >= 900 ? 3 : s >= 600 ? 2 : 1;
-        ctx.end(s, { won: true, stars: st });
-      }
-      function finishLose() {
-        if (finished) return;
-        finished = true;
-        var s = Math.round(finalPct * 3);
-        ctx.setScore(s);
-        ctx.end(s, { won: false, stars: 0 });
+        var st = m >= 1600 ? 3 : m >= 900 ? 2 : m >= 400 ? 1 : 0;
+        ctx.end(s, { won: st > 0, stars: st });
       }
 
       function updateParticles(dt) {
@@ -214,44 +225,53 @@
       function update(dt) {
         time += dt;
         touchCd -= dt;
-        var i;
+        var i, hz;
 
-        if (state !== "play") {
+        if (state === "evapAnim") {
           animT += dt;
-          if (state === "winAnim") {
-            d.y += 22 * dt;
-            if (ctx.rng() < dt * 20) spawnParticles(d.x + (ctx.rng() - 0.5) * 40, OCEAN_TOP + 8, "#DFF6FF", 2, 90, 260);
-            if (animT >= 0.85) finishWin();
-          } else {
-            if (ctx.rng() < dt * 16) spawnParticles(d.x, d.y - 8, "rgba(255,255,255,0.9)", 2, 50, -40);
-            if (animT >= 0.85) finishLose();
+          if (ctx.rng() < dt * 16) spawnParticles(d.x, d.y - 8, "rgba(255,255,255,0.9)", 2, 50, -40);
+          if (animT >= 0.9) finish();
+          updateParticles(dt);
+          syncHud();
+          return;
+        }
+        if (state === "swallowAnim") {
+          animT += dt;
+          if (swallowedBy) {
+            var dx = swallowedBy.x - d.x, dy = swallowedBy.y - d.y;
+            var dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+            var pull = 260 + animT * 500;
+            d.vx += (dx / dist) * pull * dt - dy / dist * 180 * dt; // spiral in
+            d.vy += (dy / dist) * pull * dt + dx / dist * 180 * dt;
+            d.x += d.vx * dt;
+            d.y += d.vy * dt;
+            d.r = Math.max(2, d.r - 14 * dt);
           }
+          if (animT >= 1.0) finish();
           updateParticles(dt);
           syncHud();
           return;
         }
 
         elapsed += dt;
-        prevMeter = meter;
+        var diff = difficulty();
 
-        // Heat: nearby rock and steam warm the droplet; open air cools it.
+        // Gentle evaporation pressure grows with depth.
+        water -= (0.28 + diff * 0.45) * dt;
+
+        // Heat from nearby rock and steam drains water faster.
         var heatRate = 0;
         for (i = 0; i < ledges.length; i++) {
           var dd = distToLedge(ledges[i]);
-          if (dd < 54) heatRate += (1 - dd / 54) * 10;
+          if (dd < 54) heatRate += (1 - dd / 54) * 2.4;
         }
         var steam = inSteamJet();
-        if (steam) heatRate += 8;
-        if (heatRate > 0) meter += heatRate * dt;
-        else meter -= 4.5 * dt;
-        meter = clamp(meter, 0, 100);
-        if (prevMeter < 70 && meter >= 70) {
-          floats.push({ x: d.x, y: d.y - 30, text: ctx.t("hotText"), life: 1, color: "#FFB37A" });
-          ctx.sound("hit");
-        }
-        d.r = Math.max(11, 16 - meter * 0.045); // the droplet shrinks as it heats
+        if (steam) heatRate += 2.4;
+        if (heatRate > 0) water -= heatRate * dt;
+        water = clamp(water, 0, 100);
+        d.r = 9 + water * 0.07; // droplet size shows remaining water (9–16)
 
-        // Steering: keys / touch buttons, then pointer drag.
+        // Steering.
         var screenY = d.y - camY;
         var slow = ctx.keys.up, fast = ctx.keys.down;
         if (ctx.keys.left) d.vx -= 700 * dt;
@@ -264,34 +284,114 @@
         }
         d.vx *= Math.exp(-3.5 * dt);
 
-        // Descent control: up = slow fall, down = fast fall.
-        var targetFall = slow ? 34 : fast ? 195 : 88;
+        var baseFall = 88 + diff * 55;
+        var targetFall = slow ? 34 : fast ? 195 + diff * 60 : baseFall;
         d.vy += (targetFall - d.vy) * Math.min(1, 3.2 * dt);
-        if (steam) d.vy = Math.max(d.vy - 320 * dt, -145); // steam pushes up
+        if (steam) d.vy = Math.max(d.vy - 320 * dt, -145);
+
+        // Black-hole gravity.
+        for (i = 0; i < hazards.length; i++) {
+          hz = hazards[i];
+          if (hz.kind !== "hole") continue;
+          var hdx = hz.x - d.x, hdy = hz.y - d.y;
+          var hd = Math.sqrt(hdx * hdx + hdy * hdy);
+          if (hd < hz.pullR && hd > 1) {
+            var pull = (1 - hd / hz.pullR) * 520;
+            d.vx += (hdx / hd) * pull * dt;
+            d.vy += (hdy / hd) * pull * dt;
+          }
+          if (hd < hz.r + d.r * 0.4) {
+            state = "swallowAnim";
+            animT = 0;
+            swallowedBy = hz;
+            ctx.sound("hit");
+            syncHud();
+            return;
+          }
+        }
 
         d.x += d.vx * dt;
         d.y += d.vy * dt;
         if (d.x < d.r + 6) { d.x = d.r + 6; d.vx = Math.abs(d.vx) * 0.5; }
         if (d.x > W - d.r - 6) { d.x = W - d.r - 6; d.vx = -Math.abs(d.vx) * 0.5; }
-        if (d.y < 40) { d.y = 40; if (d.vy < 0) d.vy = 0; }
+        if (d.y < camY + 30) { d.y = camY + 30; if (d.vy < 0) d.vy = 0; }
 
         for (i = 0; i < ledges.length; i++) collideLedge(ledges[i]);
 
-        // Camera follows the droplet.
-        var targetCam = clamp(d.y - H * 0.42, 0, WORLD_H - H);
+        // Camera follows; world generates endlessly below.
+        var targetCam = d.y - H * 0.42;
         camY += (targetCam - camY) * Math.min(1, 5 * dt);
+        if (genY < camY + H + 600) {
+          genChunk(genY, camY + H + 1200);
+          genY = camY + H + 1200;
+        }
+        // Prune far-above objects.
+        ledges = ledges.filter(function (L) { return L.y + L.h > camY - 200; });
+        vents = vents.filter(function (v) { return v.y > camY - 200; });
+        clouds = clouds.filter(function (c) { return c.y > camY - 200; });
 
-        if (meter >= 100) {
-          state = "loseAnim";
+        // Spawning.
+        dropTimer -= dt;
+        if (dropTimer <= 0) {
+          spawnDrop();
+          dropTimer = 0.6 + ctx.rng() * 0.8;
+        }
+        hazardTimer -= dt;
+        if (hazardTimer <= 0) {
+          spawnHazard();
+          hazardTimer = Math.max(0.85, 2.1 - diff * 1.1) * (0.7 + ctx.rng() * 0.6);
+        }
+
+        // Drops.
+        for (i = drops.length - 1; i >= 0; i--) {
+          var dr = drops[i];
+          dr.y += dr.vy * dt;
+          dr.x += Math.sin(time * 2 + dr.wob) * 12 * dt;
+          var ddx = dr.x - d.x, ddy = dr.y - d.y;
+          if (ddx * ddx + ddy * ddy < (dr.r + d.r + 3) * (dr.r + d.r + 3)) {
+            addWater(dr.value, dr.x, dr.y);
+            ctx.sound("pickup");
+            spawnParticles(dr.x, dr.y, "#BFE9FF", 7, 80, 160);
+            drops.splice(i, 1);
+          } else if (dr.y > camY + H + 60) {
+            drops.splice(i, 1);
+          }
+        }
+
+        // Hazards.
+        for (i = hazards.length - 1; i >= 0; i--) {
+          hz = hazards[i];
+          hz.x += hz.vx * dt;
+          hz.y += (hz.vy || 0) * dt;
+          if (hz.kind === "sun") hz.y += Math.sin(time * 1.6 + hz.phase) * 14 * dt;
+          if (hz.kind === "rock") hz.rot += hz.vr * dt;
+          var hx = hz.x - d.x, hy = hz.y - d.y;
+          var hd2 = hx * hx + hy * hy;
+          if (hz.kind === "sun") {
+            var aura = hz.r + 46;
+            if (hd2 < aura * aura) {
+              water -= 4.5 * dt; // scorching heat nearby
+              if (ctx.rng() < dt * 6) spawnParticles(d.x, d.y - 6, "rgba(255,255,255,0.85)", 1, 40, -50);
+            }
+          }
+          if (hz.kind !== "hole" && hd2 < (hz.r + d.r * 0.8) * (hz.r + d.r * 0.8)) {
+            var dmg = hz.kind === "sun" ? 8 : hz.kind === "meteor" ? 10 : 6;
+            addWater(-dmg, d.x, d.y);
+            ctx.sound("hit");
+            spawnParticles(d.x, d.y, hz.kind === "sun" ? "#FFD27A" : "#FFB37A", 10, 110, 200);
+            d.vx += (d.x < hz.x ? -1 : 1) * 130; // knocked aside
+            hazards.splice(i, 1);
+            continue;
+          }
+          if (hz.x < -120 || hz.x > W + 120 || hz.y > camY + H + 240 || hz.y < camY - 300) hazards.splice(i, 1);
+        }
+
+        if (water <= 0) {
+          water = 0;
+          state = "evapAnim";
           animT = 0;
-          finalPct = depthPct();
           ctx.sound("hit");
           spawnParticles(d.x, d.y, "rgba(255,255,255,0.9)", 18, 90, -40);
-        } else if (d.y + d.r * 0.4 >= OCEAN_TOP + 14) {
-          state = "winAnim";
-          animT = 0;
-          ctx.sound("pickup");
-          spawnParticles(d.x, OCEAN_TOP + 8, "#DFF6FF", 26, 150, 280);
         }
 
         updateParticles(dt);
@@ -299,23 +399,22 @@
       }
 
       function drawBackground() {
-        var f = camY / (WORLD_H - H);
+        var f = difficulty();
         var grad = g.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0, lerpColor([20, 30, 74], [58, 36, 64], f));
-        grad.addColorStop(1, lerpColor([35, 57, 108], [20, 80, 90], f));
+        grad.addColorStop(0, "rgb(" + Math.round(20 + f * 38) + "," + Math.round(30 + f * 6) + "," + Math.round(74 - f * 10) + ")");
+        grad.addColorStop(1, "rgb(" + Math.round(35 - f * 15) + "," + Math.round(57 + f * 23) + "," + Math.round(108 - f * 18) + ")");
         g.fillStyle = grad;
         g.fillRect(0, 0, W, H);
-        // Stars fade as the droplet descends toward the warm young Earth.
         g.fillStyle = "#FFE9B0";
-        g.globalAlpha = Math.max(0, 1 - f * 1.3);
-        for (var i = 0; i < stars.length; i++) {
-          var s = stars[i];
+        g.globalAlpha = Math.max(0, 0.9 - f * 1.2);
+        for (var i = 0; i < bgStars.length; i++) {
+          var s = bgStars[i];
+          var sy = ((s.y - camY * 0.3) % H + H) % H;
           g.beginPath();
-          g.arc(s.x, s.y, s.r, 0, 6.29);
+          g.arc(s.x, sy, s.r, 0, 6.29);
           g.fill();
         }
         g.globalAlpha = 1;
-        // Drifting mist clouds in world space.
         for (i = 0; i < clouds.length; i++) {
           var c = clouds[i];
           var cy = c.y - camY;
@@ -331,44 +430,12 @@
         }
       }
 
-      function drawOcean() {
-        var oy = OCEAN_TOP - camY;
-        if (oy > H + 40) return;
-        var grad = g.createLinearGradient(0, oy, 0, oy + 150);
-        grad.addColorStop(0, "#2E9BE6");
-        grad.addColorStop(1, "#0B4F8A");
-        g.fillStyle = grad;
-        g.beginPath();
-        g.moveTo(0, oy + Math.sin(time * 2.4) * 4);
-        for (var x = 0; x <= W; x += 20) {
-          g.lineTo(x, oy + Math.sin(x * 0.05 + time * 2.4) * 4);
-        }
-        g.lineTo(W, oy + 150);
-        g.lineTo(0, oy + 150);
-        g.closePath();
-        g.fill();
-        g.fillStyle = "rgba(255,255,255,0.65)";
-        for (x = 14; x < W; x += 46) {
-          g.beginPath();
-          g.arc(x, oy + Math.sin(x * 0.05 + time * 2.4) * 4, 2.2, 0, 6.29);
-          g.fill();
-        }
-        g.textAlign = "center";
-        g.textBaseline = "middle";
-        g.font = "26px serif";
-        g.globalAlpha = 0.85;
-        g.fillText("🌊", 120, oy + 36);
-        g.fillText("🌊", W - 140, oy + 44);
-        g.globalAlpha = 1;
-      }
-
       function drawLedgesAndVents() {
         var i;
         for (i = 0; i < ledges.length; i++) {
           var L = ledges[i];
           var sy = L.y - camY;
           if (sy < -60 || sy > H + 60) continue;
-          // Heat glow under the hot rock.
           g.fillStyle = "rgba(255,120,50," + (0.10 + 0.05 * Math.sin(time * 3 + L.y)).toFixed(2) + ")";
           g.beginPath();
           g.ellipse(L.x + L.w / 2, sy + L.h + 8, L.w / 2, 12, 0, 0, 6.29);
@@ -386,7 +453,6 @@
           g.fillStyle = "#C08A4E";
           rr(L.x, sy, L.w, 6, 3);
           g.fill();
-          // Glowing cracks.
           g.strokeStyle = "rgba(255,150,60," + (0.55 + 0.35 * Math.sin(time * 4 + L.x)).toFixed(2) + ")";
           g.lineWidth = 2;
           g.beginPath();
@@ -411,7 +477,6 @@
             g.ellipse(v.x + Math.sin(time * 2 + k * 1.7 + v.phase) * 5, py, 12 + rise * 0.05, 8 + rise * 0.03, 0, 0, 6.29);
             g.fill();
           }
-          // Vent nozzle.
           g.fillStyle = "#4A2E18";
           g.beginPath();
           g.moveTo(v.x - 12, vy + 2);
@@ -423,15 +488,155 @@
         }
       }
 
+      function drawDrops() {
+        for (var i = 0; i < drops.length; i++) {
+          var dr = drops[i];
+          var y = dr.y - camY;
+          if (y < -30 || y > H + 30) continue;
+          var r = dr.r;
+          var grad = g.createRadialGradient(dr.x - r * 0.3, y - r * 0.4, 1, dr.x, y, r * 1.3);
+          grad.addColorStop(0, "#EAF9FF");
+          grad.addColorStop(1, "#5BB8EE");
+          g.fillStyle = grad;
+          g.shadowBlur = 8;
+          g.shadowColor = "rgba(140,220,255,0.8)";
+          g.beginPath();
+          g.moveTo(dr.x, y - r * 1.25);
+          g.bezierCurveTo(dr.x + r * 0.85, y - r * 0.3, dr.x + r, y + r * 0.3, dr.x + r, y + r * 0.45);
+          g.arc(dr.x, y + r * 0.45, r, 0, Math.PI, false);
+          g.bezierCurveTo(dr.x - r, y + r * 0.3, dr.x - r * 0.85, y - r * 0.3, dr.x, y - r * 1.25);
+          g.closePath();
+          g.fill();
+          g.shadowBlur = 0;
+        }
+      }
+
+      function drawHazards() {
+        for (var i = 0; i < hazards.length; i++) {
+          var hz = hazards[i];
+          var y = hz.y - camY;
+          if (y < -140 || y > H + 140) continue;
+          if (hz.kind === "sun") {
+            var pulse = 1 + 0.08 * Math.sin(time * 4 + hz.phase);
+            g.save();
+            g.translate(hz.x, y);
+            g.rotate(time * 0.4 + hz.phase);
+            g.fillStyle = "rgba(255,190,60,0.85)";
+            for (var k = 0; k < 8; k++) {
+              g.rotate(Math.PI / 4);
+              g.beginPath();
+              g.moveTo(hz.r * pulse, -4);
+              g.lineTo(hz.r * 1.55 * pulse, 0);
+              g.lineTo(hz.r * pulse, 4);
+              g.closePath();
+              g.fill();
+            }
+            g.restore();
+            var sg = g.createRadialGradient(hz.x, y, 2, hz.x, y, hz.r * 1.2);
+            sg.addColorStop(0, "#FFF3B0");
+            sg.addColorStop(0.6, "#FFD23F");
+            sg.addColorStop(1, "#F59E0B");
+            g.fillStyle = sg;
+            g.shadowBlur = 22;
+            g.shadowColor = "rgba(255,190,60,0.9)";
+            g.beginPath();
+            g.arc(hz.x, y, hz.r * pulse, 0, 6.29);
+            g.fill();
+            g.shadowBlur = 0;
+            g.fillStyle = "rgba(255,120,50,0.18)";
+            g.beginPath();
+            g.arc(hz.x, y, hz.r + 46, 0, 6.29);
+            g.fill();
+          } else if (hz.kind === "meteor") {
+            var ang = Math.atan2(hz.vy, hz.vx);
+            g.save();
+            g.translate(hz.x, y);
+            g.rotate(ang);
+            var tg = g.createLinearGradient(-70, 0, 0, 0);
+            tg.addColorStop(0, "rgba(255,140,60,0)");
+            tg.addColorStop(1, "rgba(255,170,80,0.85)");
+            g.fillStyle = tg;
+            g.beginPath();
+            g.moveTo(-70, 0);
+            g.lineTo(0, -hz.r * 0.8);
+            g.lineTo(0, hz.r * 0.8);
+            g.closePath();
+            g.fill();
+            g.fillStyle = "#7A4A2B";
+            g.beginPath();
+            g.arc(0, 0, hz.r, 0, 6.29);
+            g.fill();
+            g.fillStyle = "#A06A3F";
+            g.beginPath();
+            g.arc(-3, -3, hz.r * 0.45, 0, 6.29);
+            g.fill();
+            g.restore();
+          } else if (hz.kind === "rock") {
+            g.save();
+            g.translate(hz.x, y);
+            g.rotate(hz.rot);
+            g.fillStyle = "#6B7280";
+            g.beginPath();
+            var pts = 7;
+            for (var p = 0; p < pts; p++) {
+              var a2 = (p / pts) * 6.283;
+              var rad = hz.r * (0.78 + 0.22 * Math.sin(p * 2.7 + hz.r));
+              var px = Math.cos(a2) * rad, py = Math.sin(a2) * rad;
+              if (p === 0) g.moveTo(px, py); else g.lineTo(px, py);
+            }
+            g.closePath();
+            g.fill();
+            g.strokeStyle = "#374151";
+            g.lineWidth = 2;
+            g.stroke();
+            g.fillStyle = "#9CA3AF";
+            g.beginPath();
+            g.arc(-hz.r * 0.25, -hz.r * 0.2, hz.r * 0.3, 0, 6.29);
+            g.fill();
+            g.restore();
+          } else if (hz.kind === "hole") {
+            // Gravity zone hint.
+            g.strokeStyle = "rgba(167,139,250,0.25)";
+            g.setLineDash([6, 8]);
+            g.lineWidth = 1.5;
+            g.beginPath();
+            g.arc(hz.x, y, hz.pullR, 0, 6.29);
+            g.stroke();
+            g.setLineDash([]);
+            // Accretion swirl.
+            g.save();
+            g.translate(hz.x, y);
+            g.rotate(time * 2.2 + hz.phase);
+            g.strokeStyle = "rgba(196,181,253,0.85)";
+            g.lineWidth = 4;
+            g.beginPath();
+            g.ellipse(0, 0, hz.r * 1.9, hz.r * 0.62, 0, 0, 6.29);
+            g.stroke();
+            g.strokeStyle = "rgba(147,197,253,0.6)";
+            g.lineWidth = 2.5;
+            g.beginPath();
+            g.ellipse(0, 0, hz.r * 2.4, hz.r * 0.8, 0, 0, 6.29);
+            g.stroke();
+            g.restore();
+            g.fillStyle = "#05030A";
+            g.shadowBlur = 18;
+            g.shadowColor = "rgba(124,58,237,0.9)";
+            g.beginPath();
+            g.arc(hz.x, y, hz.r, 0, 6.29);
+            g.fill();
+            g.shadowBlur = 0;
+          }
+        }
+      }
+
       function drawDroplet() {
         var x = d.x, y = d.y - camY;
         var scale = 1;
-        if (state === "loseAnim") scale = Math.max(0, 1 - animT * 1.2);
+        if (state === "evapAnim") scale = Math.max(0, 1 - animT * 1.1);
         if (scale <= 0.02) return;
         var r = d.r * scale;
         g.save();
         g.translate(x, y);
-        // Teardrop body.
         var grad = g.createRadialGradient(-r * 0.3, -r * 0.4, 2, 0, 0, r * 1.3);
         grad.addColorStop(0, "#DFF6FF");
         grad.addColorStop(0.55, "#7AC7F2");
@@ -447,12 +652,10 @@
         g.closePath();
         g.fill();
         g.shadowBlur = 0;
-        // Highlight.
         g.fillStyle = "rgba(255,255,255,0.75)";
         g.beginPath();
         g.ellipse(-r * 0.38, -r * 0.25, r * 0.16, r * 0.26, -0.4, 0, 6.29);
         g.fill();
-        // Face: calm, then worried as the meter climbs.
         var blink = time % 3.4 < 0.12;
         g.strokeStyle = "#14425E";
         g.fillStyle = "#14425E";
@@ -466,15 +669,11 @@
           g.beginPath(); g.arc(-r * 0.3, r * 0.05, r * 0.09, 0, 6.29); g.fill();
           g.beginPath(); g.arc(r * 0.3, r * 0.05, r * 0.09, 0, 6.29); g.fill();
         }
-        if (state === "winAnim") {
-          g.beginPath();
-          g.arc(0, r * 0.3, r * 0.3, 0.1 * Math.PI, 0.9 * Math.PI);
-          g.stroke();
-        } else if (meter < 40) {
+        if (water > 55) {
           g.beginPath();
           g.arc(0, r * 0.28, r * 0.24, 0.15 * Math.PI, 0.85 * Math.PI);
           g.stroke();
-        } else if (meter < 70) {
+        } else if (water > 28) {
           g.beginPath();
           g.arc(0, r * 0.42, r * 0.11, 0, 6.29);
           g.stroke();
@@ -494,54 +693,36 @@
       }
 
       function drawHud() {
-        // Evaporation meter bar.
         g.textAlign = "left";
         g.textBaseline = "middle";
         g.font = "700 13px system-ui, sans-serif";
         g.fillStyle = "#FFFFFF";
-        g.fillText(ctx.t("evap"), 16, 20);
+        g.fillText(ctx.t("water"), 16, 20);
         g.fillStyle = "rgba(0,0,0,0.4)";
-        rr(16, 28, 210, 15, 7);
+        rr(16, 28, 230, 16, 8);
         g.fill();
-        var mc = meter < 45 ? "#4ADE80" : meter < 70 ? "#FACC15" : "#F87171";
-        if (meter > 0.5) {
-          g.fillStyle = mc;
-          rr(16, 28, 210 * meter / 100, 15, 7);
+        var wc = water > 50 ? "#38BDF8" : water > 25 ? "#FACC15" : "#F87171";
+        if (water > 0.5) {
+          g.fillStyle = wc;
+          rr(16, 28, 230 * water / 100, 16, 8);
           g.fill();
         }
         g.strokeStyle = "rgba(255,255,255,0.4)";
         g.lineWidth = 1.5;
-        rr(16, 28, 210, 15, 7);
+        rr(16, 28, 230, 16, 8);
         g.stroke();
         g.fillStyle = "#FFFFFF";
-        g.fillText(Math.round(meter) + (ctx.lang === "fr" ? " %" : "%"), 234, 36);
-        // Depth progress rail on the right.
-        var pct = depthPct();
-        var railY = 70, railH = H - 140;
-        g.fillStyle = "rgba(0,0,0,0.35)";
-        rr(W - 28, railY, 8, railH, 4);
-        g.fill();
-        g.fillStyle = "#2E9BE6";
-        rr(W - 28, railY + railH - 18, 8, 18, 4);
-        g.fill();
-        var dotY = railY + (pct / 100) * railH;
-        g.strokeStyle = "rgba(140,220,255,0.7)";
-        g.lineWidth = 3;
-        g.beginPath();
-        g.moveTo(W - 24, railY);
-        g.lineTo(W - 24, dotY);
-        g.stroke();
-        g.fillStyle = "#BFE9FF";
-        g.beginPath();
-        g.arc(W - 24, dotY, 6, 0, 6.29);
-        g.fill();
-        g.strokeStyle = "#3FA7E0";
-        g.lineWidth = 2;
-        g.beginPath();
-        g.arc(W - 24, dotY, 6, 0, 6.29);
-        g.stroke();
-        // Heat warning vignette.
-        if (meter > 65 && state === "play") {
+        g.font = "700 15px system-ui, sans-serif";
+        g.fillText(Math.round(water) + (ctx.lang === "fr" ? " %" : "%"), 254, 37);
+        // Depth readout top-right.
+        g.textAlign = "right";
+        g.font = "700 16px system-ui, sans-serif";
+        g.fillStyle = "#DFF6FF";
+        g.fillText(depthM() + " m", W - 16, 24);
+        g.font = "600 11px system-ui, sans-serif";
+        g.fillStyle = "rgba(223,246,255,0.75)";
+        g.fillText(ctx.t("depth"), W - 16, 42);
+        if (water < 25 && state === "play") {
           g.strokeStyle = "rgba(255,80,60," + (0.25 + 0.2 * Math.sin(time * 6)).toFixed(2) + ")";
           g.lineWidth = 10;
           g.strokeRect(5, 5, W - 10, H - 10);
@@ -550,8 +731,9 @@
 
       function draw() {
         drawBackground();
-        drawOcean();
         drawLedgesAndVents();
+        drawDrops();
+        drawHazards();
         drawDroplet();
         var i;
         for (i = 0; i < particles.length; i++) {
@@ -573,8 +755,8 @@
         }
         g.globalAlpha = 1;
         drawHud();
-        if (state === "winAnim") {
-          var msg = ctx.t("splash");
+        if (state !== "play") {
+          var msg = ctx.t(state === "swallowAnim" ? "swallowed" : "evaporated");
           g.font = "700 20px system-ui, sans-serif";
           var tw = g.measureText(msg).width;
           var pw = tw + 44, ph = 42, px = W / 2 - pw / 2, py = H * 0.4;
@@ -611,20 +793,26 @@
           finished = false;
           time = 0;
           elapsed = 0;
-          meter = 0;
-          prevMeter = 0;
+          water = 100;
           camY = 0;
           state = "play";
           animT = 0;
           touchCd = 0;
-          finalPct = 0;
+          swallowedBy = null;
           pointerDown = false;
           lastScore = -1;
           lastLevel = "";
+          dropTimer = 0.4;
+          hazardTimer = 1.4;
           d = { x: W / 2, y: START_Y, vx: 0, vy: 0, r: 16 };
-          particles = [];
-          floats = [];
-          genWorld();
+          ledges = []; vents = []; clouds = [];
+          drops = []; hazards = []; particles = []; floats = [];
+          bgStars = [];
+          for (var i = 0; i < 60; i++) {
+            bgStars.push({ x: ctx.rng() * W, y: ctx.rng() * H, r: 0.8 + ctx.rng() * 1.4 });
+          }
+          genChunk(235, H + 1200);
+          genY = H + 1200;
           ctx.setScore(0);
           syncHud();
           ctx.touchButtons([
