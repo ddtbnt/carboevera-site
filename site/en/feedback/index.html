@@ -84,7 +84,7 @@
 <p>Suggestions are read by the author and may inspire future chapters. By sending an idea you agree the author may adapt it freely in the story; published chapters remain the author's work. Reader discussions per chapter will open with the first published chapters.</p></div>
 </div></section></main>
 <script>
-(function(){var q=new URLSearchParams(location.search).get('saga');if(q){var sel=document.getElementById('fbSaga');for(var i=0;i<sel.options.length;i++){if(sel.options[i].value.indexOf('Saga '+q+' ')===0){sel.selectedIndex=i;break;}}}})();
+(function(){var q=new URLSearchParams(location.search).get('saga');if(q){var sel=document.getElementById('fbSaga');for(var i=0;i<sel.options.length;i++){if(sel.options[i].value.indexOf('Saga '+q+' ')===0){sel.selectedIndex=i;break;}}}var _fbFired=false;document.addEventListener('focusin',function(ev){if(_fbFired)return;if(ev.target&&ev.target.closest&&ev.target.closest('form')){_fbFired=true;try{if(!window.CEAnalytics)return;var _pl={feedback_kind:'site_feedback',surface:'other'};if(q)_pl.content_id='saga-'+String(q).padStart(3,'0');CEAnalytics.track('feedback_open',_pl);}catch(e){}}});})();
 </script>
 
 <footer class="site"><div class="wrap foot">
