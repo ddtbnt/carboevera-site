@@ -15,6 +15,10 @@ function starsText(n){var s="";for(var i=0;i<3;i++)s+=i<n?"★":"☆";return s;}
 var discovery=lsGet("ce-discovery-v1",{met:{},eras:[],elements:[]});
 if(!discovery.met)discovery.met={}; if(!discovery.eras)discovery.eras=[]; if(!discovery.elements)discovery.elements=[];
 function saveDiscovery(){lsSet("ce-discovery-v1",discovery);}
+/* Analytics (disabled by default): aggregate-only, fail-safe */
+function ceTrack(n,p){try{if(!window.CEAnalytics){document.addEventListener("DOMContentLoaded",function(){try{if(window.CEAnalytics)CEAnalytics.track(n,p);}catch(e){}});return;}CEAnalytics.track(n,p);}catch(e){}}
+function ceElementId(sym){return "element-"+String(sym).toLowerCase();}
+function ceCharContentId(charId,sprite){try{if(sprite&&/^(carbo(-[a-z]+)?|oxy|nitro|helios|hydra)$/.test(sprite))return sprite;}catch(e){}return charId;}
 var _actSeen={};function actLearn(k){if(_actSeen[k])return;_actSeen[k]=1;try{if(window.CE_act)CE_act("learn");}catch(e){}}
 var elementsGot=lsGet("ce-elements",[]); if(!Array.isArray(elementsGot))elementsGot=[];
 var reading=lsGet("carboevera.reading.v1",{}); var readChapter=Object.keys(reading||{}).length>0;
@@ -131,10 +135,22 @@ function renderCodex(){
    return '<button class="codex-card" type="button" data-codex="'+i+'"><img src="'+img+'" alt="'+esc(c.name)+'" width="96" height="96" loading="lazy"><h3>'+esc(c.name)+"</h3><p>"+esc(c.atomic[lang])+'</p><div class="forms">'+forms+'</div><p><small>'+st.label+"</small></p></button>";
  }).join("");
  cg.querySelectorAll("[data-codex]").forEach(function(el){el.addEventListener("click",function(){showCodex(+el.getAttribute("data-codex"));});});
+ checkFormUnlocks();
+}
+function checkFormUnlocks(){
+ try{
+  var chars=window.CE_CHARS_INFO||[];
+  function unlockedForms(){var out=[];chars.forEach(function(c){c.forms.forEach(function(f,fi){if(formUnlocked(c.id,fi))out.push({charId:c.id,sprite:f.sprite,key:c.id+":"+fi});});});return out;}
+  if(!Array.isArray(discovery.formsSeen)){discovery.formsSeen=unlockedForms().map(function(u){return u.key;});saveDiscovery();return;}
+  var changed=false;
+  unlockedForms().forEach(function(u){if(discovery.formsSeen.indexOf(u.key)<0){discovery.formsSeen.push(u.key);changed=true;ceTrack("discovery_card_unlock",{content_id:ceCharContentId(u.charId,u.sprite),unlock_kind:"character"});}});
+  if(changed)saveDiscovery();
+ }catch(e){}
 }
 function showCodex(i){
  var c=(window.CE_CHARS_INFO||[])[i]; if(!c)return; actLearn("codex:"+c.id);
- if(!discovery.met[c.id]){discovery.met[c.id]=true;saveDiscovery();renderCodex();}
+ if(!discovery.met[c.id]){discovery.met[c.id]=true;saveDiscovery();ceTrack("discovery_card_unlock",{content_id:ceCharContentId(c.id,c.sprite),unlock_kind:"character"});renderCodex();}
+ checkFormUnlocks();
  var d=document.getElementById("codexDetail"); if(!d)return;
  var g=gameById(c.game);
  var formsHtml=c.forms.map(function(f,fi){
@@ -168,7 +184,7 @@ function renderTimeline(){
 function showEra(i){
  var e=(window.CE_ERAS||[])[i]; if(!e)return; actLearn("era:"+i);
  document.querySelectorAll("[data-era]").forEach(function(el){el.setAttribute("aria-pressed",String(+el.getAttribute("data-era")===i));});
- if(discovery.eras.indexOf(i)<0){discovery.eras.push(i);saveDiscovery();
+ if(discovery.eras.indexOf(i)<0){discovery.eras.push(i);saveDiscovery();ceTrack("discovery_card_unlock",{content_id:"vol-00"+i,unlock_kind:"era"});
    var btn=document.querySelector('[data-era="'+i+'"]'); if(btn&&!btn.querySelector(".seen"))btn.insertAdjacentHTML("beforeend",'<span class="seen">✓ '+t("visited")+"</span>");}
  var g=gameById(e.game);
  var d=document.getElementById("timeDetail"); if(!d)return;
@@ -196,7 +212,8 @@ function showElement(i){
  var has=elementsGot.indexOf(e[0])>=0;
  d.hidden=false;
  if(!has){d.innerHTML="<h3 style=\"font-family:var(--font-display);margin-top:0\">🔒 "+t("undiscovered")+"</h3><p>"+t("finishExpedition")+"</p>";d.scrollIntoView({behavior:"smooth",block:"nearest"});return;}
- if(discovery.elements.indexOf(e[0])<0){discovery.elements.push(e[0]);saveDiscovery();}
+ ceTrack("science_article_open",{content_id:ceElementId(e[0]),entry_point:"element_map"});
+ if(discovery.elements.indexOf(e[0])<0){discovery.elements.push(e[0]);saveDiscovery();ceTrack("discovery_card_unlock",{content_id:ceElementId(e[0]),unlock_kind:"element"});}
  var map=(window.CE_ELEMENT_MAP||{})[e[0]]||{vol:1,games:[]};
  var era=(window.CE_ERAS||[])[map.vol-1];
  var links=map.games.map(function(id){var g=gameById(id);return g?'<a class="btn btn-ink" href="'+gameHref(g)+'">▶ '+esc(g.title[lang])+"</a>":"";}).join(" ");

@@ -204,6 +204,11 @@ function boot(){
 
  var game=null;
  var lastStartCountAt=0;
+ /* Analytics (disabled by default): aggregate-only, fail-safe. Raw score and
+    duration are bucketed by the SDK and never sent. */
+ var runStartedAt=0, hasRunBefore=false;
+ function ceTrack(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}
+ function ceEntryPoint(){try{if(daily)return "daily_challenge";var rp="";try{rp=document.referrer?new URL(document.referrer).pathname:"";}catch(e){}if(!rp)return "direct";if(rp.indexOf("/ages/")>=0)return "volume_page";if(rp.indexOf("/adventure")>=0)return "play_hub";return "other";}catch(e){return "other";}}
  function startGame(){
    hideOverlay(); if(isSmall())enterImmersive(); fitCanvas(); setScore(0); setLevel("—");
    /* Count exactly one start per play-session transition: a fresh start or an
@@ -211,10 +216,15 @@ function boot(){
       (synthetic + real click landing together) must not count twice. */
    var nowMs=Date.now();
    var freshTransition=!started||ended;
+   var wasEnded=ended, wasPaused=paused;
    if(freshTransition||nowMs-lastStartCountAt>=800){
      lastStartCountAt=nowMs;
      try{var _all=lsGet(LS_GAMES,{});var _r=_all[gameId]||{best:0,stars:0,plays:0,lastPlayed:0};_r.starts=(+_r.starts||0)+1;_r.lastPlayed=nowMs;_all[gameId]=_r;lsSet(LS_GAMES,_all);}catch(e){}
      try{if(window.CE_act)CE_act("play");}catch(e){}
+     if(hasRunBefore&&(wasEnded||started))ceTrack("game_restart",{content_id:gameId,restart_from:wasEnded?"game_over":(wasPaused?"pause_menu":"hud")});
+     runStartedAt=nowMs;
+     ceTrack("game_start",{content_id:gameId,entry_point:ceEntryPoint(),challenge:daily?"daily":(challenge?"shared_link":"none")});
+     hasRunBefore=true;
    }
    started=true; ended=false; paused=false; lastTs=0;
    document.getElementById("cePause").textContent="⏸";
@@ -246,6 +256,7 @@ function boot(){
    var pool=bank.filter(function(e){return got.indexOf(e[0])<0;}); if(!pool.length)pool=bank;
    var e=pool[Math.floor(Math.random()*pool.length)];
    var isNew=got.indexOf(e[0])<0; if(isNew){got.push(e[0]);lsSet(LS_ELEMENTS,got);}
+   ceTrack("science_article_open",{content_id:"element-"+String(e[0]).toLowerCase(),entry_point:"play_hub"});
    return '<div class="ce-science"><h3>⚛️ '+e[0]+" · "+e[1]+" ("+e[2]+")</h3><p>"+e[3]+"</p><p><b>"+(lang==="vi"?"Câu hỏi kỳ diệu:":lang==="fr"?"Le grand pourquoi :":"Wonder Question:")+"</b> "+e[4]+"</p><p><small>"+t("collection")+": "+got.length+" / "+bank.length+"</small></p></div>";
  }
 
@@ -280,6 +291,7 @@ function boot(){
    r.plays=(r.plays||0)+1; r.best=Math.max(r.best||0,sc); r.stars=Math.max(r.stars||0,st); r.lastPlayed=Date.now();
    all[gameId]=r; lsSet(LS_GAMES,all); bestEl.textContent=r.best;
    var stt=lsGet(LS_STATS,{}); stt.games=(stt.games||0)+1; stt.best=Math.max(stt.best||0,sc); lsSet(LS_STATS,stt);
+   ceTrack("game_complete",{content_id:gameId,score:sc,duration_ms:runStartedAt?(Date.now()-runStartedAt):undefined,stars:st,outcome:won?"win":"game_over"});
    sound(won?"win":"lose");
    var card=drawScoreCard(sc,st,opts.cardLines);
    var beatMsg="";
@@ -309,16 +321,18 @@ function boot(){
    document.getElementById("ceAgain").addEventListener("click",function(){sound("click");startGame();});
    document.getElementById("ceClose").addEventListener("click",function(){sound("click");exitImmersive();showStart();});
    document.getElementById("ceDownload").addEventListener("click",function(){
+     ceTrack("game_share_click",{content_id:gameId,share_method:"download_png"});
      card.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="carboevera-"+gameId+"-"+sc+".png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);},"image/png");});
    document.getElementById("ceShare").addEventListener("click",function(){
      card.toBlob(function(b){
        var file=new File([b],"carboevera-"+gameId+".png",{type:"image/png"});
        var url=challengeURL(sc);
-       if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"CarboEvera — "+meta.title[lang],text:shareText(sc),url:url}).catch(function(){});}
-       else if(navigator.share){navigator.share({title:"CarboEvera — "+meta.title[lang],text:shareText(sc),url:url}).catch(function(){});}
+       if(navigator.canShare&&navigator.canShare({files:[file]})){ceTrack("game_share_click",{content_id:gameId,share_method:"web_share"});navigator.share({files:[file],title:"CarboEvera — "+meta.title[lang],text:shareText(sc),url:url}).catch(function(){});}
+       else if(navigator.share){ceTrack("game_share_click",{content_id:gameId,share_method:"web_share"});navigator.share({title:"CarboEvera — "+meta.title[lang],text:shareText(sc),url:url}).catch(function(){});}
        else{document.getElementById("ceDownload").click();}
      },"image/png");});
    document.getElementById("ceCopy").addEventListener("click",function(){
+     ceTrack("game_share_click",{content_id:gameId,share_method:"copy_link"});
      var txt=shareText(sc)+" "+challengeURL(sc);var btn=this;
      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){btn.textContent="✓ "+t("copied");});}
      else{var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");btn.textContent="✓ "+t("copied");}catch(e){}ta.remove();}

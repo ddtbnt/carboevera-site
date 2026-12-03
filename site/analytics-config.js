@@ -1,4 +1,4 @@
-/* CarboEvera analytics — single activation point. Ships disabled:
-   to activate (owner-approved only) set endpoint to the collector URL,
-   enabled:true, and each approved event to true. */
-window.CE_ANALYTICS_CONFIG={enabled:false,endpoint:"",events:{"page_view":false,"preface_open":false,"preface_complete":false,"volume_open":false,"chapter_open":false,"chapter_progress":false,"chapter_complete":false,"pdf_download_click":false,"game_start":false,"game_complete":false,"game_restart":false,"game_share_click":false,"science_article_open":false,"flashcard_flip":false,"discovery_card_unlock":false,"language_change":false,"theme_change":false,"reading_mode_change":false,"feedback_open":false},sampleRate:1};
+/* CarboEvera analytics — single activation point. Activated
+   2026-12-03 by owner decision. Aggregate-only, no cookies,
+   no identifiers, raw IP never stored. */
+window.CE_ANALYTICS_CONFIG={enabled:true,endpoint:"https://carboevera-analytics-collector.carboevera.workers.dev/collect",events:{"page_view":true,"preface_open":true,"preface_complete":true,"volume_open":true,"chapter_open":true,"chapter_progress":true,"chapter_complete":true,"pdf_download_click":true,"game_start":true,"game_complete":true,"game_restart":true,"game_share_click":true,"science_article_open":true,"flashcard_flip":true,"discovery_card_unlock":true,"language_change":true,"theme_change":true,"reading_mode_change":true,"feedback_open":true},sampleRate:1};
