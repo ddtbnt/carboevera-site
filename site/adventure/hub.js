@@ -15,6 +15,7 @@ function starsText(n){var s="";for(var i=0;i<3;i++)s+=i<n?"★":"☆";return s;}
 var discovery=lsGet("ce-discovery-v1",{met:{},eras:[],elements:[]});
 if(!discovery.met)discovery.met={}; if(!discovery.eras)discovery.eras=[]; if(!discovery.elements)discovery.elements=[];
 function saveDiscovery(){lsSet("ce-discovery-v1",discovery);}
+var _actSeen={};function actLearn(k){if(_actSeen[k])return;_actSeen[k]=1;try{if(window.CE_act)CE_act("learn");}catch(e){}}
 var elementsGot=lsGet("ce-elements",[]); if(!Array.isArray(elementsGot))elementsGot=[];
 var reading=lsGet("carboevera.reading.v1",{}); var readChapter=Object.keys(reading||{}).length>0;
 var quests=lsGet("ce-quests",{}); var questsDone=Object.keys(quests||{}).filter(function(k){return quests[k];}).length;
@@ -132,7 +133,7 @@ function renderCodex(){
  cg.querySelectorAll("[data-codex]").forEach(function(el){el.addEventListener("click",function(){showCodex(+el.getAttribute("data-codex"));});});
 }
 function showCodex(i){
- var c=(window.CE_CHARS_INFO||[])[i]; if(!c)return;
+ var c=(window.CE_CHARS_INFO||[])[i]; if(!c)return; actLearn("codex:"+c.id);
  if(!discovery.met[c.id]){discovery.met[c.id]=true;saveDiscovery();renderCodex();}
  var d=document.getElementById("codexDetail"); if(!d)return;
  var g=gameById(c.game);
@@ -165,7 +166,7 @@ function renderTimeline(){
  showEra(0);
 }
 function showEra(i){
- var e=(window.CE_ERAS||[])[i]; if(!e)return;
+ var e=(window.CE_ERAS||[])[i]; if(!e)return; actLearn("era:"+i);
  document.querySelectorAll("[data-era]").forEach(function(el){el.setAttribute("aria-pressed",String(+el.getAttribute("data-era")===i));});
  if(discovery.eras.indexOf(i)<0){discovery.eras.push(i);saveDiscovery();
    var btn=document.querySelector('[data-era="'+i+'"]'); if(btn&&!btn.querySelector(".seen"))btn.insertAdjacentHTML("beforeend",'<span class="seen">✓ '+t("visited")+"</span>");}
@@ -190,7 +191,7 @@ window.renderElements=function(){
  if(sub)sub.textContent=t("collection")+": "+elementsGot.length+" / "+bank.length+" "+t("elementsOf")+".";
 };
 function showElement(i){
- var e=bank[i]; if(!e)return;
+ var e=bank[i]; if(!e)return; actLearn("el:"+e[0]);
  var d=document.getElementById("elementDetail"); if(!d)return;
  var has=elementsGot.indexOf(e[0])>=0;
  d.hidden=false;

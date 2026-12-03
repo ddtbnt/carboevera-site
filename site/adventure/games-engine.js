@@ -206,6 +206,8 @@ function boot(){
  var game=null;
  function startGame(){
    hideOverlay(); if(isSmall())enterImmersive(); fitCanvas(); setScore(0); setLevel("—"); started=true; ended=false; paused=false; lastTs=0;
+   try{var _all=lsGet(LS_GAMES,{});var _r=_all[gameId]||{best:0,stars:0,plays:0,lastPlayed:0};_r.starts=(+_r.starts||0)+1;_all[gameId]=_r;lsSet(LS_GAMES,_all);}catch(e){}
+   try{if(window.CE_act)CE_act("play");}catch(e){}
    document.getElementById("cePause").textContent="⏸";
    if(game&&game.destroy)try{game.destroy();}catch(e){}
    keyHandlers=[]; pointerHandlers=[]; loopFn=null;

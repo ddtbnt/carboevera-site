@@ -196,6 +196,6 @@ function guardianGame(){
   setStatus(T('earthStart'));
 }
 var GAMES={hop:hopGame,puzzle:function(){memoryGame(['🌍','🌋','🌊','☄️','🌙','⭐'].slice(0,3+diff*2),T('puzzleLabel'));},elements:function(){memoryGame(['H','O','C','Fe','Si','N'].slice(0,3+diff*2),T('elementsLabel'));},find:findGame,time:timeGame,earth:guardianGame};
-document.getElementById('start').addEventListener('click',function(){game=document.getElementById('game').value;diff=parseInt(document.getElementById('difficulty').value,10);score=0;card.hidden=true;document.onkeydown=null;hud();startTimer();GAMES[game]();});
+document.getElementById('start').addEventListener('click',function(){game=document.getElementById('game').value;diff=parseInt(document.getElementById('difficulty').value,10);score=0;card.hidden=true;document.onkeydown=null;hud();startTimer();try{var _all={};try{_all=JSON.parse(localStorage.getItem('ce-games-v1')||'{}');}catch(e){_all={};}if(!_all||typeof _all!=='object')_all={};var _r=_all[game]||{};_r.starts=(+_r.starts||0)+1;_all[game]=_r;localStorage.setItem('ce-games-v1',JSON.stringify(_all));}catch(e){}try{if(window.CE_act)CE_act('play');}catch(e){}GAMES[game]();});
 hud();
 })();
