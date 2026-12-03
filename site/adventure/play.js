@@ -1,7 +1,7 @@
 (function(){
 var board=document.getElementById('board'),statusEl=document.getElementById('status'),scoreEl=document.getElementById('score'),timerEl=document.getElementById('timer'),levelEl=document.getElementById('level'),card=document.getElementById('discovery');
 var score=0,time=0,timer=null,game='hop',diff=1;
-var LANG=((document.documentElement.lang||'en').toLowerCase().indexOf('vi')===0)?'vi':'en';
+var LANG=(function(){var l=(document.documentElement.lang||'en').toLowerCase();return l.indexOf('vi')===0?'vi':l.indexOf('fr')===0?'fr':'en';})();
 var STR={
 en:{
  score:' Score: {score}',time:'Time: {time}s',
@@ -74,6 +74,46 @@ vi:{
  earthStart:'Hãy giúp 12 mầm lớn lên trước khi hết giờ.',
  puzzleLabel:'Mảnh ghép Trái Đất — ghép các mảnh của một hành tinh trẻ.',
  elementsLabel:'Bạn nguyên tố — ghép các nguyên tố mà sao đã rèn.'
+},
+fr:{
+ score:' Score : {score}',
+ time:'Temps : {time} s',
+ fact_hop:'Saut d\'étoile — La gravité rassemble la poussière d\'étoiles. Avec assez de temps, la poussière devient des mondes.',
+ fact_puzzle:'Morceaux de Terre — La Terre s\'est formée il y a environ 4,54 milliards d\'années à partir d\'un disque de gaz et de poussière.',
+ fact_elements:'Amis éléments — Les premières étoiles ont forgé le carbone, l\'oxygène et le fer dans leurs cœurs.',
+ fact_find:'Trouve tes amis — La vie primitive se cachait dans des mers chaudes et peu profondes il y a plus de 3,5 milliards d\'années.',
+ fact_time:'Voyageur du temps — L\'histoire de la Terre s\'étend sur 4,54 milliards d\'années en dix grands âges.',
+ fact_earth:'Gardien de la Terre — La photosynthèse a rempli l\'air d\'oxygène il y a environ 2,4 milliards d\'années.',
+ elementDiscovery:'⚛️ Découverte d\'élément — {symbol} · {name} ({other})',
+ wonderQuestion:'Question merveilleuse :',
+ yourCollection:'Ta collection d\'éléments : {got} / {total}',
+ newUnlocked:' — nouvel élément débloqué ! 🎉',
+ seeAll:' Vois-les tous dans l\'<a href="#elements">Explorateur d\'éléments</a>.',
+ hiddenCard:'Carte cachée',
+ memoryWin:'Tu as trouvé toutes les paires en {moves} coups. Beau travail, explorateur.',
+ memoryFind:'Trouve les paires identiques.',
+ hopCanvas:'Zone de jeu Saut d\'étoile',
+ hopHelp:'Appuie sur Espace ou touche l\'écran pour sauter. Ramasse la poussière d\'étoiles, évite les rochers dérivants.',
+ hopRock:'Un rocher a arrêté le saut. Score final : {score}. Réessaie, Enfant des étoiles.',
+ hopWin:'Tu as ramassé 300 poussières d\'étoiles. Un nouveau monde peut commencer.',
+ hopStatus:'Saute avec Espace ou en touchant. Atteins 300 poussières d\'étoiles pour gagner.',
+ findPrompt:'Trouve {target} caché parmi les anciennes créatures marines.',
+ findWin:'Trouvé ! {target} se reposait dans la mer chaude de l\'Archéen.',
+ findMiss:'Pas ici — continue de chercher dans les eaux peu profondes.',
+ findStatus:'L\'une de ces vagues cache {target}.',
+ timePrompt:'Touche les âges de la Terre dans l\'ordre, du plus ancien au plus récent.',
+ timeCorrect:'Correct — {n} âges sur 10 placés.',
+ timeWin:'Tu as parcouru toute l\'histoire de la Terre, de la poussière d\'étoiles à l\'humanité.',
+ timeWrong:'Cet âge vient plus tard. Réfléchis à ce qui devait arriver d\'abord.',
+ timeStart:'Commence par l\'âge d\'avant l\'existence de la Terre.',
+ ages:['Avant la Terre','Hadéen','Archéen','Protérozoïque','Paléozoïque','Mésozoïque','Paléogène','Néogène','Quaternaire','L\'humanité et au-delà'],
+ earthPrompt:'Touche les pousses vertes pour aider la vie à se répandre. Évite les nuages de cendre grise.',
+ earthStatus:'Pousses aidées : {hits} · Cendres touchées : {missed}',
+ earthWin:'La jeune Terre respire de nouveau en vert. Beau travail de gardien !',
+ earthTime:'Temps écoulé ! Tu as aidé {hits} pousses à grandir.',
+ earthStart:'Aide 12 pousses à grandir avant la fin du temps.',
+ puzzleLabel:'Morceaux de Terre — assemble les morceaux d\'une jeune planète.',
+ elementsLabel:'Amis éléments — associe les éléments forgés par les étoiles.'
 }};
 function T(key,vars){var s=(STR[LANG]&&STR[LANG][key]!=null)?STR[LANG][key]:STR.en[key];if(vars&&typeof s==='string'){for(var k in vars){s=s.split('{'+k+'}').join(vars[k]);}}return s;}
 var AVATARS={'carbo-stardust':'✨','carbo-ember':'🔥','carbo-ocean':'🌊','carbo-bloom':'🌿','carbo-shell':'🐚','carbo-giant':'🦕','carbo-frost':'❄️','carbo-starlight':'🌟','hydra':'💧','oxy':'🫧','nitro':'⚡','helios':'☀️'};
@@ -89,7 +129,7 @@ function isCarbo(){return charId().indexOf('carbo-')===0;}
 var FACTS={hop:T('fact_hop'),puzzle:T('fact_puzzle'),elements:T('fact_elements'),find:T('fact_find'),time:T('fact_time'),earth:T('fact_earth')};
 function hud(){scoreEl.textContent=avatar()+T('score',{score:score});timerEl.textContent=T('time',{time:time});}
 function setStatus(s){statusEl.textContent=s;}
-var BANK=(LANG==='vi'&&window.ELEMENT_STORIES_VI&&window.ELEMENT_STORIES_VI.length)?window.ELEMENT_STORIES_VI:(window.ELEMENT_STORIES||[]);
+var BANK=(LANG==='vi'&&window.ELEMENT_STORIES_VI&&window.ELEMENT_STORIES_VI.length)?window.ELEMENT_STORIES_VI:(LANG==='fr'&&window.ELEMENT_STORIES_FR&&window.ELEMENT_STORIES_FR.length)?window.ELEMENT_STORIES_FR:(window.ELEMENT_STORIES||[]);
 var ELEMENT_STORIES=BANK;
 window.ELEMENT_STORIES=BANK;
 function drawElement(){

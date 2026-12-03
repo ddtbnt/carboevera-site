@@ -45,11 +45,25 @@ window.CE_GAME = {
       dailyNote: "📅 Thử thách hôm nay — mã hôm nay ở Màn 2, giống nhau cho mọi nhà thám hiểm!",
       pickHint: "Chạm các ký hiệu để lấp đầy ô. Càng ít lượt càng nhiều điểm!",
       needFull: "Hãy lấp đầy mọi ô trước đã!"
+    },
+    fr: {
+      nameA: "Adénine", nameC: "Cytosine", nameG: "Guanine", nameT: "Thymine",
+      nameStar: "Étoile", nameLeaf: "Feuille",
+      levelWord: "Niveau", chooseLevel: "Choisis un niveau :", turnsLeft: "tours restants",
+      turnsWord: "tours", symbolsWord: "symboles", codeLen: "longueur du code",
+      secretCode: "Code secret", yourGuess: "Ta proposition", history: "Tes propositions",
+      guessBtn: "Proposer", clearBtn: "Effacer",
+      pegExact: "bon symbole, bonne place", pegMisplaced: "bon symbole, mauvaise place",
+      startHint: "Choisis des symboles ci-dessous, puis appuie sur Proposer. Les pions te guideront !",
+      dailyNote: "📅 Défi du jour — le code d’aujourd’hui est au Niveau 2, le même pour tous les explorateurs !",
+      pickHint: "Touche les symboles pour remplir les cases. Moins de tours = plus de points !",
+      needFull: "Remplis d’abord toutes les cases !"
     }
   },
   rules: {
     en: "<p>A secret molecule code is hidden at the top. Build a guess from the symbols <b>A, C, G, T</b> (higher levels add ⭐ and 🌿), then press <b>Guess</b>.</p><p>After each guess you get pegs: a <b>gold peg</b> means right symbol in the right place; a <b>white ring</b> means right symbol but wrong place. Use them to deduce the code before your turns run out!</p><p>Level 1: code of 4, 8 turns. Level 2: code of 5, 9 turns. Level 3: code of 6, 10 turns. Cracking the code in fewer turns earns more points.</p>",
-    vi: "<p>Một mã phân tử bí mật ẩn ở phía trên. Hãy dựng lượt đoán từ các ký hiệu <b>A, C, G, T</b> (màn cao hơn thêm ⭐ và 🌿), rồi nhấn <b>Đoán</b>.</p><p>Sau mỗi lượt đoán bạn nhận các chấm: <b>chấm vàng</b> nghĩa là đúng ký hiệu và đúng vị trí; <b>vòng trắng</b> nghĩa là đúng ký hiệu nhưng sai vị trí. Hãy dùng chúng để suy ra mã trước khi hết lượt!</p><p>Màn 1: mã dài 4, 8 lượt. Màn 2: mã dài 5, 9 lượt. Màn 3: mã dài 6, 10 lượt. Phá mã càng ít lượt càng nhiều điểm.</p>"
+    vi: "<p>Một mã phân tử bí mật ẩn ở phía trên. Hãy dựng lượt đoán từ các ký hiệu <b>A, C, G, T</b> (màn cao hơn thêm ⭐ và 🌿), rồi nhấn <b>Đoán</b>.</p><p>Sau mỗi lượt đoán bạn nhận các chấm: <b>chấm vàng</b> nghĩa là đúng ký hiệu và đúng vị trí; <b>vòng trắng</b> nghĩa là đúng ký hiệu nhưng sai vị trí. Hãy dùng chúng để suy ra mã trước khi hết lượt!</p><p>Màn 1: mã dài 4, 8 lượt. Màn 2: mã dài 5, 9 lượt. Màn 3: mã dài 6, 10 lượt. Phá mã càng ít lượt càng nhiều điểm.</p>",
+    fr: "<p>Un code moléculaire secret est caché en haut. Compose une proposition avec les symboles <b>A, C, G, T</b> (les niveaux supérieurs ajoutent ⭐ et 🌿), puis appuie sur <b>Proposer</b>.</p><p>Après chaque proposition, tu reçois des pions : un <b>pion doré</b> signifie bon symbole à la bonne place ; un <b>anneau blanc</b> signifie bon symbole mais mauvaise place. Utilise-les pour déduire le code avant la fin de tes tours !</p><p>Niveau 1 : code de 4, 8 tours. Niveau 2 : code de 5, 9 tours. Niveau 3 : code de 6, 10 tours. Trouver le code en moins de tours rapporte plus de points.</p>"
   },
   create: function (ctx) {
     var g = ctx.g, W = ctx.W, H = ctx.H;

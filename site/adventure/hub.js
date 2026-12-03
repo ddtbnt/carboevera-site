@@ -1,7 +1,7 @@
 /* CarboEvera Play & Discover hub — catalog, codex, timeline, element map, daily challenge. */
 (function(){
 "use strict";
-var lang=document.documentElement.lang==="vi"?"vi":"en";
+var lang=document.documentElement.lang==="vi"?"vi":document.documentElement.lang==="fr"?"fr":"en";
 var I=(window.CE_I18N&&window.CE_I18N[lang])||{};
 function t(k){return I[k]||k;}
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
@@ -18,8 +18,8 @@ function saveDiscovery(){lsSet("ce-discovery-v1",discovery);}
 var elementsGot=lsGet("ce-elements",[]); if(!Array.isArray(elementsGot))elementsGot=[];
 var reading=lsGet("carboevera.reading.v1",{}); var readChapter=Object.keys(reading||{}).length>0;
 var quests=lsGet("ce-quests",{}); var questsDone=Object.keys(quests||{}).filter(function(k){return quests[k];}).length;
-var bank=(lang==="vi"&&window.ELEMENT_STORIES_VI)?window.ELEMENT_STORIES_VI:(window.ELEMENT_STORIES||[]);
-var hubBase=lang==="vi"?"/vi/adventure/":"/adventure/";
+var bank=(lang==="vi"&&window.ELEMENT_STORIES_VI)?window.ELEMENT_STORIES_VI:(lang==="fr"&&window.ELEMENT_STORIES_FR)?window.ELEMENT_STORIES_FR:(window.ELEMENT_STORIES||[]);
+var hubBase=lang==="vi"?"/vi/adventure/":lang==="fr"?"/fr/adventure/":"/adventure/";
 function gameHref(g){return g.isNew?hubBase+"games/"+g.slug+"/":"#games";}
 function charName(id){var c=(window.CE_CHARS_INFO||[]).filter(function(x){return x.id===id;})[0];return c?c.name:id;}
 function gameById(id){return (window.CE_GAMES||[]).filter(function(g){return g.id===id;})[0];}
@@ -47,7 +47,7 @@ function filteredGames(){
    if(gr&&g.group!==gr)return false;
    if(df&&g.diff!==df)return false;
    if(vo&&g.vol!==+vo)return false;
-   if(q){var hay=(g.title.en+" "+g.title.vi+" "+g.desc.en+" "+g.desc.vi+" "+g.chars.map(charName).join(" ")).toLowerCase();if(hay.indexOf(q)<0)return false;}
+   if(q){var hay=(g.title.en+" "+g.title.vi+" "+(g.title.fr||"")+" "+g.desc.en+" "+g.desc.vi+" "+(g.desc.fr||"")+" "+g.chars.map(charName).join(" ")).toLowerCase();if(hay.indexOf(q)<0)return false;}
    return true;
  });
 }
@@ -57,7 +57,7 @@ function renderCatalog(){
  var shown=list.slice(0,showCount);
  grid.innerHTML=shown.map(function(g){
    var r=rec(g.id);
-   var sub=lang==="vi"?('<div class="gc-sub">'+esc(g.title.en)+"</div>"):"";
+   var sub=(lang==="vi"||lang==="fr")?('<div class="gc-sub">'+esc(g.title.en)+"</div>"):"";
    return '<article class="game-card2"><div class="gc-top"><div class="gc-icon">'+g.icon+'</div><div><h3>'+esc(g.title[lang])+"</h3>"+sub+"</div></div>"+
     "<p>"+esc(g.desc[lang])+"</p>"+
     '<div class="gc-meta"><span>'+(g.isNew?t("newGame"):t("classic"))+"</span><span>"+t(g.group)+"</span><span>"+t(g.diff)+"</span><span>"+t("volume")+" "+g.vol+"</span><span>"+g.chars.map(charName).join(" · ")+"</span></div>"+
@@ -200,7 +200,7 @@ function showElement(i){
  var era=(window.CE_ERAS||[])[map.vol-1];
  var links=map.games.map(function(id){var g=gameById(id);return g?'<a class="btn btn-ink" href="'+gameHref(g)+'">▶ '+esc(g.title[lang])+"</a>":"";}).join(" ");
  d.innerHTML="<h3 style=\"font-family:var(--font-display);margin-top:0\">"+e[0]+" — "+esc(e[1])+" ("+esc(e[2])+")</h3><p>"+esc(e[3])+"</p>"+
-  "<p><b>"+(lang==="vi"?"Câu hỏi kỳ diệu:":"Wonder Question:")+"</b> "+esc(e[4])+"</p>"+
+  "<p><b>"+(lang==="vi"?"Câu hỏi kỳ diệu:":lang==="fr"?"Question merveilleuse :":"Wonder Question:")+"</b> "+esc(e[4])+"</p>"+
   (era?"<p><b>"+t("eraOf")+":</b> "+t("volume")+" "+map.vol+" — "+esc(era.name[lang])+"</p>":"")+
   (links?"<p><b>"+t("linkedGames")+':</b></p><p style="display:flex;gap:8px;flex-wrap:wrap">'+links+"</p>":"");
  d.scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -211,24 +211,26 @@ window.renderElements();
 (function(){
  var grid=document.getElementById("charGrid"); if(!grid)return;
  var CHARS=[
- ["carbo-stardust","✨",{en:"Carbo · Stardust",vi:"Carbo · Bụi Sao"},{en:"Before Earth — curious and bright",vi:"Trước Trái Đất — tò mò và rạng rỡ"}],
- ["carbo-ember","🔥",{en:"Carbo · Ember",vi:"Carbo · Than Hồng"},{en:"Hadean — brave in the fire",vi:"Hadean — dũng cảm trong lửa"}],
- ["carbo-ocean","🌊",{en:"Carbo · Ocean",vi:"Carbo · Đại Dương"},{en:"Archean — gentle explorer of seas",vi:"Archean — nhà thám hiểm biển dịu dàng"}],
- ["carbo-bloom","🌿",{en:"Carbo · Bloom",vi:"Carbo · Mầm Xanh"},{en:"Proterozoic — keeper of first green",vi:"Proterozoic — người giữ màu xanh đầu tiên"}],
- ["carbo-shell","🐚",{en:"Carbo · Shell",vi:"Carbo · Vỏ Ốc"},{en:"Paleozoic — armored and kind",vi:"Paleozoic — có giáp và hiền lành"}],
- ["carbo-giant","🦕",{en:"Carbo · Giant",vi:"Carbo · Khổng Lồ"},{en:"Mesozoic — mighty friend of giants",vi:"Mesozoic — bạn hùng mạnh của khổng lồ"}],
- ["carbo-frost","❄️",{en:"Carbo · Frost",vi:"Carbo · Băng Giá"},{en:"Quaternary — resilient in the ice",vi:"Quaternary — bền bỉ trong băng"}],
- ["carbo-starlight","🌟",{en:"Carbo · Starlight",vi:"Carbo · Ánh Sao"},{en:"Humanity & Beyond — the Child of Stars",vi:"Nhân loại & Xa hơn — Đứa trẻ của những vì sao"}],
- ["hydra","💧",{en:"Hydra",vi:"Hydra"},{en:"Mother of Carbo — water and care",vi:"Mẹ của Carbo — nước và yêu thương"}],
- ["oxy","🫧",{en:"Oxy",vi:"Oxy"},{en:"Independent friend — breath of life",vi:"Người bạn độc lập — hơi thở của sự sống"}],
- ["nitro","⚡",{en:"Nitro",vi:"Nitro"},{en:"Rival and ally — swift and bold",vi:"Đối thủ và đồng minh — nhanh nhẹn và táo bạo"}],
- ["helios","☀️",{en:"Helios",vi:"Helios"},{en:"Father symbol — light of the young Sun",vi:"Biểu tượng người cha — ánh sáng của Mặt Trời trẻ"}]];
+ ["carbo-stardust","✨",{en:"Carbo · Stardust",vi:"Carbo · Bụi Sao",fr:"Carbo · Poussière d'étoiles"},{en:"Before Earth — curious and bright",vi:"Trước Trái Đất — tò mò và rạng rỡ",fr:"Avant la Terre — curieux et lumineux"}],
+ ["carbo-ember","🔥",{en:"Carbo · Ember",vi:"Carbo · Than Hồng",fr:"Carbo · Braise"},{en:"Hadean — brave in the fire",vi:"Hadean — dũng cảm trong lửa",fr:"Hadéen — courageux dans le feu"}],
+ ["carbo-ocean","🌊",{en:"Carbo · Ocean",vi:"Carbo · Đại Dương",fr:"Carbo · Océan"},{en:"Archean — gentle explorer of seas",vi:"Archean — nhà thám hiểm biển dịu dàng",fr:"Archéen — doux explorateur des mers"}],
+ ["carbo-bloom","🌿",{en:"Carbo · Bloom",vi:"Carbo · Mầm Xanh",fr:"Carbo · Bourgeon"},{en:"Proterozoic — keeper of first green",vi:"Proterozoic — người giữ màu xanh đầu tiên",fr:"Protérozoïque — gardien du premier vert"}],
+ ["carbo-shell","🐚",{en:"Carbo · Shell",vi:"Carbo · Vỏ Ốc",fr:"Carbo · Coquille"},{en:"Paleozoic — armored and kind",vi:"Paleozoic — có giáp và hiền lành",fr:"Paléozoïque — blindé et bienveillant"}],
+ ["carbo-giant","🦕",{en:"Carbo · Giant",vi:"Carbo · Khổng Lồ",fr:"Carbo · Géant"},{en:"Mesozoic — mighty friend of giants",vi:"Mesozoic — bạn hùng mạnh của khổng lồ",fr:"Mésozoïque — puissant ami des géants"}],
+ ["carbo-frost","❄️",{en:"Carbo · Frost",vi:"Carbo · Băng Giá",fr:"Carbo · Givre"},{en:"Quaternary — resilient in the ice",vi:"Quaternary — bền bỉ trong băng",fr:"Quaternaire — résilient dans la glace"}],
+ ["carbo-starlight","🌟",{en:"Carbo · Starlight",vi:"Carbo · Ánh Sao",fr:"Carbo · Lumière d'étoile"},{en:"Humanity & Beyond — the Child of Stars",vi:"Nhân loại & Xa hơn — Đứa trẻ của những vì sao",fr:"L'humanité et au-delà — l'Enfant des étoiles"}],
+ ["hydra","💧",{en:"Hydra",vi:"Hydra",fr:"Hydra"},{en:"Mother of Carbo — water and care",vi:"Mẹ của Carbo — nước và yêu thương",fr:"Mère de Carbo — eau et tendresse"}],
+ ["oxy","🫧",{en:"Oxy",vi:"Oxy",fr:"Oxy"},{en:"Independent friend — breath of life",vi:"Người bạn độc lập — hơi thở của sự sống",fr:"Amie indépendante — souffle de la vie"}],
+ ["nitro","⚡",{en:"Nitro",vi:"Nitro",fr:"Nitro"},{en:"Rival and ally — swift and bold",vi:"Đối thủ và đồng minh — nhanh nhẹn và táo bạo",fr:"Rival et allié — vif et audacieux"}],
+ ["helios","☀️",{en:"Helios",vi:"Helios",fr:"Helios"},{en:"Father symbol — light of the young Sun",vi:"Biểu tượng người cha — ánh sáng của Mặt Trời trẻ",fr:"Symbole du père — lumière du jeune Soleil"}]];
  var saved="carbo-starlight"; try{saved=localStorage.getItem("ce-character")||saved;}catch(e){}
  var art="cartoon"; try{art=localStorage.getItem("ce-art")||"cartoon";}catch(e){}
  var isDesktop=window.matchMedia("(min-width:1024px) and (pointer:fine)").matches;
  var hint=document.getElementById("artHint");
  if(hint)hint.textContent=lang==="vi"
    ?(isDesktop?"Trên máy tính, tranh màu trông rực rỡ nhất — hãy thử!":"Phong cách hoạt hình nhẹ và vui trên thiết bị này.")
+   :lang==="fr"
+   ?(isDesktop?"Sur ordinateur, les portraits en couleur sont les plus éclatants — essaie-les !":"Le style dessin animé est léger et joyeux sur cet appareil.")
    :(isDesktop?"On desktop, color portraits look richest — try them!":"Cartoon style is light and playful on this device.");
  function renderChars(){
    var set=(art==="color"&&window.CE_COLOR)?window.CE_COLOR:window.CE_CHARS;
@@ -237,7 +239,7 @@ window.renderElements();
    document.querySelectorAll("[data-art]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-art")===art));});
  }
  document.querySelectorAll("[data-art]").forEach(function(b){b.addEventListener("click",function(){art=b.getAttribute("data-art");try{localStorage.setItem("ce-art",art);}catch(e){}renderChars();});});
- function announce(id){var c=CHARS.filter(function(x){return x[0]===id;})[0];var el=document.getElementById("charStatus");if(el&&c)el.textContent=(lang==="vi"?"Bạn đang chơi với vai ":"You are playing as ")+c[2][lang]+" "+c[1]+" — "+c[3][lang]+".";}
+ function announce(id){var c=CHARS.filter(function(x){return x[0]===id;})[0];var el=document.getElementById("charStatus");if(el&&c)el.textContent=(lang==="vi"?"Bạn đang chơi với vai ":lang==="fr"?"Tu joues avec ":"You are playing as ")+c[2][lang]+" "+c[1]+" — "+c[3][lang]+".";}
  renderChars(); announce(saved);
 })();
 })();

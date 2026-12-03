@@ -45,7 +45,8 @@ window.CE_GAME = {
       evDust: "Asteroid dust cools the planet", evFlare: "A solar flare warms the sky",
       evRain: "Gentle rains wash the air", evBloom: "Ocean plankton bloom",
       evVolc: "A quiet volcano puffs", evIce: "Bright ice reflects sunlight",
-      leverHint: "Use − and + (or ← → to choose a lever, ↑ ↓ to adjust, Space for next cycle). Watch out: effects arrive with delays!"
+      leverHint: "Use − and + (or ← → to choose a lever, ↑ ↓ to adjust, Space for next cycle). Watch out: effects arrive with delays!",
+      ariaDecrease: "Decrease", ariaIncrease: "Increase"
     },
     vi: {
       cycle: "Chu kỳ", oxygen: "Oxi", carbon: "Cacbon điôxit", temperature: "Nhiệt độ",
@@ -64,12 +65,34 @@ window.CE_GAME = {
       evDust: "Bụi tiểu hành tinh làm mát hành tinh", evFlare: "Bùng phát mặt trời sưởi ấm bầu trời",
       evRain: "Mưa nhẹ gột sạch không khí", evBloom: "Sinh vật phù du đại dương nở rộ",
       evVolc: "Một ngọn núi lửa lặng lẽ phun khói", evIce: "Băng sáng phản chiếu ánh nắng",
-      leverHint: "Dùng − và + (hoặc ← → chọn cần, ↑ ↓ chỉnh, Space sang chu kỳ tiếp). Coi chừng: tác động đến chậm!"
+      leverHint: "Dùng − và + (hoặc ← → chọn cần, ↑ ↓ chỉnh, Space sang chu kỳ tiếp). Coi chừng: tác động đến chậm!",
+      ariaDecrease: "Giảm", ariaIncrease: "Tăng"
+    },
+    fr: {
+      cycle: "Cycle", oxygen: "Oxygène", carbon: "Dioxyde de carbone", temperature: "Température",
+      safe: "Zone sûre", okWord: "✓ en équilibre", warnWord: "⚠ en déséquilibre",
+      leverPhoto: "Photosynthèse", leverVolcano: "Volcans", leverOcean: "Océan", leverLife: "Vie",
+      delayPhoto: "agit au cycle suivant : +O₂, −CO₂", delayVolcano: "agit au cycle suivant : +CO₂, plus chaud",
+      delayOcean: "agit dans 2 cycles : −CO₂, plus frais", delayLife: "agit tout de suite : −O₂, +CO₂ · renforce les plantes",
+      nextCycle: "▶ Cycle suivant",
+      startHint: "Règle les quatre leviers, puis appuie sur Cycle suivant. Garde les trois jauges dans le vert !",
+      allSafe: "🌍 Équilibre parfait ! +100 de stabilité",
+      warnPrefix: "⚠ En déséquilibre :",
+      comingNext: "Effets à venir", nextCycleFx: "cycle suivant", in2Cycles: "dans 2 cycles", nothingPending: "rien pour l’instant",
+      winMsg: "🌍 Un monde vivant et équilibré après 20 cycles !",
+      extremeMsg: "💔 La biosphère s’est effondrée — une jauge est allée trop loin !",
+      unbalancedMsg: "🌫️ Le monde a survécu, mais en déséquilibre à la fin.",
+      evDust: "La poussière d’astéroïde refroidit la planète", evFlare: "Une éruption solaire réchauffe le ciel",
+      evRain: "Des pluies douces lavent l’air", evBloom: "Le plancton de l’océan fleurit",
+      evVolc: "Un volcan tranquille souffle un peu", evIce: "La glace brillante reflète la lumière du soleil",
+      leverHint: "Utilise − et + (ou ← → pour choisir un levier, ↑ ↓ pour régler, Espace pour le cycle suivant). Attention : les effets arrivent avec du retard !",
+      ariaDecrease: "Diminuer", ariaIncrease: "Augmenter"
     }
   },
   rules: {
     en: "<p>You are the guardian of a young planet. For <b>20 cycles</b>, keep <b>oxygen</b>, <b>carbon dioxide</b>, and <b>temperature</b> inside their green safe zones.</p><p>Each cycle set four levers — 🌿 Photosynthesis, 🌋 Volcanoes, 🌊 Ocean, 🐾 Life — then press <b>Next cycle</b>. Effects arrive with <b>delays</b>: plants and volcanoes act next cycle, the ocean in 2 cycles, life right away (and it boosts plants).</p><p>A cycle with all gauges safe earns <b>+100</b>; each unsafe gauge costs <b>−40</b>. If any gauge goes extreme, the biosphere collapses. Gentle surprise events may visit every few cycles — and the young world slowly warms while CO₂ creeps up, so doing nothing won't work for long. Think ahead!</p>",
-    vi: "<p>Bạn là người gìn giữ của một hành tinh trẻ. Trong <b>20 chu kỳ</b>, hãy giữ <b>oxi</b>, <b>cacbon điôxit</b> và <b>nhiệt độ</b> trong vùng xanh an toàn.</p><p>Mỗi chu kỳ, chỉnh bốn cần — 🌿 Quang hợp, 🌋 Núi lửa, 🌊 Đại dương, 🐾 Sự sống — rồi nhấn <b>Chu kỳ tiếp</b>. Tác động <b>không đến ngay</b>: cây và núi lửa tác động chu kỳ sau, đại dương sau 2 chu kỳ, sự sống tác động ngay (và giúp cây mạnh hơn).</p><p>Chu kỳ mà mọi thước đo an toàn được <b>+100</b>; mỗi thước đo mất an toàn trừ <b>−40</b>. Nếu một thước đo vượt ngưỡng cực đoan, sinh quyển sẽ sụp đổ. Thỉnh thoảng sẽ có sự kiện bất ngờ nhẹ nhàng — và thế giới trẻ ấm dần trong khi CO₂ cứ tăng, nên đứng yên sẽ không ổn lâu đâu. Hãy nghĩ trước!</p>"
+    vi: "<p>Bạn là người gìn giữ của một hành tinh trẻ. Trong <b>20 chu kỳ</b>, hãy giữ <b>oxi</b>, <b>cacbon điôxit</b> và <b>nhiệt độ</b> trong vùng xanh an toàn.</p><p>Mỗi chu kỳ, chỉnh bốn cần — 🌿 Quang hợp, 🌋 Núi lửa, 🌊 Đại dương, 🐾 Sự sống — rồi nhấn <b>Chu kỳ tiếp</b>. Tác động <b>không đến ngay</b>: cây và núi lửa tác động chu kỳ sau, đại dương sau 2 chu kỳ, sự sống tác động ngay (và giúp cây mạnh hơn).</p><p>Chu kỳ mà mọi thước đo an toàn được <b>+100</b>; mỗi thước đo mất an toàn trừ <b>−40</b>. Nếu một thước đo vượt ngưỡng cực đoan, sinh quyển sẽ sụp đổ. Thỉnh thoảng sẽ có sự kiện bất ngờ nhẹ nhàng — và thế giới trẻ ấm dần trong khi CO₂ cứ tăng, nên đứng yên sẽ không ổn lâu đâu. Hãy nghĩ trước!</p>",
+    fr: "<p>Tu veilles sur une jeune planète. Pendant <b>20 cycles</b>, garde l’<b>oxygène</b>, le <b>dioxyde de carbone</b> et la <b>température</b> dans leurs zones vertes sûres.</p><p>À chaque cycle, règle quatre leviers — 🌿 Photosynthèse, 🌋 Volcans, 🌊 Océan, 🐾 Vie — puis appuie sur <b>Cycle suivant</b>. Les effets arrivent avec des <b>retards</b> : les plantes et les volcans agissent au cycle suivant, l’océan dans 2 cycles, la vie tout de suite (et elle renforce les plantes).</p><p>Un cycle où toutes les jauges sont sûres rapporte <b>+100</b> ; chaque jauge en danger coûte <b>−40</b>. Si une jauge va trop loin, la biosphère s’effondre. De doux événements surprises peuvent passer tous les quelques cycles — et le jeune monde se réchauffe lentement pendant que le CO₂ augmente peu à peu, alors ne rien faire ne marchera pas longtemps. Pense à l’avance !</p>"
   },
   create: function (ctx) {
     var g = ctx.g, W = ctx.W, H = ctx.H;
@@ -227,7 +250,7 @@ window.CE_GAME = {
         var minus = document.createElement("button");
         minus.type = "button";
         minus.textContent = "−";
-        minus.setAttribute("aria-label", t(lv.nameKey) + " −");
+        minus.setAttribute("aria-label", t("ariaDecrease") + ": " + t(lv.nameKey));
         minus.addEventListener("click", function () { selected = i; adjustLever(lv.key, -1); });
         row.appendChild(minus);
 
@@ -241,7 +264,7 @@ window.CE_GAME = {
         var plus = document.createElement("button");
         plus.type = "button";
         plus.textContent = "+";
-        plus.setAttribute("aria-label", t(lv.nameKey) + " +");
+        plus.setAttribute("aria-label", t("ariaIncrease") + ": " + t(lv.nameKey));
         plus.addEventListener("click", function () { selected = i; adjustLever(lv.key, 1); });
         row.appendChild(plus);
 
@@ -298,7 +321,12 @@ window.CE_GAME = {
       g.closePath();
     }
 
-    function fmtTemp(v) { return (v > 0 ? "+" : "") + v.toFixed(1) + "°C"; }
+    function fmtDec(v) {
+      var s = v.toFixed(1);
+      if (ctx.lang === "fr" || ctx.lang === "vi") s = s.replace(".", ",");
+      return s;
+    }
+    function fmtTemp(v) { return (v > 0 ? "+" : "") + fmtDec(v) + (ctx.lang === "fr" ? " °C" : "°C"); }
 
     function gauge(y, label, value, band, fmt) {
       var x = 110, w = 540, h = 24;
@@ -382,7 +410,7 @@ window.CE_GAME = {
       g.fillStyle = statusKind === "ok" ? "#2ee6a8" : statusKind === "warn" ? "#ffb84d" : "#aebcf5";
       g.fillText(statusText, 24, 60);
 
-      gauge(92, "🫧 O₂ · " + t("oxygen"), o2, BANDS.o2, function (v) { return v.toFixed(1) + "%"; });
+      gauge(92, "🫧 O₂ · " + t("oxygen"), o2, BANDS.o2, function (v) { return fmtDec(v) + (ctx.lang === "fr" ? " %" : "%"); });
       gauge(182, "🏭 CO₂ · " + t("carbon"), co2, BANDS.co2, function (v) { return Math.round(v) + " ppm"; });
       gauge(272, "🌡️ " + t("temperature"), temp, BANDS.temp, fmtTemp);
 

@@ -53,11 +53,22 @@ window.CE_GAME = {
       crashed: "💥 Va vào hành tinh!", lostSpace: "🌌 Lạc vào không gian sâu!", drifted: "🌀 Trôi quá lâu!",
       levelClear: "🎯 Đã vào vòng đích!", levelFailed: "Hết lần phóng — đi tiếp nào!",
       targetWord: "Đích"
+    },
+    fr: {
+      levelWord: "Niveau", launchesLeft: "lancements restants",
+      lvl1Name: "Premier virage", lvl2Name: "Géantes jumelles", lvl3Name: "Le labyrinthe-jardin",
+      pTerra: "Terra", pEmber: "Braise", pGiant: "Géante", pFrost: "Givre", pBloom: "Floraison",
+      angleWord: "Angle", powerWord: "Puissance", launchBtn: "🚀 Lancer",
+      aimHint: "Tire la sonde en arrière pour viser, puis relâche pour la lancer. Ou utilise ↑ ↓ pour l’angle, ← → pour la puissance, Espace pour lancer. Laisse la gravité courber ta trajectoire jusqu’à l’anneau lumineux !",
+      crashed: "💥 Collision avec une planète !", lostSpace: "🌌 Perdu dans l’espace profond !", drifted: "🌀 Dérive trop longue !",
+      levelClear: "🎯 Anneau atteint !", levelFailed: "Plus de lancements — on continue !",
+      targetWord: "Cible"
     }
   },
   rules: {
     en: "<p>Launch the probe from the pad on the left and guide it into the <b>glowing target ring</b> on the right. Planets pull the probe with gravity — fly close to bend your path, but don't crash!</p><p><b>Aim:</b> drag back from the probe and release, or set angle with ↑ ↓ and power with ← →, then press <b>Space</b> to launch. The dotted line previews your flight.</p><p>You have <b>5 launches</b> per level and 3 levels. Fewer launches = more points. Real spacecraft use exactly this gravity slingshot to save fuel!</p>",
-    vi: "<p>Phóng tàu thăm dò từ bệ bên trái và dẫn nó vào <b>vòng đích phát sáng</b> bên phải. Các hành tinh hút tàu bằng trọng lực — bay sát để bẻ cong đường bay, nhưng đừng va chạm!</p><p><b>Ngắm:</b> kéo ngược từ tàu rồi thả ra, hoặc chỉnh góc bằng ↑ ↓ và lực bằng ← →, rồi nhấn <b>Space</b> để phóng. Đường chấm cho xem trước đường bay.</p><p>Bạn có <b>5 lần phóng</b> cho mỗi màn và 3 màn. Càng ít lần phóng càng nhiều điểm. Tàu vũ trụ thật cũng dùng cú quăng trọng lực này để tiết kiệm nhiên liệu!</p>"
+    vi: "<p>Phóng tàu thăm dò từ bệ bên trái và dẫn nó vào <b>vòng đích phát sáng</b> bên phải. Các hành tinh hút tàu bằng trọng lực — bay sát để bẻ cong đường bay, nhưng đừng va chạm!</p><p><b>Ngắm:</b> kéo ngược từ tàu rồi thả ra, hoặc chỉnh góc bằng ↑ ↓ và lực bằng ← →, rồi nhấn <b>Space</b> để phóng. Đường chấm cho xem trước đường bay.</p><p>Bạn có <b>5 lần phóng</b> cho mỗi màn và 3 màn. Càng ít lần phóng càng nhiều điểm. Tàu vũ trụ thật cũng dùng cú quăng trọng lực này để tiết kiệm nhiên liệu!</p>",
+    fr: "<p>Lance la sonde depuis la plateforme de gauche et guide-la jusqu’à l’<b>anneau cible lumineux</b> à droite. Les planètes attirent la sonde par leur gravité : passe près d’elles pour courber ta trajectoire, mais ne t’écrase pas !</p><p><b>Visée :</b> tire la sonde en arrière puis relâche, ou règle l’angle avec ↑ ↓ et la puissance avec ← →, puis appuie sur <b>Espace</b> pour lancer. La ligne en pointillés montre ton vol à l’avance.</p><p>Tu as <b>5 lancements</b> par niveau et 3 niveaux. Moins de lancements = plus de points. Les vrais vaisseaux spatiaux utilisent exactement cette fronde gravitationnelle pour économiser du carburant !</p>"
   },
   create: function (ctx) {
     var g = ctx.g, W = ctx.W, H = ctx.H;
@@ -222,7 +233,7 @@ window.CE_GAME = {
     /* ---------- DOM ---------- */
     function updateReadout(force) {
       if (!readoutEl) return;
-      var s = t("angleWord") + ": " + Math.round(angle) + "° · " + t("powerWord") + ": " + Math.round(powerPct) + "%";
+      var s = t("angleWord") + ": " + Math.round(angle) + "° · " + t("powerWord") + ": " + Math.round(powerPct) + (ctx.lang === "fr" ? " %" : "%");
       if (force || s !== lastReadout) {
         readoutEl.textContent = s;
         lastReadout = s;

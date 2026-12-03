@@ -26,7 +26,8 @@ function boot(){
  var G=window.CE_GAME;
  var strings={}; var base=(window.CE_I18N&&window.CE_I18N[lang])||{};
  for(var k in base)strings[k]=base[k];
- if(G.strings&&G.strings[lang])for(var k2 in G.strings[lang])strings[k2]=G.strings[lang][k2];
+ if(G.strings&&G.strings.en)for(var k2 in G.strings.en)strings[k2]=G.strings.en[k2];
+ if(G.strings&&G.strings[lang])for(var k3 in G.strings[lang])strings[k3]=G.strings[lang][k3];
  function t(key){return strings[key]||key;}
  var params=new URLSearchParams(location.search);
  var challenge=params.get("challenge"), challengeBy=params.get("by");
@@ -34,12 +35,12 @@ function boot(){
  var seed=daily?todaySeed():(parseInt(params.get("seed")||"0",10)||((Math.random()*1e9)|0));
  var rng=mulberry32(seed);
  var W=(G.size&&G.size.w)||800, H=(G.size&&G.size.h)||500;
- var hubHref=lang==="vi"?"/vi/adventure/":"/adventure/";
- var learnHref=lang==="vi"?"/vi/learn/":"/en/learn/";
- var readHref=lang==="vi"?"/vi/read/":"/en/read/";
+ var hubHref=lang==="vi"?"/vi/adventure/":lang==="fr"?"/fr/adventure/":"/adventure/";
+ var learnHref=lang==="vi"?"/vi/learn/":lang==="fr"?"/fr/learn/":"/en/learn/";
+ var readHref=lang==="vi"?"/vi/read/":lang==="fr"?"/fr/read/":"/en/read/";
 
  root.innerHTML=
-  '<div class="ce-hud" role="toolbar" aria-label="Game controls">'+
+  '<div class="ce-hud" role="toolbar" aria-label="'+(lang==="fr"?"Commandes du jeu":"Game controls")+'">'+
    '<span class="stat2"><small>'+t("score")+'</small><span id="ceScore">0</span></span>'+
    '<span class="stat2"><small>'+t("best")+'</small><span id="ceBest">0</span></span>'+
    '<span class="stat2"><small>'+t("level")+'</small><span id="ceLevel">—</span></span>'+
@@ -115,7 +116,7 @@ function boot(){
    document.getElementById("ceRules2").addEventListener("click",showRules);
  }
  function showRules(){
-   var rules=(G.rules&&G.rules[lang])||"";
+   var rules=(G.rules&&(G.rules[lang]||G.rules.en))||"";
    showOverlay('<div class="ce-panel ce-rules"><h2>'+t("rules")+" — "+meta.title[lang]+"</h2>"+rules+
     '<div class="btnrow"><button class="btn btn-gold" id="ceRulesClose" type="button">'+t("close")+"</button></div></div>");
    document.getElementById("ceRulesClose").addEventListener("click",function(){sound("click");if(started&&!ended){hideOverlay();paused=false;}else showStart();});
@@ -147,13 +148,13 @@ function boot(){
  function rankName(st){return t(st>=3?"rank3":st===2?"rank2":st===1?"rank1":"rank0");}
 
  function discoverElement(){
-   var bank=(lang==="vi"&&window.ELEMENT_STORIES_VI)?window.ELEMENT_STORIES_VI:window.ELEMENT_STORIES;
+   var bank=(lang==="vi"&&window.ELEMENT_STORIES_VI)?window.ELEMENT_STORIES_VI:(lang==="fr"&&window.ELEMENT_STORIES_FR)?window.ELEMENT_STORIES_FR:window.ELEMENT_STORIES;
    if(!bank||!bank.length)return "";
    var got=lsGet(LS_ELEMENTS,[]); if(!Array.isArray(got))got=[];
    var pool=bank.filter(function(e){return got.indexOf(e[0])<0;}); if(!pool.length)pool=bank;
    var e=pool[Math.floor(Math.random()*pool.length)];
    var isNew=got.indexOf(e[0])<0; if(isNew){got.push(e[0]);lsSet(LS_ELEMENTS,got);}
-   return '<div class="ce-science"><h3>⚛️ '+e[0]+" · "+e[1]+" ("+e[2]+")</h3><p>"+e[3]+"</p><p><b>"+(lang==="vi"?"Câu hỏi kỳ diệu:":"Wonder Question:")+"</b> "+e[4]+"</p><p><small>"+t("collection")+": "+got.length+" / "+bank.length+"</small></p></div>";
+   return '<div class="ce-science"><h3>⚛️ '+e[0]+" · "+e[1]+" ("+e[2]+")</h3><p>"+e[3]+"</p><p><b>"+(lang==="vi"?"Câu hỏi kỳ diệu:":lang==="fr"?"Question merveilleuse :":"Wonder Question:")+"</b> "+e[4]+"</p><p><small>"+t("collection")+": "+got.length+" / "+bank.length+"</small></p></div>";
  }
 
  function drawScoreCard(sc,st){
@@ -162,7 +163,7 @@ function boot(){
    x.fillStyle=grad;x.fillRect(0,0,1200,630);
    x.fillStyle="#FFE9B0";for(var i=0;i<120;i++){x.globalAlpha=.25+.75*Math.abs(Math.sin(i*2.3));x.beginPath();x.arc((i*173)%1200,(i*97)%630,2,0,6.29);x.fill();}x.globalAlpha=1;
    x.fillStyle="#FFD98A";x.font="700 44px Georgia,serif";x.fillText("CarboEvera",60,80);
-   x.fillStyle="#D9DEFF";x.font="400 26px Georgia,serif";x.fillText("The Child of Stars · Play & Discover",60,120);
+   x.fillStyle="#D9DEFF";x.font="400 26px Georgia,serif";x.fillText(lang==="fr"?"L'Enfant des étoiles · Jouer et Découvrir":"The Child of Stars · Play & Discover",60,120);
    x.fillStyle="#FFFFFF";x.font="700 64px Georgia,serif";x.fillText(meta.title[lang],60,230);
    x.fillStyle="#FFD98A";x.font="700 120px Georgia,serif";x.fillText(String(sc),60,370);
    x.font="400 34px Georgia,serif";x.fillStyle="#D9DEFF";x.fillText(t("yourScore")+" · "+rankName(st),60,430);
