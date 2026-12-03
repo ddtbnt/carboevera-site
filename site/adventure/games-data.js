@@ -154,7 +154,8 @@ en:{play:"Play",pause:"Pause",resume:"Resume",restart:"Restart",sound:"Sound",ru
  unmet:"Not met yet",unlocked:"Unlocked",upgraded:"Upgraded form",howUnlock:"How to unlock",playLinked:"Play linked game",firstAppears:"First appears",strength:"Strength",
  visited:"Visited",playEra:"Play this era's game",readAge:"Read this age →",eraOf:"Era",linkedGames:"Linked games",discovered:"Discovered",undiscovered:"Undiscovered",
  collection:"Your collection",elementsOf:"elements discovered",finishExpedition:"Finish any expedition to reveal a random element story.",
- rank1:"Explorer",rank2:"Star Voyager",rank3:"Guardian of Deep Time",rank0:"Stardust Beginner",scoreCard:"Score Card",yourScore:"Your score"},
+ rank1:"Explorer",rank2:"Star Voyager",rank3:"Guardian of Deep Time",rank0:"Stardust Beginner",scoreCard:"Score Card",yourScore:"Your score",
+ rotateHint:"Rotate your phone sideways for a bigger sky!",touchHint:"Tap the stage to play · buttons below steer your explorer",exitGame:"Exit game"},
 vi:{play:"Chơi",pause:"Tạm dừng",resume:"Tiếp tục",restart:"Chơi lại",sound:"Âm thanh",rules:"Luật chơi",fullscreen:"Toàn màn hình",score:"Điểm",best:"KỶ LỤC",level:"Màn",
  gameOver:"Kết thúc",youWin:"Bạn làm được rồi!",newBest:"Kỷ lục mới!",playAgain:"Chơi lại",share:"Chia sẻ thẻ điểm",download:"Tải ảnh PNG",copyChallenge:"Sao chép link thách đấu",copied:"Đã sao chép!",
  beat:"Vượt qua",challengeFrom:"Thách đấu từ",backHub:"Về Chơi & Khám phá",science:"Khoa học phía sau trò chơi",learnMore:"Khám phá ở mục Học →",readChapter:"Đọc truyện →",
@@ -165,7 +166,8 @@ vi:{play:"Chơi",pause:"Tạm dừng",resume:"Tiếp tục",restart:"Chơi lại
  unmet:"Chưa gặp",unlocked:"Đã mở khóa",upgraded:"Dạng nâng cấp",howUnlock:"Cách mở khóa",playLinked:"Chơi trò gắn với nhân vật",firstAppears:"Xuất hiện lần đầu",strength:"Điểm mạnh",
  visited:"Đã ghé",playEra:"Chơi trò của thời đại này",readAge:"Đọc thời đại này →",eraOf:"Thời đại",linkedGames:"Trò liên quan",discovered:"Đã khám phá",undiscovered:"Chưa khám phá",
  collection:"Bộ sưu tập của bạn",elementsOf:"nguyên tố đã khám phá",finishExpedition:"Hoàn thành bất kỳ chuyến thám hiểm nào để mở một câu chuyện nguyên tố ngẫu nhiên.",
- rank1:"Nhà thám hiểm",rank2:"Du hành gia vì sao",rank3:"Hộ vệ thời gian thăm thẳm",rank0:"Bụi sao mới bắt đầu",scoreCard:"Thẻ thành tích",yourScore:"Điểm của bạn"},
+ rank1:"Nhà thám hiểm",rank2:"Du hành gia vì sao",rank3:"Hộ vệ thời gian thăm thẳm",rank0:"Bụi sao mới bắt đầu",scoreCard:"Thẻ thành tích",yourScore:"Điểm của bạn",
+ rotateHint:"Xoay ngang điện thoại để chơi đã hơn!",touchHint:"Chạm vào sân chơi để điều khiển · các nút bên dưới giúp bạn lái",exitGame:"Thoát trò chơi"},
 fr:{play:"Jouer",pause:"Pause",resume:"Reprendre",restart:"Recommencer",sound:"Son",rules:"Règles",fullscreen:"Plein écran",score:"Score",best:"RECORD",level:"Niveau",
  gameOver:"Partie terminée",youWin:"Tu as réussi !",newBest:"Nouveau record !",playAgain:"Rejouer",share:"Partager ma carte de résultats",download:"Télécharger l’image (PNG)",copyChallenge:"Copier le lien du défi",copied:"Copié !",
  beat:"Bats",challengeFrom:"Défi de",backHub:"Retour à Jouer et découvrir",science:"La science de ce jeu",learnMore:"Explorer dans Apprendre →",readChapter:"Lire l’histoire →",
@@ -176,7 +178,8 @@ fr:{play:"Jouer",pause:"Pause",resume:"Reprendre",restart:"Recommencer",sound:"S
  unmet:"Pas encore rencontré",unlocked:"Débloqué",upgraded:"Forme évoluée",howUnlock:"Comment débloquer",playLinked:"Jouer au jeu associé",firstAppears:"Première apparition",strength:"Point fort",
  visited:"Visité",playEra:"Jouer au jeu de cet âge",readAge:"Voir cet âge →",eraOf:"Âge",linkedGames:"Jeux associés",discovered:"Découvert",undiscovered:"Pas encore découvert",
  collection:"Ta collection",elementsOf:"éléments découverts",finishExpedition:"Termine n’importe quelle expédition pour découvrir l’histoire d’un élément tiré au hasard.",
- rank1:"Explorateur",rank2:"Voyageur des étoiles",rank3:"Gardien du temps profond",rank0:"Apprenti de la poussière d’étoiles",scoreCard:"Carte de résultats",yourScore:"Ton score"}
+ rank1:"Explorateur",rank2:"Voyageur des étoiles",rank3:"Gardien du temps profond",rank0:"Apprenti de la poussière d’étoiles",scoreCard:"Carte de résultats",yourScore:"Ton score",
+ rotateHint:"Tourne ton téléphone à l’horizontale pour un ciel plus grand !",touchHint:"Touche l’écran pour jouer · les boutons ci-dessous pilotent ton explorateur",exitGame:"Quitter le jeu"}
 };
 })();
 

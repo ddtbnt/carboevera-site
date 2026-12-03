@@ -40,21 +40,25 @@ function boot(){
  var readHref=lang==="vi"?"/vi/read/":lang==="fr"?"/fr/read/":"/en/read/";
 
  root.innerHTML=
-  '<div class="ce-hud" role="toolbar" aria-label="'+(lang==="fr"?"Commandes du jeu":"Game controls")+'">'+
+  '<div class="ce-hud" id="ceHud" role="toolbar" aria-label="'+(lang==="fr"?"Commandes du jeu":"Game controls")+'">'+
    '<span class="stat2"><small>'+t("score")+'</small><span id="ceScore">0</span></span>'+
    '<span class="stat2"><small>'+t("best")+'</small><span id="ceBest">0</span></span>'+
    '<span class="stat2"><small>'+t("level")+'</small><span id="ceLevel">—</span></span>'+
    '<span class="spacer"></span>'+
    '<button id="cePause" type="button" aria-label="'+t("pause")+'">⏸</button>'+
-   '<button id="ceRestart" type="button" aria-label="'+t("restart")+'">↻</button>'+
-   '<button id="ceSound" type="button" aria-label="'+t("sound")+'">🔊</button>'+
-   '<button id="ceRules" type="button" aria-label="'+t("rules")+'">?</button>'+
-   '<button id="ceFull" type="button" aria-label="'+t("fullscreen")+'">⛶</button>'+
+   '<button id="ceRestart" type="button" data-label="'+t("restart")+'" aria-label="'+t("restart")+'">↻</button>'+
+   '<button id="ceSound" type="button" data-label="'+t("sound")+'" aria-label="'+t("sound")+'">🔊</button>'+
+   '<button id="ceRules" type="button" data-label="'+t("rules")+'" aria-label="'+t("rules")+'">?</button>'+
+   '<button id="ceFull" type="button" data-label="'+t("fullscreen")+'" aria-label="'+t("fullscreen")+'">⛶</button>'+
+   '<button id="ceExit" type="button" class="ce-exitbtn" aria-label="'+t("exitGame")+'" hidden>✕</button>'+
   '</div>'+
   '<div class="ce-stage" id="ceStage"><canvas id="ceCanvas" width="'+W+'" height="'+H+'" aria-label="'+meta.title[lang]+'"></canvas>'+
    '<div class="ce-overlay" id="ceOverlay"></div></div>'+
+  '<div class="ce-mobilebar" id="ceMobileBar"></div>'+
   '<div class="ce-dom" id="ceDom"></div>'+
   '<div class="ce-touch" id="ceTouch"></div>'+
+  '<button class="ce-rotate" id="ceRotate" type="button" hidden>📱 '+t("rotateHint")+' ✕</button>'+
+  '<p class="ce-touchhint">'+t("touchHint")+'</p>'+
   '<p class="ce-keys">'+t("keysHint")+'</p>'+
   '<p class="ce-backwrap" style="text-align:center"><a class="ce-back" href="'+hubHref+'">← '+t("backHub")+'</a></p>';
 
@@ -63,20 +67,82 @@ function boot(){
  var scoreEl=document.getElementById("ceScore"), bestEl=document.getElementById("ceBest"), levelEl=document.getElementById("ceLevel");
  var dpr=Math.min(window.devicePixelRatio||1,2);
  canvas.width=W*dpr; canvas.height=H*dpr; g.setTransform(dpr,0,0,dpr,0,0);
+
+ /* ---- Mobile / Duo layout ---- */
+ var mqSmall=window.matchMedia("(max-width:680px)");
+ var mqCoarse=window.matchMedia("(pointer:coarse)");
+ var rotateDismissed=false;
+ function isSmall(){return mqSmall.matches||(mqCoarse.matches&&Math.min(window.innerWidth,window.innerHeight)<=560);}
+ function isFold(){
+   if(params.get("fold")==="1")return true;
+   try{
+     if(window.matchMedia("(horizontal-viewport-segments: 2)").matches)return true;
+     if(window.matchMedia("(spanning: single-fold-vertical)").matches)return true;
+   }catch(e){}
+   var ar=window.innerWidth/Math.max(1,window.innerHeight);
+   return mqCoarse.matches&&window.innerWidth>=900&&window.innerHeight<=840&&ar>1.3&&ar<1.78;
+ }
+ function layoutButtons(){
+   var hud=document.getElementById("ceHud"), bar=document.getElementById("ceMobileBar");
+   var ids=["ceRestart","ceSound","ceRules","ceFull"];
+   /* Bottom thumb bar only when width is tight; in landscape the HUD row
+      has room for every button and the stage needs the height. */
+   var target=window.innerWidth<=680?bar:hud;
+   ids.forEach(function(id){var b=document.getElementById(id);if(b&&b.parentNode!==target)target.appendChild(b);});
+   root.classList.toggle("ce-small",isSmall());
+   root.classList.toggle("ce-fold",isFold());
+ }
+ function updateRotateHint(){
+   var el=document.getElementById("ceRotate"); if(!el)return;
+   var portrait=window.innerHeight>window.innerWidth;
+   el.hidden=!(isSmall()&&portrait&&W>H&&!rotateDismissed);
+ }
+ document.getElementById("ceRotate").addEventListener("click",function(){rotateDismissed=true;updateRotateHint();});
+ function enterImmersive(){
+   root.classList.add("ce-immersive"); document.body.classList.add("ce-playing");
+   document.getElementById("ceExit").hidden=false;
+   setTimeout(fitCanvas,30); setTimeout(fitCanvas,160);
+ }
+ function exitImmersive(){
+   root.classList.remove("ce-immersive"); document.body.classList.remove("ce-playing");
+   document.getElementById("ceExit").hidden=true;
+   setTimeout(fitCanvas,30);
+ }
  /* Fit the canvas inside the stage keeping the logical aspect ratio.
-    In fullscreen the stage flexes to the viewport height, so fit both axes. */
+    Immersive/fullscreen: stage flexes to the viewport, fit both axes.
+    Small screens in-page: also cap height so the stage + controls stay
+    on one screen (landscape phones, Duo spanned). Desktop unchanged. */
  function fitCanvas(){
    var st=document.getElementById("ceStage"); if(!st)return;
    var aw=st.clientWidth||W;
-   var fs=!!document.fullscreenElement;
-   var ah=fs?(st.clientHeight||Math.round(aw*H/W)):Math.round(aw*H/W);
-   var s=Math.min(aw/W,ah/H); if(!fs)s=aw/W;
+   var immersive=root.classList.contains("ce-immersive")||!!document.fullscreenElement;
+   var ah;
+   if(immersive){ah=st.clientHeight||Math.round(aw*H/W);}
+   else{
+     ah=Math.round(aw*H/W);
+     if(isSmall()||isFold()){
+       var hudH=(document.getElementById("ceHud")||{}).offsetHeight||0;
+       var barH=(document.getElementById("ceMobileBar")||{}).offsetHeight||0;
+       var touchH=(document.getElementById("ceTouch")||{}).offsetHeight||0;
+       var avail=window.innerHeight-hudH-barH-touchH-170;
+       ah=Math.max(150,Math.min(ah,avail));
+     }
+   }
+   var s=Math.min(aw/W,ah/H); if(!(s>0))s=aw/W;
    canvas.style.width=Math.floor(W*s)+"px";
    canvas.style.height=Math.floor(H*s)+"px";
+   updateRotateHint();
  }
- window.addEventListener("resize",fitCanvas);
- document.addEventListener("fullscreenchange",function(){setTimeout(fitCanvas,30);setTimeout(fitCanvas,160);});
- fitCanvas();
+ var fitQueued=false;
+ function queueFit(){if(fitQueued)return;fitQueued=true;requestAnimationFrame(function(){fitQueued=false;layoutButtons();fitCanvas();});}
+ window.addEventListener("resize",queueFit);
+ window.addEventListener("orientationchange",function(){setTimeout(queueFit,60);setTimeout(queueFit,250);});
+ if(window.visualViewport)window.visualViewport.addEventListener("resize",queueFit);
+ document.addEventListener("fullscreenchange",function(){
+   document.body.classList.toggle("ce-playing",!!document.fullscreenElement);
+   setTimeout(fitCanvas,30);setTimeout(fitCanvas,160);
+ });
+ layoutButtons(); fitCanvas();
 
  var score=0, paused=false, started=false, ended=false, rafId=0, lastTs=0, loopFn=null;
  var keys={left:false,right:false,up:false,down:false,action:false};
@@ -139,7 +205,8 @@ function boot(){
 
  var game=null;
  function startGame(){
-   hideOverlay(); fitCanvas(); setScore(0); setLevel("—"); started=true; ended=false; paused=false; lastTs=0;
+   hideOverlay(); if(isSmall())enterImmersive(); fitCanvas(); setScore(0); setLevel("—"); started=true; ended=false; paused=false; lastTs=0;
+   document.getElementById("cePause").textContent="⏸";
    if(game&&game.destroy)try{game.destroy();}catch(e){}
    keyHandlers=[]; pointerHandlers=[]; loopFn=null;
    keys.left=keys.right=keys.up=keys.down=keys.action=false;
@@ -153,7 +220,7 @@ function boot(){
    var dt=lastTs?Math.min((ts-lastTs)/1000,0.05):0.016; lastTs=ts;
    if(loopFn)loopFn(dt);
  }
- function setPaused(p){if(!started||ended)return;paused=p;document.getElementById("cePause").textContent=p?"▶":"⏸";if(p)showOverlay('<div class="ce-panel"><h2>⏸ '+t("pause")+'</h2><div class="btnrow"><button class="btn btn-gold" id="ceResume" type="button">'+t("resume")+'</button></div></div>'),document.getElementById("ceResume").addEventListener("click",function(){setPaused(false);hideOverlay();});}
+ function setPaused(p){if(!started||ended)return;paused=p;document.getElementById("cePause").textContent=p?"▶":"⏸";if(p){showOverlay('<div class="ce-panel"><h2>⏸ '+t("pause")+'</h2><div class="btnrow"><button class="btn btn-gold" id="ceResume" type="button">'+t("resume")+'</button><button class="btn btn-ink" id="ceQuit" type="button">'+t("exitGame")+'</button></div></div>');document.getElementById("ceResume").addEventListener("click",function(){setPaused(false);hideOverlay();});document.getElementById("ceQuit").addEventListener("click",function(){sound("click");exitImmersive();showStart();});}}
 
  function computeStars(sc,won,explicit){
    if(typeof explicit==="number")return Math.max(0,Math.min(3,explicit));
@@ -216,7 +283,7 @@ function boot(){
    if(opts.cause&&opts.cause.title){
      causeHtml='<div class="ce-cause"><div class="ce-cause-icon" aria-hidden="true">'+String(opts.cause.icon||"🌌")+'</div><div class="ce-cause-text"><b>'+String(opts.cause.title).replace(/[<>&"]/g,"")+"</b>"+(opts.cause.fact?"<p>"+String(opts.cause.fact).replace(/[<>&"]/g,"")+"</p>":"")+"</div></div>";
    }
-   showOverlay('<div class="ce-panel ce-endpanel"><div class="ce-endhead"><h2>'+(won?"🎉 "+t("youWin"):t("gameOver"))+"</h2>"+beatMsg+"</div>"+
+   showOverlay('<div class="ce-panel ce-endpanel"><button class="ce-close" id="ceClose" type="button" aria-label="'+t("close")+'">✕</button><div class="ce-endhead"><h2>'+(won?"🎉 "+t("youWin"):t("gameOver"))+"</h2>"+beatMsg+"</div>"+
     '<div class="ce-endmain"><div class="ce-bigscore">'+sc+"</div>"+
     '<p class="ce-scorelabel">'+t("yourScore")+(newBest?' · 🌟 '+t("newBest"):"")+"</p>"+
     '<div class="stars-big">'+starsText(st)+'</div><p class="ce-rank">'+rankName(st)+"</p>"+
@@ -229,6 +296,7 @@ function boot(){
     '<div class="ce-endcards"><div class="ce-science"><h3>🔬 '+t("science")+"</h3><p>"+meta.science[lang]+"</p><p><a href=\""+learnHref+"\">"+t("learnMore")+"</a> · <a href=\""+readHref+"\">"+t("readChapter")+"</a></p></div>"+
     discoverElement()+"</div></div>",true);
    document.getElementById("ceAgain").addEventListener("click",function(){sound("click");startGame();});
+   document.getElementById("ceClose").addEventListener("click",function(){sound("click");exitImmersive();showStart();});
    document.getElementById("ceDownload").addEventListener("click",function(){
      card.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="carboevera-"+gameId+"-"+sc+".png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);},"image/png");});
    document.getElementById("ceShare").addEventListener("click",function(){
@@ -293,7 +361,20 @@ function boot(){
  document.getElementById("ceRestart").addEventListener("click",function(){sound("click");startGame();});
  soundBtn.addEventListener("click",toggleMute);
  document.getElementById("ceRules").addEventListener("click",showRules);
- document.getElementById("ceFull").addEventListener("click",function(){if(document.fullscreenElement)document.exitFullscreen();else if(root.requestFullscreen)root.requestFullscreen();});
+ document.getElementById("ceExit").addEventListener("click",function(){sound("click");if(started&&!ended)setPaused(true);exitImmersive();});
+ document.getElementById("ceFull").addEventListener("click",function(){
+   if(document.fullscreenElement){document.exitFullscreen();return;}
+   if(root.classList.contains("ce-immersive")&&!root.requestFullscreen){exitImmersive();return;}
+   if(root.requestFullscreen){
+     var p=root.requestFullscreen(); if(p&&p.catch)p.catch(function(){enterImmersive();});
+   }else enterImmersive();
+ });
+ /* Keep the page still while playing: no scroll-chaining, pull-to-refresh,
+    long-press callouts or double-tap zoom fighting the controls. */
+ canvas.addEventListener("touchmove",function(e){if(started)e.preventDefault();},{passive:false});
+ document.getElementById("ceStage").addEventListener("touchmove",function(e){if(started&&e.target===canvas)e.preventDefault();},{passive:false});
+ canvas.addEventListener("contextmenu",function(e){e.preventDefault();});
+ document.addEventListener("touchmove",function(e){if(document.body.classList.contains("ce-playing")&&root.contains(e.target)&&!e.target.closest(".ce-panel"))e.preventDefault();},{passive:false});
 
  showStart();
  /* expose for tests */

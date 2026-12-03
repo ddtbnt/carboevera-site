@@ -111,3 +111,82 @@
 .ce-rules{text-align:left;font-size:.95rem}
 .ce-rules h3{font-family:var(--font-display)}
 .ce-back{display:inline-block;margin:10px 0}
+/* ---- Mobile / Duo game experience ---- */
+.ce-stage{-webkit-touch-callout:none}
+.ce-stage canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ce-game button{touch-action:manipulation}
+.ce-mobilebar{display:none}
+.ce-touchhint{display:none;color:var(--text-muted);font-size:.85rem;text-align:center;margin:8px 0 0}
+.ce-rotate{display:block;margin:10px auto 0;font:inherit;font-weight:700;font-size:.9rem;border:1px solid var(--gold2);background:color-mix(in srgb,var(--gold) 16%,var(--surface));color:var(--text);border-radius:999px;padding:.6rem 1rem;min-height:44px;cursor:pointer}
+.ce-rotate[hidden]{display:none}
+.ce-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);font-size:1.05rem;cursor:pointer;z-index:2}
+.ce-panel{position:relative}
+body.ce-playing{overflow:hidden;overscroll-behavior:none}
+@media(pointer:coarse){.ce-touchhint{display:block}.ce-immersive .ce-touchhint{display:none}}
+/* Compact one-row HUD + bottom thumb bar on small screens */
+.ce-small .ce-hud{flex-wrap:nowrap;gap:6px;padding:6px 8px;margin-bottom:8px}
+.ce-small .ce-hud .stat2{font-size:.85rem;line-height:1.15;white-space:nowrap}
+.ce-small .ce-hud .stat2 small{font-size:.58rem}
+.ce-small #ceScore{font-size:1.35rem;font-weight:800}
+.ce-small .ce-hud button{min-width:44px;min-height:44px;padding:.3rem .45rem}
+.ce-small .ce-mobilebar{display:flex;gap:8px;margin-top:8px}
+.ce-small .ce-mobilebar button{flex:1 1 0;font:inherit;font-weight:700;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);border-radius:14px;min-height:56px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:1.05rem}
+.ce-small .ce-mobilebar button::after{content:attr(data-label);font-size:.62rem;font-weight:600;color:var(--text-muted)}
+.ce-small .ce-mobilebar button:active{outline:2px solid var(--gold2)}
+.ce-small .ce-touch{margin-top:8px}
+.ce-small .ce-touch button{flex:1 1 0;min-height:64px;font-size:1.15rem}
+.ce-small .ce-dom button{min-height:48px;padding:.6rem .9rem}
+/* Start / rules / pause overlays get the whole screen on phones */
+.ce-small .ce-overlay{position:fixed;inset:0;z-index:70;background:rgba(5,8,20,.78);padding:12px}
+.ce-small .ce-overlay .ce-panel{max-height:94dvh;width:100%}
+.ce-small .ce-panel .sprite{width:64px;height:64px}
+.ce-small .ce-panel .btnrow .btn{flex:1 1 44%;min-height:52px}
+/* End-of-run popup becomes a bottom sheet with sticky thumb actions */
+@media(max-width:680px){
+ .ce-overlay.ce-modal{align-items:flex-end;padding:0}
+ .ce-panel.ce-endpanel{display:flex;flex-direction:column;max-width:100%;width:100%;max-height:94dvh;border-radius:22px 22px 0 0;border-bottom:0;padding:16px 16px calc(8px + env(safe-area-inset-bottom))}
+ .ce-endpanel .ce-endmain{display:contents}
+ .ce-endpanel .ce-endcards{order:5}
+ .ce-endpanel .btnrow{order:10;position:sticky;bottom:0;background:var(--surface);padding:10px 2px calc(4px + env(safe-area-inset-bottom));margin:10px -2px 0;border-top:1px solid var(--border)}
+ .ce-endpanel .btnrow .btn{flex:1 1 44%;min-height:54px;font-size:1rem}
+ .ce-endpanel .ce-bigscore{font-size:2.6rem}
+ .ce-endpanel .ce-stats{gap:6px}
+ .ce-endpanel .ce-stat{min-width:0;flex:1 1 28%;padding:6px 6px}
+}
+/* Immersive play mode: the game owns the screen */
+.ce-game.ce-immersive{position:fixed;inset:0;z-index:60;max-width:none;background:var(--bg,#0B1026);display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));box-sizing:border-box}
+.ce-game.ce-immersive .ce-stage{flex:1 1 auto;min-height:0}
+.ce-game.ce-immersive .ce-keys,.ce-game.ce-immersive .ce-backwrap{display:none}
+.ce-game.ce-immersive .ce-overlay{position:absolute}
+.ce-game.ce-immersive .ce-overlay.ce-modal{position:fixed;inset:0}
+.ce-exitbtn{border-color:var(--gold2)!important;font-weight:800}
+/* Short landscape screens (phones sideways, Duo spanned) */
+@media(max-height:520px){
+ .ce-small .ce-hud{padding:4px 8px;margin-bottom:6px}
+ .ce-small .ce-hud .stat2 small{display:none}
+ .ce-small #ceScore{font-size:1.15rem}
+ .ce-small .ce-mobilebar button{min-height:46px}
+ .ce-small .ce-mobilebar button::after{display:none}
+ .ce-small .ce-touch button{min-height:48px}
+ .ce-small .ce-touch{margin-top:4px}
+ .ce-game.ce-immersive{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+}
+@media(max-height:520px) and (min-width:681px){.ce-small .ce-mobilebar{display:none}}
+/* Surface Duo / foldables: keep HUD, panels and actions clear of the hinge.
+   The stage may span both screens; text panels live on the first segment. */
+.ce-fold .ce-hud{justify-content:space-between}
+.ce-fold .ce-overlay{justify-content:flex-start}
+.ce-fold .ce-overlay .ce-panel{max-width:min(560px,46vw);margin-left:0;margin-right:auto}
+.ce-fold .ce-overlay.ce-modal{justify-content:flex-start}
+.ce-fold .ce-panel.ce-endpanel{max-width:min(640px,46vw);margin-left:0;margin-right:auto;max-height:94dvh;grid-template-columns:1fr}
+.ce-fold .ce-endcards{margin-top:12px}
+.ce-fold .ce-touch{justify-content:space-between}
+@media(horizontal-viewport-segments:2){
+ .ce-fold .ce-overlay .ce-panel{max-width:calc(env(viewport-segment-width 0 0) - 20px)}
+ .ce-fold .ce-panel.ce-endpanel{max-width:calc(env(viewport-segment-width 0 0) - 20px)}
+ .ce-fold .ce-hud{padding-left:calc(env(viewport-segment-left 0 0) + 8px);padding-right:calc(env(viewport-segment-width 1 0) - env(viewport-segment-width 1 0) + 8px)}
+}
+/* Classic hub games on touch screens */
+#board{touch-action:manipulation}
+#board .tile{min-width:48px;min-height:48px}
+#gameCanvas{max-width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
