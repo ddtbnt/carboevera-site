@@ -20,21 +20,24 @@ function el(id){return document.getElementById(id);}
 function fill(id,html){var n=el(id);if(n)n.innerHTML=html;}
 
 /* ---------- load + migrate (additive only; legacy keys preserved) ---------- */
-var reading=jget("carboevera.reading.v1",{}); if(!reading||typeof reading!=="object"||Array.isArray(reading))reading={};
-var prefs=jget("carboevera.preferences.v2",null);
-var games=jget("ce-games-v1",{}); if(!games||typeof games!=="object"||Array.isArray(games))games={};
-var stats=jget("ce-stats",{}); if(!stats||typeof stats!=="object")stats={};
-var elements=jget("ce-elements",[]); if(!Array.isArray(elements))elements=[];
-var discovery=jget("ce-discovery-v1",{met:{},eras:[],elements:[]});
+var reading={},prefs=null,games={},stats={},elements=[],discovery={met:{},eras:[],elements:[]},quests={},learn={flips:{},flipsCount:0},activity={};
+var readEntries=[],openedVols={},openedCount=0;
+function loadData(){
+reading=jget("carboevera.reading.v1",{}); if(!reading||typeof reading!=="object"||Array.isArray(reading))reading={};
+prefs=jget("carboevera.preferences.v2",null);
+games=jget("ce-games-v1",{}); if(!games||typeof games!=="object"||Array.isArray(games))games={};
+stats=jget("ce-stats",{}); if(!stats||typeof stats!=="object")stats={};
+elements=jget("ce-elements",[]); if(!Array.isArray(elements))elements=[];
+discovery=jget("ce-discovery-v1",{met:{},eras:[],elements:[]});
 if(!discovery||typeof discovery!=="object")discovery={met:{},eras:[],elements:[]};
 if(!discovery.met||typeof discovery.met!=="object")discovery.met={};
 if(!Array.isArray(discovery.eras))discovery.eras=[];
 if(!Array.isArray(discovery.elements))discovery.elements=[];
-var quests=jget("ce-quests",{}); if(!quests||typeof quests!=="object")quests={};
-var learn=jget("ce-learn-v1",{flips:{},flipsCount:0});
+quests=jget("ce-quests",{}); if(!quests||typeof quests!=="object")quests={};
+learn=jget("ce-learn-v1",{flips:{},flipsCount:0});
 if(!learn||typeof learn!=="object")learn={flips:{},flipsCount:0};
 if(!learn.flips||typeof learn.flips!=="object")learn.flips={};
-var activity=jget("ce-activity-v1",null);
+activity=jget("ce-activity-v1",null);
 if(!activity||typeof activity!=="object"||Array.isArray(activity)){
   /* Seed from real saved timestamps: one reading visit per saved text on its
      last-saved day, one game start on each game's last-played day. */
@@ -42,6 +45,15 @@ if(!activity||typeof activity!=="object"||Array.isArray(activity)){
   Object.keys(reading).forEach(function(p){var r=reading[p];if(r&&r.ts){var k=dayKey(new Date(r.ts));activity[k]=activity[k]||{read:0,play:0,learn:0};activity[k].read+=1;}});
   Object.keys(games).forEach(function(id){var g=games[id];if(g&&g.lastPlayed){var k=dayKey(new Date(g.lastPlayed));activity[k]=activity[k]||{read:0,play:0,learn:0};activity[k].play+=1;}});
   if(storageOK)jset("ce-activity-v1",activity);
+}
+readEntries=Object.keys(reading).filter(function(p){return reading[p]&&typeof reading[p]==="object";}).map(function(p){var r=reading[p];return {path:p,anchor:r.anchor||0,ratio:Math.max(0,Math.min(1,+r.ratio||0)),bookmarked:!!r.bookmarked,ts:+r.ts||0,locale:r.locale||""};}).sort(function(a,b){return b.ts-a.ts;});
+openedVols={};
+readEntries.forEach(function(e){var v=volForPath(e.path);if(v)openedVols[v]=true;});
+discovery.eras.forEach(function(i){if(i>=0&&i<10)openedVols[i+1]=true;});
+GAMES.forEach(function(g){if(started(g.id)&&g.vol)openedVols[g.vol]=true;});
+openedCount=Object.keys(openedVols).length;
+if(!storageOK){var w=el("storageWarn");if(w)w.hidden=false;}
+if(corrupt.length){var c=el("corruptWarn");if(c)c.hidden=false;}
 }
 
 /* ---------- registry helpers ---------- */
@@ -52,10 +64,11 @@ var BANK=(L==="vi"&&window.ELEMENT_STORIES_VI&&window.ELEMENT_STORIES_VI.length)
 function hubBase(){return L==="en"?"/adventure/":"/"+L+"/adventure/";}
 function gameHref(g){return g.isNew?hubBase()+"games/"+g.slug+"/":hubBase()+"#games";}
 function rec(id){var r=games[id];return (r&&typeof r==="object")?r:{best:0,stars:0,plays:0,lastPlayed:0};}
-function played(id){return (rec(id).plays||0)>0;}
+function finished(id){return (rec(id).plays||0)>0;}
+function played(id){return finished(id);}
+function started(id){var r=rec(id);return (+r.starts||0)>0||(+r.plays||0)>0;}
 function starsOf(id){return rec(id).stars||0;}
 function starsText(n){var s="";for(var i=0;i<3;i++)s+=i<n?"★":"☆";return s;}
-var readEntries=Object.keys(reading).filter(function(p){return reading[p]&&typeof reading[p]==="object";}).map(function(p){var r=reading[p];return {path:p,anchor:r.anchor||0,ratio:Math.max(0,Math.min(1,+r.ratio||0)),bookmarked:!!r.bookmarked,ts:+r.ts||0,locale:r.locale||""};}).sort(function(a,b){return b.ts-a.ts;});
 function titleFor(path){
   var m=path.match(/\/(en|vi|fr)\/(preface|read)\//);
   if(m)return m[2]==="preface"?T.preface:T.chapter1;
@@ -71,18 +84,8 @@ function volForPath(path){
   m=path.match(/\/sagas\/saga-0*(\d+)\//); if(m)return Math.floor((+m[1]-1)/3)+1;
   return 0;
 }
-var openedVols={};
-readEntries.forEach(function(e){var v=volForPath(e.path);if(v)openedVols[v]=true;});
-discovery.eras.forEach(function(i){if(i>=0&&i<10)openedVols[i+1]=true;});
-GAMES.forEach(function(g){if(played(g.id)&&g.vol)openedVols[g.vol]=true;});
-var openedCount=Object.keys(openedVols).length;
-
-/* ---------- banners ---------- */
-if(!storageOK){var w=el("storageWarn");if(w)w.hidden=false;}
-if(corrupt.length){var c=el("corruptWarn");if(c)c.hidden=false;}
-
 /* ---------- RD01 Continue ---------- */
-(function(){
+function renderContinue(){
   var latest=null;
   for(var i=0;i<readEntries.length;i++){if(readEntries[i].anchor>0||readEntries[i].ratio>0.02){latest=readEntries[i];break;}}
   if(!latest&&readEntries.length)latest=readEntries[0];
@@ -103,10 +106,10 @@ if(corrupt.length){var c=el("corruptWarn");if(c)c.hidden=false;}
       "<a class=\"btn btn-ink\" href=\"/"+L+"/read/\">"+esc(T.readChapter)+"</a></p>");
     el("continueH").textContent=T.continueNone;
   }
-})();
+}
 
 /* ---------- RD02 Reading ---------- */
-(function(){
+function renderReading(){
   fill("readingKpis",
     "<div class=\"j-kpi\"><span>"+esc(T.booksOpened)+"</span><b>"+openedCount+"</b></div>"+
     "<div class=\"j-kpi\"><span>"+esc(T.booksAvailable)+"</span><b>10</b></div>"+
@@ -122,42 +125,46 @@ if(corrupt.length){var c=el("corruptWarn");if(c)c.hidden=false;}
     return "<tr><td><a href=\""+esc(e.path)+"\">"+esc(titleFor(e.path))+"</a>"+loc+(e.bookmarked?" <span class=\"j-chip\">🔖 "+esc(T.bookmark)+"</span>":"")+"</td><td>"+esc(prog)+"</td><td>"+esc(fmtDate(e.ts))+"</td></tr>";
   }).join("");
   fill("readingBody","<div class=\"j-tablewrap\"><table class=\"j-table j-table-sm\"><caption class=\"sr-only\">"+esc(T.historyH)+"</caption><thead><tr><th scope=\"col\">"+esc(T.chapter1.split(" — ")[0])+"</th><th scope=\"col\">%</th><th scope=\"col\">"+esc(T.lastRead)+"</th></tr></thead><tbody>"+rows+"</tbody></table></div>");
-})();
+}
 
 /* ---------- RD03 Games ---------- */
-(function(){
-  var tried=GAMES.filter(function(g){return played(g.id);});
+function renderGames(){
+  var tried=GAMES.filter(function(g){return started(g.id);});
+  var finishedGames=GAMES.filter(function(g){return finished(g.id);});
   var finishes=GAMES.reduce(function(s,g){return s+(rec(g.id).plays||0);},0);
   var stars=GAMES.reduce(function(s,g){return s+starsOf(g.id);},0);
   fill("gamesKpis",
     "<div class=\"j-kpi\"><span>"+esc(T.gamesTried)+"</span><b>"+tried.length+" / "+GAMES.length+"</b></div>"+
+    "<div class=\"j-kpi\"><span>"+esc(T.gamesFinished)+"</span><b>"+finishedGames.length+" / "+GAMES.length+"</b></div>"+
     "<div class=\"j-kpi\"><span>"+esc(T.finishes)+"</span><b>"+finishes+"</b></div>"+
     "<div class=\"j-kpi\"><span>"+esc(T.starsEarned)+"</span><b>"+stars+"</b></div>");
   var legacy="";
   if(finishes===0&&stats&&+stats.games>0)legacy="<p class=\"j-note\">"+esc(T.legacyStats.replace("{n}",String(+stats.games)))+"</p>";
+  var localNote="<p class=\"j-note\">"+esc(T.gamesLocal)+"</p>";
   if(!tried.length){
-    fill("gamesBody",legacy+"<p class=\"j-empty\">"+esc(T.gamesEmpty)+"</p><p class=\"j-actions\"><a class=\"btn btn-gold\" href=\""+hubBase()+"\">"+esc(T.goPlay)+"</a></p>");
+    fill("gamesBody",legacy+"<p class=\"j-empty\">"+esc(T.gamesEmpty)+"</p><p class=\"j-actions\"><a class=\"btn btn-gold\" href=\""+hubBase()+"\">"+esc(T.goPlay)+"</a></p>"+localNote);
     return;
   }
   var sorted=GAMES.slice().sort(function(a,b){
-    var pa=played(a.id),pb=played(b.id);
+    var pa=started(a.id),pb=started(b.id);
     if(pa&&!pb)return -1; if(!pa&&pb)return 1;
     return (rec(b.id).lastPlayed||0)-(rec(a.id).lastPlayed||0);
   });
   var rows=sorted.map(function(g){
-    var r=rec(g.id), p=played(g.id);
+    var r=rec(g.id), fin=finished(g.id), st=started(g.id);
     var starts=(typeof r.starts==="number")?String(r.starts):"—";
+    var last=r.lastPlayed?esc(fmtDate(r.lastPlayed)):(st?"—":esc(T.notPlayed));
     return "<tr><td><span aria-hidden=\"true\">"+esc(g.icon||"🎮")+"</span> <a href=\""+gameHref(g)+"\">"+esc(g.title[L]||g.title.en)+"</a></td>"+
       "<td>"+starts+"</td><td>"+(r.plays||0)+"</td>"+
-      "<td>"+(p?String(r.best||0):"—")+"</td>"+
+      "<td>"+(fin?String(r.best||0):"—")+"</td>"+
       "<td><span class=\"j-stars\" role=\"img\" aria-label=\""+starsOf(g.id)+" / 3\">"+starsText(starsOf(g.id))+"</span></td>"+
-      "<td>"+(p?esc(fmtDate(r.lastPlayed)):esc(T.notPlayed))+"</td></tr>";
+      "<td>"+last+"</td></tr>";
   }).join("");
-  fill("gamesBody",legacy+"<div class=\"j-tablewrap\"><table class=\"j-table\"><caption class=\"sr-only\">"+esc(T.gamesH)+"</caption><thead><tr><th scope=\"col\">"+esc(T.game)+"</th><th scope=\"col\">"+esc(T.starts)+"</th><th scope=\"col\">"+esc(T.completions)+"</th><th scope=\"col\">"+esc(T.best)+"</th><th scope=\"col\">"+esc(T.stars)+"</th><th scope=\"col\">"+esc(T.lastPlayed)+"</th></tr></thead><tbody>"+rows+"</tbody></table></div><p class=\"j-note\">"+esc(T.startsNote)+"</p>");
-})();
+  fill("gamesBody",legacy+"<div class=\"j-tablewrap\"><table class=\"j-table\"><caption class=\"sr-only\">"+esc(T.gamesH)+"</caption><thead><tr><th scope=\"col\">"+esc(T.game)+"</th><th scope=\"col\">"+esc(T.starts)+"</th><th scope=\"col\">"+esc(T.completions)+"</th><th scope=\"col\">"+esc(T.best)+"</th><th scope=\"col\">"+esc(T.stars)+"</th><th scope=\"col\">"+esc(T.lastPlayed)+"</th></tr></thead><tbody>"+rows+"</tbody></table></div><p class=\"j-note\">"+esc(T.startsNote)+"</p>"+localNote);
+}
 
 /* ---------- RD04 Learning ---------- */
-(function(){
+function renderLearn(){
   var doneCount=QUESTS.filter(function(q,i){return !!quests[i];}).length;
   var flipped=Object.keys(learn.flips).filter(function(k){return learn.flips[k];});
   var flipCount=flipped.length;
@@ -179,7 +186,7 @@ if(corrupt.length){var c=el("corruptWarn");if(c)c.hidden=false;}
     "<ul class=\"j-quests\">"+qrows+"</ul>"+
     (words?"<p>"+words+"</p>":"")+
     "<p class=\"j-actions\"><a class=\"btn btn-ink\" href=\"/"+L+"/learn/\">"+esc(T.goLearn)+"</a></p>");
-})();
+}
 
 /* ---------- RD06 Activity chart + table ---------- */
 var chartDays=7;
@@ -213,7 +220,6 @@ function renderChart(){
 }
 el("chart7").addEventListener("click",function(){chartDays=7;renderChart();});
 el("chart30").addEventListener("click",function(){chartDays=30;renderChart();});
-renderChart();
 
 /* ---------- RD05 Discovery ---------- */
 function formUnlocked(charId,idx){
@@ -248,7 +254,7 @@ function formUnlocked(charId,idx){
   }
   return false;
 }
-(function(){
+function renderDiscovery(){
   var got={}; elements.forEach(function(s){got[s]=true;}); discovery.elements.forEach(function(s){got[s]=true;});
   var gotCount=BANK.filter(function(e){return got[e[0]];}).length;
   el("elementsCount").textContent=gotCount+" / "+BANK.length;
@@ -267,10 +273,10 @@ function formUnlocked(charId,idx){
     var seen=discovery.eras.indexOf(i)>=0;
     return "<a class=\"j-era"+(seen?" seen":"")+"\" href=\"/"+L+"/ages/vol-00"+i+"/\"><b>"+(i+1)+". "+esc(e.name[L]||e.name.en)+"</b><small>"+esc(e.when[L]||e.when.en)+"</small><span class=\"j-chip\">"+esc(seen?T.visited:T.notVisited)+"</span></a>";
   }).join(""));
-})();
+}
 
 /* ---------- RD07 Universe ---------- */
-(function(){
+function renderUniverse(){
   fill("universeGrid",REG.map(function(v,i){
     var open=!!openedVols[i+1];
     var sagas=v.sagas.map(function(s){return "<li><a href=\"/"+L+"/sagas/"+s.slug+"/\">"+esc(s.title)+"</a></li>";}).join("");
@@ -278,7 +284,7 @@ function formUnlocked(charId,idx){
       "<p><small>"+esc(v.when)+"</small></p><p><span class=\"j-chip\">"+esc(open?T.opened:T.notOpened)+"</span></p>"+
       "<ul class=\"j-sagas\">"+sagas+"</ul></article>";
   }).join(""));
-})();
+}
 
 /* ---------- RD08 Library ---------- */
 function renderLibrary(){
@@ -303,9 +309,9 @@ function renderLibrary(){
     });
   });
 }
-renderLibrary();
 
 /* ---------- RD09 Preferences ---------- */
+var markModesFn=null;
 (function(){
   function markModes(){
     var mode=(prefs&&prefs.reader&&prefs.reader.mode)||"continuous";
@@ -315,11 +321,15 @@ renderLibrary();
   document.querySelectorAll("[data-jmode]").forEach(function(b){
     b.addEventListener("click",function(){
       var m=b.getAttribute("data-jmode");
+      var _from=null; try{_from=window.CE_prefs?CE_prefs.get().reader.mode:null;}catch(e){}
+      if(!_from){var _pp=jget("carboevera.preferences.v2",null);_from=_pp&&_pp.reader&&_pp.reader.mode;}
       if(window.CE_prefs){CE_prefs.setMode(m);}
       else{var p=jget("carboevera.preferences.v2",{version:2,theme:"blue",reader:{mode:m,fontScale:1,lineHeight:"comfortable",width:"comfortable",fontFamily:"serif"},libraryView:"bookshelf"});p.reader=p.reader||{};p.reader.mode=m;jset("carboevera.preferences.v2",p);prefs=p;}
       markModes();
+      if(_from&&_from!==m)try{if(window.CEAnalytics)CEAnalytics.track("reading_mode_change",{from_mode:_from,to_mode:m});}catch(e){}
     });
   });
+  markModesFn=markModes;
   markModes();
   /* reader.js setTheme() does not refresh [data-set-theme] pressed state; sync here */
   document.addEventListener("click",function(ev){
@@ -339,7 +349,6 @@ function renderStored(){
   if(!ks.length){fill("storedList","<p class=\"j-empty\">"+esc(T.noData)+"</p>");return;}
   fill("storedList","<ul class=\"j-lib\">"+ks.map(function(k){var v=raw(k)||"";return "<li><code>"+esc(k)+"</code> <small>"+v.length+" "+esc(T.bytes)+"</small></li>";}).join("")+"</ul>");
 }
-renderStored();
 function say(id,msg,ok){var n=el(id);if(n){n.textContent=msg;n.className="j-msg "+(ok?"ok":"err");n.hidden=false;}}
 el("exportBtn").addEventListener("click",function(){
   var data={}; ALL_KEYS.forEach(function(k){var v=raw(k);if(v!=null)data[k]=v;});
@@ -403,5 +412,28 @@ el("resetConfirm").addEventListener("click",function(){
   el("resetReview").hidden=true;
   say("dataMsg",T.resetDone,true);
   setTimeout(function(){location.reload();},1200);
+});
+
+/* ---------- render all + stay fresh ---------- */
+function renderAll(){
+  loadData();
+  renderContinue(); renderReading(); renderGames(); renderLearn();
+  renderChart(); renderDiscovery(); renderUniverse(); renderLibrary();
+  if(markModesFn)markModesFn();
+  renderStored();
+}
+renderAll();
+var refreshTimer=null;
+function scheduleRefresh(){
+  if(refreshTimer)clearTimeout(refreshTimer);
+  refreshTimer=setTimeout(function(){refreshTimer=null;renderAll();},120);
+}
+/* Returning from a game (full navigation, back/forward cache, or another tab)
+   must show the new numbers without a manual hard-refresh. */
+window.addEventListener("pageshow",scheduleRefresh);
+window.addEventListener("focus",scheduleRefresh);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")scheduleRefresh();});
+window.addEventListener("storage",function(ev){
+  if(!ev.key||ALL_KEYS.indexOf(ev.key)>=0)scheduleRefresh();
 });
 })();

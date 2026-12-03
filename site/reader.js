@@ -62,7 +62,8 @@
     var sv=document.getElementById('scaleVal'); if(sv)sv.textContent=Math.round(r.fontScale*100)+(document.documentElement.lang==='fr'?'\u202f%':'%');
   }
   function save(){lsSet('carboevera.preferences.v2',JSON.stringify(prefs))}
-  function setTheme(t){if(THEMES.indexOf(t)<0)return;prefs.theme=t;save();applyTheme();announce(t)}
+  function ceTrack(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}
+  function setTheme(t){if(THEMES.indexOf(t)<0)return;var _from=prefs.theme;prefs.theme=t;save();applyTheme();announce(t);if(_from!==t)ceTrack('theme_change',{from_theme:_from,to_theme:t});}
   function announce(t){var el=document.getElementById('themeLive');if(!el)return;var b=document.querySelector('[data-theme-opt="'+t+'"]');el.textContent=b?b.textContent.replace('✓','').trim():t}
   mq.addEventListener&&mq.addEventListener('change',function(){if(prefs.theme==='system')applyTheme()});
   addEventListener('storage',function(e){if(e.key==='carboevera.preferences.v2'&&e.newValue){try{prefs=validate(JSON.parse(e.newValue));applyTheme();applyReader();if(window.CE_applyMode)window.CE_applyMode(prefs.reader.mode)}catch(err){}}});
@@ -72,11 +73,11 @@
     var rs=ev.target.closest('[data-rset]'); if(rs){var k=rs.dataset.rset,v=rs.dataset.rval;
       if(k==='scale'&&v==='auto')prefs.reader.fontScale=1; else prefs.reader[k]=v;
       save();applyReader();if(window.CE_reflow)window.CE_reflow();return;}
-    var rb=ev.target.closest('[data-reset]'); if(rb){var scope=rb.dataset.reset;
+    var rb=ev.target.closest('[data-reset]'); if(rb){var scope=rb.dataset.reset;var _fromTheme=prefs.theme;
       if(scope==='theme')prefs.theme='blue';
       if(scope==='reading')prefs.reader=JSON.parse(JSON.stringify(DEFAULTS.reader));
       if(scope==='all'){prefs.theme='blue';prefs.reader=JSON.parse(JSON.stringify(DEFAULTS.reader));}
-      save();applyTheme();applyReader();if(window.CE_applyMode)window.CE_applyMode(prefs.reader.mode);return;}
+      save();applyTheme();applyReader();if(window.CE_applyMode)window.CE_applyMode(prefs.reader.mode);if(_fromTheme!==prefs.theme)ceTrack('theme_change',{from_theme:_fromTheme,to_theme:prefs.theme});return;}
   });
   /* Theme menu: radio group, keyboard, Escape, focus return */
   var themeBtn=document.getElementById('themeBtn'),themeMenu=document.getElementById('themeMenu');
