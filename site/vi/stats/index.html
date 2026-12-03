@@ -53,7 +53,7 @@
 <div id="ceStats"><p>Đang tải thống kê…</p></div>
 <noscript><p class="j-warn">Thống kê tạm thời chưa khả dụng. Bạn thử lại sau vài phút nhé.</p></noscript>
 </div></section></main>
-<script type="application/json" id="ceStatsStr">{"title": "Thống kê trang web", "desc": "Thống kê khách truy cập ẩn danh của CarboEvera — lượt xem, đọc sách, trò chơi và quốc gia.", "h": "📊 Thống kê trang web", "sub": "Số liệu tổng hợp ẩn danh của toàn bộ trang web, cập nhật vài phút một lần. Không thu thập hay hiển thị dữ liệu cá nhân; nhóm nhỏ được ẩn.", "pv7": "Lượt xem · 7 ngày", "pv30": "Lượt xem · 30 ngày", "pvAll": "Lượt xem · toàn bộ", "games": "Lượt chơi game · 30 ngày", "reads": "Lượt mở đọc · 30 ngày", "events": "Tổng sự kiện · 30 ngày", "daily": "Lượt xem theo ngày (14 ngày)", "topContent": "Trang được xem nhiều nhất", "topGames": "Trò chơi được chơi nhiều nhất", "countries": "Quốc gia của độc giả", "langs": "Ngôn ngữ", "loading": "Đang tải thống kê…", "failed": "Thống kê tạm thời chưa khả dụng. Bạn thử lại sau vài phút nhé.", "empty": "Chưa đủ dữ liệu — hãy quay lại sau khi có thêm độc giả.", "note": "Số liệu là lượt truy cập và thao tác được ghi nhận, không phải số người duy nhất. Phân tích chi tiết cho chủ site nằm ở trang quản trị được bảo vệ riêng."}</script>
+<script type="application/json" id="ceStatsStr">{"title": "Thống kê trang web", "desc": "Thống kê khách truy cập ẩn danh của CarboEvera — lượt xem, đọc sách, trò chơi và quốc gia.", "h": "📊 Thống kê trang web", "sub": "Số liệu tổng hợp ẩn danh của toàn bộ trang web, cập nhật vài phút một lần. Không thu thập hay hiển thị dữ liệu cá nhân; nhóm nhỏ được ẩn.", "pv7": "Lượt xem · 7 ngày", "pv30": "Lượt xem · 30 ngày", "pvAll": "Lượt xem · toàn bộ", "games": "Lượt chơi game · 30 ngày", "reads": "Lượt mở đọc · 30 ngày", "events": "Tổng sự kiện · 30 ngày", "daily": "Lượt xem theo ngày (14 ngày)", "monthly": "Lượt xem theo tháng (12 tháng)", "topContent": "Trang được xem nhiều nhất", "topGames": "Trò chơi được chơi nhiều nhất", "countries": "Quốc gia của độc giả", "langs": "Ngôn ngữ", "loading": "Đang tải thống kê…", "failed": "Thống kê tạm thời chưa khả dụng. Bạn thử lại sau vài phút nhé.", "empty": "Chưa đủ dữ liệu — hãy quay lại sau khi có thêm độc giả.", "note": "Số liệu là lượt truy cập và thao tác được ghi nhận, không phải số người duy nhất. Phân tích chi tiết cho chủ site nằm ở trang quản trị được bảo vệ riêng."}</script>
 <script>
 (function(){
   var box=document.getElementById('ceStats'); if(!box) return;
@@ -82,6 +82,16 @@
         daily.forEach(function(x){
           var hh=Math.max(3,Math.round(x.count/max*100));
           h+='<div title="'+esc(x.date)+': '+fmt(x.count)+'" style="flex:1;background:var(--accent,#2E9BE6);opacity:.8;border-radius:3px 3px 0 0;height:'+hh+'%"></div>';
+        });
+        h+='</div>';
+      }
+      var monthly=d.monthly_page_views_12m||[];
+      if(monthly.length){
+        var mmax=1; monthly.forEach(function(x){ if(x.count>mmax) mmax=x.count; });
+        h+='<h3 class="j-sub">'+esc(S.monthly)+'</h3><div style="display:flex;align-items:flex-end;gap:6px;height:110px;padding:6px 0">';
+        monthly.forEach(function(x){
+          var hh=Math.max(3,Math.round(x.count/mmax*100));
+          h+='<div style="flex:1;text-align:center"><div title="'+esc(x.month)+': '+fmt(x.count)+'" style="background:var(--accent,#2E9BE6);opacity:.65;border-radius:3px 3px 0 0;height:'+hh+'px"></div><div style="font-size:10px;opacity:.75;margin-top:2px">'+esc(x.month.slice(5))+'/'+esc(x.month.slice(2,4))+'</div></div>';
         });
         h+='</div>';
       }

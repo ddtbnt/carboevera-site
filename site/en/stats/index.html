@@ -53,7 +53,7 @@
 <div id="ceStats"><p>Loading statistics…</p></div>
 <noscript><p class="j-warn">Statistics are unavailable right now. Please try again in a few minutes.</p></noscript>
 </div></section></main>
-<script type="application/json" id="ceStatsStr">{"title": "Site statistics", "desc": "Anonymous aggregate visitor statistics for CarboEvera — page views, reading, games and countries.", "h": "📊 Site statistics", "sub": "Anonymous totals for the whole site, updated every few minutes. No personal data is collected or shown; small groups are hidden.", "pv7": "Page views · 7 days", "pv30": "Page views · 30 days", "pvAll": "Page views · all time", "games": "Game starts · 30 days", "reads": "Reading opens · 30 days", "events": "All events · 30 days", "daily": "Page views per day (14 days)", "topContent": "Most viewed pages", "topGames": "Most played games", "countries": "Reader countries", "langs": "Languages", "loading": "Loading statistics…", "failed": "Statistics are unavailable right now. Please try again in a few minutes.", "empty": "Not enough data yet — check back soon as more readers arrive.", "note": "Counts are recorded visits and actions, not unique people. Detailed owner analytics live on the protected owner dashboard."}</script>
+<script type="application/json" id="ceStatsStr">{"title": "Site statistics", "desc": "Anonymous aggregate visitor statistics for CarboEvera — page views, reading, games and countries.", "h": "📊 Site statistics", "sub": "Anonymous totals for the whole site, updated every few minutes. No personal data is collected or shown; small groups are hidden.", "pv7": "Page views · 7 days", "pv30": "Page views · 30 days", "pvAll": "Page views · all time", "games": "Game starts · 30 days", "reads": "Reading opens · 30 days", "events": "All events · 30 days", "daily": "Page views per day (14 days)", "monthly": "Page views per month (12 months)", "topContent": "Most viewed pages", "topGames": "Most played games", "countries": "Reader countries", "langs": "Languages", "loading": "Loading statistics…", "failed": "Statistics are unavailable right now. Please try again in a few minutes.", "empty": "Not enough data yet — check back soon as more readers arrive.", "note": "Counts are recorded visits and actions, not unique people. Detailed owner analytics live on the protected owner dashboard."}</script>
 <script>
 (function(){
   var box=document.getElementById('ceStats'); if(!box) return;
@@ -82,6 +82,16 @@
         daily.forEach(function(x){
           var hh=Math.max(3,Math.round(x.count/max*100));
           h+='<div title="'+esc(x.date)+': '+fmt(x.count)+'" style="flex:1;background:var(--accent,#2E9BE6);opacity:.8;border-radius:3px 3px 0 0;height:'+hh+'%"></div>';
+        });
+        h+='</div>';
+      }
+      var monthly=d.monthly_page_views_12m||[];
+      if(monthly.length){
+        var mmax=1; monthly.forEach(function(x){ if(x.count>mmax) mmax=x.count; });
+        h+='<h3 class="j-sub">'+esc(S.monthly)+'</h3><div style="display:flex;align-items:flex-end;gap:6px;height:110px;padding:6px 0">';
+        monthly.forEach(function(x){
+          var hh=Math.max(3,Math.round(x.count/mmax*100));
+          h+='<div style="flex:1;text-align:center"><div title="'+esc(x.month)+': '+fmt(x.count)+'" style="background:var(--accent,#2E9BE6);opacity:.65;border-radius:3px 3px 0 0;height:'+hh+'px"></div><div style="font-size:10px;opacity:.75;margin-top:2px">'+esc(x.month.slice(5))+'/'+esc(x.month.slice(2,4))+'</div></div>';
         });
         h+='</div>';
       }
