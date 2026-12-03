@@ -1,11 +1,11 @@
 /* CarboEvera — Vietnamese element discovery stories. Shape: [symbol, VI name, EN name, VI story, VI wonder question]. */
 window.ELEMENT_STORIES_VI=[
-['H','Hiđrô','Hydrogen','Năm 1766 Henry Cavendish thu thập khí tạo thành nước khi cháy — hiđrô, sinh ra trong chính Vụ Nổ Lớn, là nguyên tố cổ xưa nhất.','Vì sao hiđrô là nguyên tố phổ biến nhất trong vũ trụ?'],
-['He','Heli','Helium','Năm 1868 các nhà thiên văn nhìn thấy một vạch vàng kỳ lạ trong ánh nắng lúc nhật thực — một nguyên tố được tìm thấy trên Mặt Trời trước khi từng được tìm thấy trên Trái Đất.','Làm sao ta khám phá nguyên tố trong sao mà không chạm vào chúng?'],
+['H','Hiđrô','Hydrogen','Năm 1766 Henry Cavendish thu thập được loại khí khi cháy tạo thành nước — hiđrô, sinh ra trong chính Vụ Nổ Lớn, là nguyên tố cổ xưa nhất.','Vì sao hiđrô là nguyên tố phổ biến nhất trong vũ trụ?'],
+['He','Heli','Helium','Năm 1868 các nhà thiên văn nhìn thấy một vạch vàng kỳ lạ trong ánh nắng lúc nhật thực — một nguyên tố được tìm thấy trên Mặt Trời trước cả khi được tìm thấy trên Trái Đất.','Làm sao ta khám phá nguyên tố trong sao mà không chạm vào chúng?'],
 ['C','Cacbon','Carbon','Được biết từ những đống lửa than cổ xưa, cacbon được công nhận là nguyên tố vào những năm 1700. Mọi nguyên tử cacbon đều được rèn trong một ngôi sao — chính Carbo.','Vì sao cacbon tạo được nhiều thứ khác nhau đến vậy?'],
 ['N','Nitơ','Nitrogen','Năm 1772 Daniel Rutherford tìm thấy phần không khí không nuôi sự sống — vậy mà nitơ thiết yếu cho protein và DNA. Nitro mang câu đố này.','Nếu không khí đầy nitơ, vì sao cây vẫn đói nitơ?'],
 ['O','Oxy','Oxygen','Năm 1774 Joseph Priestley đun một bột đỏ và giải phóng khí làm lửa cháy sáng hơn. Hai tỷ năm trước đó, vi sinh vật đã lấp đầy không khí Trái Đất bằng khí này.','Vì sao oxy thay đổi cả thế giới?'],
-['Na','Natri','Sodium','Năm 1807 Humphry Davy dùng điện tách một kim loại sáng bóng khỏi soda — hoạt động mạnh đến mức bùng cháy trong nước. Cùng clo nó tạo muối ăn.','Vì sao kim loại nổ trong nước lại nằm yên an toàn trong muối?'],
+['Na','Natri','Sodium','Năm 1807 Humphry Davy dùng điện tách một kim loại sáng bóng khỏi soda — hoạt động mạnh đến mức bùng cháy trong nước. Kết hợp với clo, nó tạo thành muối ăn.','Vì sao kim loại nổ trong nước lại nằm yên an toàn trong muối?'],
 ['Mg','Magie','Magnesium','Được Joseph Black xác định năm 1755, magie cháy với ánh sáng trắng rực rỡ và nằm ở trái tim của diệp lục, màu xanh của lá.','Vì sao lá cần magie để đón ánh nắng?'],
 ['Al','Nhôm','Aluminium','Từng quý hơn vàng, nhôm được Hans Christian Ørsted giải phóng năm 1825. Napoleon đãi khách bằng đĩa nhôm để khoe khoang.','Làm sao kim loại quý nhất thành rẻ nhất?'],
 ['Si','Silic','Silicon','Được Jöns Jacob Berzelius tách ra năm 1824, silic là nguyên tố của cát, đá — và chip máy tính. Vỏ Trái Đất được dựng trên nó.','Vì sao cát vận hành thế giới số của ta?'],
@@ -14,13 +14,13 @@ window.ELEMENT_STORIES_VI=[
 ['Cl','Clo','Chlorine','Năm 1774 Carl Wilhelm Scheele tạo khí xanh lục từ axit — clo, cùng natri tạo muối và giữ nước uống an toàn.','Làm sao khí độc lại làm nước an toàn?'],
 ['K','Kali','Potassium','Năm 1807 Humphry Davy dùng điện lấy kali từ potash. Nó bùng ngọn lửa tím trong nước, vậy mà dây thần kinh của bạn cần nó để truyền tín hiệu.','Vì sao dây thần kinh chạy bằng kali?'],
 ['Ca','Canxi','Calcium','Được Davy tách ra năm 1808, canxi tạo xương, vỏ và vách đá vôi — biển cổ biến thành đá.','Làm sao vỏ sò thành núi?'],
-['Fe','Sắt','Iron','Con người đầu tiên dùng sắt rơi từ trời trong thiên thạch. Lõi Trái Đất là sắt, và sắt trong máu bạn được rèn trong một ngôi sao đang chết.','Vì sao có sắt sao trong máu bạn?'],
+['Fe','Sắt','Iron','Con người lần đầu dùng sắt từ thiên thạch rơi xuống từ trời. Lõi Trái Đất là sắt, và sắt trong máu bạn được rèn trong một ngôi sao đang chết.','Vì sao có sắt sao trong máu bạn?'],
 ['Cu','Đồng','Copper','Được dùng hơn 10.000 năm, đồng mở đầu thời đại kim loại. Nó dẫn điện qua dây của ta và hơi ấm qua nồi của ta.','Vì sao đồng mở đầu thời đại kim loại?'],
 ['Zn','Kẽm','Zinc','Được Andreas Marggraf công nhận năm 1746, kẽm bảo vệ sắt khỏi gỉ và giúp hàng trăm enzym trong cơ thể bạn hoạt động.','Vì sao kẽm ngăn gỉ?'],
 ['Ag','Bạc','Silver','Được trân trọng từ cổ xưa, bạc là chất dẫn điện tốt nhất trong mọi kim loại và chuyển đen khi gặp lưu huỳnh trong không khí.','Vì sao bạc xỉn màu?'],
 ['Au','Vàng','Gold','Vàng không gỉ hay xỉn, nên vàng cổ vẫn sáng hôm nay. Nó được rèn khi sao neutron va chạm, rất lâu trước Trái Đất.','Vì sao vàng không bao giờ gỉ?'],
 ['Hg','Thủy ngân','Mercury','Kim loại duy nhất lỏng ở nhiệt độ phòng, thủy ngân được các nhà giả kim cổ gọi là bạc sống — đẹp, hữu ích và độc.','Vì sao thủy ngân lỏng khi kim loại khác rắn?'],
-['Pb','Chì','Lead','Mềm và nặng, chì được người La Mã dùng làm ống — và chất độc của nó dạy nhân loại bài học cứng về nguy hiểm vô hình.','Chì dạy ta về chất độc như thế nào?'],
-['I','Iốt','Iodine','Năm 1811 Bernard Courtois đốt tro rong biển và thấy hơi tím bốc lên — iốt, đặt tên từ tiếng Hy Lạp nghĩa tím. Tuyến giáp của bạn cần nó.','Vì sao rong biển giữ bí mật tím?'],
+['Pb','Chì','Lead','Mềm và nặng, chì được người La Mã dùng làm ống — và chất độc của nó dạy nhân loại bài học đắt giá về những nguy hiểm vô hình.','Chì dạy ta về chất độc như thế nào?'],
+['I','Iốt','Iodine','Năm 1811 Bernard Courtois đốt tro rong biển và thấy hơi tím bốc lên — iốt, đặt tên theo tiếng Hy Lạp nghĩa là màu tím. Tuyến giáp của bạn cần nó.','Vì sao rong biển giữ bí mật tím?'],
 ['Ti','Titan','Titanium','Được William Gregor tìm năm 1791 trong cát đen và đặt tên theo các Titan thần thoại, titan cứng như thép nhưng nhẹ hơn nhiều.','Vì sao titan cứng mà nhẹ?'],
-['U','Urani','Uranium','Được Martin Klaproth khám phá năm 1789 và đặt tên theo hành tinh Sao Thiên Vương, sự phân rã chậm của urani giữ lòng Trái Đất ấm — và nuôi lò sao theo chiều ngược.','Vì sao trái tim Trái Đất vẫn nóng?']];
+['U','Urani','Uranium','Được Martin Klaproth khám phá năm 1789 và đặt tên theo hành tinh Sao Thiên Vương, sự phân rã chậm của urani giữ cho lòng Trái Đất luôn ấm — như một lò sưởi âm ỉ suốt hàng tỷ năm.','Vì sao trái tim Trái Đất vẫn nóng?']];

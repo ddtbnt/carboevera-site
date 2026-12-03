@@ -69,7 +69,7 @@
 <div class="box"><span>Adventures played</span><b id="kGames">0</b><div class="bar"><i id="kGamesBar" style="width:0%"></i></div><small>Play in Play &amp; Discover to grow this.</small></div>
 <div class="box"><span>Best game score</span><b id="kBest">0</b><div class="bar"><i id="kBestBar" style="width:0%"></i></div><small>Your highest single-game score.</small></div>
 <div class="box"><span>Volumes explored</span><b>10</b><div class="bar"><i style="width:100%"></i></div><small>All ten ages are open to explore.</small></div>
-<div class="box"><span>Chapters published</span><b>0</b><div class="bar"><i style="width:2%"></i></div><small>Volume 1 is in preparation.</small></div>
+<div class="box"><span>Chapters published</span><b>0</b><div class="bar"><i style="width:2%"></i></div><small>Volume 1 is being written.</small></div>
 </div>
 <div class="split" style="margin-top:26px">
 <div class="panel"><h3 style="font-family:var(--font-display);margin-top:0">The ten ages at a glance</h3>
@@ -93,7 +93,7 @@ document.getElementById('logoutBtn').addEventListener('click',function(){try{ses
 <script>
 (function(){
 var ages=[["Volume 1","Before Earth","4.6 billion years ago"],["Volume 2","Hadean","4.6 – 4.0 billion years ago"],["Volume 3","Archean","4.0 – 2.5 billion years ago"],["Volume 4","Proterozoic","2.5 billion – 541 million years ago"],["Volume 5","Paleozoic","541 – 252 million years ago"],["Volume 6","Mesozoic","252 – 66 million years ago"],["Volume 7","Paleogene","66 – 23 million years ago"],["Volume 8","Neogene","23 – 2.6 million years ago"],["Volume 9","Quaternary","2.6 million years ago – today"],["Volume 10","Humanity & Beyond","Today – tomorrow"]];
-document.getElementById('ageRows').innerHTML=ages.map(function(a,i){return '<tr><td>'+a[0]+'</td><td><a href="/en/ages/vol-00'+i+'/">'+a[1]+'</a></td><td>'+a[2]+'</td><td>In preparation</td></tr>';}).join('');
+document.getElementById('ageRows').innerHTML=ages.map(function(a,i){return '<tr><td>'+a[0]+'</td><td><a href="/en/ages/vol-00'+i+'/">'+a[1]+'</a></td><td>'+a[2]+'</td><td>Being written</td></tr>';}).join('');
 try{var st=JSON.parse(localStorage.getItem('ce-stats')||'{}');var g=st.games||0,b=st.best||0;document.getElementById('kGames').textContent=g;document.getElementById('kBest').textContent=b;document.getElementById('kGamesBar').style.width=Math.min(100,g*10)+'%';document.getElementById('kBestBar').style.width=Math.min(100,b/3)+'%';}catch(e){}
 })();
 </script>

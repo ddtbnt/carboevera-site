@@ -49,7 +49,7 @@ vi:{
  fact_earth:'Người Bảo Vệ Trái Đất — Quang hợp lấp đầy không khí bằng oxy khoảng 2,4 tỷ năm trước.',
  elementDiscovery:'⚛️ Khám phá nguyên tố — {symbol} · {name} ({other})',
  wonderQuestion:'Câu hỏi kỳ diệu:',yourCollection:'Bộ sưu tập nguyên tố của bạn: {got} / {total}',
- newUnlocked:' — nguyên tố mới đã mở khóa! 🎉',seeAll:' Xem tất cả tại <a href="#elements">Trình khám phá nguyên tố</a>.',
+ newUnlocked:' — nguyên tố mới đã mở khóa! 🎉',seeAll:' Xem tất cả tại <a href="#elements">Khám phá nguyên tố</a>.',
  hiddenCard:'Thẻ úp',memoryWin:'Bạn đã ghép đúng mọi cặp trong {moves} lượt. Tuyệt vời, nhà thám hiểm.',
  memoryFind:'Tìm các cặp giống nhau.',
  hopCanvas:'Khung trò chơi Nhảy Sao',

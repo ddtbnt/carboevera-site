@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/reader.css"><link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body data-era="brand">
-<a class="skip-link" href="#main">Bỏ qua tới nội dung</a>
+<a class="skip-link" href="#main">Bỏ qua đến nội dung</a>
 <header class="site"><div class="wrap nav">
 <a class="logo" href="/vi/">Carbo<span>Evera</span></a>
 <nav aria-label="Main">
@@ -22,7 +22,7 @@
 <a class="desk" href="/vi/read/">Đọc</a><a class="desk" href="/vi/learn/">Học</a><a class="desk" href="/vi/adventure/">Chơi &amp; Khám phá</a><a class="desk" href="/vi/feedback/">Góp ý</a><a class="desk" href="/vi/about/">Giới thiệu</a>
 <span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Chọn chủ đề">🎨 <span class="tlabel">Chủ đề</span> <span aria-hidden="true">▾</span></button>
 <span class="theme-menu" id="themeMenu" role="menu" aria-label="Chọn chủ đề">
-<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#2583D5"></span>Xanh cổ điển<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="light"><span class="sw" style="background:#F5F6F8"></span>Sáng thuần<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="paper"><span class="sw" style="background:#F3EEE4"></span>Giấy ấm<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="sepia"><span class="sw" style="background:#E8D9BC"></span>Sepia<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Nửa đêm<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="system"><span class="sw" style="background:linear-gradient(90deg,#F0F7FF 50%,#111827 50%)"></span>Hệ thống<span class="check" aria-hidden="true"></span></button>
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#2583D5"></span>Xanh cổ điển<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="light"><span class="sw" style="background:#F5F6F8"></span>Sáng trong<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="paper"><span class="sw" style="background:#F3EEE4"></span>Giấy ấm<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="sepia"><span class="sw" style="background:#E8D9BC"></span>Sepia<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Nửa đêm<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="system"><span class="sw" style="background:linear-gradient(90deg,#F0F7FF 50%,#111827 50%)"></span>Hệ thống<span class="check" aria-hidden="true"></span></button>
 </span></span>
 <span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> VI <span aria-hidden="true">▾</span></button>
 <span class="flag-menu" id="flagMenu" role="menu" aria-label="Chọn ngôn ngữ">
@@ -56,10 +56,10 @@
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label for="fbType" style="font-weight:600;display:block;margin:12px 0 6px">Tôi muốn chia sẻ</label>
 <select id="fbType" name="type" style="width:100%;padding:.7rem;border-radius:12px;border:1px solid var(--line);font:inherit;background:var(--paper2);color:var(--text)">
-<option>Góp ý về một chương hoặc saga</option>
+<option>Góp ý về một chương hoặc trường ca</option>
 <option>Một bài nhận xét</option>
 <option>Ý tưởng cốt truyện</option>
-<option>Sửa chữa hoặc gợi ý khoa học</option>
+<option>Đính chính khoa học hoặc gợi ý</option>
 <option>Câu hỏi Vì sao? của tôi</option>
 <option>Điều khác</option>
 </select>
@@ -78,7 +78,7 @@
 </form>
 </div>
 <div class="panel" style="margin-top:20px"><h3 style="font-family:var(--font-display);margin-top:0">Ý tưởng của độc giả được dùng thế nào</h3>
-<p>Tác giả đọc mọi góp ý và có thể lấy cảm hứng cho các chương tương lai. Khi gửi ý tưởng, bạn đồng ý tác giả có thể chuyển thể tự do trong câu chuyện; các chương đã xuất bản vẫn là tác phẩm của tác giả.</p></div>
+<p>Tác giả đọc mọi góp ý và có thể lấy cảm hứng cho các chương tương lai. Khi gửi ý tưởng, bạn đồng ý để tác giả sử dụng và biến tấu tự do trong câu chuyện; các chương đã xuất bản vẫn là tác phẩm của tác giả.</p></div>
 </div></section></main>
 <script>
 (function(){var q=new URLSearchParams(location.search).get('saga');if(q){var sel=document.getElementById('fbSaga');for(var i=0;i<sel.options.length;i++){if(sel.options[i].value.indexOf('Saga '+q+' ')===0){sel.selectedIndex=i;break;}}}})();

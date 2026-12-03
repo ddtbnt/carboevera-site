@@ -4,19 +4,19 @@
 window.CE_GAMES=[
 {id:"stardust-flap",slug:"stardust-flap",isNew:true,title:{en:"Stardust Flap",vi:"Cú Nhảy Bụi Sao"},char:"carbo",chars:["carbo"],group:"reflex",diff:"easy",vol:1,icon:"✨",sprite:"carbo-stardust",star2:15,star3:30,
  desc:{en:"Flap a grain of stardust through meteor gates. Atoms boost your score — and your speed!",vi:"Vỗ cánh hạt bụi sao vượt qua cổng thiên thạch. Nguyên tử cộng điểm — và tăng tốc!"},
- science:{en:"Before Earth existed, gravity gathered gas and dust into a spinning disk. Tiny grains stuck together, grew into rocks, then planets. Every atom in your body was once drifting stardust like the grain you just flew.",vi:"Trước khi Trái Đất tồn tại, trọng lực gom khí và bụi thành đĩa xoay. Những hạt nhỏ dính vào nhau, lớn thành đá, rồi thành hành tinh. Mọi nguyên tử trong cơ thể bạn từng là bụi sao trôi như hạt bạn vừa lái."}},
+ science:{en:"Before Earth existed, gravity gathered gas and dust into a spinning disk. Tiny grains stuck together, grew into rocks, then planets. Every atom in your body was once drifting stardust like the grain you just flew.",vi:"Trước khi Trái Đất tồn tại, trọng lực gom khí và bụi thành đĩa xoay. Những hạt nhỏ dính vào nhau, lớn thành đá, rồi thành hành tinh. Mọi nguyên tử trong cơ thể bạn từng là bụi sao trôi dạt như hạt bụi bạn vừa dẫn bay."}},
 {id:"orbital-saucer-breaker",slug:"orbital-saucer-breaker",isNew:true,title:{en:"Orbital Saucer Breaker",vi:"Tuần Tra Quỹ Đạo"},char:"helios",chars:["helios","oxy"],group:"reflex",diff:"medium",vol:10,icon:"🛸",sprite:"helios",star2:800,star3:2000,
  desc:{en:"Guard Earth's orbit: blast falling asteroids and zigzag saucers. Chain hits for combo points!",vi:"Bảo vệ quỹ đạo Trái Đất: bắn thiên thạch rơi và đĩa bay zic-zac. Bắn liên tiếp để nhân điểm!"},
- science:{en:"Earth is hit by small space rocks every day; most burn up as shooting stars. Big asteroids are rare, but scientists track them with telescopes so we would have years to prepare. Your turret is a playful version of that real sky-watch.",vi:"Mỗi ngày Trái Đất hứng nhiều đá vũ trụ nhỏ; hầu hết cháy thành sao băng. Thiên thạch lớn rất hiếm, nhưng các nhà khoa học theo dõi chúng bằng kính thiên văn để chuẩn bị trước nhiều năm. Tháp pháo của bạn là phiên bản vui của việc canh trời thật ấy."}},
+ science:{en:"Earth is hit by small space rocks every day; most burn up as shooting stars. Big asteroids are rare, but scientists track them with telescopes so we would have years to prepare. Your turret is a playful version of that real sky-watch.",vi:"Mỗi ngày Trái Đất hứng nhiều đá vũ trụ nhỏ; hầu hết cháy thành sao băng. Thiên thạch lớn rất hiếm, nhưng các nhà khoa học theo dõi chúng bằng kính thiên văn để có nhiều năm chuẩn bị. Tháp pháo của bạn là phiên bản vui của việc canh trời thật ấy."}},
 {id:"solar-flare-dash",slug:"solar-flare-dash",isNew:true,title:{en:"Solar Flare Dash",vi:"Vượt Bão Mặt Trời"},char:"helios",chars:["helios"],group:"reflex",diff:"medium",vol:1,icon:"☀️",sprite:"helios",star2:300,star3:700,
  desc:{en:"Dodge solar flare columns. Watch the warning flashes and hide in magnetic shield zones!",vi:"Né các cột bùng phát mặt trời. Canh đèn cảnh báo và nấp trong vùng che chắn từ trường!"},
  science:{en:"The Sun sometimes bursts with flares and storms of charged particles. Earth's magnetic field bends most of them away, and the few that slip in paint auroras near the poles. That invisible shield is what you hid behind.",vi:"Mặt Trời đôi khi bùng phát tia lửa và bão hạt tích điện. Từ trường Trái Đất bẻ cong hầu hết chúng, số ít lọt vào vẽ nên cực quang gần hai cực. Tấm khiên vô hình ấy chính là nơi bạn vừa nấp."}},
 {id:"primeval-drop",slug:"primeval-drop",isNew:true,title:{en:"Primeval Drop",vi:"Giọt Nước Nguyên Thủy"},char:"hydra",chars:["hydra"],group:"reflex",diff:"easy",vol:2,icon:"💧",sprite:"hydra",star2:600,star3:900,
  desc:{en:"Guide Hydra's droplet past hot rock and steam down to the first ocean. Don't evaporate!",vi:"Dẫn giọt nước của Hydra qua đá nóng và hơi bốc xuống đại dương đầu tiên. Đừng để bốc hơi!"},
- science:{en:"Young Earth was so hot that water kept boiling away. As the planet cooled, rain finally stayed and the first oceans formed, likely helped by icy asteroids. Liquid water made chemistry — and later life — possible.",vi:"Trái Đất trẻ nóng đến mức nước cứ sôi bay mất. Khi hành tinh nguội dần, mưa cuối cùng đọng lại và đại dương đầu tiên hình thành, có lẽ nhờ các tiểu hành tinh băng. Nước lỏng giúp hóa học — và sau này là sự sống — trở nên khả thi."}},
+ science:{en:"Young Earth was so hot that water kept boiling away. As the planet cooled, rain finally stayed and the first oceans formed, likely helped by icy asteroids. Liquid water made chemistry — and later life — possible.",vi:"Trái Đất trẻ nóng đến mức nước cứ sôi bay mất. Khi hành tinh nguội dần, mưa cuối cùng đọng lại và đại dương đầu tiên hình thành, có lẽ nhờ các tiểu hành tinh băng. Nước lỏng mở đường cho hóa học — và sau này là sự sống."}},
 {id:"element-fusion-2048",slug:"element-fusion-2048",isNew:true,title:{en:"Element Fusion 2048",vi:"Hợp Nhất Nguyên Tố 2048"},char:"helios",chars:["helios","carbo"],group:"puzzle",diff:"medium",vol:9,icon:"⚛️",sprite:"carbo-starlight",star2:1500,star3:4000,
  desc:{en:"Slide and merge elements: H → He → C → O → Si → Fe. Build the heart of a star!",vi:"Trượt và gộp nguyên tố: H → He → C → O → Si → Fe. Dựng nên trái tim của một ngôi sao!"},
- science:{en:"Stars fuse hydrogen into helium, then helium into carbon and oxygen, and big stars go on to silicon and iron. When iron forms, fusion stops paying energy back — the star's core collapses. The iron in your blood was made exactly this way.",vi:"Sao hợp nhất hiđrô thành heli, rồi heli thành cacbon và oxy, sao lớn đi tiếp tới silic và sắt. Khi sắt hình thành, hợp nhất không còn sinh năng lượng — lõi sao sụp đổ. Sắt trong máu bạn được tạo ra đúng như vậy."}},
+ science:{en:"Stars fuse hydrogen into helium, then helium into carbon and oxygen, and big stars go on to silicon and iron. When iron forms, fusion stops paying energy back — the star's core collapses. The iron in your blood was made exactly this way.",vi:"Sao hợp nhất hiđrô thành heli, rồi heli thành cacbon và oxy, sao lớn đi tiếp tới silic và sắt. Khi sắt hình thành, hợp nhất không còn tạo thêm năng lượng — lõi sao sụp đổ. Sắt trong máu bạn được tạo ra đúng như vậy."}},
 {id:"genetic-code-breaker",slug:"genetic-code-breaker",isNew:true,title:{en:"Genetic Code Breaker",vi:"Giải Mã Chuỗi Sự Sống"},char:"hydra",chars:["hydra","carbo"],group:"puzzle",diff:"medium",vol:3,icon:"🧬",sprite:"hydra",star2:500,star3:800,
  desc:{en:"Crack the hidden molecule code. Each guess tells you what is right — and what is misplaced.",vi:"Phá mã phân tử bí ẩn. Mỗi lượt đoán cho biết điều gì đúng — và điều gì lệch vị trí."},
  science:{en:"Life stores instructions in DNA, a code of four letters: A, C, G, T. Cells read the code to build proteins. Scientists crack real codes letter by letter — just like your deductions, only with billions of letters.",vi:"Sự sống lưu chỉ dẫn trong DNA, mật mã bốn chữ: A, C, G, T. Tế bào đọc mã để dựng protein. Các nhà khoa học giải mã thật từng chữ một — giống suy luận của bạn, chỉ khác là hàng tỷ chữ."}},
@@ -25,7 +25,7 @@ window.CE_GAMES=[
  science:{en:"Spacecraft really do this: flying close to a planet lets its gravity swing the craft onto a new path, saving fuel. NASA used slingshots to send Voyager to the outer planets — gravity did the steering for free.",vi:"Tàu vũ trụ thật cũng làm vậy: bay sát hành tinh để trọng lực của nó quăng tàu sang quỹ đạo mới, tiết kiệm nhiên liệu. NASA dùng cú quăng trọng lực đưa Voyager tới các hành tinh ngoài — trọng lực lái miễn phí."}},
 {id:"biosphere-balance",slug:"biosphere-balance",isNew:true,title:{en:"Biosphere Balance",vi:"Cân Bằng Sinh Quyển"},char:"oxy",chars:["oxy","nitro"],group:"puzzle",diff:"hard",vol:4,icon:"🌍",sprite:"oxy",star2:1200,star3:1800,
  desc:{en:"Balance oxygen, CO₂ and temperature for 20 cycles. Every choice echoes a few cycles later.",vi:"Cân bằng oxy, CO₂ và nhiệt độ trong 20 chu kỳ. Mỗi lựa chọn vọng lại sau vài chu kỳ."},
- science:{en:"Earth's air is a balance: volcanoes release CO₂, oceans and rocks absorb it, and photosynthetic life makes oxygen. Small changes can take centuries to show — which is why thinking a few steps ahead, like you just did, matters.",vi:"Không khí Trái Đất là một cân bằng: núi lửa thải CO₂, đại dương và đá hấp thụ nó, sự sống quang hợp tạo oxy. Thay đổi nhỏ có thể mất hàng thế kỷ mới hiện rõ — vì thế nghĩ trước vài bước, như bạn vừa làm, rất quan trọng."}},
+ science:{en:"Earth's air is a balance: volcanoes release CO₂, oceans and rocks absorb it, and photosynthetic life makes oxygen. Small changes can take centuries to show — which is why thinking a few steps ahead, like you just did, matters.",vi:"Không khí Trái Đất là một cân bằng: núi lửa thải CO₂, đại dương và đá hấp thụ nó, sinh vật quang hợp tạo oxy. Thay đổi nhỏ có thể mất hàng thế kỷ mới hiện rõ — vì thế nghĩ trước vài bước, như bạn vừa làm, rất quan trọng."}},
 {id:"hop",isNew:false,title:{en:"Star Hop",vi:"Nhảy Sao"},char:"carbo",chars:["carbo"],group:"reflex",diff:"easy",vol:1,icon:"🌟",sprite:"carbo-starlight",star2:300,star3:600,
  desc:{en:"Hop through the young solar system gathering stardust.",vi:"Nhảy qua hệ Mặt Trời trẻ, gom bụi sao."},
  science:{en:"Gravity pulls stardust together. Given enough time, dust becomes worlds.",vi:"Trọng lực kéo bụi sao lại với nhau. Đủ thời gian, bụi thành thế giới."}},
@@ -60,7 +60,7 @@ window.CE_CHARS_INFO=[
   {name:{en:"Organic Chain",vi:"Chuỗi Hữu Cơ"},emoji:"🌿",sprite:"carbo-bloom",how:{en:"Earn 3 stars in any Carbo game and read Chapter 1",vi:"Đạt 3 sao ở bất kỳ trò Carbo nào và đọc Chương 1"}}
  ]},
 {id:"hydra",name:"Hydra",sprite:"hydra",atomic:{en:"Water · H₂O (H = 1, O = 8)",vi:"Nước · H₂O (H = 1, O = 8)"},
- role:{en:"Carbo's mother — carries an old sorrow she never names",vi:"Mẹ của Carbo — mang một nỗi buồn cũ không bao giờ gọi tên"},
+ role:{en:"Carbo's mother — carries an old sorrow she never names",vi:"Mẹ của Carbo — mang một nỗi buồn cũ chẳng bao giờ nói thành lời"},
  strength:{en:"Dissolves, carries and shelters; every living cell needs water",vi:"Hòa tan, chở che và nuôi dưỡng; mọi tế bào sống đều cần nước"},
  quote:{en:"“Changing does not mean forgetting who we are.”",vi:"“Thay đổi không có nghĩa là quên mình là ai.”"},
  chapter:{en:"Volume 1 · Chapter 1 — A World Without a Home",vi:"Tập 1 · Chương 1 — Một thế giới không nhà"},
@@ -71,9 +71,9 @@ window.CE_CHARS_INFO=[
   {name:{en:"Ice",vi:"Băng Giá"},emoji:"❄️",sprite:"hydra",how:{en:"Earn 2 stars in Primeval Drop, or discover 12 elements",vi:"Đạt 2 sao ở Giọt Nước Nguyên Thủy, hoặc khám phá 12 nguyên tố"}}
  ]},
 {id:"helios",name:"Helios",sprite:"helios",atomic:{en:"A star — fuses hydrogen (1) into helium (2)",vi:"Một ngôi sao — hợp nhất hiđrô (1) thành heli (2)"},
- role:{en:"The golden father-symbol — a legend from before Carbo's birth",vi:"Biểu tượng người cha vàng — huyền thoại từ trước khi Carbo ra đời"},
+ role:{en:"The golden father-symbol — a legend from before Carbo's birth",vi:"Biểu tượng người cha — huyền thoại từ trước khi Carbo ra đời"},
  strength:{en:"Star-fire: turns mass into light that powers every Earth story",vi:"Lửa sao: biến khối lượng thành ánh sáng nuôi mọi câu chuyện Trái Đất"},
- quote:{en:"“Shine, little one. The dark is only waiting for light.”",vi:"“Hãy tỏa sáng, con nhỏ. Bóng tối chỉ đang chờ ánh sáng.”"},
+ quote:{en:"“Shine, little one. The dark is only waiting for light.”",vi:"“Hãy tỏa sáng nhé, bé nhỏ. Bóng tối chỉ đang chờ ánh sáng.”"},
  chapter:{en:"Volume 1 — the legend behind Chapter 1",vi:"Tập 1 — huyền thoại phía sau Chương 1"},
  game:"solar-flare-dash",
  forms:[
@@ -85,7 +85,7 @@ window.CE_CHARS_INFO=[
  role:{en:"Independent and bright — Carbo's closest friend",vi:"Độc lập và rạng rỡ — người bạn thân nhất của Carbo"},
  strength:{en:"The breath of life; oxygen made complex life possible",vi:"Hơi thở của sự sống; oxy giúp sự sống phức tạp trở nên khả thi"},
  quote:{en:"“Breathe in. The world is bigger than yesterday.”",vi:"“Hít vào nào. Thế giới hôm nay lớn hơn hôm qua.”"},
- chapter:{en:"Arrives in a later volume — meet her first in games",vi:"Xuất hiện ở tập sau — hãy gặp cô ấy trước trong trò chơi"},
+ chapter:{en:"Arrives in a later volume — meet her first in games",vi:"Xuất hiện ở tập sau — hãy gặp cô ấy trong trò chơi trước nhé"},
  game:"biosphere-balance",
  forms:[
   {name:{en:"First Breath",vi:"Hơi Thở Đầu Tiên"},emoji:"🫧",sprite:"oxy",how:{en:"Meet Oxy in this Codex or play any Oxy game",vi:"Gặp Oxy trong Sổ tay này hoặc chơi bất kỳ trò nào của Oxy"}},
@@ -95,8 +95,8 @@ window.CE_CHARS_INFO=[
 {id:"nitro",name:"Nitro",sprite:"nitro",atomic:{en:"Nitrogen · atomic number 7",vi:"Nitơ · số hiệu nguyên tử 7"},
  role:{en:"Rival and ally — quick, proud, and loyal",vi:"Đối thủ và đồng minh — nhanh nhẹn, kiêu hãnh và trung thành"},
  strength:{en:"Builds proteins and DNA; 78% of Earth's air",vi:"Dựng protein và DNA; chiếm 78% không khí Trái Đất"},
- quote:{en:"“Catch me if you can — then we'll build together.”",vi:"“Bắt được mình thì hãy cùng nhau xây dựng nhé.”"},
- chapter:{en:"Arrives in a later volume — meet him first in games",vi:"Xuất hiện ở tập sau — hãy gặp cậu ấy trước trong trò chơi"},
+ quote:{en:"“Catch me if you can — then we'll build together.”",vi:"“Đố bắt được mình đấy — bắt được rồi thì cùng nhau xây dựng nhé!”"},
+ chapter:{en:"Arrives in a later volume — meet him first in games",vi:"Xuất hiện ở tập sau — hãy gặp cậu ấy trong trò chơi trước nhé"},
  game:"genetic-code-breaker",
  forms:[
   {name:{en:"Air Spark",vi:"Tia Khí"},emoji:"⚡",sprite:"nitro",how:{en:"Meet Nitro in this Codex or play any Nitro game",vi:"Gặp Nitro trong Sổ tay này hoặc chơi bất kỳ trò nào của Nitro"}},
@@ -117,7 +117,7 @@ window.CE_ERAS=[
 {name:{en:"Paleozoic",vi:"Paleozoic"},when:{en:"541 – 252 million years ago",vi:"541 – 252 triệu năm trước"},game:"find",
  event:{en:"Shells, eyes, forests, and the first feet on shore. Life explodes into shapes.",vi:"Vỏ, mắt, rừng và những bàn chân đầu tiên trên bờ. Sự sống bùng nổ thành muôn hình dạng."}},
 {name:{en:"Mesozoic",vi:"Mesozoic"},when:{en:"252 – 66 million years ago",vi:"252 – 66 triệu năm trước"},game:"gravity-slingshot",
- event:{en:"Giants rule, wings take flight — until a rock from the sky changes everything.",vi:"Khủng lồ thống trị, đôi cánh cất bay — cho đến khi một tảng đá từ bầu trời thay đổi mọi thứ."}},
+ event:{en:"Giants rule, wings take flight — until a rock from the sky changes everything.",vi:"Khủng long thống trị, đôi cánh cất bay — cho đến khi một tảng đá từ bầu trời thay đổi mọi thứ."}},
 {name:{en:"Paleogene",vi:"Paleogene"},when:{en:"66 – 23 million years ago",vi:"66 – 23 triệu năm trước"},game:"earth",
  event:{en:"Small warm mammals rise. Forests return. The first primates open their eyes.",vi:"Thú nhỏ ấm áp trỗi dậy. Rừng trở lại. Linh trưởng đầu tiên mở mắt."}},
 {name:{en:"Neogene",vi:"Neogene"},when:{en:"23 – 2.6 million years ago",vi:"23 – 2,6 triệu năm trước"},game:"time",
@@ -165,7 +165,7 @@ vi:{play:"Chơi",pause:"Tạm dừng",resume:"Tiếp tục",restart:"Chơi lại
  unmet:"Chưa gặp",unlocked:"Đã mở khóa",upgraded:"Dạng nâng cấp",howUnlock:"Cách mở khóa",playLinked:"Chơi trò gắn với nhân vật",firstAppears:"Xuất hiện lần đầu",strength:"Điểm mạnh",
  visited:"Đã ghé",playEra:"Chơi trò của niên đại này",readAge:"Đọc niên đại này →",eraOf:"Niên đại",linkedGames:"Trò liên quan",discovered:"Đã khám phá",undiscovered:"Chưa khám phá",
  collection:"Bộ sưu tập của bạn",elementsOf:"nguyên tố đã khám phá",finishExpedition:"Hoàn thành bất kỳ chuyến thám hiểm nào để mở một câu chuyện nguyên tố ngẫu nhiên.",
- rank1:"Nhà thám hiểm",rank2:"Du hành gia vì sao",rank3:"Hộ vệ thời gian sâu",rank0:"Bụi sao mới bắt đầu",scoreCard:"Thẻ thành tích",yourScore:"Điểm của bạn"}
+ rank1:"Nhà thám hiểm",rank2:"Du hành gia vì sao",rank3:"Hộ vệ thời gian thăm thẳm",rank0:"Bụi sao mới bắt đầu",scoreCard:"Thẻ thành tích",yourScore:"Điểm của bạn"}
 };
 })();
 
