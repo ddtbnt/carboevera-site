@@ -53,7 +53,7 @@
 <div id="ceStats"><p>Chargement des statistiques…</p></div>
 <noscript><p class="j-warn">Les statistiques sont indisponibles pour le moment. Réessaie dans quelques minutes.</p></noscript>
 </div></section></main>
-<script type="application/json" id="ceStatsStr">{"title": "Statistiques du site", "desc": "Statistiques de visite anonymes et agrégées de CarboEvera — pages vues, lecture, jeux et pays.", "h": "📊 Statistiques du site", "sub": "Totaux anonymes pour l’ensemble du site, mis à jour toutes les quelques minutes. Aucune donnée personnelle n’est collectée ni affichée ; les petits groupes sont masqués.", "pv7": "Pages vues · 7 jours", "pv30": "Pages vues · 30 jours", "pvAll": "Pages vues · total", "games": "Parties commencées · 30 jours", "reads": "Lectures ouvertes · 30 jours", "events": "Tous les événements · 30 jours", "daily": "Pages vues par jour (14 jours)", "monthly": "Pages vues par mois (12 mois)", "topContent": "Pages les plus vues", "topGames": "Jeux les plus joués", "countries": "Pays des lecteurs", "langs": "Langues", "loading": "Chargement des statistiques…", "failed": "Les statistiques sont indisponibles pour le moment. Réessaie dans quelques minutes.", "empty": "Pas encore assez de données — reviens bientôt quand davantage de lecteurs seront passés.", "devices": "Appareils", "features": "Lecture · Jeu · Apprentissage", "note": "Les chiffres sont des visites et actions enregistrées, pas des personnes uniques. Les analyses détaillées du propriétaire vivent sur le tableau de bord protégé."}</script>
+<script type="application/json" id="ceStatsStr">{"title": "Statistiques du site", "desc": "Statistiques de visite anonymes et agrégées de CarboEvera — pages vues, lecture, jeux et pays.", "h": "📊 Statistiques du site", "sub": "Totaux anonymes pour l’ensemble du site, mis à jour toutes les quelques minutes. Aucune donnée personnelle n’est collectée ni affichée ; les petits groupes sont masqués.", "pv7": "Pages vues · 7 jours", "pv30": "Pages vues · 30 jours", "pvAll": "Pages vues · total", "games": "Parties commencées · 30 jours", "reads": "Lectures ouvertes · 30 jours", "events": "Tous les événements · 30 jours", "daily": "Pages vues par jour (14 jours)", "monthly": "Pages vues par mois (12 mois)", "topContent": "Pages les plus vues", "topGames": "Jeux les plus joués", "countries": "Pays des lecteurs", "langs": "Langues", "loading": "Chargement des statistiques…", "failed": "Les statistiques sont indisponibles pour le moment. Réessaie dans quelques minutes.", "empty": "Pas encore assez de données — reviens bientôt quand davantage de lecteurs seront passés.", "devices": "Appareils", "features": "Lecture · Jeu · Apprentissage", "countryNames": {"US": "États-Unis", "VN": "Vietnam", "FR": "France"}, "deviceNames": {"desktop": "Ordinateur", "mobile": "Mobile", "tablet": "Tablette", "unknown": "Inconnu"}, "featureNames": {"play": "Jeu", "read": "Lecture", "learn": "Apprentissage", "discover": "Découverte", "site": "Site"}, "note": "Les chiffres sont des visites et actions enregistrées, pas des personnes uniques. Les analyses détaillées du propriétaire vivent sur le tableau de bord protégé."}</script>
 <script>
 (function(){
   var box=document.getElementById('ceStats'); if(!box) return;
@@ -120,7 +120,7 @@
       c.beginPath(); c.moveTo(padL,y); c.lineTo(W-padR,y); c.stroke();
       c.textAlign='right'; c.fillText(fmt(Math.round(max*gy/4)),padL-4,y+3);
     }
-    var bw=Math.max(6, iw/Math.max(1,points.length)*0.62), gap=iw/Math.max(1,points.length);
+    var gap=iw/Math.max(1,points.length); var bw=Math.min(46, Math.max(6, gap*0.62));
     c.textAlign='center';
     points.forEach(function(p,i){
       var x=padL+gap*i+(gap-bw)/2, bh=(p.count/max)*ih, y=padT+ih-bh;
@@ -164,17 +164,20 @@
         +card(S.daily,'<canvas id="ceDaily" style="width:100%;display:block"></canvas>')
         +card(S.monthly,'<canvas id="ceMonthly" style="width:100%;display:block"></canvas>')
         +card(S.langs,'<canvas id="ceLangs" style="width:100%;display:block"></canvas>')
-        +card(S.countries,hbars(d.countries_30d,function(it){return it.code;}))
-        +card(S.devices||'Devices',hbars(d.devices_30d,function(it){return it.code;}))
-        +card(S.features||'Features',hbars(d.features_30d,function(it){return it.code;}))
-        +card(S.topContent,hbars(d.top_content_30d,function(it){return it.id;}))
-        +card(S.topGames,hbars(d.top_games_30d,function(it){return it.id;}))
+        +card(S.countries,hbars(d.countries_30d,function(it){return (S.countryNames&&S.countryNames[it.code])||it.code;}))
+        +card(S.devices||'Devices',hbars(d.devices_30d,function(it){return (S.deviceNames&&S.deviceNames[it.code])||it.code;}))
+        +card(S.features||'Features',hbars(d.features_30d,function(it){return (S.featureNames&&S.featureNames[it.code])||it.code;}))
+        +card(S.topContent,hbars(d.top_content_30d,function(it){return (S.contentNames&&S.contentNames[it.id])||it.id;}))
+        +card(S.topGames,hbars(d.top_games_30d,function(it){return (S.contentNames&&S.contentNames[it.id])||it.id;}))
         +'</div>';
       if(!pv.all_time && !(d.events_30d)) h+='<p>'+esc(S.empty)+'</p>';
       h+='<p class="j-note">'+esc(S.note)+'</p>';
       box.innerHTML=h;
-      var daily=d.daily_page_views_30d||d.daily_page_views_14d||[];
-      var dc=document.getElementById('ceDaily'); if(dc&&daily.length) areaChart(dc,daily,function(p){return p.date.slice(5);});
+      var dailyRaw=d.daily_page_views_30d||d.daily_page_views_14d||[];
+      var byDate={}; dailyRaw.forEach(function(p){ byDate[p.date]=p.count; });
+      var daily=[]; var nowD=new Date();
+      for(var di=29; di>=0; di--){ var dt=new Date(nowD.getTime()-di*86400000); var ds=dt.toISOString().slice(0,10); daily.push({date:ds,count:byDate[ds]||0}); }
+      var dc=document.getElementById('ceDaily'); if(dc) areaChart(dc,daily,function(p){return p.date.slice(5);});
       var mc=document.getElementById('ceMonthly'); if(mc&&(d.monthly_page_views_12m||[]).length) barChart(mc,d.monthly_page_views_12m,function(p){return p.month.slice(5)+'/'+p.month.slice(2,4);},'#7C5CFC');
       var lc=document.getElementById('ceLangs'); if(lc) donut(lc,d.languages_30d||[],function(x){return x.code.toUpperCase();});
     })

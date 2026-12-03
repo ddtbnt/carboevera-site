@@ -53,7 +53,7 @@
 <div id="ceStats"><p>Đang tải thống kê…</p></div>
 <noscript><p class="j-warn">Thống kê tạm thời chưa khả dụng. Bạn thử lại sau vài phút nhé.</p></noscript>
 </div></section></main>
-<script type="application/json" id="ceStatsStr">{"title": "Thống kê trang web", "desc": "Thống kê khách truy cập ẩn danh của CarboEvera — lượt xem, đọc sách, trò chơi và quốc gia.", "h": "📊 Thống kê trang web", "sub": "Số liệu tổng hợp ẩn danh của toàn bộ trang web, cập nhật vài phút một lần. Không thu thập hay hiển thị dữ liệu cá nhân; nhóm nhỏ được ẩn.", "pv7": "Lượt xem · 7 ngày", "pv30": "Lượt xem · 30 ngày", "pvAll": "Lượt xem · toàn bộ", "games": "Lượt chơi game · 30 ngày", "reads": "Lượt mở đọc · 30 ngày", "events": "Tổng sự kiện · 30 ngày", "daily": "Lượt xem theo ngày (14 ngày)", "monthly": "Lượt xem theo tháng (12 tháng)", "topContent": "Trang được xem nhiều nhất", "topGames": "Trò chơi được chơi nhiều nhất", "countries": "Quốc gia của độc giả", "langs": "Ngôn ngữ", "loading": "Đang tải thống kê…", "failed": "Thống kê tạm thời chưa khả dụng. Bạn thử lại sau vài phút nhé.", "empty": "Chưa đủ dữ liệu — hãy quay lại sau khi có thêm độc giả.", "devices": "Thiết bị", "features": "Đọc · Chơi · Học", "note": "Số liệu là lượt truy cập và thao tác được ghi nhận, không phải số người duy nhất. Phân tích chi tiết cho chủ site nằm ở trang quản trị được bảo vệ riêng."}</script>
+<script type="application/json" id="ceStatsStr">{"title": "Thống kê trang web", "desc": "Thống kê khách truy cập ẩn danh của CarboEvera — lượt xem, đọc sách, trò chơi và quốc gia.", "h": "📊 Thống kê trang web", "sub": "Số liệu tổng hợp ẩn danh của toàn bộ trang web, cập nhật vài phút một lần. Không thu thập hay hiển thị dữ liệu cá nhân; nhóm nhỏ được ẩn.", "pv7": "Lượt xem · 7 ngày", "pv30": "Lượt xem · 30 ngày", "pvAll": "Lượt xem · toàn bộ", "games": "Lượt chơi game · 30 ngày", "reads": "Lượt mở đọc · 30 ngày", "events": "Tổng sự kiện · 30 ngày", "daily": "Lượt xem theo ngày (14 ngày)", "monthly": "Lượt xem theo tháng (12 tháng)", "topContent": "Trang được xem nhiều nhất", "topGames": "Trò chơi được chơi nhiều nhất", "countries": "Quốc gia của độc giả", "langs": "Ngôn ngữ", "loading": "Đang tải thống kê…", "failed": "Thống kê tạm thời chưa khả dụng. Bạn thử lại sau vài phút nhé.", "empty": "Chưa đủ dữ liệu — hãy quay lại sau khi có thêm độc giả.", "devices": "Thiết bị", "features": "Đọc · Chơi · Học", "countryNames": {"US": "Hoa Kỳ", "VN": "Việt Nam", "FR": "Pháp"}, "deviceNames": {"desktop": "Máy tính", "mobile": "Điện thoại", "tablet": "Máy tính bảng", "unknown": "Chưa rõ"}, "featureNames": {"play": "Chơi", "read": "Đọc", "learn": "Học", "discover": "Khám phá", "site": "Trang web"}, "note": "Số liệu là lượt truy cập và thao tác được ghi nhận, không phải số người duy nhất. Phân tích chi tiết cho chủ site nằm ở trang quản trị được bảo vệ riêng."}</script>
 <script>
 (function(){
   var box=document.getElementById('ceStats'); if(!box) return;
@@ -120,7 +120,7 @@
       c.beginPath(); c.moveTo(padL,y); c.lineTo(W-padR,y); c.stroke();
       c.textAlign='right'; c.fillText(fmt(Math.round(max*gy/4)),padL-4,y+3);
     }
-    var bw=Math.max(6, iw/Math.max(1,points.length)*0.62), gap=iw/Math.max(1,points.length);
+    var gap=iw/Math.max(1,points.length); var bw=Math.min(46, Math.max(6, gap*0.62));
     c.textAlign='center';
     points.forEach(function(p,i){
       var x=padL+gap*i+(gap-bw)/2, bh=(p.count/max)*ih, y=padT+ih-bh;
@@ -164,17 +164,20 @@
         +card(S.daily,'<canvas id="ceDaily" style="width:100%;display:block"></canvas>')
         +card(S.monthly,'<canvas id="ceMonthly" style="width:100%;display:block"></canvas>')
         +card(S.langs,'<canvas id="ceLangs" style="width:100%;display:block"></canvas>')
-        +card(S.countries,hbars(d.countries_30d,function(it){return it.code;}))
-        +card(S.devices||'Devices',hbars(d.devices_30d,function(it){return it.code;}))
-        +card(S.features||'Features',hbars(d.features_30d,function(it){return it.code;}))
-        +card(S.topContent,hbars(d.top_content_30d,function(it){return it.id;}))
-        +card(S.topGames,hbars(d.top_games_30d,function(it){return it.id;}))
+        +card(S.countries,hbars(d.countries_30d,function(it){return (S.countryNames&&S.countryNames[it.code])||it.code;}))
+        +card(S.devices||'Devices',hbars(d.devices_30d,function(it){return (S.deviceNames&&S.deviceNames[it.code])||it.code;}))
+        +card(S.features||'Features',hbars(d.features_30d,function(it){return (S.featureNames&&S.featureNames[it.code])||it.code;}))
+        +card(S.topContent,hbars(d.top_content_30d,function(it){return (S.contentNames&&S.contentNames[it.id])||it.id;}))
+        +card(S.topGames,hbars(d.top_games_30d,function(it){return (S.contentNames&&S.contentNames[it.id])||it.id;}))
         +'</div>';
       if(!pv.all_time && !(d.events_30d)) h+='<p>'+esc(S.empty)+'</p>';
       h+='<p class="j-note">'+esc(S.note)+'</p>';
       box.innerHTML=h;
-      var daily=d.daily_page_views_30d||d.daily_page_views_14d||[];
-      var dc=document.getElementById('ceDaily'); if(dc&&daily.length) areaChart(dc,daily,function(p){return p.date.slice(5);});
+      var dailyRaw=d.daily_page_views_30d||d.daily_page_views_14d||[];
+      var byDate={}; dailyRaw.forEach(function(p){ byDate[p.date]=p.count; });
+      var daily=[]; var nowD=new Date();
+      for(var di=29; di>=0; di--){ var dt=new Date(nowD.getTime()-di*86400000); var ds=dt.toISOString().slice(0,10); daily.push({date:ds,count:byDate[ds]||0}); }
+      var dc=document.getElementById('ceDaily'); if(dc) areaChart(dc,daily,function(p){return p.date.slice(5);});
       var mc=document.getElementById('ceMonthly'); if(mc&&(d.monthly_page_views_12m||[]).length) barChart(mc,d.monthly_page_views_12m,function(p){return p.month.slice(5)+'/'+p.month.slice(2,4);},'#7C5CFC');
       var lc=document.getElementById('ceLangs'); if(lc) donut(lc,d.languages_30d||[],function(x){return x.code.toUpperCase();});
     })
