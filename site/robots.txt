@@ -3,25 +3,37 @@
 User-agent: *
 Allow: /
 Disallow: /en/dashboard/
+Disallow: /vi/dashboard/
+Disallow: /fr/dashboard/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /en/dashboard/
+Disallow: /vi/dashboard/
+Disallow: /fr/dashboard/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /en/dashboard/
+Disallow: /vi/dashboard/
+Disallow: /fr/dashboard/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /en/dashboard/
+Disallow: /vi/dashboard/
+Disallow: /fr/dashboard/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /en/dashboard/
+Disallow: /vi/dashboard/
+Disallow: /fr/dashboard/
 
 User-agent: CCBot
 Allow: /
 Disallow: /en/dashboard/
+Disallow: /vi/dashboard/
+Disallow: /fr/dashboard/
 
 Sitemap: https://carboevera.com/sitemap.xml
