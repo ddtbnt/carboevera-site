@@ -22,14 +22,14 @@
         fireBtn: "FEU",
         combo: "Combo",
         lives: "Vies",
-        tapHint: "Touche pour tirer — maintiens Espace pour tirer en continu !",
-        shieldText: "Bouclier brisé !"
+        tapHint: "Touche pour tirer — maintiens Espace pour tirer en continu !",
+        shieldText: "Bouclier brisé !"
       }
     },
     rules: {
       en: "<p>Helios and Oxy guard Earth orbit. Blast the falling asteroids and the zigzag saucers before they reach Earth!</p><p><b>Controls:</b> Move with the <b>◀ ▶</b> arrow keys, drag on the canvas, or use the touch buttons. Hold <b>Space</b> or the <b>FIRE</b> button to keep firing — tapping the canvas also fires.</p><p>Big asteroids split into two fragments. Saucers with a glowing ring have a shield and need <b>2 hits</b>. Hits in a row without a missed shot raise your combo up to <b>x5</b>. You have <b>3 lives</b>: an asteroid or saucer that reaches Earth or hits your turret costs one life.</p><p><b>Stars:</b> score 200 for 1 star, 800 for 2 stars, and 2000 for 3 stars.</p>",
       vi: "<p>Helios và Oxy bảo vệ quỹ đạo Trái Đất. Hãy bắn các thiên thạch rơi và đĩa bay zic-zac trước khi chúng chạm tới Trái Đất!</p><p><b>Điều khiển:</b> Di chuyển bằng phím mũi tên <b>◀ ▶</b>, kéo trên màn hình, hoặc dùng các nút cảm ứng. Giữ phím <b>Space</b> hoặc nút <b>BẮN</b> để bắn liên tục — chạm vào màn hình cũng bắn được.</p><p>Thiên thạch lớn vỡ thành hai mảnh. Đĩa bay có vòng sáng mang khiên chắn và cần <b>2 phát bắn</b>. Bắn trúng liên tiếp mà không hụt phát nào sẽ tăng chuỗi điểm tới <b>x5</b>. Bạn có <b>3 mạng</b>: thiên thạch hay đĩa bay chạm Trái Đất hoặc trúng tháp pháo sẽ mất một mạng.</p><p><b>Sao:</b> đạt 200 điểm được 1 sao, 800 điểm được 2 sao, và 2000 điểm được 3 sao.</p>",
-      fr: "<p>Helios et Oxy gardent l’orbite de la Terre. Détruis les astéroïdes qui tombent et les soucoupes en zigzag avant qu’ils n’atteignent la Terre !</p><p><b>Commandes :</b> déplace-toi avec les flèches <b>◀ ▶</b>, fais glisser ton doigt sur l’écran ou utilise les boutons tactiles. Maintiens <b>Espace</b> ou le bouton <b>FEU</b> pour tirer en continu — toucher l’écran fait aussi feu.</p><p>Les gros astéroïdes se brisent en deux fragments. Les soucoupes entourées d’un anneau lumineux ont un bouclier et demandent <b>2 tirs</b>. Enchaîner les tirs au but sans rater augmente ton combo jusqu’à <b>x5</b>. Tu as <b>3 vies</b> : un astéroïde ou une soucoupe qui atteint la Terre ou touche ta tourelle te coûte une vie.</p><p><b>Étoiles :</b> 200 points pour 1 étoile, 800 points pour 2 étoiles et 2 000 points pour 3 étoiles.</p>"
+      fr: "<p>Helios et Oxy gardent l’orbite de la Terre. Détruis les astéroïdes qui tombent et les soucoupes volantes en zigzag avant qu’ils n’atteignent la Terre !</p><p><b>Commandes :</b> déplace-toi avec les flèches <b>◀ ▶</b>, fais glisser ton doigt sur l’écran ou utilise les boutons tactiles. Maintiens <b>Espace</b> ou le bouton <b>FEU</b> pour tirer en continu — toucher l’écran permet aussi de tirer.</p><p>Les gros astéroïdes se brisent en deux fragments. Les soucoupes entourées d’un anneau lumineux ont un bouclier et demandent <b>2 tirs</b>. Enchaîner les tirs sans rater fait grimper ton multiplicateur jusqu’à <b>x5</b>. Tu as <b>3 vies</b> : un astéroïde ou une soucoupe qui atteint la Terre ou touche ta tourelle te coûte une vie.</p><p><b>Étoiles :</b> 200 points pour 1 étoile, 800 points pour 2 étoiles et 2 000 points pour 3 étoiles.</p>"
     },
     create: function (ctx) {
       var g = ctx.g, W = ctx.W, H = ctx.H;

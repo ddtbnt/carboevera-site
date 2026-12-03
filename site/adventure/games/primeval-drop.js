@@ -22,14 +22,14 @@
         depth: "Profondeur",
         water: "Eau restante",
         evap: "Évaporation",
-        splash: "Plouf ! Tu as atteint l’océan !",
-        hotText: "Chaud !"
+        splash: "Plouf ! Tu as atteint l’océan !",
+        hotText: "Chaud !"
       }
     },
     rules: {
       en: "<p>Hydra sends a brave droplet down to the first ocean of young Earth. Guide it past hot rock and steam — do not let it evaporate!</p><p><b>Controls:</b> Steer with <b>◀ ▶</b>, drag on the canvas, or use the touch buttons. Press <b>▲</b> to fall slowly and <b>▼</b> to fall faster.</p><p>Hot rock ledges bounce you and heat you up. Steam jets push you upward but add heat too. Watch the <b>evaporation meter</b>: in open air the droplet cools down, but at 100 it evaporates! Reach the ocean at the bottom with as much water left as you can, and as quickly as you can.</p><p><b>Stars:</b> reaching the ocean earns 1 star, 600 points earns 2 stars, and 900 points earns 3 stars.</p>",
       vi: "<p>Hydra gửi một giọt nước dũng cảm xuống đại dương đầu tiên của Trái Đất trẻ. Hãy dẫn giọt nước qua đá nóng và hơi bốc — đừng để nó bốc hơi!</p><p><b>Điều khiển:</b> Lái bằng phím <b>◀ ▶</b>, kéo trên màn hình, hoặc dùng các nút cảm ứng. Nhấn <b>▲</b> để rơi chậm và <b>▼</b> để rơi nhanh hơn.</p><p>Gờ đá nóng sẽ hất bạn ra và làm bạn nóng lên. Luồng hơi bốc đẩy bạn lên nhưng cũng thêm nhiệt. Hãy canh <b>thước bốc hơi</b>: ở vùng không khí thoáng, giọt nước sẽ nguội dần, nhưng khi thước đầy 100, giọt nước sẽ bốc hơi! Hãy tới đại dương ở đáy với càng nhiều nước còn lại càng tốt, và càng nhanh càng tốt.</p><p><b>Sao:</b> tới được đại dương được 1 sao, đạt 600 điểm được 2 sao, và 900 điểm được 3 sao.</p>",
-      fr: "<p>Hydra envoie une gouttelette courageuse vers le premier océan de la jeune Terre. Guide-la entre les rochers chauds et la vapeur — ne la laisse pas s’évaporer !</p><p><b>Commandes :</b> dirige-la avec <b>◀ ▶</b>, fais glisser ton doigt sur l’écran ou utilise les boutons tactiles. Appuie sur <b>▲</b> pour tomber lentement et sur <b>▼</b> pour tomber plus vite.</p><p>Les corniches de roche chaude te font rebondir et te réchauffent. Les jets de vapeur te poussent vers le haut, mais ils ajoutent aussi de la chaleur. Surveille la <b>jauge d’évaporation</b> : à l’air libre, la gouttelette refroidit, mais à 100, elle s’évapore ! Atteins l’océan en bas avec le plus d’eau possible, et le plus vite possible.</p><p><b>Étoiles :</b> atteindre l’océan donne 1 étoile, 600 points donnent 2 étoiles et 900 points donnent 3 étoiles.</p>"
+      fr: "<p>Hydra envoie une gouttelette courageuse vers le premier océan de la jeune Terre. Guide-la entre les rochers chauds et la vapeur — ne la laisse pas s’évaporer !</p><p><b>Commandes :</b> dirige-la avec <b>◀ ▶</b>, fais glisser ton doigt sur l’écran ou utilise les boutons tactiles. Appuie sur <b>▲</b> pour tomber lentement et sur <b>▼</b> pour tomber plus vite.</p><p>Les rebords de roche chaude te font rebondir et te réchauffent. Les jets de vapeur te poussent vers le haut, mais ils ajoutent aussi de la chaleur. Surveille la <b>jauge d’évaporation</b> : à l’air libre, la gouttelette refroidit, mais à 100, elle s’évapore ! Atteins l’océan tout en bas en gardant le plus d’eau possible, et le plus vite possible.</p><p><b>Étoiles :</b> atteindre l’océan donne 1 étoile, 600 points donnent 2 étoiles et 900 points donnent 3 étoiles.</p>"
     },
     create: function (ctx) {
       var g = ctx.g, W = ctx.W, H = ctx.H;

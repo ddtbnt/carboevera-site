@@ -154,7 +154,7 @@ function boot(){
    var pool=bank.filter(function(e){return got.indexOf(e[0])<0;}); if(!pool.length)pool=bank;
    var e=pool[Math.floor(Math.random()*pool.length)];
    var isNew=got.indexOf(e[0])<0; if(isNew){got.push(e[0]);lsSet(LS_ELEMENTS,got);}
-   return '<div class="ce-science"><h3>⚛️ '+e[0]+" · "+e[1]+" ("+e[2]+")</h3><p>"+e[3]+"</p><p><b>"+(lang==="vi"?"Câu hỏi kỳ diệu:":lang==="fr"?"Question merveilleuse :":"Wonder Question:")+"</b> "+e[4]+"</p><p><small>"+t("collection")+": "+got.length+" / "+bank.length+"</small></p></div>";
+   return '<div class="ce-science"><h3>⚛️ '+e[0]+" · "+e[1]+" ("+e[2]+")</h3><p>"+e[3]+"</p><p><b>"+(lang==="vi"?"Câu hỏi kỳ diệu:":lang==="fr"?"Le grand pourquoi :":"Wonder Question:")+"</b> "+e[4]+"</p><p><small>"+t("collection")+": "+got.length+" / "+bank.length+"</small></p></div>";
  }
 
  function drawScoreCard(sc,st){
@@ -163,7 +163,7 @@ function boot(){
    x.fillStyle=grad;x.fillRect(0,0,1200,630);
    x.fillStyle="#FFE9B0";for(var i=0;i<120;i++){x.globalAlpha=.25+.75*Math.abs(Math.sin(i*2.3));x.beginPath();x.arc((i*173)%1200,(i*97)%630,2,0,6.29);x.fill();}x.globalAlpha=1;
    x.fillStyle="#FFD98A";x.font="700 44px Georgia,serif";x.fillText("CarboEvera",60,80);
-   x.fillStyle="#D9DEFF";x.font="400 26px Georgia,serif";x.fillText(lang==="fr"?"L'Enfant des étoiles · Jouer et Découvrir":"The Child of Stars · Play & Discover",60,120);
+   x.fillStyle="#D9DEFF";x.font="400 26px Georgia,serif";x.fillText(lang==="fr"?"L’Enfant des étoiles · Jouer et découvrir":"The Child of Stars · Play & Discover",60,120);
    x.fillStyle="#FFFFFF";x.font="700 64px Georgia,serif";x.fillText(meta.title[lang],60,230);
    x.fillStyle="#FFD98A";x.font="700 120px Georgia,serif";x.fillText(String(sc),60,370);
    x.font="400 34px Georgia,serif";x.fillStyle="#D9DEFF";x.fillText(t("yourScore")+" · "+rankName(st),60,430);

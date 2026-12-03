@@ -72,27 +72,27 @@ window.CE_GAME = {
       cycle: "Cycle", oxygen: "Oxygène", carbon: "Dioxyde de carbone", temperature: "Température",
       safe: "Zone sûre", okWord: "✓ en équilibre", warnWord: "⚠ en déséquilibre",
       leverPhoto: "Photosynthèse", leverVolcano: "Volcans", leverOcean: "Océan", leverLife: "Vie",
-      delayPhoto: "agit au cycle suivant : +O₂, −CO₂", delayVolcano: "agit au cycle suivant : +CO₂, plus chaud",
-      delayOcean: "agit dans 2 cycles : −CO₂, plus frais", delayLife: "agit tout de suite : −O₂, +CO₂ · renforce les plantes",
+      delayPhoto: "agit au cycle suivant : +O₂, −CO₂", delayVolcano: "agit au cycle suivant : +CO₂, plus chaud",
+      delayOcean: "agit dans 2 cycles : −CO₂, plus frais", delayLife: "agit tout de suite : −O₂, +CO₂ · renforce les plantes",
       nextCycle: "▶ Cycle suivant",
-      startHint: "Règle les quatre leviers, puis appuie sur Cycle suivant. Garde les trois jauges dans le vert !",
-      allSafe: "🌍 Équilibre parfait ! +100 de stabilité",
-      warnPrefix: "⚠ En déséquilibre :",
+      startHint: "Règle les quatre leviers, puis appuie sur Cycle suivant. Garde les trois jauges dans le vert !",
+      allSafe: "🌍 Équilibre parfait ! +100 de stabilité",
+      warnPrefix: "⚠ En déséquilibre :",
       comingNext: "Effets à venir", nextCycleFx: "cycle suivant", in2Cycles: "dans 2 cycles", nothingPending: "rien pour l’instant",
-      winMsg: "🌍 Un monde vivant et équilibré après 20 cycles !",
-      extremeMsg: "💔 La biosphère s’est effondrée — une jauge est allée trop loin !",
+      winMsg: "🌍 Un monde vivant et équilibré après 20 cycles !",
+      extremeMsg: "💔 La biosphère s’est effondrée — une jauge est allée trop loin !",
       unbalancedMsg: "🌫️ Le monde a survécu, mais en déséquilibre à la fin.",
       evDust: "La poussière d’astéroïde refroidit la planète", evFlare: "Une éruption solaire réchauffe le ciel",
       evRain: "Des pluies douces lavent l’air", evBloom: "Le plancton de l’océan fleurit",
-      evVolc: "Un volcan tranquille souffle un peu", evIce: "La glace brillante reflète la lumière du soleil",
-      leverHint: "Utilise − et + (ou ← → pour choisir un levier, ↑ ↓ pour régler, Espace pour le cycle suivant). Attention : les effets arrivent avec du retard !",
+      evVolc: "Un volcan paisible dégage un peu de gaz", evIce: "La glace étincelante renvoie la lumière du Soleil",
+      leverHint: "Utilise − et + (ou ← → pour choisir un levier, ↑ ↓ pour régler, Espace pour le cycle suivant). Attention : les effets arrivent avec du retard !",
       ariaDecrease: "Diminuer", ariaIncrease: "Augmenter"
     }
   },
   rules: {
     en: "<p>You are the guardian of a young planet. For <b>20 cycles</b>, keep <b>oxygen</b>, <b>carbon dioxide</b>, and <b>temperature</b> inside their green safe zones.</p><p>Each cycle set four levers — 🌿 Photosynthesis, 🌋 Volcanoes, 🌊 Ocean, 🐾 Life — then press <b>Next cycle</b>. Effects arrive with <b>delays</b>: plants and volcanoes act next cycle, the ocean in 2 cycles, life right away (and it boosts plants).</p><p>A cycle with all gauges safe earns <b>+100</b>; each unsafe gauge costs <b>−40</b>. If any gauge goes extreme, the biosphere collapses. Gentle surprise events may visit every few cycles — and the young world slowly warms while CO₂ creeps up, so doing nothing won't work for long. Think ahead!</p>",
     vi: "<p>Bạn là người gìn giữ của một hành tinh trẻ. Trong <b>20 chu kỳ</b>, hãy giữ <b>oxi</b>, <b>cacbon điôxit</b> và <b>nhiệt độ</b> trong vùng xanh an toàn.</p><p>Mỗi chu kỳ, chỉnh bốn cần — 🌿 Quang hợp, 🌋 Núi lửa, 🌊 Đại dương, 🐾 Sự sống — rồi nhấn <b>Chu kỳ tiếp</b>. Tác động <b>không đến ngay</b>: cây và núi lửa tác động chu kỳ sau, đại dương sau 2 chu kỳ, sự sống tác động ngay (và giúp cây mạnh hơn).</p><p>Chu kỳ mà mọi thước đo an toàn được <b>+100</b>; mỗi thước đo mất an toàn trừ <b>−40</b>. Nếu một thước đo vượt ngưỡng cực đoan, sinh quyển sẽ sụp đổ. Thỉnh thoảng sẽ có sự kiện bất ngờ nhẹ nhàng — và thế giới trẻ ấm dần trong khi CO₂ cứ tăng, nên đứng yên sẽ không ổn lâu đâu. Hãy nghĩ trước!</p>",
-    fr: "<p>Tu veilles sur une jeune planète. Pendant <b>20 cycles</b>, garde l’<b>oxygène</b>, le <b>dioxyde de carbone</b> et la <b>température</b> dans leurs zones vertes sûres.</p><p>À chaque cycle, règle quatre leviers — 🌿 Photosynthèse, 🌋 Volcans, 🌊 Océan, 🐾 Vie — puis appuie sur <b>Cycle suivant</b>. Les effets arrivent avec des <b>retards</b> : les plantes et les volcans agissent au cycle suivant, l’océan dans 2 cycles, la vie tout de suite (et elle renforce les plantes).</p><p>Un cycle où toutes les jauges sont sûres rapporte <b>+100</b> ; chaque jauge en danger coûte <b>−40</b>. Si une jauge va trop loin, la biosphère s’effondre. De doux événements surprises peuvent passer tous les quelques cycles — et le jeune monde se réchauffe lentement pendant que le CO₂ augmente peu à peu, alors ne rien faire ne marchera pas longtemps. Pense à l’avance !</p>"
+    fr: "<p>Tu veilles sur une jeune planète. Pendant <b>20 cycles</b>, garde l’<b>oxygène</b>, le <b>dioxyde de carbone</b> et la <b>température</b> dans leurs zones vertes sûres.</p><p>À chaque cycle, règle quatre leviers — 🌿 Photosynthèse, 🌋 Volcans, 🌊 Océan, 🐾 Vie — puis appuie sur <b>Cycle suivant</b>. Les effets arrivent avec des <b>retards</b> : les plantes et les volcans agissent au cycle suivant, l’océan dans 2 cycles, la vie tout de suite (et elle renforce les plantes).</p><p>Un cycle où toutes les jauges sont sûres rapporte <b>+100</b> ; chaque jauge en danger coûte <b>−40</b>. Si une jauge va trop loin, la biosphère s’effondre. De petites surprises peuvent survenir tous les quelques cycles — et le jeune monde se réchauffe lentement pendant que le CO₂ augmente peu à peu, alors rester sans rien faire ne marchera pas longtemps. Réfléchis à l’avance !</p>"
   },
   create: function (ctx) {
     var g = ctx.g, W = ctx.W, H = ctx.H;

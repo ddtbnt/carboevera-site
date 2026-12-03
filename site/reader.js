@@ -59,11 +59,11 @@
       var cur=k==='scale'?(r.fontScale===1?'auto':'set'):r[k];
       b.setAttribute('aria-pressed',String(String(cur)===v));
     });
-    var sv=document.getElementById('scaleVal'); if(sv)sv.textContent=Math.round(r.fontScale*100)+'%';
+    var sv=document.getElementById('scaleVal'); if(sv)sv.textContent=Math.round(r.fontScale*100)+(document.documentElement.lang==='fr'?'\u202f%':'%');
   }
   function save(){lsSet('carboevera.preferences.v2',JSON.stringify(prefs))}
   function setTheme(t){if(THEMES.indexOf(t)<0)return;prefs.theme=t;save();applyTheme();announce(t)}
-  function announce(t){var el=document.getElementById('themeLive');if(el)el.textContent=t}
+  function announce(t){var el=document.getElementById('themeLive');if(!el)return;var b=document.querySelector('[data-theme-opt="'+t+'"]');el.textContent=b?b.textContent.replace('✓','').trim():t}
   mq.addEventListener&&mq.addEventListener('change',function(){if(prefs.theme==='system')applyTheme()});
   addEventListener('storage',function(e){if(e.key==='carboevera.preferences.v2'&&e.newValue){try{prefs=validate(JSON.parse(e.newValue));applyTheme();applyReader();if(window.CE_applyMode)window.CE_applyMode(prefs.reader.mode)}catch(err){}}});
   document.addEventListener('click',function(ev){

@@ -42,17 +42,17 @@ window.CE_GAME = {
     fr: {
       elH: "Hydrogène", elHe: "Hélium", elC: "Carbone", elO: "Oxygène",
       elNe: "Néon", elSi: "Silicium", elS: "Soufre", elFe: "Fer",
-      modeEndless: "Sans limite", modeLimit: "Limite de 60 coups", modeHard: "Défi : case de feu",
-      modeWord: "Mode", moves: "Coups", movesLeft: "coups restants", highest: "Plus haut",
-      swipeHint: "Fais glisser avec les flèches, WASD, un balayage du doigt ou les boutons tactiles. Deux éléments identiques fusionnent pour former le suivant !",
-      heatNote: "La case de feu 🔥 bloque le plateau : les tuiles ne peuvent ni y entrer ni fusionner à travers elle.",
-      goalFe: "Objectif : fusionne jusqu’au Fer (Fe) !"
+      modeEndless: "Sans limite", modeLimit: "Limite de 60 coups", modeHard: "Défi : case de feu",
+      modeWord: "Mode", moves: "Coups", movesLeft: "coups restants", highest: "Meilleur élément",
+      swipeHint: "Fais glisser avec les flèches du clavier, un balayage du doigt ou les boutons tactiles. Deux éléments identiques fusionnent pour former le suivant !",
+      heatNote: "La case de feu 🔥 bloque le plateau : les tuiles ne peuvent ni y entrer ni fusionner à travers elle.",
+      goalFe: "Objectif : fusionne jusqu’au Fer (Fe) !"
     }
   },
   rules: {
     en: "<p>Slide all tiles with the <b>arrow keys / WASD</b>, a <b>swipe</b>, or the touch buttons. When two equal elements touch, they <b>fuse</b> into the next element: H → He → C → O → Ne → Si → S → Fe.</p><p>Each fusion earns points. After every move a new Hydrogen (sometimes Helium) appears. Create <b>Iron (Fe)</b> to win — but if the board fills up with no fusion left, the star cools down.</p><p>Modes: <b>Endless</b>, <b>Move limit 60</b>, or <b>Challenge</b> with a heat tile 🔥 that blocks one cell.</p>",
     vi: "<p>Trượt mọi ô bằng <b>phím mũi tên / WASD</b>, <b>vuốt màn hình</b> hoặc nút chạm. Khi hai nguyên tố giống nhau chạm nhau, chúng <b>hợp nhất</b> thành nguyên tố tiếp theo: H → He → C → O → Ne → Si → S → Fe.</p><p>Mỗi lần hợp nhất được cộng điểm. Sau mỗi lượt, một Hiđrô mới (đôi khi là Heli) xuất hiện. Tạo ra <b>Sắt (Fe)</b> để thắng — nhưng nếu bảng đầy và không còn nước hợp nhất, ngôi sao sẽ nguội dần.</p><p>Chế độ: <b>Không giới hạn</b>, <b>Giới hạn 60 lượt</b>, hoặc <b>Thử thách</b> với ô lửa 🔥 chặn một ô.</p>",
-    fr: "<p>Fais glisser toutes les tuiles avec les <b>flèches / WASD</b>, un <b>balayage du doigt</b> ou les boutons tactiles. Quand deux éléments identiques se touchent, ils <b>fusionnent</b> pour former l’élément suivant : H → He → C → O → Ne → Si → S → Fe.</p><p>Chaque fusion rapporte des points. Après chaque coup, un nouvel Hydrogène (parfois un Hélium) apparaît. Crée le <b>Fer (Fe)</b> pour gagner — mais si le plateau se remplit sans fusion possible, l’étoile refroidit.</p><p>Modes : <b>Sans limite</b>, <b>Limite de 60 coups</b>, ou <b>Défi</b> avec une case de feu 🔥 qui bloque une case.</p>"
+    fr: "<p>Fais glisser les tuiles avec les <b>flèches du clavier</b>, un <b>balayage du doigt</b> ou les boutons tactiles. Quand deux éléments identiques se touchent, ils <b>fusionnent</b> pour former l’élément suivant : H → He → C → O → Ne → Si → S → Fe.</p><p>Chaque fusion rapporte des points. Après chaque coup, un nouvel Hydrogène (parfois un Hélium) apparaît. Crée le <b>Fer (Fe)</b> pour gagner — mais si le plateau se remplit sans fusion possible, l’étoile refroidit.</p><p>Modes : <b>Sans limite</b>, <b>Limite de 60 coups</b>, ou <b>Défi</b> avec une case de feu 🔥 qui bloque une case.</p>"
   },
   create: function (ctx) {
     var g = ctx.g, W = ctx.W, H = ctx.H;

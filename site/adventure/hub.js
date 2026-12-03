@@ -200,7 +200,7 @@ function showElement(i){
  var era=(window.CE_ERAS||[])[map.vol-1];
  var links=map.games.map(function(id){var g=gameById(id);return g?'<a class="btn btn-ink" href="'+gameHref(g)+'">▶ '+esc(g.title[lang])+"</a>":"";}).join(" ");
  d.innerHTML="<h3 style=\"font-family:var(--font-display);margin-top:0\">"+e[0]+" — "+esc(e[1])+" ("+esc(e[2])+")</h3><p>"+esc(e[3])+"</p>"+
-  "<p><b>"+(lang==="vi"?"Câu hỏi kỳ diệu:":lang==="fr"?"Question merveilleuse :":"Wonder Question:")+"</b> "+esc(e[4])+"</p>"+
+  "<p><b>"+(lang==="vi"?"Câu hỏi kỳ diệu:":lang==="fr"?"Le grand pourquoi :":"Wonder Question:")+"</b> "+esc(e[4])+"</p>"+
   (era?"<p><b>"+t("eraOf")+":</b> "+t("volume")+" "+map.vol+" — "+esc(era.name[lang])+"</p>":"")+
   (links?"<p><b>"+t("linkedGames")+':</b></p><p style="display:flex;gap:8px;flex-wrap:wrap">'+links+"</p>":"");
  d.scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -211,18 +211,18 @@ window.renderElements();
 (function(){
  var grid=document.getElementById("charGrid"); if(!grid)return;
  var CHARS=[
- ["carbo-stardust","✨",{en:"Carbo · Stardust",vi:"Carbo · Bụi Sao",fr:"Carbo · Poussière d'étoiles"},{en:"Before Earth — curious and bright",vi:"Trước Trái Đất — tò mò và rạng rỡ",fr:"Avant la Terre — curieux et lumineux"}],
+ ["carbo-stardust","✨",{en:"Carbo · Stardust",vi:"Carbo · Bụi Sao",fr:"Carbo · Poussière d’étoiles"},{en:"Before Earth — curious and bright",vi:"Trước Trái Đất — tò mò và rạng rỡ",fr:"Avant la Terre — curieux et lumineux"}],
  ["carbo-ember","🔥",{en:"Carbo · Ember",vi:"Carbo · Than Hồng",fr:"Carbo · Braise"},{en:"Hadean — brave in the fire",vi:"Hadean — dũng cảm trong lửa",fr:"Hadéen — courageux dans le feu"}],
  ["carbo-ocean","🌊",{en:"Carbo · Ocean",vi:"Carbo · Đại Dương",fr:"Carbo · Océan"},{en:"Archean — gentle explorer of seas",vi:"Archean — nhà thám hiểm biển dịu dàng",fr:"Archéen — doux explorateur des mers"}],
- ["carbo-bloom","🌿",{en:"Carbo · Bloom",vi:"Carbo · Mầm Xanh",fr:"Carbo · Bourgeon"},{en:"Proterozoic — keeper of first green",vi:"Proterozoic — người giữ màu xanh đầu tiên",fr:"Protérozoïque — gardien du premier vert"}],
+ ["carbo-bloom","🌿",{en:"Carbo · Bloom",vi:"Carbo · Mầm Xanh",fr:"Carbo · Bourgeon"},{en:"Proterozoic — keeper of first green",vi:"Proterozoic — người giữ màu xanh đầu tiên",fr:"Protérozoïque — gardien de la première verdure"}],
  ["carbo-shell","🐚",{en:"Carbo · Shell",vi:"Carbo · Vỏ Ốc",fr:"Carbo · Coquille"},{en:"Paleozoic — armored and kind",vi:"Paleozoic — có giáp và hiền lành",fr:"Paléozoïque — blindé et bienveillant"}],
  ["carbo-giant","🦕",{en:"Carbo · Giant",vi:"Carbo · Khổng Lồ",fr:"Carbo · Géant"},{en:"Mesozoic — mighty friend of giants",vi:"Mesozoic — bạn hùng mạnh của khổng lồ",fr:"Mésozoïque — puissant ami des géants"}],
- ["carbo-frost","❄️",{en:"Carbo · Frost",vi:"Carbo · Băng Giá",fr:"Carbo · Givre"},{en:"Quaternary — resilient in the ice",vi:"Quaternary — bền bỉ trong băng",fr:"Quaternaire — résilient dans la glace"}],
- ["carbo-starlight","🌟",{en:"Carbo · Starlight",vi:"Carbo · Ánh Sao",fr:"Carbo · Lumière d'étoile"},{en:"Humanity & Beyond — the Child of Stars",vi:"Nhân loại & Xa hơn — Đứa trẻ của những vì sao",fr:"L'humanité et au-delà — l'Enfant des étoiles"}],
+ ["carbo-frost","❄️",{en:"Carbo · Frost",vi:"Carbo · Băng Giá",fr:"Carbo · Givre"},{en:"Quaternary — resilient in the ice",vi:"Quaternary — bền bỉ trong băng",fr:"Quaternaire — courageux dans la glace"}],
+ ["carbo-starlight","🌟",{en:"Carbo · Starlight",vi:"Carbo · Ánh Sao",fr:"Carbo · Lumière d’étoile"},{en:"Humanity & Beyond — the Child of Stars",vi:"Nhân loại & Xa hơn — Đứa trẻ của những vì sao",fr:"L’humanité et au-delà — l’Enfant des étoiles"}],
  ["hydra","💧",{en:"Hydra",vi:"Hydra",fr:"Hydra"},{en:"Mother of Carbo — water and care",vi:"Mẹ của Carbo — nước và yêu thương",fr:"Mère de Carbo — eau et tendresse"}],
  ["oxy","🫧",{en:"Oxy",vi:"Oxy",fr:"Oxy"},{en:"Independent friend — breath of life",vi:"Người bạn độc lập — hơi thở của sự sống",fr:"Amie indépendante — souffle de la vie"}],
- ["nitro","⚡",{en:"Nitro",vi:"Nitro",fr:"Nitro"},{en:"Rival and ally — swift and bold",vi:"Đối thủ và đồng minh — nhanh nhẹn và táo bạo",fr:"Rival et allié — vif et audacieux"}],
- ["helios","☀️",{en:"Helios",vi:"Helios",fr:"Helios"},{en:"Father symbol — light of the young Sun",vi:"Biểu tượng người cha — ánh sáng của Mặt Trời trẻ",fr:"Symbole du père — lumière du jeune Soleil"}]];
+ ["nitro","⚡",{en:"Nitro",vi:"Nitro",fr:"Nitro"},{en:"Rival and ally — swift and bold",vi:"Đối thủ và đồng minh — nhanh nhẹn và táo bạo",fr:"Rival et allié — vif comme l’éclair"}],
+ ["helios","☀️",{en:"Helios",vi:"Helios",fr:"Helios"},{en:"Father symbol — light of the young Sun",vi:"Biểu tượng người cha — ánh sáng của Mặt Trời trẻ",fr:"Figure paternelle — lumière du jeune Soleil"}]];
  var saved="carbo-starlight"; try{saved=localStorage.getItem("ce-character")||saved;}catch(e){}
  var art="cartoon"; try{art=localStorage.getItem("ce-art")||"cartoon";}catch(e){}
  var isDesktop=window.matchMedia("(min-width:1024px) and (pointer:fine)").matches;
@@ -230,7 +230,7 @@ window.renderElements();
  if(hint)hint.textContent=lang==="vi"
    ?(isDesktop?"Trên máy tính, tranh màu trông rực rỡ nhất — hãy thử!":"Phong cách hoạt hình nhẹ và vui trên thiết bị này.")
    :lang==="fr"
-   ?(isDesktop?"Sur ordinateur, les portraits en couleur sont les plus éclatants — essaie-les !":"Le style dessin animé est léger et joyeux sur cet appareil.")
+   ?(isDesktop?"Sur ordinateur, les portraits en couleur sont les plus éclatants : essaie-les !":"Sur cet appareil, le style dessin animé reste léger et joyeux.")
    :(isDesktop?"On desktop, color portraits look richest — try them!":"Cartoon style is light and playful on this device.");
  function renderChars(){
    var set=(art==="color"&&window.CE_COLOR)?window.CE_COLOR:window.CE_CHARS;

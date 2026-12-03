@@ -19,14 +19,14 @@
       fr: {
         flapBtn: "Coup d’aile",
         gates: "Portes",
-        tapHint: "Touche l’écran ou appuie sur Espace pour battre des ailes !",
+        tapHint: "Touche l’écran ou appuie sur Espace pour donner un coup d’aile !",
         atomText: "Atome +2"
       }
     },
     rules: {
       en: "<p>Carbo is a tiny grain of stardust flying through a young solar system. Guide the grain through the meteor gates!</p><p><b>How to play:</b> Tap the canvas, press <b>Space</b>, or use the <b>Flap</b> button to flap upward. Gravity pulls you down between flaps.</p><p>Each gate you pass scores <b>+1</b>. Atoms ⚛️ score <b>+2</b> but make you fly a little faster. The gates slowly get narrower and faster. Do not touch a meteor or the bottom of the screen!</p><p><b>Stars:</b> score 5 for 1 star, 15 for 2 stars, and 30 for 3 stars.</p>",
       vi: "<p>Carbo là một hạt bụi sao nhỏ bé bay qua hệ Mặt Trời trẻ. Hãy dẫn hạt bụi vượt qua các cổng thiên thạch!</p><p><b>Cách chơi:</b> Chạm vào màn hình, nhấn phím <b>Space</b>, hoặc dùng nút <b>Vỗ cánh</b> để vỗ cánh bay lên. Trọng lực sẽ kéo bạn xuống giữa các lần vỗ cánh.</p><p>Mỗi cổng vượt qua được <b>+1</b> điểm. Nguyên tử ⚛️ được <b>+2</b> điểm nhưng khiến bạn bay nhanh hơn một chút. Các cổng sẽ dần hẹp lại và nhanh hơn. Đừng chạm vào thiên thạch hay đáy màn hình!</p><p><b>Sao:</b> đạt 5 điểm được 1 sao, 15 điểm được 2 sao, và 30 điểm được 3 sao.</p>",
-      fr: "<p>Carbo est un minuscule grain de poussière d’étoiles qui vole dans un jeune système solaire. Guide le grain à travers les portes de météorites !</p><p><b>Comment jouer :</b> touche l’écran, appuie sur <b>Espace</b> ou utilise le bouton <b>Coup d’aile</b> pour monter. La gravité te tire vers le bas entre deux coups d’aile.</p><p>Chaque porte franchie rapporte <b>+1</b> point. Les atomes ⚛️ rapportent <b>+2</b> points, mais te font voler un peu plus vite. Les portes deviennent peu à peu plus étroites et plus rapides. Ne touche ni une météorite ni le bas de l’écran !</p><p><b>Étoiles :</b> 5 points pour 1 étoile, 15 points pour 2 étoiles et 30 points pour 3 étoiles.</p>"
+      fr: "<p>Carbo est un minuscule grain de poussière d’étoiles qui vole dans un jeune système solaire. Guide-le à travers les portes de météorites !</p><p><b>Comment jouer :</b> touche l’écran, appuie sur <b>Espace</b> ou utilise le bouton <b>Coup d’aile</b> pour monter. La gravité te tire vers le bas entre deux coups d’aile.</p><p>Chaque porte franchie rapporte <b>+1</b> point. Les atomes ⚛️ rapportent <b>+2</b> points, mais te font voler un peu plus vite. Les portes deviennent peu à peu plus étroites et plus rapides. Ne touche ni une météorite ni le bas de l’écran !</p><p><b>Étoiles :</b> 5 points pour 1 étoile, 15 points pour 2 étoiles et 30 points pour 3 étoiles.</p>"
     },
     create: function (ctx) {
       var g = ctx.g, W = ctx.W, H = ctx.H;
