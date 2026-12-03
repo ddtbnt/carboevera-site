@@ -56,13 +56,27 @@ function boot(){
   '<div class="ce-dom" id="ceDom"></div>'+
   '<div class="ce-touch" id="ceTouch"></div>'+
   '<p class="ce-keys">'+t("keysHint")+'</p>'+
-  '<p style="text-align:center"><a class="ce-back" href="'+hubHref+'">← '+t("backHub")+'</a></p>';
+  '<p class="ce-backwrap" style="text-align:center"><a class="ce-back" href="'+hubHref+'">← '+t("backHub")+'</a></p>';
 
  var canvas=document.getElementById("ceCanvas"), g=canvas.getContext("2d");
  var overlay=document.getElementById("ceOverlay");
  var scoreEl=document.getElementById("ceScore"), bestEl=document.getElementById("ceBest"), levelEl=document.getElementById("ceLevel");
  var dpr=Math.min(window.devicePixelRatio||1,2);
  canvas.width=W*dpr; canvas.height=H*dpr; g.setTransform(dpr,0,0,dpr,0,0);
+ /* Fit the canvas inside the stage keeping the logical aspect ratio.
+    In fullscreen the stage flexes to the viewport height, so fit both axes. */
+ function fitCanvas(){
+   var st=document.getElementById("ceStage"); if(!st)return;
+   var aw=st.clientWidth||W;
+   var fs=!!document.fullscreenElement;
+   var ah=fs?(st.clientHeight||Math.round(aw*H/W)):Math.round(aw*H/W);
+   var s=Math.min(aw/W,ah/H); if(!fs)s=aw/W;
+   canvas.style.width=Math.floor(W*s)+"px";
+   canvas.style.height=Math.floor(H*s)+"px";
+ }
+ window.addEventListener("resize",fitCanvas);
+ document.addEventListener("fullscreenchange",function(){setTimeout(fitCanvas,30);setTimeout(fitCanvas,160);});
+ fitCanvas();
 
  var score=0, paused=false, started=false, ended=false, rafId=0, lastTs=0, loopFn=null;
  var keys={left:false,right:false,up:false,down:false,action:false};
@@ -96,8 +110,8 @@ function boot(){
  function drawIdle(){g.fillStyle="#0B1026";g.fillRect(0,0,W,H);g.fillStyle="#FFE9B0";for(var i=0;i<70;i++){g.globalAlpha=.3+.7*Math.abs(Math.sin(i*1.7));g.beginPath();g.arc((i*97)%W,(i*57)%H,1.6,0,6.29);g.fill();}g.globalAlpha=1;}
  drawIdle();
 
- function showOverlay(html){overlay.innerHTML=html;overlay.hidden=false;}
- function hideOverlay(){overlay.hidden=true;overlay.innerHTML="";}
+ function showOverlay(html,modal){overlay.innerHTML=html;overlay.hidden=false;overlay.classList.toggle("ce-modal",!!modal);}
+ function hideOverlay(){overlay.hidden=true;overlay.innerHTML="";overlay.classList.remove("ce-modal");}
  function spriteImg(){return (window.CE_CHARS&&window.CE_CHARS[meta.sprite])||"";}
  var spritePreload=new Image(); if(spriteImg())spritePreload.src=spriteImg();
  function challengeBanner(){if(!challenge)return "";var by=challengeBy?(" · "+t("challengeFrom")+" "+challengeBy.replace(/[<>&"]/g,"")):"";return '<div class="ce-challenge">⚔️ '+t("beat")+" "+String(challenge).replace(/[<>&"]/g,"")+by+"</div>";}
@@ -125,7 +139,7 @@ function boot(){
 
  var game=null;
  function startGame(){
-   hideOverlay(); setScore(0); setLevel("—"); started=true; ended=false; paused=false; lastTs=0;
+   hideOverlay(); fitCanvas(); setScore(0); setLevel("—"); started=true; ended=false; paused=false; lastTs=0;
    if(game&&game.destroy)try{game.destroy();}catch(e){}
    keyHandlers=[]; pointerHandlers=[]; loopFn=null;
    keys.left=keys.right=keys.up=keys.down=keys.action=false;
@@ -157,7 +171,7 @@ function boot(){
    return '<div class="ce-science"><h3>⚛️ '+e[0]+" · "+e[1]+" ("+e[2]+")</h3><p>"+e[3]+"</p><p><b>"+(lang==="vi"?"Câu hỏi kỳ diệu:":lang==="fr"?"Le grand pourquoi :":"Wonder Question:")+"</b> "+e[4]+"</p><p><small>"+t("collection")+": "+got.length+" / "+bank.length+"</small></p></div>";
  }
 
- function drawScoreCard(sc,st){
+ function drawScoreCard(sc,st,cardLines){
    var c=document.createElement("canvas");c.width=1200;c.height=630;var x=c.getContext("2d");
    var grad=x.createLinearGradient(0,0,1200,630);grad.addColorStop(0,"#0B1026");grad.addColorStop(1,"#23396C");
    x.fillStyle=grad;x.fillRect(0,0,1200,630);
@@ -167,7 +181,13 @@ function boot(){
    x.fillStyle="#FFFFFF";x.font="700 64px Georgia,serif";x.fillText(meta.title[lang],60,230);
    x.fillStyle="#FFD98A";x.font="700 120px Georgia,serif";x.fillText(String(sc),60,370);
    x.font="400 34px Georgia,serif";x.fillStyle="#D9DEFF";x.fillText(t("yourScore")+" · "+rankName(st),60,430);
-   x.fillStyle="#E8B34B";x.font="700 72px Georgia,serif";x.fillText(starsText(st),60,530);
+   var starY=530;
+   if(cardLines&&cardLines.length){
+     x.font="700 30px Georgia,serif";x.fillStyle="#FFE9B0";
+     for(var li=0;li<cardLines.length;li++)x.fillText(String(cardLines[li]),60,478+li*40);
+     starY=478+cardLines.length*40+44;
+   }
+   x.fillStyle="#E8B34B";x.font="700 72px Georgia,serif";x.fillText(starsText(st),60,starY);
    x.fillStyle="#D9DEFF";x.font="400 24px Georgia,serif";x.fillText("carboevera.com",60,590);
    if(spritePreload.complete&&spritePreload.naturalWidth)x.drawImage(spritePreload,860,180,280,280);
    else if(spriteImg()){var img=new Image();img.onload=function(){x.drawImage(img,860,180,280,280);};img.src=spriteImg();}
@@ -183,19 +203,27 @@ function boot(){
    all[gameId]=r; lsSet(LS_GAMES,all); bestEl.textContent=r.best;
    var stt=lsGet(LS_STATS,{}); stt.games=(stt.games||0)+1; stt.best=Math.max(stt.best||0,sc); lsSet(LS_STATS,stt);
    sound(won?"win":"lose");
-   var card=drawScoreCard(sc,st);
+   var card=drawScoreCard(sc,st,opts.cardLines);
    var beatMsg="";
    if(challenge){var target=parseInt(challenge,10)||0;beatMsg='<div class="ce-challenge">'+(sc>target?"🎉 ":"⚔️ ")+t("beat")+" "+target+": <b>"+sc+"</b></div>";}
-   showOverlay('<div class="ce-panel"><h2>'+(won?"🎉 "+t("youWin"):t("gameOver"))+"</h2>"+beatMsg+
-    '<p style="font-size:1.4rem;margin:.2em 0">'+t("yourScore")+": <b>"+sc+"</b>"+(newBest?' · 🌟 '+t("newBest"):"")+"</p>"+
-    '<div class="stars-big">'+starsText(st)+"</div><p>"+rankName(st)+"</p>"+
-    '<div class="ce-science"><h3>🔬 '+t("science")+"</h3><p>"+meta.science[lang]+"</p><p><a href=\""+learnHref+"\">"+t("learnMore")+"</a> · <a href=\""+readHref+"\">"+t("readChapter")+"</a></p></div>"+
-    discoverElement()+
+   var statsHtml="";
+   if(opts.stats&&opts.stats.length){
+     statsHtml='<div class="ce-stats">'+opts.stats.map(function(s){
+       return '<div class="ce-stat"><b>'+String(s.value).replace(/[<>&"]/g,"")+'</b><small>'+String(s.label).replace(/[<>&"]/g,"")+"</small></div>";
+     }).join("")+"</div>";
+   }
+   showOverlay('<div class="ce-panel ce-endpanel"><div class="ce-endhead"><h2>'+(won?"🎉 "+t("youWin"):t("gameOver"))+"</h2>"+beatMsg+"</div>"+
+    '<div class="ce-endmain"><div class="ce-bigscore">'+sc+"</div>"+
+    '<p class="ce-scorelabel">'+t("yourScore")+(newBest?' · 🌟 '+t("newBest"):"")+"</p>"+
+    '<div class="stars-big">'+starsText(st)+'</div><p class="ce-rank">'+rankName(st)+"</p>"+
+    statsHtml+
     '<div class="btnrow"><button class="btn btn-gold" id="ceAgain" type="button">↻ '+t("playAgain")+'</button>'+
     '<button class="btn btn-ink" id="ceShare" type="button">📤 '+t("share")+'</button>'+
     '<button class="btn btn-ink" id="ceDownload" type="button">⬇ '+t("download")+'</button>'+
     '<button class="btn btn-ink" id="ceCopy" type="button">🔗 '+t("copyChallenge")+'</button></div>'+
-    '<p><a href="'+hubHref+'">← '+t("backHub")+"</a></p></div>");
+    '<p><a href="'+hubHref+'">← '+t("backHub")+"</a></p></div>"+
+    '<div class="ce-endcards"><div class="ce-science"><h3>🔬 '+t("science")+"</h3><p>"+meta.science[lang]+"</p><p><a href=\""+learnHref+"\">"+t("learnMore")+"</a> · <a href=\""+readHref+"\">"+t("readChapter")+"</a></p></div>"+
+    discoverElement()+"</div></div>",true);
    document.getElementById("ceAgain").addEventListener("click",function(){sound("click");startGame();});
    document.getElementById("ceDownload").addEventListener("click",function(){
      card.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="carboevera-"+gameId+"-"+sc+".png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);},"image/png");});
@@ -261,7 +289,7 @@ function boot(){
  document.getElementById("ceRestart").addEventListener("click",function(){sound("click");startGame();});
  soundBtn.addEventListener("click",toggleMute);
  document.getElementById("ceRules").addEventListener("click",showRules);
- document.getElementById("ceFull").addEventListener("click",function(){var el=document.getElementById("ceStage");if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen();});
+ document.getElementById("ceFull").addEventListener("click",function(){if(document.fullscreenElement)document.exitFullscreen();else if(root.requestFullscreen)root.requestFullscreen();});
 
  showStart();
  /* expose for tests */

@@ -46,18 +46,43 @@
 .el-card small{color:var(--muted);display:block}
 .el-card.locked{opacity:.55}
 /* Game shell */
-.ce-game{max-width:920px;margin:0 auto}
+.ce-game{max-width:1120px;margin:0 auto}
 .ce-hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 10px;margin-bottom:10px}
 .ce-hud .stat2{font-weight:700;font-size:.95rem}
 .ce-hud .stat2 small{display:block;font-weight:600;color:var(--text-muted);font-size:.68rem;letter-spacing:.08em}
 .ce-hud .spacer{flex:1}
 .ce-hud button{font:inherit;font-weight:600;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);border-radius:10px;padding:.45rem .7rem;cursor:pointer;min-height:44px;min-width:44px}
-.ce-stage{position:relative;background:#0B1026;border-radius:18px;overflow:hidden;border:1px solid var(--border)}
-.ce-stage canvas{display:block;width:100%;height:auto;touch-action:none}
-.ce-overlay{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;background:rgba(5,8,20,.72);padding:14px;overflow-y:auto}
+.ce-stage{position:relative;background:#0B1026;border-radius:18px;overflow:hidden;border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.ce-stage canvas{display:block;max-width:100%;touch-action:none}
+.ce-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,8,20,.72);padding:14px;overflow:hidden}
 .ce-overlay[hidden]{display:none}
+/* End-of-run celebratory modal: floats over the whole viewport, never scrolls the stage */
+.ce-overlay.ce-modal{position:fixed;inset:0;z-index:80;background:rgba(5,8,20,.66);backdrop-filter:blur(3px);padding:14px}
+.ce-panel.ce-endpanel{max-width:800px;max-height:94dvh;overflow-y:auto;animation:cePop .45s cubic-bezier(.2,1.4,.4,1);border:2px solid var(--gold2);background:linear-gradient(180deg,var(--surface-raised),var(--surface))}
+@keyframes cePop{from{transform:scale(.85) translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.ce-endhead h2{color:var(--gold2);margin:.1em 0}
+.ce-endcards{text-align:left;display:grid;gap:10px;margin-top:12px}
+.ce-endcards .ce-science{margin-top:0;font-size:.9rem;line-height:1.5;padding:11px 13px}
+@media(min-width:720px){
+ .ce-endpanel{display:grid;grid-template-columns:300px 1fr;column-gap:18px;align-items:start}
+ .ce-endhead{grid-column:1/-1}
+ .ce-endcards{margin-top:0}
+}
+.ce-bigscore{font-family:var(--font-display);font-size:2.9rem;font-weight:800;line-height:1.05;color:var(--gold2)}
+.ce-scorelabel{margin:.1em 0;color:var(--text-muted);font-weight:700}
+.ce-endpanel .stars-big{font-size:2.3rem;text-shadow:0 2px 16px rgba(232,179,75,.5)}
+.ce-rank{margin:.15em 0 .3em;font-family:var(--font-display);font-size:1.05rem}
+.ce-stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
+.ce-stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:7px 14px;min-width:92px}
+.ce-stat b{display:block;font-size:1.25rem;font-family:var(--font-display)}
+.ce-stat small{color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;font-size:.66rem;font-weight:700}
+/* True fullscreen: HUD stays visible, stage flexes to fill the screen */
+#ceGame:fullscreen{background:var(--bg,#0B1026);display:flex;flex-direction:column;padding:10px;box-sizing:border-box}
+#ceGame:fullscreen .ce-stage{flex:1 1 auto;min-height:0}
+#ceGame:fullscreen .ce-keys,#ceGame:fullscreen .ce-backwrap{display:none}
 #catMore[hidden]{display:none}
-.ce-panel{background:var(--surface-raised);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:20px;max-width:520px;width:100%;text-align:center;box-shadow:var(--shadow);margin:auto}
+.ce-panel{background:var(--surface-raised);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:20px;max-width:520px;width:100%;text-align:center;box-shadow:var(--shadow);margin:auto;max-height:100%;overflow-y:auto;scrollbar-width:thin}
+@media(max-width:640px){.ce-panel{padding:14px}.ce-panel .sprite{width:64px;height:64px}.ce-panel h2{font-size:1.15rem}.ce-panel p{font-size:.92rem}}
 .ce-panel h2{font-family:var(--font-display);margin:.2em 0}
 .ce-panel .sprite{width:110px;height:110px;object-fit:contain}
 .ce-panel .stars-big{font-size:2rem;color:var(--gold2);letter-spacing:.15em}
