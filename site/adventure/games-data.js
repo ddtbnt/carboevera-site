@@ -51,7 +51,7 @@ window.CE_CHARS_INFO=[
  role:{en:"The Child of Stars — searches for a home across 4.54 billion years",vi:"Đứa trẻ của những vì sao — tìm một mái nhà suốt 4,54 tỷ năm"},
  strength:{en:"Bonds with almost everything; carbon builds more compounds than any other element",vi:"Liên kết với gần như mọi thứ; cacbon tạo nhiều hợp chất hơn bất kỳ nguyên tố nào"},
  quote:{en:"“Then I'll keep this piece. So home can start small.”",vi:"“Vậy mình sẽ giữ mảnh này. Để mái nhà bắt đầu từ điều nhỏ bé.”"},
- chapter:{en:"Volume 1 · Chapter 1 — A World Without a Home",vi:"Tập 1 · Chương 1 — Một thế giới không nhà"},
+ chapter:{en:"Book 1 · Chapter 1 — A World Without a Home",vi:"Tập 1 · Chương 1 — Một thế giới không nhà"},
  game:"stardust-flap",
  forms:[
   {name:{en:"Stardust",vi:"Bụi sao"},emoji:"✨",sprite:"carbo-stardust",how:{en:"Meet Carbo in this Codex or play any Carbo game",vi:"Gặp Carbo trong Sổ tay này hoặc chơi bất kỳ trò nào của Carbo"}},
@@ -63,7 +63,7 @@ window.CE_CHARS_INFO=[
  role:{en:"Carbo's mother — carries an old sorrow she never names",vi:"Mẹ của Carbo — mang một nỗi buồn cũ chẳng bao giờ nói thành lời"},
  strength:{en:"Dissolves, carries and shelters; every living cell needs water",vi:"Hòa tan, chở che và nuôi dưỡng; mọi tế bào sống đều cần nước"},
  quote:{en:"“Changing does not mean forgetting who we are.”",vi:"“Thay đổi không có nghĩa là quên mình là ai.”"},
- chapter:{en:"Volume 1 · Chapter 1 — A World Without a Home",vi:"Tập 1 · Chương 1 — Một thế giới không nhà"},
+ chapter:{en:"Book 1 · Chapter 1 — A World Without a Home",vi:"Tập 1 · Chương 1 — Một thế giới không nhà"},
  game:"primeval-drop",
  forms:[
   {name:{en:"Vapor",vi:"Hơi nước"},emoji:"💨",sprite:"hydra",how:{en:"Meet Hydra in this Codex or play any Hydra game",vi:"Gặp Hydra trong Sổ tay này hoặc chơi bất kỳ trò nào của Hydra"}},
@@ -74,7 +74,7 @@ window.CE_CHARS_INFO=[
  role:{en:"The golden father figure — a legend from before Carbo's birth",vi:"Biểu tượng người cha — huyền thoại từ trước khi Carbo ra đời"},
  strength:{en:"Star-fire: turns mass into light that powers every Earth story",vi:"Lửa sao: biến khối lượng thành ánh sáng nuôi mọi câu chuyện Trái Đất"},
  quote:{en:"“Shine, little one. The dark is only waiting for light.”",vi:"“Hãy tỏa sáng nhé, bé nhỏ. Bóng tối chỉ đang chờ ánh sáng.”"},
- chapter:{en:"Volume 1 — the legend behind Chapter 1",vi:"Tập 1 — huyền thoại phía sau Chương 1"},
+ chapter:{en:"Book 1 — the legend behind Chapter 1",vi:"Tập 1 — huyền thoại phía sau Chương 1"},
  game:"solar-flare-dash",
  forms:[
   {name:{en:"Protostar",vi:"Tiền sao"},emoji:"🌠",sprite:"helios",how:{en:"Meet Helios in this Codex or play any Helios game",vi:"Gặp Helios trong Sổ tay này hoặc chơi bất kỳ trò nào của Helios"}},
@@ -150,7 +150,7 @@ en:{play:"Play",pause:"Pause",resume:"Resume",restart:"Restart",sound:"Sound",ru
  keysHint:"Keys: Arrows/WASD move · Space action · P pause · R restart · M mute",tapStart:"Tap Play to begin",close:"Close",stars:"stars",
  daily:"Daily Challenge",dailyText:"Today's featured expedition — the same for every explorer today.",dailyCode:"Today's Genetic Code is set. Crack it in as few turns as you can!",
  search:"Search games…",allChars:"All characters",allGroups:"All kinds",allDiff:"All levels",allVols:"All volumes",showMore:"Show more games",
- reflex:"Reflex",puzzle:"Puzzle",explore:"Exploration",easy:"Gentle",medium:"Steady",hard:"Challenge",volume:"Volume",newGame:"New",classic:"Classic",
+ reflex:"Reflex",puzzle:"Puzzle",explore:"Exploration",easy:"Gentle",medium:"Steady",hard:"Challenge",volume:"Book",newGame:"New",classic:"Classic",
  unmet:"Not met yet",unlocked:"Unlocked",upgraded:"Upgraded form",howUnlock:"How to unlock",playLinked:"Play linked game",firstAppears:"First appears",strength:"Strength",
  visited:"Visited",playEra:"Play this era's game",readAge:"Read this age →",eraOf:"Era",linkedGames:"Linked games",discovered:"Discovered",undiscovered:"Undiscovered",
  collection:"Your collection",elementsOf:"elements discovered",finishExpedition:"Finish any expedition to reveal a random element story.",
