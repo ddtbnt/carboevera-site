@@ -173,7 +173,7 @@ function showEra(i){
  var d=document.getElementById("timeDetail"); if(!d)return;
  d.innerHTML="<h3 style=\"font-family:var(--font-display);margin:.4em 0\">"+(i+1)+". "+esc(e.name[lang])+"</h3><p><b>"+esc(e.when[lang])+"</b></p><p>"+esc(e.event[lang])+"</p>"+
   '<p style="display:flex;gap:10px;flex-wrap:wrap">'+(g?'<a class="btn btn-gold" href="'+gameHref(g)+'">▶ '+t("playEra")+": "+esc(g.title[lang])+"</a>":"")+
-  '<a class="btn btn-ink" href="/en/ages/vol-00'+i+'/">'+t("readAge")+"</a></p>";
+  '<a class="btn btn-ink" href="/'+lang+'/ages/vol-00'+i+'/">'+t("readAge")+"</a></p>";
 }
 renderTimeline();
 
