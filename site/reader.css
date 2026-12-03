@@ -7,6 +7,7 @@
 .preface-rule{border-top:2px solid var(--border);margin:1.8em auto;max-width:220px;height:0}
 .preface-motto{text-align:center;margin:.3em 0}
 .preface-close{text-align:center;font-family:var(--font-display);font-size:1.1em;margin-top:1.4em}
+.preface-version{text-align:center;color:var(--muted);font-size:.85em;margin-top:2em}
 .preface-card{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin:0 0 20px}
 .preface-card .ic{font-size:1.7rem}
 .mega-preface{display:block;padding:10px 14px;margin:0 0 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface-muted);font-weight:700}
