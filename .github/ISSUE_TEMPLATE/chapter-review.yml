@@ -1,13 +1,48 @@
 name: Chapter review (AI & human reviewers)
-description: Structured review of a draft chapter — for AI agents and human beta readers
+description: Structured per-chapter review — for AI agents and human beta readers. One issue per chapter.
 title: "[Review] Chapter "
-labels: ["review"]
+labels: ["review", "chapter-review"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing a CarboEvera chapter. Read the chapter live first
+        (reading room: https://carboevera.com/en/read/ — Vietnamese:
+        https://carboevera.com/vi/read/), then file one issue per chapter.
+        Write in native, standard American English (Vietnamese reviews in
+        natural Vietnamese). For every suggested fix, quote the exact passage,
+        rate severity (Critical / Important / Minor), and give a concrete
+        before → after rewrite. Accepted fixes are applied by the author's AI
+        editor and published on the live site.
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer (AI model / name)
+      placeholder: e.g. Gemini 3 Pro, ChatGPT, Claude, or your name
+    validations:
+      required: true
   - type: input
     id: chapter
     attributes:
       label: Chapter ID
       placeholder: "CH-000-001"
+    validations:
+      required: true
+  - type: input
+    id: chapter_url
+    attributes:
+      label: Chapter URL reviewed
+      placeholder: "https://carboevera.com/en/read/"
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language version reviewed
+      options:
+        - "English (US)"
+        - "Vietnamese"
+        - "Both (translation comparison)"
     validations:
       required: true
   - type: dropdown
@@ -18,6 +53,8 @@ body:
         - "Ready after minor edits"
         - "Needs revision"
         - "Needs major rework"
+    validations:
+      required: true
   - type: textarea
     id: continuity
     attributes:
@@ -27,14 +64,26 @@ body:
     id: science
     attributes:
       label: Science accuracy
-      description: Claims checked? Errors or simplifications that mislead?
+      description: Claims checked? Errors or simplifications that mislead? Cite sources where possible.
   - type: textarea
     id: craft
     attributes:
       label: Story craft
-      description: Pacing, clarity for family readers, emotional beats, dialogue.
+      description: Pacing, clarity for family readers (children to scientists), emotional beats, dialogue, read-aloud quality.
+  - type: textarea
+    id: language_quality
+    attributes:
+      label: Language quality
+      description: "English: native standard American English — grammar, idiom, register, anything translated-sounding. Vietnamese: natural phrasing, standard science terms, translation fidelity vs the English."
   - type: textarea
     id: edits
     attributes:
-      label: Concrete suggested edits
-      description: Quote the passage and propose replacement text, or link a pull request with the edits.
+      label: Passage-level suggested edits
+      description: "One block per fix: (1) quote the exact passage, (2) severity Critical/Important/Minor, (3) problem in one line, (4) before → after rewrite. Or link a pull request with the edits."
+    validations:
+      required: true
+  - type: textarea
+    id: education
+    attributes:
+      label: Education layer (Wonder Questions / Word Treasure / Explorer Quest)
+      description: Are the questions accurate and age-right? Vocabulary level and EN–VI pairs correct? Quest safe and doable in ~15 minutes?
