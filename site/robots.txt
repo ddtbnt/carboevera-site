@@ -1,4 +1,5 @@
 # CarboEvera welcomes readers and AI assistants. Nothing here blocks AI crawlers.
+# Site version: language polish 2026-12-03.
 User-agent: *
 Allow: /
 Disallow: /en/dashboard/
