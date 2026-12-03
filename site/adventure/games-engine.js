@@ -1,0 +1,270 @@
+/* CarboEvera games engine — HUD, storage, sound, challenge links, score cards.
+   Game module contract:
+     window.CE_GAME = {
+       size: {w:800,h:500},                       // optional logical canvas size
+       strings: {en:{...}, vi:{...}},             // optional extra i18n
+       rules: {en:"<p>..</p>", vi:"<p>..</p>"},    // rules modal HTML
+       create(ctx){ return { start(){}, destroy(){} }; }
+     }
+   ctx: {lang,t,meta,canvas,g,W,H,setScore,addScore,getScore,setLevel,end,sound,loop,onKey,keys,onPointer,rng,daily,seed,paused,overlay,dom,touchButtons,restart}
+*/
+(function(){
+"use strict";
+var LS_GAMES="ce-games-v1", LS_STATS="ce-stats", LS_ELEMENTS="ce-elements";
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function todaySeed(){var d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
+function metaById(id){var g=window.CE_GAMES||[];for(var i=0;i<g.length;i++)if(g[i].id===id)return g[i];return null;}
+function gameRecord(id){var all=lsGet(LS_GAMES,{});return all[id]||{best:0,stars:0,plays:0,lastPlayed:0};}
+function starsText(n){var s="";for(var i=0;i<3;i++)s+=i<n?"★":"☆";return s;}
+
+function boot(){
+ var root=document.getElementById("ceGame"); if(!root||!window.CE_GAME)return;
+ var gameId=root.getAttribute("data-game"), lang=root.getAttribute("data-lang")||"en";
+ var meta=metaById(gameId); if(!meta)return;
+ var G=window.CE_GAME;
+ var strings={}; var base=(window.CE_I18N&&window.CE_I18N[lang])||{};
+ for(var k in base)strings[k]=base[k];
+ if(G.strings&&G.strings[lang])for(var k2 in G.strings[lang])strings[k2]=G.strings[lang][k2];
+ function t(key){return strings[key]||key;}
+ var params=new URLSearchParams(location.search);
+ var challenge=params.get("challenge"), challengeBy=params.get("by");
+ var daily=params.get("daily")==="1";
+ var seed=daily?todaySeed():(parseInt(params.get("seed")||"0",10)||((Math.random()*1e9)|0));
+ var rng=mulberry32(seed);
+ var W=(G.size&&G.size.w)||800, H=(G.size&&G.size.h)||500;
+ var hubHref=lang==="vi"?"/vi/adventure/":"/adventure/";
+ var learnHref=lang==="vi"?"/vi/learn/":"/en/learn/";
+ var readHref=lang==="vi"?"/vi/read/":"/en/read/";
+
+ root.innerHTML=
+  '<div class="ce-hud" role="toolbar" aria-label="Game controls">'+
+   '<span class="stat2"><small>'+t("score")+'</small><span id="ceScore">0</span></span>'+
+   '<span class="stat2"><small>'+t("best")+'</small><span id="ceBest">0</span></span>'+
+   '<span class="stat2"><small>'+t("level")+'</small><span id="ceLevel">—</span></span>'+
+   '<span class="spacer"></span>'+
+   '<button id="cePause" type="button" aria-label="'+t("pause")+'">⏸</button>'+
+   '<button id="ceRestart" type="button" aria-label="'+t("restart")+'">↻</button>'+
+   '<button id="ceSound" type="button" aria-label="'+t("sound")+'">🔊</button>'+
+   '<button id="ceRules" type="button" aria-label="'+t("rules")+'">?</button>'+
+   '<button id="ceFull" type="button" aria-label="'+t("fullscreen")+'">⛶</button>'+
+  '</div>'+
+  '<div class="ce-stage" id="ceStage"><canvas id="ceCanvas" width="'+W+'" height="'+H+'" aria-label="'+meta.title[lang]+'"></canvas>'+
+   '<div class="ce-overlay" id="ceOverlay"></div></div>'+
+  '<div class="ce-dom" id="ceDom"></div>'+
+  '<div class="ce-touch" id="ceTouch"></div>'+
+  '<p class="ce-keys">'+t("keysHint")+'</p>'+
+  '<p style="text-align:center"><a class="ce-back" href="'+hubHref+'">← '+t("backHub")+'</a></p>';
+
+ var canvas=document.getElementById("ceCanvas"), g=canvas.getContext("2d");
+ var overlay=document.getElementById("ceOverlay");
+ var scoreEl=document.getElementById("ceScore"), bestEl=document.getElementById("ceBest"), levelEl=document.getElementById("ceLevel");
+ var dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=W*dpr; canvas.height=H*dpr; g.setTransform(dpr,0,0,dpr,0,0);
+
+ var score=0, paused=false, started=false, ended=false, rafId=0, lastTs=0, loopFn=null;
+ var keys={left:false,right:false,up:false,down:false,action:false};
+ var keyHandlers=[], pointerHandlers=[];
+ var rec=gameRecord(gameId); bestEl.textContent=rec.best||0;
+
+ /* sound */
+ var actx=null, muted=!!lsGet(LS_GAMES,{})._muted;
+ var soundBtn=document.getElementById("ceSound"); soundBtn.textContent=muted?"🔇":"🔊";
+ function beep(freq,dur,type,vol,when){if(muted)return;try{
+   if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+   if(actx.state==="suspended")actx.resume();
+   var o=actx.createOscillator(),gn=actx.createGain(),t0=actx.currentTime+(when||0);
+   o.type=type||"sine";o.frequency.value=freq;gn.gain.setValueAtTime(vol||0.12,t0);gn.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+   o.connect(gn);gn.connect(actx.destination);o.start(t0);o.stop(t0+dur+0.02);}catch(e){}}
+ function sound(name){if(muted)return;
+   if(name==="click")beep(600,.07,"triangle",.08);
+   else if(name==="pickup"){beep(880,.09,"sine",.12);beep(1320,.12,"sine",.1,.06);}
+   else if(name==="hit")beep(180,.15,"sawtooth",.12);
+   else if(name==="shoot")beep(1200,.06,"square",.06);
+   else if(name==="merge"){beep(520,.08,"triangle",.1);beep(780,.1,"triangle",.1,.05);}
+   else if(name==="pop")beep(440,.06,"sine",.1);
+   else if(name==="win"){beep(523,.12,"triangle",.12);beep(659,.12,"triangle",.12,.1);beep(784,.2,"triangle",.12,.2);}
+   else if(name==="lose"){beep(320,.15,"triangle",.1);beep(220,.25,"triangle",.1,.12);}
+ }
+
+ function setScore(n){score=n|0;scoreEl.textContent=score;}
+ function addScore(n){setScore(score+n);}
+ function setLevel(s){levelEl.textContent=s;}
+
+ function drawIdle(){g.fillStyle="#0B1026";g.fillRect(0,0,W,H);g.fillStyle="#FFE9B0";for(var i=0;i<70;i++){g.globalAlpha=.3+.7*Math.abs(Math.sin(i*1.7));g.beginPath();g.arc((i*97)%W,(i*57)%H,1.6,0,6.29);g.fill();}g.globalAlpha=1;}
+ drawIdle();
+
+ function showOverlay(html){overlay.innerHTML=html;overlay.hidden=false;}
+ function hideOverlay(){overlay.hidden=true;overlay.innerHTML="";}
+ function spriteImg(){return (window.CE_CHARS&&window.CE_CHARS[meta.sprite])||"";}
+ var spritePreload=new Image(); if(spriteImg())spritePreload.src=spriteImg();
+ function challengeBanner(){if(!challenge)return "";var by=challengeBy?(" · "+t("challengeFrom")+" "+challengeBy.replace(/[<>&"]/g,"")):"";return '<div class="ce-challenge">⚔️ '+t("beat")+" "+String(challenge).replace(/[<>&"]/g,"")+by+"</div>";}
+
+ function showStart(){
+   started=false;ended=false;paused=false;
+   var r=gameRecord(gameId);
+   showOverlay('<div class="ce-panel">'+
+    (spriteImg()?'<img class="sprite" src="'+spriteImg()+'" alt="">':"")+
+    "<h2>"+meta.title[lang]+"</h2><p>"+meta.desc[lang]+"</p>"+challengeBanner()+
+    (daily?'<div class="ce-challenge">📅 '+t("daily")+"</div>":"")+
+    "<p>"+t("best")+": <b>"+(r.best||0)+"</b> · <span class=\"stars-big\" style=\"font-size:1.2rem\">"+starsText(r.stars||0)+"</span></p>"+
+    '<div class="btnrow"><button class="btn btn-gold" id="cePlay" type="button">▶ '+t("play")+'</button><button class="btn btn-ink" id="ceRules2" type="button">'+t("rules")+"</button></div>"+
+    "<p><small>"+t("tapStart")+"</small></p></div>");
+   document.getElementById("cePlay").addEventListener("click",function(){sound("click");startGame();});
+   document.getElementById("ceRules2").addEventListener("click",showRules);
+ }
+ function showRules(){
+   var rules=(G.rules&&G.rules[lang])||"";
+   showOverlay('<div class="ce-panel ce-rules"><h2>'+t("rules")+" — "+meta.title[lang]+"</h2>"+rules+
+    '<div class="btnrow"><button class="btn btn-gold" id="ceRulesClose" type="button">'+t("close")+"</button></div></div>");
+   document.getElementById("ceRulesClose").addEventListener("click",function(){sound("click");if(started&&!ended){hideOverlay();paused=false;}else showStart();});
+   if(started&&!ended)paused=true;
+ }
+
+ var game=null;
+ function startGame(){
+   hideOverlay(); setScore(0); setLevel("—"); started=true; ended=false; paused=false; lastTs=0;
+   if(game&&game.destroy)try{game.destroy();}catch(e){}
+   keyHandlers=[]; pointerHandlers=[]; loopFn=null;
+   keys.left=keys.right=keys.up=keys.down=keys.action=false;
+   game=G.create(ctx); if(game&&game.start)game.start();
+   cancelAnimationFrame(rafId); rafId=requestAnimationFrame(frame);
+ }
+ function frame(ts){
+   if(!started||ended)return;
+   rafId=requestAnimationFrame(frame);
+   if(paused){lastTs=ts;return;}
+   var dt=lastTs?Math.min((ts-lastTs)/1000,0.05):0.016; lastTs=ts;
+   if(loopFn)loopFn(dt);
+ }
+ function setPaused(p){if(!started||ended)return;paused=p;document.getElementById("cePause").textContent=p?"▶":"⏸";if(p)showOverlay('<div class="ce-panel"><h2>⏸ '+t("pause")+'</h2><div class="btnrow"><button class="btn btn-gold" id="ceResume" type="button">'+t("resume")+'</button></div></div>'),document.getElementById("ceResume").addEventListener("click",function(){setPaused(false);hideOverlay();});}
+
+ function computeStars(sc,won,explicit){
+   if(typeof explicit==="number")return Math.max(0,Math.min(3,explicit));
+   if(sc>=meta.star3)return 3; if(sc>=meta.star2)return 2; return won?1:0;
+ }
+ function rankName(st){return t(st>=3?"rank3":st===2?"rank2":st===1?"rank1":"rank0");}
+
+ function discoverElement(){
+   var bank=(lang==="vi"&&window.ELEMENT_STORIES_VI)?window.ELEMENT_STORIES_VI:window.ELEMENT_STORIES;
+   if(!bank||!bank.length)return "";
+   var got=lsGet(LS_ELEMENTS,[]); if(!Array.isArray(got))got=[];
+   var pool=bank.filter(function(e){return got.indexOf(e[0])<0;}); if(!pool.length)pool=bank;
+   var e=pool[Math.floor(Math.random()*pool.length)];
+   var isNew=got.indexOf(e[0])<0; if(isNew){got.push(e[0]);lsSet(LS_ELEMENTS,got);}
+   return '<div class="ce-science"><h3>⚛️ '+e[0]+" · "+e[1]+" ("+e[2]+")</h3><p>"+e[3]+"</p><p><b>"+(lang==="vi"?"Câu hỏi kỳ diệu:":"Wonder Question:")+"</b> "+e[4]+"</p><p><small>"+t("collection")+": "+got.length+" / "+bank.length+"</small></p></div>";
+ }
+
+ function drawScoreCard(sc,st){
+   var c=document.createElement("canvas");c.width=1200;c.height=630;var x=c.getContext("2d");
+   var grad=x.createLinearGradient(0,0,1200,630);grad.addColorStop(0,"#0B1026");grad.addColorStop(1,"#23396C");
+   x.fillStyle=grad;x.fillRect(0,0,1200,630);
+   x.fillStyle="#FFE9B0";for(var i=0;i<120;i++){x.globalAlpha=.25+.75*Math.abs(Math.sin(i*2.3));x.beginPath();x.arc((i*173)%1200,(i*97)%630,2,0,6.29);x.fill();}x.globalAlpha=1;
+   x.fillStyle="#FFD98A";x.font="700 44px Georgia,serif";x.fillText("CarboEvera",60,80);
+   x.fillStyle="#D9DEFF";x.font="400 26px Georgia,serif";x.fillText("The Child of Stars · Play & Discover",60,120);
+   x.fillStyle="#FFFFFF";x.font="700 64px Georgia,serif";x.fillText(meta.title[lang],60,230);
+   x.fillStyle="#FFD98A";x.font="700 120px Georgia,serif";x.fillText(String(sc),60,370);
+   x.font="400 34px Georgia,serif";x.fillStyle="#D9DEFF";x.fillText(t("yourScore")+" · "+rankName(st),60,430);
+   x.fillStyle="#E8B34B";x.font="700 72px Georgia,serif";x.fillText(starsText(st),60,530);
+   x.fillStyle="#D9DEFF";x.font="400 24px Georgia,serif";x.fillText("carboevera.com",60,590);
+   if(spritePreload.complete&&spritePreload.naturalWidth)x.drawImage(spritePreload,860,180,280,280);
+   else if(spriteImg()){var img=new Image();img.onload=function(){x.drawImage(img,860,180,280,280);};img.src=spriteImg();}
+   return c;
+ }
+
+ function endGame(sc,opts){
+   if(ended)return; ended=true; started=false; cancelAnimationFrame(rafId);
+   opts=opts||{}; var won=!!opts.won; var st=computeStars(sc,won,opts.stars);
+   var all=lsGet(LS_GAMES,{}); var r=all[gameId]||{best:0,stars:0,plays:0,lastPlayed:0};
+   var newBest=sc>(r.best||0);
+   r.plays=(r.plays||0)+1; r.best=Math.max(r.best||0,sc); r.stars=Math.max(r.stars||0,st); r.lastPlayed=Date.now();
+   all[gameId]=r; lsSet(LS_GAMES,all); bestEl.textContent=r.best;
+   var stt=lsGet(LS_STATS,{}); stt.games=(stt.games||0)+1; stt.best=Math.max(stt.best||0,sc); lsSet(LS_STATS,stt);
+   sound(won?"win":"lose");
+   var card=drawScoreCard(sc,st);
+   var beatMsg="";
+   if(challenge){var target=parseInt(challenge,10)||0;beatMsg='<div class="ce-challenge">'+(sc>target?"🎉 ":"⚔️ ")+t("beat")+" "+target+": <b>"+sc+"</b></div>";}
+   showOverlay('<div class="ce-panel"><h2>'+(won?"🎉 "+t("youWin"):t("gameOver"))+"</h2>"+beatMsg+
+    '<p style="font-size:1.4rem;margin:.2em 0">'+t("yourScore")+": <b>"+sc+"</b>"+(newBest?' · 🌟 '+t("newBest"):"")+"</p>"+
+    '<div class="stars-big">'+starsText(st)+"</div><p>"+rankName(st)+"</p>"+
+    '<div class="ce-science"><h3>🔬 '+t("science")+"</h3><p>"+meta.science[lang]+"</p><p><a href=\""+learnHref+"\">"+t("learnMore")+"</a> · <a href=\""+readHref+"\">"+t("readChapter")+"</a></p></div>"+
+    discoverElement()+
+    '<div class="btnrow"><button class="btn btn-gold" id="ceAgain" type="button">↻ '+t("playAgain")+'</button>'+
+    '<button class="btn btn-ink" id="ceShare" type="button">📤 '+t("share")+'</button>'+
+    '<button class="btn btn-ink" id="ceDownload" type="button">⬇ '+t("download")+'</button>'+
+    '<button class="btn btn-ink" id="ceCopy" type="button">🔗 '+t("copyChallenge")+'</button></div>'+
+    '<p><a href="'+hubHref+'">← '+t("backHub")+"</a></p></div>");
+   document.getElementById("ceAgain").addEventListener("click",function(){sound("click");startGame();});
+   document.getElementById("ceDownload").addEventListener("click",function(){
+     card.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="carboevera-"+gameId+"-"+sc+".png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);},"image/png");});
+   document.getElementById("ceShare").addEventListener("click",function(){
+     card.toBlob(function(b){
+       var file=new File([b],"carboevera-"+gameId+".png",{type:"image/png"});
+       var url=challengeURL(sc);
+       if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"CarboEvera — "+meta.title[lang],text:shareText(sc),url:url}).catch(function(){});}
+       else if(navigator.share){navigator.share({title:"CarboEvera — "+meta.title[lang],text:shareText(sc),url:url}).catch(function(){});}
+       else{document.getElementById("ceDownload").click();}
+     },"image/png");});
+   document.getElementById("ceCopy").addEventListener("click",function(){
+     var txt=shareText(sc)+" "+challengeURL(sc);var btn=this;
+     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){btn.textContent="✓ "+t("copied");});}
+     else{var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");btn.textContent="✓ "+t("copied");}catch(e){}ta.remove();}
+   });
+ }
+ function challengeURL(sc){var u=new URL(location.href);u.search="";u.searchParams.set("challenge",String(sc));return u.toString();}
+ function shareText(sc){return "⚔️ "+t("beat")+" "+sc+" — "+meta.title[lang]+" · CarboEvera";}
+
+ var ctx={
+   lang:lang,t:t,meta:meta,canvas:canvas,g:g,W:W,H:H,
+   setScore:setScore,addScore:addScore,getScore:function(){return score;},setLevel:setLevel,
+   end:endGame,sound:sound,
+   loop:function(fn){loopFn=fn;},
+   onKey:function(fn){keyHandlers.push(fn);},
+   keys:keys,
+   onPointer:function(fn){pointerHandlers.push(fn);},
+   rng:rng,daily:daily,seed:seed,
+   paused:function(){return paused;},
+   overlay:function(html){if(html===null){if(started&&!ended)hideOverlay();}else showOverlay(html);},
+   dom:document.getElementById("ceDom"),
+   restart:function(){startGame();},
+   touchButtons:function(defs){
+     var wrap=document.getElementById("ceTouch");wrap.innerHTML="";
+     defs.forEach(function(d){var b=document.createElement("button");b.type="button";b.textContent=d.label;b.setAttribute("aria-label",d.label);
+       function on(e){e.preventDefault();if(d.key)keys[d.key]=true;if(d.onDown)d.onDown();else keyHandlers.forEach(function(h){h({key:d.id,down:true});});}
+       function off(e){e.preventDefault();if(d.key)keys[d.key]=false;if(d.onUp)d.onUp();else if(!d.onDown)keyHandlers.forEach(function(h){h({key:d.id,down:false});});}
+       b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off);
+       wrap.appendChild(b);});
+   }
+ };
+
+ /* input */
+ var KEYMAP={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down",Space:"action"};
+ document.addEventListener("keydown",function(e){
+   if(e.code==="KeyP"){setPaused(!paused);if(!paused)hideOverlay();return;}
+   if(e.code==="KeyR"){if(started||ended)startGame();return;}
+   if(e.code==="KeyM"){toggleMute();return;}
+   var k=KEYMAP[e.code]; if(!k)return;
+   if(started)e.preventDefault();
+   if(!keys[k]){keys[k]=true;keyHandlers.forEach(function(h){h({key:k,down:true,code:e.code});});}
+ });
+ document.addEventListener("keyup",function(e){var k=KEYMAP[e.code];if(!k)return;keys[k]=false;keyHandlers.forEach(function(h){h({key:k,down:false,code:e.code});});});
+ function pointerPos(e){var r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
+ canvas.addEventListener("pointerdown",function(e){canvas.setPointerCapture(e.pointerId);var p=pointerPos(e);pointerHandlers.forEach(function(h){h({type:"down",x:p.x,y:p.y});});});
+ canvas.addEventListener("pointermove",function(e){var p=pointerPos(e);pointerHandlers.forEach(function(h){h({type:"move",x:p.x,y:p.y});});});
+ canvas.addEventListener("pointerup",function(e){var p=pointerPos(e);pointerHandlers.forEach(function(h){h({type:"up",x:p.x,y:p.y});});});
+ document.addEventListener("visibilitychange",function(){if(document.hidden&&started&&!ended)setPaused(true);});
+
+ function toggleMute(){muted=!muted;soundBtn.textContent=muted?"🔇":"🔊";var all=lsGet(LS_GAMES,{});all._muted=muted;lsSet(LS_GAMES,all);if(!muted)sound("click");}
+ document.getElementById("cePause").addEventListener("click",function(){setPaused(!paused);if(!paused)hideOverlay();});
+ document.getElementById("ceRestart").addEventListener("click",function(){sound("click");startGame();});
+ soundBtn.addEventListener("click",toggleMute);
+ document.getElementById("ceRules").addEventListener("click",showRules);
+ document.getElementById("ceFull").addEventListener("click",function(){var el=document.getElementById("ceStage");if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen();});
+
+ showStart();
+ /* expose for tests */
+ window.CE_ENGINE={start:startGame,end:endGame,ctx:ctx,gameRecord:gameRecord};
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();

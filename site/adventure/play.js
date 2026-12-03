@@ -1,7 +1,81 @@
-
 (function(){
 var board=document.getElementById('board'),statusEl=document.getElementById('status'),scoreEl=document.getElementById('score'),timerEl=document.getElementById('timer'),levelEl=document.getElementById('level'),card=document.getElementById('discovery');
 var score=0,time=0,timer=null,game='hop',diff=1;
+var LANG=((document.documentElement.lang||'en').toLowerCase().indexOf('vi')===0)?'vi':'en';
+var STR={
+en:{
+ score:' Score: {score}',time:'Time: {time}s',
+ fact_hop:'Star Hop — Gravity pulls stardust together. Given enough time, dust becomes worlds.',
+ fact_puzzle:'Pieces of Earth — Earth formed about 4.54 billion years ago from a disk of gas and dust.',
+ fact_elements:'Element Friends — The first stars forged carbon, oxygen and iron in their cores.',
+ fact_find:'Find Friends — Early life hid in warm shallow seas more than 3.5 billion years ago.',
+ fact_time:'Time Traveler — Earth history spans 4.54 billion years across ten great ages.',
+ fact_earth:'Earth Guardian — Photosynthesis filled the air with oxygen about 2.4 billion years ago.',
+ elementDiscovery:'⚛️ Element Discovery — {symbol} · {name} ({other})',
+ wonderQuestion:'Wonder Question:',yourCollection:'Your element collection: {got} / {total}',
+ newUnlocked:' — new element unlocked! 🎉',seeAll:' See them all in the <a href="#elements">Element Explorer</a>.',
+ hiddenCard:'Hidden card',memoryWin:'You matched every pair in {moves} moves. Beautiful work, explorer.',
+ memoryFind:'Find the matching pairs.',
+ hopCanvas:'Star Hop game canvas',
+ hopHelp:'Press Space or tap to hop. Collect stardust, avoid the drifting rocks.',
+ hopRock:'A rock ended the hop. Final score: {score}. Try again, Child of Stars.',
+ hopWin:'You gathered 300 stardust. A new world can begin.',
+ hopStatus:'Hop with Space or tap. Reach 300 stardust to win.',
+ findPrompt:'Find the {target} hiding among the ancient sea creatures.',
+ findWin:'Found it! The {target} was resting in the warm Archean sea.',
+ findMiss:'Not here — keep searching the shallows.',
+ findStatus:'One of these waves hides the {target}.',
+ timePrompt:'Tap the ages of Earth in order, from oldest to newest.',
+ timeCorrect:'Correct — {n} of 10 ages placed.',
+ timeWin:'You walked the whole story of Earth, from stardust to humanity.',
+ timeWrong:'That age comes later. Think about what had to happen first.',
+ timeStart:'Begin with the age before Earth existed.',
+ ages:['Before Earth','Hadean','Archean','Proterozoic','Paleozoic','Mesozoic','Paleogene','Neogene','Quaternary','Humanity & Beyond'],
+ earthPrompt:'Tap the green sprouts to help life spread. Avoid the grey ash clouds.',
+ earthStatus:'Sprouts helped: {hits} · Ash touched: {missed}',
+ earthWin:'The young Earth breathes green again. Guardian work, well done.',
+ earthTime:'Time! You helped {hits} sprouts grow.',
+ earthStart:'Help 12 sprouts grow before time runs out.',
+ puzzleLabel:'Pieces of Earth — match the pieces of a young planet.',
+ elementsLabel:'Element Friends — match the elements stars forged.'
+},
+vi:{
+ score:' Điểm: {score}',time:'Thời gian: {time}s',
+ fact_hop:'Nhảy Sao — Trọng lực kéo bụi sao lại với nhau. Đủ thời gian, bụi thành thế giới.',
+ fact_puzzle:'Mảnh Ghép Trái Đất — Trái Đất hình thành khoảng 4,54 tỷ năm trước từ đĩa khí và bụi.',
+ fact_elements:'Bạn Nguyên Tố — Những ngôi sao đầu tiên rèn cacbon, oxy và sắt trong lõi của chúng.',
+ fact_find:'Tìm Bạn Nhỏ — Sự sống sơ khai ẩn trong biển nông ấm hơn 3,5 tỷ năm trước.',
+ fact_time:'Du Hành Thời Gian — Lịch sử Trái Đất trải dài 4,54 tỷ năm qua mười niên đại lớn.',
+ fact_earth:'Người Bảo Vệ Trái Đất — Quang hợp lấp đầy không khí bằng oxy khoảng 2,4 tỷ năm trước.',
+ elementDiscovery:'⚛️ Khám phá nguyên tố — {symbol} · {name} ({other})',
+ wonderQuestion:'Câu hỏi kỳ diệu:',yourCollection:'Bộ sưu tập nguyên tố của bạn: {got} / {total}',
+ newUnlocked:' — nguyên tố mới đã mở khóa! 🎉',seeAll:' Xem tất cả tại <a href="#elements">Trình khám phá nguyên tố</a>.',
+ hiddenCard:'Thẻ úp',memoryWin:'Bạn đã ghép đúng mọi cặp trong {moves} lượt. Tuyệt vời, nhà thám hiểm.',
+ memoryFind:'Tìm các cặp giống nhau.',
+ hopCanvas:'Khung trò chơi Nhảy Sao',
+ hopHelp:'Nhấn phím Cách hoặc chạm để nhảy. Thu thập bụi sao, tránh những tảng đá trôi.',
+ hopRock:'Một tảng đá đã chặn cú nhảy. Điểm cuối: {score}. Thử lại nhé, Đứa trẻ của những vì sao.',
+ hopWin:'Bạn đã gom đủ 300 bụi sao. Một thế giới mới có thể bắt đầu.',
+ hopStatus:'Nhảy bằng phím Cách hoặc chạm. Gom 300 bụi sao để thắng.',
+ findPrompt:'Tìm {target} đang ẩn giữa các sinh vật biển cổ xưa.',
+ findWin:'Tìm thấy rồi! {target} đang nghỉ trong biển Archean ấm áp.',
+ findMiss:'Không ở đây — hãy tiếp tục tìm trong vùng nước nông.',
+ findStatus:'Một trong những con sóng này đang giấu {target}.',
+ timePrompt:'Chạm các niên đại của Trái Đất theo thứ tự, từ xưa nhất đến mới nhất.',
+ timeCorrect:'Đúng rồi — đã đặt {n} trong 10 niên đại.',
+ timeWin:'Bạn đã đi qua toàn bộ câu chuyện của Trái Đất, từ bụi sao đến nhân loại.',
+ timeWrong:'Niên đại đó đến sau. Hãy nghĩ điều gì phải xảy ra trước.',
+ timeStart:'Hãy bắt đầu bằng niên đại trước khi Trái Đất tồn tại.',
+ ages:['Trước Trái Đất','Hadean','Archean','Proterozoic','Paleozoic','Mesozoic','Paleogene','Neogene','Quaternary','Nhân loại & Xa hơn'],
+ earthPrompt:'Chạm các mầm xanh để giúp sự sống lan rộng. Tránh những đám mây tro xám.',
+ earthStatus:'Mầm đã giúp: {hits} · Tro đã chạm: {missed}',
+ earthWin:'Trái Đất trẻ lại thở xanh. Người bảo vệ làm rất tốt.',
+ earthTime:'Hết giờ! Bạn đã giúp {hits} mầm lớn lên.',
+ earthStart:'Hãy giúp 12 mầm lớn lên trước khi hết giờ.',
+ puzzleLabel:'Mảnh Ghép Trái Đất — ghép các mảnh của một hành tinh trẻ.',
+ elementsLabel:'Bạn Nguyên Tố — ghép các nguyên tố mà sao đã rèn.'
+}};
+function T(key,vars){var s=(STR[LANG]&&STR[LANG][key]!=null)?STR[LANG][key]:STR.en[key];if(vars&&typeof s==='string'){for(var k in vars){s=s.split('{'+k+'}').join(vars[k]);}}return s;}
 var AVATARS={'carbo-stardust':'✨','carbo-ember':'🔥','carbo-ocean':'🌊','carbo-bloom':'🌿','carbo-shell':'🐚','carbo-giant':'🦕','carbo-frost':'❄️','carbo-starlight':'🌟','hydra':'💧','oxy':'🫧','nitro':'⚡','helios':'☀️'};
 function charId(){try{return localStorage.getItem('ce-character')||'carbo-starlight';}catch(e){return 'carbo-starlight';}}
 function avatar(){return AVATARS[charId()]||'🌟';}
@@ -12,57 +86,36 @@ else if(window.CE_SPRITES&&window.CE_SPRITES[charId()])avatarImg.src=window.CE_S
 var jumpImg=new Image(),runImg=new Image(),celebrateImg=new Image();
 if(window.CE_POSES){jumpImg.src=window.CE_POSES['pose-jump'];runImg.src=window.CE_POSES['pose-run'];celebrateImg.src=window.CE_POSES['pose-celebrate'];}
 function isCarbo(){return charId().indexOf('carbo-')===0;}
-var FACTS={hop:'Star Hop — Gravity pulls stardust together. Given enough time, dust becomes worlds.',puzzle:'Pieces of Earth — Earth formed about 4.54 billion years ago from a disk of gas and dust.',elements:'Element Friends — The first stars forged carbon, oxygen and iron in their cores.',find:'Find Friends — Early life hid in warm shallow seas more than 3.5 billion years ago.',time:'Time Traveler — Earth history spans 4.54 billion years across ten great ages.',earth:'Earth Guardian — Photosynthesis filled the air with oxygen about 2.4 billion years ago.'};
-function hud(){scoreEl.textContent=avatar()+' Score: '+score;timerEl.textContent='Time: '+time+'s';}
+var FACTS={hop:T('fact_hop'),puzzle:T('fact_puzzle'),elements:T('fact_elements'),find:T('fact_find'),time:T('fact_time'),earth:T('fact_earth')};
+function hud(){scoreEl.textContent=avatar()+T('score',{score:score});timerEl.textContent=T('time',{time:time});}
 function setStatus(s){statusEl.textContent=s;}
-var ELEMENT_STORIES=[
-['H','Hydrogen','Hiđrô','In 1766 Henry Cavendish collected the gas that made water when it burned — hydrogen, born in the Big Bang itself, is the oldest element of all.','Why is hydrogen the most common element in the universe?'],
-['He','Helium','Heli','In 1868 astronomers saw a strange yellow line in sunlight during an eclipse — an element found in the Sun before it was ever found on Earth.','How can we discover elements in stars without touching them?'],
-['C','Carbon','Cacbon','Known since ancient charcoal fires, carbon was recognized as an element in the 1700s. Every carbon atom was forged inside a star — Carbo himself.','Why can carbon build so many different things?'],
-['N','Nitrogen','Nitơ','In 1772 Daniel Rutherford found the part of air that does not support life — yet nitrogen is essential for proteins and DNA. Nitro carries this puzzle.','If air is full of nitrogen, why do plants hunger for it?'],
-['O','Oxygen','Oxy','In 1774 Joseph Priestley heated a red powder and released a gas that made flames blaze brighter. Two billion years earlier, microbes had filled Earth\'s air with it.','Why did oxygen change the whole world?'],
-['Na','Sodium','Natri','In 1807 Humphry Davy used electricity to tear a shining metal out of soda — so reactive it bursts into flame in water. With chlorine it makes table salt.','Why does a metal that explodes in water sit safely in salt?'],
-['Mg','Magnesium','Magie','Identified in 1755 by Joseph Black, magnesium burns with a brilliant white light and sits at the heart of chlorophyll, the green of leaves.','Why do leaves need magnesium to catch sunlight?'],
-['Al','Aluminium','Nhôm','Once more precious than gold, aluminium was freed in 1825 by Hans Christian Ørsted. Napoleon served guests on aluminium plates to show off.','How did the most precious metal become the cheapest?'],
-['Si','Silicon','Silic','Isolated in 1824 by Jöns Jacob Berzelius, silicon is the element of sand, stone — and computer chips. Earth\'s crust is built on it.','Why does sand run our digital world?'],
-['P','Phosphorus','Phốtpho','In 1669 alchemist Hennig Brand boiled down urine hunting for gold — and found a substance that glowed in the dark instead. Phosphorus lights life\'s energy currency, ATP.','Why does phosphorus glow?'],
-['S','Sulfur','Lưu huỳnh','Known since antiquity as brimstone near volcanoes, sulfur smells of rotten eggs and helps build proteins in every living cell.','Why do volcanoes smell of sulfur?'],
-['Cl','Chlorine','Clo','In 1774 Carl Wilhelm Scheele produced a greenish gas from acid — chlorine, which with sodium makes salt and keeps drinking water safe.','How can a poisonous gas make water safe?'],
-['K','Potassium','Kali','In 1807 Humphry Davy pulled potassium from potash with electricity. It bursts into violet flame in water, yet your nerves need it to fire.','Why do your nerves run on potassium?'],
-['Ca','Calcium','Canxi','Isolated in 1808 by Davy, calcium builds bones, shells and limestone cliffs — ancient seas turned to stone.','How did seashells become mountains?'],
-['Fe','Iron','Sắt','Humans first used iron fallen from the sky in meteorites. Earth\'s core is iron, and the iron in your blood was forged in a dying star.','Why is there star-iron in your blood?'],
-['Cu','Copper','Đồng','Worked for over 10,000 years, copper began the age of metals. It carries electricity through our wires and warmth through our pans.','Why did copper start the age of metals?'],
-['Zn','Zinc','Kẽm','Recognized in 1746 by Andreas Marggraf, zinc protects iron from rust and helps hundreds of enzymes in your body work.','Why does zinc stop rust?'],
-['Ag','Silver','Bạc','Treasured since ancient times, silver is the best electrical conductor of all metals and turns black when it meets sulfur in the air.','Why does silver tarnish?'],
-['Au','Gold','Vàng','Gold does not rust or tarnish, so ancient gold still shines today. It was forged when neutron stars collided, long before Earth.','Why does gold never rust?'],
-['Hg','Mercury','Thủy ngân','The only metal liquid at room temperature, mercury was known to ancient alchemists as quicksilver — beautiful, useful, and poisonous.','Why is mercury liquid when other metals are solid?'],
-['Pb','Lead','Chì','Soft and heavy, lead was used by Romans for pipes — and its poison taught humanity hard lessons about invisible dangers.','How did lead teach us about poison?'],
-['I','Iodine','Iốt','In 1811 Bernard Courtois burned seaweed ash and saw violet vapor rise — iodine, named from the Greek for violet. Your thyroid needs it.','Why does seaweed hold a violet secret?'],
-['Ti','Titanium','Titan','Found in 1791 by William Gregor in black sand and named for the Titans of myth, titanium is as strong as steel but far lighter.','Why is titanium strong yet light?'],
-['U','Uranium','Urani','Discovered in 1789 by Martin Klaproth and named for the planet Uranus, uranium\'s slow decay keeps Earth\'s interior warm — and powers stars\' furnaces in reverse.','Why is Earth\'s heart still hot?']];
-window.ELEMENT_STORIES=ELEMENT_STORIES;
+var BANK=(LANG==='vi'&&window.ELEMENT_STORIES_VI&&window.ELEMENT_STORIES_VI.length)?window.ELEMENT_STORIES_VI:(window.ELEMENT_STORIES||[]);
+var ELEMENT_STORIES=BANK;
+window.ELEMENT_STORIES=BANK;
 function drawElement(){
+ if(!ELEMENT_STORIES.length)return;
  var got=[]; try{got=JSON.parse(localStorage.getItem('ce-elements')||'[]');}catch(e){}
  var pool=ELEMENT_STORIES.filter(function(e){return got.indexOf(e[0])<0;});
  if(!pool.length)pool=ELEMENT_STORIES;
  var e=pool[Math.floor(Math.random()*pool.length)];
  var isNew=got.indexOf(e[0])<0;
  if(isNew){got.push(e[0]);try{localStorage.setItem('ce-elements',JSON.stringify(got));}catch(err){}}
- document.getElementById('elementStory').innerHTML='<h3 style="font-family:var(--font-display);margin:.6em 0 .2em">⚛️ Element Discovery — '+e[0]+' · '+e[1]+' ('+e[2]+')</h3><p>'+e[3]+'</p><p><b>Wonder Question:</b> '+e[4]+'</p><p><b>Your element collection: '+got.length+' / '+ELEMENT_STORIES.length+'</b>'+(isNew?' — new element unlocked! 🎉':'')+' See them all in the <a href="#elements">Element Explorer</a>.</p>';
+ document.getElementById('elementStory').innerHTML='<h3 style="font-family:var(--font-display);margin:.6em 0 .2em">'+T('elementDiscovery',{symbol:e[0],name:e[1],other:e[2]})+'</h3><p>'+e[3]+'</p><p><b>'+T('wonderQuestion')+'</b> '+e[4]+'</p><p><b>'+T('yourCollection',{got:got.length,total:ELEMENT_STORIES.length})+'</b>'+(isNew?T('newUnlocked'):'')+T('seeAll')+'</p>';
  if(window.renderElements)window.renderElements();
 }
-function discover(){card.hidden=false;document.getElementById('cardText').textContent=FACTS[game];drawElement();try{var st=JSON.parse(localStorage.getItem('ce-stats')||'{}');st.games=(st.games||0)+1;st.best=Math.max(st.best||0,score);localStorage.setItem('ce-stats',JSON.stringify(st));}catch(e){}}
+function recordStars(){try{var meta=null;var list=window.CE_GAMES||[];for(var i=0;i<list.length;i++){if(list[i].id===game){meta=list[i];break;}}var stars=1;if(meta){if(meta.star3!=null&&score>=meta.star3)stars=3;else if(meta.star2!=null&&score>=meta.star2)stars=2;}var all={};try{all=JSON.parse(localStorage.getItem('ce-games-v1')||'{}');}catch(e2){all={};}if(!all||typeof all!=='object')all={};var rec=all[game]||{};rec.best=Math.max(rec.best||0,score);rec.stars=Math.max(rec.stars||0,stars);rec.plays=(rec.plays||0)+1;rec.lastPlayed=Date.now();all[game]=rec;localStorage.setItem('ce-games-v1',JSON.stringify(all));}catch(e){}}
+function discover(){card.hidden=false;document.getElementById('cardText').textContent=FACTS[game];drawElement();recordStars();try{var st=JSON.parse(localStorage.getItem('ce-stats')||'{}');st.games=(st.games||0)+1;st.best=Math.max(st.best||0,score);localStorage.setItem('ce-stats',JSON.stringify(st));}catch(e){}}
 function startTimer(){clearInterval(timer);time=0;timer=setInterval(function(){time++;hud();},1000);}
 function endGame(msg){clearInterval(timer);setStatus(msg);discover();}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function memoryGame(symbols,label){
   var deck=shuffle(symbols.concat(symbols)),open=[],matched=0,moves=0;
   board.innerHTML='<p>'+label+'</p>';
-  deck.forEach(function(sym,idx){var b=document.createElement('button');b.className='tile';b.textContent='✦';b.dataset.sym=sym;b.setAttribute('aria-label','Hidden card');b.onclick=function(){if(b.classList.contains('open')||b.classList.contains('done')||open.length===2)return;b.classList.add('open');b.textContent=sym;open.push(b);if(open.length===2){moves++;if(open[0].dataset.sym===open[1].dataset.sym){open.forEach(function(x){x.classList.add('done')});matched+=2;score+=100;open=[];hud();if(matched===deck.length)endGame('You matched every pair in '+moves+' moves. Beautiful work, explorer.');}else{var pair=open.slice();open=[];setTimeout(function(){pair.forEach(function(x){x.classList.remove('open');x.textContent='✦'});},700);}}};board.appendChild(b);});
-  setStatus('Find the matching pairs.');
+  deck.forEach(function(sym,idx){var b=document.createElement('button');b.className='tile';b.textContent='✦';b.dataset.sym=sym;b.setAttribute('aria-label',T('hiddenCard'));b.onclick=function(){if(b.classList.contains('open')||b.classList.contains('done')||open.length===2)return;b.classList.add('open');b.textContent=sym;open.push(b);if(open.length===2){moves++;if(open[0].dataset.sym===open[1].dataset.sym){open.forEach(function(x){x.classList.add('done')});matched+=2;score+=100;open=[];hud();if(matched===deck.length)endGame(T('memoryWin',{moves:moves}));}else{var pair=open.slice();open=[];setTimeout(function(){pair.forEach(function(x){x.classList.remove('open');x.textContent='✦'});},700);}}};board.appendChild(b);});
+  setStatus(T('memoryFind'));
 }
 function hopGame(){
-  board.innerHTML='<canvas id="gameCanvas" width="900" height="320" aria-label="Star Hop game canvas"></canvas><p>Press Space or tap to hop. Collect stardust, avoid the drifting rocks.</p>';
+  board.innerHTML='<canvas id="gameCanvas" width="900" height="320" aria-label="'+T('hopCanvas')+'"></canvas><p>'+T('hopHelp')+'</p>';
   var cv=document.getElementById('gameCanvas'),x=cv.getContext('2d'),y=240,vy=0,items=[],frame=0,alive=true;
   function spawn(){items.push({x:920,y:180+Math.random()*110,type:Math.random()<.65?'star':'rock'});}
   function jump(){if(y>=238)vy=-11;}
@@ -78,31 +131,31 @@ function hopGame(){
     if(spr.complete&&spr.naturalWidth){var sw=64,sh=64*spr.naturalHeight/spr.naturalWidth;x.drawImage(spr,90-sw/2,y-sh+16,sw,sh);}else{x.font='34px serif';x.fillText(avatar(),90,y);}
   }
   if(frame%70===0)spawn();
-  items=items.filter(function(it){it.x-=3.2+diff;if(it.type==='star'){x.fillText('✨',it.x,it.y);if(Math.abs(it.x-90)<34&&Math.abs(it.y-y)<34){score+=25;hud();return false;}}else{x.fillText('🪨',it.x,262);if(Math.abs(it.x-90)<30&&y>215){alive=false;endGame('A rock ended the hop. Final score: '+score+'. Try again, Child of Stars.');return false;}}return it.x>-40;});
-  if(score>=300&&alive){alive=false;endGame('You gathered 300 stardust. A new world can begin.');return;}
+  items=items.filter(function(it){it.x-=3.2+diff;if(it.type==='star'){x.fillText('✨',it.x,it.y);if(Math.abs(it.x-90)<34&&Math.abs(it.y-y)<34){score+=25;hud();return false;}}else{x.fillText('🪨',it.x,262);if(Math.abs(it.x-90)<30&&y>215){alive=false;endGame(T('hopRock',{score:score}));return false;}}return it.x>-40;});
+  if(score>=300&&alive){alive=false;endGame(T('hopWin'));return;}
   requestAnimationFrame(loop);})();
-  setStatus('Hop with Space or tap. Reach 300 stardust to win.');
+  setStatus(T('hopStatus'));
 }
 function findGame(){
   var icons=['🐚','🦠','🌿','🐠','🦕','🦋','🌸','🐙'];var target=icons[Math.floor(Math.random()*icons.length)];
-  board.innerHTML='<p>Find the '+target+' hiding among the ancient sea creatures.</p>';
-  shuffle(icons.concat(icons).concat(icons)).forEach(function(ic){var b=document.createElement('button');b.className='tile';b.textContent='🌊';b.onclick=function(){b.textContent=ic;if(ic===target){score+=150;hud();endGame('Found it! The '+target+' was resting in the warm Archean sea.');}else{score=Math.max(0,score-10);hud();setStatus('Not here — keep searching the shallows.');}};board.appendChild(b);});
-  setStatus('One of these waves hides the '+target+'.');
+  board.innerHTML='<p>'+T('findPrompt',{target:target})+'</p>';
+  shuffle(icons.concat(icons).concat(icons)).forEach(function(ic){var b=document.createElement('button');b.className='tile';b.textContent='🌊';b.onclick=function(){b.textContent=ic;if(ic===target){score+=150;hud();endGame(T('findWin',{target:target}));}else{score=Math.max(0,score-10);hud();setStatus(T('findMiss'));}};board.appendChild(b);});
+  setStatus(T('findStatus',{target:target}));
 }
 function timeGame(){
-  var ages=['Before Earth','Hadean','Archean','Proterozoic','Paleozoic','Mesozoic','Paleogene','Neogene','Quaternary','Humanity & Beyond'];
+  var ages=T('ages');
   var order=ages.slice(),shuffled=shuffle(ages.slice()),picked=[];
-  board.innerHTML='<p>Tap the ages of Earth in order, from oldest to newest.</p>';
-  shuffled.forEach(function(name){var b=document.createElement('button');b.className='tile';b.style.width='auto';b.style.padding='0 14px';b.style.fontSize='1rem';b.textContent=name;b.onclick=function(){if(b.disabled)return;if(name===order[picked.length]){b.classList.add('done');b.disabled=true;picked.push(name);score+=50;hud();setStatus('Correct — '+picked.length+' of 10 ages placed.');if(picked.length===10)endGame('You walked the whole story of Earth, from stardust to humanity.');}else{score=Math.max(0,score-15);hud();setStatus('That age comes later. Think about what had to happen first.');}};board.appendChild(b);});
-  setStatus('Begin with the age before Earth existed.');
+  board.innerHTML='<p>'+T('timePrompt')+'</p>';
+  shuffled.forEach(function(name){var b=document.createElement('button');b.className='tile';b.style.width='auto';b.style.padding='0 14px';b.style.fontSize='1rem';b.textContent=name;b.onclick=function(){if(b.disabled)return;if(name===order[picked.length]){b.classList.add('done');b.disabled=true;picked.push(name);score+=50;hud();setStatus(T('timeCorrect',{n:picked.length}));if(picked.length===10)endGame(T('timeWin'));}else{score=Math.max(0,score-15);hud();setStatus(T('timeWrong'));}};board.appendChild(b);});
+  setStatus(T('timeStart'));
 }
 function guardianGame(){
-  var hits=0,missed=0;board.innerHTML='<p>Tap the green sprouts to help life spread. Avoid the grey ash clouds.</p>';
-  function spawn(){if(hits+missed>=20)return;var good=Math.random()<.7;var b=document.createElement('button');b.className='tile';b.textContent=good?'🌱':'🌫️';b.style.position='absolute';b.style.left=(5+Math.random()*85)+'%';b.style.top=(10+Math.random()*70)+'%';b.onclick=function(){if(good){hits++;score+=30;}else{missed++;score=Math.max(0,score-20);}b.remove();hud();setStatus('Sprouts helped: '+hits+' · Ash touched: '+missed);if(hits>=12)endGame('The young Earth breathes green again. Guardian work, well done.');};board.appendChild(b);setTimeout(function(){if(b.parentNode){b.remove();if(good){missed++;} }},1600);}
-  var iv=setInterval(function(){spawn();if(hits>=12||time>60){clearInterval(iv);if(time>60&&hits<12)endGame('Time! You helped '+hits+' sprouts grow.');}},800);
-  setStatus('Help 12 sprouts grow before time runs out.');
+  var hits=0,missed=0;board.innerHTML='<p>'+T('earthPrompt')+'</p>';
+  function spawn(){if(hits+missed>=20)return;var good=Math.random()<.7;var b=document.createElement('button');b.className='tile';b.textContent=good?'🌱':'🌫️';b.style.position='absolute';b.style.left=(5+Math.random()*85)+'%';b.style.top=(10+Math.random()*70)+'%';b.onclick=function(){if(good){hits++;score+=30;}else{missed++;score=Math.max(0,score-20);}b.remove();hud();setStatus(T('earthStatus',{hits:hits,missed:missed}));if(hits>=12)endGame(T('earthWin'));};board.appendChild(b);setTimeout(function(){if(b.parentNode){b.remove();if(good){missed++;} }},1600);}
+  var iv=setInterval(function(){spawn();if(hits>=12||time>60){clearInterval(iv);if(time>60&&hits<12)endGame(T('earthTime',{hits:hits}));}},800);
+  setStatus(T('earthStart'));
 }
-var GAMES={hop:hopGame,puzzle:function(){memoryGame(['🌍','🌋','🌊','☄️','🌙','⭐'].slice(0,3+diff*2),'Pieces of Earth — match the pieces of a young planet.');},elements:function(){memoryGame(['H','O','C','Fe','Si','N'].slice(0,3+diff*2),'Element Friends — match the elements stars forged.');},find:findGame,time:timeGame,earth:guardianGame};
+var GAMES={hop:hopGame,puzzle:function(){memoryGame(['🌍','🌋','🌊','☄️','🌙','⭐'].slice(0,3+diff*2),T('puzzleLabel'));},elements:function(){memoryGame(['H','O','C','Fe','Si','N'].slice(0,3+diff*2),T('elementsLabel'));},find:findGame,time:timeGame,earth:guardianGame};
 document.getElementById('start').addEventListener('click',function(){game=document.getElementById('game').value;diff=parseInt(document.getElementById('difficulty').value,10);score=0;card.hidden=true;document.onkeydown=null;hud();startTimer();GAMES[game]();});
 hud();
 })();

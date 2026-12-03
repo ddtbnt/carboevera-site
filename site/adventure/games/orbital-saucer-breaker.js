@@ -1,0 +1,555 @@
+/* CarboEvera — Orbital Saucer Breaker (Helios & Oxy). Canvas game for games-engine.js. */
+(function () {
+  "use strict";
+  window.CE_GAME = {
+    size: { w: 800, h: 500 },
+    strings: {
+      en: {
+        fireBtn: "FIRE",
+        combo: "Combo",
+        lives: "Lives",
+        tapHint: "Tap to shoot — hold Space to keep firing!",
+        shieldText: "Shield down!"
+      },
+      vi: {
+        fireBtn: "BẮN",
+        combo: "Chuỗi",
+        lives: "Mạng",
+        tapHint: "Chạm để bắn — giữ Space để bắn liên tục!",
+        shieldText: "Khiên đã vỡ!"
+      }
+    },
+    rules: {
+      en: "<p>Helios and Oxy guard Earth orbit. Blast the falling asteroids and the zigzag saucers before they reach Earth!</p><p><b>Controls:</b> Move with the <b>◀ ▶</b> arrow keys, drag on the canvas, or use the touch buttons. Hold <b>Space</b> or the <b>FIRE</b> button to keep firing — tapping the canvas also fires.</p><p>Big asteroids split into two fragments. Saucers with a glowing ring have a shield and need <b>2 hits</b>. Hits in a row without a missed shot raise your combo up to <b>x5</b>. You have <b>3 lives</b>: an asteroid or saucer that reaches Earth or hits your turret costs one life.</p><p><b>Stars:</b> score 200 for 1 star, 800 for 2 stars, and 2000 for 3 stars.</p>",
+      vi: "<p>Helios và Oxy bảo vệ quỹ đạo Trái Đất. Hãy bắn các thiên thạch rơi và đĩa bay zic-zac trước khi chúng chạm tới Trái Đất!</p><p><b>Điều khiển:</b> Di chuyển bằng phím mũi tên <b>◀ ▶</b>, kéo trên màn hình, hoặc dùng các nút cảm ứng. Giữ phím <b>Space</b> hoặc nút <b>BẮN</b> để bắn liên tục — chạm vào màn hình cũng bắn được.</p><p>Thiên thạch lớn vỡ thành hai mảnh. Đĩa bay có vòng sáng mang khiên chắn và cần <b>2 phát bắn</b>. Bắn trúng liên tiếp mà không hụt phát nào sẽ tăng chuỗi điểm tới <b>x5</b>. Bạn có <b>3 mạng</b>: thiên thạch hay đĩa bay chạm Trái Đất hoặc trúng tháp pháo sẽ mất một mạng.</p><p><b>Sao:</b> đạt 200 điểm được 1 sao, 800 điểm được 2 sao, và 2000 điểm được 3 sao.</p>"
+    },
+    create: function (ctx) {
+      var g = ctx.g, W = ctx.W, H = ctx.H;
+      var alive = true, finished = false;
+      var time = 0, elapsed = 0;
+      var turret = null, bullets = [], enemies = [], particles = [], floats = [], stars = [];
+      var score = 0, lives = 3, streak = 0, mult = 1;
+      var spawnT = 0.5, saucerT = 5, fireT = 0, muzzleT = 0;
+      var pointerDown = false, pointerX = null;
+      var invulnT = 0, shakeT = 0, hintT = 3.5;
+      var lastLevel = "";
+      var EARTH_Y = H - 16;
+
+      function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+      function rr(x, y, w, h, r) {
+        r = Math.min(r, w / 2, h / 2);
+        g.beginPath();
+        g.moveTo(x + r, y);
+        g.arcTo(x + w, y, x + w, y + h, r);
+        g.arcTo(x + w, y + h, x, y + h, r);
+        g.arcTo(x, y + h, x, y, r);
+        g.arcTo(x, y, x + w, y, r);
+        g.closePath();
+      }
+      function hearts() {
+        var h = "";
+        for (var i = 0; i < 3; i++) h += i < lives ? "♥" : "♡";
+        return h;
+      }
+      function syncHud() {
+        var lv = ctx.t("combo") + " x" + mult + " · " + ctx.t("lives") + " " + hearts();
+        if (lv !== lastLevel) { lastLevel = lv; ctx.setLevel(lv); }
+      }
+      function addPoints(n) {
+        score += n;
+        ctx.setScore(score);
+      }
+      function makeStars() {
+        stars = [];
+        for (var i = 0; i < 90; i++) {
+          stars.push({ x: ctx.rng() * W, y: ctx.rng() * H, r: 0.8 + ctx.rng() * 1.6, p: 0.3 + ctx.rng() * 0.7, tw: ctx.rng() * 6.28 });
+        }
+      }
+      function spawnParticles(x, y, color, n, spd) {
+        for (var i = 0; i < n; i++) {
+          var a = ctx.rng() * 6.28, v = (0.3 + ctx.rng() * 0.7) * spd;
+          particles.push({
+            x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+            life: 0.5 + ctx.rng() * 0.4, maxLife: 0.9, r: 2 + ctx.rng() * 3, color: color
+          });
+        }
+      }
+      function speedScale() { return Math.min(1.8, 1 + elapsed * 0.005); }
+      function makeVerts() {
+        var v = [];
+        for (var i = 0; i < 9; i++) v.push(0.72 + ctx.rng() * 0.4);
+        return v;
+      }
+      function spawnAsteroid() {
+        var r = 17 + ctx.rng() * 13;
+        enemies.push({
+          type: "rock", x: 30 + ctx.rng() * (W - 60), y: -r - 6, r: r,
+          vx: (ctx.rng() - 0.5) * 34, vy: (55 + ctx.rng() * 45) * speedScale(),
+          hp: 1, shielded: false, rot: ctx.rng() * 6.28, vr: (ctx.rng() - 0.5) * 1.6,
+          verts: makeVerts(), dead: false
+        });
+      }
+      function spawnFragment(from, dir) {
+        var r = 10 + ctx.rng() * 3.5;
+        enemies.push({
+          type: "frag", x: from.x, y: from.y, r: r,
+          vx: dir * (65 + ctx.rng() * 70), vy: (90 + ctx.rng() * 55) * speedScale(),
+          hp: 1, shielded: false, rot: ctx.rng() * 6.28, vr: (ctx.rng() - 0.5) * 3,
+          verts: makeVerts(), dead: false
+        });
+      }
+      function spawnSaucer() {
+        var dir = ctx.rng() < 0.5 ? 1 : -1;
+        var shielded = elapsed > 18 && ctx.rng() < 0.38;
+        enemies.push({
+          type: "saucer", x: dir > 0 ? -44 : W + 44, y: 80, r: 24,
+          vx: dir * (70 + ctx.rng() * 50), vy: 0,
+          baseY: 48 + ctx.rng() * 118, freq: 1.6 + ctx.rng() * 1.2,
+          amp: 16 + ctx.rng() * 14, phase: ctx.rng() * 6.28,
+          hp: shielded ? 2 : 1, shielded: shielded, dead: false
+        });
+      }
+      function fire() {
+        bullets.push({ x: turret.x, y: EARTH_Y - 42, vy: -540, r: 4, hit: false });
+        muzzleT = 0.07;
+        ctx.sound("shoot");
+      }
+      function registerHit() {
+        streak++;
+        var nm = Math.min(5, 1 + Math.floor(streak / 3));
+        if (nm > mult) {
+          floats.push({ x: turret.x, y: EARTH_Y - 78, text: ctx.t("combo") + " x" + nm, life: 0.9, color: "#FFD98A" });
+        }
+        mult = nm;
+        syncHud();
+      }
+      function resetCombo() {
+        streak = 0;
+        mult = 1;
+        syncHud();
+      }
+      function hitEnemy(e) {
+        e.hp--;
+        spawnParticles(e.x, e.y, e.type === "saucer" ? "#9BE7FF" : "#D9C7A7", e.hp > 0 ? 7 : 15, 140);
+        if (e.hp > 0) {
+          registerHit();
+          ctx.sound("hit");
+          floats.push({ x: e.x, y: e.y - 26, text: ctx.t("shieldText"), life: 0.8, color: "#9BE7FF" });
+          return false;
+        }
+        registerHit();
+        var base = e.type === "saucer" ? (e.shielded ? 250 : 150) : e.type === "frag" ? 30 : 50;
+        var pts = base * mult;
+        addPoints(pts);
+        floats.push({ x: e.x, y: e.y - 18, text: "+" + pts, life: 0.9, color: "#FFE9B0" });
+        ctx.sound(e.type === "saucer" ? "pickup" : "pop");
+        if (e.type === "rock") {
+          spawnFragment(e, -1);
+          spawnFragment(e, 1);
+        }
+        return true;
+      }
+      function loseLife(e) {
+        spawnParticles(e.x, Math.min(e.y, EARTH_Y - 6), "#FF9E7A", 16, 160);
+        if (invulnT > 0) return;
+        lives--;
+        resetCombo();
+        invulnT = 1.3;
+        shakeT = 0.3;
+        ctx.sound("hit");
+        syncHud();
+        if (lives <= 0) endRun();
+      }
+      function endRun() {
+        if (finished) return;
+        finished = true;
+        var st = score >= 2000 ? 3 : score >= 800 ? 2 : score >= 200 ? 1 : 0;
+        ctx.end(score, { won: false, stars: st });
+      }
+
+      function update(dt) {
+        time += dt;
+        elapsed += dt;
+        hintT -= dt;
+        invulnT -= dt;
+        shakeT -= dt;
+        muzzleT -= dt;
+        var i, j;
+
+        // Spawning (rate ramps up over time).
+        spawnT -= dt;
+        if (spawnT <= 0) {
+          spawnAsteroid();
+          spawnT = Math.max(0.42, 1.12 - elapsed * 0.0075) * (0.75 + ctx.rng() * 0.5);
+        }
+        saucerT -= dt;
+        if (saucerT <= 0) {
+          spawnSaucer();
+          saucerT = Math.max(3.8, 7.5 - elapsed * 0.03) * (0.8 + ctx.rng() * 0.4);
+        }
+
+        // Turret movement: keys, then pointer drag.
+        if (ctx.keys.left) turret.x -= 350 * dt;
+        if (ctx.keys.right) turret.x += 350 * dt;
+        if (pointerDown && pointerX !== null) {
+          turret.x += clamp(pointerX - turret.x, -950 * dt, 950 * dt);
+        }
+        turret.x = clamp(turret.x, 32, W - 32);
+
+        // Firing: auto-fire while action / pointer held; a tap fires at once.
+        fireT -= dt;
+        if ((ctx.keys.action || pointerDown) && fireT <= 0) {
+          fire();
+          fireT = 0.22;
+        }
+
+        // Bullets.
+        for (i = bullets.length - 1; i >= 0; i--) {
+          var b = bullets[i];
+          b.y += b.vy * dt;
+          if (b.y < -12) {
+            if (!b.hit) resetCombo(); // a missed shot breaks the combo
+            bullets.splice(i, 1);
+          }
+        }
+
+        // Enemies.
+        for (i = enemies.length - 1; i >= 0; i--) {
+          var e = enemies[i];
+          if (e.type === "saucer") {
+            e.x += e.vx * dt;
+            e.y = e.baseY + Math.sin(elapsed * e.freq + e.phase) * e.amp;
+            if (e.x < -72 || e.x > W + 72) { enemies.splice(i, 1); continue; }
+          } else {
+            e.x += e.vx * dt;
+            e.y += e.vy * dt;
+            e.rot += e.vr * dt;
+            if (e.x < e.r) { e.x = e.r; e.vx = Math.abs(e.vx); }
+            if (e.x > W - e.r) { e.x = W - e.r; e.vx = -Math.abs(e.vx); }
+          }
+          // Reaching Earth or hitting the turret costs a life.
+          var tdx = e.x - turret.x, tdy = e.y - (EARTH_Y - 20);
+          if (e.y + e.r > EARTH_Y || tdx * tdx + tdy * tdy < (e.r + 26) * (e.r + 26)) {
+            enemies.splice(i, 1);
+            loseLife(e);
+            if (finished) return;
+          }
+        }
+
+        // Bullet vs enemy.
+        for (i = bullets.length - 1; i >= 0; i--) {
+          b = bullets[i];
+          var consumed = false;
+          for (j = enemies.length - 1; j >= 0; j--) {
+            e = enemies[j];
+            var hit = false;
+            if (e.type === "saucer") {
+              var ex = (b.x - e.x) / 32, ey = (b.y - e.y) / 18;
+              hit = ex * ex + ey * ey < 1;
+            } else {
+              var dx = b.x - e.x, dy = b.y - e.y;
+              hit = dx * dx + dy * dy < (b.r + e.r) * (b.r + e.r);
+            }
+            if (hit) {
+              b.hit = true;
+              consumed = true;
+              if (hitEnemy(e)) enemies.splice(j, 1);
+              break;
+            }
+          }
+          if (consumed) bullets.splice(i, 1);
+        }
+
+        // Particles & floats.
+        for (i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vx *= Math.exp(-2 * dt);
+          p.vy *= Math.exp(-2 * dt);
+          p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        for (i = floats.length - 1; i >= 0; i--) {
+          floats[i].y -= 32 * dt;
+          floats[i].life -= dt;
+          if (floats[i].life <= 0) floats.splice(i, 1);
+        }
+      }
+
+      function drawBackground() {
+        var grad = g.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, "#0B1026");
+        grad.addColorStop(1, "#1B2650");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, W, H);
+        g.fillStyle = "#FFE9B0";
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          var sy = (s.y + elapsed * 10 * s.p) % H;
+          g.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(time * 1.5 + s.tw));
+          g.beginPath();
+          g.arc(s.x, sy, s.r, 0, 6.29);
+          g.fill();
+        }
+        g.globalAlpha = 1;
+        // Earth horizon.
+        var eg = g.createLinearGradient(0, EARTH_Y - 30, 0, H);
+        eg.addColorStop(0, "#2E7CD6");
+        eg.addColorStop(1, "#123B6E");
+        g.fillStyle = eg;
+        g.beginPath();
+        g.ellipse(W / 2, H + 190, 560, 210, 0, 0, 6.29);
+        g.fill();
+        g.strokeStyle = "rgba(140,200,255,0.6)";
+        g.lineWidth = 3;
+        g.beginPath();
+        g.ellipse(W / 2, H + 190, 560, 210, 0, 0, 6.29);
+        g.stroke();
+        g.fillStyle = "rgba(90,200,120,0.5)";
+        g.beginPath(); g.ellipse(180, H - 4, 90, 12, 0, 0, 6.29); g.fill();
+        g.beginPath(); g.ellipse(620, H - 2, 110, 12, 0, 0, 6.29); g.fill();
+        g.fillStyle = "rgba(255,255,255,0.35)";
+        g.beginPath(); g.ellipse(400, H - 6, 120, 8, 0, 0, 6.29); g.fill();
+      }
+
+      function drawRock(e) {
+        g.save();
+        g.translate(e.x, e.y);
+        g.beginPath();
+        for (var i = 0; i < e.verts.length; i++) {
+          var a = e.rot + (i / e.verts.length) * 6.283;
+          var px = Math.cos(a) * e.r * e.verts[i];
+          var py = Math.sin(a) * e.r * e.verts[i];
+          if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+        }
+        g.closePath();
+        g.fillStyle = e.type === "frag" ? "#A08B72" : "#8A7A68";
+        g.fill();
+        g.strokeStyle = "#5E5142";
+        g.lineWidth = 2;
+        g.stroke();
+        g.fillStyle = "rgba(0,0,0,0.22)";
+        g.beginPath();
+        g.arc(Math.cos(e.rot) * e.r * 0.3, Math.sin(e.rot) * e.r * 0.3, e.r * 0.22, 0, 6.29);
+        g.fill();
+        g.beginPath();
+        g.arc(Math.cos(e.rot + 2.4) * e.r * 0.42, Math.sin(e.rot + 2.4) * e.r * 0.42, e.r * 0.15, 0, 6.29);
+        g.fill();
+        g.restore();
+      }
+
+      function drawSaucer(e) {
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.font = "38px serif";
+        g.fillText("🛸", e.x, e.y + 2);
+        if (e.shielded && e.hp > 1) {
+          g.strokeStyle = "rgba(111,227,255,0.9)";
+          g.lineWidth = 3;
+          g.beginPath();
+          g.arc(e.x, e.y, 30 + Math.sin(time * 5) * 2, 0, 6.29);
+          g.stroke();
+          g.fillStyle = "rgba(111,227,255,0.08)";
+          g.beginPath();
+          g.arc(e.x, e.y, 30, 0, 6.29);
+          g.fill();
+        }
+      }
+
+      function drawTurret() {
+        var x = turret.x, baseY = EARTH_Y;
+        g.save();
+        if (invulnT > 0 && Math.floor(time * 14) % 2 === 0) g.globalAlpha = 0.4;
+        // Barrel.
+        g.fillStyle = "#C7D2FE";
+        g.fillRect(x - 3, baseY - 44, 6, 26);
+        if (muzzleT > 0) {
+          g.fillStyle = "#FFF3B0";
+          g.beginPath();
+          g.arc(x, baseY - 46, 6, 0, 6.29);
+          g.fill();
+        }
+        // Sun rays around the dome (Helios).
+        g.strokeStyle = "#FFB84D";
+        g.lineWidth = 3;
+        g.lineCap = "round";
+        for (var i = 0; i < 8; i++) {
+          var a = (i / 8) * 6.283 + time * 0.4;
+          g.beginPath();
+          g.moveTo(x + Math.cos(a) * 19, baseY - 18 + Math.sin(a) * 19);
+          g.lineTo(x + Math.cos(a) * 25, baseY - 18 + Math.sin(a) * 25);
+          g.stroke();
+        }
+        // Dome with a sun face.
+        var dg = g.createRadialGradient(x - 4, baseY - 24, 2, x, baseY - 18, 18);
+        dg.addColorStop(0, "#FFF6D8");
+        dg.addColorStop(1, "#F5A623");
+        g.fillStyle = dg;
+        g.beginPath();
+        g.arc(x, baseY - 18, 17, 0, 6.29);
+        g.fill();
+        g.fillStyle = "#5B3A1A";
+        g.beginPath(); g.arc(x - 5, baseY - 20, 1.7, 0, 6.29); g.fill();
+        g.beginPath(); g.arc(x + 5, baseY - 20, 1.7, 0, 6.29); g.fill();
+        g.strokeStyle = "#5B3A1A";
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.arc(x, baseY - 17, 5, 0.15 * Math.PI, 0.85 * Math.PI);
+        g.stroke();
+        // Base.
+        var bg = g.createLinearGradient(0, baseY - 16, 0, baseY);
+        bg.addColorStop(0, "#93A5CC");
+        bg.addColorStop(1, "#5F719E");
+        g.fillStyle = bg;
+        rr(x - 32, baseY - 14, 64, 15, 7);
+        g.fill();
+        // Oxy, the little teal companion orb.
+        var ox = x + 46 + Math.sin(time * 2) * 4;
+        var oy = baseY - 28 + Math.cos(time * 2.6) * 3;
+        var og = g.createRadialGradient(ox - 2, oy - 3, 1, ox, oy, 9);
+        og.addColorStop(0, "#D8FFF6");
+        og.addColorStop(1, "#2FBFA5");
+        g.fillStyle = og;
+        g.beginPath();
+        g.arc(ox, oy, 8, 0, 6.29);
+        g.fill();
+        g.fillStyle = "#0E4A3E";
+        g.beginPath(); g.arc(ox - 2.5, oy - 1, 1.1, 0, 6.29); g.fill();
+        g.beginPath(); g.arc(ox + 2.5, oy - 1, 1.1, 0, 6.29); g.fill();
+        g.restore();
+      }
+
+      function draw() {
+        g.save();
+        if (shakeT > 0) {
+          g.translate(Math.sin(time * 70) * shakeT * 14, Math.cos(time * 63) * shakeT * 10);
+        }
+        drawBackground();
+        var i;
+        for (i = 0; i < enemies.length; i++) {
+          if (enemies[i].type === "saucer") drawSaucer(enemies[i]);
+          else drawRock(enemies[i]);
+        }
+        // Bullets.
+        for (i = 0; i < bullets.length; i++) {
+          var b = bullets[i];
+          g.strokeStyle = "rgba(255,243,176,0.6)";
+          g.lineWidth = 3;
+          g.beginPath();
+          g.moveTo(b.x, b.y + 12);
+          g.lineTo(b.x, b.y);
+          g.stroke();
+          g.fillStyle = "#FFF3B0";
+          g.shadowBlur = 8;
+          g.shadowColor = "#FFD98A";
+          g.beginPath();
+          g.arc(b.x, b.y, b.r, 0, 6.29);
+          g.fill();
+          g.shadowBlur = 0;
+        }
+        drawTurret();
+        // Particles.
+        for (i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          g.globalAlpha = clamp(p.life / p.maxLife, 0, 1);
+          g.fillStyle = p.color;
+          g.beginPath();
+          g.arc(p.x, p.y, p.r, 0, 6.29);
+          g.fill();
+        }
+        g.globalAlpha = 1;
+        // Floating texts.
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.font = "700 16px system-ui, sans-serif";
+        for (i = 0; i < floats.length; i++) {
+          g.globalAlpha = clamp(floats[i].life, 0, 1);
+          g.fillStyle = floats[i].color;
+          g.fillText(floats[i].text, floats[i].x, floats[i].y);
+        }
+        g.globalAlpha = 1;
+        // Start hint.
+        if (hintT > 0) {
+          var msg = ctx.t("tapHint");
+          g.font = "700 17px system-ui, sans-serif";
+          var tw = g.measureText(msg).width;
+          var pw = tw + 36, ph = 36, px = W / 2 - pw / 2, py = 14;
+          g.fillStyle = "rgba(11,16,38,0.78)";
+          rr(px, py, pw, ph, 18);
+          g.fill();
+          g.strokeStyle = "rgba(255,217,138,0.6)";
+          g.lineWidth = 1.5;
+          rr(px, py, pw, ph, 18);
+          g.stroke();
+          g.fillStyle = "#FFF3D6";
+          g.fillText(msg, W / 2, py + ph / 2 + 1);
+        }
+        g.restore();
+      }
+
+      ctx.onKey(function (e) {
+        if (!alive || finished) return;
+        if (e.down && e.key === "action") fireT = 0;
+      });
+      ctx.onPointer(function (e) {
+        if (!alive || finished) return;
+        if (e.type === "down") {
+          pointerDown = true;
+          pointerX = e.x;
+          fireT = 0;
+        } else if (e.type === "move") {
+          if (pointerDown) pointerX = e.x;
+        } else if (e.type === "up") {
+          pointerDown = false;
+        }
+      });
+
+      return {
+        start: function () {
+          ctx.dom.innerHTML = "";
+          ctx.keys.left = ctx.keys.right = ctx.keys.up = ctx.keys.down = ctx.keys.action = false;
+          finished = false;
+          time = 0;
+          elapsed = 0;
+          score = 0;
+          lives = 3;
+          streak = 0;
+          mult = 1;
+          spawnT = 0.5;
+          saucerT = 5;
+          fireT = 0;
+          muzzleT = 0;
+          pointerDown = false;
+          pointerX = null;
+          invulnT = 0;
+          shakeT = 0;
+          hintT = 3.5;
+          lastLevel = "";
+          turret = { x: W / 2 };
+          bullets = [];
+          enemies = [];
+          particles = [];
+          floats = [];
+          makeStars();
+          ctx.setScore(0);
+          syncHud();
+          ctx.touchButtons([
+            { id: "left", label: "◀", key: "left" },
+            { id: "action", label: ctx.t("fireBtn"), key: "action" },
+            { id: "right", label: "▶", key: "right" }
+          ]);
+          ctx.loop(function (dt) {
+            if (!alive) return;
+            update(dt);
+            draw();
+          });
+        },
+        destroy: function () {
+          alive = false;
+          try { ctx.touchButtons([]); } catch (e) {}
+        }
+      };
+    }
+  };
+})();
