@@ -203,10 +203,20 @@ function boot(){
  }
 
  var game=null;
+ var lastStartCountAt=0;
  function startGame(){
-   hideOverlay(); if(isSmall())enterImmersive(); fitCanvas(); setScore(0); setLevel("—"); started=true; ended=false; paused=false; lastTs=0;
-   try{var _all=lsGet(LS_GAMES,{});var _r=_all[gameId]||{best:0,stars:0,plays:0,lastPlayed:0};_r.starts=(+_r.starts||0)+1;_all[gameId]=_r;lsSet(LS_GAMES,_all);}catch(e){}
-   try{if(window.CE_act)CE_act("play");}catch(e){}
+   hideOverlay(); if(isSmall())enterImmersive(); fitCanvas(); setScore(0); setLevel("—");
+   /* Count exactly one start per play-session transition: a fresh start or an
+      explicit restart/again counts once; a double-fired click within 800 ms
+      (synthetic + real click landing together) must not count twice. */
+   var nowMs=Date.now();
+   var freshTransition=!started||ended;
+   if(freshTransition||nowMs-lastStartCountAt>=800){
+     lastStartCountAt=nowMs;
+     try{var _all=lsGet(LS_GAMES,{});var _r=_all[gameId]||{best:0,stars:0,plays:0,lastPlayed:0};_r.starts=(+_r.starts||0)+1;_r.lastPlayed=nowMs;_all[gameId]=_r;lsSet(LS_GAMES,_all);}catch(e){}
+     try{if(window.CE_act)CE_act("play");}catch(e){}
+   }
+   started=true; ended=false; paused=false; lastTs=0;
    document.getElementById("cePause").textContent="⏸";
    if(game&&game.destroy)try{game.destroy();}catch(e){}
    keyHandlers=[]; pointerHandlers=[]; loopFn=null;

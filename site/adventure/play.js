@@ -146,7 +146,7 @@ function drawElement(){
 function recordStars(){try{var meta=null;var list=window.CE_GAMES||[];for(var i=0;i<list.length;i++){if(list[i].id===game){meta=list[i];break;}}var stars=1;if(meta){if(meta.star3!=null&&score>=meta.star3)stars=3;else if(meta.star2!=null&&score>=meta.star2)stars=2;}var all={};try{all=JSON.parse(localStorage.getItem('ce-games-v1')||'{}');}catch(e2){all={};}if(!all||typeof all!=='object')all={};var rec=all[game]||{};rec.best=Math.max(rec.best||0,score);rec.stars=Math.max(rec.stars||0,stars);rec.plays=(rec.plays||0)+1;rec.lastPlayed=Date.now();all[game]=rec;localStorage.setItem('ce-games-v1',JSON.stringify(all));}catch(e){}}
 function discover(){card.hidden=false;document.getElementById('cardText').textContent=FACTS[game];drawElement();recordStars();try{var st=JSON.parse(localStorage.getItem('ce-stats')||'{}');st.games=(st.games||0)+1;st.best=Math.max(st.best||0,score);localStorage.setItem('ce-stats',JSON.stringify(st));}catch(e){}}
 function startTimer(){clearInterval(timer);time=0;timer=setInterval(function(){time++;hud();},1000);}
-function endGame(msg){clearInterval(timer);setStatus(msg);discover();}
+function endGame(msg){clearInterval(timer);sessionRunning=false;setStatus(msg);discover();}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function memoryGame(symbols,label){
   var deck=shuffle(symbols.concat(symbols)),open=[],matched=0,moves=0;
@@ -196,6 +196,7 @@ function guardianGame(){
   setStatus(T('earthStart'));
 }
 var GAMES={hop:hopGame,puzzle:function(){memoryGame(['🌍','🌋','🌊','☄️','🌙','⭐'].slice(0,3+diff*2),T('puzzleLabel'));},elements:function(){memoryGame(['H','O','C','Fe','Si','N'].slice(0,3+diff*2),T('elementsLabel'));},find:findGame,time:timeGame,earth:guardianGame};
-document.getElementById('start').addEventListener('click',function(){game=document.getElementById('game').value;diff=parseInt(document.getElementById('difficulty').value,10);score=0;card.hidden=true;document.onkeydown=null;hud();startTimer();try{var _all={};try{_all=JSON.parse(localStorage.getItem('ce-games-v1')||'{}');}catch(e){_all={};}if(!_all||typeof _all!=='object')_all={};var _r=_all[game]||{};_r.starts=(+_r.starts||0)+1;_all[game]=_r;localStorage.setItem('ce-games-v1',JSON.stringify(_all));}catch(e){}try{if(window.CE_act)CE_act('play');}catch(e){}GAMES[game]();});
+var lastStartCountAt=0,lastStartGame='',sessionRunning=false;
+document.getElementById('start').addEventListener('click',function(){game=document.getElementById('game').value;diff=parseInt(document.getElementById('difficulty').value,10);score=0;card.hidden=true;document.onkeydown=null;hud();startTimer();var nowMs=Date.now();var freshTransition=!sessionRunning||game!==lastStartGame;if(freshTransition||nowMs-lastStartCountAt>=800){lastStartCountAt=nowMs;lastStartGame=game;try{var _all={};try{_all=JSON.parse(localStorage.getItem('ce-games-v1')||'{}');}catch(e){_all={};}if(!_all||typeof _all!=='object')_all={};var _r=_all[game]||{};_r.starts=(+_r.starts||0)+1;_r.lastPlayed=nowMs;_all[game]=_r;localStorage.setItem('ce-games-v1',JSON.stringify(_all));}catch(e){}try{if(window.CE_act)CE_act('play');}catch(e){}}sessionRunning=true;GAMES[game]();});
 hud();
 })();
