@@ -26,6 +26,10 @@ jobs:
           cp publishing/library-canon.css site/library-canon.css
           python3 -m py_compile tools/apply_library.py
           python3 tools/apply_library.py
+      - name: Generate and validate public knowledge review
+        run: |
+          python3 -m py_compile tools/apply_knowledge_review.py
+          python3 tools/apply_knowledge_review.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
