@@ -60,3 +60,67 @@ for url in routes:
   target=ROOT/href.strip("/")
   assert target.is_file() or (target/"index.html").is_file(),(url,href)
 print("Validated 48 public review pages and local href targets; feedback delivery not tested.")
+
+# Reuse the actual localized preface reader shell, not a second preference engine.
+for lang in defs:
+ vi=lang=="vi"
+ shell=(ROOT/lang/"preface/index.html").read_text(encoding="utf-8")
+ start=shell.index('<article class="reader" id="scrollReader">')
+ end=shell.index("</article>",start)+len("</article>")
+ main=shell.index("<main")
+ controls=shell.index('<div class="resume-banner"',main)
+ review_start=shell.index('<div class="rv-wrap"',end)
+ review_end=shell.index('<nav class="bottom-nav"',review_start)
+ review=shell[review_start:review_end]
+ reader_script=shell[shell.index("<script>",shell.index("</main>",review_end)):shell.index("<footer",review_end)]
+ # Keep the existing reader controls, theme menu, navigation and footer.
+ for url in [u for u in routes if u.startswith("/"+lang+"/")]:
+  target=ROOT/url.strip("/")/"index.html"
+  old=target.read_text(encoding="utf-8")
+  title=html.unescape(re.search(r"<h1>(.*?)</h1>",old).group(1))
+  body=old.split("</h1>",1)[1].split("</main>",1)[0]
+  is_hub=url in (f"/{lang}/wiki/",f"/{lang}/observatory/")
+  prefix=shell[:main]
+  prefix=re.sub(r"<title>.*?</title>",f"<title>{E(title)} | CarboEvera</title>",prefix,count=1,flags=re.S)
+  prefix=re.sub(r'<link rel="(?:canonical|alternate)"[^>]*>','',prefix)
+  prefix=prefix.replace("</head>",f'<link rel="canonical" href="{BASE}{url}"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/knowledge-review.css"></head>')
+  prefix=re.sub(r'<meta (?:name="description"|property="og:[^"]+")[^>]*>','',prefix)
+  prefix=re.sub(r'window.CE_ROUTE_TYPE="[^"]+"','window.CE_ROUTE_TYPE="knowledge_review"',prefix)
+  prefix=re.sub(r'window.CE_CONTENT_ID=[^;]+','window.CE_CONTENT_ID=null',prefix)
+  other="en" if vi else "vi"
+  nav=f'<p><a href="/{lang}/wiki/">Encyclopedia</a> · <a href="/{lang}/observatory/">Observatory</a> · <a href="/{other}/{url.strip("/").split("/",1)[1]}/">'+("English" if vi else "Tiếng Việt")+'</a></p>'
+  heading=f'<main id="main"><section class="block"><div class="wrap" style="max-width:1060px">{nav}<p class="eyebrow">'+("Bản phản biện · 0.1" if vi else "Public review · 0.1")+f'</p><h1 class="sec">{E(title)}</h1>'
+  footer=shell[shell.index("<footer",review_end):]
+  if is_hub:
+   label="Tìm kiếm theo tên hoặc nội dung" if vi else "Search by title or content"
+   entries=[]
+   if "observatory" in url:
+    for i,s in enumerate(D["stories"],1):
+     entries.append((f"/{lang}/observatory/story-{i:03}/",s[1 if vi else 0],s[4 if vi else 3],s[2]))
+   else:
+    for i,s in enumerate(["good-luck","bad-luck"]):
+     entries.append((f"/{lang}/wiki/{s}/",defs[lang][i],defs[lang][i+2],s))
+   cards=''.join(f'<li data-search="{E(t+" "+d+" "+tag)}"><a href="{u}"><strong>{E(t)}</strong></a><p>{E(d[:160])}…</p></li>' for u,t,d,tag in entries)
+   content=f'<label for="krSearch">{label}</label><input id="krSearch" type="search" class="rv-input" placeholder="{label}"><p id="krCount" role="status"></p><ul class="kr-grid" id="krList">{cards}</ul>'
+   content+='<script>(function(){const q=document.getElementById("krSearch"),items=[...document.querySelectorAll("#krList li")],count=document.getElementById("krCount");const norm=s=>s.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/đ/g,"d");function filter(){let n=0;const words=norm(q.value).trim().split(/\\s+/);items.forEach(el=>{el.hidden=!words.every(w=>norm(el.dataset.search).includes(w));if(!el.hidden)n++});count.textContent=n+" / "+items.length}q.addEventListener("input",filter);filter()})();</script>'
+   result=prefix+heading+content+"</div></section></main>"+footer
+  else:
+   # Use original in-page review, including selected passage and shared limit.
+   body=re.sub(r'<section><h2>.*?</form></section>','',body,flags=re.S)
+   body=body.replace("<article>","").replace("</article>","")
+   body=re.sub(r'<h2>(.*?)</h2>',r'<p class="preface-sec"><strong>\1</strong></p>',body)
+   body=re.sub(r'<ul>(.*?)</ul>',lambda m:re.sub(r'<li>(.*?)</li>',r'<p>\1</p>',m.group(1)),body,flags=re.S)
+   body=re.sub(r'(?<![>])<a ', '<a ',body)
+   # Include links in paragraph-based pagination.
+   body=re.sub(r'(</p>)(<a .*?</a>)',r'\1<p>\2</p>',body)
+   rv=re.sub(r'data-title="[^"]*"',f'data-title="{E(title)} · 0.1"',review,count=1)
+   rv=re.sub(r'data-path="[^"]*"',f'data-path="{url}"',rv,count=1)
+   rv=re.sub(r'<input class="rv-input rv-name"[^>]*>','<input class="rv-input rv-name" id="rvName" type="hidden">',rv,count=1)
+   rv=re.sub(r'<label class="rv-label" for="rvName">.*?</label>','',rv,count=1)
+   rv=rv.replace('<form class="rv-form" novalidate>','<form class="rv-form" novalidate><p>'+("Không gửi thông tin cá nhân." if vi else "Do not share personal information.")+'</p>')
+   exports='<div class="controls"><button type="button" onclick="window.print()">'+("In / Lưu PDF" if vi else "Print / Save PDF")+'</button></div>'
+   result=prefix+heading+shell[controls:start]+f'<article class="reader" id="scrollReader">{body}</article>'+exports+rv+"</div></section></main>"+reader_script+footer
+  target.write_text(result,encoding="utf-8")
+with (ROOT/"knowledge-review.css").open("a",encoding="utf-8") as f:
+ f.write("\n.kr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;list-style:none;padding:0}.kr-grid li{padding:20px;border:1px solid var(--muted);border-radius:14px}.kr-grid li[hidden]{display:none}.kr-grid p{overflow-wrap:anywhere}#krSearch{width:100%;max-width:680px;min-height:44px;font:inherit}@media print{header,footer,.controls,.rv-wrap,.settings-panel,.resume-banner,.focus-exit,.progress,#pagedWrap,nav,.skip-link{display:none!important}#scrollReader{display:block!important;color:#111!important;background:white!important}body{background:white!important;color:#111!important}}")
+print("Applied shared localized reader shell and searchable catalogs.")
