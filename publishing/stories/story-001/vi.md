@@ -1,10 +1,10 @@
 *Ngày mà mọi thứ đều hỏng, trừ một tình bạn.*
 
-Nitro thức dậy với một niềm tin mãnh liệt rằng hôm nay sẽ là ngày tuyệt vời nhất trong lịch sử vũ trụ.
+Nitro vừa mở mắt đã tin chắc: hôm nay sẽ là ngày tuyệt nhất lịch sử vũ trụ.
 
-Cậu đã dành ba tuần để chế tạo một chiếc tàu thăm dò nhỏ. Nó có động cơ mới, hệ thống định hướng thông minh và một chiếc ghế có thể tự điều chỉnh theo tâm trạng của người lái.
+Nitro đã bỏ ra cả ba tuần để chế tạo một chiếc tàu thăm dò nhỏ. Nó có động cơ mới, hệ thống định hướng thông minh và một chiếc ghế có thể tự điều chỉnh theo tâm trạng của người lái.
 
-Ít nhất, đó là những gì Nitro viết trong bản giới thiệu.
+Ít nhất, đó là những gì Nitro viết trong tờ giới thiệu.
 
 Carbo từng ngồi thử chiếc ghế ấy.
 
@@ -12,7 +12,7 @@ Nó ném cậu xuống sàn.
 
 Nitro giải thích rằng hệ thống vẫn đang học cách nhận biết tâm trạng.
 
-Carbo cho rằng chiếc ghế có tâm trạng riêng.
+Carbo ngờ rằng chiếc ghế có tâm trạng riêng.
 
 Hôm nay, Nitro sẽ trình diễn phát minh trước tất cả mọi người. Cậu thậm chí đã chuẩn bị sẵn bài phát biểu nhận giải, mặc dù chẳng ai tổ chức cuộc thi nào cả.
 
@@ -24,7 +24,7 @@ Ngay lúc ấy, cánh cửa tự động đóng lại, kẹp một góc áo củ
 
 Nitro nhìn cánh cửa.
 
-— Ta sẽ bỏ qua sự thiếu tôn trọng này.
+— Cái cửa này… ta sẽ bỏ qua lần này.
 
 Đó là chuyện không may đầu tiên trong ngày.
 
@@ -54,11 +54,11 @@ Nitro thôi mỉm cười.
 
 Chiếc tàu đâm vào giá dụng cụ.
 
-Một chiếc hộp rơi xuống, làm đứt dây kết nối của trạm sạc.
+Cú va làm động cơ ngừng hoạt động.
 
-Động cơ ngừng hoạt động.
+Một chiếc hộp trên giá cũng rơi xuống, làm đứt dây kết nối của trạm sạc.
 
-Cả chiếc tàu đáp xuống bằng một âm thanh mà Nitro không muốn đưa vào bất kỳ tài liệu quảng cáo nào.
+Chiếc tàu đáp xuống kèm một tiếng động mà Nitro chẳng muốn đưa vào tờ giới thiệu.
 
 Carbo vừa bước vào.
 
@@ -76,11 +76,11 @@ Byte tiến lại gần và bắt đầu ghi nhận sự cố.
 
 — Có ba thiết bị bị ảnh hưởng.
 
-— Bốn! — Nitro chỉ vào ngực mình. — Lòng tự trọng của tớ nữa!
+— Bốn! — Nitro chỉ vào ngực mình. — Cái tự ái của tớ nữa!
 
 Byte bổ sung vào báo cáo:
 
-*Thiết bị thứ tư: chưa xác định được vị trí linh kiện.*
+*Thiết bị thứ tư: tự ái của Nitro (chưa xác định được vị trí linh kiện).*
 
 Đến giữa trưa, Nitro đã có một danh sách dài những chuyện không may.
 
@@ -140,13 +140,13 @@ Gravix nghe xong, hỏi:
 
 Nitro im lặng.
 
-— Còn giá dụng cụ đổ có liên quan đến trạm sạc bị hỏng không?
+— Còn cú va có liên quan đến trạm sạc bị hỏng không?
 
 Nitro bắt đầu nhìn lại căn phòng.
 
 Carbo reo lên:
 
-— Tớ biết rồi! Có những chuyện xui xẻo là bạn bè của nhau!
+— Tớ biết rồi! Có những chuyện xui xẻo chơi thân với nhau!
 
 Gravix nhướng mày.
 
@@ -156,7 +156,7 @@ Byte sửa lại báo cáo.
 
 Nitro nhìn danh sách của mình.
 
-Lần đầu tiên trong ngày, cậu tự hỏi liệu mình có đang đếm nhiều lần những hậu quả của cùng một sự cố ban đầu hay không.
+Lần đầu tiên trong ngày, cậu tự hỏi: trong danh sách này, có bao nhiêu chuyện bắt nguồn từ cùng một sai lầm?
 
 Carbo tìm được một hộp quân domino.
 
@@ -216,13 +216,13 @@ Nitro cũng ghi lại.
 
 Nhưng cậu viết bằng chữ lớn hơn.
 
-Nitro vẫn chưa hoàn toàn bị thuyết phục.
+Nitro vẫn chưa phục.
 
 — Nhưng cánh cửa kẹp áo chẳng liên quan gì đến cốc nước. Hai chuyện không may liên tiếp thì sao?
 
 Byte lấy một đồng xu dùng trong bộ trò chơi của Carbo.
 
-— Giả sử đây là một đồng xu cân bằng và mỗi lần tung độc lập với lần trước.
+— Giả sử đây là một đồng xu cân đối và mỗi lần tung độc lập với lần trước.
 
 Byte tung đồng xu.
 
@@ -254,7 +254,7 @@ Nitro cầm lấy đồng xu.
 
 — Vậy sau ba lần mặt ngửa, khả năng lần tiếp theo ra mặt sấp vẫn không tăng lên?
 
-— Đúng, với các điều kiện giả định của thí nghiệm.
+— Đúng. Đồng xu vẫn cân đối, và lần tung trước không ảnh hưởng đến lần sau.
 
 Nitro suy nghĩ.
 
@@ -278,7 +278,7 @@ Gravix gia cố giá dụng cụ.
 
 Carbo lau sạch bàn điều khiển và đặt một chiếc biển nhỏ bên cạnh:
 
-**KHU VỰC CẤM NƯỚC TRÁI CÂY — KỂ CẢ CỦA THIÊN TÀI.**
+**CẤM MANG NƯỚC TRÁI CÂY VÀO — THIÊN TÀI CŨNG KHÔNG NGOẠI LỆ.**
 
 Nitro định tháo chiếc biển xuống.
 
@@ -304,7 +304,7 @@ Carbo mỉm cười.
 
 — Thứ gì?
 
-— Chiếc ghế tự điều chỉnh tâm trạng của cậu.
+— Chiếc ghế tự chỉnh theo tâm trạng của cậu.
 
 Nitro bật cười.
 
@@ -332,7 +332,7 @@ Cậu viết lại:
 
 Nitro đọc lại.
 
-Có vẻ hơi thiếu vẻ vĩ đại.
+Nghe hơi kém hoành tráng.
 
 Cậu thêm một dòng:
 
