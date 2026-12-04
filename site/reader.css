@@ -42,10 +42,10 @@
 /* V3.8 semantic tokens — Classic Blue default */
 :root,html[data-theme="blue"]{color-scheme:light;
   --canvas:#F0F7FF; --surface:#FFFFFF; --surface-raised:#FFFFFF; --text:#17334E; --text-muted:#465D73; --heading:#102B43;
-  --link:#165DA0; --border:#C4D6E8; --header-bg:#FFFFFF; --header-text:#102B43; --action-bg:#165DA0; --action-text:#FFFFFF;
+  --link:#165DA0; --border:#C4D6E8; --header-bg:#2583D5; --header-text:#081D32; --action-bg:#165DA0; --action-text:#FFFFFF;
   --focus-ring:#165DA0; --selection-bg:#B9D9F7; --selection-text:#102B43; --overlay:rgba(16,43,67,.55);
   --reader-bg:#FFFFFF; --reader-text:#17334E; --success:#1E7A46; --warning:#8A5A00; --error:#B3261E;
-  --hero-a:#0B1026; --hero-b:#23396C; --hero-text:#FFFFFF; --hero-muted:#D9DEFF; --hero-card:rgba(255,255,255,.07); --hero-line:rgba(255,255,255,.16); --hero-accent:#FFD98A;}
+  --hero-a:#E1EFFD; --hero-b:#F0F7FF; --hero-text:#102B43; --hero-muted:#465D73; --hero-card:#FFFFFF; --hero-line:#C4D6E8; --hero-accent:#165DA0;}
 html[data-theme="light"]{color-scheme:light;
   --canvas:#F5F6F8; --surface:#FFFFFF; --surface-raised:#FFFFFF; --text:#202B38; --text-muted:#526070; --heading:#202B38;
   --link:#165DA0; --border:#CCD3DB; --header-bg:#FFFFFF; --header-text:#202B38; --action-bg:#165DA0; --action-text:#FFFFFF;
@@ -445,3 +445,17 @@ footer.site strong{color:var(--header-text)!important}
 .knowledge-page .reader{border:1px solid var(--border);overflow-wrap:anywhere}
 .knowledge-page .controls button{min-height:44px}
 @media(prefers-reduced-motion:reduce){.knowledge-page *{transition:none!important}}
+
+/* V4: shared semantic form surfaces; preserve game-specific canvas artwork. */
+:root{--surface-muted:var(--canvas)}
+header.site .logo span{color:inherit}
+header.site .nav nav a:hover{color:var(--header-text)}
+footer.site a{color:var(--header-text)}
+html[data-theme="blue"] #stars{opacity:.12}
+.hero .btn-gold{background:var(--action-bg);color:var(--action-text);box-shadow:none}
+.hero .btn-ghost{color:var(--hero-text)}
+:where(form, .rv-panel, .settings-panel, .login-card) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]),textarea,select){background:var(--surface-raised);color:var(--text);border:1px solid var(--border);font:inherit;max-width:100%;border-radius:10px;padding:.65rem .8rem}
+:where(form,.rv-panel,.settings-panel) :is(input,textarea)::placeholder{color:var(--text-muted);opacity:1}
+:where(form,.rv-panel,.settings-panel) :is(input,textarea,select,button):focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+input:is([type=checkbox],[type=radio],[type=range]){accent-color:var(--action-bg)}
+[data-theme-opt=paper],[data-theme-opt=sepia],[data-theme-opt=system],[data-set-theme=paper],[data-set-theme=sepia],[data-set-theme=system]{display:none!important}
