@@ -156,7 +156,7 @@ Pourtant, Nitro n’était pas tout à fait convaincu.
 
 Byte prit une pièce dans la boîte de jeux de Carbo.
 
-— Imaginons que cette pièce ne soit pas truquée et que chaque lancer soit indépendant du précédent.
+— Imaginons qu’on ait autant de chances de faire pile que face, et qu’un lancer ne change rien au suivant.
 
 Il lança la pièce. Face.
 
