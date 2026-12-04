@@ -1,0 +1,332 @@
+{
+  "version": "2026-12-04",
+  "source": {
+    "repository": "ddtbnt/CarboEvera",
+    "books": "canon/volume-registry.json",
+    "sagas": "canon/saga-registry.json",
+    "wisdom": "editorial/HUMAN_WISDOM_FRAMEWORK.md"
+  },
+  "policy": "Approved architecture and public metadata only; publication of manuscript content requires separate author approval",
+  "books": [
+    {
+      "id": "VOL-000",
+      "number": 1,
+      "title": "Before Earth",
+      "period": "Before the formation of Earth",
+      "color": "#7C5CFF",
+      "theme": {
+        "en": "Motion and transformation",
+        "vi": "Vận động và chuyển hóa",
+        "fr": "Mouvement et transformation"
+      },
+      "sagas": [
+        {
+          "id": "SAGA-001",
+          "number": 1,
+          "title": "The Star That Made Us",
+          "era": "Before Earth"
+        },
+        {
+          "id": "SAGA-002",
+          "number": 2,
+          "title": "The Birth of a Home",
+          "era": "Before Earth"
+        }
+      ]
+    },
+    {
+      "id": "VOL-001",
+      "number": 2,
+      "title": "Hadean",
+      "period": "4.6–4.0 billion years ago",
+      "color": "#E4572E",
+      "theme": {
+        "en": "Survival and rebuilding",
+        "vi": "Sinh tồn và tái thiết",
+        "fr": "Survie et reconstruction"
+      },
+      "sagas": [
+        {
+          "id": "SAGA-003",
+          "number": 3,
+          "title": "Born in Chaos",
+          "era": "Hadean"
+        },
+        {
+          "id": "SAGA-004",
+          "number": 4,
+          "title": "Broken but Not Gone",
+          "era": "Hadean"
+        },
+        {
+          "id": "SAGA-005",
+          "number": 5,
+          "title": "Learning to Share",
+          "era": "Hadean"
+        }
+      ]
+    },
+    {
+      "id": "VOL-002",
+      "number": 3,
+      "title": "Archean",
+      "period": "4.0–2.5 billion years ago",
+      "color": "#2EA6C9",
+      "theme": {
+        "en": "Connection and life",
+        "vi": "Mối liên hệ và sự sống",
+        "fr": "Interdépendance et vie"
+      },
+      "sagas": [
+        {
+          "id": "SAGA-006",
+          "number": 6,
+          "title": "Small Beginnings",
+          "era": "Eoarchean"
+        },
+        {
+          "id": "SAGA-007",
+          "number": 7,
+          "title": "Better Together",
+          "era": "Paleoarchean"
+        },
+        {
+          "id": "SAGA-008",
+          "number": 8,
+          "title": "The Price of Power",
+          "era": "Mesoarchean"
+        },
+        {
+          "id": "SAGA-009",
+          "number": 9,
+          "title": "Promises to Keep",
+          "era": "Neoarchean"
+        }
+      ]
+    },
+    {
+      "id": "VOL-003",
+      "number": 4,
+      "title": "Proterozoic",
+      "period": "2.5 billion–541 million years ago",
+      "color": "#5B8DEF",
+      "theme": {
+        "en": "Accumulation and transformation",
+        "vi": "Tích lũy và chuyển hóa",
+        "fr": "Accumulation et transformation"
+      },
+      "sagas": [
+        {
+          "id": "SAGA-010",
+          "number": 10,
+          "title": "Too Much of a Good Thing",
+          "era": "Siderian"
+        },
+        {
+          "id": "SAGA-011",
+          "number": 11,
+          "title": "The World We Changed",
+          "era": "Rhyacian"
+        },
+        {
+          "id": "SAGA-012",
+          "number": 12,
+          "title": "Starting Over",
+          "era": "Orosirian"
+        },
+        {
+          "id": "SAGA-013",
+          "number": 13,
+          "title": "Bridges, Not Walls",
+          "era": "Statherian"
+        },
+        {
+          "id": "SAGA-014",
+          "number": 14,
+          "title": "The Quiet Years",
+          "era": "Mesoproterozoic"
+        },
+        {
+          "id": "SAGA-015",
+          "number": 15,
+          "title": "Nothing Stands Still",
+          "era": "Tonian"
+        },
+        {
+          "id": "SAGA-016",
+          "number": 16,
+          "title": "The Longest Winter",
+          "era": "Cryogenian"
+        },
+        {
+          "id": "SAGA-017",
+          "number": 17,
+          "title": "Room for Everyone",
+          "era": "Ediacaran"
+        }
+      ]
+    },
+    {
+      "id": "VOL-004",
+      "number": 5,
+      "title": "Paleozoic",
+      "period": "541–252 million years ago",
+      "color": "#4CAF7D",
+      "theme": {
+        "en": "Diversity and adaptation",
+        "vi": "Đa dạng và thích nghi",
+        "fr": "Diversité et adaptation"
+      },
+      "sagas": [
+        {
+          "id": "SAGA-018",
+          "number": 18,
+          "title": "Different Is Beautiful",
+          "era": "Cambrian"
+        },
+        {
+          "id": "SAGA-019",
+          "number": 19,
+          "title": "A Fragile Paradise",
+          "era": "Ordovician"
+        },
+        {
+          "id": "SAGA-020",
+          "number": 20,
+          "title": "One Step Beyond",
+          "era": "Silurian"
+        },
+        {
+          "id": "SAGA-021",
+          "number": 21,
+          "title": "The Courage to Change",
+          "era": "Devonian"
+        },
+        {
+          "id": "SAGA-022",
+          "number": 22,
+          "title": "The Weight of Plenty",
+          "era": "Carboniferous"
+        },
+        {
+          "id": "SAGA-023",
+          "number": 23,
+          "title": "When Kingdoms Fall",
+          "era": "Permian"
+        }
+      ]
+    },
+    {
+      "id": "VOL-005",
+      "number": 6,
+      "title": "Mesozoic",
+      "period": "252–66 million years ago",
+      "color": "#D9A441",
+      "theme": {
+        "en": "Love and loss",
+        "vi": "Tình yêu và mất mát",
+        "fr": "Amour et perte"
+      },
+      "sagas": [
+        {
+          "id": "SAGA-024",
+          "number": 24,
+          "title": "Second Chances",
+          "era": "Triassic"
+        },
+        {
+          "id": "SAGA-025",
+          "number": 25,
+          "title": "Walking with Giants",
+          "era": "Jurassic"
+        },
+        {
+          "id": "SAGA-026",
+          "number": 26,
+          "title": "Goodbye, My Friend",
+          "era": "Cretaceous"
+        }
+      ]
+    },
+    {
+      "id": "VOL-006",
+      "number": 7,
+      "title": "Paleogene",
+      "period": "66–23 million years ago",
+      "color": "#E07B39",
+      "theme": {
+        "en": "Hope and renewal",
+        "vi": "Hy vọng và khởi đầu mới",
+        "fr": "Espoir et renouveau"
+      },
+      "sagas": [
+        {
+          "id": "SAGA-027",
+          "number": 27,
+          "title": "Life Begins Again",
+          "era": "Paleogene"
+        }
+      ]
+    },
+    {
+      "id": "VOL-007",
+      "number": 8,
+      "title": "Neogene",
+      "period": "23–2.6 million years ago",
+      "color": "#B59A5B",
+      "theme": {
+        "en": "Learning and understanding",
+        "vi": "Học hỏi và nhận thức",
+        "fr": "Apprentissage et connaissance"
+      },
+      "sagas": [
+        {
+          "id": "SAGA-028",
+          "number": 28,
+          "title": "The Age of Learning",
+          "era": "Neogene"
+        }
+      ]
+    },
+    {
+      "id": "VOL-008",
+      "number": 9,
+      "title": "Quaternary",
+      "period": "2.6 million years ago–today",
+      "color": "#E89B3C",
+      "theme": {
+        "en": "Humanity and society",
+        "vi": "Nhân tính và xã hội",
+        "fr": "Humanité et société"
+      },
+      "sagas": [
+        {
+          "id": "SAGA-029",
+          "number": 29,
+          "title": "What Makes Us Human?",
+          "era": "Quaternary"
+        }
+      ]
+    },
+    {
+      "id": "VOL-009",
+      "number": 10,
+      "title": "Humanity & Beyond",
+      "period": "Human history and possible futures",
+      "color": "#8B7AFF",
+      "theme": {
+        "en": "Wisdom and responsibility",
+        "vi": "Trí tuệ và trách nhiệm",
+        "fr": "Sagesse et responsabilité"
+      },
+      "sagas": [
+        {
+          "id": "SAGA-030",
+          "number": 30,
+          "title": "Our Responsibility",
+          "era": "Humanity & Beyond"
+        }
+      ]
+    }
+  ]
+}
