@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap");
 
 .preface-kicker{text-align:center;letter-spacing:.35em;font-family:var(--font-display);font-weight:700;color:var(--gold2);margin-top:.4em}
 .preface-title{text-align:center;font-family:var(--font-display);font-weight:700;font-size:1.5em;margin:.1em 0 .2em}
@@ -459,3 +460,8 @@ footer.site a{color:var(--header-text)}
 :where(form,.rv-panel,.settings-panel) :is(input,textarea,select,button):focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
 input:is([type=checkbox],[type=radio],[type=range]){accent-color:var(--action-bg)}
 [data-theme-opt=paper],[data-theme-opt=sepia],[data-theme-opt=system],[data-set-theme=paper],[data-set-theme=sepia],[data-set-theme=system]{display:none!important}
+
+/* Shared reading typography: full Vietnamese glyph coverage and natural spacing. */
+:root{--font-read:"Noto Serif",Georgia,"Times New Roman",serif;--font-body:Inter,"Noto Sans",system-ui,sans-serif}
+.reader,.book .page,.comic-page{font-family:var(--font-read);letter-spacing:normal;word-spacing:normal;font-kerning:normal;text-align:start;line-height:var(--reader-lh,1.8)}
+.reader p,.book .page p,.comic-page p{letter-spacing:normal;word-spacing:normal;text-align:start;overflow-wrap:break-word;word-break:normal}
