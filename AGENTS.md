@@ -34,3 +34,12 @@ family novel across 4.54 billion years of Earth history: 10 volumes, 30 sagas.
   `site/en/ages/vol-000..009/`, `site/en/sagas/saga-001..030/`,
   `site/adventure/` Play & Discover games, `site/en/feedback/` reader form,
   `site/en/dashboard/` admin only.
+
+
+## Author-approved Library release (2026-12-04)
+- Ten Books, thirty Sagas: 2,3,4,8,6,3,1,1,1,1, in that order. Never use three Sagas per Book.
+- Canonical public catalogue: `publishing/library-canon.json`. Deploy-stage renderer: `tools/apply_library.py`. Responsive CSS: `publishing/library-canon.css`. GitHub Actions copies public assets into `site/`, regenerates 165 navigation/content pages, validates 30 Book pages and 90 Saga pages, then deploys.
+- `site/` is generated and can be replaced by the private export pipeline. Never delete or overwrite root `publishing/`, root `tools/apply_library.py` or the deployment-generation step.
+- Keep stable existing route identifiers /en|vi|fr/ages/vol-XXX/ and /en|vi|fr/sagas/saga-XXX/. No fabricated completed chapters; Preface is not a Saga.
+- English titles are original, subject to approved literary localization. Human wisdom/plot notes are private editorial guidance, not public spoilers.
+- When changing the private canon registries, reconcile this public manifest and test all language views before publishing.
