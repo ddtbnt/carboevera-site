@@ -65,10 +65,10 @@ html[data-theme="sepia"]{color-scheme:light;
   --reader-bg:#F3E7D0; --reader-text:#513D27; --success:#2E6B34; --warning:#7A5200; --error:#A52A1F;
   --hero-a:#D7C29D; --hero-b:#EBDDBE; --hero-text:#513D27; --hero-muted:#68533D; --hero-card:rgba(243,231,208,.85); --hero-line:#BCA78A; --hero-accent:#76502D;}
 html[data-theme="dark"]{color-scheme:dark;
-  --canvas:#111827; --surface:#1E293B; --surface-raised:#263449; --text:#E4EAF2; --text-muted:#B6C2D2; --heading:#E4EAF2;
-  --link:#8CC5FF; --border:#45556B; --header-bg:#182234; --header-text:#E4EAF2; --action-bg:#8CC5FF; --action-text:#102033;
+  --canvas:#1C293B; --surface:#26364B; --surface-raised:#30435A; --text:#E4EAF2; --text-muted:#BFCFE0; --heading:#E4EAF2;
+  --link:#8CC5FF; --border:#53677F; --header-bg:#243348; --header-text:#E4EAF2; --action-bg:#8CC5FF; --action-text:#102033;
   --focus-ring:#8CC5FF; --selection-bg:#2C4A73; --selection-text:#E4EAF2; --overlay:rgba(0,0,0,.65);
-  --reader-bg:#1E293B; --reader-text:#E4EAF2; --success:#5FC98B; --warning:#E8B34B; --error:#FF9A94;
+  --reader-bg:#223146; --reader-text:#E4EAF2; --success:#5FC98B; --warning:#E8B34B; --error:#FF9A94;
   --hero-a:#0B1026; --hero-b:#1D2A5E; --hero-text:#E4EAF2; --hero-muted:#B6C2D2; --hero-card:rgba(255,255,255,.06); --hero-line:#45556B; --hero-accent:#FFD98A;}
 /* Legacy variable mapping (existing components keep working) */
 :root{--paper:var(--canvas); --paper2:var(--surface); --card:var(--surface); --line:var(--border); --muted:var(--text-muted)}
