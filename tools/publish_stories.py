@@ -74,6 +74,16 @@ class Shell:
         review_markup, review_js = source[review:bottom].split("<script>", 1)
         reader_js = source[source.index("<script>", bottom) + len("<script>"):footer]
         runtime = review_js.split("</script>", 1)[0] + reader_js.split("</script>", 1)[0]
+        # Reveal the static article before restoring its scroll anchor when leaving paged mode.
+        transition = "gotoAnchor(a);saveReading();if(save&&_from!==m)"
+        if transition not in runtime:
+            raise ValueError(f"Reader mode transition changed in the {lang} preface")
+        runtime = runtime.replace(
+            transition,
+            "if(mode==='continuous')render();if(save||mode!=='continuous')gotoAnchor(a);"
+            "if(save)saveReading();if(save&&_from!==m)",
+            1,
+        )
         assets = ROOT / "shared"
         assets.mkdir(exist_ok=True)
         (assets / f"story-reader-{lang}.js").write_text(
