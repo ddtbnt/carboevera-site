@@ -394,15 +394,7 @@ Suy nghĩ một lúc, cậu thêm:
 
 *Nơi chúng mình muốn quay lại.*
 
-Họ không đến được đài quan sát ban đầu trong chuyến đi ấy.
-
-Một lịch trình đã bị bỏ lỡ.
-
-Một thiết bị đã phải thay thế.
-
-Một khoản tiền ngoài dự tính.
-
-Những điều bất lợi đó vẫn tồn tại, dù cả nhóm đã có những trải nghiệm đẹp.
+Họ vẫn lỡ buổi tham quan, và con tàu vẫn phải thay linh kiện.
 
 Nhưng Carbo mang về một bức ảnh của vùng hình thành sao, một câu chuyện về con ngựa và một người bạn mới.
 
