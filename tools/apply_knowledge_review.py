@@ -13,8 +13,8 @@ defs={
 routes=[]
 for lang in defs:
  vi=lang=="vi"
- wiki="Bách khoa tri thức" if vi else "Encyclopedia of Becoming"
- obs="Tản mạn" if vi else "The Observatory"
+ wiki="Bách khoa tri thức" if vi else "Encyclopedia"
+ obs="Tản mạn" if vi else "Observatory"
  template=(ROOT/lang/"feedback/index.html").read_text(encoding="utf-8")
  action=re.search(r'<form action="([^"]+)"',template).group(1)
  def link(path,label):return f'<a href="/{lang}/{path}/">{E(label)}</a>'
@@ -86,7 +86,7 @@ for lang in defs:
   prefix=prefix.replace("</head>",f'<link rel="canonical" href="{BASE}{url}"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/knowledge-review.css"></head>')
   prefix=re.sub(r'<meta (?:name="description"|property="og:[^"]+")[^>]*>','',prefix)
   prefix=re.sub(r'window.CE_ROUTE_TYPE="[^"]+"','window.CE_ROUTE_TYPE="knowledge_review"',prefix)
-  prefix=re.sub(r'window.CE_CONTENT_ID=[^;]+','window.CE_CONTENT_ID=null',prefix)
+  prefix=re.sub(r'window.CE_CONTENT_ID=[^;]+',lambda m:"window.CE_CONTENT_ID="+json.dumps(url.strip("/").split("/",1)[1]),prefix)
   other="en" if vi else "vi"
   nav=f'<p><a href="/{lang}/wiki/">Encyclopedia</a> · <a href="/{lang}/observatory/">Observatory</a> · <a href="/{other}/{url.strip("/").split("/",1)[1]}/">'+("English" if vi else "Tiếng Việt")+'</a></p>'
   heading=f'<main id="main"><section class="block"><div class="wrap" style="max-width:1060px">{nav}<p class="eyebrow">'+("Bản phản biện · 0.1" if vi else "Public review · 0.1")+f'</p><h1 class="sec">{E(title)}</h1>'
@@ -120,7 +120,16 @@ for lang in defs:
    rv=rv.replace('<form class="rv-form" novalidate>','<form class="rv-form" novalidate><p>'+("Không gửi thông tin cá nhân." if vi else "Do not share personal information.")+'</p>')
    exports='<div class="controls"><button type="button" onclick="window.print()">'+("In / Lưu PDF" if vi else "Print / Save PDF")+'</button></div>'
    result=prefix+heading+shell[controls:start]+f'<article class="reader" id="scrollReader">{body}</article>'+exports+rv+"</div></section></main>"+reader_script+footer
-  target.write_text(result,encoding="utf-8")
+  target.write_text(result.replace("<body ",'<body class="knowledge-page" ',1),encoding="utf-8")
 with (ROOT/"knowledge-review.css").open("a",encoding="utf-8") as f:
  f.write("\n.kr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;list-style:none;padding:0}.kr-grid li{padding:20px;border:1px solid var(--muted);border-radius:14px}.kr-grid li[hidden]{display:none}.kr-grid p{overflow-wrap:anywhere}#krSearch{width:100%;max-width:680px;min-height:44px;font:inherit}@media print{header,footer,.controls,.rv-wrap,.settings-panel,.resume-banner,.focus-exit,.progress,#pagedWrap,nav,.skip-link{display:none!important}#scrollReader{display:block!important;color:#111!important;background:white!important}body{background:white!important;color:#111!important}}")
 print("Applied shared localized reader shell and searchable catalogs.")
+
+# Use shared CSS, which is already loaded by all existing page shells.
+for url in routes:
+ p=ROOT/url.strip("/")/"index.html"
+ t=p.read_text(encoding="utf-8")
+ t=t.replace('<h1 class="sec">','<h1 class="sec knowledge-title">')
+ t=t.replace('<ul class="kr-grid"','<ul class="kr-grid knowledge-catalog"')
+ t=t.replace('<p class="eyebrow">','<p class="eyebrow knowledge-kicker">',1)
+ p.write_text(t,encoding="utf-8")
