@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 const base=process.env.BASE_URL||'http://127.0.0.1:8000';
 const routes=['/en/','/en/preface/','/en/read/','/en/wiki/','/en/wiki/good-luck/','/en/observatory/','/en/observatory/story-001/','/en/learn/','/en/adventure/','/en/about/','/vi/','/vi/wiki/','/vi/observatory/','/fr/','/fr/about/'];
 const widths=[320,390,768,1024,1366,1920,2560,3840];
-const themes=['blue','light','paper','sepia','dark','system'];
+const themes=['blue','light','dark'];
 const errors=[];let count=0;
 await fs.mkdir('qa-results',{recursive:true});
 for(const engine of [chromium,firefox,webkit]){
@@ -20,6 +20,9 @@ for(const engine of [chromium,firefox,webkit]){
      const res=await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:30000});
      if(!res?.ok())throw Error('HTTP '+res?.status());
      await page.evaluate(()=>document.fonts.ready);
+     const themeState=await page.evaluate(()=>({actual:document.documentElement.dataset.theme,options:[...document.querySelectorAll('[data-theme-opt]')].map(el=>el.dataset.themeOpt)}));
+     if(themeState.actual!==theme)errors.push({key,error:'theme mismatch',themeState});
+     if(themeState.options.length && (themeState.options.length!==3||themeState.options.some(t=>!['blue','light','dark'].includes(t))))errors.push({key,error:'unexpected theme options',themeState});
      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
      if(overflow)errors.push({key,error:'horizontal overflow'});
      await page.screenshot({path:'qa-results/'+key+'.png',animations:'disabled',timeout:20000});
