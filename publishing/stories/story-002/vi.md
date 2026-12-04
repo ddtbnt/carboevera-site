@@ -38,7 +38,7 @@ Oxy nhìn chiếc bánh.
 
 — Thế nếu không nhìn thấy thì sao?
 
-— Con sẽ cần nó hơn nữa.
+— Thì tớ càng cần cái bánh chứ!
 
 Hydra bật cười.
 
@@ -88,7 +88,7 @@ Hydra nhìn chiếc tàu rồi nhìn trạm quan sát nhỏ bé.
 
 — Vậy là xui xẻo?
 
-— Xét theo mục đích chuyến đi, đúng là như vậy.
+— Nếu chỉ tính chuyện mình lỡ buổi tham quan thì đúng là xui.
 
 Carbo chờ đợi.
 
@@ -116,7 +116,7 @@ Carbo huých nhẹ vào tay cô.
 
 Oxy suy nghĩ.
 
-— Chúng cháu đã rất thành công trong việc không đến được nơi mình muốn đến.
+— Chúng cháu đi lạc rất chuyên nghiệp ạ!
 
 Người gác trạm bật cười.
 
@@ -164,7 +164,7 @@ Cô muốn nhìn thấy tàn tích của một ngôi sao đã chết, không ph�
 
 Nhưng khi hình ảnh hiện lên trên màn hình lớn, cô đứng bật dậy.
 
-Những đám mây khí và bụi trải dài trong không gian. Ánh sáng từ các ngôi sao trẻ làm nổi bật những cấu trúc kỳ lạ bên trong chúng.
+Những đám mây khí và bụi trải dài trong không gian. Ánh sáng từ các ngôi sao trẻ làm nổi bật những hình thù lạ lùng bên trong chúng.
 
 Carbo há miệng.
 
@@ -246,7 +246,7 @@ Mọi người lại đến chia buồn.
 
 Sau đó, chiến tranh xảy ra. Nhiều thanh niên trong vùng phải ra trận. Người con vì bị thương ở chân nên không phải tham chiến.
 
-Câu chuyện kết thúc.
+— Người xưa gọi đó là chuyện Tái ông mất ngựa — ông nói.
 
 Carbo giơ tay.
 
@@ -266,7 +266,7 @@ Oxy cũng cười.
 
 Hydra nhìn Carbo.
 
-— Con vừa nhận ra một điều thú vị đấy. Con ngựa không nhất thiết biết những hệ quả mà việc nó bỏ đi sẽ tạo ra.
+— Con vừa nhận ra một điều thú vị đấy. Con ngựa đâu cần biết chuyện gì sẽ xảy ra sau khi nó bỏ đi.
 
 Carbo chống cằm.
 
@@ -290,7 +290,7 @@ Oxy mở lại những bức ảnh đã chụp.
 
 Carbo reo lên:
 
-— Vậy mọi chuyện xui xẻo đều tốt đẹp cả!
+— Vậy trong cái rủi lúc nào cũng có cái may!
 
 Hydra đặt tách trà xuống.
 
@@ -380,9 +380,7 @@ Chuyến đi bị gián đoạn là một chuyện không may đối với họ.
 
 Nhưng sự xuất hiện bất ngờ của cả nhóm có thể lại là một điều vui đối với người gác trạm.
 
-Cùng một biến cố.
-
-Những câu chuyện khác nhau.
+Cùng một chuyện, mà thành hai câu chuyện khác nhau.
 
 Khi con tàu rời đi, Carbo mở bản đồ.
 
@@ -390,11 +388,11 @@ Cậu đánh dấu vị trí trạm quan sát bằng một ngôi sao nhỏ.
 
 Bên cạnh, cậu viết:
 
-*Nơi chúng ta không định đến.*
+*Nơi chúng mình không định đến.*
 
 Suy nghĩ một lúc, cậu thêm:
 
-*Nơi chúng ta muốn quay lại.*
+*Nơi chúng mình muốn quay lại.*
 
 Họ không đến được đài quan sát ban đầu trong chuyến đi ấy.
 
@@ -428,15 +426,15 @@ Rồi cậu bật cười.
 
 Hydra xoa đầu cậu.
 
-— Chúng ta không cần tạo ra bất hạnh để tìm kiếm hạnh phúc.
+— Mình đâu cần tự làm mình khổ mới tìm được điều tốt.
 
 Carbo mở cuốn sổ nhỏ của mình.
 
 Cậu viết:
 
-*Hôm qua, chúng tôi không đến được nơi muốn đến.*
+*Hôm qua, chúng mình không đến được nơi muốn đến.*
 
-*Nhưng chúng tôi đã tìm thấy một nơi muốn quay lại.*
+*Nhưng chúng mình đã tìm thấy một nơi muốn quay lại.*
 
 *Hai điều đó đều đúng.*
 
