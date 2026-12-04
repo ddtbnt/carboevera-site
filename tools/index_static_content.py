@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import json
 import re
+from xml.etree import ElementTree as ET
 
 ROOT = Path("site")
 BASE = "https://carboevera.com"
@@ -62,6 +63,25 @@ def main():
     data = json.dumps(entries, ensure_ascii=False, indent=2) + "\n"
     if not out.exists() or out.read_text(encoding="utf-8") != data:
         out.write_text(data, encoding="utf-8")
+    # Preserve existing sitemap entries and add only approved standalone pages.
+    ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    ET.register_namespace("", ns)
+    sitemap = ROOT / "sitemap.xml"
+    tree = ET.parse(sitemap) if sitemap.exists() else ET.ElementTree(ET.Element(f"{{{ns}}}urlset"))
+    root = tree.getroot()
+    if root.tag != f"{{{ns}}}urlset":
+        raise SystemExit("Expected a URL sitemap; refusing to overwrite a sitemap index")
+    existing = {e.text for e in root.findall(f"{{{ns}}}url/{{{ns}}}loc")}
+    changed = not sitemap.exists()
+    for entry in entries:
+        url = BASE + entry["url"]
+        if url not in existing:
+            node = ET.SubElement(root, f"{{{ns}}}url")
+            ET.SubElement(node, f"{{{ns}}}loc").text = url
+            existing.add(url)
+            changed = True
+    if changed:
+        tree.write(sitemap, encoding="utf-8", xml_declaration=True)
     print(f"Validated {len(entries)} indexable standalone content pages")
 
 if __name__ == "__main__": main()
