@@ -21,8 +21,11 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Validate and generate Canon-aligned Library
         run: |
-          python3 -m py_compile site/tools/apply_library.py
-          python3 site/tools/apply_library.py
+          mkdir -p site/tools
+          cp publishing/library-canon.json site/library-canon.json
+          cp publishing/library-canon.css site/library-canon.css
+          python3 -m py_compile tools/apply_library.py
+          python3 tools/apply_library.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
