@@ -25,3 +25,17 @@
 @media(max-width:900px){.mega-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.mega-grid{grid-template-columns:minmax(0,1fr)}.drawer{width:100vw;max-width:100vw;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}.ce-saga-nav{display:grid;grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mega-vol,.drawer{transition:none}}
+
+/* Blue Library: layered cool surfaces, readable text, original era accents. */
+html[data-theme="blue"] .mega{background:linear-gradient(155deg,#d8eaff,#c4ddf6);border-color:#86b2df;color:#17334e}
+html[data-theme="blue"] .mega-head .t{color:#123b65}
+html[data-theme="blue"] .mega-head .s,html[data-theme="blue"] .mega-head .x{color:#345675}
+html[data-theme="blue"] .mega-preface{background:#b8d8f6;border-color:#82afd9;color:#153f68}
+html[data-theme="blue"] .mega-vol{background:#e5f1ff;border-color:#98bbdf;box-shadow:0 2px 6px #174a7510}
+html[data-theme="blue"] .mega-vol>a,html[data-theme="blue"] .mega-vol .vn{color:#123b65}
+html[data-theme="blue"] .mega-vol .vw,html[data-theme="blue"] .mega-vol .ce-theme{color:#345675}
+html[data-theme="blue"] .mega-vol ul{border-color:#9bbbdc}
+html[data-theme="blue"] .mega-vol li a{color:#234766;font-size:.88rem;line-height:1.45}
+html[data-theme="blue"] .mega-vol li a b{color:#285783}
+html[data-theme="blue"] .mega-vol li a:hover,html[data-theme="blue"] .mega-preface:hover{background:#c3dffa;color:#10385e}
+html[data-theme="blue"] .mega a:focus-visible,html[data-theme="blue"] .mega button:focus-visible{outline:2px solid #175a9b;outline-offset:2px}
