@@ -30,6 +30,8 @@ jobs:
         run: |
           python3 -m py_compile tools/apply_knowledge_review.py
           python3 tools/apply_knowledge_review.py
+      - name: Validate standalone HTML and refresh content index
+        run: python3 tools/index_static_content.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

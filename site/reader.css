@@ -35,7 +35,7 @@
   --font-read:Georgia,"Noto Serif",serif;
   --gold:#E8B34B; --gold2:#C98F2D; --accent:#6C7BFF; --deep:#23396C; --ink:#0B1026; --ink2:#121A3A;
   /* Reader typography (V3.8): fluid baseline x stored scale */
-  --reader-base:clamp(1.0625rem,calc(.95rem + .55vw),1.375rem);
+  --reader-base:clamp(1.125rem,calc(1rem + .48vw),1.5rem);
   --reader-scale:1; --reader-lh:1.75; --reader-width:68ch;
   --read-size:calc(var(--reader-base) * var(--reader-scale));
 }
@@ -65,10 +65,10 @@ html[data-theme="sepia"]{color-scheme:light;
   --reader-bg:#F3E7D0; --reader-text:#513D27; --success:#2E6B34; --warning:#7A5200; --error:#A52A1F;
   --hero-a:#D7C29D; --hero-b:#EBDDBE; --hero-text:#513D27; --hero-muted:#68533D; --hero-card:rgba(243,231,208,.85); --hero-line:#BCA78A; --hero-accent:#76502D;}
 html[data-theme="dark"]{color-scheme:dark;
-  --canvas:#111827; --surface:#1E293B; --surface-raised:#263449; --text:#E4EAF2; --text-muted:#B6C2D2; --heading:#E4EAF2;
-  --link:#8CC5FF; --border:#45556B; --header-bg:#182234; --header-text:#E4EAF2; --action-bg:#8CC5FF; --action-text:#102033;
+  --canvas:#1C293B; --surface:#26364B; --surface-raised:#30435A; --text:#E4EAF2; --text-muted:#BFCFE0; --heading:#E4EAF2;
+  --link:#8CC5FF; --border:#53677F; --header-bg:#243348; --header-text:#E4EAF2; --action-bg:#8CC5FF; --action-text:#102033;
   --focus-ring:#8CC5FF; --selection-bg:#2C4A73; --selection-text:#E4EAF2; --overlay:rgba(0,0,0,.65);
-  --reader-bg:#1E293B; --reader-text:#E4EAF2; --success:#5FC98B; --warning:#E8B34B; --error:#FF9A94;
+  --reader-bg:#223146; --reader-text:#E4EAF2; --success:#5FC98B; --warning:#E8B34B; --error:#FF9A94;
   --hero-a:#0B1026; --hero-b:#1D2A5E; --hero-text:#E4EAF2; --hero-muted:#B6C2D2; --hero-card:rgba(255,255,255,.06); --hero-line:#45556B; --hero-accent:#FFD98A;}
 /* Legacy variable mapping (existing components keep working) */
 :root{--paper:var(--canvas); --paper2:var(--surface); --card:var(--surface); --line:var(--border); --muted:var(--text-muted)}
@@ -120,7 +120,7 @@ body.focus-mode .focus-exit{display:inline-block!important}
 header.site{position:sticky;top:0;z-index:50;background:var(--header-bg);color:var(--header-text);border-bottom:1px solid var(--border)}
 .nav{display:flex;align-items:center;gap:20px;padding:14px 0;flex-wrap:wrap}
 .logo{font-family:var(--font-display);font-weight:700;font-size:1.45rem;color:var(--header-text);text-decoration:none;letter-spacing:.02em}
-.logo span{color:var(--gold2)}
+.logo span{color:var(--link)}
 .nav nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;align-items:center}
 .nav nav a{color:var(--header-text);text-decoration:none;font-weight:600;font-size:.95rem;min-height:44px;display:inline-flex;align-items:center}
 .nav nav a:hover{color:var(--link);text-decoration:underline}
@@ -419,14 +419,14 @@ html[data-theme="dark"] .j-danger{color:#1A0505}
 @media (max-width:480px){.j-table{min-width:440px}.j-chart{height:140px}}
 
 /* Shared responsive typography and knowledge surfaces — V4 */
-:root{--reader-base:clamp(1.125rem,calc(1rem + .48vw),1.5rem)}
+
 body{font-size:clamp(1rem,calc(.94rem + .22vw),1.1875rem)}
 header.site .nav{max-width:1560px;padding:12px clamp(16px,2.5vw,40px);gap:clamp(12px,2vw,24px);flex-wrap:nowrap}
 header.site .logo{flex:none;white-space:nowrap}
 header.site .nav nav{flex-wrap:nowrap;gap:clamp(8px,.85vw,18px);min-width:0}
 header.site .nav nav>a,header.site .menu-btn{white-space:nowrap;font-size:clamp(.875rem,calc(.78rem + .14vw),1rem)}
 header.site .theme-btn{color:var(--text)}
-footer.site a{color:var(--header-text);text-underline-offset:3px}
+footer.site a{color:var(--link);text-underline-offset:3px}
 footer.site strong{color:var(--header-text)!important}
 @media(max-width:1250px){header.site .nav nav .desk{display:none}header.site .burger{display:block}}
 @media(max-width:480px){header.site .nav{gap:8px;padding:8px 12px}header.site .nav nav{gap:6px}header.site .logo{font-size:1.2rem}}
@@ -445,3 +445,17 @@ footer.site strong{color:var(--header-text)!important}
 .knowledge-page .reader{border:1px solid var(--border);overflow-wrap:anywhere}
 .knowledge-page .controls button{min-height:44px}
 @media(prefers-reduced-motion:reduce){.knowledge-page *{transition:none!important}}
+
+/* V4: shared semantic form surfaces; preserve game-specific canvas artwork. */
+:root{--surface-muted:var(--canvas)}
+
+header.site .nav nav a:hover{color:var(--header-text)}
+footer.site a{color:var(--header-text)}
+
+
+
+:where(form, .rv-panel, .settings-panel, .login-card) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=submit]):not([type=button]):not([type=file]):not([type=color]),textarea,select){background:var(--surface-raised);color:var(--text);border:1px solid var(--border);font:inherit;max-width:100%;border-radius:10px;padding:.65rem .8rem}
+:where(form,.rv-panel,.settings-panel) :is(input,textarea)::placeholder{color:var(--text-muted);opacity:1}
+:where(form,.rv-panel,.settings-panel) :is(input,textarea,select,button):focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+input:is([type=checkbox],[type=radio],[type=range]){accent-color:var(--action-bg)}
+[data-theme-opt=paper],[data-theme-opt=sepia],[data-theme-opt=system],[data-set-theme=paper],[data-set-theme=sepia],[data-set-theme=system]{display:none!important}
