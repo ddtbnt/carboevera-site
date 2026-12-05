@@ -296,8 +296,8 @@ function boot(){
    if(!started||ended)return;
    rafId=requestAnimationFrame(frame);
    if(paused){lastTs=ts;return;}
-   var dt=lastTs?Math.min((ts-lastTs)/1000,0.05):0.016; lastTs=ts;
-   if(loopFn)loopFn(dt);
+   var wallDt=lastTs?Math.max(0,(ts-lastTs)/1000):0.016; lastTs=ts;
+   if(loopFn)loopFn(Math.min(wallDt,0.05),wallDt);
  }
  function setPaused(p){if(!started||ended)return;paused=p;document.getElementById("cePause").textContent=p?"▶":"⏸";wakeHud();if(p){showOverlay('<div class="ce-panel"><h2>⏸ '+t("pause")+'</h2><div class="btnrow"><button class="btn btn-gold" id="ceResume" type="button">'+t("resume")+'</button><button class="btn btn-ink" id="ceQuit" type="button">'+t("exitGame")+'</button></div></div>');document.getElementById("ceResume").addEventListener("click",function(){setPaused(false);hideOverlay();});document.getElementById("ceQuit").addEventListener("click",exitToHub);}}
 
