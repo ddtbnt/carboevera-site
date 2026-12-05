@@ -34,7 +34,10 @@ Object.assign(BODIES,{
 });
 var PLANETS=["mercury","venus","earth","mars","jupiter","saturn","uranus","neptune"];
 var MOON_NAMES={phobos:"Phobos",deimos:"Deimos",io:"Io",ganymede:"Ganymede",callisto:"Callisto",enceladus:"Enceladus",rhea:"Rhea",titania:"Titania",oberon:"Oberon",triton:"Triton"};
-var AIM_WINDOWS=[10,20,30], BRIEF_SECONDS=10, AIM_ORBIT_RATE=0.2;
+var BRIEF_SECONDS=10, AIM_ORBIT_RATE=0.2;
+
+function aimDuration(rng){return (20+Math.floor(rng()*31))*60;}
+function formatTime(seconds){return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");}
 var FLYBY={ warning:1.9, start:3.4, end:6.4, radius:11 };
 var FIRST_DESTINATION="saturn";
 var DICTIONARY={
@@ -209,9 +212,9 @@ window.CE_GAME={
   size:{w:W,h:H},
   strings:DICTIONARY,
   rules:{
-    en:"<p>Start from Earth and visit Saturn first. After each arrival, choose Show next route. A ten-second briefing opens the map automatically, or you can skip it when the map is ready. Each route draws its own 10, 20, or 30 seconds of aim time. A timeout lets you retry the same route or end the voyage.</p><p>Aim and launch. An arrival in the inner ring scores 100 points. A close pass can trigger gravity capture for 55. Fly too far or hit an obstacle and the voyage ends.</p><p>"+DICTIONARY.en.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Explore the moons with NASA</a></p>",
-    vi:"<p>Xuất phát từ Trái Đất, đến Sao Thổ trước. Sau mỗi chuyến, bấm Xem tuyến kế. Thông báo kéo dài 10 giây và tự mở màn ngắm. Bạn cũng có thể vào chơi ngay khi bản đồ đã sẵn sàng. Mỗi chặng bốc riêng 10, 20 hoặc 30 giây để ngắm. Hết giờ có thể thử lại cùng tuyến hoặc dừng.</p><p>Chỉnh góc và lực rồi phóng tàu. Vào vòng trong được 100 điểm. Bay sượt đủ gần có thể được kéo vào và nhận 55 điểm. Tàu bay quá xa hoặc va chạm thì hành trình kết thúc.</p><p>"+DICTIONARY.vi.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Tìm hiểu các vệ tinh cùng NASA</a></p>",
-    fr:"<p>Pars de la Terre pour rejoindre Saturne. Après chaque arrivée, affiche le prochain trajet. La carte s’ouvre après un aperçu de dix secondes, que tu peux passer. Chaque étape tire au sort 10, 20 ou 30 secondes de visée. Une fois le délai écoulé, tu peux réessayer le même trajet ou terminer le voyage.</p><p>Règle l’angle et la puissance, puis lance la sonde. L’anneau intérieur rapporte 100 points. Un passage assez proche peut déclencher une capture à 55 points. Une collision ou une sortie de la zone met fin au voyage.</p><p>"+DICTIONARY.fr.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Découvrir les lunes avec la NASA</a></p>"
+    en:"<p>Start from Earth and visit Saturn first. After each arrival, choose Show next route. A ten-second briefing opens the map automatically, or you can skip it when the map is ready. Each route resets the orbital layout and draws 20 to 50 minutes of aim time. A timeout lets you retry the same route or end the voyage.</p><p>Aim and launch. An arrival in the inner ring scores 100 points. A close pass can trigger gravity capture for 55. Fly too far or hit an obstacle and the voyage ends.</p><p>"+DICTIONARY.en.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Explore the moons with NASA</a></p>",
+    vi:"<p>Xuất phát từ Trái Đất, đến Sao Thổ trước. Sau mỗi chuyến, bấm Xem tuyến kế. Thông báo kéo dài 10 giây và tự mở màn ngắm. Bạn cũng có thể vào chơi ngay khi bản đồ đã sẵn sàng. Mỗi chặng đặt lại quỹ đạo và bốc từ 20 đến 50 phút để ngắm. Hết giờ có thể thử lại cùng tuyến hoặc dừng.</p><p>Chỉnh góc và lực rồi phóng tàu. Vào vòng trong được 100 điểm. Bay sượt đủ gần có thể được kéo vào và nhận 55 điểm. Tàu bay quá xa hoặc va chạm thì hành trình kết thúc.</p><p>"+DICTIONARY.vi.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Tìm hiểu các vệ tinh cùng NASA</a></p>",
+    fr:"<p>Pars de la Terre pour rejoindre Saturne. Après chaque arrivée, affiche le prochain trajet. La carte s’ouvre après un aperçu de dix secondes, que tu peux passer. À chaque étape, les positions orbitales sont réinitialisées et le temps de visée est tiré au sort entre 20 et 50 minutes. Une fois le délai écoulé, tu peux réessayer le même trajet ou terminer le voyage.</p><p>Règle l’angle et la puissance, puis lance la sonde. L’anneau intérieur rapporte 100 points. Un passage assez proche peut déclencher une capture à 55 points. Une collision ou une sortie de la zone met fin au voyage.</p><p>"+DICTIONARY.fr.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Découvrir les lunes avec la NASA</a></p>"
   },
   create:function(ctx){
     var g=ctx.g, t=ctx.t, from="earth", to=FIRST_DESTINATION, visited=0;
@@ -219,7 +222,7 @@ window.CE_GAME={
     var trail=[], preview=[], lastPreview=-Infinity, forecastResult, resultTimer=0;
     var angleReadout,powerReadout,aimTools,launchButton,nextButton,stopButton,status;
     var facts=FACTS[ctx.lang]||FACTS.en, tooltip, infoSelect, infoText, inspected=null, labelHits=[];
-    var remaining=0, aimWindow=AIM_WINDOWS[Math.floor(ctx.rng()*AIM_WINDOWS.length)], briefing=BRIEF_SECONDS, band=routeBand(gap(position(from,time),position(to,time)));
+    var remaining=0, aimWindow=aimDuration(ctx.rng), briefing=BRIEF_SECONDS, band=routeBand(gap(position(from,time),position(to,time)));
     var readyButton, timerText, popup, popupRoute, popupTime, popupCountdown, flybyText;
     var plannedAim=null, frameRequest=null, lastShown=-1, briefingPhase=0;
     var event=null, previousEvent=false, launchEvent=null, launchClock=0, mapReady=false;
@@ -306,7 +309,7 @@ window.CE_GAME={
       if(lastShown===shown)return;
       lastShown=shown;
       timerText.hidden=shown===null;
-      timerText.textContent=shown===null?"":facts.timeLeft+": "+shown+" s";
+      timerText.textContent=shown===null?"":facts.timeLeft+": "+formatTime(shown);
     }
     function sync(){
       updateSlider(angleReadout,angle);
@@ -354,7 +357,7 @@ window.CE_GAME={
     function setBriefing(){
       briefing=BRIEF_SECONDS;briefingPhase=time;mapReady=false;
       popupRoute.textContent=t("leg")+" "+(visited+1)+" · "+t(from)+" → "+t(to);
-      popupTime.textContent=facts.aimFor+": "+aimWindow+" s";
+      popupTime.textContent=facts.aimFor+": "+formatTime(aimWindow);
       angle=initialAngle();power=75;
       state="brief";sync();
       draw();
@@ -402,12 +405,12 @@ window.CE_GAME={
         frameRequest=requestAnimationFrame(function(){
           frameRequest=null;
           if(state!=="routing")return;
-          var route=pickRoute(to,from,time,ctx.rng);
+          var route=pickRoute(to,from,0,ctx.rng);
           if(!route){state="arrived";status.textContent=arrivalMessage+" "+facts.unavailable;sync();return;}
           from=to;to=route.to;time=route.time;band=route.band;plannedAim=route.aim;
           probe=null;trail=[];preview=[];forecastResult=null;elapsed=0;launchEvent=null;
           closeInfo();infoSelect.value="";infoText.hidden=true;
-          aimWindow=AIM_WINDOWS[Math.floor(ctx.rng()*AIM_WINDOWS.length)];
+          aimWindow=aimDuration(ctx.rng);
           event=planFlyby();previousEvent=Boolean(event);
           status.textContent=t("leg")+" "+(visited+1)+" · "+t(from)+" → "+t(to)+" · "+facts[band];
           setBriefing();
