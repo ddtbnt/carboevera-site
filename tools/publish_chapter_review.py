@@ -8,7 +8,7 @@ from publish_stories import BASE, ROOT, Shell, write
 
 ROUTE = "read/before-the-light-review"
 TITLE = "Before the Light"
-REVISION = "61b31a74b6380db1075fd03d4c81cb609a619507"
+REVISION = "9c71f65ac3b35c78338b81f2d8d226a08ef0cb34"
 SOURCE = Path("publishing/before-the-light-review.en.md")
 
 
@@ -79,7 +79,7 @@ def main():
 <p class="eyebrow knowledge-kicker">Public review draft · English</p>
 <h1 class="sec knowledge-title">{TITLE}</h1>
 <p>Chapter 1 · Saga 1, The Star That Made Us</p>
-<p>This is a working draft of all ten scenes, open for comments before editorial and scientific review is complete.</p>
+<p>This revised English draft includes all ten scenes. Please use the form below to comment on this revision.</p>
 <p><a class="btn btn-gold" href="#chapter-review">Review this draft</a></p>
 <article class="reader" id="scrollReader" aria-label="{TITLE}">{article}</article>
 {form}
