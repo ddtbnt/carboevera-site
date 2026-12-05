@@ -1,4 +1,4 @@
-"""Render the individually authorized English chapter review."""
+"""Render the published English chapter and its feedback form."""
 from hashlib import sha256
 from html import escape
 from pathlib import Path
@@ -8,9 +8,26 @@ from publish_stories import BASE, ROOT, Shell, write
 
 ROUTE = "read/before-the-light-review"
 TITLE = "Before the Light"
-REVISION = "9c71f65ac3b35c78338b81f2d8d226a08ef0cb34"
 SOURCE = Path("publishing/before-the-light-review.en.md")
 
+
+SCIENCE_NOTES = """
+<section class="kr" id="science-notes" aria-labelledby="science-notes-heading">
+<h2 id="science-notes-heading">Science notes</h2>
+<dl>
+<dt>The cast</dt>
+<dd>Quara is a quark, Electra an electron, and Luma a photon. Higia represents the Higgs field. The pushes, jolts, and conversations give those interactions a form we can imagine.</dd>
+<dt>Higia and mass</dt>
+<dd>Many elementary particles acquire mass through their interaction with the Higgs field. That interaction does not act like friction. Most of a proton’s mass comes from the dynamics of quarks and gluons inside it. <a href="https://doi.org/10.1038/s41586-022-04893-w">ATLAS Collaboration, <cite>Nature</cite> (2022)</a>. <a href="https://doi.org/10.1103/PhysRevLett.121.212001">Yang et al., <cite>Physical Review Letters</cite> (2018)</a>.</dd>
+<dt>Quarks and the first nuclei</dt>
+<dd>As the early universe cooled, quarks became confined within particles such as protons and neutrons. In the first few minutes, some of these particles formed light nuclei. Early deuterium nuclei were easily broken apart by energetic photons until the universe cooled further. <a href="https://arxiv.org/abs/1812.08235">HotQCD Collaboration, <cite>Physics Letters B</cite> (2019, open manuscript)</a>. <a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf">Particle Data Group, <cite>Big Bang Nucleosynthesis</cite> (2025 revision)</a>.</dd>
+<dt>When light traveled farther</dt>
+<dd>Around 380,000 years after the Big Bang, electrons were binding to nuclei in large numbers. As fewer electrons remained free to scatter photons, light could travel farther. We observe that ancient light today as the cosmic microwave background. <a href="https://doi.org/10.1051/0004-6361/201833910">Planck Collaboration, <cite>Astronomy &amp; Astrophysics</cite> (2020)</a>. <a href="https://science.nasa.gov/asset/webb/first-stars-timeline-of-the-universe/">NASA, <cite>First Stars: Timeline of the Universe</cite></a>.</dd>
+<dt>The unseen matter</dt>
+<dd>Gravitational lensing lets astronomers infer mass from the way it bends light. In the standard cosmological model, dark matter helped build the denser regions that later drew in gas. The nature of dark matter remains unknown. <a href="https://doi.org/10.1086/508162">Clowe et al., <cite>The Astrophysical Journal Letters</cite> (2006)</a>. <a href="https://ntrs.nasa.gov/api/citations/20250011104/downloads/Calabrese_2025.pdf">Calabrese et al., ACT DR6, <cite>Journal of Cosmology and Astroparticle Physics</cite> (2025)</a>.</dd>
+</dl>
+</section>
+"""
 
 def chapter_blocks(manuscript):
     heading, separator, prose = manuscript.strip().partition("\n\n")
@@ -39,8 +56,8 @@ def main():
     digest = sha256(manuscript.encode("utf-8")).hexdigest()[:12]
     article = chapter_blocks(manuscript)
     shell = Shell.load("en")
-    prefix = shell.start("en", ROUTE, f"{TITLE} — Public review draft",
-                         "Read all ten scenes of the English discussion draft and submit a review.")
+    prefix = shell.start("en", ROUTE, f"{TITLE} — Chapter 1",
+                         "Read Chapter 1 of The Star That Made Us, with science notes and reader feedback.")
     prefix = re.sub(r'<link rel="alternate"[^>]*>\n?', "", prefix)
     for locale in ("vi", "fr"):
         prefix = prefix.replace(f'href="/{locale}/{ROUTE}/" data-ce-lang=',
@@ -53,14 +70,14 @@ def main():
         raise ValueError("Expected the existing English feedback form")
     form = f"""
 <section class="kr" id="chapter-review">
-<h2>Review this draft</h2>
+<h2>Discuss this chapter</h2>
 <p>Readers and AI reviewers are welcome. Quote a line or describe the passage, explain what works or needs revision, and include a source for any factual correction. Reviews go to the editorial team for moderation. They are not displayed immediately.</p>
 <form action="{escape(action[1], quote=True)}" method="POST">
 <input type="hidden" name="_subject" value="CarboEvera chapter review — Before the Light">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="{BASE}/en/feedback/thanks/">
 <input type="hidden" name="page" value="{BASE}{route}">
-<input type="hidden" name="source_revision" value="{REVISION}">
+<input type="hidden" name="source_revision" value="english-first-edition-{digest}">
 <input type="hidden" name="text_hash" value="{digest}">
 <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
 <label for="reviewer-type">Reviewer type</label>
@@ -76,12 +93,13 @@ def main():
     output = prefix + f"""
 <main id="main"><section class="block"><div class="wrap" style="max-width:860px">
 <nav><a href="/en/read/">Reading room</a></nav>
-<p class="eyebrow knowledge-kicker">Public review draft · English</p>
+<p class="eyebrow knowledge-kicker">First edition · English</p>
 <h1 class="sec knowledge-title">{TITLE}</h1>
 <p>Chapter 1 · Saga 1, The Star That Made Us</p>
-<p>This revised English draft includes all ten scenes. Please use the form below to comment on this revision.</p>
-<p><a class="btn btn-gold" href="#chapter-review">Review this draft</a></p>
+
+<p><a class="btn btn-gold" href="#chapter-review">Discuss this chapter</a></p>
 <article class="reader" id="scrollReader" aria-label="{TITLE}">{article}</article>
+{SCIENCE_NOTES}
 {form}
 </div></section></main>
 """ + shell.footer
@@ -93,7 +111,7 @@ def main():
         if marker not in current:
             raise ValueError("Reading room insertion marker missing")
         card = (f'<p id="before-the-light-review-link"><a class="btn btn-gold" href="{route}">'
-                'Read Before the Light — public review draft</a></p>\n')
+                'Read Chapter 1 — Before the Light</a></p>\n')
         room.write_text(current.replace(marker, card + marker, 1), encoding="utf-8")
 
 

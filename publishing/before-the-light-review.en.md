@@ -6,7 +6,7 @@ There was no sunrise. There were no stars. Light was already there, but it could
 
 Quara had a similar problem. He was trying to follow an encounter all the way to its end, and another one kept getting in the way.
 
-The encounter he had chosen was a quick double jolt, with a little hesitation between the two beats. Quara liked that hesitation. It was just long enough for him to think he had escaped what came next. He had felt it three times when he decided that a fourth would make it a rule.
+The encounter he had chosen was a quick double jolt, with a slight hesitation between the two beats. Quara liked that hesitation. It was just long enough for him to think he had escaped what came next. He had felt it three times when he decided that a fourth would make it a rule.
 
 On the fourth, there were three jolts.
 
@@ -14,7 +14,7 @@ On the fourth, there were three jolts.
 
 “You did,” said a voice. “I was counting from the first push.”
 
-Quara had been sure he was alone. He looked for the owner of the voice in every direction an inhabitant of that place could look. Something slipped past his attention, then answered from a direction he would have sworn he had just checked.
+Quara had been sure he was alone. He looked every way he could for whoever had spoken. Something slipped past his attention, then answered from a direction he would have sworn he had just checked.
 
 “I’m Electra.”
 
@@ -36,7 +36,7 @@ Quara would have preferred to tell her how much she had missed. Unfortunately, E
 
 “Trying to get clear of you.”
 
-This was unfair. Quara had been doing an excellent job of keeping out of everyone’s way, considering how little room everyone gave him. But when they tried again, he paid attention to where she had been when she called out. She was farther from their last encounter each time she spoke. Or he was. When he tried to choose between the two, he discovered that he had assumed there was a privileged place from which to make the choice. He couldn’t find it.
+This was unfair. Quara had been doing an excellent job of keeping out of everyone’s way, considering how little room everyone gave him. But when they tried again, he paid attention to where she had been when she called out. She was farther from their last encounter each time she spoke. Or he was. When he tried to choose between the two, he realized he’d been assuming there was some special spot to judge from. There wasn’t one.
 
 The universe was expanding. There was no distant ledge where they could set an observer to look down on the whole thing, and if there had been, Quara would have volunteered Electra for it immediately.
 
@@ -86,7 +86,7 @@ That seemed rude. He was preparing to say so when the two jolts came again. He c
 
 “Then we’ll have something to correct.”
 
-Quara pictured all the observations he had already made, each one filed in his memory with the great care he had devoted to making himself right. To leave a point open meant leaving room for someone else to come along and put a finger on it. He found he would rather Electra did it now than have her discover after a dozen more jolts that he had known there was a difficulty and said nothing.
+Quara pictured all the observations he had already made, each one filed in his memory with the great care he had devoted to making himself right. To leave a point open meant leaving room for someone else to come along and put a finger on it. Better for Electra to poke a hole in it now than to find out, a dozen jolts later, that he’d known about the problem and kept quiet.
 
 He told her about the fourth encounter, the one that had broken his rule. She asked why he hadn’t told her before. He said he had been waiting to see if it happened a fifth time. She accepted this with such obvious generosity that he had to tell her the rest.
 
@@ -110,7 +110,7 @@ Something nudged him as he said it. He waited for the rest of the familiar rhyth
 
 Electra answered a beat later. “Where?”
 
-He’d meant the little pause. By the time he thought to describe it, the encounter had dissolved into others. In its place came the ordinary crowding, except that even the ordinary crowding felt a little different now. There was enough room between interruptions for him to expect the next one. He didn’t remember being able to do that before.
+He’d meant the little pause. By the time he thought to describe it, the encounter had dissolved into others. In its place came the ordinary crowding, except that even the ordinary crowding felt different now. There was enough room between interruptions for him to expect the next one. He didn’t remember being able to do that before.
 
 He wanted to try the old experiment again. Electra suggested they first agree on how to tell if they’d done so.
 
@@ -132,7 +132,7 @@ After a while she asked whether he thought the encounters were becoming harder t
 
 “I think we’re becoming better at waiting,” he said.
 
-She considered it seriously. That made him a little sorry he’d said it mostly to disagree with her. They tried the comparison again, this time keeping the misses. It was astonishing how many misses there were once he’d stopped taking them as permission to start over.
+She considered it seriously. That made him sorry he’d said it mostly to disagree with her. They tried the comparison again, this time keeping the misses. It was astonishing how many misses there were once he’d stopped taking them as permission to start over.
 
 The hot world was spreading out. Its contents remained fiercely active, but the conditions under which they met were changing. Nothing had to carry the heat somewhere colder. The world cooled as it spread out. Quara had no idea how much the whole universe had changed; what he knew firsthand was the peculiar insult of being able to repeat his part of an experiment without getting the old result back.
 
@@ -152,7 +152,7 @@ They were supposed to call when they felt something. Quara had called when he wa
 
 “I was checking where you were, too,” she said.
 
-This was the first comforting fact either of them had turned up, and for that reason he distrusted it a little. He decided it could be comforting whether or not it explained anything.
+This was the first comforting fact either of them had turned up, and for that reason he didn’t quite trust it. He decided it could be comforting whether or not it explained anything.
 
 He had assumed that, once the two of them found a good way to work together, they could simply keep doing it. The great rush of other encounters had interrupted them often enough, of course. He had thought of those interruptions as trouble happening inside their experiment. It embarrassed him to consider that the experiment might itself be something happening inside a much larger change.
 
@@ -174,7 +174,7 @@ They tried anyway. When the encounters began to come more thickly again, Quara t
 
 “No.”
 
-She didn’t say anything about where they ought to go now. He was grateful. He had gotten himself into the difficulty without assistance and wanted some part in choosing what to do about it.
+She didn’t say anything about where they ought to go now. He was grateful. He’d gotten himself into this mess on his own, and he wanted a say in getting out of it.
 
 They made a new agreement. They would stop trying to match one remembered encounter and compare whole stretches instead. If Quara found a busy stretch, he would call it busy even if it came at the wrong time for his idea. If Electra failed to notice a push, she could tell him what she had been paying attention to without having to apologize for missing it.
 
@@ -190,7 +190,7 @@ He was beginning to laugh when his part of the comparison arrived. He missed it 
 
 “Over there, maybe.” Electra waited until he could hear her again. “I had three pushes. The last one nearly drowned out your voice.”
 
-He kept the lull. Beside it he put her three pushes. The two accounts looked untidy together, but the next time he noticed a lull, he remembered to ask where she’d been.
+He kept the lull. Beside it he put her three pushes. The two accounts looked untidy together, but after that, whenever he noticed a lull, he asked where she’d been.
 
 That small gain mattered to him. So did the fact that he could call Electra without pretending the call itself was an observation.
 
@@ -198,21 +198,21 @@ The next time he heard her, he was almost sure he had recognized a companion in 
 
 “Electra,” he said, “how do you know it’s me when I call?”
 
-“Most of the time you start with 'Electra.'”
+“Most of the time you start with ‘Electra.’”
 
 “What about when I don’t?”
 
 “Then sometimes I have to wait for you to complain.”
 
-Quara considered how many things could be recognized by their habits, and how many habits looked alike when you caught only a small part of them. He wanted, this once, to find a way of recognizing something that wouldn’t depend on its doing him the favor of staying put.
+Quara considered how many things could be recognized by their habits, and how many habits looked alike when you caught only a small part of them. He wanted, this once, to find a way to recognize something that didn’t depend on it sitting still for him.
 
-An encounter began in the crowd. He let it go by without naming it. When the next one came, he had a slightly better idea of what he was trying to find.
+An encounter began in the crowd. He let it go by without naming it. The next encounter felt familiar for just long enough to catch his attention. It slipped away before he could ask it to stay.
 
 ---
 
-# 1.3 — A World Without Shapes
+# 1.3 — Slip
 
-Quara’s new acquaintance had a habit of leaving just before he could ask it to stay. After a succession of these departures he began to call it Slip. He didn’t tell Electra at first. She would want to know whether he had seen the same individual each time, and it was a great deal easier to know someone when you had only yourself to persuade.
+It kept doing that. After a few such departures, Quara began to call it Slip. He didn’t tell Electra at first. She would want to know whether he had seen the same individual each time, and it was a great deal easier to know someone when you had only yourself to persuade.
 
 What made Slip recognizable was a small change in the commotion just before an encounter ended. In most of the crowd a change like that would have gone unnoticed. Quara knew it the way you know, in the middle of a game, that someone is about to let go. He began to leave a little room for it, and sometimes the room he left meant he wasn’t caught off guard.
 
@@ -274,7 +274,7 @@ Quara wanted to give them different names.
 
 “What’s wrong with giving them names?” he asked, before she had objected.
 
-“Nothing. Just don’t give them your trust at the same time.”
+“Nothing. Just don’t trust them yet.”
 
 He kept Slip as the name for the change he’d actually noticed. Electra tried using it, and he was surprised at how much he liked hearing her say it. She hadn’t adopted his imaginary acquaintance. She had found his observation worth keeping, which was better.
 
@@ -286,7 +286,7 @@ He still wanted to know whether one of the encounters had been with a familiar c
 
 “I don’t have to be right about Slip,” she said. “You can just be wrong.”
 
-Quara enjoyed this idea for a short while, chiefly on her behalf. Then he discovered it worked the other way around, too, and felt considerably less pressed for time.
+Quara enjoyed that idea until he realized it cut both ways. If they disagreed, either one of them could be wrong. Suddenly he was in much less of a hurry.
 
 Another encounter began. Electra was close enough to hear him and far enough away to choose for herself what she did next. This time he told her exactly what he expected, early enough that the universe had plenty of opportunity to embarrass him.
 
@@ -296,7 +296,7 @@ Another encounter began. Electra was close enough to hear him and far enough awa
 
 The universe obliged.
 
-Quara called the little delay, predicted the second push, and felt it arrive exactly where he had said it would. He was halfway through a delighted shout when a third push followed. It was much stronger than the second. By the time it passed, Electra had had ample opportunity to hear his prediction and no opportunity to hear what he had called himself afterward.
+Quara called the little delay, predicted the second push, and felt it arrive exactly where he had said it would. He was halfway through a delighted shout when a third push followed. It was much stronger than the second. By the time it passed, Electra had heard every word of his prediction. Luckily, she hadn’t heard what he called himself afterward.
 
 “Did you count that as right?” she asked.
 
@@ -304,19 +304,19 @@ Quara called the little delay, predicted the second push, and felt it arrive exa
 
 “You said it would stop there.”
 
-He would have liked to divide the encounter into a successful part and an unrelated disturbance. He knew he could do it quietly, even if she wouldn’t let him do it out loud. Every time he remembered the encounter after this, he could start the memory a little later or end it a little earlier. Soon he would have an unbroken succession of excellent predictions.
+He would have liked to divide the encounter into a successful part and an unrelated disturbance. He knew he could do it quietly, even if she wouldn’t let him do it out loud. Every time he remembered the encounter after this, he could start the memory later or end it earlier. Soon he would have an unbroken succession of excellent predictions.
 
 What he wouldn’t have was any idea when to warn her.
 
 “I’ll count it as a failure,” he said, “but I want to keep the part that worked.”
 
-They went back through the encounters in the order they remembered them. Electra had more of the early ones, Quara more of the late. At first he took this as an advantage. The later encounters, surely, were where his predictions had gotten better. Electra asked him whether her earliest recollections would have seemed persuasive if she’d withheld every one except those that had suited her. He said he would have noticed.
+They went back through the encounters in the order they remembered them. Electra had more of the early ones, Quara more of the late. At first he took this as an advantage. The later encounters, surely, were where his predictions had gotten better. “If I only told you about the early ones that suited me,” Electra said, “would you believe me?” He said he would have noticed.
 
 “You didn’t notice you’d left out the third push until I asked.”
 
 “I was hoping you’d left it out, too.”
 
-When they agreed on what to keep, the result looked worse than either of them had imagined. The prediction held for some encounters and failed for others, often in a way that seemed related to how crowded the surroundings were. Yet those surroundings were hard to judge from inside an encounter. Quara had a swift and idiotic wish for the universe to create a separate place where the two of them could see it without being in it. He told Electra the wish. She said she would like a separate place where she could see him without being interrupted by him, and they both spent a little while enjoying the thought.
+When they agreed on what to keep, the result looked worse than either of them had imagined. The prediction held for some encounters and failed for others, often in a way that seemed related to how crowded the surroundings were. Yet those surroundings were hard to judge from inside an encounter. Quara had a swift and idiotic wish for the universe to create a separate place where the two of them could see it without being in it. He told Electra the wish. She said she would like a separate place where she could see him without being interrupted by him, and they both spent a moment enjoying the thought.
 
 They couldn’t get outside the world they were investigating. They could pay attention at different points within it. Electra offered to watch for interference from farther away and say what she had noticed only after Quara had given his account. It would cost them the pleasure of agreeing immediately. It would also mean that if either of them was wrong, they might be able to tell which one and why.
 
@@ -344,7 +344,7 @@ They could predict the pause in some encounters. In others, the same rule failed
 
 “And you found that, too? The thing that lets it happen?”
 
-He’d found two pushes where he expected two. He’d also found two pushes where he’d expected more. Whatever made the rule hold, it could get along just fine without asking what he wanted.
+He’d found two pushes where he’d expected two. He’d also found two pushes where he’d expected more. Whatever made the rule hold, it could get along just fine without asking what he wanted.
 
 The Unknown answered the next question with a silence big enough to leave him to answer it himself. He had asked how far the new description could reach. He supposed he would find out by taking it farther than was comfortable.
 
@@ -364,7 +364,9 @@ She did. The universe, with magnificent indifference, went on presenting him wit
 
 # 1.5 — The Weight of Nothing
 
-Quara had been using the word heavy for anything that failed to get out of his way. Electra knew this because, on two occasions she remembered clearly enough to describe, he had used it about her.
+“Heavy,” Quara said at last. “That’s the word I used.”
+
+“You used it about me,” Electra said. “Twice.”
 
 “I didn’t mean you had a particular mass,” he said.
 
@@ -372,13 +374,17 @@ Quara had been using the word heavy for anything that failed to get out of his w
 
 “That if you had been a little quicker, we could have avoided a perfectly unnecessary argument.”
 
-There was, Electra pointed out, an easy way to avoid a great many arguments. Quara declined to suggest what it was. He had a feeling she meant his learning to make room.
+There was, Electra pointed out, an easy way to avoid a great many arguments. Quara didn’t ask. He suspected it involved him learning to make room.
 
-They went back to the encounters that had started the question. In one, a disturbance had scarcely changed the motion Quara was watching. In another, a change had followed so quickly that he’d hardly been able to follow it at all. He had treated the difference as evidence about what had been struck, without establishing that the encounters had delivered the same shove. Electra asked what would happen if something more resistant received a much larger shove. Quara was forced to imagine it moving faster than something less resistant, which offended the simplicity he had come to expect from his own explanations.
+They went back to the two encounters. One shove had barely changed the motion Quara was watching. The other had changed it so fast he could hardly keep up.
+
+“What if the heavy one got hit harder?” Electra asked.
+
+He tried to picture it and saw, to his annoyance, that it might have moved faster than the lighter one.
 
 They could compare changes in motion. They could sometimes tell enough about an encounter to ask what was responsible for the change. Whenever they tried to skip the second step, Quara found they were talking about what had happened as if it were a measure of what something was.
 
-Higia had listened to them work through several versions of this problem. What Quara noticed first was how little fuss she made about being there. He was used to company that could only be recognized by a commotion; he thought of her as a presence that he could not identify by bumping into it.
+Higia had listened to them work through several versions of this problem. What Quara noticed first was how little fuss she made about being there. He was used to company that could only be recognized by a commotion; she was the first presence he couldn’t find by bumping into it.
 
 “Does being hard to move mean you keep getting in the way?” he asked her.
 
@@ -402,7 +408,7 @@ Electra had come near enough to hear the end of this. “You see?” she said. �
 
 Quara decided the remark was worth accepting if he could accept it without ever admitting she had made it.
 
-Quara had spent so long getting knocked off course that he’d assumed anything affecting his motion must be doing it all the time. Higia had made him think of a different test: give two things the same push and see how much each one changes its motion.
+Higia had given him a better test. Give two things the same push and see how much each one’s motion changes.
 
 “What if we find out what every little thing is like on its own?” he said. “Could we work out everything about what happens when they get together?”
 
@@ -410,7 +416,7 @@ Quara had spent so long getting knocked off course that he’d assumed anything 
 
 He liked her answer. It gave him permission to be wrong before it gave him a reason.
 
-What he could do was take better care of what he had been calling nothing. Nothing had meant the gaps between his encounters, chiefly those in which nobody said anything he considered worth remembering. Now he had two kinds of gap. There were intervals in which he could find no evidence of a change, and there were intervals in which he had no idea where to look. They had once seemed exactly alike. Electra, when he told her the distinction, asked him which sort of gap he had thought she belonged to before he’d heard her speak.
+For now, he could take better care of what he’d been calling nothing. Nothing had meant the gaps between his encounters, chiefly those in which nobody said anything he considered worth remembering. Now he had two kinds of gap. There were intervals in which he could find no evidence of a change, and there were intervals in which he had no idea where to look. They had once seemed exactly alike. Electra, when he told her the distinction, asked him which sort of gap he had thought she belonged to before he’d heard her speak.
 
 “I don’t know,” he said.
 
@@ -422,7 +428,7 @@ A disturbance began while they waited. Quara followed the first part of it. The 
 
 Two things that had been easy to recognize apart now had to be understood together.
 
-Electra was already paying attention. Quara nearly called her over, then saw she was following the consequences from a place he couldn’t occupy at the same time. He told her what he could see from where he was. When she answered, he began to suspect there would be considerable pleasure, and a very great deal of difficulty, in finding out what could stay together.
+Electra was already paying attention. Quara nearly called her over, then saw she was following the consequences from a place he couldn’t occupy at the same time. He told her what he could see from where he was. When she answered, he began to suspect there would be considerable pleasure, and a lot of trouble, in finding out what could stay together.
 
 ---
 
@@ -446,9 +452,9 @@ The idea had occurred to him. It didn’t sound as attractive from where she was
 
 The hot mixture Quara had known was gone. He was part of something now, along with others. He could still feel them shifting, but he couldn’t slip out between them.
 
-Some of the new particles held together longer than others. Quara watched a proton and a neutron come together, only for a flash to break them apart. When one pair finally held, he started to call Electra over. Then he remembered how often he’d called something settled just before it came apart.
+It took a while, as Quara now measured things, before anything bigger held. Quara watched a proton and a neutron come together, only for a flash to break them apart. When one pair finally held, he started to call Electra over. Then he remembered how often he’d called something settled just before it came apart.
 
-“Is that an atom?” he asked her, of a nucleus he was particularly pleased to see endure.
+He waited. When Electra drifted close on her own, he asked as casually as he could, “Is that an atom?”
 
 “Are you asking me to look for an electron?”
 
@@ -460,7 +466,7 @@ She left him to work out the difference.
 
 He wanted her to come back immediately. It would have been possible to call her by saying he’d noticed something he couldn’t explain. This was a very generous description of almost anything he had ever noticed. He decided to wait until he had something she might actually want to know.
 
-Compared with the earlier turmoil, the new arrangements lasted long enough that he could ask a new sort of question. He could wonder what happened to something as a whole while parts of it remained difficult to follow. He could also ask whether there was any reason to expect the arrangements available to Electra to resemble those available to him. It was a question he could scarcely begin to answer on her behalf.
+Compared with the earlier turmoil, the new arrangements lasted long enough that he could ask a new sort of question. He could wonder what happened to something as a whole while parts of it remained difficult to follow. He could also ask whether there was any reason to expect the arrangements available to Electra to resemble those available to him. He couldn’t begin to answer that for her.
 
 When she next came within hearing, he told her about the nucleus he had seen hold and the ones that hadn’t.
 
@@ -472,7 +478,7 @@ She accepted his account, and then told him she had seen two encounters he had m
 
 “From here,” she said, “I think I’d rather be able to hear what you see from there.”
 
-This was so ordinary an answer that he nearly failed to understand what she was offering him. He stayed. For the first time since they had met, he heard her call a count from a little distance and had no wish to correct her until he knew what she was counting.
+This was so ordinary an answer that he nearly failed to understand what she was offering him. He stayed. For the first time since they had met, he heard her call a count from a distance and had no wish to correct her until he knew what she was counting.
 
 ---
 
@@ -484,7 +490,7 @@ The world around her was still a hot plasma. She could come near a positive nucl
 
 She was curious, though. She had no objection to trying an idea just because somebody else thought it would be good for her.
 
-The first arrangement lasted long enough for her to take an interest in it. Then it broke. The second broke before she had been able to tell whether it resembled the first. There was something wearing about starting over in a place where no one could tell you how many beginnings to expect. On her way back past Quara’s patch of crowd, she asked him how many attempts he’d seen.
+The first arrangement lasted long enough for her to take an interest in it. Then it broke. The second broke before she had been able to tell whether it resembled the first. There was something exhausting about starting over in a place where no one could tell you how many beginnings to expect. On her way back past Quara’s patch of crowd, she asked him how many attempts he’d seen.
 
 “Two,” Quara said.
 
@@ -524,7 +530,7 @@ Luma had been in the habit of leaving, too, although anyone who heard her accoun
 
 “Until approximately the moment I stopped.”
 
-She meant the moment her direction changed. “Everybody turned me around,” Luma said. “I don’t think they meant to. There were just so many of them.”
+She meant the moment her direction changed. “Everybody turned me around. I don’t think they meant to. There were just so many of them.”
 
 Luma had spent a long time acquiring excellent stories about short trips. She had practically no stories about anything farther away. That handicap had not prevented her from offering a great many opinions about it.
 
@@ -536,7 +542,7 @@ Luma had spent a long time acquiring excellent stories about short trips. She ha
 
 The next departure was so ordinary that there was nothing in it to celebrate. Luma would have told the story that way herself, if it had ended where her earlier stories did. This one went on. She passed through a stretch in which she would once have expected to be turned back, then another. She kept going. When she tried to remember the precise point at which this passage had begun to seem extraordinary, she couldn’t choose one. She had been too busy expecting it to end.
 
-It was more like a crowd thinning than a door swinging open.
+The change was more like a crowd thinning than a door swinging open.
 
 Where Luma went, she could carry something of the conditions in which she’d last been scattered. It wasn’t a story she had composed. She could not have changed its meaning to make herself look better, no matter how much she liked the idea. Much later, some of that traveling light would reach instruments on a world none of them could imagine. Expansion would have stretched it into the cosmic microwave background. Its small differences would help strangers piece together a history no character present could have seen as a whole.
 
@@ -554,7 +560,7 @@ There was no one close enough to contradict her. She was glad she had thought to
 
 Farther than she used to get. Quara kept thinking about the way Electra had said it. He listened for another interruption, then for the one that would make the first sound deliberate. Neither came.
 
-“Perhaps she’ll call when she gets there,” he said.
+“Maybe she’ll call when she gets there,” he said.
 
 “Where?”
 
@@ -584,7 +590,7 @@ He went back to the list. He put Luma in the part for companions they had known.
 
 Electra asked him why he had bothered with the list if it would leave him in almost exactly the same position.
 
-He thought of how quickly he might have called her back toward a disturbance, armed with a name he’d been very pleased to invent. He took a little time before answering.
+He thought of how quickly he might have called her back toward a disturbance, armed with a name he’d been very pleased to invent. He waited before answering.
 
 “Because next time I tell you something’s there, I want you to know whether I saw it.”
 
@@ -598,7 +604,7 @@ He agreed. If he had been given the choice, he would still have liked a universe
 
 “Whatever comes next,” Quara said.
 
-As the crowd grew thinner, Quara found that he sometimes had time to finish what he was thinking before something else happened. He had wanted this desperately when he first began asking questions. Now that it was possible, he found he had a habit of leaving a little room for an interruption anyway.
+As the crowd grew thinner, he found that he sometimes had time to finish what he was thinking before something else happened. He had wanted this desperately when he first began asking questions. Now that it was possible, he found he had a habit of leaving a little room for an interruption anyway.
 
 Electra asked whether he meant to go farther. He could have said yes and made her ask whether he meant farther with her. It seemed unkind to let a companion do that much guesswork, especially one who had given him so many opportunities to be wrong in company.
 
