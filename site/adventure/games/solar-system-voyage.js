@@ -68,7 +68,7 @@ var FACTS={
     mercury:"The smallest planet, and closest to the Sun.",venus:"The hottest planet. Its thick atmosphere traps heat.",earth:"A rocky world with oceans of liquid water.",mars:"Iron-rich dust gives Mars its rusty colour.",
     jupiter:"The largest planet, a gas giant with a long-lived storm.",saturn:"A gas giant with bright rings made mainly of ice and rock.",uranus:"An ice giant that rotates on its side.",neptune:"The outermost planet, an ice giant with very fast winds.",
     sun:"The star at the centre of the Solar System.",vesta:"A rocky asteroid in the main belt between Mars and Jupiter.",moon:"Earth’s natural satellite.",europa:"An icy moon of Jupiter with a subsurface ocean.",titan:"Saturn’s largest moon. It has a thick atmosphere.",
-    nextRoute:"Show next route",retry:"Try this route again",near:"Near",mid:"Medium route",far:"Far",timeLeft:"Preparation",expired:"Launch window missed",unavailable:"No safe route found. Try again or end the voyage.",congrats:"🎉 Trip {n} complete: {route}! Ready for the next one?",flightHint:"Tap an object to learn about it. Tap empty space to set the launch angle."
+    nextRoute:"Show next route",retry:"Try this route again",near:"Near",mid:"Medium route",far:"Far",timeLeft:"Preparation",expired:"Launch window missed",unavailable:"No safe route found. Try again or end the voyage.",congrats:"🎉 Trip {n} complete: {route}! Ready for the next one?",flightHint:"Tap the map to aim. Use the planet selector to learn about an object."
   },
   vi:{
     enter:"Vào chơi ngay", starts:"Vào chặng sau", aimFor:"Thời gian ngắm", directFlight:"Ngắm tới vị trí dự kiến của đích.", warn:"Sắp cắt đường bay", crossing:"Đang cắt đường bay", comet:"Sao chổi", asteroid:"Tiểu hành tinh", hitFlyby:"Va chạm với", detail:"Chỉnh góc và lực", preparing:"Đang chuẩn bị bản đồ…",
@@ -76,7 +76,7 @@ var FACTS={
     mercury:"Hành tinh nhỏ nhất và gần Mặt Trời nhất.",venus:"Hành tinh nóng nhất. Khí quyển dày giữ nhiệt.",earth:"Hành tinh đá với những đại dương nước lỏng.",mars:"Bụi giàu sắt tạo nên màu đỏ gỉ đặc trưng.",
     jupiter:"Hành tinh lớn nhất, một hành tinh khí khổng lồ có cơn bão tồn tại lâu năm.",saturn:"Hành tinh khí khổng lồ có vành đai sáng gồm chủ yếu băng và đá.",uranus:"Hành tinh băng khổng lồ quay gần như nằm nghiêng.",neptune:"Hành tinh xa Mặt Trời nhất, với những luồng gió rất mạnh.",
     sun:"Ngôi sao ở trung tâm Hệ Mặt Trời.",vesta:"Tiểu hành tinh đá trong vành đai chính giữa Sao Hỏa và Sao Mộc.",moon:"Vệ tinh tự nhiên của Trái Đất.",europa:"Vệ tinh băng của Sao Mộc có đại dương dưới lớp băng.",titan:"Vệ tinh lớn nhất của Sao Thổ, có khí quyển dày.",
-    nextRoute:"Xem tuyến kế",retry:"Thử lại tuyến này",near:"Tuyến gần",mid:"Tuyến vừa",far:"Tuyến xa",timeLeft:"Chuẩn bị",expired:"Lỡ cửa sổ phóng",unavailable:"Chưa tìm được tuyến an toàn. Bạn có thể thử lại hoặc kết thúc.",congrats:"🎉 Chúc mừng bạn đã hoàn thành chuyến đi thứ {n}: {route}! Giờ chúng ta bắt đầu chuyến tới nào.",flightHint:"Chạm vào thiên thể để xem thông tin. Chạm khoảng trống để chỉnh góc phóng."
+    nextRoute:"Xem tuyến kế",retry:"Thử lại tuyến này",near:"Tuyến gần",mid:"Tuyến vừa",far:"Tuyến xa",timeLeft:"Chuẩn bị",expired:"Lỡ cửa sổ phóng",unavailable:"Chưa tìm được tuyến an toàn. Bạn có thể thử lại hoặc kết thúc.",congrats:"🎉 Chúc mừng bạn đã hoàn thành chuyến đi thứ {n}: {route}! Giờ chúng ta bắt đầu chuyến tới nào.",flightHint:"Chạm bản đồ để ngắm. Chọn thiên thể trong danh sách để xem thông tin."
   },
   fr:{
     enter:"Jouer maintenant", starts:"Départ dans", aimFor:"Temps de visée", directFlight:"Vise la position prévue de la cible.", warn:"Approche", crossing:"Traverse la trajectoire", comet:"Comète", asteroid:"Astéroïde", hitFlyby:"Collision avec", detail:"Angle et puissance", preparing:"Préparation de la carte…",
@@ -84,7 +84,7 @@ var FACTS={
     mercury:"La plus petite planète et la plus proche du Soleil.",venus:"La planète la plus chaude. Son atmosphère épaisse retient la chaleur.",earth:"Une planète rocheuse avec des océans d’eau liquide.",mars:"Des poussières riches en fer lui donnent sa couleur rouille.",
     jupiter:"La plus grande planète, une géante gazeuse où souffle une tempête durable.",saturn:"Une géante gazeuse entourée de brillants anneaux de glace et de roche.",uranus:"Une géante de glace qui tourne presque couchée.",neptune:"La planète la plus éloignée du Soleil, balayée par des vents violents.",
     sun:"L’étoile au centre du Système solaire.",vesta:"Un astéroïde rocheux dans la ceinture principale entre Mars et Jupiter.",moon:"Le satellite naturel de la Terre.",europa:"Une lune glacée de Jupiter dotée d’un océan sous sa surface.",titan:"La plus grande lune de Saturne. Son atmosphère est épaisse.",
-    nextRoute:"Voir le prochain trajet",retry:"Réessayer ce trajet",near:"Trajet court",mid:"Trajet moyen",far:"Trajet long",timeLeft:"Préparation",expired:"Fenêtre de lancement manquée",unavailable:"Aucun trajet sûr trouvé. Réessaie ou termine le voyage.",congrats:"🎉 Étape {n} terminée : {route} ! Prêt pour la suite ?",flightHint:"Touche un astre pour le découvrir ou le fond de carte pour régler l’angle."
+    nextRoute:"Voir le prochain trajet",retry:"Réessayer ce trajet",near:"Trajet court",mid:"Trajet moyen",far:"Trajet long",timeLeft:"Préparation",expired:"Fenêtre de lancement manquée",unavailable:"Aucun trajet sûr trouvé. Réessaie ou termine le voyage.",congrats:"🎉 Étape {n} terminée : {route} ! Prêt pour la suite ?",flightHint:"Touche la carte pour viser. Choisis un astre dans la liste pour en savoir plus."
   }
 };
 
@@ -217,7 +217,7 @@ window.CE_GAME={
     var g=ctx.g, t=ctx.t, from="earth", to=FIRST_DESTINATION, visited=0;
     var time=0, accumulator=0, elapsed=0, angle=0, power=75, probe=null, state="brief";
     var trail=[], preview=[], lastPreview=-Infinity, forecastResult, resultTimer=0;
-    var angleReadout,powerReadout,aimTools,launchButton,guideButton,nextButton,stopButton,status;
+    var angleReadout,powerReadout,aimTools,launchButton,nextButton,stopButton,status;
     var facts=FACTS[ctx.lang]||FACTS.en, tooltip, infoSelect, infoText, inspected=null, labelHits=[];
     var remaining=0, aimWindow=AIM_WINDOWS[Math.floor(ctx.rng()*AIM_WINDOWS.length)], briefing=BRIEF_SECONDS, band=routeBand(gap(position(from,time),position(to,time)));
     var readyButton, timerText, popup, popupRoute, popupTime, popupCountdown, flybyText;
@@ -525,7 +525,7 @@ window.CE_GAME={
         aimTools.className="voyage-aim-tools";
         angleReadout=adjustment(aimTools,"angle","up","down");
         powerReadout=adjustment(aimTools,"power","left","right");
-        guideButton=button(aimTools,t("guide"),guide);
+        button(aimTools,t("guide"),guide);
         row.appendChild(aimTools);
         popup=document.createElement("div");popup.className="voyage-brief";
         popup.setAttribute("role","group");popup.setAttribute("aria-labelledby","voyage-route");
