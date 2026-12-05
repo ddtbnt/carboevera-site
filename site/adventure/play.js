@@ -129,7 +129,7 @@ else if(window.CE_SPRITES&&window.CE_SPRITES[charId()])avatarImg.src=window.CE_S
 var jumpImg=new Image(),runImg=new Image(),celebrateImg=new Image();
 if(window.CE_POSES){jumpImg.src=window.CE_POSES['pose-jump'];runImg.src=window.CE_POSES['pose-run'];celebrateImg.src=window.CE_POSES['pose-celebrate'];}
 function isCarbo(){return charId().indexOf('carbo-')===0;}
-var FACTS={hop:T('fact_hop'),puzzle:T('fact_puzzle'),elements:T('fact_elements'),find:T('fact_find'),time:T('fact_time'),earth:T('fact_earth')};
+var FACTS={hop:T('fact_hop'),puzzle:T('fact_puzzle'),elements:T('fact_elements'),find:T('fact_find'),time:T('fact_time'),earth:T('fact_earth'),findEndless:T('fact_find')};
 function hud(){scoreEl.textContent=avatar()+T('score',{score:score});timerEl.textContent=T('time',{time:time});}
 function setStatus(s){statusEl.textContent=s;}
 /* Analytics (disabled by default): aggregate-only, fail-safe */
@@ -204,6 +204,105 @@ function findGame(){
   shuffle(icons.concat(icons,icons.slice(1),[target])).forEach(function(ic){var b=document.createElement('button');b.className='tile';b.textContent='🌊';b.onclick=function(){if(!sessionRunning||b.disabled)return;b.disabled=true;b.textContent=ic;if(ic===target){score+=150;hud();endGame(T('findWin',{target:target}),true);}else{score=Math.max(0,score-10);hud();setStatus(T('findMiss'));}};board.appendChild(b);});
   setStatus(T('findStatus',{target:target}));
 }
+var FIND_EXPEDITION={
+ en:{mode:'Find Friends · Endless',seed:'Challenge code',zone:'Habitat',cell:'Search {zone}, marker {marker}',light:'lit shelf',dark:'shaded shelf',round:'Stage {stage} · Look on the {zone} for marker {marker}.',retry:'That spot does not match both clues.',done:'Stage {stage} complete. The habitat and marker together point to one spot.',next:'Next stage',stop:'Stop here',result:'Expedition ended · {stages} stages completed.',hint:'Match the habitat and marker before searching. Continue at your own pace.'},
+ vi:{mode:'Tìm bạn nhỏ · Vô hạn',seed:'Mã thử thách',zone:'Sinh cảnh',cell:'Tìm ở {zone}, dấu {marker}',light:'thềm sáng',dark:'thềm râm',round:'Chặng {stage} · Tìm dấu {marker} ở {zone}.',retry:'Ô này chưa khớp cả hai manh mối.',done:'Qua chặng {stage}. Sinh cảnh và dấu hiệu cùng chỉ đến một vị trí.',next:'Chặng tiếp theo',stop:'Dừng ở đây',result:'Đã dừng chuyến đi · Hoàn thành {stages} chặng.',hint:'Đối chiếu sinh cảnh và dấu hiệu trước khi tìm. Bạn có thể chơi theo nhịp của mình.'},
+ fr:{mode:'Trouve tes amis · Sans fin',seed:'Code du défi',zone:'Habitat',cell:'Chercher sur {zone}, repère {marker}',light:'le plateau éclairé',dark:'le plateau ombragé',round:'Étape {stage} · Cherche le repère {marker} sur {zone}.',retry:'Cette case ne correspond pas aux deux indices.',done:'Étape {stage} terminée. L’habitat et le repère désignent ensemble un seul endroit.',next:'Étape suivante',stop:'Arrêter ici',result:'Expédition terminée · {stages} étapes réussies.',hint:'Compare l’habitat et le repère avant de choisir. Prends le temps qu’il te faut.'}
+}[LANG];
+function findText(key,values){
+  var label=FIND_EXPEDITION[key];
+  Object.keys(values||{}).forEach(function(name){label=label.replace('{'+name+'}',values[name]);});
+  return label;
+}
+function findExpedition(){
+  clearInterval(timer);
+  timer=null;
+  var completed=0;
+  var requestedSeed=new URLSearchParams(window.location.search).get('findChallenge');
+  var match=/^FF1-([a-f0-9]{8})$/i.exec(requestedSeed||'');
+  var seed=match?parseInt(match[1],16):Math.floor(Math.random()*0x100000000);
+  var state=seed;
+  var markers=['◆','■','▲','●','✚','★'];
+  function pick(length){
+    state=(Math.imul(state,1664525)+1013904223)>>>0;
+    return Math.floor(state/0x100000000*length);
+  }
+  function button(parent,label,action){
+    var control=document.createElement('button');
+    control.type='button';
+    control.className='btn';
+    control.textContent=label;
+    control.onclick=action;
+    parent.appendChild(control);
+    return control;
+  }
+  function round(){
+    board.innerHTML='';
+    var stage=completed+1;
+    var count=stage===1?3:stage===2?4:6;
+    var solution=[pick(2),markers[pick(count)]];
+    var clue=document.createElement('p');
+    var challengeCode='FF1-'+seed.toString(16).padStart(8,'0');
+    var challengeLink=document.createElement('a');
+    var challengeUrl=new URL(window.location.href);
+    challengeUrl.searchParams.set('findChallenge',challengeCode);
+    challengeUrl.hash='classicPanel';
+    challengeLink.href=challengeUrl.href;
+    challengeLink.textContent=findText('seed')+' · '+challengeCode;
+    clue.appendChild(challengeLink);
+    board.appendChild(clue);
+    var instruction=findText('round',{stage:stage,zone:findText(solution[0]?'dark':'light'),marker:solution[1]});
+    var options=[];
+    var next;
+    [findText('light'),findText('dark')].forEach(function(zone,index){
+      var group=document.createElement('div');
+      var caption=document.createElement('p');
+      caption.textContent=zone;
+      group.appendChild(caption);
+      board.appendChild(group);
+      var row=markers.slice(0,count);
+      for(var i=row.length-1;i>0;i--){
+        var j=pick(i+1), swap=row[i];
+        row[i]=row[j];
+        row[j]=swap;
+      }
+      row.forEach(function(marker){
+        var control=button(group,marker,function(){
+          if(!sessionRunning||classicRulesOpen||control.disabled)return;
+          if(index!==solution[0]||marker!==solution[1]){
+            control.disabled=true;
+            setStatus(findText('retry')+' '+instruction);
+            return;
+          }
+          completed++;
+          score=completed;
+          hud();
+          control.textContent='🦠';
+          options.forEach(function(option){option.disabled=true;});
+          setStatus(findText('done',{stage:stage}));
+          next.hidden=false;
+          next.focus();
+        });
+        control.setAttribute('aria-label',findText('cell',{zone:zone,marker:marker}));
+        options.push(control);
+      });
+    });
+    next=button(board,findText('next'),function(){
+      if(!sessionRunning||classicRulesOpen||next.hidden)return;
+      round();
+      board.querySelector('button').focus();
+    });
+    next.hidden=true;
+    button(board,findText('stop'),function(){
+      if(!sessionRunning)return;
+      stopClassicRun();
+      _classicEnded=true;
+      setStatus(findText('result',{stages:completed}));
+    });
+    setStatus(instruction);
+  }
+  round();
+}
 function timeGame(){
   var ages=T('ages');
   var order=ages.slice(),shuffled=shuffle(ages.slice()),picked=[];
@@ -251,15 +350,24 @@ function guardianGame(){
   };
   setStatus(T('earthStart'));
 }
-var GAMES={hop:hopGame,puzzle:function(){memoryGame(['🌍','🌋','🌊','☄️','🌙','⭐'].slice(0,3+diff*2),T('puzzleLabel'));},elements:function(){memoryGame(['H','O','C','Fe','Si','N'].slice(0,3+diff*2),T('elementsLabel'));},find:findGame,time:timeGame,earth:guardianGame};
+var GAMES={hop:hopGame,puzzle:function(){memoryGame(['🌍','🌋','🌊','☄️','🌙','⭐'].slice(0,3+diff*2),T('puzzleLabel'));},elements:function(){memoryGame(['H','O','C','Fe','Si','N'].slice(0,3+diff*2),T('elementsLabel'));},find:findGame,findEndless:findExpedition,time:timeGame,earth:guardianGame};
 var lastStartCountAt=0,lastStartGame='',sessionRunning=false,disposeClassicGame=function(){};
-document.getElementById('start').addEventListener('click',function(){var wasRunning=sessionRunning;stopClassicRun();game=document.getElementById('game').value;diff=parseInt(document.getElementById('difficulty').value,10);score=0;card.hidden=true;startTimer();hud();var nowMs=Date.now();_runStartedAt=nowMs;var freshTransition=!wasRunning||game!==lastStartGame;if(freshTransition||nowMs-lastStartCountAt>=800){lastStartCountAt=nowMs;lastStartGame=game;try{var _all={};try{_all=JSON.parse(localStorage.getItem('ce-games-v1')||'{}');}catch(e){_all={};}if(!_all||typeof _all!=='object')_all={};var _r=_all[game]||{};_r.starts=(+_r.starts||0)+1;_r.lastPlayed=nowMs;_all[game]=_r;localStorage.setItem('ce-games-v1',JSON.stringify(_all));}catch(e){}try{if(window.CE_act)CE_act('play');}catch(e){}if(_classicHasRun&&game===_classicLastGame)ceTrack('game_restart',{content_id:game,restart_from:_classicEnded?'game_over':'hud'});ceTrack('game_start',{content_id:game,entry_point:'play_hub',challenge:'none'});_classicHasRun=true;_classicLastGame=game;_classicEnded=false;}sessionRunning=true;GAMES[game]();});
+var expeditionOption=document.createElement('option');
+expeditionOption.value='findEndless';
+expeditionOption.textContent=findText('mode');
+var gameSelect=document.getElementById('game');
+gameSelect.appendChild(expeditionOption);
+if(/^FF1-[a-f0-9]{8}$/i.test(new URLSearchParams(window.location.search).get('findChallenge')||'')){
+  gameSelect.value=expeditionOption.value;
+}
+document.getElementById('start').addEventListener('click',function(){var wasRunning=sessionRunning;stopClassicRun();game=document.getElementById('game').value;diff=parseInt(document.getElementById('difficulty').value,10);score=0;card.hidden=true;startTimer();hud();var nowMs=Date.now();_runStartedAt=nowMs;var freshTransition=!wasRunning||game!==lastStartGame;if(game!=='findEndless'&&(freshTransition||nowMs-lastStartCountAt>=800)){lastStartCountAt=nowMs;lastStartGame=game;try{var _all={};try{_all=JSON.parse(localStorage.getItem('ce-games-v1')||'{}');}catch(e){_all={};}if(!_all||typeof _all!=='object')_all={};var _r=_all[game]||{};_r.starts=(+_r.starts||0)+1;_r.lastPlayed=nowMs;_all[game]=_r;localStorage.setItem('ce-games-v1',JSON.stringify(_all));}catch(e){}try{if(window.CE_act)CE_act('play');}catch(e){}if(_classicHasRun&&game===_classicLastGame)ceTrack('game_restart',{content_id:game,restart_from:_classicEnded?'game_over':'hud'});ceTrack('game_start',{content_id:game,entry_point:'play_hub',challenge:'none'});_classicHasRun=true;_classicLastGame=game;_classicEnded=false;}sessionRunning=true;GAMES[game]();});
 /* ---- Rules overlay (full-screen reading layer) + fullscreen panel ---- */
 function classicRulesHtml(g){
  var body='';
  if(g==='hop')body='<p>'+T('hopHelp')+'</p><p>'+T('hopStatus')+'</p>';
  else if(g==='puzzle')body='<p>'+T('puzzleLabel')+'</p><p>'+T('memoryFind')+'</p>';
  else if(g==='elements')body='<p>'+T('elementsLabel')+'</p><p>'+T('memoryFind')+'</p>';
+ else if(g==='findEndless')body='<p>'+findText('hint')+'</p>';
  else if(g==='find')body='<p>'+T('findPrompt',{target:'🦠'})+'</p><p>'+T('findStatus',{target:'🦠'})+'</p>';
  else if(g==='time')body='<p>'+T('timePrompt')+'</p><p>'+T('timeStart')+'</p>';
  else if(g==='earth')body='<p>'+T('earthPrompt')+'</p><p>'+T('earthStart')+'</p>';
