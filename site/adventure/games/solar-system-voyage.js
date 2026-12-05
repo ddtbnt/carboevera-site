@@ -397,7 +397,7 @@ window.CE_GAME={
       ctx.sound("pickup");
       var message=facts.congrats.replace("{n}",visited).replace("{route}",t(from)+" → "+t(to))+" "+t(result);
       if(facts[to])message+=". "+facts[to];
-      if(["jupiter","saturn","uranus","neptune"].includes(to))message+=". "+t("orbit");
+      if(["jupiter","saturn","uranus","neptune"].includes(to))message+=(message.endsWith(".")?" ":". ")+t("orbit");
       arrivalMessage=message;
       status.textContent=message;
       state="arrived";sync();nextButton.focus();
@@ -557,15 +557,16 @@ window.CE_GAME={
         ctx.canvas.addEventListener("pointerleave",closeInfo);
         status.textContent=facts.flightHint;
         setBriefing();
-        ctx.loop(function(dt){
+        ctx.loop(function(dt,wallDt){
           if(state==="ended")return;
           if(ctx.paused())return;
+          var clockDt=wallDt===undefined?dt:wallDt;
           if(state==="brief"){
-            briefing=Math.max(0,briefing-dt);
+            briefing=Math.max(0,briefing-clockDt);
             updateTimer();
             if(briefing<=0&&mapReady)ready();
           }else if(state==="aim"){
-            remaining=Math.max(0,remaining-dt);
+            remaining=Math.max(0,remaining-clockDt);
             if(remaining<=0){
               state="expired";status.textContent=facts.expired+". "+facts.retry+".";
               flybyText.textContent="";sync();readyButton.focus();
