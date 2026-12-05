@@ -8,6 +8,7 @@
     size: { w: 960, h: 540 },
     strings: {
       en: {
+        sectorWord: "Sector", sectorNames: ["Practice flapping", "Gravity wells", "Comet crossing", "Pulsar sky", "Stellar weather", "Clear stretch"],
         flapBtn: "Flap",
         starsHud: "Stars",
         tapHint: "Tap or press Space to flap — catch the stars!",
@@ -43,6 +44,7 @@
         death_whitehole_fact: "White holes are theoretical — the opposite of black holes, they would push everything away. Scientists have never found a real one… yet!"
       },
       vi: {
+        sectorWord: "Chặng", sectorNames: ["Tập vỗ cánh", "Vùng hấp dẫn", "Đường sao chổi", "Vùng sao xung", "Thời tiết sao", "Khoảng trời yên"],
         flapBtn: "Vỗ cánh",
         starsHud: "Sao",
         tapHint: "Chạm hoặc nhấn Space để vỗ cánh — bắt các ngôi sao nhé!",
@@ -78,6 +80,7 @@
         death_whitehole_fact: "Hố trắng mới chỉ là giả thuyết — ngược với hố đen, nó sẽ đẩy mọi thứ ra xa. Các nhà khoa học chưa từng tìm thấy hố trắng thật… cho tới nay!"
       },
       fr: {
+        sectorWord: "Secteur", sectorNames: ["Entraînement", "Puits de gravité", "Passage des comètes", "Zone des pulsars", "Météo stellaire", "Zone calme"],
         flapBtn: "Coup d’aile",
         starsHud: "Étoiles",
         tapHint: "Touche l’écran ou appuie sur Espace — attrape les étoiles !",
@@ -121,7 +124,7 @@
     create: function (ctx) {
       var g = ctx.g, W = ctx.W, H = ctx.H;
       var alive = true, finished = false, flying = false;
-      var time = 0, scroll = 0, dist = 0;
+      var time = 0, flightTime = 0, scroll = 0, dist = 0;
       var player = null, starItems = [], nebulae = [], holes = [], floats = [], trail = [], bgStars = [], sparks = [];
       var comets = [], dwarfs = [], cometWarn = null, pulsar = null;
       var asteroids = [], whiteHoles = [], wind = null, nova = null;
@@ -149,11 +152,21 @@
       function mult() { return Math.min(5, 1 + Math.floor(streak / 3)); }
       function distScore() { return Math.floor(dist / 260); }
       function currentScore() { return starScore + distScore(); }
-      function speed() { return 170 + Math.min(140, time * 1.7); }
+      function speed() { return 170 + Math.min(140, flightTime * 1.7); }
+      function sector() {
+        return flightTime < 8 ? 0 : 1 + Math.floor((flightTime - 8) / 18);
+      }
+      function sectorKind() {
+        var number = sector();
+        if (!number) return 0;
+        if ((flightTime - 8) % 18 < 4) return 5;
+        return 1 + (number - 1) % 4;
+      }
       function syncHud() {
         ctx.setScore(currentScore());
         var m = mult();
-        var lv = ctx.t("starsHud") + ": " + starsCaught + (m > 1 ? " · ×" + m : "");
+        var names = window.CE_GAME.strings[ctx.lang] || window.CE_GAME.strings.en;
+        var lv = ctx.t("sectorWord") + " " + (sector() + 1) + " · " + names.sectorNames[sectorKind()] + " · " + ctx.t("starsHud") + ": " + starsCaught + (m > 1 ? " · ×" + m : "");
         if (lv !== lastHud) { lastHud = lv; ctx.setLevel(lv); }
       }
       function makeBgStars() {
@@ -233,12 +246,11 @@
         });
       }
       function spawnCometWarn() {
-        // Telegraph: glint + dashed path at the right edge for ~0.6s.
-        // Late-game surprise comets barely warn (~0.3s) and fly faster.
-        var surprise = time > 45 && ctx.rng() < 0.25;
+        // Both comet speeds show the glint and dashed flight path before crossing.
+        var surprise = flightTime > 45 && ctx.rng() < 0.25;
         var y0 = 60 + ctx.rng() * (H - 120);
         var vy = (ctx.rng() - 0.5) * 2 * (150 + ctx.rng() * 170);
-        cometWarn = { t: surprise ? 0.3 : 0.62, y0: y0, vy: vy, vx: -(660 + ctx.rng() * 260) * (surprise ? 1.18 : 1), surprise: surprise };
+        cometWarn = { t: surprise ? 0.85 : 1.0, y0: y0, vy: vy, vx: -(660 + ctx.rng() * 260) * (surprise ? 1.18 : 1), surprise: surprise };
       }
       function spawnWind() {
         // Stellar wind: a bright star at one edge blows a particle stream.
@@ -396,6 +408,8 @@
           return;
         }
 
+        flightTime += dt;
+        var kind = sectorKind();
         var dtw = dt * timeScale; // world slows near a supermassive black hole
         scroll += spd * dtw;
         // Nebula membership first (affects physics below).
@@ -573,9 +587,9 @@
           spawnStar();
           starT = Math.max(0.42, 0.55 + ctx.rng() * 0.55 - time * 0.0012);
         }
-        nebT -= dt;
+        if (kind === 1) nebT -= dt;
         if (nebT <= 0) { spawnNebula(); nebT = 6 + ctx.rng() * 5; }
-        bhT -= dt;
+        if (kind === 1 && hazardLoad() < 1.5) bhT -= dt;
         if (bhT <= 0) {
           spawnHole();
           bhT = Math.max(3.4, 7.5 - time * 0.045) * (0.75 + ctx.rng() * 0.6);
@@ -585,41 +599,41 @@
           cometWarn.t -= dt;
           if (cometWarn.t <= 0) launchComet();
         } else {
-          cometT -= dt;
+          if (kind === 2 && hazardLoad() < 1.5) cometT -= dt;
           if (cometT <= 0) {
             spawnCometWarn();
             var late = Math.min(1, time / 90);
             cometT = (12 + ctx.rng() * 8) * (1 - late * 0.35);
           }
         }
-        dwarfT -= dt;
+        if (kind === 3 && hazardLoad() < 1.5) dwarfT -= dt;
         if (dwarfT <= 0) { spawnDwarf(); dwarfT = 18 + ctx.rng() * 12; }
         if (!pulsar) {
-          pulsarT -= dt;
+          if (kind === 3 && hazardLoad() < 1) pulsarT -= dt;
           if (pulsarT <= 0) { spawnPulsar(); pulsarT = 26 + ctx.rng() * 14; }
         }
         // Push events + surprise hazards, capped so the sky never turns impossible.
         if (!wind) {
-          windT -= dt;
+          if (kind === 4) windT -= dt;
           if (windT <= 0) {
             if (hazardLoad() < 4.5) { spawnWind(); windT = 17 + ctx.rng() * 10; }
             else windT = 2.5;
           }
         }
         if (!nova) {
-          novaT -= dt;
+          if (kind === 4) novaT -= dt;
           if (novaT <= 0) {
             if (hazardLoad() < 4) { spawnNova(); novaT = 48 + ctx.rng() * 24; }
             else novaT = 3;
           }
         }
-        astT -= dt;
+        if (kind === 4) astT -= dt;
         if (astT <= 0) {
           if (hazardLoad() < 4.5) { spawnAsteroidBurst(); astT = Math.max(11, 17 - time * 0.04) * (0.8 + ctx.rng() * 0.5); }
           else astT = 2.5;
         }
         if (whiteHoles.length === 0) {
-          whT -= dt;
+          if (kind === 4) whT -= dt;
           if (whT <= 0) {
             if (hazardLoad() < 3.5) { spawnWhiteHole(); whT = 55 + ctx.rng() * 30; }
             else whT = 3;
@@ -1320,7 +1334,7 @@
         }
         return {
           x: player ? player.x : 0, y: player ? player.y : 0, vy: player ? player.vy : 0,
-          stars: starsCaught, score: currentScore(), flying: flying, inNebula: inNebula,
+          sector: sector() + 1, sectorKind: sectorKind(), stars: starsCaught, score: currentScore(), flying: flying, inNebula: inNebula,
           holes: holes.length, nebulae: nebulae.length, starItems: starItems.length,
           holeX: nh ? nh.x : null, holeY: nh ? nh.y : null, holeTier: nh ? nh.tier : null,
           starX: ns ? ns.x : null, starY: ns ? ns.y : null,
@@ -1395,6 +1409,7 @@
           finished = false;
           flying = false;
           time = 0;
+          flightTime = 0;
           scroll = 0;
           dist = 0;
           starsCaught = 0;
