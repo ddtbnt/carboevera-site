@@ -9,7 +9,7 @@ en:{
  fact_hop:'Star Hop — Gravity pulls stardust together. Given enough time, dust becomes worlds.',
  fact_puzzle:'Pieces of Earth — Earth formed about 4.54 billion years ago from a disk of gas and dust.',
  fact_elements:'Element Friends — The first stars forged carbon, oxygen, and iron in their cores.',
- fact_find:'Find Friends — Early life hid in warm shallow seas more than 3.5 billion years ago.',
+ fact_find:'Find Friends — Microbes can grow in layered mats. Some of these mats help build structures called stromatolites.',
  fact_time:'Time Traveler — Earth history spans 4.54 billion years across ten great ages.',
  fact_earth:'Earth Guardian — Photosynthesis filled the air with oxygen about 2.4 billion years ago.',
  elementDiscovery:'⚛️ Element Discovery — {symbol} · {name} ({other})',
@@ -22,8 +22,8 @@ en:{
  hopRock:'A rock ended the hop. Final score: {score}. Try again, Child of Stars.',
  hopWin:'You gathered 300 stardust. A new world can begin.',
  hopStatus:'Hop with Space or tap. Reach 300 stardust to win.',
- findPrompt:'Find the {target} hiding among the ancient sea creatures.',
- findWin:'Found it! The {target} was resting in the warm Archean sea.',
+ findPrompt:'Find the hidden microbial mat {target}. The symbols are clues in the game.',
+ findWin:'You found the microbial mat {target}!',
  findMiss:'Not here — keep searching the shallows.',
  findStatus:'One of these waves hides the {target}.',
  timePrompt:'Tap the ages of Earth in order, from oldest to newest.',
@@ -46,7 +46,7 @@ vi:{
  fact_hop:'Nhảy sao — Trọng lực kéo bụi sao lại với nhau. Đủ thời gian, bụi thành thế giới.',
  fact_puzzle:'Mảnh ghép Trái Đất — Trái Đất hình thành khoảng 4,54 tỷ năm trước từ đĩa khí và bụi.',
  fact_elements:'Bạn nguyên tố — Những ngôi sao đầu tiên rèn cacbon, oxi và sắt trong lõi của chúng.',
- fact_find:'Tìm bạn nhỏ — Sự sống sơ khai ẩn trong biển nông ấm hơn 3,5 tỷ năm trước.',
+ fact_find:'Tìm bạn nhỏ — Vi sinh vật có thể sống thành những thảm nhiều lớp. Một số thảm góp phần tạo nên các cấu trúc gọi là stromatolit.',
  fact_time:'Du hành thời gian — Lịch sử Trái Đất trải dài 4,54 tỷ năm qua mười thời đại lớn.',
  fact_earth:'Người gìn giữ Trái Đất — Quang hợp lấp đầy không khí bằng oxi khoảng 2,4 tỷ năm trước.',
  elementDiscovery:'⚛️ Khám phá nguyên tố — {symbol} · {name} ({other})',
@@ -59,8 +59,8 @@ vi:{
  hopRock:'Một tảng đá đã chặn cú nhảy. Điểm cuối: {score}. Thử lại nhé, Đứa trẻ của những vì sao.',
  hopWin:'Bạn đã gom đủ 300 bụi sao. Một thế giới mới có thể bắt đầu.',
  hopStatus:'Nhảy bằng phím Cách hoặc chạm. Gom 300 bụi sao để thắng.',
- findPrompt:'Tìm {target} đang ẩn giữa các sinh vật biển cổ xưa.',
- findWin:'Tìm thấy rồi! {target} đang nghỉ trong biển Archean ấm áp.',
+ findPrompt:'Hãy tìm thảm vi sinh {target} đang ẩn. Các biểu tượng là manh mối trong trò chơi.',
+ findWin:'Bạn đã tìm thấy thảm vi sinh {target}!',
  findMiss:'Không ở đây — hãy tiếp tục tìm trong vùng nước nông.',
  findStatus:'Một trong những con sóng này đang giấu {target}.',
  timePrompt:'Chạm các thời đại của Trái Đất theo thứ tự, từ xưa nhất đến mới nhất.',
@@ -84,7 +84,7 @@ fr:{
  fact_hop:'Saut d’étoile — La gravité rassemble la poussière d’étoiles. Avec le temps, la poussière devient des mondes.',
  fact_puzzle:'Les morceaux de la Terre — La Terre s’est formée il y a environ 4,54 milliards d’années à partir d’un disque de gaz et de poussière.',
  fact_elements:'Amis des éléments — Les premières étoiles ont fabriqué le carbone, l’oxygène et le fer en leur cœur.',
- fact_find:'Trouve tes amis — Les premières formes de vie se cachaient dans des mers chaudes et peu profondes, il y a plus de 3,5 milliards d’années.',
+ fact_find:'Trouve tes amis — Des microbes peuvent former des tapis en couches. Certains de ces tapis contribuent à la formation de structures appelées stromatolithes.',
  fact_time:'Voyageur du temps — L’histoire de la Terre couvre 4,54 milliards d’années, en dix grands âges.',
  fact_earth:'Gardien de la Terre — La photosynthèse a rempli l’air d’oxygène il y a environ 2,4 milliards d’années.',
  elementDiscovery:'⚛️ Découverte d’élément — {symbol} · {name} ({other})',
@@ -100,8 +100,8 @@ fr:{
  hopRock:'Un rocher a mis fin à ton saut. Score final : {score}. Réessaie, Enfant des étoiles !',
  hopWin:'Tu as ramassé 300 grains de poussière d’étoiles. Un nouveau monde peut commencer !',
  hopStatus:'Saute avec la touche Espace ou en touchant l’écran. Ramasse 300 grains de poussière d’étoiles pour gagner !',
- findPrompt:'Trouve {target} caché parmi les anciennes créatures marines.',
- findWin:'Trouvé ! {target} se reposait dans la mer chaude de l’Archéen.',
+ findPrompt:'Trouve le tapis microbien {target}. Les symboles servent de repères dans le jeu.',
+ findWin:'Tu as trouvé le tapis microbien {target} !',
  findMiss:'Pas ici — continue de chercher dans les eaux peu profondes.',
  findStatus:'L’une de ces vagues cache {target}.',
  timePrompt:'Touche les âges de la Terre dans l’ordre, du plus ancien au plus récent.',
@@ -199,9 +199,9 @@ function hopGame(){
   setStatus(T('hopStatus'));
 }
 function findGame(){
-  var icons=['🐚','🦠','🌿','🐠','🦕','🦋','🌸','🐙'];var target=icons[Math.floor(Math.random()*icons.length)];
+  var target='🦠',icons=['🪨','🫧','〰️','◌','◍','◆','○','△'];
   board.innerHTML='<p>'+T('findPrompt',{target:target})+'</p>';
-  shuffle(icons.concat(icons).concat(icons)).forEach(function(ic){var b=document.createElement('button');b.className='tile';b.textContent='🌊';b.onclick=function(){if(!sessionRunning||b.disabled)return;b.disabled=true;b.textContent=ic;if(ic===target){score+=150;hud();endGame(T('findWin',{target:target}),true);}else{score=Math.max(0,score-10);hud();setStatus(T('findMiss'));}};board.appendChild(b);});
+  shuffle(icons.concat(icons,icons.slice(1),[target])).forEach(function(ic){var b=document.createElement('button');b.className='tile';b.textContent='🌊';b.onclick=function(){if(!sessionRunning||b.disabled)return;b.disabled=true;b.textContent=ic;if(ic===target){score+=150;hud();endGame(T('findWin',{target:target}),true);}else{score=Math.max(0,score-10);hud();setStatus(T('findMiss'));}};board.appendChild(b);});
   setStatus(T('findStatus',{target:target}));
 }
 function timeGame(){
@@ -260,7 +260,7 @@ function classicRulesHtml(g){
  if(g==='hop')body='<p>'+T('hopHelp')+'</p><p>'+T('hopStatus')+'</p>';
  else if(g==='puzzle')body='<p>'+T('puzzleLabel')+'</p><p>'+T('memoryFind')+'</p>';
  else if(g==='elements')body='<p>'+T('elementsLabel')+'</p><p>'+T('memoryFind')+'</p>';
- else if(g==='find')body='<p>'+T('findPrompt',{target:'🐚'})+'</p><p>'+T('findStatus',{target:'🐚'})+'</p>';
+ else if(g==='find')body='<p>'+T('findPrompt',{target:'🦠'})+'</p><p>'+T('findStatus',{target:'🦠'})+'</p>';
  else if(g==='time')body='<p>'+T('timePrompt')+'</p><p>'+T('timeStart')+'</p>';
  else if(g==='earth')body='<p>'+T('earthPrompt')+'</p><p>'+T('earthStart')+'</p>';
  return body+'<div class="ce-science"><p>'+FACTS[g]+'</p></div>';
