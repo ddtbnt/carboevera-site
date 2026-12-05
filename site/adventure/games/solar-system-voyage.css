@@ -40,3 +40,14 @@
   [data-game="solar-system-voyage"]:not(.ce-immersive):not(:fullscreen) > .ce-stage { grid-column: 1; grid-row: 2; }
   [data-game="solar-system-voyage"]:not(.ce-immersive):not(:fullscreen) > .ce-dom { grid-column: 2; grid-row: 2; margin: 0; }
 }
+
+.voyage-aim-tools, .voyage-adjustment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+}
+.voyage-aim-tools { flex: 0 0 100%; }
+.voyage-aim-tools[hidden], .voyage-controls > button[hidden] { display: none; }
+.voyage-adjustment span { min-width: 6em; text-align: center; font-variant-numeric: tabular-nums; }
