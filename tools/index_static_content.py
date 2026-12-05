@@ -1,3 +1,4 @@
+from hashlib import sha256
 #!/usr/bin/env python3
 """Validate standalone published content without rebuilding existing pages."""
 from pathlib import Path
@@ -84,4 +85,23 @@ def main():
         tree.write(sitemap, encoding="utf-8", xml_declaration=True)
     print(f"Validated {len(entries)} indexable standalone content pages")
 
-if __name__ == "__main__": main()
+def version_reader_assets():
+    """Refresh reader fonts and preferences together after generating HTML."""
+    versions = {
+        name: sha256((ROOT / name).read_bytes()).hexdigest()[:12]
+        for name in ("reader.css", "reader.js")
+    }
+    asset = re.compile(r'((?:href|src)="/)(reader\.(?:css|js))(?:\?[^"]*)?"')
+    for path in ROOT.rglob("*.html"):
+        original = path.read_text(encoding="utf-8")
+        revised = asset.sub(
+            lambda match: f'{match[1]}{match[2]}?v={versions[match[2]]}"',
+            original,
+        )
+        if revised != original:
+            path.write_text(revised, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
+    version_reader_assets()
