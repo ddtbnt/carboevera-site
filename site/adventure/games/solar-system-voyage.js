@@ -40,6 +40,8 @@ function aimDuration(rng){return (20+Math.floor(rng()*31))*60;}
 function formatTime(seconds){return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");}
 var FLYBY={ warning:1.9, start:3.4, end:6.4, radius:11 };
 var FIRST_DESTINATION="saturn";
+var CAPTURE_MARGIN=13;
+function launchSpeed(power){return (85+power*3.6)*0.8;}
 var DICTIONARY={
   en:{
     sun:"Sun",mercury:"Mercury",venus:"Venus",earth:"Earth",moon:"Moon",mars:"Mars",vesta:"Vesta",jupiter:"Jupiter",europa:"Europa",saturn:"Saturn",titan:"Titan",uranus:"Uranus",neptune:"Neptune",
@@ -66,6 +68,7 @@ var DICTIONARY={
 var IDS=Object.keys(BODIES);
 var FACTS={
   en:{
+    stormWarning:"Comet shower ahead!",stormHit:"A comet shower destroyed the probe.",
     enter:"Play now", starts:"Starts in", aimFor:"Aim time", directFlight:"Aim at the moving destination.", warn:"Watch for", crossing:"Crossing the flight path", comet:"Comet", asteroid:"Asteroid", hitFlyby:"Collision with", detail:"Angle and power", preparing:"Preparing the map…",
     explore:"Explore a world", moons:"Selected moons", noMoons:"No natural moons", parent:"Orbits",
     mercury:"The smallest planet, and closest to the Sun.",venus:"The hottest planet. Its thick atmosphere traps heat.",earth:"A rocky world with oceans of liquid water.",mars:"Iron-rich dust gives Mars its rusty colour.",
@@ -74,6 +77,7 @@ var FACTS={
     nextRoute:"Show next route",retry:"Try this route again",near:"Near",mid:"Medium route",far:"Far",timeLeft:"Preparation",expired:"Launch window missed",unavailable:"No safe route found. Try again or end the voyage.",congrats:"🎉 Trip {n} complete: {route}! Ready for the next one?",flightHint:"Tap the map to aim. Use the planet selector to learn about an object."
   },
   vi:{
+    stormWarning:"Cảnh báo: mưa sao chổi!",stormHit:"Tàu bị phá hủy do va vào mưa sao chổi.",
     enter:"Vào chơi ngay", starts:"Vào chặng sau", aimFor:"Thời gian ngắm", directFlight:"Ngắm tới vị trí dự kiến của đích.", warn:"Sắp cắt đường bay", crossing:"Đang cắt đường bay", comet:"Sao chổi", asteroid:"Tiểu hành tinh", hitFlyby:"Va chạm với", detail:"Chỉnh góc và lực", preparing:"Đang chuẩn bị bản đồ…",
     explore:"Khám phá thiên thể",moons:"Vệ tinh tiêu biểu",noMoons:"Không có vệ tinh tự nhiên",parent:"Quay quanh",
     mercury:"Hành tinh nhỏ nhất và gần Mặt Trời nhất.",venus:"Hành tinh nóng nhất. Khí quyển dày giữ nhiệt.",earth:"Hành tinh đá với những đại dương nước lỏng.",mars:"Bụi giàu sắt tạo nên màu đỏ gỉ đặc trưng.",
@@ -82,6 +86,7 @@ var FACTS={
     nextRoute:"Xem tuyến kế",retry:"Thử lại tuyến này",near:"Tuyến gần",mid:"Tuyến vừa",far:"Tuyến xa",timeLeft:"Chuẩn bị",expired:"Lỡ cửa sổ phóng",unavailable:"Chưa tìm được tuyến an toàn. Bạn có thể thử lại hoặc kết thúc.",congrats:"🎉 Chúc mừng bạn đã hoàn thành chuyến đi thứ {n}: {route}! Giờ chúng ta bắt đầu chuyến tới nào.",flightHint:"Chạm bản đồ để ngắm. Chọn thiên thể trong danh sách để xem thông tin."
   },
   fr:{
+    stormWarning:"Alerte : passage de comètes !",stormHit:"Un passage de comètes a détruit la sonde.",
     enter:"Jouer maintenant", starts:"Départ dans", aimFor:"Temps de visée", directFlight:"Vise la position prévue de la cible.", warn:"Approche", crossing:"Traverse la trajectoire", comet:"Comète", asteroid:"Astéroïde", hitFlyby:"Collision avec", detail:"Angle et puissance", preparing:"Préparation de la carte…",
     explore:"Explorer un astre",moons:"Quelques lunes",noMoons:"Aucun satellite naturel",parent:"Orbite autour de",
     mercury:"La plus petite planète et la plus proche du Soleil.",venus:"La planète la plus chaude. Son atmosphère épaisse retient la chaleur.",earth:"Une planète rocheuse avec des océans d’eau liquide.",mars:"Des poussières riches en fer lui donnent sa couleur rouille.",
@@ -101,12 +106,15 @@ function position(id,time) {
 function gap(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
 function createProbe(from,to,time,angle,power){
   var origin=position(from,time);
-  var rad=angle*Math.PI/180, speed=85+power*3.6;
+  var rad=angle*Math.PI/180, speed=launchSpeed(power);
   return {x:origin.x,y:origin.y,vx:Math.cos(rad)*speed,vy:Math.sin(rad)*speed,near:gap(origin,position(to,time)), approaching:false};
 }
 function flybyPosition(event,clock){
-  if(!event||clock<FLYBY.start||clock>=FLYBY.end)return null;
-  var progress=(clock-FLYBY.start)/(FLYBY.end-FLYBY.start);
+  if(!event)return null;
+  var start=event.start===undefined?FLYBY.start:event.start;
+  var end=event.end===undefined?FLYBY.end:event.end;
+  if(clock<start||clock>=end)return null;
+  var progress=(clock-start)/(end-start);
   return {x:event.x+event.dx*(progress-0.5),y:event.y+event.dy*(progress-0.5)};
 }
 function flybyCollision(probe,event,clock){
@@ -130,7 +138,7 @@ function advance(probe,from,to,time,event,clock){
   probe.x+=probe.vx*STEP;probe.y+=probe.vy*STEP;
   if(flybyCollision(probe,event,clock))return event.kind;
   var distance=gap(probe,end);
-  var direct=target.r+5, capture=target.r+27;
+  var direct=target.r+5, capture=target.r+CAPTURE_MARGIN;
   if(distance<=direct)return "direct";
   if(distance>probe.near&&probe.approaching&&probe.near<=capture)return "assisted";
   probe.approaching=distance<probe.near;
@@ -158,7 +166,7 @@ function suggestedAim(from,to,time,event,clock){
   var origin=position(from,time), best=null;
   for(var power=55;power<=100;power+=15){
     var travel=1;
-    for(var i=0;i<7;i++)travel=gap(origin,position(to,time+travel))/(85+power*3.6);
+    for(var i=0;i<7;i++)travel=gap(origin,position(to,time+travel))/launchSpeed(power);
     var end=position(to,time+travel);
     var direction=Math.atan2(end.y-origin.y,end.x-origin.x)*180/Math.PI;
     for(var offset=0;offset<=45;offset+=3){
@@ -226,7 +234,7 @@ window.CE_GAME={
     var readyButton, timerText, popup, popupRoute, popupTime, popupCountdown, flybyText;
     var plannedAim=null, frameRequest=null, lastShown=-1, briefingPhase=0;
     var event=null, previousEvent=false, launchEvent=null, launchClock=0, mapReady=false;
-    var arrivalMessage="";
+    var arrivalMessage="", storm=[];
 
     function name(id){return MOON_NAMES[id]||t(id);}
     function bodyInfo(id){
@@ -380,9 +388,26 @@ window.CE_GAME={
       angle=Math.round(Math.atan2(y-origin.y,x-origin.x)*180/Math.PI);
       lastPreview=-Infinity;sync();
     }
+    function planStorm(){
+      if(visited<3||ctx.rng()>=Math.min(0.65,0.35+(visited-3)*0.05))return [];
+      var solution=suggestedAim(from,to,time);
+      if(!solution)return [];
+      var path=[];
+      forecast(from,to,time,solution.angle,solution.power,path);
+      if(path.length<15)return [];
+      var index=Math.floor(path.length*0.7), point=path[index];
+      var when=(index*10+1)*STEP+(ctx.rng()-0.5)*0.5;
+      var rad=solution.angle*Math.PI/180;
+      return [-26,0,26].map(function(offset,i){
+        return {x:point.x+Math.cos(rad)*offset,y:point.y+Math.sin(rad)*offset,
+          dx:-Math.sin(rad)*170,dy:Math.cos(rad)*170,
+          start:Math.max(0.55,when-0.5+i*0.08),end:Math.max(1.55,when+0.5+i*0.08)};
+      });
+    }
     function launch(){
       if(state!=="aim"||remaining<=0||ctx.paused())return;
       launchClock=aimWindow-remaining;launchEvent=activePlan(launchClock);
+      storm=planStorm();
       probe=createProbe(from,to,time,angle,power);elapsed=0;trail=[];state="flying";
       flybyText.textContent="";
       status.textContent=t(from)+" → "+t(to);sync();ctx.sound("shoot");
@@ -392,7 +417,7 @@ window.CE_GAME={
       state="ended";
       ctx.end(ctx.getScore(),{
         won:!reason&&visited>0,stars:visited>=12?3:visited>=5?2:visited?1:0,
-        cause:reason?{title:(reason==="comet"||reason==="asteroid")?facts.hitFlyby+" "+facts[reason]:
+        cause:reason?{title:reason==="storm"?facts.stormHit:(reason==="comet"||reason==="asteroid")?facts.hitFlyby+" "+facts[reason]:
           reason==="crashed"&&probe&&probe.obstacle?t(reason)+" "+name(probe.obstacle):facts[reason]||t(reason)}:null,
         stats:[{label:t("visited"),value:visited}]
       });
@@ -432,7 +457,9 @@ window.CE_GAME={
       if(state==="flying"){
         var result=advance(probe,from,to,time,launchEvent,launchClock+elapsed+STEP);
         elapsed+=STEP;
-        if(result==="direct")arrive(result);
+        var strike=storm.some(function(comet){return flybyCollision(probe,comet,elapsed);});
+        if(strike){trail.push({x:probe.x,y:probe.y});finish("storm");}
+        else if(result==="direct")arrive(result);
         else if(result==="assisted"){state="capture";resultTimer=0.45;}
         else if(result||elapsed>=LIMIT){trail.push({x:probe.x,y:probe.y});finish(result||"missed");}
       }else if(state==="capture"){
@@ -460,7 +487,7 @@ window.CE_GAME={
       });
       var target=position(to,time);
       g.strokeStyle="#ffd166";g.lineWidth=2;circle(target.x,target.y,BODIES[to].r+5);g.stroke();
-      g.setLineDash([5,5]);circle(target.x,target.y,BODIES[to].r+27);g.stroke();g.setLineDash([]);
+      g.setLineDash([5,5]);circle(target.x,target.y,BODIES[to].r+CAPTURE_MARGIN);g.stroke();g.setLineDash([]);
       var clock=state==="aim"?aimWindow-remaining:launchClock+elapsed;
       var passing=state==="aim"?activePlan(clock):state==="flying"?launchEvent:null;
       if(passing){
@@ -475,6 +502,13 @@ window.CE_GAME={
           g.fillText(passing.kind==="comet"?"☄":"◆",object.x,object.y+6);
         }
       }
+      if(state==="flying")storm.forEach(function(comet){
+        var point=flybyPosition(comet,elapsed);
+        if(!point)return;
+        g.fillStyle="#ffbd90";circle(point.x,point.y,FLYBY.radius);g.fill();
+        g.fillStyle="#fff";g.font="bold 18px system-ui";g.textAlign="center";
+        g.fillText("☄",point.x,point.y+6);
+      });
       if(state==="brief"||state==="aim"){
         var origin=position(from,time), direction=angle*Math.PI/180;
         if(state==="brief"){
@@ -607,6 +641,9 @@ window.CE_GAME={
             accumulator+=dt;
             while(accumulator>=STEP&&(state==="flying"||state==="capture")){tick();accumulator-=STEP;}
           }else accumulator=0;
+          if(state==="flying"&&storm.length&&elapsed>=Math.max(0,storm[0].start-0.4)&&elapsed<storm[2].end){
+            if(flybyText.textContent!==facts.stormWarning)flybyText.textContent=facts.stormWarning;
+          }else if(state!=="aim"&&flybyText.textContent)flybyText.textContent="";
           if(state==="aim"){
             var clock=aimWindow-remaining, planned=activePlan(clock);
             var warning=planned?(clock<FLYBY.start?facts.warn:facts.crossing)+" · "+facts[planned.kind]:"";
