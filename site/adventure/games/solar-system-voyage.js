@@ -272,18 +272,30 @@ window.CE_GAME={
       else return;
       lastPreview=-Infinity;sync();
     }
-    function adjustment(row,key,less,more){
-      var group=document.createElement("div");
-      group.className="voyage-adjustment";
-      group.setAttribute("role","group");
-      group.setAttribute("aria-label",t(key));
-      var decrease=button(group,"−",function(){adjust(less);});
-      decrease.setAttribute("aria-label",t(key)+" −");
-      var value=document.createElement("span");group.appendChild(value);
-      var increase=button(group,"+",function(){adjust(more);});
-      increase.setAttribute("aria-label",t(key)+" +");
+    function slider(row,key,min,max,unit,onChange){
+      var group=document.createElement("label");
+      group.className="voyage-slider";
+      var caption=document.createElement("span");
+      caption.textContent=t(key);
+      var value=document.createElement("span");
+      value.setAttribute("aria-hidden","true");
+      var input=document.createElement("input");
+      input.type="range";input.min=min;input.max=max;input.step=1;
+      input.setAttribute("aria-label",t(key));
+      input.addEventListener("input",function(){
+        onChange(Number(input.value));lastPreview=-Infinity;sync();
+      });
+      input.addEventListener("keydown",function(event){
+        if(event.code.startsWith("Arrow"))event.stopPropagation();
+      });
+      group.appendChild(caption);group.appendChild(value);group.appendChild(input);
       row.appendChild(group);
-      return value;
+      return {input:input,value:value,unit:unit};
+    }
+    function updateSlider(slider,amount){
+      slider.input.value=amount;
+      slider.value.textContent=amount+slider.unit;
+      slider.input.setAttribute("aria-valuetext",amount+slider.unit);
     }
     function updateTimer(){
       if(state==="brief"){
@@ -297,8 +309,8 @@ window.CE_GAME={
       timerText.textContent=shown===null?"":facts.timeLeft+": "+shown+" s";
     }
     function sync(){
-      angleReadout.textContent=t("angle")+" "+angle+"°";
-      powerReadout.textContent=t("power")+" "+power+"%";
+      updateSlider(angleReadout,angle);
+      updateSlider(powerReadout,power);
       var aiming=state==="aim";
       launchButton.hidden=aimTools.hidden=!aiming;
       nextButton.hidden=state!=="arrived"&&state!=="routing";
@@ -470,9 +482,16 @@ window.CE_GAME={
         g.lineTo(origin.x+Math.cos(direction)*43,origin.y+Math.sin(direction)*43);
         g.strokeStyle="#fff";g.lineWidth=2;g.stroke();
       }
-      var line=state==="aim"?preview:trail;
-      g.fillStyle=state==="aim"&&forecastResult==="direct"?"#9beac5":"#d3e5ff";
-      line.forEach(function(point){circle(point.x,point.y,2);g.fill();});
+      if(state==="aim"&&preview.length){
+        var start=position(from,time);
+        g.beginPath();g.moveTo(start.x,start.y);
+        preview.forEach(function(point){g.lineTo(point.x,point.y);});
+        g.strokeStyle=forecastResult==="direct"?"#9beac5":"#d3e5ff";
+        g.lineWidth=3;g.setLineDash([3,6]);g.stroke();g.setLineDash([]);
+      }else{
+        g.fillStyle="#d3e5ff";
+        trail.forEach(function(point){circle(point.x,point.y,2);g.fill();});
+      }
       labelHits=[];
       IDS.forEach(function(id){
         var body=BODIES[id], at=position(id,time);
@@ -523,8 +542,8 @@ window.CE_GAME={
         timerText.setAttribute("role","timer");row.appendChild(timerText);
         aimTools=document.createElement("div");
         aimTools.className="voyage-aim-tools";
-        angleReadout=adjustment(aimTools,"angle","up","down");
-        powerReadout=adjustment(aimTools,"power","left","right");
+        angleReadout=slider(aimTools,"angle",-180,180,"°",function(value){angle=value;});
+        powerReadout=slider(aimTools,"power",5,100,"%",function(value){power=value;});
         button(aimTools,t("guide"),guide);
         row.appendChild(aimTools);
         popup=document.createElement("div");popup.className="voyage-brief";
