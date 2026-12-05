@@ -4,6 +4,19 @@
 
 var PAD = { x: 72, y: 250 };
 var MAX_LAUNCHES = 5;
+var FIRST_WINDOW = 12;
+var FINAL_WINDOW = 24;
+var LATE_PENALTY = 15;
+var FLIGHT_STEP = 1 / 240;
+
+function orbitPosition(planet, index, time) {
+  var radius = 22 + index * 8;
+  var phase = time * (0.24 - index * 0.045) + index * 2;
+  return {
+    x: planet.x + radius * Math.cos(phase),
+    y: planet.y + radius * Math.sin(phase)
+  };
+}
 var LEVELS = [
   {
     nameKey: "lvl1Name",
@@ -35,6 +48,7 @@ window.CE_GAME = {
   size: { w: 800, h: 500 },
   strings: {
     en: {
+      windowOpen: "Launch window closes in", lastWindow: "Final window (−15 pts) closes in", missedWindow: "Final launch window missed", seconds: "s", orbitHint: "Planets follow simplified circular paths. The dotted preview accounts for motion during flight.",
       levelWord: "Level", launchesLeft: "launches left",
       lvl1Name: "First Bend", lvl2Name: "Twin Giants", lvl3Name: "The Garden Maze",
       pTerra: "Terra", pEmber: "Ember", pGiant: "Giant", pFrost: "Frost", pBloom: "Bloom",
@@ -45,6 +59,7 @@ window.CE_GAME = {
       targetWord: "Target"
     },
     vi: {
+      windowOpen: "Còn thời gian phóng", lastWindow: "Cửa sổ cuối (−15 điểm), còn", missedWindow: "Đã lỡ cửa sổ phóng cuối", seconds: "giây", orbitHint: "Các hành tinh chuyển động theo quỹ đạo tròn đơn giản hóa. Đường chấm dự đoán đường bay khi chúng đang di chuyển.",
       levelWord: "Màn", launchesLeft: "lần phóng còn lại",
       lvl1Name: "Cú Bẻ Đầu Tiên", lvl2Name: "Hai Gã Khổng Lồ", lvl3Name: "Mê Cung Vườn Sao",
       pTerra: "Đất", pEmber: "Than Hồng", pGiant: "Khổng Lồ", pFrost: "Băng Giá", pBloom: "Hoa Nở",
@@ -55,6 +70,7 @@ window.CE_GAME = {
       targetWord: "Đích"
     },
     fr: {
+      windowOpen: "Fin du créneau de lancement dans", lastWindow: "Dernier créneau (−15 pts), encore", missedWindow: "Dernier créneau de lancement manqué", seconds: "s", orbitHint: "Les planètes suivent des orbites circulaires simplifiées. Le tracé en pointillés tient compte de leur mouvement.",
       levelWord: "Niveau", launchesLeft: "lancements restants",
       lvl1Name: "Premier virage", lvl2Name: "Géantes jumelles", lvl3Name: "Le labyrinthe-jardin",
       pTerra: "Terra", pEmber: "Braise", pGiant: "Géante", pFrost: "Givre", pBloom: "Floraison",
@@ -66,9 +82,9 @@ window.CE_GAME = {
     }
   },
   rules: {
-    en: "<p>Launch the probe from the pad on the left and guide it into the <b>glowing target ring</b> on the right. Planets pull the probe with gravity — fly close to bend your path, but don't crash!</p><p><b>Aim:</b> drag back from the probe and release, or set angle with ↑ ↓ and power with ← →, then press <b>Space</b> to launch. The dotted line previews your flight.</p><p>You have <b>5 launches</b> per level and 3 levels. Fewer launches = more points. Real spacecraft use exactly this gravity slingshot to save fuel!</p>",
-    vi: "<p>Phóng tàu thăm dò từ bệ bên trái và dẫn nó vào <b>vòng đích phát sáng</b> bên phải. Các hành tinh hút tàu bằng trọng lực — bay sát để bẻ cong đường bay, nhưng đừng va chạm!</p><p><b>Ngắm:</b> kéo ngược từ tàu rồi thả ra, hoặc chỉnh góc bằng ↑ ↓ và lực bằng ← →, rồi nhấn <b>Space</b> để phóng. Đường chấm cho xem trước đường bay.</p><p>Bạn có <b>5 lần phóng</b> cho mỗi màn và 3 màn. Càng ít lần phóng càng nhiều điểm. Tàu vũ trụ thật cũng dùng cú quăng trọng lực này để tiết kiệm nhiên liệu!</p>",
-    fr: "<p>Lance la sonde depuis la rampe de lancement, à gauche, et guide-la jusqu’à l’<b>anneau cible lumineux</b>, à droite. Les planètes attirent la sonde par leur gravité : frôle-les pour courber ta trajectoire, mais attention à ne pas t’écraser !</p><p><b>Visée :</b> tire la sonde en arrière puis relâche, ou règle l’angle avec ↑ ↓ et la puissance avec ← →, puis appuie sur <b>Espace</b> pour lancer. La ligne en pointillés te montre ta trajectoire à l’avance.</p><p>Tu as <b>5 lancements</b> par niveau et 3 niveaux. Moins de lancements = plus de points. Les vrais vaisseaux spatiaux utilisent exactement cette fronde gravitationnelle pour économiser du carburant !</p>"
+    en: "<p>Launch the probe from the pad on the left and guide it into the <b>glowing target ring</b> on the right. Planets pull the probe with gravity — fly close to bend your path, but don't crash!</p><p><b>Aim:</b> drag back from the probe and release, or set angle with ↑ ↓ and power with ← →, then press <b>Space</b> to launch. The dotted line previews your flight.</p><p>You have <b>5 launches</b> per level and 3 levels. Fewer launches = more points. In the first 12 seconds of aiming per level, there is no time penalty. The next 12 seconds cost 15 points on a successful flight. Miss both windows and the level ends. This is a simplified model of gravity assists.</p>",
+    vi: "<p>Phóng tàu thăm dò từ bệ bên trái và dẫn nó vào <b>vòng đích phát sáng</b> bên phải. Các hành tinh hút tàu bằng trọng lực — bay sát để bẻ cong đường bay, nhưng đừng va chạm!</p><p><b>Ngắm:</b> kéo ngược từ tàu rồi thả ra, hoặc chỉnh góc bằng ↑ ↓ và lực bằng ← →, rồi nhấn <b>Space</b> để phóng. Đường chấm cho xem trước đường bay.</p><p>Bạn có <b>5 lần phóng</b> cho mỗi màn và 3 màn. Càng ít lần phóng càng nhiều điểm. Trong 12 giây ngắm đầu tiên của mỗi màn, điểm được giữ nguyên. Phóng trong 12 giây tiếp theo sẽ bị trừ 15 điểm nếu tới đích. Lỡ cả hai cửa sổ thì màn kết thúc. Đây là mô hình đơn giản hóa của kỹ thuật trợ lực hấp dẫn.</p>",
+    fr: "<p>Lance la sonde depuis la rampe de lancement, à gauche, et guide-la jusqu’à l’<b>anneau cible lumineux</b>, à droite. Les planètes attirent la sonde par leur gravité : frôle-les pour courber ta trajectoire, mais attention à ne pas t’écraser !</p><p><b>Visée :</b> tire la sonde en arrière puis relâche, ou règle l’angle avec ↑ ↓ et la puissance avec ← →, puis appuie sur <b>Espace</b> pour lancer. La ligne en pointillés te montre ta trajectoire à l’avance.</p><p>Tu as <b>5 lancements</b> par niveau et 3 niveaux. Moins de lancements = plus de points. Tu as 12 secondes de visée sans pénalité par niveau. Pendant les 12 secondes suivantes, un tir réussi rapporte 15 points de moins. Si les deux créneaux sont manqués, le niveau se termine. Le jeu simplifie le principe de l’assistance gravitationnelle.</p>"
   },
   create: function (ctx) {
     var g = ctx.g, W = ctx.W, H = ctx.H;
@@ -80,16 +96,18 @@ window.CE_GAME = {
     var trail = [], flyTime = 0;
     var dragging = false, drag = { x: 0, y: 0 }, dragLen = 0;
     var bannerText = "", bannerTimer = 0, afterBanner = null;
-    var time = 0;
+    var time = 0, aimTime = 0, flightStart = 0, flightRemainder = 0;
+    var windowEl = null, launchEl = null;
     var readoutEl = null, lastReadout = "";
 
     function t(k) { return ctx.t(k); }
     function lvl() { return LEVELS[levelIdx]; }
 
-    function accel(x, y) {
+    function accel(x, y, at) {
       var ax = 0, ay = 0;
-      lvl().planets.forEach(function (p) {
-        var dx = p.x - x, dy = p.y - y;
+      lvl().planets.forEach(function (p, index) {
+        var orbit = orbitPosition(p, index, at);
+        var dx = orbit.x - x, dy = orbit.y - y;
         var d2 = dx * dx + dy * dy + 900;
         var inv = p.mu / (d2 * Math.sqrt(d2));
         ax += dx * inv;
@@ -106,6 +124,7 @@ window.CE_GAME = {
 
     function setupLevel() {
       launchesUsed = 0;
+      aimTime = 0;
       angle = 18; powerPct = 55;
       probe = { x: PAD.x, y: PAD.y, vx: 0, vy: 0 };
       trail = [];
@@ -148,12 +167,14 @@ window.CE_GAME = {
     }
 
     function launch() {
-      if (!alive || ended || phase !== "aim") return;
+      if (!alive || ended || phase !== "aim" || aimTime >= FINAL_WINDOW) return;
       launchesUsed++;
       var rad = (angle * Math.PI) / 180, sp = speed();
       probe = { x: PAD.x, y: PAD.y, vx: Math.cos(rad) * sp, vy: -Math.sin(rad) * sp };
       trail = [{ x: probe.x, y: probe.y }];
       flyTime = 0;
+      flightStart = time;
+      flightRemainder = 0;
       dragging = false;
       phase = "fly";
       ctx.sound("shoot");
@@ -162,6 +183,7 @@ window.CE_GAME = {
 
     function onSuccess() {
       var pts = Math.max(200, 1000 - (launchesUsed - 1) * 200);
+      if (aimTime >= FIRST_WINDOW) pts -= LATE_PENALTY;
       ctx.addScore(pts);
       cleared[levelIdx] = true;
       ctx.sound("pickup");
@@ -174,26 +196,31 @@ window.CE_GAME = {
       else banner(t(kindKey), 1.1, resetProbe);
     }
 
+    function advance(probe, at) {
+      var a = accel(probe.x, probe.y, at);
+      probe.vx += a[0] * FLIGHT_STEP;
+      probe.vy += a[1] * FLIGHT_STEP;
+      probe.x += probe.vx * FLIGHT_STEP;
+      probe.y += probe.vy * FLIGHT_STEP;
+      var hit = lvl().planets.some(function (planet, index) {
+        var orbit = orbitPosition(planet, index, at + FLIGHT_STEP);
+        return Math.hypot(probe.x - orbit.x, probe.y - orbit.y) < planet.r + 5;
+      });
+      if (hit) return "crashed";
+      var target = lvl().target;
+      if (Math.hypot(probe.x - target.x, probe.y - target.y) < target.r) return "levelClear";
+      if (probe.x < -40 || probe.x > W + 40 || probe.y < -40 || probe.y > H + 40) return "lostSpace";
+      return null;
+    }
+
     function stepFly(dt) {
-      flyTime += dt;
-      var steps = Math.max(1, Math.min(16, Math.ceil(dt / (1 / 240))));
-      var h = dt / steps;
-      for (var s = 0; s < steps; s++) {
-        var a = accel(probe.x, probe.y);
-        probe.vx += a[0] * h;
-        probe.vy += a[1] * h;
-        probe.x += probe.vx * h;
-        probe.y += probe.vy * h;
-        var tg = lvl().target;
-        var dtx = probe.x - tg.x, dty = probe.y - tg.y;
-        if (dtx * dtx + dty * dty < tg.r * tg.r) { onSuccess(); return; }
-        var crashed = false;
-        lvl().planets.forEach(function (p) {
-          var dx = probe.x - p.x, dy = probe.y - p.y;
-          if (dx * dx + dy * dy < (p.r + 5) * (p.r + 5)) crashed = true;
-        });
-        if (crashed) { onFail("crashed"); return; }
-        if (probe.x < -40 || probe.x > W + 40 || probe.y < -40 || probe.y > H + 40) { onFail("lostSpace"); return; }
+      flightRemainder += dt;
+      while (flightRemainder >= FLIGHT_STEP) {
+        var result = advance(probe, flightStart + flyTime);
+        flyTime += FLIGHT_STEP;
+        flightRemainder -= FLIGHT_STEP;
+        if (result === "levelClear") { onSuccess(); return; }
+        if (result) { onFail(result); return; }
       }
       trail.push({ x: probe.x, y: probe.y });
       if (trail.length > 400) trail.shift();
@@ -201,23 +228,13 @@ window.CE_GAME = {
     }
 
     function previewDots() {
-      var rad = (angle * Math.PI) / 180, sp = speed();
-      var px = PAD.x, py = PAD.y, vx = Math.cos(rad) * sp, vy = -Math.sin(rad) * sp;
-      var h = 1 / 240, dots = [];
-      for (var i = 0; i < 920; i++) {
-        var a = accel(px, py);
-        vx += a[0] * h; vy += a[1] * h;
-        px += vx * h; py += vy * h;
-        if (i % 20 === 19) dots.push({ x: px, y: py });
-        var stop = px < -20 || px > W + 20 || py < -20 || py > H + 20;
-        lvl().planets.forEach(function (p) {
-          var dx = px - p.x, dy = py - p.y;
-          if (dx * dx + dy * dy < (p.r + 5) * (p.r + 5)) stop = true;
-        });
-        var tg = lvl().target;
-        var dtx = px - tg.x, dty = py - tg.y;
-        if (dtx * dtx + dty * dty < tg.r * tg.r) stop = true;
-        if (stop) break;
+      var rad = angle * Math.PI / 180, sp = speed();
+      var predicted = { x: PAD.x, y: PAD.y, vx: Math.cos(rad) * sp, vy: -Math.sin(rad) * sp };
+      var dots = [];
+      for (var i = 0; i < 960; i++) {
+        var result = advance(predicted, time + i * FLIGHT_STEP);
+        if (i % 20 === 19) dots.push({ x: predicted.x, y: predicted.y });
+        if (result) break;
       }
       return dots;
     }
@@ -252,7 +269,7 @@ window.CE_GAME = {
       readoutEl = document.createElement("span");
       readoutEl.style.fontWeight = "700";
       row.appendChild(readoutEl);
-      var b = document.createElement("button");
+      var b = launchEl = document.createElement("button");
       b.type = "button";
       b.textContent = t("launchBtn");
       b.addEventListener("click", launch);
@@ -261,8 +278,11 @@ window.CE_GAME = {
       var hint = document.createElement("p");
       hint.style.textAlign = "center";
       hint.style.margin = "4px 8px";
-      hint.textContent = t("aimHint");
+      hint.textContent = t("aimHint") + " " + t("orbitHint");
       ctx.dom.appendChild(hint);
+      windowEl = document.createElement("p");
+      windowEl.style.textAlign = "center";
+      ctx.dom.appendChild(windowEl);
       updateReadout(true);
     }
 
@@ -355,7 +375,14 @@ window.CE_GAME = {
       }
 
       /* planets */
-      lvl().planets.forEach(function (p) {
+      var orbitTime = phase === "fly" ? flightStart + flyTime : time;
+      lvl().planets.forEach(function (planet, index) {
+        var p = Object.assign({}, planet, orbitPosition(planet, index, orbitTime));
+        g.beginPath();
+        g.arc(planet.x, planet.y, 22 + index * 8, 0, 6.29);
+        g.strokeStyle = "rgba(160,190,255,.36)";
+        g.lineWidth = 1;
+        g.stroke();
         g.beginPath();
         g.arc(p.x, p.y, p.r * 2.1, 0, 6.29);
         g.strokeStyle = "rgba(160,190,255,.16)";
@@ -459,6 +486,15 @@ window.CE_GAME = {
     ctx.loop(function (dt) {
       if (!alive) return;
       time += dt;
+      if (phase === "aim") {
+        aimTime += dt;
+        if (aimTime >= FINAL_WINDOW) banner(t("missedWindow"), 1.5, nextLevelOrEnd);
+      }
+      launchEl.disabled = phase !== "aim";
+      var late = aimTime >= FIRST_WINDOW;
+      var remaining = Math.max(0, Math.ceil((late ? FINAL_WINDOW : FIRST_WINDOW) - aimTime));
+      var windowStatus = phase === "aim" ? t(late ? "lastWindow" : "windowOpen") + " " + remaining + " " + t("seconds") : "";
+      if (windowEl.textContent !== windowStatus) windowEl.textContent = windowStatus;
       if (phase === "aim" && !dragging) {
         var changed = false;
         if (ctx.keys.up) { angle = clamp(angle + 45 * dt, -80, 80); changed = true; }
