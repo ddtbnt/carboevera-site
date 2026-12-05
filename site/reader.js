@@ -52,7 +52,7 @@
     root.style.setProperty('--reader-scale',r.fontScale);
     root.style.setProperty('--reader-lh',{compact:'1.5',comfortable:'1.75',relaxed:'2'}[r.lineHeight]);
     root.style.setProperty('--reader-width',{narrow:'55ch',comfortable:'68ch',wide:'78ch'}[r.width]);
-    root.style.setProperty('--font-read',r.fontFamily==='sans'?'var(--font-body)':'Georgia,"Noto Serif",serif');
+    root.style.setProperty('--font-read',r.fontFamily==='sans'?'var(--font-body)':'var(--font-serif)');
     document.querySelectorAll('[data-set-theme]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setTheme===prefs.theme))});
     document.querySelectorAll('[data-rset]').forEach(function(b){
       var k=b.dataset.rset,v=b.dataset.rval;

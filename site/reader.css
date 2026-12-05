@@ -462,6 +462,9 @@ input:is([type=checkbox],[type=radio],[type=range]){accent-color:var(--action-bg
 [data-theme-opt=paper],[data-theme-opt=sepia],[data-theme-opt=system],[data-set-theme=paper],[data-set-theme=sepia],[data-set-theme=system]{display:none!important}
 
 /* Shared reading typography: full Vietnamese glyph coverage and natural spacing. */
-:root{--font-read:"Noto Serif",Georgia,"Times New Roman",serif;--font-body:Inter,"Noto Sans",system-ui,sans-serif}
+:root{--font-serif:"Noto Serif","Times New Roman",Georgia,serif;--font-read:var(--font-serif);--font-body:Inter,"Noto Sans",system-ui,sans-serif}
 .reader,.book .page,.comic-page{font-family:var(--font-read);letter-spacing:normal;word-spacing:normal;font-kerning:normal;text-align:start;line-height:var(--reader-lh,1.8)}
 .reader p,.book .page p,.comic-page p{letter-spacing:normal;word-spacing:normal;text-align:start;overflow-wrap:break-word;word-break:normal}
+
+:lang(vi){--font-display:var(--font-serif)}
+:lang(vi) :is(.reader,.book .page,.comic-page,.knowledge-title){font-kerning:normal;letter-spacing:normal;word-spacing:normal}
