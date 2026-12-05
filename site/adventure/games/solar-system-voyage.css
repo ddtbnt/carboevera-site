@@ -1,0 +1,42 @@
+.voyage-brief {
+  position: absolute;
+  z-index: 4;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(90%, 35rem);
+  box-sizing: border-box;
+  padding: clamp(.5rem, 2vw, 1.2rem);
+  text-align: center;
+  color: #fff4d6;
+  background: #111b33;
+  border: 1px solid #aeb9dc;
+  border-radius: 12px;
+}
+.voyage-brief p { margin: .25rem 0; }
+.voyage-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .55rem; }
+.voyage-controls button, .voyage-brief button { min-height: 48px; min-width: 48px; }
+.voyage-controls details { flex: 0 0 100%; text-align: center; }
+.voyage-controls summary { cursor: pointer; min-height: 48px; align-content: center; }
+.voyage-controls details label { display: inline-flex; align-items: center; gap: .45rem; padding: .2rem .4rem; }
+.voyage-controls details input[type=range] { min-height: 48px; }
+.voyage-warning { flex: 0 0 100%; margin: 0; text-align: center; font-weight: 700; }
+.voyage-warning:empty { display: none; }
+@media (max-width: 600px) and (orientation: portrait) {
+  .voyage-controls > .btn-gold { flex-basis: 100%; }
+}
+/* The engine's pause/rules overlay must sit above the mission briefing. */
+.ce-stage:has(.voyage-brief) > .ce-overlay { z-index: 5; }
+.voyage-brief[hidden] { display: none; }
+.voyage-status { text-align: center; margin: .4rem 0; }
+.voyage-arrival { border: 1px solid var(--border); border-radius: 10px; padding: .65rem; }
+@media (min-width: 900px) and (orientation: landscape) {
+  [data-game="solar-system-voyage"]:not(.ce-immersive):not(:fullscreen) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 27%);
+    gap: .6rem;
+    align-items: start;
+  }
+  [data-game="solar-system-voyage"]:not(.ce-immersive):not(:fullscreen) > * { grid-column: 1 / -1; }
+  [data-game="solar-system-voyage"]:not(.ce-immersive):not(:fullscreen) > .ce-stage { grid-column: 1; grid-row: 2; }
+  [data-game="solar-system-voyage"]:not(.ce-immersive):not(:fullscreen) > .ce-dom { grid-column: 2; grid-row: 2; margin: 0; }
+}
