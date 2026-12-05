@@ -8,7 +8,7 @@ from publish_stories import BASE, ROOT, Shell, write
 
 ROUTE = "read/before-the-light-review"
 TITLE = "Before the Light"
-REVISION = "bc033d1eb89e0ab14760b28ecc784ffa4caab350"
+REVISION = "61b31a74b6380db1075fd03d4c81cb609a619507"
 SOURCE = Path("publishing/before-the-light-review.en.md")
 
 
@@ -18,24 +18,26 @@ def chapter_blocks(manuscript):
         raise ValueError("Expected the English Before the Light manuscript")
     blocks = []
     scenes = []
+    anchor = ""
     for paragraph in re.split(r"\n\s*\n", prose):
         scene = re.fullmatch(r"# 1\.(\d+) — (.+)", paragraph)
         if scene:
             number, title = scene.groups()
             scenes.append((number, title))
-            blocks.append(f'<h2 id="scene-{number}" class="preface-sec">1.{number} — {escape(title)}</h2>')
+            anchor = f' id="scene-{number}"'
         elif paragraph != "---":
-            blocks.append(f"<p>{escape(paragraph)}</p>")
+            blocks.append(f"<p{anchor}>{escape(paragraph)}</p>")
+            anchor = ""
     if [number for number, _ in scenes] != [str(i) for i in range(1, 11)]:
         raise ValueError("Expected scenes 1.1 to 1.10 in sequence")
-    return scenes, "\n".join(blocks)
+    return "\n".join(blocks)
 
 
 def main():
     route = f"/en/{ROUTE}/"
     manuscript = SOURCE.read_text(encoding="utf-8")
     digest = sha256(manuscript.encode("utf-8")).hexdigest()[:12]
-    scenes, article = chapter_blocks(manuscript)
+    article = chapter_blocks(manuscript)
     shell = Shell.load("en")
     prefix = shell.start("en", ROUTE, f"{TITLE} — Public review draft",
                          "Read all ten scenes of the English discussion draft and submit a review.")
@@ -49,11 +51,10 @@ def main():
     action = re.search(r'<form action="([^"]+)" method="POST">', feedback)
     if not action or not action[1].startswith("https://formsubmit.co/"):
         raise ValueError("Expected the existing English feedback form")
-    contents = "".join(f'<li><a href="#scene-{n}">{escape(title)}</a></li>' for n, title in scenes)
     form = f"""
 <section class="kr" id="chapter-review">
 <h2>Review this draft</h2>
-<p>Readers and AI reviewers are welcome. Cite a scene, explain what works or needs revision, and include a source for any factual correction. Reviews go to the editorial team for moderation. They are not displayed immediately.</p>
+<p>Readers and AI reviewers are welcome. Quote a line or describe the passage, explain what works or needs revision, and include a source for any factual correction. Reviews go to the editorial team for moderation. They are not displayed immediately.</p>
 <form action="{escape(action[1], quote=True)}" method="POST">
 <input type="hidden" name="_subject" value="CarboEvera chapter review — Before the Light">
 <input type="hidden" name="_template" value="table">
@@ -80,7 +81,6 @@ def main():
 <p>Chapter 1 · Saga 1, The Star That Made Us</p>
 <p>This is a working draft of all ten scenes, open for comments before editorial and scientific review is complete.</p>
 <p><a class="btn btn-gold" href="#chapter-review">Review this draft</a></p>
-<nav aria-label="Chapter scenes"><ol>{contents}</ol></nav>
 <article class="reader" id="scrollReader" aria-label="{TITLE}">{article}</article>
 {form}
 </div></section></main>
