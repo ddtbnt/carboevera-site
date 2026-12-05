@@ -34,53 +34,57 @@ Object.assign(BODIES,{
 });
 var PLANETS=["mercury","venus","earth","mars","jupiter","saturn","uranus","neptune"];
 var MOON_NAMES={phobos:"Phobos",deimos:"Deimos",io:"Io",ganymede:"Ganymede",callisto:"Callisto",enceladus:"Enceladus",rhea:"Rhea",titania:"Titania",oberon:"Oberon",triton:"Triton"};
-var PREP_SECONDS={easy:30,medium:20,hard:10};
+var AIM_WINDOWS=[10,20,30], BRIEF_SECONDS=10;
+var FLYBY={ warning:1.9, start:3.4, end:6.4, radius:11 };
 var FIRST_DESTINATION="saturn";
 var DICTIONARY={
   en:{
     sun:"Sun",mercury:"Mercury",venus:"Venus",earth:"Earth",moon:"Moon",mars:"Mars",vesta:"Vesta",jupiter:"Jupiter",europa:"Europa",saturn:"Saturn",titan:"Titan",uranus:"Uranus",neptune:"Neptune",
     leg:"Trip",angle:"Angle",power:"Power",launch:"Launch",preview:"Aim at the destination’s future position. The dotted line predicts your flight.",
     direct:"Direct arrival +100",assisted:"Gravity capture +55",missed:"The probe flew too far from its destination.",crashed:"The probe hit an object on the way.",
-    next:"Next destination",stop:"End voyage",visited:"Trips completed",guide:"Suggest an aim",noGuide:"No clear trajectory from here. Let the planets move briefly and try again.",orbit:"The probe enters orbit. Saturn and the other giant planets have no solid surface.",
+    next:"Next destination",stop:"End voyage",visited:"Trips completed",guide:"Suggest an aim",noGuide:"No clear trajectory from here. If an object is crossing, wait for it to pass.",orbit:"The probe enters orbit. Saturn and the other giant planets have no solid surface.",
     model:"Simplified model. Orbits, times, gravity and automatic capture are scaled for play."
   },
   vi:{
     sun:"Mặt Trời",mercury:"Sao Thủy",venus:"Sao Kim",earth:"Trái Đất",moon:"Mặt Trăng",mars:"Sao Hỏa",vesta:"Tiểu hành tinh Vesta",jupiter:"Sao Mộc",europa:"Europa",saturn:"Sao Thổ",titan:"Titan",uranus:"Sao Thiên Vương",neptune:"Sao Hải Vương",
     leg:"Chuyến",angle:"Góc phóng",power:"Lực phóng",launch:"Phóng tàu",preview:"Ngắm vào vị trí tương lai của đích. Đường chấm dự đoán đường bay.",
     direct:"Vào đích trực tiếp +100",assisted:"Được trọng lực kéo vào +55",missed:"Tàu đã bay quá xa đích.",crashed:"Tàu va vào một thiên thể trên đường bay.",
-    next:"Đến đích tiếp theo",stop:"Kết thúc hành trình",visited:"Số chuyến hoàn thành",guide:"Gợi ý góc và lực",noGuide:"Chưa tìm thấy đường bay thuận lợi. Hãy chờ các thiên thể dịch chuyển rồi thử lại.",orbit:"Tàu vào quỹ đạo. Sao Thổ và các hành tinh khổng lồ khác không có bề mặt rắn để đáp.",
+    next:"Đến đích tiếp theo",stop:"Kết thúc hành trình",visited:"Số chuyến hoàn thành",guide:"Gợi ý góc và lực",noGuide:"Chưa tìm thấy đường bay thuận lợi. Nếu có vật cản, hãy đợi nó đi qua.",orbit:"Tàu vào quỹ đạo. Sao Thổ và các hành tinh khổng lồ khác không có bề mặt rắn để đáp.",
     model:"Mô hình giản lược. Quỹ đạo, thời gian, lực hấp dẫn và cơ chế tự bắt vào quỹ đạo được điều chỉnh cho trò chơi."
   },
   fr:{
     sun:"Soleil",mercury:"Mercure",venus:"Vénus",earth:"Terre",moon:"Lune",mars:"Mars",vesta:"Astéroïde Vesta",jupiter:"Jupiter",europa:"Europe",saturn:"Saturne",titan:"Titan",uranus:"Uranus",neptune:"Neptune",
     leg:"Étape",angle:"Angle de tir",power:"Puissance",launch:"Lancer la sonde",preview:"Vise la position future de la cible. Les pointillés indiquent la trajectoire prévue.",
     direct:"Arrivée directe +100",assisted:"Capture gravitationnelle +55",missed:"La sonde est passée trop loin de sa destination.",crashed:"La sonde a heurté un astre en chemin.",
-    next:"Destination suivante",stop:"Terminer le voyage",visited:"Étapes terminées",guide:"Aide à la visée",noGuide:"Aucune trajectoire dégagée pour le moment. Attends que les astres se déplacent, puis réessaie.",orbit:"La sonde se met en orbite. Saturne et les autres planètes géantes n’ont pas de surface solide.",
+    next:"Destination suivante",stop:"Terminer le voyage",visited:"Étapes terminées",guide:"Aide à la visée",noGuide:"Aucune trajectoire dégagée pour le moment. Si un objet traverse la trajectoire, attends qu’il passe.",orbit:"La sonde se met en orbite. Saturne et les autres planètes géantes n’ont pas de surface solide.",
     model:"Modèle simplifié. Les orbites, le temps, la gravité et la capture automatique sont adaptés au jeu."
   }
 };
 var IDS=Object.keys(BODIES);
 var FACTS={
   en:{
+    enter:"Play now", starts:"Starts in", aimFor:"Aim time", directFlight:"Aim at the moving destination.", warn:"Watch for", crossing:"Crossing the flight path", comet:"Comet", asteroid:"Asteroid", hitFlyby:"Collision with", detail:"Angle and power", preparing:"Preparing the map…",
     explore:"Explore a world", moons:"Selected moons", noMoons:"No natural moons", parent:"Orbits",
     mercury:"The smallest planet, and closest to the Sun.",venus:"The hottest planet. Its thick atmosphere traps heat.",earth:"A rocky world with oceans of liquid water.",mars:"Iron-rich dust gives Mars its rusty colour.",
     jupiter:"The largest planet, a gas giant with a long-lived storm.",saturn:"A gas giant with bright rings made mainly of ice and rock.",uranus:"An ice giant that rotates on its side.",neptune:"The outermost planet, an ice giant with very fast winds.",
     sun:"The star at the centre of the Solar System.",vesta:"A rocky asteroid in the main belt between Mars and Jupiter.",moon:"Earth’s natural satellite.",europa:"An icy moon of Jupiter with a subsurface ocean.",titan:"Saturn’s largest moon. It has a thick atmosphere.",
-    nextRoute:"Show next route",ready:"Ready",retry:"Try this route again",difficulty:"Difficulty",easy:"Easy",medium:"Medium",hard:"Hard",near:"Near",mid:"Medium route",far:"Far",timeLeft:"Preparation",expired:"Launch window missed",unavailable:"No safe route found. Try again or end the voyage.",congrats:"🎉 Trip {n} complete: {route}! Ready for the next one?",brief:"Review the route, then press Ready to start the timer. Orbits resume at launch.",completed:"Trip {n} completed",flightHint:"Tap an object to learn about it. Tap empty space to set the launch angle."
+    nextRoute:"Show next route",retry:"Try this route again",near:"Near",mid:"Medium route",far:"Far",timeLeft:"Preparation",expired:"Launch window missed",unavailable:"No safe route found. Try again or end the voyage.",congrats:"🎉 Trip {n} complete: {route}! Ready for the next one?",flightHint:"Tap an object to learn about it. Tap empty space to set the launch angle."
   },
   vi:{
+    enter:"Vào chơi ngay", starts:"Vào chặng sau", aimFor:"Thời gian ngắm", directFlight:"Ngắm tới vị trí dự kiến của đích.", warn:"Sắp cắt đường bay", crossing:"Đang cắt đường bay", comet:"Sao chổi", asteroid:"Tiểu hành tinh", hitFlyby:"Va chạm với", detail:"Chỉnh góc và lực", preparing:"Đang chuẩn bị bản đồ…",
     explore:"Khám phá thiên thể",moons:"Vệ tinh tiêu biểu",noMoons:"Không có vệ tinh tự nhiên",parent:"Quay quanh",
     mercury:"Hành tinh nhỏ nhất và gần Mặt Trời nhất.",venus:"Hành tinh nóng nhất. Khí quyển dày giữ nhiệt.",earth:"Hành tinh đá với những đại dương nước lỏng.",mars:"Bụi giàu sắt tạo nên màu đỏ gỉ đặc trưng.",
     jupiter:"Hành tinh lớn nhất, một hành tinh khí khổng lồ có cơn bão tồn tại lâu năm.",saturn:"Hành tinh khí khổng lồ có vành đai sáng gồm chủ yếu băng và đá.",uranus:"Hành tinh băng khổng lồ quay gần như nằm nghiêng.",neptune:"Hành tinh xa Mặt Trời nhất, với những luồng gió rất mạnh.",
     sun:"Ngôi sao ở trung tâm Hệ Mặt Trời.",vesta:"Tiểu hành tinh đá trong vành đai chính giữa Sao Hỏa và Sao Mộc.",moon:"Vệ tinh tự nhiên của Trái Đất.",europa:"Vệ tinh băng của Sao Mộc có đại dương dưới lớp băng.",titan:"Vệ tinh lớn nhất của Sao Thổ, có khí quyển dày.",
-    nextRoute:"Xem tuyến kế",ready:"Sẵn sàng",retry:"Thử lại tuyến này",difficulty:"Độ khó",easy:"Dễ",medium:"Vừa",hard:"Khó",near:"Tuyến gần",mid:"Tuyến vừa",far:"Tuyến xa",timeLeft:"Chuẩn bị",expired:"Lỡ cửa sổ phóng",unavailable:"Chưa tìm được tuyến an toàn. Bạn có thể thử lại hoặc kết thúc.",congrats:"🎉 Chúc mừng bạn đã hoàn thành chuyến đi thứ {n}: {route}! Giờ chúng ta bắt đầu chuyến tới nào.",brief:"Xem tuyến và bấm Sẵn sàng khi muốn bắt đầu tính giờ. Quỹ đạo chuyển động lại khi phóng tàu.",completed:"Hoàn thành chuyến {n}",flightHint:"Chạm vào thiên thể để xem thông tin. Chạm khoảng trống để chỉnh góc phóng."
+    nextRoute:"Xem tuyến kế",retry:"Thử lại tuyến này",near:"Tuyến gần",mid:"Tuyến vừa",far:"Tuyến xa",timeLeft:"Chuẩn bị",expired:"Lỡ cửa sổ phóng",unavailable:"Chưa tìm được tuyến an toàn. Bạn có thể thử lại hoặc kết thúc.",congrats:"🎉 Chúc mừng bạn đã hoàn thành chuyến đi thứ {n}: {route}! Giờ chúng ta bắt đầu chuyến tới nào.",flightHint:"Chạm vào thiên thể để xem thông tin. Chạm khoảng trống để chỉnh góc phóng."
   },
   fr:{
+    enter:"Jouer maintenant", starts:"Départ dans", aimFor:"Temps de visée", directFlight:"Vise la position prévue de la cible.", warn:"Approche", crossing:"Traverse la trajectoire", comet:"Comète", asteroid:"Astéroïde", hitFlyby:"Collision avec", detail:"Angle et puissance", preparing:"Préparation de la carte…",
     explore:"Explorer un astre",moons:"Quelques lunes",noMoons:"Aucun satellite naturel",parent:"Orbite autour de",
     mercury:"La plus petite planète et la plus proche du Soleil.",venus:"La planète la plus chaude. Son atmosphère épaisse retient la chaleur.",earth:"Une planète rocheuse avec des océans d’eau liquide.",mars:"Des poussières riches en fer lui donnent sa couleur rouille.",
     jupiter:"La plus grande planète, une géante gazeuse où souffle une tempête durable.",saturn:"Une géante gazeuse entourée de brillants anneaux de glace et de roche.",uranus:"Une géante de glace qui tourne presque couchée.",neptune:"La planète la plus éloignée du Soleil, balayée par des vents violents.",
     sun:"L’étoile au centre du Système solaire.",vesta:"Un astéroïde rocheux dans la ceinture principale entre Mars et Jupiter.",moon:"Le satellite naturel de la Terre.",europa:"Une lune glacée de Jupiter dotée d’un océan sous sa surface.",titan:"La plus grande lune de Saturne. Son atmosphère est épaisse.",
-    nextRoute:"Voir le prochain trajet",ready:"Prêt",retry:"Réessayer ce trajet",difficulty:"Difficulté",easy:"Facile",medium:"Moyen",hard:"Difficile",near:"Trajet court",mid:"Trajet moyen",far:"Trajet long",timeLeft:"Préparation",expired:"Fenêtre de lancement manquée",unavailable:"Aucun trajet sûr trouvé. Réessaie ou termine le voyage.",congrats:"🎉 Étape {n} terminée : {route} ! Prêt pour la suite ?",brief:"Observe le trajet, puis appuie sur Prêt pour lancer le compte à rebours. Les orbites reprennent au lancement.",completed:"Étape {n} terminée",flightHint:"Touche un astre pour le découvrir ou le fond de carte pour régler l’angle."
+    nextRoute:"Voir le prochain trajet",retry:"Réessayer ce trajet",near:"Trajet court",mid:"Trajet moyen",far:"Trajet long",timeLeft:"Préparation",expired:"Fenêtre de lancement manquée",unavailable:"Aucun trajet sûr trouvé. Réessaie ou termine le voyage.",congrats:"🎉 Étape {n} terminée : {route} ! Prêt pour la suite ?",flightHint:"Touche un astre pour le découvrir ou le fond de carte pour régler l’angle."
   }
 };
 
@@ -97,7 +101,16 @@ function createProbe(from,to,time,angle,power){
   var rad=angle*Math.PI/180, speed=85+power*3.6;
   return {x:origin.x,y:origin.y,vx:Math.cos(rad)*speed,vy:Math.sin(rad)*speed,near:gap(origin,position(to,time)), approaching:false};
 }
-function advance(probe,from,to,time){
+function flybyPosition(event,clock){
+  if(!event||clock<FLYBY.start||clock>=FLYBY.end)return null;
+  var progress=(clock-FLYBY.start)/(FLYBY.end-FLYBY.start);
+  return {x:event.x+event.dx*(progress-0.5),y:event.y+event.dy*(progress-0.5)};
+}
+function flybyCollision(probe,event,clock){
+  var object=flybyPosition(event,clock);
+  return object&&gap(probe,object)<FLYBY.radius+4;
+}
+function advance(probe,from,to,time,event,clock){
   var end=position(to,time+STEP);
   var target=BODIES[to];
   var attract=[to,"sun","jupiter","saturn"];
@@ -112,6 +125,7 @@ function advance(probe,from,to,time){
     probe.vy+=dy*strength*STEP;
   }
   probe.x+=probe.vx*STEP;probe.y+=probe.vy*STEP;
+  if(flybyCollision(probe,event,clock))return event.kind;
   var distance=gap(probe,end);
   var direct=target.r+5, capture=target.r+27;
   if(distance<=direct)return "direct";
@@ -121,21 +135,23 @@ function advance(probe,from,to,time){
   for(var j=0;j<FLIGHT_BODIES.length;j++){
     var obstacle=FLIGHT_BODIES[j];
     if(obstacle===to||obstacle===from)continue;
-    if(gap(probe,position(obstacle,time+STEP))<BODIES[obstacle].r+2)return "crashed";
+    if(gap(probe,position(obstacle,time+STEP))<BODIES[obstacle].r+2){
+      probe.obstacle=obstacle;return "crashed";
+    }
   }
   if(probe.x<-23||probe.x>W+23||probe.y<-23||probe.y>H+23)return "missed";
   return null;
 }
-function forecast(from,to,time,angle,power,points){
+function forecast(from,to,time,angle,power,points,event,clock){
   var probe=createProbe(from,to,time,angle,power);
   for(var i=0;i<LIMIT/STEP;i++){
-    var result=advance(probe,from,to,time+i*STEP);
+    var result=advance(probe,from,to,time+i*STEP,event,(clock||0)+(i+1)*STEP);
     if(points&&i%10===0)points.push({x:probe.x,y:probe.y});
     if(result)return result;
   }
   return "missed";
 }
-function suggestedAim(from,to,time){
+function suggestedAim(from,to,time,event,clock){
   var origin=position(from,time), best=null;
   for(var power=55;power<=100;power+=15){
     var travel=1;
@@ -147,7 +163,7 @@ function suggestedAim(from,to,time){
         if(!offset&&sign===1)continue;
         var angle=Math.round(direction+offset*sign);
         angle=((angle+540)%360)-180;
-        var result=forecast(from,to,time,angle,power);
+        var result=forecast(from,to,time,angle,power,null,event,clock);
         if(result==="direct")return {angle:angle,power:power};
         if(result==="assisted"&&!best)best={angle:angle,power:power};
       }
@@ -160,6 +176,10 @@ function routeBand(distance){
   return distance<220?"near":distance<420?"mid":"far";
 }
 
+function isLocalMoonRoute(from,to){
+  return [["saturn","titan"],["earth","moon"],["jupiter","europa"]]
+    .some(function(pair){return pair.includes(from)&&pair.includes(to);});
+}
 function pickRoute(from,previous,time,rng){
   // Search a bounded number of launch snapshots without changing the origin.
   for(var shift=0;shift<=4;shift++){
@@ -168,7 +188,7 @@ function pickRoute(from,previous,time,rng){
     FLIGHT_BODIES.forEach(function(to){
       if(to===from||to===previous||to==="sun")return;
       var distance=gap(origin,position(to,at));
-      if(distance<Math.max(95,BODIES[from].r+BODIES[to].r+35))return;
+      if(!isLocalMoonRoute(from,to)&&distance<Math.max(95,BODIES[from].r+BODIES[to].r+35))return;
       groups[routeBand(distance)].push(to);
     });
     var bands=Object.keys(groups);
@@ -189,9 +209,9 @@ window.CE_GAME={
   size:{w:W,h:H},
   strings:DICTIONARY,
   rules:{
-    en:"<p>Start from Earth and visit Saturn first. After each arrival, choose Show next route, then Ready. Easy, Medium, and Hard allow 30, 20, and 10 seconds of preparation. On Easy you can retry the same route after time expires; on Medium or Hard the voyage ends.</p><p>Aim and launch. An arrival in the inner ring scores 100 points. A close pass can trigger gravity capture for 55. Fly too far or hit an obstacle and the voyage ends.</p><p>"+DICTIONARY.en.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Explore the moons with NASA</a></p>",
-    vi:"<p>Xuất phát từ Trái Đất, đến Sao Thổ trước. Sau mỗi chuyến, bấm Xem tuyến kế rồi bấm Sẵn sàng. Dễ, Vừa và Khó có 30, 20 và 10 giây chuẩn bị. Hết giờ ở mức Dễ có thể thử lại cùng tuyến; ở mức Vừa hoặc Khó, ván chơi kết thúc.</p><p>Chỉnh góc và lực rồi phóng tàu. Vào vòng trong được 100 điểm. Bay sượt đủ gần có thể được kéo vào và nhận 55 điểm. Tàu bay quá xa hoặc va chạm thì hành trình kết thúc.</p><p>"+DICTIONARY.vi.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Tìm hiểu các vệ tinh cùng NASA</a></p>",
-    fr:"<p>Pars de la Terre pour rejoindre Saturne. Après chaque arrivée, affiche le prochain trajet puis appuie sur Prêt. Les modes Facile, Moyen et Difficile donnent 30, 20 et 10 secondes. En mode Facile, tu peux réessayer le même trajet; sinon, le voyage se termine.</p><p>Règle l’angle et la puissance, puis lance la sonde. L’anneau intérieur rapporte 100 points. Un passage assez proche peut déclencher une capture à 55 points. Une collision ou une sortie de la zone met fin au voyage.</p><p>"+DICTIONARY.fr.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Découvrir les lunes avec la NASA</a></p>"
+    en:"<p>Start from Earth and visit Saturn first. After each arrival, choose Show next route. A ten-second briefing opens the map automatically, or you can skip it when the map is ready. Each route draws its own 10, 20, or 30 seconds of aim time. A timeout lets you retry the same route or end the voyage.</p><p>Aim and launch. An arrival in the inner ring scores 100 points. A close pass can trigger gravity capture for 55. Fly too far or hit an obstacle and the voyage ends.</p><p>"+DICTIONARY.en.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Explore the moons with NASA</a></p>",
+    vi:"<p>Xuất phát từ Trái Đất, đến Sao Thổ trước. Sau mỗi chuyến, bấm Xem tuyến kế. Thông báo kéo dài 10 giây và tự mở màn ngắm. Bạn cũng có thể vào chơi ngay khi bản đồ đã sẵn sàng. Mỗi chặng bốc riêng 10, 20 hoặc 30 giây để ngắm. Hết giờ có thể thử lại cùng tuyến hoặc dừng.</p><p>Chỉnh góc và lực rồi phóng tàu. Vào vòng trong được 100 điểm. Bay sượt đủ gần có thể được kéo vào và nhận 55 điểm. Tàu bay quá xa hoặc va chạm thì hành trình kết thúc.</p><p>"+DICTIONARY.vi.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Tìm hiểu các vệ tinh cùng NASA</a></p>",
+    fr:"<p>Pars de la Terre pour rejoindre Saturne. Après chaque arrivée, affiche le prochain trajet. La carte s’ouvre après un aperçu de dix secondes, que tu peux passer. Chaque étape tire au sort 10, 20 ou 30 secondes de visée. Une fois le délai écoulé, tu peux réessayer le même trajet ou terminer le voyage.</p><p>Règle l’angle et la puissance, puis lance la sonde. L’anneau intérieur rapporte 100 points. Un passage assez proche peut déclencher une capture à 55 points. Une collision ou une sortie de la zone met fin au voyage.</p><p>"+DICTIONARY.fr.model+"</p><p><a href='https://science.nasa.gov/solar-system/moons/'>Découvrir les lunes avec la NASA</a></p>"
   },
   create:function(ctx){
     var g=ctx.g, t=ctx.t, from="earth", to=FIRST_DESTINATION, visited=0;
@@ -199,8 +219,10 @@ window.CE_GAME={
     var trail=[], preview=[], lastPreview=-Infinity, forecastResult, resultTimer=0;
     var angleInput,powerInput,launchButton,guideButton,nextButton,stopButton,status;
     var facts=FACTS[ctx.lang]||FACTS.en, tooltip, infoSelect, infoText, inspected=null, labelHits=[];
-    var remaining=0, difficulty="easy", band=routeBand(gap(position(from,time),position(to,time)));
-    var readyButton, modeSelect, timerText, plannedAim=null, frameRequest=null, lastShown=-1;
+    var remaining=0, aimWindow=AIM_WINDOWS[Math.floor(ctx.rng()*AIM_WINDOWS.length)], briefing=BRIEF_SECONDS, band=routeBand(gap(position(from,time),position(to,time)));
+    var readyButton, timerText, popup, popupRoute, popupTime, popupCountdown, flybyText;
+    var plannedAim=null, frameRequest=null, lastShown=-1;
+    var event=null, previousEvent=false, launchEvent=null, launchClock=0, mapReady=false;
     var arrivalMessage="";
 
     function name(id){return MOON_NAMES[id]||t(id);}
@@ -235,9 +257,9 @@ window.CE_GAME={
     }
     function closeInfo(){showInfo(null,true);}
 
-    function button(row,key,action){
+    function button(row,label,action){
       var control=document.createElement("button");
-      control.type="button";control.textContent=t(key);
+      control.type="button";control.textContent=label;
       control.addEventListener("click",action);
       control.addEventListener("keydown",function(event){if(event.code==="Space")event.stopPropagation();});
       row.appendChild(control);
@@ -254,6 +276,10 @@ window.CE_GAME={
       return input;
     }
     function updateTimer(){
+      if(state==="brief"){
+        var label=mapReady?facts.starts+" "+Math.ceil(briefing)+" s":facts.preparing;
+        if(popupCountdown.textContent!==label)popupCountdown.textContent=label;
+      }
       var shown=state==="aim"?Math.ceil(remaining):null;
       if(lastShown===shown)return;
       lastShown=shown;
@@ -266,28 +292,62 @@ window.CE_GAME={
       launchButton.disabled=guideButton.disabled=angleInput.disabled=powerInput.disabled=!aiming;
       nextButton.hidden=state!=="arrived"&&state!=="routing";
       nextButton.disabled=state==="routing";
-      readyButton.hidden=state!=="brief"&&state!=="expired";
-      readyButton.textContent=state==="expired"?facts.retry:facts.ready;
-      modeSelect.disabled=visited>0||state!=="brief";
-      stopButton.hidden=!visited||state==="flying"||state==="capture"||state==="routing";
+      nextButton.textContent=state==="routing"?facts.preparing:facts.nextRoute;
+      popup.hidden=state!=="brief"&&state!=="expired";
+      status.className=state==="arrived"||state==="routing"?"voyage-status voyage-arrival":"voyage-status";
+      readyButton.disabled=state==="brief"&&!mapReady;
+      readyButton.textContent=state==="expired"?facts.retry:facts.enter;
+      if(state==="expired")popupCountdown.textContent=facts.expired;
+      stopButton.hidden=state!=="arrived"&&state!=="expired";
       var number=visited+(["arrived","routing"].includes(state)?0:1);
       var distance=state==="arrived"||state==="routing"?"":" · "+facts[band];
       ctx.setLevel(t("leg")+" "+number+" · "+t(from)+" → "+t(to)+distance+" · "+t("visited")+": "+visited);
       updateTimer();
     }
     function ready(){
-      if((state!=="brief"&&state!=="expired")||ctx.paused())return;
+      if((state!=="brief"&&state!=="expired")||!mapReady||ctx.paused())return;
       closeInfo();infoSelect.value="";infoText.hidden=true;
-      difficulty=modeSelect.value||difficulty;
-      remaining=PREP_SECONDS[difficulty];state="aim";
-      status.textContent=t("preview")+" "+facts.flightHint;
-      sync();
+      remaining=aimWindow;state="aim";lastPreview=-Infinity;
+      angle=initialAngle();power=75;
+      status.textContent=facts.directFlight+" "+facts.flightHint;
+      sync();launchButton.focus();
     }
     function guide(){
       if(state!=="aim"||ctx.paused())return;
-      var aim=plannedAim||(plannedAim=suggestedAim(from,to,time));
+      var clock=aimWindow-remaining;
+      var hazard=activePlan(clock);
+      var aim=hazard?suggestedAim(from,to,time,hazard,clock):
+        plannedAim||(plannedAim=suggestedAim(from,to,time));
       if(aim){angle=aim.angle;power=aim.power;lastPreview=-Infinity;sync();status.textContent=t("preview");}
       else status.textContent=t("noGuide");
+    }
+    function activePlan(clock){
+      return event&&clock>=FLYBY.warning&&clock<FLYBY.end?event:null;
+    }
+    function initialAngle(){
+      var start=position(from,time), target=position(to,time);
+      return Math.round(Math.atan2(target.y-start.y,target.x-start.x)*180/Math.PI);
+    }
+    function setBriefing(){
+      briefing=BRIEF_SECONDS;mapReady=false;
+      popupRoute.textContent=t("leg")+" "+(visited+1)+" · "+t(from)+" → "+t(to);
+      popupTime.textContent=facts.aimFor+": "+aimWindow+" s";
+      angle=initialAngle();power=75;
+      state="brief";sync();
+      draw();
+      mapReady=true;sync();readyButton.focus();
+    }
+    function planFlyby(){
+      if(!plannedAim||previousEvent||ctx.rng()>=0.23)return null;
+      // Cross the verified flight path away from either launch or arrival ring.
+      var path=[];
+      forecast(from,to,time,plannedAim.angle,plannedAim.power,path);
+      if(path.length<8)return null;
+      var middle=path[Math.floor(path.length/2)], start=position(from,time), target=position(to,time);
+      if(gap(middle,start)<55||gap(middle,target)<55)return null;
+      var rad=plannedAim.angle*Math.PI/180;
+      return {kind:ctx.rng()<0.5?"comet":"asteroid",x:middle.x,y:middle.y,
+        dx:-Math.sin(rad)*145,dy:Math.cos(rad)*145};
     }
     function aimAt(x,y){
       var origin=position(from,time);
@@ -296,7 +356,9 @@ window.CE_GAME={
     }
     function launch(){
       if(state!=="aim"||remaining<=0||ctx.paused())return;
+      launchClock=aimWindow-remaining;launchEvent=activePlan(launchClock);
       probe=createProbe(from,to,time,angle,power);elapsed=0;trail=[];state="flying";
+      flybyText.textContent="";
       status.textContent=t(from)+" → "+t(to);sync();ctx.sound("shoot");
     }
     function finish(reason){
@@ -304,7 +366,8 @@ window.CE_GAME={
       state="ended";
       ctx.end(ctx.getScore(),{
         won:!reason&&visited>0,stars:visited>=12?3:visited>=5?2:visited?1:0,
-        cause:reason?{title:facts[reason]||t(reason)}:null,
+        cause:reason?{title:(reason==="comet"||reason==="asteroid")?facts.hitFlyby+" "+facts[reason]:
+          reason==="crashed"&&probe&&probe.obstacle?t(reason)+" "+name(probe.obstacle):facts[reason]||t(reason)}:null,
         stats:[{label:t("visited"),value:visited}]
       });
     }
@@ -319,11 +382,12 @@ window.CE_GAME={
           var route=pickRoute(to,from,time,ctx.rng);
           if(!route){state="arrived";status.textContent=arrivalMessage+" "+facts.unavailable;sync();return;}
           from=to;to=route.to;time=route.time;band=route.band;plannedAim=route.aim;
-          state="brief";probe=null;trail=[];preview=[];forecastResult=null;elapsed=0;power=75;
+          probe=null;trail=[];preview=[];forecastResult=null;elapsed=0;launchEvent=null;
           closeInfo();infoSelect.value="";infoText.hidden=true;
-          var target=position(to,time);
-          status.textContent=t("leg")+" "+(visited+1)+" · "+t(from)+" → "+t(to)+" · "+facts[band]+". "+facts.brief;
-          aimAt(target.x,target.y);readyButton.focus();
+          aimWindow=AIM_WINDOWS[Math.floor(ctx.rng()*AIM_WINDOWS.length)];
+          event=planFlyby();previousEvent=Boolean(event);
+          status.textContent=t("leg")+" "+(visited+1)+" · "+t(from)+" → "+t(to)+" · "+facts[band];
+          setBriefing();
         });
       });
     }
@@ -340,11 +404,11 @@ window.CE_GAME={
     }
     function tick(){
       if(state==="flying"){
-        var result=advance(probe,from,to,time);
+        var result=advance(probe,from,to,time,launchEvent,launchClock+elapsed+STEP);
         elapsed+=STEP;
         if(result==="direct")arrive(result);
         else if(result==="assisted"){state="capture";resultTimer=0.45;}
-        else if(result||elapsed>=LIMIT)finish(result||"missed");
+        else if(result||elapsed>=LIMIT){trail.push({x:probe.x,y:probe.y});finish(result||"missed");}
       }else if(state==="capture"){
         resultTimer-=STEP;
         var destination=position(to,time+STEP);
@@ -371,6 +435,30 @@ window.CE_GAME={
       var target=position(to,time);
       g.strokeStyle="#ffd166";g.lineWidth=2;circle(target.x,target.y,BODIES[to].r+5);g.stroke();
       g.setLineDash([5,5]);circle(target.x,target.y,BODIES[to].r+27);g.stroke();g.setLineDash([]);
+      var clock=state==="aim"?aimWindow-remaining:launchClock+elapsed;
+      var passing=state==="aim"?activePlan(clock):state==="flying"?launchEvent:null;
+      if(passing){
+        g.setLineDash([5,5]);g.beginPath();g.moveTo(passing.x-passing.dx/2,passing.y-passing.dy/2);
+        g.lineTo(passing.x+passing.dx/2,passing.y+passing.dy/2);
+        g.strokeStyle="#f9b78a";g.stroke();g.setLineDash([]);
+        var object=flybyPosition(passing,clock);
+        if(!object&&state==="aim")object={x:passing.x-passing.dx/2,y:passing.y-passing.dy/2};
+        if(object){
+          g.fillStyle="#ffd3a8";circle(object.x,object.y,FLYBY.radius);g.fill();
+          g.fillStyle="#fff";g.font="bold 18px system-ui";g.textAlign="center";
+          g.fillText(passing.kind==="comet"?"☄":"◆",object.x,object.y+6);
+        }
+      }
+      if(state==="brief"||state==="aim"){
+        var origin=position(from,time), direction=angle*Math.PI/180;
+        if(state==="brief"){
+          g.setLineDash([5,6]);g.beginPath();g.moveTo(origin.x,origin.y);g.lineTo(target.x,target.y);
+          g.strokeStyle="#92a6d2";g.stroke();g.setLineDash([]);
+        }
+        g.beginPath();g.moveTo(origin.x,origin.y);
+        g.lineTo(origin.x+Math.cos(direction)*43,origin.y+Math.sin(direction)*43);
+        g.strokeStyle="#fff";g.lineWidth=2;g.stroke();
+      }
       var line=state==="aim"?preview:trail;
       g.fillStyle=state==="aim"&&forecastResult==="direct"?"#9beac5":"#d3e5ff";
       line.forEach(function(point){circle(point.x,point.y,2);g.fill();});
@@ -398,6 +486,7 @@ window.CE_GAME={
       });
       var ship=(state==="arrived"||state==="routing")?target:probe||position(from,time);
       g.fillStyle="#fff";circle(ship.x,ship.y,4);g.fill();
+      if(state==="ended"&&probe){g.strokeStyle="#ffb697";g.lineWidth=2;circle(probe.x,probe.y,13);g.stroke();}
     }
 
     ctx.onKey(function(event){
@@ -418,29 +507,30 @@ window.CE_GAME={
     return {
       start:function(){
         var row=document.createElement("div");
-        row.style.cssText="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem";
-        angleInput=slider(row,"angle",-180,180,angle,function(value){angle=value;});
-        powerInput=slider(row,"power",5,100,power,function(value){power=value;});
-        launchButton=button(row,"launch",launch);guideButton=button(row,"guide",guide);
-        nextButton=button(row,"next",next);nextButton.textContent=facts.nextRoute;
-        readyButton=button(row,"launch",ready);
-        stopButton=button(row,"stop",function(){if(visited&&!ctx.paused())finish();});
-        var modeLabel=document.createElement("label");
-        modeLabel.textContent=facts.difficulty+" ";
-        modeSelect=document.createElement("select");
-        Object.keys(PREP_SECONDS).forEach(function(mode){
-          var option=document.createElement("option");option.value=mode;
-          option.textContent=facts[mode]+" · "+PREP_SECONDS[mode]+" s";modeSelect.appendChild(option);
-        });
-        modeSelect.value=difficulty;
-        modeSelect.addEventListener("keydown",function(event){
-          if(event.code.startsWith("Arrow")||event.code==="Space")event.stopPropagation();
-        });
-        modeLabel.appendChild(modeSelect);row.appendChild(modeLabel);
+        row.className="voyage-controls";
+        launchButton=button(row,t("launch"),launch);launchButton.className="btn btn-gold";
+        nextButton=button(row,facts.nextRoute,next);
+        stopButton=button(row,t("stop"),function(){if(!ctx.paused()&&(state==="arrived"||state==="expired"))finish();});
         timerText=document.createElement("span");timerText.hidden=true;
         timerText.setAttribute("role","timer");row.appendChild(timerText);
+        var settings=document.createElement("details");
+        var summary=document.createElement("summary");
+        summary.textContent=facts.detail;settings.appendChild(summary);
+        angleInput=slider(settings,"angle",-180,180,angle,function(value){angle=value;});
+        powerInput=slider(settings,"power",5,100,power,function(value){power=value;});
+        guideButton=button(settings,t("guide"),guide);
+        row.appendChild(settings);
+        popup=document.createElement("div");popup.className="voyage-brief";
+        popup.setAttribute("role","group");popup.setAttribute("aria-labelledby","voyage-route");
+        popupRoute=document.createElement("strong");popupRoute.id="voyage-route";popup.appendChild(popupRoute);
+        popupTime=document.createElement("p");popup.appendChild(popupTime);
+        popupCountdown=document.createElement("p");popup.appendChild(popupCountdown);
+        readyButton=button(popup,facts.enter,ready);readyButton.className="btn btn-gold";
+        ctx.canvas.parentElement.appendChild(popup);
+        flybyText=document.createElement("p");flybyText.className="voyage-warning";
+        flybyText.setAttribute("role","status");row.appendChild(flybyText);
         status=document.createElement("p");status.setAttribute("role","status");
-        status.style.cssText="text-align:center;margin:.4rem 0";
+
         var panel=document.createElement("div");
         panel.style.cssText="text-align:center;margin:.35rem 0";
         var label=document.createElement("label");
@@ -465,17 +555,20 @@ window.CE_GAME={
         tooltip.style.cssText="position:absolute;z-index:4;bottom:8px;left:8px;right:8px;max-width:32rem;background:#111a34;color:#f4f7ff;border:1px solid #7a8bb8;border-radius:8px;padding:.5rem .65rem;pointer-events:none;font-size:clamp(.75rem,2vw,1rem);line-height:1.35";
         ctx.canvas.parentElement.appendChild(tooltip);
         ctx.canvas.addEventListener("pointerleave",closeInfo);
-        status.textContent=facts.brief+" "+facts.flightHint;
-        var target=position(to,time);aimAt(target.x,target.y);
+        status.textContent=facts.flightHint;
+        setBriefing();
         ctx.loop(function(dt){
           if(state==="ended")return;
           if(ctx.paused())return;
-          if(state==="aim"&&!inspected&&infoText.hidden){
+          if(state==="brief"){
+            briefing=Math.max(0,briefing-dt);
+            updateTimer();
+            if(briefing<=0&&mapReady)ready();
+          }else if(state==="aim"){
             remaining=Math.max(0,remaining-dt);
             if(remaining<=0){
-              if(difficulty==="easy"){
-                state="expired";status.textContent=facts.expired+". "+facts.retry+".";sync();readyButton.focus();
-              }else finish("expired");
+              state="expired";status.textContent=facts.expired+". "+facts.retry+".";
+              flybyText.textContent="";sync();readyButton.focus();
             }
             updateTimer();
           }
@@ -483,8 +576,15 @@ window.CE_GAME={
             accumulator+=dt;
             while(accumulator>=STEP&&(state==="flying"||state==="capture")){tick();accumulator-=STEP;}
           }else accumulator=0;
-          if(state==="aim"&&lastPreview===-Infinity){
-            preview=[];forecastResult=forecast(from,to,time,angle,power,preview);lastPreview=time;
+          if(state==="aim"){
+            var clock=aimWindow-remaining, planned=activePlan(clock);
+            var warning=planned?(clock<FLYBY.start?facts.warn:facts.crossing)+" · "+facts[planned.kind]:"";
+            if(flybyText.textContent!==warning)flybyText.textContent=warning;
+            var previewAt=planned?Math.floor(clock*10):0;
+            if(lastPreview!==previewAt){
+              preview=[];forecastResult=forecast(from,to,time,angle,power,preview,planned,clock);
+              lastPreview=previewAt;
+            }
           }
           if((state==="flying"||state==="capture")&&probe){trail.push({x:probe.x,y:probe.y});if(trail.length>120)trail.shift();}
           draw();
@@ -494,6 +594,7 @@ window.CE_GAME={
         if(frameRequest!==null)cancelAnimationFrame(frameRequest);
         ctx.canvas.removeEventListener("pointerleave",closeInfo);
         if(tooltip)tooltip.remove();
+        if(popup)popup.remove();
       }
     };
   }
