@@ -38,23 +38,23 @@ var ROUTE=["saturn","titan","jupiter","europa","vesta","mars","moon","venus","me
 var DICTIONARY={
   en:{
     sun:"Sun",mercury:"Mercury",venus:"Venus",earth:"Earth",moon:"Moon",mars:"Mars",vesta:"Vesta",jupiter:"Jupiter",europa:"Europa",saturn:"Saturn",titan:"Titan",uranus:"Uranus",neptune:"Neptune",
-    leg:"Leg",angle:"Angle",power:"Power",launch:"Launch",preview:"Aim at the destination’s future position. The dotted line predicts your flight.",
+    leg:"Trip",angle:"Angle",power:"Power",launch:"Launch",preview:"Aim at the destination’s future position. The dotted line predicts your flight.",
     direct:"Direct arrival +100",assisted:"Gravity capture +55",missed:"The probe flew too far from its destination.",crashed:"The probe hit an object on the way.",
-    next:"Next destination",stop:"End voyage",visited:"Destinations reached",guide:"Suggest an aim",noGuide:"No clear trajectory from here. Let the planets move briefly and try again.",orbit:"The probe enters orbit. Saturn and the other giant planets have no solid surface.",
+    next:"Next destination",stop:"End voyage",visited:"Trips completed",guide:"Suggest an aim",noGuide:"No clear trajectory from here. Let the planets move briefly and try again.",orbit:"The probe enters orbit. Saturn and the other giant planets have no solid surface.",
     model:"Simplified model. Orbits, times, gravity and automatic capture are scaled for play."
   },
   vi:{
     sun:"Mặt Trời",mercury:"Sao Thủy",venus:"Sao Kim",earth:"Trái Đất",moon:"Mặt Trăng",mars:"Sao Hỏa",vesta:"Tiểu hành tinh Vesta",jupiter:"Sao Mộc",europa:"Europa",saturn:"Sao Thổ",titan:"Titan",uranus:"Sao Thiên Vương",neptune:"Sao Hải Vương",
-    leg:"Chặng",angle:"Góc phóng",power:"Lực phóng",launch:"Phóng tàu",preview:"Ngắm vào vị trí tương lai của đích. Đường chấm dự đoán đường bay.",
+    leg:"Chuyến",angle:"Góc phóng",power:"Lực phóng",launch:"Phóng tàu",preview:"Ngắm vào vị trí tương lai của đích. Đường chấm dự đoán đường bay.",
     direct:"Vào đích trực tiếp +100",assisted:"Được trọng lực kéo vào +55",missed:"Tàu đã bay quá xa đích.",crashed:"Tàu va vào một thiên thể trên đường bay.",
-    next:"Đến đích tiếp theo",stop:"Kết thúc hành trình",visited:"Đích đã tới",guide:"Gợi ý góc và lực",noGuide:"Chưa tìm thấy đường bay thuận lợi. Hãy chờ các thiên thể dịch chuyển rồi thử lại.",orbit:"Tàu vào quỹ đạo. Sao Thổ và các hành tinh khổng lồ khác không có bề mặt rắn để đáp.",
+    next:"Đến đích tiếp theo",stop:"Kết thúc hành trình",visited:"Số chuyến hoàn thành",guide:"Gợi ý góc và lực",noGuide:"Chưa tìm thấy đường bay thuận lợi. Hãy chờ các thiên thể dịch chuyển rồi thử lại.",orbit:"Tàu vào quỹ đạo. Sao Thổ và các hành tinh khổng lồ khác không có bề mặt rắn để đáp.",
     model:"Mô hình giản lược. Quỹ đạo, thời gian, lực hấp dẫn và cơ chế tự bắt vào quỹ đạo được điều chỉnh cho trò chơi."
   },
   fr:{
     sun:"Soleil",mercury:"Mercure",venus:"Vénus",earth:"Terre",moon:"Lune",mars:"Mars",vesta:"Astéroïde Vesta",jupiter:"Jupiter",europa:"Europe",saturn:"Saturne",titan:"Titan",uranus:"Uranus",neptune:"Neptune",
     leg:"Étape",angle:"Angle de tir",power:"Puissance",launch:"Lancer la sonde",preview:"Vise la position future de la cible. Les pointillés indiquent la trajectoire prévue.",
     direct:"Arrivée directe +100",assisted:"Capture gravitationnelle +55",missed:"La sonde est passée trop loin de sa destination.",crashed:"La sonde a heurté un astre en chemin.",
-    next:"Destination suivante",stop:"Terminer le voyage",visited:"Destinations atteintes",guide:"Aide à la visée",noGuide:"Aucune trajectoire dégagée pour le moment. Attends que les astres se déplacent, puis réessaie.",orbit:"La sonde se met en orbite. Saturne et les autres planètes géantes n’ont pas de surface solide.",
+    next:"Destination suivante",stop:"Terminer le voyage",visited:"Étapes terminées",guide:"Aide à la visée",noGuide:"Aucune trajectoire dégagée pour le moment. Attends que les astres se déplacent, puis réessaie.",orbit:"La sonde se met en orbite. Saturne et les autres planètes géantes n’ont pas de surface solide.",
     model:"Modèle simplifié. Les orbites, le temps, la gravité et la capture automatique sont adaptés au jeu."
   }
 };
@@ -65,21 +65,21 @@ var FACTS={
     mercury:"The smallest planet, and closest to the Sun.",venus:"The hottest planet. Its thick atmosphere traps heat.",earth:"A rocky world with oceans of liquid water.",mars:"Iron-rich dust gives Mars its rusty colour.",
     jupiter:"The largest planet, a gas giant with a long-lived storm.",saturn:"A gas giant with bright rings made mainly of ice and rock.",uranus:"An ice giant that rotates on its side.",neptune:"The outermost planet, an ice giant with very fast winds.",
     sun:"The star at the centre of the Solar System.",vesta:"A rocky asteroid in the main belt between Mars and Jupiter.",moon:"Earth’s natural satellite.",europa:"An icy moon of Jupiter with a subsurface ocean.",titan:"Saturn’s largest moon. It has a thick atmosphere.",
-    onward:"Next",flightHint:"Tap an object to learn about it. Tap empty space to set the launch angle."
+    onward:"Next",completed:"Trip {n} completed",flightHint:"Tap an object to learn about it. Tap empty space to set the launch angle."
   },
   vi:{
     explore:"Khám phá thiên thể",moons:"Vệ tinh tiêu biểu",noMoons:"Không có vệ tinh tự nhiên",parent:"Quay quanh",
     mercury:"Hành tinh nhỏ nhất và gần Mặt Trời nhất.",venus:"Hành tinh nóng nhất. Khí quyển dày giữ nhiệt.",earth:"Hành tinh đá với những đại dương nước lỏng.",mars:"Bụi giàu sắt tạo nên màu đỏ gỉ đặc trưng.",
     jupiter:"Hành tinh lớn nhất, một hành tinh khí khổng lồ có cơn bão tồn tại lâu năm.",saturn:"Hành tinh khí khổng lồ có vành đai sáng gồm chủ yếu băng và đá.",uranus:"Hành tinh băng khổng lồ quay gần như nằm nghiêng.",neptune:"Hành tinh xa Mặt Trời nhất, với những luồng gió rất mạnh.",
     sun:"Ngôi sao ở trung tâm Hệ Mặt Trời.",vesta:"Tiểu hành tinh đá trong vành đai chính giữa Sao Hỏa và Sao Mộc.",moon:"Vệ tinh tự nhiên của Trái Đất.",europa:"Vệ tinh băng của Sao Mộc có đại dương dưới lớp băng.",titan:"Vệ tinh lớn nhất của Sao Thổ, có khí quyển dày.",
-    onward:"Tiếp theo",flightHint:"Chạm vào thiên thể để xem thông tin. Chạm khoảng trống để chỉnh góc phóng."
+    onward:"Tiếp theo",completed:"Hoàn thành chuyến {n}",flightHint:"Chạm vào thiên thể để xem thông tin. Chạm khoảng trống để chỉnh góc phóng."
   },
   fr:{
     explore:"Explorer un astre",moons:"Quelques lunes",noMoons:"Aucun satellite naturel",parent:"Orbite autour de",
     mercury:"La plus petite planète et la plus proche du Soleil.",venus:"La planète la plus chaude. Son atmosphère épaisse retient la chaleur.",earth:"Une planète rocheuse avec des océans d’eau liquide.",mars:"Des poussières riches en fer lui donnent sa couleur rouille.",
     jupiter:"La plus grande planète, une géante gazeuse où souffle une tempête durable.",saturn:"Une géante gazeuse entourée de brillants anneaux de glace et de roche.",uranus:"Une géante de glace qui tourne presque couchée.",neptune:"La planète la plus éloignée du Soleil, balayée par des vents violents.",
     sun:"L’étoile au centre du Système solaire.",vesta:"Un astéroïde rocheux dans la ceinture principale entre Mars et Jupiter.",moon:"Le satellite naturel de la Terre.",europa:"Une lune glacée de Jupiter dotée d’un océan sous sa surface.",titan:"La plus grande lune de Saturne. Son atmosphère est épaisse.",
-    onward:"Prochaine étape",flightHint:"Touche un astre pour le découvrir ou le fond de carte pour régler l’angle."
+    onward:"Prochaine étape",completed:"Étape {n} terminée",flightHint:"Touche un astre pour le découvrir ou le fond de carte pour régler l’angle."
   }
 };
 
@@ -181,8 +181,9 @@ window.CE_GAME={
       return name(id)+" · "+detail;
     }
     function showInfo(id,onMap){
-      if(id){
-        infoSelect.value=id;infoText.textContent=bodyInfo(id);
+      if(!onMap&&id){
+        infoText.hidden=false;
+        infoText.textContent=bodyInfo(id);
       }
       if(onMap&&id!==inspected){
         inspected=id;
@@ -226,7 +227,7 @@ window.CE_GAME={
       launchButton.disabled=guideButton.disabled=angleInput.disabled=powerInput.disabled=!aiming;
       nextButton.hidden=state!=="arrived";
       stopButton.hidden=!visited||state==="flying"||state==="capture";
-      ctx.setLevel(t("leg")+" "+(visited+(state==="arrived"?0:1))+" · "+t(from)+" → "+t(to));
+      ctx.setLevel(t("leg")+" "+(visited+(state==="arrived"?0:1))+" · "+t(from)+" → "+t(to)+" · "+t("visited")+": "+visited);
     }
     function guide(){
       if(state!=="aim"||ctx.paused())return;
@@ -255,16 +256,18 @@ window.CE_GAME={
     }
     function next(){
       if(state!=="arrived"||ctx.paused())return;
-      from=to;to=ROUTE[visited%ROUTE.length];state="aim";probe=null;trail=[];
+      from=to;to=ROUTE[visited%ROUTE.length];
+      state="aim";probe=null;trail=[];preview=[];forecastResult=null;elapsed=0;power=75;
+      closeInfo();
       var target=position(to,time);
-      status.textContent=arrivalMessage+" · "+facts.onward+" — "+t(to);
-      showInfo(to,false);aimAt(target.x,target.y);
+      status.textContent=arrivalMessage+" · "+facts.onward+" — "+t("leg")+" "+(visited+1)+": "+t(to);
+      aimAt(target.x,target.y);
     }
     function arrive(result){
       visited++;
       ctx.addScore(result==="direct"?100:55);
       ctx.sound("pickup");
-      var message=t(to)+" · "+t(result);
+      var message=facts.completed.replace("{n}",visited)+" · "+t(to)+" · "+t(result);
       if(["jupiter","saturn","uranus","neptune"].includes(to))message+=". "+t("orbit");
       arrivalMessage=message;
       status.textContent=message;
@@ -317,7 +320,7 @@ window.CE_GAME={
           g.beginPath();g.ellipse(at.x,at.y,16,5,-0.35,0,Math.PI*2);
           g.strokeStyle=body.color;g.lineWidth=1.5;g.stroke();
         }
-        if(body.parent&&id!==to&&id!==from&&id!==inspected)return;
+        if(id!==to&&id!==from)return;
         g.font=(id===to||id===inspected?"bold 22px":"600 19px")+" system-ui";
         var label=name(id), width=Math.ceil(g.measureText(label).width)+14;
         var x=Math.max(3,Math.min(W-width-3,at.x-width/2));
@@ -365,15 +368,18 @@ window.CE_GAME={
         var label=document.createElement("label");
         label.textContent=facts.explore+" ";
         infoSelect=document.createElement("select");
+        var placeholder=document.createElement("option");
+        placeholder.value="";placeholder.textContent="—";
+        infoSelect.appendChild(placeholder);
         ["sun"].concat(PLANETS,IDS.filter(function(id){return BODIES[id].parent||id==="vesta";})).forEach(function(id){
           var option=document.createElement("option");option.value=id;option.textContent=name(id);infoSelect.appendChild(option);
         });
-        infoSelect.addEventListener("change",function(){showInfo(infoSelect.value,false);});
+        infoSelect.addEventListener("change",function(){if(infoSelect.value)showInfo(infoSelect.value,false);else infoText.hidden=true;});
         infoSelect.addEventListener("keydown",function(event){
           if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(event.code))event.stopPropagation();
         });
         label.appendChild(infoSelect);panel.appendChild(label);
-        infoText=document.createElement("p");infoText.style.margin=".25rem 0";panel.appendChild(infoText);
+        infoText=document.createElement("p");infoText.hidden=true;infoText.style.margin=".25rem 0";panel.appendChild(infoText);
         ctx.dom.replaceChildren(row,status,panel);
         tooltip=document.createElement("div");
         tooltip.hidden=true;
@@ -381,7 +387,6 @@ window.CE_GAME={
         tooltip.style.cssText="position:absolute;z-index:4;bottom:8px;left:8px;right:8px;max-width:32rem;background:#111a34;color:#f4f7ff;border:1px solid #7a8bb8;border-radius:8px;padding:.5rem .65rem;pointer-events:none;font-size:clamp(.75rem,2vw,1rem);line-height:1.35";
         ctx.canvas.parentElement.appendChild(tooltip);
         ctx.canvas.addEventListener("pointerleave",closeInfo);
-        showInfo(to,false);
         status.textContent=t("preview")+" "+facts.flightHint;
         var target=position(to,time);aimAt(target.x,target.y);
         ctx.loop(function(dt){

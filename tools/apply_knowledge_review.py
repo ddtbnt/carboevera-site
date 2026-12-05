@@ -2,6 +2,7 @@ import json, re, html
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
+from good_luck import DEFINITION, VERSION, entry
 from publish_stories import load_stories, main as publish_stories
 
 ROOT=Path("site")
@@ -13,6 +14,8 @@ BASE="https://carboevera.com"
 defs={
 "en":["Good luck","Bad luck","Good luck is a chance outcome that a subject perceives as beneficial to themselves, arising from interactions and conditions not entirely within their control, in relation to their needs, goals and circumstances at the time of the event.","Bad luck is a chance outcome that a subject perceives as unfavorable to themselves, arising from interactions and conditions not entirely within their control, in relation to their needs, goals and circumstances at the time of the event."],
 "vi":["May mắn","Xui xẻo","May mắn là kết quả ngẫu nhiên mà chủ thể thấy có lợi ích cho chính mình, hình thành từ các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh của chủ thể tại thời điểm xảy ra sự việc.","Xui xẻo là kết quả ngẫu nhiên mà chủ thể thấy gây bất lợi cho chính mình, hình thành từ các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh của chủ thể tại thời điểm xảy ra sự việc."]}
+for locale in DEFINITION:
+ defs[locale][2]=DEFINITION[locale]
 routes=[]
 for lang in defs:
  vi=lang=="vi"
@@ -41,6 +44,9 @@ for lang in defs:
   title=defs[lang][i];definition=defs[lang][i+2];cid=f"CE-CON-{i+1:06}"
   simple=("Khi một điều tình cờ mang lại lợi ích cho mình." if i==0 else "Khi một điều tình cờ gây bất lợi cho mình.") if vi else ("When something happens by chance and helps you." if i==0 else "When something happens by chance and causes you trouble.")
   body=f'<p>{cid} · 0.1 · CarboEvera</p><h2>'+("Định nghĩa nguyên bản" if vi else "Original definition")+f'</h2><p id="definition">{E(definition)}</p><h2>'+("Hiểu đơn giản" if vi else "In simple words")+f'</h2><p>{E(simple)}</p><p>'+("Mưa có thể giúp vườn cây nhưng làm hỏng buổi dã ngoại. Ngẫu nhiên không có nghĩa là không có nguyên nhân. Đây là cách diễn giải của CarboEvera, mở cho phản biện." if vi else "Rain can help a garden and spoil a picnic. Chance does not mean an absence of causes. This is CarboEvera's interpretation, open to revision.")+'</p><h2>'+("Khái niệm liên quan" if vi else "Related concept")+'</h2>'+link("wiki/"+slugs[1-i],defs[lang][1-i])+'<h2>'+("Truyện liên quan" if vi else "Related stories")+'</h2><ul>'+''.join("<li>"+storylink(j,t)+"</li>" for j,t in enumerate(D["stories"],1) if t[2]==s)+'</ul>'+form(cid,"wiki/"+s)
+  if s=="good-luck":
+   story_links=[link(f"observatory/{slug}",story[lang][0]) for slug,story in PUBLISHED.items() if s in story["concepts"]]
+   body=entry(lang,cid,story_links)
   page("wiki/"+s,title,body,definition)
  page("observatory",obs,"<ol>"+''.join("<li>"+storylink(i,s)+"</li>" for i,s in enumerate(D["stories"],1))+"</ol>",obs)
  for i,s in enumerate(D["stories"],1):
@@ -104,7 +110,9 @@ for lang in defs:
    for locale in ("en","vi","fr"):
     prefix=prefix.replace(f'href="/{locale}/preface/" data-ce-lang=',f'href="/{locale}/{route}/" data-ce-lang=')
   nav=f'<p><a href="/{lang}/wiki/">Encyclopedia</a> · <a href="/{lang}/observatory/">Observatory</a> · <a href="/{other}/{url.strip("/").split("/",1)[1]}/">'+("English" if vi else "Tiếng Việt")+'</a></p>'
-  heading=f'<main id="main"><section class="block"><div class="wrap" style="max-width:1060px">{nav}<p class="eyebrow">'+("Bản phản biện · 0.1" if vi else "Public review · 0.1")+f'</p><h1 class="sec">{E(title)}</h1>'
+  good_luck=url==f"/{lang}/wiki/good-luck/"
+  version=VERSION if good_luck else "0.1"
+  heading=f'<main id="main"><section class="block"><div class="wrap" style="max-width:1060px">{nav}<p class="eyebrow">'+("Bản phản biện · " if vi else "Public review · ")+version+f'</p><h1 class="sec">{E(title)}</h1>'
   footer=shell[shell.index("<footer",review_end):]
   if is_hub:
    label="Tìm kiếm theo tên hoặc nội dung" if vi else "Search by title or content"
@@ -128,21 +136,27 @@ for lang in defs:
    # Use original in-page review, including selected passage and shared limit.
    body=re.sub(r'<section><h2>.*?</form></section>','',body,flags=re.S)
    body=body.replace("<article>","").replace("</article>","")
-   body=re.sub(r'<h2>(.*?)</h2>',r'<p class="preface-sec"><strong>\1</strong></p>',body)
+   if good_luck:
+    body=re.sub(r'<h2( class="wiki-interactive")?>(.*?)</h2>',
+                lambda m: f'<p role="heading" aria-level="2" class="preface-sec{" wiki-interactive" if m[1] else ""}"><strong>{m[2]}</strong></p>',body)
+   else:
+    body=re.sub(r'<h2>(.*?)</h2>',r'<p class="preface-sec"><strong>\1</strong></p>',body)
    body=re.sub(r'<ul>(.*?)</ul>',lambda m:re.sub(r'<li>(.*?)</li>',r'<p>\1</p>',m.group(1)),body,flags=re.S)
    body=re.sub(r'(?<![>])<a ', '<a ',body)
    # Include links in paragraph-based pagination.
    body=re.sub(r'(</p>)(<a .*?</a>)',r'\1<p>\2</p>',body)
-   rv=re.sub(r'data-title="[^"]*"',f'data-title="{E(title)} · 0.1"',review,count=1)
+   rv=re.sub(r'data-title="[^"]*"',f'data-title="{E(title)} · {version}"',review,count=1)
    rv=re.sub(r'data-path="[^"]*"',f'data-path="{url}"',rv,count=1)
    rv=re.sub(r'<input class="rv-input rv-name"[^>]*>','<input class="rv-input rv-name" id="rvName" type="hidden">',rv,count=1)
    rv=re.sub(r'<label class="rv-label" for="rvName">.*?</label>','',rv,count=1)
    rv=rv.replace('<form class="rv-form" novalidate>','<form class="rv-form" novalidate><p>'+("Không gửi thông tin cá nhân." if vi else "Do not share personal information.")+'</p>')
+   if good_luck:
+    rv=rv.replace('<div class="rv-wrap"', '<div class="rv-wrap" id="wiki-discussion"',1)
    exports='<div class="controls"><button type="button" onclick="window.print()">'+("In / Lưu PDF" if vi else "Print / Save PDF")+'</button></div>'
    result=prefix+heading+shell[controls:start]+f'<article class="reader" id="scrollReader">{body}</article>'+exports+rv+"</div></section></main>"+reader_script+footer
   target.write_text(result.replace("<body ",'<body class="knowledge-page" ',1),encoding="utf-8")
 with (ROOT/"knowledge-review.css").open("a",encoding="utf-8") as f:
- f.write("\n.kr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;list-style:none;padding:0}.kr-grid li{padding:20px;border:1px solid var(--muted);border-radius:14px}.kr-grid li[hidden]{display:none}.kr-grid p{overflow-wrap:anywhere}#krSearch{width:100%;max-width:680px;min-height:44px;font:inherit}@media print{header,footer,.controls,.rv-wrap,.settings-panel,.resume-banner,.focus-exit,.progress,#pagedWrap,nav,.skip-link{display:none!important}#scrollReader{display:block!important;color:#111!important;background:white!important}body{background:white!important;color:#111!important}}")
+ f.write("\n.kr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;list-style:none;padding:0}.kr-grid li{padding:20px;border:1px solid var(--muted);border-radius:14px}.kr-grid li[hidden]{display:none}.kr-grid p{overflow-wrap:anywhere}#krSearch{width:100%;max-width:680px;min-height:44px;font:inherit}@media print{header,footer,.controls,.rv-wrap,.settings-panel,.resume-banner,.focus-exit,.progress,#pagedWrap,nav,.skip-link,.wiki-interactive{display:none!important}#scrollReader{display:block!important;color:#111!important;background:white!important}#scrollReader a[href]::after{content:none!important}body{background:white!important;color:#111!important}}")
 print("Applied shared localized reader shell and searchable catalogs.")
 
 # Use shared CSS, which is already loaded by all existing page shells.
