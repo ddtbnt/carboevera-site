@@ -34,7 +34,7 @@ Object.assign(BODIES,{
 });
 var PLANETS=["mercury","venus","earth","mars","jupiter","saturn","uranus","neptune"];
 var MOON_NAMES={phobos:"Phobos",deimos:"Deimos",io:"Io",ganymede:"Ganymede",callisto:"Callisto",enceladus:"Enceladus",rhea:"Rhea",titania:"Titania",oberon:"Oberon",triton:"Triton"};
-var AIM_WINDOWS=[10,20,30], BRIEF_SECONDS=10;
+var AIM_WINDOWS=[10,20,30], BRIEF_SECONDS=10, AIM_ORBIT_RATE=0.2;
 var FLYBY={ warning:1.9, start:3.4, end:6.4, radius:11 };
 var FIRST_DESTINATION="saturn";
 var DICTIONARY={
@@ -217,11 +217,11 @@ window.CE_GAME={
     var g=ctx.g, t=ctx.t, from="earth", to=FIRST_DESTINATION, visited=0;
     var time=0, accumulator=0, elapsed=0, angle=0, power=75, probe=null, state="brief";
     var trail=[], preview=[], lastPreview=-Infinity, forecastResult, resultTimer=0;
-    var angleInput,powerInput,launchButton,guideButton,nextButton,stopButton,status;
+    var angleReadout,powerReadout,aimTools,launchButton,guideButton,nextButton,stopButton,status;
     var facts=FACTS[ctx.lang]||FACTS.en, tooltip, infoSelect, infoText, inspected=null, labelHits=[];
     var remaining=0, aimWindow=AIM_WINDOWS[Math.floor(ctx.rng()*AIM_WINDOWS.length)], briefing=BRIEF_SECONDS, band=routeBand(gap(position(from,time),position(to,time)));
     var readyButton, timerText, popup, popupRoute, popupTime, popupCountdown, flybyText;
-    var plannedAim=null, frameRequest=null, lastShown=-1;
+    var plannedAim=null, frameRequest=null, lastShown=-1, briefingPhase=0;
     var event=null, previousEvent=false, launchEvent=null, launchClock=0, mapReady=false;
     var arrivalMessage="";
 
@@ -265,15 +265,25 @@ window.CE_GAME={
       row.appendChild(control);
       return control;
     }
-    function slider(row,key,min,max,value,onChange){
-      var label=document.createElement("label");
-      label.textContent=t(key)+" ";
-      var input=document.createElement("input");
-      input.type="range";input.min=min;input.max=max;input.value=value;
-      input.addEventListener("input",function(){onChange(Number(input.value));lastPreview=-Infinity;});
-      input.addEventListener("keydown",function(event){if(event.code.startsWith("Arrow"))event.stopPropagation();});
-      label.appendChild(input);row.appendChild(label);
-      return input;
+    function adjust(key){
+      if(state!=="aim"||ctx.paused())return;
+      if(key==="up"||key==="down")angle=((angle+(key==="up"?-3:3)+540)%360)-180;
+      else if(key==="left"||key==="right")power=Math.max(5,Math.min(100,power+(key==="left"?-5:5)));
+      else return;
+      lastPreview=-Infinity;sync();
+    }
+    function adjustment(row,key,less,more){
+      var group=document.createElement("div");
+      group.className="voyage-adjustment";
+      group.setAttribute("role","group");
+      group.setAttribute("aria-label",t(key));
+      var decrease=button(group,"−",function(){adjust(less);});
+      decrease.setAttribute("aria-label",t(key)+" −");
+      var value=document.createElement("span");group.appendChild(value);
+      var increase=button(group,"+",function(){adjust(more);});
+      increase.setAttribute("aria-label",t(key)+" +");
+      row.appendChild(group);
+      return value;
     }
     function updateTimer(){
       if(state==="brief"){
@@ -287,9 +297,10 @@ window.CE_GAME={
       timerText.textContent=shown===null?"":facts.timeLeft+": "+shown+" s";
     }
     function sync(){
-      angleInput.value=angle;powerInput.value=power;
+      angleReadout.textContent=t("angle")+" "+angle+"°";
+      powerReadout.textContent=t("power")+" "+power+"%";
       var aiming=state==="aim";
-      launchButton.disabled=guideButton.disabled=angleInput.disabled=powerInput.disabled=!aiming;
+      launchButton.hidden=aimTools.hidden=!aiming;
       nextButton.hidden=state!=="arrived"&&state!=="routing";
       nextButton.disabled=state==="routing";
       nextButton.textContent=state==="routing"?facts.preparing:facts.nextRoute;
@@ -307,6 +318,7 @@ window.CE_GAME={
     function ready(){
       if((state!=="brief"&&state!=="expired")||!mapReady||ctx.paused())return;
       closeInfo();infoSelect.value="";infoText.hidden=true;
+      if(state==="expired")time=briefingPhase;
       remaining=aimWindow;state="aim";lastPreview=-Infinity;
       angle=initialAngle();power=75;
       status.textContent=facts.directFlight+" "+facts.flightHint;
@@ -316,8 +328,7 @@ window.CE_GAME={
       if(state!=="aim"||ctx.paused())return;
       var clock=aimWindow-remaining;
       var hazard=activePlan(clock);
-      var aim=hazard?suggestedAim(from,to,time,hazard,clock):
-        plannedAim||(plannedAim=suggestedAim(from,to,time));
+      var aim=suggestedAim(from,to,time,hazard,clock);
       if(aim){angle=aim.angle;power=aim.power;lastPreview=-Infinity;sync();status.textContent=t("preview");}
       else status.textContent=t("noGuide");
     }
@@ -329,7 +340,7 @@ window.CE_GAME={
       return Math.round(Math.atan2(target.y-start.y,target.x-start.x)*180/Math.PI);
     }
     function setBriefing(){
-      briefing=BRIEF_SECONDS;mapReady=false;
+      briefing=BRIEF_SECONDS;briefingPhase=time;mapReady=false;
       popupRoute.textContent=t("leg")+" "+(visited+1)+" · "+t(from)+" → "+t(to);
       popupTime.textContent=facts.aimFor+": "+aimWindow+" s";
       angle=initialAngle();power=75;
@@ -492,16 +503,13 @@ window.CE_GAME={
     ctx.onKey(function(event){
       if(!event.down||state!=="aim")return;
       if(event.key==="action"){launch();return;}
-      if(event.key==="up"||event.key==="down")angle=Math.max(-180,Math.min(180,angle+(event.key==="up"?-3:3)));
-      else if(event.key==="left"||event.key==="right")power=Math.max(5,Math.min(100,power+(event.key==="left"?-5:5)));
-      else return;
-      lastPreview=-Infinity;sync();
+      adjust(event.key);
     });
     ctx.onPointer(function(event){
       if(ctx.paused()||state==="ended")return;
       var id=pickBody(event.x,event.y);
       if(event.type==="move"||event.type==="down")showInfo(id,true);
-      if(!id&&event.type==="down"&&state==="aim")aimAt(event.x,event.y);
+      if(event.type==="down"&&state==="aim")aimAt(event.x,event.y);
     });
 
     return {
@@ -513,13 +521,12 @@ window.CE_GAME={
         stopButton=button(row,t("stop"),function(){if(!ctx.paused()&&(state==="arrived"||state==="expired"))finish();});
         timerText=document.createElement("span");timerText.hidden=true;
         timerText.setAttribute("role","timer");row.appendChild(timerText);
-        var settings=document.createElement("details");
-        var summary=document.createElement("summary");
-        summary.textContent=facts.detail;settings.appendChild(summary);
-        angleInput=slider(settings,"angle",-180,180,angle,function(value){angle=value;});
-        powerInput=slider(settings,"power",5,100,power,function(value){power=value;});
-        guideButton=button(settings,t("guide"),guide);
-        row.appendChild(settings);
+        aimTools=document.createElement("div");
+        aimTools.className="voyage-aim-tools";
+        angleReadout=adjustment(aimTools,"angle","up","down");
+        powerReadout=adjustment(aimTools,"power","left","right");
+        guideButton=button(aimTools,t("guide"),guide);
+        row.appendChild(aimTools);
         popup=document.createElement("div");popup.className="voyage-brief";
         popup.setAttribute("role","group");popup.setAttribute("aria-labelledby","voyage-route");
         popupRoute=document.createElement("strong");popupRoute.id="voyage-route";popup.appendChild(popupRoute);
@@ -566,6 +573,7 @@ window.CE_GAME={
             updateTimer();
             if(briefing<=0&&mapReady)ready();
           }else if(state==="aim"){
+            time+=Math.min(remaining,clockDt)*AIM_ORBIT_RATE;
             remaining=Math.max(0,remaining-clockDt);
             if(remaining<=0){
               state="expired";status.textContent=facts.expired+". "+facts.retry+".";
@@ -581,7 +589,7 @@ window.CE_GAME={
             var clock=aimWindow-remaining, planned=activePlan(clock);
             var warning=planned?(clock<FLYBY.start?facts.warn:facts.crossing)+" · "+facts[planned.kind]:"";
             if(flybyText.textContent!==warning)flybyText.textContent=warning;
-            var previewAt=planned?Math.floor(clock*10):0;
+            var previewAt=Math.floor(clock*12);
             if(lastPreview!==previewAt){
               preview=[];forecastResult=forecast(from,to,time,angle,power,preview,planned,clock);
               lastPreview=previewAt;
