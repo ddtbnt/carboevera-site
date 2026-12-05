@@ -546,9 +546,13 @@ There was no one close enough to contradict her. She was glad she had thought to
 
 # 1.9 — The Things We Cannot See
 
-Quara would have liked to hear from Luma. It was natural for him to expect an explanation from somebody whose absence seemed to be the whole difficulty. Electra had to ask him how a message returning by the old familiar route would help show that she had escaped it.
+Farther than she used to get. Quara kept thinking about the way Electra had said it. He listened for another interruption, then for the one that would make the first sound deliberate. Neither came.
 
-He saw the point. He could hardly stand it.
+“Perhaps she'll call when she gets there,” he said.
+
+“Where?”
+
+He hadn't thought that far. All he'd wanted was a familiar voice to tell him what had happened on the other side of a silence. Electra waited beside him for a while. She missed Luma, too. It helped, a little, to have somebody who knew exactly which sound was missing.
 
 He began making a list of the things that might be there even though he couldn't see them. The first entry was Luma. The second was whatever had happened before the earliest thing he knew how to describe. The third was anything he might wish to add later, which left a generous amount of room for speculation.
 
@@ -560,7 +564,7 @@ Electra objected. She had a reason to think Luma existed: she had encountered he
 
 After a little work it had more parts than entries. Quara complained that this made it a very poor list. Electra said it was turning into a rather good account of what he could actually claim.
 
-When people much later infer dark matter, they have a different problem again. They find patterns in what they can observe, such as the gravitational behavior of galaxies and the distribution of matter inferred through the bending of light. Those patterns provide grounds for inference. They do not by themselves identify what dark matter is made of. Nobody in Quara's crowd had acquired this later evidence or the instruments to collect it. Even the oldest light that reaches those instruments cannot answer any question simply by being old.
+Long afterward, people would follow light past whole clusters of galaxies and find that gravity had bent its path more than the matter they could account for would lead them to expect. The light would give them something to measure. It wouldn't tell them what the unseen matter was made of. Quara had no such light to work with and nothing to measure against it. He had begun to see how much he was expecting from a silence.
 
 “Could there be a reason for something that we have no way of finding?” Quara asked.
 
