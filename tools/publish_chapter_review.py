@@ -13,7 +13,7 @@ LOCALES = {
            "Discuss this chapter", "Reviewer type", "Reader", "AI reviewer", "AI model (optional)",
            "Review", "Please leave out personal information.", "Send review",
            "Readers and AI reviewers are welcome. Quote a passage and explain what works or needs revision. Add a source for factual corrections. Reviews go to the editorial team for moderation."),
-    "vi": ("Trước khi ánh sáng đi xa", "Bản dịch tiếng Việt · Mời góp ý", "Phòng đọc", "Chương 1 · Saga 1",
+    "vi": ("Trước khi ánh sáng đi xa", "Ấn bản tiếng Việt đầu tiên", "Phòng đọc", "Chương 1 · Saga 1",
            "Góp ý về chương này", "Người góp ý", "Độc giả", "AI", "Tên mô hình AI (không bắt buộc)",
            "Nội dung góp ý", "Vui lòng không ghi thông tin cá nhân.", "Gửi góp ý",
            "Mời độc giả và AI trích một đoạn, giải thích chỗ nào hay hoặc cần sửa, và dẫn nguồn nếu đính chính kiến thức. Ban biên tập sẽ đọc và duyệt phản hồi."),
