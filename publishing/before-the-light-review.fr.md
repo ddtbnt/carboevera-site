@@ -211,3 +211,89 @@ La fois suivante où il entendit sa voix, il était presque sûr d’avoir recon
 Quara se demanda combien de choses on pouvait reconnaître à leurs habitudes, et combien d’habitudes se ressemblaient quand on n’en surprenait qu’un petit bout. Cette fois, il voulait apprendre à reconnaître quelque chose sans avoir besoin que ça reste en place pour lui faire plaisir.
 
 Une rencontre commença dans la foule. Il la laissa passer sans lui donner de nom. La suivante lui parut familière juste assez longtemps pour retenir son attention. Elle lui échappa avant qu’il ait pu lui demander de rester.
+
+---
+
+# 1.3 — Slip
+
+Ça n’arrêtait pas. Au bout de quelques départs de ce genre, Quara se mit à appeler cette connaissance Slip. Il n’en parla pas tout de suite à Electra. Elle voudrait savoir s’il s’agissait du même individu chaque fois. Et il était bien plus facile de connaître quelqu’un quand on n’avait que soi-même à convaincre.
+
+Ce qui lui permettait de reconnaître Slip, c’était une légère variation dans le tumulte juste avant la fin d’une rencontre. Dans la foule, elle serait passée inaperçue de presque tout le monde. Quara la reconnaissait comme on sent, en plein jeu, que quelqu’un est sur le point de lâcher prise. Il commença à lui laisser un peu de place. Parfois, cet espace lui évitait d’être pris au dépourvu.
+
+Une fois, Electra était là.
+
+— Slip, dit Quara, ravi d’avoir quelqu’un à présenter.
+
+— Oh. C’était à moi que tu parlais ?
+
+Il rit.
+
+— Non. Tu es arrivée juste au moment où Slip est parti.
+
+— Je suis arrivée par l’autre côté.
+
+— Slip a bien pu partir par l’autre côté.
+
+Electra lui demanda de décrire Slip. Il expliqua la petite variation et le moment précis du départ, puis attendit qu’elle s’émerveille de tout ce qu’il avait réussi à apprendre. Elle lui demanda ce que faisait Slip quand il restait.
+
+— Il ne reste pas.
+
+— Alors comment tu sais que tu l’as rencontré ?
+
+Il se dit qu’elle n’avait pas compris l’essentiel du nom. Il reprit son explication et, à mi-chemin, entendit ce qu’elle avait dû entendre la première fois : il avait décidé que tout ce qui s’en allait d’une certaine manière était quelqu’un qu’il connaissait déjà.
+
+Il aurait tout de même aimé garder le nom. C’était agréable de trouver ne serait-ce qu’une compagnie qui ait toujours la décence de se comporter comme prévu.
+
+— Je suis presque sûr que Slip existe, dit-il.
+
+— Presque sûr, c’est utile. La prochaine fois, tu me préviens avant son départ ?
+
+Il accepta. La première occasion se présenta presque aussitôt. Ce n’était pas très juste : il avait espéré avoir le temps d’en être beaucoup plus sûr. Il appela Slip avant même la fin du léger changement. Il y eut une pause, une deuxième interruption, puis une troisième d’un genre auquel il ne s’attendait pas du tout.
+
+Electra resta de l’autre côté du tumulte. Il attendit qu’elle lui dise qu’il s’était trompé. À la place, elle lui dit :
+
+— J’ai cru que tu me rappelais.
+
+— Pourquoi ?
+
+— Parce que la première fois que tu as dit ce nom, tu me parlais à moi.
+
+Quara comprit alors qu’elle s’était approchée quand il avait appelé. Elle lui avait assez fait confiance pour aller vers un danger qu’il ne comprenait pas. Il n’avait pas voulu ça. S’il l’avait voulu, au moins aurait-il réfléchi à l’endroit où elle se trouvait.
+
+— Ça va ?
+
+— Maintenant, oui. J’aimerais que tu dises ce que tu veux dire avant que j’aie à décider quoi faire.
+
+Il avait une excellente réponse sur toutes les fois où elle l’avait mal compris. Il la garda pour lui. Ça lui aurait fait du bien de la dire. Ensuite, ils auraient été deux à avoir une excellente raison de ne plus se parler.
+
+— J’ai cru reconnaître la tournure que ça prenait, dit-il. Je ne savais pas ce qui se passerait si tu t’approchais.
+
+— Alors dis ça, la prochaine fois.
+
+La fois suivante, Quara ne dit rien. Il laissa passer le changement familier, puis expliqua à Electra, non sans fierté, avec quel soin il s’était retenu d’affirmer quoi que ce soit.
+
+— Tu aurais pu me dire ce que tu avais vraiment remarqué, dit-elle. C’est ce que j’attendais.
+
+Il y avait donc au moins trois façons de décevoir Electra. Quara regrettait d’en apprendre autant sur le sujet.
+
+Ils réessayèrent ensemble. Cette fois, il décrivit le changement à mesure qu’il se produisait, sans lui dire ce qui l’avait causé. Elle remarqua que le même signal bref précédait parfois un tout autre genre de rencontre. Ils attendirent que la différence devienne nette. Elle le devint une fois, puis une deuxième. Ils commençaient à avoir deux descriptions qui débutaient presque de la même façon et se terminaient tout autrement.
+
+Quara voulut leur donner des noms différents.
+
+— Qu’est-ce qu’il y a de mal à leur donner des noms ? demanda-t-il, avant même qu’elle y trouve à redire.
+
+— Rien. Ne te fie pas encore à ces noms, c’est tout.
+
+Il garda Slip pour désigner le changement qu’il avait réellement remarqué. Electra essaya d’employer ce nom à son tour. Il fut surpris du plaisir qu’il eut à l’entendre le prononcer. Elle n’avait pas adopté sa connaissance imaginaire. Elle avait jugé que son observation valait la peine d’être gardée. C’était mieux.
+
+Il voulait toujours savoir si, lors d’une de ces rencontres, il avait retrouvé un compagnon familier. Il proposa que, la prochaine fois, il lui dise ce qu’il attendait avant que les deux possibilités divergent. Si les premiers indices étaient aussi utiles qu’il le pensait, il devrait tomber juste plus souvent qu’en devinant sans avoir rien remarqué.
+
+— Et si tu n’y arrives pas ? demanda-t-elle.
+
+— Alors tu as peut-être raison au sujet de Slip.
+
+— Je n’ai pas besoin d’avoir raison au sujet de Slip. Tu peux très bien avoir tort tout seul.
+
+L’idée plut à Quara, jusqu’à ce qu’il se rende compte qu’elle jouait dans les deux sens. S’ils n’étaient pas d’accord, l’un comme l’autre pouvait avoir tort. Tout à coup, il était beaucoup moins pressé.
+
+Une autre rencontre commença. Electra était assez près pour l’entendre, assez loin pour décider elle-même de la suite. Cette fois, il lui dit exactement ce à quoi il s’attendait, assez tôt pour laisser à l’univers tout le loisir de le ridiculiser.
