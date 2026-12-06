@@ -101,3 +101,113 @@ Ils revinrent à la rencontre. Quara guetta la poussée, Electra ce qui lui parv
 Quara avait prévu d’appeler ça sa première règle. Il l’appela leur première question.
 
 Quelque chose le bouscula au moment où il parlait. Il attendit la suite du rythme familier. La pause dura un peu plus longtemps que prévu. Electra resta silencieuse. Quara comprit, avec un élan d’excitation qu’il put à peine cacher dans sa voix, que cette fois elle attendait qu’il s’en aperçoive tout seul.
+
+---
+
+# 1.2 — Rien ne reste immobile
+
+— Là, dit Quara.
+
+Electra répondit un temps plus tard.
+
+— Où ça ?
+
+Il parlait de la petite pause. Le temps de trouver comment la décrire, la rencontre s’était déjà fondue dans les suivantes. La cohue habituelle avait repris, sauf que même cette cohue lui paraissait différente. Entre deux interruptions, il avait le temps d’attendre la suivante. Il ne se souvenait pas d’avoir pu le faire auparavant.
+
+Il voulait reprendre leur ancienne expérience. Electra proposa qu’ils se mettent d’abord d’accord sur ce qui leur permettrait de dire qu’ils l’avaient refaite.
+
+— On attend les deux mêmes poussées, dit-il.
+
+— Et si elles ne viennent pas ?
+
+— On attend plus longtemps.
+
+— Alors comment on saura que ça a raté ? On va attendre indéfiniment ?
+
+Quara aurait aimé que, de temps en temps, elle lui laisse profiter d’une idée jusqu’au bout. Il lui proposa un compromis. Ils compteraient des intervalles comparables et, au bout d’un certain nombre, cesseraient de dire que tout cela faisait partie d’une seule expérience. S’il se passait quelque chose après, ils en jugeraient pour ce que c’était. Electra accepta avant qu’il ait pu mettre au point un compromis qui l’arrangeait davantage.
+
+Ils recommencèrent plusieurs fois. Parfois, ils retrouvaient la double secousse. Parfois, l’un sentait une poussée que l’autre manquait. Et parfois, il se passait si peu de choses que Quara se surprenait à préparer son compte par habitude. Une fois, il dit « deux » au moment même où il se rendait compte qu’il n’avait jamais dit « un ».
+
+Electra eut la gentillesse de rire avant qu’il ait eu le temps d’être gêné.
+
+Au bout d’un moment, elle lui demanda s’il trouvait que les rencontres devenaient plus difficiles à repérer.
+
+— Je trouve qu’on apprend à attendre, dit-il.
+
+Elle prit sa réponse au sérieux. Il regretta de l’avoir donnée surtout pour la contredire. Ils refirent la comparaison en gardant cette fois les essais ratés. Leur nombre était stupéfiant, depuis qu’il avait cessé de les prendre pour une permission de repartir de zéro.
+
+Le monde brûlant s’étendait. Tout continuait de s’y agiter furieusement, mais les conditions dans lesquelles les choses se rencontraient changeaient. La chaleur n’avait pas besoin de s’échapper vers un endroit plus froid. Le monde refroidissait en s’étendant. Quara n’avait aucune idée de l’ampleur du changement dans l’univers entier. Il connaissait en revanche cette curieuse vexation : refaire sa part d’une expérience sans retrouver l’ancien résultat.
+
+Il essaya d’y remédier en accordant plus d’importance à l’observation suivante. Il attendit deux brèves perturbations et appela Electra juste entre les deux. Elle répondit de si loin qu’il distingua à peine sa voix du reste. Il fut content qu’elle l’ait entendu, jusqu’au moment où il se rappela l’expérience qu’elle avait proposée.
+
+Ils étaient censés appeler quand ils sentaient quelque chose. Quara avait appelé parce qu’il voulait qu’elle soit assez près pour l’entendre.
+
+— Tu as raté une poussée ? demanda-t-il.
+
+— Non.
+
+— Moi, peut-être.
+
+— Qu’est-ce que tu faisais ?
+
+— Je vérifiais où tu étais.
+
+— Moi aussi, je vérifiais où tu étais.
+
+C’était la première chose rassurante que l’un ou l’autre ait trouvée. Pour cette raison même, il ne s’y fiait pas tout à fait. Il décida qu’elle pouvait le rassurer, qu’elle explique quelque chose ou non.
+
+Il avait cru qu’une fois trouvé un bon moyen de travailler ensemble, ils n’auraient qu’à s’y tenir. Bien sûr, le flot des autres rencontres les avait souvent interrompus. Ces interruptions lui avaient paru être des ennuis qui survenaient à l’intérieur de leur expérience. C’était gênant d’envisager que l’expérience elle-même puisse se dérouler au milieu d’un changement bien plus vaste.
+
+— Et si on retournait en arrière ? demanda-t-il.
+
+— Là où on a commencé ?
+
+— Oui.
+
+Electra garda un instant le silence.
+
+— Tu te souviens d’où c’était ?
+
+Il s’en rappelait mille détails : la première secousse, si rapide, le creux qui avait suivi, l’indignation avec laquelle il avait annoncé que quelqu’un avait commencé trop tôt. Il aurait pu lui raconter cet endroit de façon très convaincante. Il n’aurait pas su lui montrer le chemin.
+
+Ils essayèrent tout de même. Quand les rencontres recommencèrent à se presser, Quara se dit que ça marchait. Il chercha la précipitation exacte dont il se souvenait, cette façon presque indécente qu’avaient les choses de se suivre de si près. Puis la cohue se dissipa. Le prochain appel d’Electra lui parvint distinctement pendant l’accalmie. Il y entendit la distance dont il essayait de se persuader qu’elle n’existait pas.
+
+— Pendant un moment, on aurait dit l’ancien endroit.
+
+— Ça a duré ?
+
+— Non.
+
+Elle ne dit rien sur l’endroit où ils devraient aller maintenant. Il lui en fut reconnaissant. Il s’était mis dans ce pétrin tout seul et voulait avoir son mot à dire sur la façon d’en sortir.
+
+Ils se mirent d’accord autrement. Ils cesseraient de chercher à retrouver une rencontre précise de mémoire et compareraient des périodes entières. Si Quara repérait un moment d’agitation, il le signalerait comme tel, même s’il tombait mal pour son idée. Si Electra ne remarquait pas une poussée, elle pourrait lui dire à quoi elle prêtait attention sans avoir à s’excuser de l’avoir manquée.
+
+— Je m’excuserai quand même si je t’interromps, dit-elle.
+
+— Pourquoi ?
+
+— Parce qu’en général, je le fais exprès.
+
+Il commençait à rire quand arriva le moment d’observer de son côté. Il le manqua complètement. C’était le premier raté qu’il fut content de signaler.
+
+— Une accalmie ! lança Quara.
+
+— De ton côté, peut-être. Electra attendit qu’il puisse de nouveau l’entendre. — Moi, j’ai eu trois poussées. La dernière a failli couvrir ta voix.
+
+Il garda l’accalmie. À côté, il nota les trois poussées d’Electra. Mis ensemble, les deux récits faisaient un peu désordre. Mais à partir de là, chaque fois qu’il remarqua une accalmie, il demanda à Electra où elle s’était trouvée.
+
+Ce petit progrès comptait pour lui. Le fait de pouvoir appeler Electra sans faire passer cet appel pour une observation comptait aussi.
+
+La fois suivante où il entendit sa voix, il était presque sûr d’avoir reconnu une connaissance dans la foule qui les séparait. Il avait déjà un nom en tête. Puis le même genre de poussée vint d’une autre direction. Il comprit qu’il avait choisi ce nom parce que la première chose s’était comportée comme il voulait que cette connaissance se comporte.
+
+— Electra, dit-il, comment tu sais que c’est moi quand j’appelle ?
+
+— La plupart du temps, tu commences par « Electra ».
+
+— Et quand je ne le fais pas ?
+
+— Alors, parfois, j’attends que tu te plaignes.
+
+Quara se demanda combien de choses on pouvait reconnaître à leurs habitudes, et combien d’habitudes se ressemblaient quand on n’en surprenait qu’un petit bout. Cette fois, il voulait apprendre à reconnaître quelque chose sans avoir besoin que ça reste en place pour lui faire plaisir.
+
+Une rencontre commença dans la foule. Il la laissa passer sans lui donner de nom. La suivante lui parut familière juste assez longtemps pour retenir son attention. Elle lui échappa avant qu’il ait pu lui demander de rester.
