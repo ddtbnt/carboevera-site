@@ -207,3 +207,85 @@ Lần tiếp theo nghe tiếng cô, cậu gần như chắc mình đã nhận ra
 Quara nghĩ xem có bao nhiêu thứ có thể nhận ra qua thói quen, và bao nhiêu thói quen trông giống nhau nếu chỉ bắt gặp một đoạn ngắn. Lần này, cậu muốn tìm cách nhận ra một thứ mà chẳng cần nó đứng yên cho mình xem.
 
 Một cuộc va chạm bắt đầu giữa đám đông. Cậu để nó trôi qua mà không đặt tên. Lần kế tiếp có gì đó quen thuộc, vừa đủ lâu để cậu chú ý. Nó đã lẩn đi trước khi cậu kịp bảo nó ở lại.
+
+---
+
+# 1.3 — Slip
+
+Nó cứ lẩn đi như thế. Sau vài lần, Quara bắt đầu gọi nó là Slip. Lúc đầu cậu không kể cho Electra. Thế nào cô cũng hỏi có chắc lần nào cậu cũng gặp đúng một người không. Mà quen ai đó thì dễ hơn nhiều khi người duy nhất cần thuyết phục là chính mình.
+
+Điều khiến cậu nhận ra Slip là một thay đổi nhỏ giữa lúc náo động, ngay trước khi cuộc va chạm kết thúc. Trong đám đông, hầu như chẳng ai để ý một thay đổi như thế. Quara nhận ra nó như khi đang chơi mà biết có người sắp buông tay. Cậu bắt đầu chừa ra một chút khoảng trống, và đôi khi nhờ thế mà không bị bất ngờ.
+
+Một lần như vậy, Electra có mặt.
+
+“Slip,” Quara nói, vui vì có người để giới thiệu.
+
+“Ồ,” cô đáp. “Cậu gọi tớ à?”
+
+Cậu bật cười. “Không. Cậu vừa đến thì Slip đi mất.”
+
+“Tớ đến từ hướng ngược lại mà.”
+
+“Thì Slip có thể đi về hướng ngược lại.”
+
+Electra bảo cậu tả Slip xem. Cậu kể về thay đổi nhỏ ấy, về lúc Slip bỏ đi, rồi đợi cô thán phục vì cậu đã tìm hiểu được chừng ấy. Cô hỏi khi ở lại thì Slip làm gì.
+
+“Nó có ở lại bao giờ đâu.”
+
+“Thế sao cậu biết mình đã gặp nó?”
+
+Cậu nghĩ cô bỏ qua điểm quan trọng nhất của cái tên. Cậu bắt đầu giải thích lại. Nói được nửa chừng, cậu nghe ra điều hẳn cô đã nghe ngay lần đầu: hễ thứ gì bỏ đi theo một kiểu nhất định, cậu liền cho rằng đó là một người mình quen.
+
+Dù vậy, cậu vẫn muốn giữ cái tên. Tìm được dù chỉ một người bạn luôn chịu khó cư xử đúng như lời giới thiệu cũng vui chứ.
+
+“Tớ khá chắc là có Slip,” cậu nói.
+
+“Khá chắc cũng có ích. Lần sau cậu báo tớ trước khi nó đi được không?”
+
+Cậu đồng ý. Cơ hội đầu tiên đến gần như ngay lập tức. Thật chẳng công bằng: cậu còn mong có thêm thời gian để chắc chắn hơn nhiều. Cậu gọi tên Slip khi biến chuyển nhỏ ấy chưa kịp qua hẳn. Một khoảng lặng, một lần gián đoạn nữa, rồi đến lần thứ ba, khác hẳn mọi điều cậu hình dung.
+
+Electra vẫn ở bên kia đám náo động. Cậu đợi cô bảo mình sai, nhưng cô lại nói: “Tớ tưởng cậu gọi tớ quay lại.”
+
+“Sao thế?”
+
+“Vì lần đầu cậu nói cái tên ấy, cậu đang nói với tớ.”
+
+Bấy giờ Quara mới hiểu cô đã tiến lại gần khi nghe cậu gọi. Cô tin cậu đến mức tiến về phía một mối nguy mà chính cậu còn chưa hiểu. Cậu đâu có định làm vậy. Giá mà có chủ ý, ít nhất cũng có nghĩa là cậu đã nghĩ xem cô đang ở đâu.
+
+“Cậu ổn chứ?”
+
+“Giờ thì ổn. Tớ chỉ mong cậu nói rõ ý mình trước khi tớ phải quyết định làm gì.”
+
+Cậu đã nghĩ ra một câu đáp rất hay về những lần cô hiểu lầm mình. Cậu giữ nó lại. Nói ra chắc sẽ hả dạ. Rồi cả hai đứa sẽ có lý do hết sức chính đáng để thôi nói chuyện với nhau.
+
+“Tớ tưởng mình nhận ra chuyện đang diễn ra theo kiểu nào,” cậu nói. “Tớ không biết cậu lại gần thì sẽ có chuyện gì.”
+
+“Lần sau cứ nói thế.”
+
+Lần sau, Quara chẳng nói gì. Cậu để biến chuyển quen thuộc trôi qua rồi khá tự hào kể cho Electra nghe mình đã kiềm chế giỏi ra sao, nhất quyết không khẳng định điều gì.
+
+“Cậu có thể gọi cho tớ biết cậu thật sự nhận ra gì,” cô nói. “Tớ đang đợi nghe điều đó.”
+
+Hóa ra có ít nhất ba cách làm Electra thất vọng. Quara lấy làm tiếc vì mình đang tìm hiểu chuyện này kỹ đến thế.
+
+Họ lại thử cùng nhau. Lần này, cậu tả biến chuyển ngay khi nó xảy ra, không nói cái gì đã gây ra nó. Cô nhận ra cùng một tín hiệu ngắn đôi khi báo trước một kiểu va chạm hoàn toàn khác. Họ đợi đến khi sự khác biệt lộ rõ. Nó hiện ra một lần. Rồi lại một lần nữa. Họ bắt đầu có được hai lời mô tả, mở đầu gần như giống hệt nhau mà kết thúc thì khác hẳn.
+
+Quara muốn đặt hai cái tên khác nhau.
+
+“Đặt tên cho chúng thì có gì sai?” cậu hỏi, khi cô còn chưa phản đối.
+
+“Chẳng có gì. Chỉ là khoan tin vào mấy cái tên ấy.”
+
+Cậu giữ Slip làm tên cho biến chuyển mình thực sự đã nhận ra. Electra thử gọi như thế, và cậu ngạc nhiên vì mình thích nghe cô nói cái tên ấy đến vậy. Cô chưa nhận người quen do cậu tưởng tượng ra. Cô thấy điều cậu quan sát đáng được giữ lại. Thế còn hay hơn.
+
+Cậu vẫn muốn biết một trong những lần va chạm ấy có phải là gặp lại người quen không. Cậu đề nghị lần sau sẽ nói trước với cô điều mình nghĩ sẽ xảy ra, trước khi hai khả năng rẽ theo hai hướng. Nếu những dấu hiệu ban đầu có ích như cậu nghĩ, cậu sẽ đoán trúng thường xuyên hơn một người đoán mò chẳng để ý gì.
+
+“Nếu không thì sao?” cô hỏi.
+
+“Thì có thể cậu đúng về Slip.”
+
+“Tớ đâu cần đúng về Slip,” cô đáp. “Cậu sai là được rồi.”
+
+Quara thích ý đó cho đến khi nhận ra nó đúng với cả hai. Nếu không đồng ý với nhau thì đứa nào cũng có thể sai. Đột nhiên cậu hết thấy vội.
+
+Một lần va chạm nữa bắt đầu. Electra đủ gần để nghe cậu và đủ xa để tự chọn mình sẽ làm gì tiếp. Lần này cậu nói rõ mình chờ đợi điều gì, sớm đến mức vũ trụ có thừa thời gian làm cậu bẽ mặt.
