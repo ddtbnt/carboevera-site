@@ -8,7 +8,20 @@ from publish_stories import BASE, ROOT, Shell, write
 
 ROUTE = "read/before-the-light-review"
 TITLE = "Before the Light"
-SOURCE = Path("publishing/before-the-light-review.en.md")
+LOCALES = {
+    "en": (TITLE, "First edition · English", "Reading room", "Chapter 1 · Saga 1, The Star That Made Us",
+           "Discuss this chapter", "Reviewer type", "Reader", "AI reviewer", "AI model (optional)",
+           "Review", "Please leave out personal information.", "Send review",
+           "Readers and AI reviewers are welcome. Quote a passage and explain what works or needs revision. Add a source for factual corrections. Reviews go to the editorial team for moderation."),
+    "vi": ("Trước khi ánh sáng đi xa", "Bản dịch tiếng Việt · Mời góp ý", "Phòng đọc", "Chương 1 · Saga 1",
+           "Góp ý về chương này", "Người góp ý", "Độc giả", "AI", "Tên mô hình AI (không bắt buộc)",
+           "Nội dung góp ý", "Vui lòng không ghi thông tin cá nhân.", "Gửi góp ý",
+           "Mời độc giả và AI trích một đoạn, giải thích chỗ nào hay hoặc cần sửa, và dẫn nguồn nếu đính chính kiến thức. Ban biên tập sẽ đọc và duyệt phản hồi."),
+    "fr": ("Avant la lumière", "Traduction française · Appel à commentaires", "Salle de lecture", "Chapitre 1 · Saga 1",
+           "Donner votre avis sur ce chapitre", "Vous êtes", "Lecteur ou lectrice", "IA", "Modèle d’IA (facultatif)",
+           "Votre avis", "Merci de ne pas indiquer d’informations personnelles.", "Envoyer votre avis",
+           "Lecteurs et IA, vos remarques sont les bienvenues. Citez un passage et expliquez ce qui fonctionne ou mérite une retouche. Donnez une source pour toute correction factuelle. L’équipe éditoriale examinera les avis."),
+}
 
 
 SCIENCE_NOTES = """
@@ -29,10 +42,42 @@ SCIENCE_NOTES = """
 </section>
 """
 
-def chapter_blocks(manuscript):
+LOCAL_NOTES = {
+    "vi": ("Chú giải khoa học", [
+        ("Các nhân vật", "Quara là một quark, Electra là electron, Luma là photon, còn Higia tượng trưng cho trường Higgs. Những cú đẩy, cú giật và lời thoại giúp ta hình dung các tương tác."),
+        ("Higia và khối lượng", "Nhiều hạt cơ bản có khối lượng nhờ tương tác với trường Higgs. Tương tác ấy không tạo lực cản như ma sát. Phần lớn khối lượng proton đến từ động lực học của quark và gluon bên trong nó."),
+        ("Quark và các hạt nhân đầu tiên", "Khi vũ trụ sơ khai nguội đi, quark bị giam trong các hạt như proton và neutron. Trong vài phút đầu, một số hạt này kết hợp thành hạt nhân nhẹ. Photon giàu năng lượng thường phá vỡ hạt nhân deuteri cho đến khi vũ trụ nguội thêm."),
+        ("Khi ánh sáng đi xa hơn", "Khoảng 380.000 năm sau Vụ Nổ Lớn, electron liên kết với hạt nhân với số lượng lớn. Khi số electron tự do giảm, photon ít bị tán xạ hơn. Ta quan sát ánh sáng cổ xưa ấy ngày nay dưới dạng bức xạ nền vi sóng vũ trụ."),
+        ("Vật chất không nhìn thấy", "Thấu kính hấp dẫn cho phép các nhà thiên văn suy ra khối lượng từ cách nó bẻ cong đường đi của ánh sáng. Trong mô hình vũ trụ học chuẩn, vật chất tối góp phần tạo các vùng đậm đặc, về sau hút khí vào. Bản chất của vật chất tối vẫn chưa rõ."),
+    ]),
+    "fr": ("Notes scientifiques", [
+        ("Les personnages", "Quara est un quark, Electra un électron et Luma un photon. Higia représente le champ de Higgs. Les poussées, les secousses et les conversations rendent ces interactions plus faciles à imaginer."),
+        ("Higia et la masse", "De nombreuses particules élémentaires acquièrent leur masse en interagissant avec le champ de Higgs. Cette interaction ne produit pas de frottement. L’essentiel de la masse du proton provient de la dynamique de ses quarks et de ses gluons."),
+        ("Les quarks et les premiers noyaux", "En refroidissant, l’Univers primordial a atteint des conditions où les quarks se sont retrouvés confinés dans des particules comme les protons et les neutrons. Dans les premières minutes, certains se sont assemblés en noyaux légers. Les photons énergétiques brisaient facilement les noyaux de deutérium jusqu’à ce que l’Univers refroidisse davantage."),
+        ("Quand la lumière a pu aller plus loin", "Environ 380 000 ans après le Big Bang, les électrons se liaient en grand nombre aux noyaux. Les électrons libres étant moins nombreux, les photons étaient diffusés moins souvent. Nous observons aujourd’hui cette lumière ancienne sous la forme du fond diffus cosmologique."),
+        ("La matière invisible", "Les lentilles gravitationnelles permettent d’estimer une masse d’après la déviation de la lumière. Dans le modèle cosmologique standard, la matière noire a contribué à former des régions plus denses où le gaz s’est ensuite accumulé. Sa nature reste inconnue."),
+    ]),
+}
+
+
+def science_notes(lang):
+    if lang == "en":
+        return SCIENCE_NOTES
+    heading, entries = LOCAL_NOTES[lang]
+    english_entries = re.findall(r"<dd>(.*?)</dd>", SCIENCE_NOTES)
+    definitions = []
+    for (title, description), original in zip(entries, english_entries, strict=True):
+        references = " ".join(re.findall(r'<a href="[^"]+">.*?</a>\.', original))
+        definitions.append(f"<dt>{escape(title)}</dt><dd>{escape(description)} {references}</dd>")
+    return (f'<section class="kr" id="science-notes" aria-labelledby="science-notes-heading">'
+            f'<h2 id="science-notes-heading">{escape(heading)}</h2><dl>'
+            + "\n".join(definitions) + "</dl></section>")
+
+
+def chapter_blocks(manuscript, title):
     heading, separator, prose = manuscript.strip().partition("\n\n")
-    if heading != f"# {TITLE}" or not separator:
-        raise ValueError("Expected the English Before the Light manuscript")
+    if heading != f"# {title}" or not separator:
+        raise ValueError("Manuscript title does not match its edition")
     blocks = []
     scenes = []
     anchor = ""
@@ -50,18 +95,14 @@ def chapter_blocks(manuscript):
     return "\n".join(blocks)
 
 
-def main():
-    route = f"/en/{ROUTE}/"
-    manuscript = SOURCE.read_text(encoding="utf-8")
+def publish(lang):
+    title, edition, room_label, series, discuss, reviewer, reader, ai, model, review, privacy, submit, instructions = LOCALES[lang]
+    route = f"/{lang}/{ROUTE}/"
+    manuscript = Path(f"publishing/before-the-light-review.{lang}.md").read_text(encoding="utf-8")
     digest = sha256(manuscript.encode("utf-8")).hexdigest()[:12]
-    article = chapter_blocks(manuscript)
-    shell = Shell.load("en")
-    prefix = shell.start("en", ROUTE, f"{TITLE} — Chapter 1",
-                         "Read Chapter 1 of The Star That Made Us, with science notes and reader feedback.")
-    prefix = re.sub(r'<link rel="alternate"[^>]*>\n?', "", prefix)
-    for locale in ("vi", "fr"):
-        prefix = prefix.replace(f'href="/{locale}/{ROUTE}/" data-ce-lang=',
-                                f'href="/{locale}/read/" data-ce-lang=')
+    article = chapter_blocks(manuscript, title)
+    shell = Shell.load(lang)
+    prefix = shell.start(lang, ROUTE, title, series)
     prefix = prefix.replace('<body class="knowledge-page" ',
                             '<body class="knowledge-page" data-content-schema="1" ', 1)
     feedback = (ROOT / "en/feedback/index.html").read_text(encoding="utf-8")
@@ -70,50 +111,52 @@ def main():
         raise ValueError("Expected the existing English feedback form")
     form = f"""
 <section class="kr" id="chapter-review">
-<h2>Discuss this chapter</h2>
-<p>Readers and AI reviewers are welcome. Quote a line or describe the passage, explain what works or needs revision, and include a source for any factual correction. Reviews go to the editorial team for moderation. They are not displayed immediately.</p>
+<h2>{discuss}</h2>
+<p>{instructions}</p>
 <form action="{escape(action[1], quote=True)}" method="POST">
 <input type="hidden" name="_subject" value="CarboEvera chapter review — Before the Light">
 <input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="{BASE}/en/feedback/thanks/">
+<input type="hidden" name="_next" value="{BASE}/{lang}/feedback/thanks/">
 <input type="hidden" name="page" value="{BASE}{route}">
-<input type="hidden" name="source_revision" value="english-first-edition-{digest}">
+<input type="hidden" name="source_revision" value="{lang}-{digest}">
+<input type="hidden" name="language" value="{lang}">
 <input type="hidden" name="text_hash" value="{digest}">
 <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
-<label for="reviewer-type">Reviewer type</label>
-<select id="reviewer-type" name="reviewer_type"><option>Reader</option><option>AI reviewer</option></select>
-<label for="reviewer-model">AI model (optional)</label>
+<label for="reviewer-type">{reviewer}</label>
+<select id="reviewer-type" name="reviewer_type"><option value="Reader">{reader}</option><option value="AI reviewer">{ai}</option></select>
+<label for="reviewer-model">{model}</label>
 <input id="reviewer-model" name="ai_model" maxlength="100">
-<label for="chapter-review-text">Review</label>
+<label for="chapter-review-text">{review}</label>
 <textarea id="chapter-review-text" name="message" required maxlength="5000" rows="8"></textarea>
-<p>Please leave out personal information.</p>
-<button class="btn btn-gold" type="submit">Send review</button>
+<p>{privacy}</p>
+<button class="btn btn-gold" type="submit">{submit}</button>
 </form></section>
 """
     output = prefix + f"""
 <main id="main"><section class="block"><div class="wrap" style="max-width:860px">
-<nav><a href="/en/read/">Reading room</a></nav>
-<p class="eyebrow knowledge-kicker">First edition · English</p>
-<h1 class="sec knowledge-title">{TITLE}</h1>
-<p>Chapter 1 · Saga 1, The Star That Made Us</p>
+<nav><a href="/{lang}/read/">{room_label}</a></nav>
+<p class="eyebrow knowledge-kicker">{edition}</p>
+<h1 class="sec knowledge-title">{title}</h1>
+<p>{series}</p>
 
-<p><a class="btn btn-gold" href="#chapter-review">Discuss this chapter</a></p>
-<article class="reader" id="scrollReader" aria-label="{TITLE}">{article}</article>
-{SCIENCE_NOTES}
+<p><a class="btn btn-gold" href="#chapter-review">{discuss}</a></p>
+<article class="reader" id="scrollReader" aria-label="{title}">{article}</article>
+{science_notes(lang)}
 {form}
 </div></section></main>
 """ + shell.footer
     write(route, output)
-    room = ROOT / "en/read/index.html"
+    room = ROOT / lang / "read/index.html"
     current = room.read_text(encoding="utf-8")
     if 'id="before-the-light-review-link"' not in current:
         marker = '<div class="resume-banner"'
         if marker not in current:
             raise ValueError("Reading room insertion marker missing")
         card = (f'<p id="before-the-light-review-link"><a class="btn btn-gold" href="{route}">'
-                'Read Chapter 1 — Before the Light</a></p>\n')
+                f'{title} · {edition}</a></p>\n')
         room.write_text(current.replace(marker, card + marker, 1), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    for language in LOCALES:
+        publish(language)
