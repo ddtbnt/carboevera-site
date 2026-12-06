@@ -297,3 +297,341 @@ Il voulait toujours savoir si, lors d’une de ces rencontres, il avait retrouv�
 L’idée plut à Quara, jusqu’à ce qu’il se rende compte qu’elle jouait dans les deux sens. S’ils n’étaient pas d’accord, l’un comme l’autre pouvait avoir tort. Tout à coup, il était beaucoup moins pressé.
 
 Une autre rencontre commença. Electra était assez près pour l’entendre, assez loin pour décider elle-même de la suite. Cette fois, il lui dit exactement ce à quoi il s’attendait, assez tôt pour laisser à l’univers tout le loisir de le ridiculiser.
+
+---
+
+# 1.4 — Les règles invisibles
+
+L’univers obligé.
+
+Quara annonça le petit retard, prédit la deuxième poussée et sentit qu’elle arriverait exactement là où il l’avait annoncé. Il était à mi-chemin d’un cri de joie lorsqu’une troisième poussée suivit. C’était beaucoup plus fort que le second. Le temps qu’elle passe, Electra avait entendu chaque mot de sa prédiction. Heureusement, elle n’avait pas entendu comment il s’appelait par la suite.
+
+« Avez-vous considéré cela comme étant exact ? » elle a demandé.
+
+"J’avais raison à propos de la deuxième poussée."
+
+"Tu as dit que ça s’arrêterait là."
+
+Il aurait aimé diviser la rencontre en une partie réussie et une perturbation sans rapport. Il savait qu’il pouvait le faire tranquillement, même si elle ne le laissait pas le faire à voix haute. Chaque fois qu’il se souvenait de la rencontre après cela, il pouvait commencer ce souvenir plus tard ou y mettre fin plus tôt. Bientôt, il aurait une succession ininterrompue d’excellentes prédictions.
+
+Ce qu’il n’aurait pas eu, c’était de savoir quand la prévenir.
+
+"Je considère cela comme un échec", a-t-il déclaré, "mais je veux conserver la partie qui a fonctionné".
+
+Ils ont revu les rencontres dans l’ordre dans lequel ils s’en souvenaient. Electra avait plus de premiers, Quara plus de derniers. Au début, il a pris cela comme un avantage. C’est certainement lors des rencontres ultérieures que ses prédictions se sont améliorées. "Si je vous parlais seulement des premiers qui me conviennent", dit Electra, "me croiriez-vous ?" Il a dit qu’il l’aurait remarqué.
+
+"Tu n’as pas remarqué que tu avais oublié la troisième poussée jusqu’à ce que je te le demande."
+
+"J’espérais que tu l’avais laissé de côté aussi."
+
+Lorsqu’ils se mirent d’accord sur ce qu’ils allaient garder, le résultat parut pire que ce qu’ils avaient imaginé. La prédiction s’est avérée valable pour certaines rencontres et a échoué pour d’autres, souvent d’une manière qui semblait liée à l’encombrement des environs. Pourtant, cet environnement était difficile à juger depuis l’intérieur d’une rencontre. Quara avait un souhait rapide et idiot que l’univers crée un endroit séparé où ils pourraient le voir sans y être. Il a fait part de son souhait à Electra. Elle a dit qu’elle aimerait un endroit séparé où elle pourrait le voir sans être interrompue par lui, et ils ont tous deux passé un moment à apprécier cette pensée.
+
+Ils ne pouvaient pas sortir du monde sur lequel ils enquêtaient. Ils pourraient prêter attention à différents points de celui-ci. Electra a proposé de surveiller les interférences venant de plus loin et de dire ce qu’elle avait remarqué seulement après que Quara ait donné son récit. Cela leur coûterait le plaisir d’accepter immédiatement. Cela signifierait également que si l’un d’eux avait tort, il pourrait peut-être dire lequel et pourquoi.
+
+La première fois qu’ils ont essayé, Quara a annoncé qu’il s’attendait à deux poussées et qu’il en avait ressenti quatre. Il n’a pas qualifié les troisième et quatrième de non pertinents. Electra avait observé les signes de deux rencontres qui se chevauchaient. C’est la première erreur qui leur a donné une idée qu’ils pourraient utiliser la prochaine fois.
+
+Lors d’un autre essai, il semblait y avoir peu d’interférences. Quara en a appelé deux, et il y en avait deux. Sur un troisième, Electra capta une perturbation derrière celle qu’il surveillait. Quara pensait savoir où cela allait. Il a crié qu’il était moins sûr du décompte, puis deux poussées nettes ont quand même eu lieu.
+
+Il ressentit une petite colère ridicule à l’idée d’avoir raison, d’une manière qui ruinait son explication.
+
+"Voulez-vous que je laisse celui-là de côté ?" » demanda Electra.
+
+"Voudriez-vous ?"
+
+«Non», dit-elle. "Je voulais seulement t’entendre dire non d’abord."
+
+Il l’a fait. C’était mieux la deuxième fois, quand il le dit sans rire.
+
+Ils pouvaient prédire la pause dans certaines rencontres. Dans d’autres, la même règle a échoué. Electra avait plusieurs idées sur les raisons pour lesquelles les perturbations supplémentaires n’avaient pas gâché le duo propre. Quara pouvait penser à une raison pour laquelle elle pourrait se tromper sur chacun d’entre eux. Pour une fois, ils étaient tous les deux heureux des problèmes que l’autre pouvait causer.
+
+« Qu’est-ce qui fait que la règle tient ? » » demanda Quara quand il eut fini de discuter.
+
+« Qu’est-ce qui fait que telle règle est valable ? »
+
+« Quoi qu’il en soit, la même chose se produit deux fois », a-t-il déclaré. "Assez pour que nous puissions comparer ce que nous avons vu."
+
+"Et tu as trouvé ça aussi ? La chose qui permet que ça arrive ?"
+
+Il avait trouvé deux poussées là où il en attendait deux. Il avait également trouvé deux poussées là où il s’attendait à mieux. Quelle que soit la règle, il pouvait très bien s’en sortir sans lui demander ce qu’il voulait.
+
+L’Inconnu répondit à la question suivante avec un silence suffisamment grand pour qu’il puisse y répondre lui-même. Il avait demandé jusqu’où pouvait aller la nouvelle description. Il supposait qu’il le découvrirait en allant plus loin que ce qui était confortable.
+
+Electra était curieuse de savoir quelque chose qu’il avait dit lors d’une de ses mauvaises prédictions. Il avait expliqué qu’une poussée plus forte avait dû heurter quelque chose de plus lourd. Elle lui a demandé ce qu’il entendait par plus lourd.
+
+« Plus lent à bouger », dit-il.
+
+"Et comment sais-tu que la première poussée a été la même les deux fois ?"
+
+Il avait une bonne réponse prête. Il contenait évidemment le mot, un mot dont il avait appris à se méfier depuis qu’il l’avait rencontrée.
+
+"Donnez-moi un peu de temps", dit-il.
+
+Elle l’a fait. L’univers, avec une magnifique indifférence, continuait à lui présenter d’autres exemples avant qu’il en ait fini avec le premier.
+
+---
+
+# 1.5 — Le poids du vide
+
+"Lourd", dit enfin Quara. "C’est le mot que j’ai utilisé."
+
+"Vous l’avez utilisé à propos de moi", a déclaré Electra. "Deux fois."
+
+«Je ne voulais pas dire que vous aviez une masse particulière», dit-il.
+
+"Qu’est-ce que tu voulais dire ?"
+
+« Que si vous aviez été un peu plus rapide, nous aurions pu éviter une dispute parfaitement inutile. »
+
+Il existait, soulignait Electra, un moyen simple d’éviter de nombreuses disputes. Quara n’a pas demandé. Il soupçonnait que cela impliquait qu’il apprenne à faire de la place.
+
+Ils sont revenus sur les deux rencontres. Une seule poussée avait à peine modifié le mouvement que Quara observait. L’autre l’avait changé si vite qu’il avait du mal à suivre.
+
+« Et si le plus lourd était touché plus fort ? » » demanda Electra.
+
+Il essaya de l’imaginer et vit, à son grand mécontentement, qu’il aurait pu se déplacer plus vite que le plus léger.
+
+Ils pourraient comparer les changements en mouvement. Ils pouvaient parfois en dire suffisamment sur une rencontre pour se demander ce qui était responsable du changement. Chaque fois qu’ils essayaient de sauter la deuxième étape, Quara se rendait compte qu’ils parlaient de ce qui s’était passé comme s’il s’agissait d’une mesure de ce qu’était quelque chose.
+
+Higia les avait écoutés travailler sur plusieurs versions de ce problème. Ce que Quara remarqua en premier, c’est à quel point elle faisait peu d’histoires à propos de sa présence. Il était habitué à une compagnie qui ne pouvait être reconnue que par une agitation ; elle était la première présence qu’il ne pouvait pas trouver en la heurtant.
+
+« Est-ce qu’être difficile à déplacer signifie que vous continuez à gêner ? » lui a-t-il demandé.
+
+"Ça dépend de qui doit faire bouger la chose", a-t-elle déclaré.
+
+Il lui parla des perturbations et de son idée antérieure selon laquelle une chose lourde devait simplement être une chose continuellement retenue. Compte tenu de tous les obstacles qu’il avait rencontrés, cela semblait une possibilité tout à fait raisonnable.
+
+« Voudriez-vous vous attendre à ce qu’un objet en mouvement constant ralentisse à nouveau simplement parce qu’il a une masse ? » elle a demandé.
+
+Il attendit le reste de la question. Il n’y en avait pas.
+
+«Non», dit-il enfin. "Il faudrait que quelque chose change son mouvement."
+
+« Alors, que faudrait-il observer pour faire la différence ? »
+
+Il y réfléchit plus longtemps qu’il ne le voulait. Chaque mouvement qu’il avait réussi à suivre était rempli de rencontres. Il avait pris les interruptions pour acquises, comme si elles ne pouvaient jamais être taquinées en dehors de ce qu’il recherchait. Son image avait créé une petite machine ordonnée de l’univers et avait ensuite donné à la machine une nuisance pour chaque partie qu’elle ne pouvait pas expliquer.
+
+"Les conditions qui l’entourent", a-t-il déclaré. "Et ce qu’il fait quand il rencontre quelque chose."
+
+Electra s’était suffisamment approchée pour entendre la fin de cette histoire. "Tu vois ?" dit-elle. "Il y a un avantage à être lent parfois."
+
+Quara décida que la remarque valait la peine d’être acceptée s’il pouvait l’accepter sans jamais admettre qu’elle l’avait fait.
+
+Higia lui avait fait passer un meilleur test. Donnez la même impulsion à deux choses et voyez à quel point le mouvement de chacun change.
+
+« Et si nous découvrions à quoi ressemble chaque petite chose prise isolément ? » dit-il. « Pourrions-nous tout comprendre sur ce qui se passera lorsqu’ils se réuniront ? »
+
+"Nous pourrions essayer", a déclaré Higia.
+
+Il aimait sa réponse. Cela lui donnait la permission de se tromper avant de lui donner une raison.
+
+Pour l’instant, il pouvait mieux s’occuper de ce qu’il appelait « rien ». Rien n’avait signifié les écarts entre ses rencontres, principalement celles au cours desquelles personne ne disait quelque chose qu’il considérait digne d’être rappelé. Il y avait maintenant deux types d’écart. Il y avait des intervalles pendant lesquels il ne pouvait trouver aucune preuve de changement, et il y avait des intervalles pendant lesquels il ne savait pas où chercher. Autrefois, ils se ressemblaient exactement. Electra, lorsqu’il lui expliqua la distinction, lui demanda à quel genre de fossé il pensait qu’elle appartenait avant de l’entendre parler.
+
+«Je ne sais pas», dit-il.
+
+"C’est presque grâce à vous."
+
+Il allait proposer une réponse plus flatteuse. Il décida que le petit crédit qu’elle lui avait accordé ferait l’affaire.
+
+Une bagarre éclata pendant qu’ils attendaient. Quara en a suivi la première partie. La tentation familière était de décider de quel genre de rencontre il s’agissait avant qu’elle ne soit terminée. Cette fois, quelque chose dans les conditions changeantes a permis à la rencontre de se poursuivre suffisamment longtemps pour qu’il puisse observer un résultat qu’il avait auparavant traité comme trop improbable pour prendre la peine de le décrire.
+
+Deux choses qui étaient faciles à distinguer séparément devaient maintenant être comprises ensemble.
+
+Electra était déjà attentive. Quara faillit l’appeler, puis vit qu’elle suivait les conséquences depuis une place qu’il ne pouvait pas occuper en même temps. Il lui a dit ce qu’il pouvait voir d’où il se trouvait. Lorsqu’elle répondit, il commença à soupçonner qu’il y aurait beaucoup de plaisir, mais aussi beaucoup de problèmes, à découvrir ce qui pourrait rester ensemble.
+
+---
+
+# 1.6 — Les premières alliances
+
+Cela a tenu. Quara essaya de retrouver la partie qui avait décidé de rester.
+
+"Lequel d’entre vous a commencé ça ?" il a demandé.
+
+L’arrangement ne lui donna aucune réponse. C’était décevant, mais pas plus décevant que certaines des réponses qu’il avait reçues de lui-même auparavant.
+
+Il connaissait les différents types de rencontres qu’il avait eues. Il s’attendait à ce que quelque chose construit à partir de ces rencontres soit facilement compréhensible, de la même manière qu’une voix familière peut encore être reconnue en compagnie d’un inconnu. Mais la nouveauté a tenu malgré une perturbation qui aurait brisé la plupart de ce dont il se souvenait. Sa réponse à une seconde perturbation était encore différente. Il commença à penser qu’il l’avait complètement mal identifié.
+
+Electra s’approcha suffisamment pour partager son attention. Elle faisait attention au mot fermer maintenant. Cela avait acquis un certain nombre de significations depuis qu’il l’avait un jour appelée vers une agitation qu’il ne pouvait pas voir. Il lui a dit ce qu’il pensait avoir reconnu et où sa reconnaissance avait échoué. Elle suivit les effets plus loin tandis qu’il surveillait les changements au centre.
+
+"Voulez-vous qu’il se démonte juste pour que vous puissiez être sûr de ce qu’il y a dedans ?" elle a demandé.
+
+L’idée lui était venue. Cela ne semblait pas aussi attirant d’où elle se trouvait.
+
+« J’aimerais le comprendre tant qu’il existe encore », a-t-il déclaré.
+
+Le mélange chaud que Quara connaissait avait disparu. Il faisait désormais partie de quelque chose, avec d’autres. Il pouvait encore les sentir bouger, mais il ne pouvait pas se glisser entre eux.
+
+Il a fallu un certain temps, alors que Quara mesurait désormais les choses, avant que quelque chose de plus grand ne tienne. Quara a vu un proton et un neutron se réunir, seulement pour qu’un éclair les sépare. Lorsqu’une paire a finalement tenu, il a commencé à appeler Electra. Puis il se rappela combien de fois il avait dit que quelque chose était réglé juste avant qu’il ne se brise.
+
+Il a attendu. Lorsqu’Electra s’approcha d’elle-même, il demanda aussi nonchalamment que possible : « Est-ce un atome ?
+
+« Me demandez-vous de chercher un électron ? »
+
+"Je pensais que tu saurais s’il y en avait un."
+
+"J’en connais un qui est ici."
+
+Elle l’a laissé régler la différence.
+
+Il voulait qu’elle revienne immédiatement. Il aurait été possible de l’appeler en lui disant qu’il avait remarqué quelque chose qu’il ne pouvait pas expliquer. C’était une description très généreuse de presque tout ce qu’il avait jamais remarqué. Il décida d’attendre d’avoir quelque chose qu’elle voudrait vraiment savoir.
+
+Comparés aux troubles antérieurs, les nouveaux arrangements ont duré suffisamment longtemps pour qu’il puisse poser un nouveau type de questions. Il pouvait se demander ce qui arrivait à quelque chose dans son ensemble alors que certaines parties restaient difficiles à suivre. Il pourrait également se demander s’il y avait une raison de s’attendre à ce que les arrangements dont disposait Electra ressemblent à ceux dont il disposait. Il ne pouvait pas commencer à répondre à cette question à sa place.
+
+Lorsqu’elle revint à portée de vue, il lui parla du noyau qu’il avait vu tenir et de ceux qui ne l’avaient pas été.
+
+«Je pensais que tu avais découvert où j’allais», dit-elle.
+
+"J’ai pensé que je ferais mieux de te laisser découvrir ça."
+
+Elle accepta son récit, puis lui dit qu’elle avait vu deux rencontres qu’il avait manquées pendant qu’il était occupé à féliciter celle qui avait duré. Il lui a demandé de lui parler d’abord de la solution la moins réussie. Elle l’a fait. Avant son départ, il lui a demandé si elle voulait de la compagnie pour la suite de son enquête.
+
+"D’ici", dit-elle, "je pense que je préférerais pouvoir entendre ce que vous voyez de là."
+
+C’était une réponse si ordinaire qu’il faillit ne pas comprendre ce qu’elle lui proposait. Il est resté. Pour la première fois depuis leur rencontre, il l’entendit compter à distance et n’avait aucune envie de la corriger tant qu’il ne savait pas ce qu’elle comptait.
+
+---
+
+# 1.7 — Le voyage d’Electra
+
+Elle comptait les fois où elle s’était enfuie. Electra appréciait une arrivée qui la laissait libre de repartir. Elle n’avait pas réalisé à quel point cela lui plaisait jusqu’à ce que Quara commence à se demander ce qui pourrait arriver si l’une de ses rencontres durait.
+
+Le monde autour d’elle était encore un plasma chaud. Elle pouvait s’approcher d’un noyau positif et ressentir l’effet de sa charge. Elle pourrait également être relâchée. Parfois, un peu de lumière passagère avait assez d’énergie pour l’éloigner avant qu’elle puisse s’installer. La question de Quara, que pourrait-il se passer si elle restait, supposait que le monde était prêt à la laisser essayer le type particulier de séjour qu’il avait en tête.
+
+Mais elle était curieuse. Elle n’avait aucune objection à essayer une idée simplement parce que quelqu’un d’autre pensait que ce serait bien pour elle.
+
+Le premier arrangement dura assez longtemps pour qu’elle s’y intéresse. Puis ça s’est cassé. Le second se brisa avant qu’elle ait pu dire s’il ressemblait au premier. Il y avait quelque chose d’épuisant à recommencer dans un endroit où personne ne pouvait dire à combien de débuts il fallait s’attendre. En revenant devant la foule de Quara, elle lui a demandé combien de tentatives il avait vu.
+
+"Deux", a déclaré Quara.
+
+"Trois", dit Electra.
+
+"Je n’ai pas compté celui du milieu."
+
+"Celui du milieu non plus, probablement. J’étais là quand même."
+
+Il lui a demandé si elle aimerait qu’il essaie de prédire le prochain tour. Elle a presque dit oui. Elle aurait pu utiliser une réponse qu’elle n’avait pas eu à se donner. Elle repensa à la fois où il avait lancé un scandale et, grâce à cela, elle s’était rapprochée.
+
+« Dis-moi ce que tu vois », dit-elle. "Je vais faire la prédiction."
+
+Il y a eu une attente gênante. Electra comprit qu’il avait voulu lui donner quelque chose de plus utile qu’une description. Elle voulait pouvoir accepter son aide sans l’inviter à décider de ce qui lui était arrivé.
+
+Il lui parla d’une activité qu’il avait remarquée plus loin. La fois suivante qu’elle se trouvait à proximité d’un noyau, elle tenait compte de ce qu’il lui avait dit et de ce qu’elle ressentait localement. La rencontre a échoué, mais elle a échoué comme elle l’avait imaginé. Le résultat fut moins réconfortant qu’un succès et plus utile qu’une autre surprise.
+
+La foule s’est éclaircie si lentement qu’Electra a remarqué le changement avec le recul. Cette fois, elle était restée plus longtemps sans se faire assommer. Puis encore plus longtemps. Il n’y a pas eu de rencontre unique dans laquelle chaque électron a trouvé sa place, et il n’y a pas eu de vote. Il y eut enfin juste le temps de constater autre chose que son départ.
+
+Elle a presque dit à Quara que c’était paisible. Puis elle remarqua tout ce qui se passait encore. Paisible aurait été le mot qu’elle avait utilisé plus tôt, lorsqu’elle imaginait rester comme une sorte de halte. Elle essaya un autre mot et trouva qu’il correspondait à son expérience, mais seulement si elle prenait la peine de l’expliquer.
+
+« Différent », dit-elle.
+
+Quara attendit qu’elle continue.
+
+Ce qu’elle remarqua ensuite fut une petite interruption qui serait revenue directement à un autre moment. Elle a attendu. Il n’est pas revenu. Elle n’aurait pas pu dire où il était allé, et pour une fois, le fait qu’il soit parti était déjà assez intéressant en soi.
+
+---
+
+# 1.8 — Le long chemin de la lumière
+
+Luma avait également l’habitude de partir, même si quiconque avait entendu son récit aurait pu raisonnablement décrire cela comme un renvoi.
+
+«Je sais parfaitement dans quelle direction j’allais», a-t-elle déclaré à Electra.
+
+"Jusqu’à quand ?"
+
+"Jusqu’à peu près au moment où je me suis arrêté."
+
+Elle voulait dire le moment où sa direction a changé. "Tout le monde m’a retourné. Je ne pense pas qu’ils le voulaient. Ils étaient tellement nombreux."
+
+Luma avait passé beaucoup de temps à acquérir d’excellentes histoires sur de courts voyages. Elle n’avait pratiquement aucune histoire sur quoi que ce soit de plus lointain. Ce handicap ne l’avait pas empêché d’exprimer de nombreuses opinions à ce sujet.
+
+« Supposons que vous alliez plus loin cette fois-ci », dit Electra. « Que chercheriez-vous ? »
+
+"L’interruption après ça."
+
+"Assez juste."
+
+Le prochain départ était si ordinaire qu’il n’y avait rien à célébrer. Luma aurait elle-même raconté l’histoire de cette façon, si elle s’était terminée là où ses histoires précédentes s’étaient terminées. Celui-ci a continué. Elle traversa un tronçon où elle aurait pu s’attendre un jour à être refoulée, puis un autre. Elle a continué. Lorsqu’elle essayait de se rappeler le moment précis à partir duquel ce passage avait commencé à paraître extraordinaire, elle ne parvenait pas à en choisir un. Elle avait été trop occupée à espérer que ça se termine.
+
+Le changement ressemblait plus à une foule qui s’éclaircissait qu’à une porte qui s’ouvrait.
+
+Là où Luma allait, elle pouvait emporter quelque chose des conditions dans lesquelles elle avait été dispersée pour la dernière fois. Ce n’était pas une histoire qu’elle avait composée. Elle n’aurait pas pu en changer le sens pour se donner une meilleure apparence, peu importe à quel point l’idée lui plaisait. Bien plus tard, une partie de cette lumière voyageuse atteindrait des instruments sur un monde qu’aucun d’entre eux ne pouvait imaginer. L’expansion l’aurait étendu jusqu’au fond cosmique des micro-ondes. Ses petites différences aideraient des étrangers à reconstituer une histoire qu’aucun personnage présent n’aurait pu voir dans son ensemble.
+
+Electra connaissait Luma comme quelqu’un qui réapparaissait sans cesse dans des directions inattendues. Elle se prépara à une autre apparition de ce genre. Ce n’est pas venu. Elle découvrit qu’elle pouvait se réjouir d’un départ tout en souhaitant, en privé et assez farouchement, avoir entendu une dernière remarque.
+
+Quand Quara a demandé où était allé Luma, Electra aurait pu lui dire qu’ils s’y attendaient tous les deux. Cela lui aurait donné l’air bien préparée.
+
+«Je ne sais pas», dit-elle. "Plus loin qu’avant, je pense."
+
+Il n’y avait personne d’assez proche pour la contredire. Elle était heureuse d’avoir pensé à dire quelle partie de la réponse était encore une supposition.
+
+---
+
+# 1.9 — Les choses que nous ne voyons pas
+
+Plus loin qu’avant. Quara n’arrêtait pas de réfléchir à la façon dont Electra l’avait dit. Il attendit une autre interruption, puis celle qui rendrait le premier son délibéré. Ni l’un ni l’autre n’est venu.
+
+"Peut-être qu’elle appellera quand elle arrivera", dit-il.
+
+"Où ?"
+
+Il n’y avait pas pensé aussi loin. Tout ce qu’il voulait, c’était une voix familière pour lui raconter ce qui s’était passé de l’autre côté du silence. Electra attendit un moment à côté de lui. Luma lui manquait aussi. Cela a aidé, un peu, d’avoir quelqu’un qui savait exactement quel son manquait.
+
+Il commença à dresser une liste des choses qui pourraient s’y trouver même s’il ne pouvait pas les voir. La première entrée était Luma. La seconde était ce qui s’était passé avant la première chose qu’il savait décrire. Le troisième était tout ce qu’il souhaiterait ajouter plus tard, ce qui laissait une large place à la spéculation.
+
+Électre s’y opposa. Elle avait une raison de penser que Luma existait : elle l’avait rencontrée. Elle ne pouvait pas mettre le premier événement dans la même catégorie. Tous deux pouvaient discuter de ce qu’une première explication devrait expliquer, mais aucun d’eux ne pouvait pointer du doigt le premier événement et dire qu’il l’avait manqué de peu.
+
+"La liste comporte donc deux parties", a déclaré Quara.
+
+"Au moins."
+
+Après un peu de travail, il y avait plus de pièces que d’entrées. Quara s’est plaint du fait que cela en faisait une très mauvaise liste. Electra a déclaré que cela devenait un plutôt bon compte rendu de ce qu’il pouvait réellement prétendre.
+
+Longtemps après, les gens suivraient la lumière au-delà d’amas entiers de galaxies et découvriraient que la gravité avait courbé son chemin plus que ce qu’ils pouvaient expliquer. La lumière leur donnerait quelque chose à mesurer. Cela ne leur dirait pas de quoi était faite la matière invisible. Quara ne disposait pas d’une telle lumière avec laquelle travailler et de rien à comparer. Il avait commencé à voir à quel point il attendait d’un silence.
+
+"Pourrait-il y avoir une raison à quelque chose que nous n’avons aucun moyen de trouver ?" » demanda Quara.
+
+"C’est possible", dit l’Inconnu.
+
+« Pourriez-vous le trouver ?
+
+La réponse fut un silence que Quara avait appris à connaître. Auparavant, il aurait pu y entendre un refus de partager quelque grande connaissance. Cette fois, il attendit assez longtemps pour se rendre compte qu’il n’avait aucune raison de croire que le silence cachait une réponse.
+
+Il revint à la liste. Il a mis Luma dans le rôle des compagnons qu’ils avaient connus. Il a laissé de la place pour écrire tout ce qu’ils pourraient découvrir plus tard sur son passage. À la fin, il ne pouvait plus considérer l’espace vide comme une preuve.
+
+Electra lui a demandé pourquoi il s’était soucié de la liste si cela le laisserait presque exactement dans la même position.
+
+Il pensa à la rapidité avec laquelle il aurait pu la rappeler vers une perturbation, armé d’un nom qu’il avait été très heureux d’inventer. Il attendit avant de répondre.
+
+"Parce que la prochaine fois que je te dirai qu’il y a quelque chose, je veux que tu saches si je l’ai vu."
+
+"Ou si tu aurais aimé le voir."
+
+Il a accepté. Si on lui avait laissé le choix, il aurait quand même aimé un univers dans lequel souhaiter le retour d’une voix amenait parfois la voix elle-même. Alors que le long intervalle suivant s’écoulait, il entendit Electra demander ce qu’ils devaient surveiller maintenant.
+
+---
+
+# 1.10 — Un univers de possibles
+
+"Quoi qu’il arrive ensuite", a déclaré Quara.
+
+À mesure que la foule diminuait, il se rendit compte qu’il avait parfois le temps de terminer ce qu’il pensait avant que quelque chose d’autre ne se produise. Il avait désespérément voulu cela quand il avait commencé à poser des questions. Maintenant que c’était possible, il se rendit compte qu’il avait de toute façon l’habitude de laisser un peu de place à une interruption.
+
+Electra lui demanda s’il avait l’intention d’aller plus loin. Il aurait pu dire oui et lui faire demander s’il voulait aller plus loin avec elle. Cela ne semblait pas gentil de laisser un compagnon faire autant de suppositions, surtout celui qui lui avait donné tant d’occasions de se tromper devant quelqu’un.
+
+"Je pense que vous apprendrez quelque chose de différent si vous continuez", a-t-il déclaré. "J’aimerais en entendre parler, si vous me retrouvez."
+
+"Et si je ne le fais pas ?"
+
+Il avait espéré qu’elle laisserait cette affaire de côté. Mais il leur avait fallu du temps pour apprendre à se parler franchement.
+
+"Alors je chercherai quelque chose à apprendre là où je suis."
+
+Cette pensée le réconfortait moins que l’assurance qu’elle reviendrait. C’était cependant quelque chose qu’il pouvait promettre.
+
+Il y avait désormais de l’hydrogène, et il y avait des endroits où la matière s’était accumulée de manière plus épaisse. La matière invisible que Quara avait notée sur sa liste exerçait une grande part de l’attirance sur ce gaz. Au fil du temps, la gravité attirerait davantage de gaz vers ces endroits. Aucune étoile ne brillait encore. Rien dans le rassemblement ne promettait que le gaz finirait dans une maison en particulier.
+
+Quelque part, dans tout ce gaz, il y aurait un jour quelqu’un qui trouverait la liberté d’errer plus gênante qu’elle ne l’aurait imaginé. Sa première question serait moins importante que celle de Quara et il n’était pas plus facile d’y répondre. Elle voudrait savoir auprès de qui elle pourrait rester sans renoncer à la liberté de partir.
+
+Quara ne savait rien d’elle. Il savait ce que cela faisait de voir les premiers signes d’une rencontre familière et voulait qu’ils lui offrent, sans autre enquête, une fin familière.
+
+Quelque chose commença à changer près de lui. Il pensait appeler cela une chose nouvelle. Puis il songea que c’était peut-être la même chose, dans des conditions différentes. L’une ou l’autre affirmation aurait pu valoir la peine d’être formulée après avoir vu ce qui s’était passé ensuite.
+
+Il resta pour voir.
