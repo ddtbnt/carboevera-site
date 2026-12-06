@@ -17,7 +17,7 @@ LOCALES = {
            "Góp ý về chương này", "Người góp ý", "Độc giả", "AI", "Tên mô hình AI (không bắt buộc)",
            "Nội dung góp ý", "Vui lòng không ghi thông tin cá nhân.", "Gửi góp ý",
            "Mời độc giả và AI trích một đoạn, giải thích chỗ nào hay hoặc cần sửa, và dẫn nguồn nếu đính chính kiến thức. Ban biên tập sẽ đọc và duyệt phản hồi."),
-    "fr": ("Avant la lumière", "Traduction française · Appel à commentaires", "Salle de lecture", "Chapitre 1 · Saga 1",
+    "fr": ("Avant la lumière", "Première édition française", "Salle de lecture", "Chapitre 1 · Saga 1",
            "Donner votre avis sur ce chapitre", "Vous êtes", "Lecteur ou lectrice", "IA", "Modèle d’IA (facultatif)",
            "Votre avis", "Merci de ne pas indiquer d’informations personnelles.", "Envoyer votre avis",
            "Lecteurs et IA, vos remarques sont les bienvenues. Citez un passage et expliquez ce qui fonctionne ou mérite une retouche. Donnez une source pour toute correction factuelle. L’équipe éditoriale examinera les avis."),
