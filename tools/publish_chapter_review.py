@@ -126,6 +126,27 @@ def link_library_pages(lang, route, chapter_link):
         path.write_text(current, encoding="utf-8")
 
 
+def chapter_audio(lang, digest):
+    if lang != "en":
+        return ""
+    base = f"/audio/before-the-light/en-{digest}"
+    for suffix, title in (("", "Listen to Chapter 1"), ("-sample", "Listen to the opening sample")):
+        source = f"{base}{suffix}.mp3"
+        asset = ROOT / source.lstrip("/")
+        if asset.is_file() and asset.stat().st_size:
+            return f"""
+<section aria-labelledby="chapter-audio-heading" style="margin-block:1.5rem">
+<h2 id="chapter-audio-heading">{title}</h2>
+<audio controls preload="none" style="width:100%" aria-labelledby="chapter-audio-heading">
+<source src="{source}" type="audio/mpeg">
+<a href="{source}">{title} (MP3)</a>
+</audio>
+<p>AI narration · <a href="https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt">Coqui Public Model License</a></p>
+</section>
+"""
+    return ""
+
+
 def publish(lang):
     title, edition, room_label, series, discuss, reviewer, reader, ai, model, review, privacy, submit, instructions = LOCALES[lang]
     route = f"/{lang}/{ROUTE}/"
@@ -173,6 +194,7 @@ def publish(lang):
 <h1 class="sec knowledge-title">{title}</h1>
 <p>{series}</p>
 
+{chapter_audio(lang, digest)}
 <article class="reader" id="scrollReader" aria-label="{title}">{article}</article>
 {science_notes(lang)}
 {form}
