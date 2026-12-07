@@ -137,10 +137,26 @@ def chapter_audio(lang, digest):
             return f"""
 <section aria-labelledby="chapter-audio-heading" style="margin-block:1.5rem">
 <h2 id="chapter-audio-heading">{title}</h2>
-<audio controls preload="none" style="width:100%" aria-labelledby="chapter-audio-heading">
+<audio id="chapter-narration" controls preload="none" style="width:100%" aria-labelledby="chapter-audio-heading">
 <source src="{source}" type="audio/mpeg">
 <a href="{source}">{title} (MP3)</a>
 </audio>
+<div id="chapter-listen-options" hidden>
+<p style="display:flex;flex-wrap:wrap;gap:0.75rem 1.5rem">
+<label for="chapter-listen-speed">Speed
+<select id="chapter-listen-speed">
+<option value="0.75">0.75×</option><option value="1" selected>1×</option>
+<option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+</select></label>
+<label for="chapter-listen-sleep">Sleep timer
+<select id="chapter-listen-sleep">
+<option value="0">Off</option><option value="15">15 min</option>
+<option value="30">30 min</option><option value="60">60 min</option>
+</select></label>
+</p>
+<p id="chapter-listen-status" role="status"></p>
+</div>
+<script src="/chapter-listen.js" defer></script>
 <p>AI narration · <a href="https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt">Coqui Public Model License</a></p>
 </section>
 """
