@@ -2,11 +2,18 @@
 from hashlib import sha256
 from html import escape
 from pathlib import Path
+from json import dumps
 import re
 
 from publish_stories import BASE, ROOT, Shell, write
 
-ROUTE = "read/before-the-light-review"
+ROUTE = "read/before-the-light"
+LEGACY_ROUTE = "read/before-the-light-review"
+CHAPTER_NAV = {
+    "en": ("Read Chapter 1", "Chapter 1 published", "Book 1", "Saga 1"),
+    "vi": ("Đọc Chương 1", "Đã phát hành Chương 1", "Quyển 1", "Hồi 1"),
+    "fr": ("Lire le chapitre 1", "Chapitre 1 publié", "Livre 1", "Saga 1"),
+}
 TITLE = "Before the Light"
 LOCALES = {
     "en": (TITLE, "First edition · English", "Reading room", "Chapter 1 · Saga 1, The Star That Made Us",
@@ -95,9 +102,35 @@ def chapter_blocks(manuscript, title):
     return "\n".join(blocks)
 
 
+def link_library_pages(lang, route, chapter_link):
+    _, published, _, _ = CHAPTER_NAV[lang]
+    for page in ("ages/vol-000", "sagas/saga-001"):
+        path = ROOT / lang / page / "index.html"
+        current = path.read_text(encoding="utf-8")
+        if 'id="published-chapter-1"' in current:
+            continue
+        title = current.index("<h1")
+        end_hero = current.index("</div>", current.index("</h1>", title))
+        current = current[:end_hero] + f"<p>{chapter_link}</p>\n" + current[end_hero:]
+        notice = r'<p class="notice">[^<]+</p>'
+        if page.startswith(("sagas/", "ages/")):
+            notice += rf'\s*<p>[^\n]*href="/{lang}/read/"[^\n]*</p>'
+        current, count = re.subn(notice, lambda _: f'<p id="published-chapter-1">{chapter_link}</p>', current, count=1)
+        if count != 1:
+            raise ValueError(f"Chapter listing missing in {path}")
+        if page.startswith("ages/"):
+            current = re.sub(
+                r'<span class="pill pill-live">[^<]*</span><span class="vol-progress">[^<]*</span>',
+                f'<span class="pill pill-live">{published}</span>', current, count=1,
+            )
+        path.write_text(current, encoding="utf-8")
+
+
 def publish(lang):
     title, edition, room_label, series, discuss, reviewer, reader, ai, model, review, privacy, submit, instructions = LOCALES[lang]
     route = f"/{lang}/{ROUTE}/"
+    read_chapter, _, book, saga = CHAPTER_NAV[lang]
+    chapter_link = f'<a class="btn btn-gold" href="{route}">{read_chapter} — {title}</a>'
     manuscript = Path(f"publishing/before-the-light-review.{lang}.md").read_text(encoding="utf-8")
     digest = sha256(manuscript.encode("utf-8")).hexdigest()[:12]
     article = chapter_blocks(manuscript, title)
@@ -134,26 +167,32 @@ def publish(lang):
 """
     output = prefix + f"""
 <main id="main"><section class="block"><div class="wrap" style="max-width:860px">
-<nav><a href="/{lang}/read/">{room_label}</a></nav>
+<nav><a href="/{lang}/read/">{room_label}</a> ·
+<a href="/{lang}/ages/vol-000/">{book}</a> · <a href="/{lang}/sagas/saga-001/">{saga}</a></nav>
 <p class="eyebrow knowledge-kicker">{edition}</p>
 <h1 class="sec knowledge-title">{title}</h1>
 <p>{series}</p>
 
-<p><a class="btn btn-gold" href="#chapter-review">{discuss}</a></p>
 <article class="reader" id="scrollReader" aria-label="{title}">{article}</article>
 {science_notes(lang)}
 {form}
 </div></section></main>
 """ + shell.footer
     write(route, output)
+    write(f"/{lang}/{LEGACY_ROUTE}/", f"""<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><title>{title}</title>
+<link rel="canonical" href="{BASE}{route}">
+<script>location.replace({dumps(route)} + location.search + location.hash);</script>
+</head><body>{chapter_link}</body></html>
+""")
+    link_library_pages(lang, route, chapter_link)
     room = ROOT / lang / "read/index.html"
     current = room.read_text(encoding="utf-8")
     if 'id="before-the-light-review-link"' not in current:
         marker = '<div class="resume-banner"'
         if marker not in current:
             raise ValueError("Reading room insertion marker missing")
-        card = (f'<p id="before-the-light-review-link"><a class="btn btn-gold" href="{route}">'
-                f'{title} · {edition}</a></p>\n')
+        card = (f'<p id="before-the-light-review-link">{chapter_link}</p>\n')
         room.write_text(current.replace(marker, card + marker, 1), encoding="utf-8")
 
 
