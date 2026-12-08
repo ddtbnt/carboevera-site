@@ -32,6 +32,11 @@ jobs:
           python3 tools/apply_knowledge_review.py
       - name: Generate the public chapter review draft
         run: python3 tools/publish_chapter_review.py
+      - name: Generate revision-matched listening room
+        run: |
+          python3 tools/test_listening.py
+          node --test tools/test_listening_player.cjs
+          python3 tools/publish_listening.py
       - name: Validate standalone HTML and refresh content index
         run: python3 tools/index_static_content.py
       - uses: actions/upload-pages-artifact@v3
