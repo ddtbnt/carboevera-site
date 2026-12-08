@@ -35,21 +35,21 @@
         type === "asteroid" ? ["rubin-2025-mn45"] : ["swift-tde-2025abcr"];
       var top = ctx.rng() < 0.5;
       var signs = type === "fragment" ? [-1, 0, 1] : [-1, 1];
-      live = { type: type, ids: ids, age: 0, warning: type === "fragment" ? 1.85 : 1.45,
-        top: top, y: H * (top ? 0.24 : 0.76), phase: ctx.rng() * Math.PI * 2,
+      live = { type: type, ids: ids, age: 0, splitAt: 0.95 + ctx.rng() * 0.35,
+        y: H * (top ? 0.24 : 0.76), phase: ctx.rng() * Math.PI * 2,
         drift: signs.map(function (s) {
           return { dy: s * (0.55 + ctx.rng() * 0.45), speed: 0.84 + ctx.rng() * 0.3 };
         }) };
     }
     function label(e) {
       if (e.type === "planet") return e.ids.map(name).join(" · ");
-      if (e.type === "fragment") return "Sao sắp bị xé: cảnh mô phỏng";
+      if (e.type === "fragment") return e.age < e.splitAt ? "Sao và hố đen" : "Sao bị xé · 2025abcr";
       if (e.type === "comet") return /^Sao chổi/.test(name(e.ids[0])) ? name(e.ids[0]) : "Sao chổi " + name(e.ids[0]);
       return name(e.ids[0]);
     }
     function objects(e, age) {
-      var t = Math.max(0, age - e.warning);
-      var x = W * 0.83, y = e.y;
+      var t = age;
+      var x = W + 72, y = e.y;
       if (e.type === "planet") {
         x -= t * 235;
         var large = { x: x, y: y, r: 37, draw: e.ids[0] };
@@ -61,10 +61,14 @@
         }));
       }
       if (e.type === "comet") return [{ x: x - t * 425, y: y + Math.sin(t * 0.93) * 35, r: 18, draw: "comet" }];
-      if (e.type === "fragment" && t === 0) return [{ x: x - 43, y: y, r: 26, draw: "star" }];
+      if (e.type === "fragment") {
+        x = W + 48 - Math.min(t, e.splitAt) * 195;
+        if (t < e.splitAt) return [{ x: x, y: y, r: 26, draw: "star" }];
+        t -= e.splitAt;
+      }
       return e.drift.map(function (p, i) {
         var split = e.type === "fragment";
-        return { x: x - (split ? 43 : i * 69) - t * (split ? 335 : 285) * p.speed,
+        return { x: x - (split ? 0 : i * 69) - t * (split ? 335 : 285) * p.speed,
           y: y + p.dy * (split ? 78 * (1 - Math.exp(-t * 1.5)) : 31 + Math.sin(t * 1.5) * 22),
           r: split ? 13 - i * 1.5 : 20 - i * 5, draw: split ? "fragment" : "rock",
           spin: e.phase + t * (i + 1) * 1.8 };
@@ -77,14 +81,13 @@
         return null;
       }
       live.age += dt;
-      if (live.age <= live.warning) return null;
       var rocks = objects(live, live.age);
       if (rocks.every(function (p) { return p.x + p.r < -25; })) {
         live = null; delay = 0.85 + ctx.rng() * 0.75;
         return null;
       }
       if (!rocks.some(function (p) {
-        return Math.hypot(p.x - player.x, p.y - player.y) < p.r * 0.91 + player.r * 0.57;
+        return p.draw !== "star" && Math.hypot(p.x - player.x, p.y - player.y) < p.r * 0.91 + player.r * 0.57;
       })) return null;
       hit = live.ids[0];
       return "catalog_" + live.type;
@@ -93,15 +96,16 @@
       g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, 2 * Math.PI); g.fill();
     }
     function drawObjects(e) {
-      var x = W * 0.83 - Math.max(0, e.age - e.warning) * 235;
+      var x = W + 72 - e.age * 235;
       if (e.type === "planet") {
         g.strokeStyle = "rgba(210,225,255,.38)"; g.lineWidth = 2;
         [60, 82].forEach(function (r) { g.beginPath(); g.ellipse(x, e.y, r, r * 0.52, 0, 0, 2 * Math.PI); g.stroke(); });
       }
-      if (e.type === "fragment" && e.age <= e.warning) {
-        ball(W * 0.83 + 15, e.y, 18, "#120f27");
+      if (e.type === "fragment" && e.age < e.splitAt) {
+        var bx = W + 48 - e.age * 195 + 38;
+        ball(bx, e.y, 18, "#120f27");
         g.strokeStyle = "#f4a85c"; g.lineWidth = 4;
-        g.beginPath(); g.ellipse(W * 0.83 + 15, e.y, 24, 11, -0.3, 0, 2 * Math.PI); g.stroke();
+        g.beginPath(); g.ellipse(bx, e.y, 24, 11, -0.3, 0, 2 * Math.PI); g.stroke();
       }
       objects(e, e.age).forEach(function (p) {
         var color = { jupiter: "#e6b07f", saturn: "#f1cf86", moon: "#d0def1", comet: "#aff5ff", star: "#ffd77f", fragment: "#ffb35d", rock: "#c39d94" }[p.draw];
@@ -131,37 +135,33 @@
         }
       });
     }
+    function visibleBody(e) {
+      return objects(e, e.age).find(function (p) { return p.x + p.r > 0 && p.x - p.r < W; });
+    }
     function draw() {
       if (!live) return;
-      var e = live, warning = e.age <= e.warning;
+      var body = visibleBody(live);
       g.save();
-      g.strokeStyle = "#ffd082"; g.lineWidth = 2; g.setLineDash([12, 10]);
-      g.fillStyle = warning ? "rgba(224,127,32,.16)" : "rgba(224,127,32,.08)";
-      g.fillRect(0, e.y - 99, W, 198);
-      g.strokeRect(1, e.y - 99, W - 2, 198);
-      g.setLineDash([]);
-      drawObjects(e);
-      g.fillStyle = "rgba(10,15,35,.94)";
-      // Stay visible even when the site header overlaps the top of the canvas.
-      var cx = W * 0.64, cy = H * 0.5;
-      g.fillRect(cx - 247, cy - 34, 494, 68);
-      g.textAlign = "center"; g.textBaseline = "middle";
-      g.font = "bold 26px system-ui, sans-serif"; g.fillStyle = "#fff3d3";
-      g.fillText((e.type === "fragment" && !warning ? "Mảnh sáng đang tản ra" : label(e)), cx, cy - 14, 472);
-      g.font = "bold 24px system-ui, sans-serif"; g.fillStyle = "#c8f5ff";
-      g.fillText(e.top ? "Lối trống: BAY THẤP" : "Lối trống: BAY CAO", cx, cy + 14);
+      drawObjects(live);
+      if (body) {
+        var tx = Math.max(128, Math.min(W - 128, body.x));
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.font = "bold 22px system-ui, sans-serif";
+        g.strokeStyle = "#10152b"; g.lineWidth = 4; g.lineJoin = "round";
+        g.fillStyle = "#fff3d3";
+        var name = label(live), ty = body.y - body.r - 19;
+        g.strokeText(name, tx, ty, 250);
+        g.fillText(name, tx, ty, 250);
+      }
       g.restore();
     }
-    function hud() {
-      return live ? (live.top ? "Né xuống" : "Né lên") + " · " +
-        (live.type === "planet" ? name(live.ids[0]) : label(live)) : "";
-    }
+    function hud() { return live && visibleBody(live) ? label(live) : ""; }
     function state() {
-      return live && { type: live.type, ids: live.ids.slice(), top: live.top, warning: live.age <= live.warning,
-        objects: objects(live, live.age), age: live.age };
+      return live && { type: live.type, ids: live.ids.slice(), objects: objects(live, live.age), age: live.age };
     }
     reset();
-    return { reset: reset, update: update, draw: draw, hud: hud, state: state, hit: function () { return hit; } };
+    return { reset: reset, update: update, draw: draw, hud: hud, state: state,
+      active: function () { return !!live; }, hit: function () { return hit; } };
   }
   root.CE_STARDUST_FLIGHT = { create: create };
 })(typeof window !== "undefined" ? window : globalThis);
