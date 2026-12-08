@@ -10,6 +10,15 @@ var LATE_PENALTY = 15;
 var FLIGHT_STEP = 1 / 240;
 var MOONS = window.CEGravityEncounters;
 var CATALOG = window.CEGravityCatalog || {};
+var ENDLESS = window.CEGravityEndless, params = new URLSearchParams(window.location ? window.location.search : "");
+var STAGE_MODE = !!(ENDLESS && CATALOG.endless && (params.get("mode")==="endless" ||
+  (params.get("mode")!=="classic" && !params.has("daily") && !params.has("challenge") && !params.has("seed"))));
+var STAGE_WORDS = {
+  en:{mode:"Endless",stop:"End run & save score",sector:"Sector",clears:"Sectors cleared",rocks:"Debris from {moon} crossed your path.",field:"Debris: ",planet:"Crashed into {moon}.",runOver:"No launches left. Run over.",voluntary:"You ended this run.",desc:"New orbits and drifting debris in every sector. Clear the ring to fly on; miss all your launches and the run ends.",physical:"Real catalog names; this game's orbits and debris fields are fictional.",catalog:"Explore the astronomy catalog"},
+  vi:{mode:"Vô hạn",stop:"Dừng và lưu điểm",sector:"Chặng",clears:"Chặng đã vượt",rocks:"Tàu va vào mảnh vỡ của {moon}.",field:"Mảnh vỡ: ",planet:"Tàu va vào {moon}.",runOver:"Hết lượt phóng. Kết thúc chuyến bay.",voluntary:"Bạn đã dừng chuyến bay.",desc:"Mỗi chặng có bố cục mới và mảnh vỡ trôi ngang. Vào vòng đích để đi tiếp; hết lượt phóng thì kết thúc.",physical:"Tên lấy từ Kho thiên văn; quỹ đạo và các cụm mảnh vỡ trong game là hư cấu.",catalog:"Tra cứu Kho thiên văn"},
+  fr:{mode:"Sans fin",stop:"Arrêter et enregistrer le score",sector:"Secteur",clears:"Secteurs franchis",rocks:"Un débris de {moon} a heurté la sonde.",field:"Débris : ",planet:"Collision avec {moon}.",runOver:"Plus de lancements. Fin du vol.",voluntary:"Tu as mis fin au vol.",desc:"Des orbites et des débris différents à chaque secteur. Atteins l’anneau pour continuer ; le vol s’arrête si tu épuises tes lancements.",physical:"Objets réels du catalogue ; orbites et champs de débris fictifs.",catalog:"Consulter le catalogue astronomique"}
+};
+var CATALOG_PATH={en:"/en/adventure/astronomy-library/",vi:"/vi/adventure/kho-thien-van/",fr:"/en/adventure/astronomy-library/"};
 var FR_NAMES={"jupiter":"Jupiter","jupiter-europa":"Europe","saturn":"Saturne","saturn-titan":"Titan"};
 var MOON_WORDS = {
   "en": {
@@ -56,7 +65,7 @@ var reducedMotion = typeof window.matchMedia==="function" && window.matchMedia("
 
 function orbitPosition(planet, index, time) {
   var radius = 22 + index * 8;
-  var phase = time * (0.24 - index * 0.045) + index * 2;
+  var phase = time * (0.24 - index * 0.045) + (planet.phase === undefined ? index * 2 : planet.phase);
   return {
     x: planet.x + radius * Math.cos(phase),
     y: planet.y + radius * Math.sin(phase)
@@ -91,6 +100,8 @@ function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
 window.CE_GAME = {
   size: { w: 800, h: 500 },
+  recordMode: STAGE_MODE ? "endless" : "",
+  modeWords: STAGE_MODE ? STAGE_WORDS : null,
   strings: {
     en: {
       windowOpen: "Launch window closes in", lastWindow: "Final window (−15 pts) closes in", missedWindow: "Final launch window missed", seconds: "s", orbitHint: "Planets follow simplified circular paths. The dotted preview accounts for motion during flight.",
@@ -145,27 +156,45 @@ window.CE_GAME = {
     var windowEl = null, launchEl = null;
     var readoutEl = null, lastReadout = "";
     var previewEl = null, lastFlightEl = null, lastPreview = "";
-    var moons = [];
+    var moons = [], scene = null, clearedCount = 0;
+    // Unseeded restarts get a new sequence, while a shared challenge replays its sequence.
+    var stageRng;
+    if(STAGE_MODE) {
+      var runSeed=params.has("seed") ? ctx.seed : 1+Math.floor(Math.random()*0x7ffffffe);
+      window.CE_GAME.activeSeed=runSeed;
+      stageRng=ENDLESS.rng(runSeed);
+    }
+    var stageWords = STAGE_WORDS[ctx.lang] || STAGE_WORDS.en;
+    function maxLaunches() { return STAGE_MODE ? ENDLESS.attempts(levelIdx) : MAX_LAUNCHES; }
     var words = MOON_WORDS[ctx.lang] || MOON_WORDS.en;
 
     function astronomyName(id) {
       var r=(CATALOG.records||{})[id];
       return r && r.name && (r.name[ctx.lang] || (ctx.lang==="fr" && FR_NAMES[id]) || r.name.en) || id;
     }
-    function effect(kind,id) { return words[kind].replace("{moon}",astronomyName(id)); }
+    function effect(kind,id) { return (words[kind]||stageWords[kind]).replace("{moon}",astronomyName(id)); }
     function formatEffect(kind,id,pattern) { return words[pattern].replace("{effect}",effect(kind,id)); }
     function reportFlight(result) {
-      if (!lastFlightEl || !moons.length) return;
+      if (!lastFlightEl) return;
+      if (typeof result==="object") {
+        lastFlightEl.textContent=formatEffect(result.kind,result.id,"flown");
+        return;
+      }
+      if(STAGE_MODE && result!=="levelClear") {
+        lastFlightEl.textContent=words.flown.replace("{effect}",t(result));
+        return;
+      }
+      if(!moons.length) return;
       var cfg=moons[0], kind=typeof result==="object" ? result.kind : MOONS.passKind((probe.moonPass||{})[cfg.id]);
       lastFlightEl.textContent=kind ? formatEffect(kind,cfg.id,"flown") : "";
     }
 
     function t(k) { return ctx.t(k); }
-    function lvl() { return LEVELS[levelIdx]; }
+    function lvl() { return STAGE_MODE ? scene : LEVELS[levelIdx]; }
 
-    function accel(x, y, at, samples) {
+    function accel(x, y, at, samples, layout) {
       var ax = 0, ay = 0;
-      lvl().planets.forEach(function (p, index) {
+      layout.planets.forEach(function (p, index) {
         var orbit = orbitPosition(p, index, at);
         var dx = orbit.x - x, dy = orbit.y - y;
         var d2 = dx * dx + dy * dy + 900;
@@ -180,11 +209,17 @@ window.CE_GAME = {
     function speed() { return 120 + (powerPct / 100) * 300; }
 
     function updateLevel() {
-      ctx.setLevel((levelIdx + 1) + "/3 · " + (MAX_LAUNCHES - launchesUsed) + " " + t("launchesLeft"));
+      ctx.setLevel((STAGE_MODE ? stageWords.sector+" "+(levelIdx+1) : (levelIdx+1)+"/3") +
+        " · " + (maxLaunches() - launchesUsed) + " " + t("launchesLeft"));
     }
 
     function setupLevel() {
-      moons=MOONS ? MOONS.encounters(levelIdx,CATALOG) : [];
+      if (STAGE_MODE) {
+        scene=ENDLESS.select(stageRng,levelIdx,CATALOG,scene,canClear);
+        time=0;
+      }
+      moons=STAGE_MODE ? scene.moons : (MOONS ? MOONS.encounters(levelIdx,CATALOG) : []);
+      if (STAGE_MODE) updateField();
       lastPreview="";
       if(previewEl) previewEl.textContent=moons.length ? words.moon+": "+astronomyName(moons[0].id)+". "+words.moonAim : "";
       if(lastFlightEl) lastFlightEl.textContent="";
@@ -214,7 +249,7 @@ window.CE_GAME = {
     }
 
     function nextLevelOrEnd() {
-      if (levelIdx < 2) {
+      if (STAGE_MODE || levelIdx < 2) {
         levelIdx++;
         setupLevel();
       } else {
@@ -222,10 +257,15 @@ window.CE_GAME = {
       }
     }
 
-    function finishGame() {
+    function finishGame(reason) {
       if (ended) return;
       ended = true;
       var total = ctx.getScore();
+      if(STAGE_MODE) {
+        ctx.end(total,{stars:Math.min(3,Math.floor(clearedCount/2)),stats:[{label:stageWords.clears,value:clearedCount}],
+          cause:{title:reason||stageWords.runOver}});
+        return;
+      }
       var completed = cleared[0] && cleared[1] && cleared[2];
       var stars = total >= 2600 ? 3 : total >= 1500 ? 2 : completed ? 1 : 0;
       ctx.end(total, { won: completed, stars: stars });
@@ -250,7 +290,7 @@ window.CE_GAME = {
       var pts = Math.max(200, 1000 - (launchesUsed - 1) * 200);
       if (aimTime >= FIRST_WINDOW) pts -= LATE_PENALTY;
       ctx.addScore(pts);
-      cleared[levelIdx] = true;
+      if(STAGE_MODE) clearedCount++; else cleared[levelIdx] = true;
       ctx.sound("pickup");
       banner(t("levelClear") + " +" + pts, 1.5, nextLevelOrEnd);
     }
@@ -258,31 +298,67 @@ window.CE_GAME = {
     function onFail(kindKey) {
       ctx.sound("hit");
       var label=typeof kindKey==="object" ? effect(kindKey.kind,kindKey.id) : t(kindKey);
-      if (launchesUsed >= MAX_LAUNCHES) banner(label+" · "+t("levelFailed"), 1.5, nextLevelOrEnd);
+      if (launchesUsed >= maxLaunches()) {
+        if(STAGE_MODE) banner(label, 1.5, function(){finishGame(label+" "+stageWords.runOver);});
+        else banner(label+" · "+t("levelFailed"), 1.5, nextLevelOrEnd);
+      }
       else banner(label, 1.1, resetProbe);
     }
 
-    function advance(probe, at) {
-      var samples=moons.map(function(moon) { return MOONS.sample(moon,lvl().planets,orbitPosition,probe.x,probe.y,at); });
-      if(samples.length) MOONS.updatePass(probe,samples,FLIGHT_STEP);
-      var a = accel(probe.x, probe.y, at,samples);
+    function advance(probe, at, layout, satellites, solving) {
+      layout=layout||lvl(); satellites=satellites||moons;
+      var samples=satellites.map(function(moon) { return MOONS.sample(moon,layout.planets,orbitPosition,probe.x,probe.y,at); });
+      if(samples.length && !solving) MOONS.updatePass(probe,samples,FLIGHT_STEP);
+      var a = accel(probe.x, probe.y, at,samples,layout);
       probe.vx += a[0] * FLIGHT_STEP;
       probe.vy += a[1] * FLIGHT_STEP;
       probe.x += probe.vx * FLIGHT_STEP;
       probe.y += probe.vy * FLIGHT_STEP;
-      var hit = lvl().planets.some(function (planet, index) {
+      var hit = layout.planets.find(function (planet, index) {
         var orbit = orbitPosition(planet, index, at + FLIGHT_STEP);
         return Math.hypot(probe.x - orbit.x, probe.y - orbit.y) < planet.r + 5;
       });
-      if (hit) return "crashed";
-      for(var i=0;i<moons.length;i++) {
-        var m=moons[i], p=MOONS.position(m,lvl().planets,orbitPosition,at+FLIGHT_STEP);
+      if (hit) return hit.id ? {kind:"planet",id:hit.id,x:probe.x,y:probe.y} : "crashed";
+      if(layout.fragments) {
+        var bit=ENDLESS.hitRock(layout,probe.x,probe.y,at+FLIGHT_STEP);
+        if(bit) return {kind:"rocks",id:bit.id,x:probe.x,y:probe.y};
+      }
+      for(var i=0;i<satellites.length;i++) {
+        var m=satellites[i], p=MOONS.position(m,layout.planets,orbitPosition,at+FLIGHT_STEP);
         if (Math.hypot(probe.x-p.x,probe.y-p.y)<m.size+5) return {kind:"moonCrash",id:m.id,x:probe.x,y:probe.y};
       }
-      var target = lvl().target;
+      var target = layout.target;
       if (Math.hypot(probe.x - target.x, probe.y - target.y) < target.r) return "levelClear";
       if (probe.x < -40 || probe.x > W + 40 || probe.y < -40 || probe.y > H + 40) return "lostSpace";
       return null;
+    }
+
+    function trial(layout, at, a, power) {
+      var radians=a*Math.PI/180, sp=120+3*power;
+      var trialProbe={x:PAD.x,y:PAD.y,vx:Math.cos(radians)*sp,vy:-Math.sin(radians)*sp};
+      for(var i=0;i<Math.round(4 / FLIGHT_STEP);i++) {
+        var result=advance(trialProbe,at+i*FLIGHT_STEP,layout,layout.moons,true);
+        if(result) return result;
+      }
+      return "drifted";
+    }
+
+    function canClear(layout) {
+      var direct=Math.round(Math.atan2(PAD.y-layout.target.y,layout.target.x-PAD.x)*180/Math.PI/2)*2;
+      var offsets=[0,-4,4,-8,8,-12,12,-18,18,-24,24,-32,32];
+      var powers=[73,94,55,37];
+      var open=0;
+      // Two independent early launch windows, with angles and powers close to real keyboard inputs.
+      for(var at of [1.25,4.25,7.25]) {
+        var found=offsets.some(function(offset) {
+          return powers.some(function(power){
+            var a=direct+offset;
+            return [at,at-0.125,at+0.125].every(function(when){return trial(layout,when,a,power)==="levelClear";});
+          });
+        });
+        if(found && ++open>=2) return true;
+      }
+      return false;
     }
 
     function stepFly(dt) {
@@ -313,7 +389,7 @@ window.CE_GAME = {
       }
       var cfg=moons[0], pass=cfg && predicted.moonPass && predicted.moonPass[cfg.id];
       var marker=typeof result==="object" ? result : (pass && MOONS.passKind(pass) ? {kind:MOONS.passKind(pass),id:cfg.id,x:pass.x,y:pass.y} : null);
-      return {dots:dots,marker:marker};
+      return {dots:dots,marker:marker,result:result};
     }
 
     function updateAimFromDrag() {
@@ -334,6 +410,14 @@ window.CE_GAME = {
       }
     }
 
+    var fieldEl=null;
+    function updateField() {
+      if(!fieldEl) return;
+      var link=fieldEl.querySelector("a");
+      link.textContent=stageWords.field+astronomyName(scene.rockId);
+      link.href=(CATALOG_PATH[ctx.lang]||CATALOG_PATH.en)+"#"+encodeURIComponent(scene.rockId);
+    }
+
     function buildDom() {
       ctx.dom.innerHTML = "";
       var row = document.createElement("div");
@@ -351,7 +435,20 @@ window.CE_GAME = {
       b.textContent = t("launchBtn");
       b.addEventListener("click", launch);
       row.appendChild(b);
+      if(STAGE_MODE) {
+        var stop=document.createElement("button");
+        stop.type="button";
+        stop.textContent=stageWords.stop;
+        stop.addEventListener("click",function(){finishGame(stageWords.voluntary);});
+        row.appendChild(stop);
+      }
       ctx.dom.appendChild(row);
+      if(STAGE_MODE) {
+        fieldEl=document.createElement("p");
+        fieldEl.style.textAlign="center";
+        fieldEl.appendChild(document.createElement("a"));
+        ctx.dom.appendChild(fieldEl);
+      }
       var hint = document.createElement("p");
       hint.style.textAlign = "center";
       hint.style.margin = "4px 8px";
@@ -371,7 +468,7 @@ window.CE_GAME = {
       if(MOONS && Object.keys(CATALOG.records||{}).length) {
         var note=document.createElement("p"), source=document.createElement("a");
         note.style.textAlign="center";
-        note.textContent=words.orbitNote+" "+words.pauseHint+" ";
+        note.textContent=(STAGE_MODE ? stageWords.physical : words.orbitNote+" "+words.pauseHint)+" ";
         source.href="https://science.nasa.gov/mission/cassini/gravity-assists/";
         source.textContent=words.sourceText;
         note.appendChild(source);
@@ -460,11 +557,12 @@ window.CE_GAME = {
       g.fillStyle = "#d9deff";
       g.font = "700 16px system-ui, sans-serif";
       g.textAlign = "left";
-      g.fillText(t("levelWord") + " " + (levelIdx + 1) + " — " + t(lvl().nameKey), 18, 28);
-      for (i = 0; i < MAX_LAUNCHES; i++) {
+      g.fillText(STAGE_MODE ? stageWords.sector+" "+(levelIdx+1) :
+        t("levelWord")+" "+(levelIdx+1)+" · "+t(lvl().nameKey),18,28);
+      for (i = 0; i < maxLaunches(); i++) {
         g.beginPath();
         g.arc(W - 24 - i * 20, 22, 6, 0, 6.29);
-        g.fillStyle = i < MAX_LAUNCHES - launchesUsed ? "#ffd166" : "rgba(160,170,210,.3)";
+        g.fillStyle = i < maxLaunches() - launchesUsed ? "#ffd166" : "rgba(160,170,210,.3)";
         g.fill();
       }
 
@@ -495,7 +593,7 @@ window.CE_GAME = {
         g.font = "600 13px system-ui, sans-serif";
         g.textAlign = "center";
         var moon=moons.find(function(m){return m.index===index;});
-        g.fillText(moon ? astronomyName(moon.parent) : t(p.nameKey), p.x, p.y + p.r + 18);
+        g.fillText(p.id ? astronomyName(p.id) : moon ? astronomyName(moon.parent) : t(p.nameKey), p.x, p.y + p.r + 18);
       });
 
       /* Moon motion, collision and prediction use the same orbit clock. */
@@ -520,6 +618,24 @@ window.CE_GAME = {
         g.textAlign="center";
         g.font="700 14px system-ui, sans-serif";
         g.fillText(astronomyName(cfg.id),m.x,m.y-14);
+      });
+
+      if(STAGE_MODE) scene.fragments.forEach(function(bit,index) {
+        var p=ENDLESS.rockPosition(bit,orbitTime);
+        g.save();
+        g.translate(p.x,p.y);
+        g.rotate(bit.phase+(reducedMotion?0:orbitTime*0.8));
+        g.beginPath();
+        for(var k=0;k<7;k++) {
+          var a=k*Math.PI*2/7, radius=bit.r*(k%2?0.67:1.05);
+          if(k===0) g.moveTo(radius,0); else g.lineTo(Math.cos(a)*radius,Math.sin(a)*radius);
+        }
+        g.closePath(); g.fillStyle="#cc9d89"; g.strokeStyle="#ffe0be"; g.lineWidth=1.5;
+        g.fill(); g.stroke(); g.restore();
+        if(index===0) {
+          g.fillStyle="#ffe0be"; g.textAlign="center"; g.font="600 13px system-ui,sans-serif";
+          g.fillText(astronomyName(bit.id),p.x,p.y-18,170);
+        }
       });
 
       /* target ring */
@@ -573,6 +689,9 @@ window.CE_GAME = {
         }
         var previewData=previewDots(), dots=previewData.dots, marker=previewData.marker;
         var preview=moons.length ? words.moon+": "+astronomyName(moons[0].id)+". "+(marker ? formatEffect(marker.kind,marker.id,"forecast") : words.moonAim) : "";
+        if(STAGE_MODE && !marker && previewData.result) {
+          preview=words.forecast.replace("{effect}",t(previewData.result));
+        }
         if (preview!==lastPreview) { previewEl.textContent=preview; lastPreview=preview; }
         dots.forEach(function (d, di) {
           g.globalAlpha = 0.85 - (di / Math.max(1, dots.length)) * 0.55;
@@ -583,15 +702,16 @@ window.CE_GAME = {
         });
         g.globalAlpha = 1;
         if(marker) {
+          var crash=["moonCrash","planet","rocks"].includes(marker.kind);
           g.beginPath();
           g.arc(marker.x,marker.y,11,0,6.29);
-          g.strokeStyle=marker.kind==="moonCrash"?"#ff8797":"#ffe8b3";
+          g.strokeStyle=crash?"#ff8797":"#ffe8b3";
           g.lineWidth=2;
           g.stroke();
           g.fillStyle="#fff4da";
           g.font="700 13px system-ui, sans-serif";
           g.textAlign="center";
-          g.fillText(marker.kind==="moonCrash"?"×":marker.kind==="moonGain"?"+":marker.kind==="moonLoss"?"−":"↪",marker.x,marker.y+5);
+          g.fillText(crash?"×":marker.kind==="moonGain"?"+":marker.kind==="moonLoss"?"−":"↪",marker.x,marker.y+5);
         }
         drawProbe(probe.x, probe.y, (-angle * Math.PI) / 180);
       } else if (phase === "fly") {
@@ -620,7 +740,8 @@ window.CE_GAME = {
       time += dt;
       if (phase === "aim") {
         aimTime += dt;
-        if (aimTime >= FINAL_WINDOW) banner(t("missedWindow"), 1.5, nextLevelOrEnd);
+        if (aimTime >= FINAL_WINDOW) banner(t("missedWindow"), 1.5,
+          STAGE_MODE ? function(){finishGame(t("missedWindow"));} : nextLevelOrEnd);
       }
       launchEl.disabled = phase !== "aim";
       if(phase!=="aim" && lastPreview) { previewEl.textContent=""; lastPreview=""; }
@@ -650,7 +771,7 @@ window.CE_GAME = {
 
     return {
       start: function () {
-        levelIdx = 0;
+        levelIdx = 0; scene=null; clearedCount=0;
         cleared = [false, false, false];
         ended = false;
         ctx.setScore(0);
@@ -661,4 +782,9 @@ window.CE_GAME = {
     };
   }
 };
+if(STAGE_MODE) Object.keys(STAGE_WORDS).forEach(function(lang) {
+  var w=STAGE_WORDS[lang];
+  var rule=window.CE_GAME.rules[lang];
+  window.CE_GAME.rules[lang]=rule.slice(0,rule.lastIndexOf("<p>"))+"<p>"+w.desc+" "+w.physical+"</p>";
+});
 })();

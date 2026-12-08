@@ -12,7 +12,7 @@ const game = fs.readFileSync(root + "/publishing/gravity-encounters/gravity-slin
 const catalog = JSON.parse(fs.readFileSync(root + "/publishing/astronomy-catalog.v1.json", "utf8"));
 
 function boot(useCatalog) {
-  const scope = {window:{CEGravityCatalog:useCatalog?catalog:{}}};
+  const scope = {URLSearchParams,window:{CEGravityCatalog:useCatalog?catalog:{}}};
   vm.runInNewContext(model,scope);
   vm.runInNewContext(game.replace("return {\n      start: function () {", "return {model:{ advance, orbitPosition, previewDots, setup:(n,t,a,p)=>{levelIdx=n;setupLevel();time=t;angle=a;powerPct=p}, lvl, moonList:()=>moons },\n      start: function () {"),scope);
   const ctx = {W:800,H:500,lang:"en",setLevel(){},t:k=>k,onKey(){},onPointer(){},touchButtons(){},loop(){}};
