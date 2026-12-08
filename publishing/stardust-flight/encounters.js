@@ -149,9 +149,9 @@
         g.font = "bold 22px system-ui, sans-serif";
         g.strokeStyle = "#10152b"; g.lineWidth = 4; g.lineJoin = "round";
         g.fillStyle = "#fff3d3";
-        var name = label(live), ty = body.y - body.r - 19;
-        g.strokeText(name, tx, ty, 250);
-        g.fillText(name, tx, ty, 250);
+        var caption = label(live), ty = body.y + (body.y < H / 2 ? 1 : -1) * (body.r + 26);
+        g.strokeText(caption, tx, ty, 250);
+        g.fillText(caption, tx, ty, 250);
       }
       g.restore();
     }
