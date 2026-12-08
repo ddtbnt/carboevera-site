@@ -167,3 +167,7 @@ for url in routes:
  t=t.replace('<ul class="kr-grid"','<ul class="kr-grid knowledge-catalog"')
  t=t.replace('<p class="eyebrow">','<p class="eyebrow knowledge-kicker">',1)
  p.write_text(t,encoding="utf-8")
+
+# The astronomy catalog is public knowledge reused by the optional game practice.
+from publish_astronomy import publish as publish_astronomy
+print(f"Published {publish_astronomy()} public astronomy records and VI Stardust practice")
