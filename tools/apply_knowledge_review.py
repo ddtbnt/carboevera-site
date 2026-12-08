@@ -175,3 +175,19 @@ print(f"Published {publish_astronomy()} public astronomy records and VI Stardust
 # Render the editorial astronomy articles and the canonical Encyclopedia index.
 from publish_astronomy_wiki import publish as publish_astronomy_wiki
 print(f"Published {publish_astronomy_wiki()} bilingual astronomy Wiki articles")
+
+# Game mechanics stay in separate publishers; all consume the same generated
+# catalog so names and object identities do not drift across game releases.
+from publish_voyage_encounters import publish as publish_voyage_encounters
+from publish_gravity_encounters import publish as publish_gravity_encounters
+from publish_breaker_encounters import publish as publish_breaker_encounters
+
+_repo = ROOT.resolve().parent
+_game_catalog = json.loads((ROOT / "adventure/astronomy-catalog.v1.json").read_text(encoding="utf-8"))
+for _game, _publish in (
+    ("Solar System Voyage", publish_voyage_encounters),
+    ("Gravity Slingshot", publish_gravity_encounters),
+    ("Orbital Saucer Breaker", publish_breaker_encounters),
+):
+    _publish(_repo, _game_catalog)
+    print(f"Published catalog-backed encounters for {_game}")
