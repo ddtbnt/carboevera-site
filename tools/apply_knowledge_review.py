@@ -171,3 +171,7 @@ for url in routes:
 # The astronomy catalog is public knowledge reused by the optional game practice.
 from publish_astronomy import publish as publish_astronomy
 print(f"Published {publish_astronomy()} public astronomy records and VI Stardust practice")
+
+# Render the editorial astronomy articles and the canonical Encyclopedia index.
+from publish_astronomy_wiki import publish as publish_astronomy_wiki
+print(f"Published {publish_astronomy_wiki()} bilingual astronomy Wiki articles")
