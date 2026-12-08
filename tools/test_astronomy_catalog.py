@@ -64,7 +64,7 @@ class CatalogTests(unittest.TestCase):
             public=json.loads(first[Path('adventure/astronomy-catalog.v1.json')])
             self.assertEqual(public,self.data)
             self.assertIn(b'ce-stardust-observatory',first[Path('vi/adventure/games/stardust-flap/index.html')])
-            self.assertIn(b'stardust-flap-flight.v1.js',first[Path('vi/adventure/games/stardust-flap/index.html')])
+            self.assertIn(b'stardust-flap-flight.v2.js',first[Path('vi/adventure/games/stardust-flap/index.html')])
             for relative in ('en/adventure/astronomy-library/','vi/adventure/kho-thien-van/'):
                 page=first[Path(relative)/'index.html']
                 self.assertIn(b'id="jupiter-europa"',page)
