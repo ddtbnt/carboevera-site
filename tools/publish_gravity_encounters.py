@@ -44,7 +44,8 @@ def mode_engine(source: str) -> str:
         'r.best=Math.max(r.best||0,sc); r.stars=Math.max(r.stars||0,st);': 'm.best=Math.max(m.best||0,sc); m.stars=Math.max(m.stars||0,st);',
         'bestEl.textContent=r.best;': 'bestEl.textContent=m.best;',
         'u.searchParams.set("challenge",String(sc));return': '''u.searchParams.set("challenge",String(sc));
-   if(G.recordMode){u.searchParams.set("mode",G.recordMode);u.searchParams.set("seed",String(G.activeSeed));}
+   if(G.recordMode){u.searchParams.set("mode",G.recordMode);u.searchParams.set("seed",String(G.activeSeed));
+     if(G.ruleSet)u.searchParams.set("rules",G.ruleSet);}
    return''',
     }
     for old, new in patches.items():
