@@ -5,6 +5,10 @@ import json
 from pathlib import Path
 import re
 from shutil import copyfile
+from urllib.parse import urlsplit
+
+from astronomy_seed import expand
+from render_astronomy_library import publish_library
 
 BASE = Path(__file__).resolve().parents[1]
 BEGIN = "<!-- ce-stardust-observatory:begin -->"
@@ -21,13 +25,13 @@ def need(ok, detail):
 
 
 def validate(data):
-    need(data.get("schemaVersion") == 1 and data.get("defaultLocale") == "vi", "Invalid catalog version")
+    need(data.get("schemaVersion") == 1 and data.get("defaultLocale") == "en", "Invalid catalog version")
     records, sources, profiles = (data[k] for k in ("records", "sources", "gameProfiles"))
     for key, source in sources.items():
         need(ID.fullmatch(key) and source["url"].startswith("https://") and source["publisher"], f"Bad source: {key}")
     for key, row in records.items():
         parent = row.get("parentId")
-        need(ID.fullmatch(key) and row["name"]["vi"] and row["fact"]["vi"], f"Bad record: {key}")
+        need(ID.fullmatch(key) and all(row[key].get(locale) for key in ("name", "fact") for locale in ("en", "vi")), f"Bad record: {key}")
         need(row["system"] in ("solar-system", "outside-solar-system"), f"Bad setting: {key}")
         need(row["sourceIds"] and set(row["sourceIds"]) <= set(sources), f"Bad evidence: {key}")
         need(not parent or parent in records and records[parent]["system"] == row["system"], f"Bad parent: {key}")
@@ -36,6 +40,17 @@ def validate(data):
             need(parent not in seen, f"Orbital hierarchy loop: {key}")
             seen.add(parent)
             parent = records[parent].get("parentId")
+        need(row.get("status") in {"established","observed","reported","mixed-evidence","candidate","hypothesis"}, f"Bad evidence status: {key}")
+        detail = row.get("sourceUrl")
+        if detail:
+            parsed = urlsplit(detail)
+            provider_hosts = {urlsplit(sources[s]["url"]).hostname for s in row["sourceIds"]}
+            need(parsed.scheme == "https" and parsed.hostname in provider_hosts and not parsed.username and not parsed.password,
+                 f"Unattributed detail link: {key}")
+        for claim in row.get("claims", []):
+            need(claim["state"] in {"catalogued","observed","inferred","candidate","hypothesis"} and claim["text"]["vi"] and claim["text"]["en"],
+                 f"Bad claim: {key}")
+            need(bool(claim["sourceIds"]) and set(claim["sourceIds"]) <= set(row["sourceIds"]), f"Claim source mismatch: {key}")
         if "profileId" in row:
             profile = profiles[row["profileId"]]
             need(row["type"] in profile["scienceRecordTypes"] and profile["model"] == "illustrative", f"Bad model: {key}")
@@ -46,6 +61,14 @@ def validate(data):
             else:
                 need(kind in ("announced", "occurred", "published", "discovered"), f"Bad date role: {key}")
                 date.fromisoformat(when)
+    seen_edges = set()
+    for edge in data.get("relations", []):
+        left, relation, right = edge["from"],edge["kind"],edge["to"]
+        triplet = (left, relation, right)
+        need(left in records and right in records and left != right and relation in {"observed-with","often-confused-with","related-phenomenon"},
+             f"Bad relation: {triplet}")
+        need(triplet not in seen_edges, f"Duplicate relation: {triplet}")
+        seen_edges.add(triplet)
     for key in ("swift-tde-2025abcr", "rubin-2025-mn45"):
         need(key in records, f"Missing practice record: {key}")
     return data
@@ -82,7 +105,7 @@ def render_panel(data):
 def publish(root=BASE):
     publishing, site = root / "publishing", root / "site"
     catalog = publishing / "astronomy-catalog.v1.json"
-    data = validate(json.loads(catalog.read_text("utf-8")))
+    data = validate(expand(json.loads(catalog.read_text("utf-8")), publishing))
     target = site / "vi/adventure/games/stardust-flap/index.html"
     original = target.read_text("utf-8")
     need(original.count(TARGET) == 1 and "</head>" in original, "Stardust VI anchor moved")
@@ -92,7 +115,7 @@ def publish(root=BASE):
     rendered = normalized.replace(TARGET, TARGET + render_panel(data).strip("\n") + "\n", 1)
     rendered = rendered.replace("</head>", '<link rel="stylesheet" href="/adventure/stardust-observatory.v1.css">\n</head>', 1)
     target.write_text(rendered, "utf-8")
-    copyfile(catalog, site / "adventure/astronomy-catalog.v1.json")
+    (site / "adventure/astronomy-catalog.v1.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
     for extension in ("js", "css"):
         copyfile(publishing / f"stardust-observatory/stardust-observatory.{extension}", site / f"adventure/stardust-observatory.v1.{extension}")
     # Only replace the one exact sentence per locale in the shared game copy.
@@ -108,6 +131,7 @@ def publish(root=BASE):
     ):
         copy_text = copy_text.replace(old, new)
     game_copy.write_text(copy_text, "utf-8")
+    publish_library(root, data)
     return len(data["records"])
 
 

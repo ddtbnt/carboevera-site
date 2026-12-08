@@ -1,0 +1,46 @@
+spkid,designation,name,orbitClass
+1000036,1P,Halley,HTC
+1000025,2P,Encke,ETc
+1000026,4P,Faye,JFc
+1000017,6P,d'Arrest,JFc
+1000027,15P,Finlay,JFc
+1000008,16P,Brooks,JFc
+1000044,17P,Holmes,JFc
+1000005,19P,Borrelly,JFc
+1000032,21P,Giacobini-Zinner,JFc
+1000054,22P,Kopff,JFc
+1000009,23P,Brorsen-Metcalf,HTC
+1000034,26P,Grigg-Skjellerup,JFc
+1000016,27P,Crommelin,HTC
+1000063,28P,Neujmin,JFc
+1000015,32P,Comas Sola,JFc
+1000018,33P,Daniel,JFc
+1000043,35P,Herschel-Rigollet,HTC
+1000028,37P,Forbes,JFc
+1000045,45P,Honda-Mrkos-Pajdusakova,JFc
+1000003,47P,Ashbrook-Jackson,JFc
+1000049,48P,Johnson,JFc
+1000002,49P,Arend-Rigaux,JFc
+1000001,50P,Arend,JFc
+1000038,51P,Harrington,JFc
+1000039,52P,Harrington-Abell,JFc
+1000019,54P,de Vico-Swift-NEAT,JFc
+1000023,57P,duToit-Neujmin-Delporte,JFc
+1000048,58P,Jackson-Neujmin,JFc
+1000050,59P,Kearns-Kwee,JFc
+1000035,65P,Gunn,JFc
+1000021,66P,du Toit,JFc
+1000012,67P,Churyumov-Gerasimenko,JFc
+1000051,68P,Klemola,JFc
+1000053,70P,Kojima,JFc
+1000014,71P,Clark,JFc
+1000020,72P,Denning-Fujikawa,JFc
+1000052,75D,Kohoutek,JFc
+1000059,77P,Longmore,JFc
+1000030,78P,Gehrels,JFc
+1000022,79P,du Toit-Hartley,JFc
+1000031,82P,Gehrels,ETc
+1000033,84P,Giclas,JFc
+1000004,85D,Boethin,JFc
+1000010,87P,Bus,ETc
+1000046,88P,Howell,JFc

@@ -1,0 +1,65 @@
+parent,iauNumber,name,designation,discoveryYear
+mars,I,Phobos,,1877
+mars,II,Deimos,,1877
+jupiter,I,Io,,1610
+jupiter,II,Europa,,1610
+jupiter,III,Ganymede,,1610
+jupiter,IV,Callisto,,1610
+jupiter,V,Amalthea,,1892
+jupiter,VI,Himalia,,1904
+jupiter,VII,Elara,,1905
+jupiter,VIII,Pasiphae,,1908
+jupiter,IX,Sinope,,1914
+jupiter,X,Lysithea,,1938
+jupiter,XI,Carme,,1938
+jupiter,XII,Ananke,,1951
+jupiter,XIII,Leda,,1974
+jupiter,XIV,Thebe,S/1979 J2,1979
+saturn,I,Mimas,,1789
+saturn,II,Enceladus,,1789
+saturn,III,Tethys,,1684
+saturn,IV,Dione,,1684
+saturn,V,Rhea,,1672
+saturn,VI,Titan,,1655
+saturn,VII,Hyperion,,1848
+saturn,VIII,Iapetus,,1671
+saturn,IX,Phoebe,,1898
+saturn,XII,Helene,S/1980 S6,1980
+saturn,XIII,Telesto,S/1980 S13,1980
+saturn,XIV,Calypso,S/1980 S25,1980
+saturn,XV,Atlas,S/1980 S28,1980
+saturn,XVI,Prometheus,S/1980 S27,1980
+saturn,XVII,Pandora,S/1980 S26,1980
+uranus,I,Ariel,,1851
+uranus,II,Umbriel,,1851
+uranus,III,Titania,,1787
+uranus,IV,Oberon,,1787
+uranus,V,Miranda,,1948
+uranus,VI,Cordelia,S/1986 U7,1986
+uranus,VII,Ophelia,S/1986 U8,1986
+uranus,VIII,Bianca,S/1986 U9,1986
+uranus,IX,Cressida,S/1986 U3,1986
+uranus,X,Desdemona,S/1986 U6,1986
+uranus,XI,Juliet,S/1986 U2,1986
+uranus,XII,Portia,S/1986 U1,1986
+uranus,XIII,Rosalind,S/1986 U4,1986
+uranus,XIV,Belinda,S/1986 U5,1986
+uranus,XV,Puck,S/1985 U1,1985
+neptune,I,Triton,,1846
+neptune,II,Nereid,,1949
+neptune,III,Naiad,S/1989 N6,1989
+neptune,IV,Thalassa,S/1989 N5,1989
+neptune,V,Despina,S/1989 N3,1989
+neptune,VI,Galatea,S/1989 N4,1989
+neptune,VII,Larissa,S/1989 N2,1989
+neptune,VIII,Proteus,S/1989 N1,1989
+neptune,IX,Halimede,S/2002 N1,2002
+neptune,X,Psamathe,S/2003 N1,2003
+neptune,XI,Sao,S/2002 N2,2002
+neptune,XII,Laomedeia,S/2002 N3,2002
+neptune,XIII,Neso,S/2002 N4,2002
+pluto,I,Charon,S/1978 P1,1978
+pluto,II,Nix,S/2005 P2,2005
+pluto,III,Hydra,S/2005 P1,2005
+pluto,IV,Kerberos,S/2011 (134340) 1,2011
+pluto,V,Styx,S/2012 (134340) 1,2012
