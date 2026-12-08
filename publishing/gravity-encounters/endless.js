@@ -53,9 +53,46 @@ function hitRock(scene,x,y,at) {
   }
   return null;
 }
-function select(rng,n,pool,last,canClear) {
+// A stream chooses a fresh entry position and slant on each pass. Time, not the
+// renderer or a launch, determines the rock's position, so predictions agree.
+function fallStreams(rng,n,pool) {
+  var ids=pool.endless.rocks.filter(function(id){return pool.records[id] && pool.records[id].type==="asteroid";});
+  if(!ids.length)return [];
+  return Array.from({length:n<2?2:3},function(_,i) {
+    return {id:pick(rng,ids), seed:Math.floor(rng()*0x7fffffff),
+      start:between(rng,0.35,1.12)+i*1.1, period:between(rng,4.35,5.6),
+      speed:between(rng,185,238)+Math.min(n*2.2,42), size:between(rng,13,18)+Math.min(n*0.3,4)};
+  });
+}
+function mix(seed,cycle) {
+  var x=(seed+Math.imul(cycle+1,0x9e3779b9))|0;
+  x=Math.imul(x^(x>>>16),0x21f0aaad);
+  x=Math.imul(x^(x>>>15),0x735a2d97);
+  return ((x^(x>>>15))>>>0)/4294967296;
+}
+function falling(stream,at) {
+  var elapsed=at-stream.start;
+  if(elapsed<0)return null;
+  var cycle=Math.floor(elapsed/stream.period), dt=elapsed-cycle*stream.period;
+  var y=-32+stream.speed*dt;
+  if(y>535)return null;
+  var r=stream.size, drift=38*(mix(stream.seed^0x624faac,cycle)-0.5);
+  return {id:stream.id,x:218+332*mix(stream.seed,cycle)+drift*dt,y:y,r:r,dx:drift,dy:stream.speed,cycle:cycle};
+}
+function hitFall(scene,x,y,at) {
+  var streams=scene.falls||[];
+  for(var i=0;i<streams.length;i++){
+    var p=falling(streams[i],at);
+    if(!p)continue;
+    var dx=x-p.x,dy=y-p.y,r=p.r+5;
+    if(dx*dx+dy*dy<r*r)return p;
+  }
+  return null;
+}
+function select(rng,n,pool,last,canClear,withFalls) {
   for(var i=0;i<18;i++) {
     var scene=make(rng,n,pool,last&&last.rockId);
+    if(withFalls)scene.falls=fallStreams(rng,n,pool);
     if(canClear(scene)) return scene;
   }
   // The random search is bounded. Softening only the hazards retains the new map if possible.
@@ -66,9 +103,13 @@ function select(rng,n,pool,last,canClear) {
   var safe=make(rng,0,pool,last&&last.rockId);
   // Keep the title, moon and debris, but clear the whole direct corridor.
   safe.target.y=250; safe.target.r=30;
+  if(withFalls) {
+    safe.falls=fallStreams(rng,0,pool).slice(0,1);
+    if(safe.falls.length)safe.falls[0].start=7.75;
+  }
   safe.planets=safe.planets.map(function(p,i){return Object.assign({},p,{y:i?407:94});});
   safe.fragments=safe.fragments.map(function(bit){return Object.assign({},bit,{y:380,ay:35});});
   return canClear(safe)?safe:(last||safe);
 }
-root.CEGravityEndless={make:make,select:select,rockPosition:rockPosition,hitRock:hitRock,attempts:attempts,rng:rng};
+root.CEGravityEndless={make:make,select:select,rockPosition:rockPosition,hitRock:hitRock,attempts:attempts,rng:rng,falling:falling,hitFall:hitFall};
 })(typeof window!=="undefined"?window:globalThis);

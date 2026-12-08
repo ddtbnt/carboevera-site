@@ -13,6 +13,13 @@ var CATALOG = window.CEGravityCatalog || {};
 var ENDLESS = window.CEGravityEndless, params = new URLSearchParams(window.location ? window.location.search : "");
 var STAGE_MODE = !!(ENDLESS && CATALOG.endless && (params.get("mode")==="endless" ||
   (params.get("mode")!=="classic" && !params.has("daily") && !params.has("challenge") && !params.has("seed"))));
+// Earlier shared Endless challenges remain comparable with the original rules.
+var FALL_MODE = STAGE_MODE && (params.get("rules")==="2" || !params.has("challenge"));
+var FALL_WORDS = {
+  en:{meteor:"A falling space rock hit the probe ({moon}).",label:"Falling rock",desc:"Rocks can sweep down across your flight path."},
+  vi:{meteor:"Tàu va phải thiên thạch rơi ({moon}).",label:"Thiên thạch rơi",desc:"Thiên thạch có thể rơi từ trên xuống, cắt ngang đường bay."},
+  fr:{meteor:"La sonde a heurté un bloc rocheux en chute ({moon}).",label:"Bloc en chute",desc:"Des blocs rocheux peuvent traverser la trajectoire de haut en bas."}
+};
 var STAGE_WORDS = {
   en:{mode:"Endless",stop:"End run & save score",sector:"Sector",clears:"Sectors cleared",rocks:"Debris from {moon} crossed your path.",field:"Debris: ",planet:"Crashed into {moon}.",runOver:"No launches left. Run over.",voluntary:"You ended this run.",desc:"New orbits and drifting debris in every sector. Clear the ring to fly on; miss all your launches and the run ends.",physical:"Real catalog names; this game's orbits and debris fields are fictional.",catalog:"Explore the astronomy catalog"},
   vi:{mode:"Vô hạn",stop:"Dừng và lưu điểm",sector:"Chặng",clears:"Chặng đã vượt",rocks:"Tàu va vào mảnh vỡ của {moon}.",field:"Mảnh vỡ: ",planet:"Tàu va vào {moon}.",runOver:"Hết lượt phóng. Kết thúc chuyến bay.",voluntary:"Bạn đã dừng chuyến bay.",desc:"Mỗi chặng có bố cục mới và mảnh vỡ trôi ngang. Vào vòng đích để đi tiếp; hết lượt phóng thì kết thúc.",physical:"Tên lấy từ Kho thiên văn; quỹ đạo và các cụm mảnh vỡ trong game là hư cấu.",catalog:"Tra cứu Kho thiên văn"},
@@ -102,6 +109,7 @@ window.CE_GAME = {
   size: { w: 800, h: 500 },
   recordMode: STAGE_MODE ? "endless" : "",
   modeWords: STAGE_MODE ? STAGE_WORDS : null,
+  ruleSet: FALL_MODE ? "2" : "",
   strings: {
     en: {
       windowOpen: "Launch window closes in", lastWindow: "Final window (−15 pts) closes in", missedWindow: "Final launch window missed", seconds: "s", orbitHint: "Planets follow simplified circular paths. The dotted preview accounts for motion during flight.",
@@ -165,6 +173,7 @@ window.CE_GAME = {
       stageRng=ENDLESS.rng(runSeed);
     }
     var stageWords = STAGE_WORDS[ctx.lang] || STAGE_WORDS.en;
+    var fallWords = FALL_WORDS[ctx.lang] || FALL_WORDS.en;
     function maxLaunches() { return STAGE_MODE ? ENDLESS.attempts(levelIdx) : MAX_LAUNCHES; }
     var words = MOON_WORDS[ctx.lang] || MOON_WORDS.en;
 
@@ -172,7 +181,7 @@ window.CE_GAME = {
       var r=(CATALOG.records||{})[id];
       return r && r.name && (r.name[ctx.lang] || (ctx.lang==="fr" && FR_NAMES[id]) || r.name.en) || id;
     }
-    function effect(kind,id) { return (words[kind]||stageWords[kind]).replace("{moon}",astronomyName(id)); }
+    function effect(kind,id) { return (words[kind]||stageWords[kind]||fallWords[kind]).replace("{moon}",astronomyName(id)); }
     function formatEffect(kind,id,pattern) { return words[pattern].replace("{effect}",effect(kind,id)); }
     function reportFlight(result) {
       if (!lastFlightEl) return;
@@ -215,7 +224,7 @@ window.CE_GAME = {
 
     function setupLevel() {
       if (STAGE_MODE) {
-        scene=ENDLESS.select(stageRng,levelIdx,CATALOG,scene,canClear);
+        scene=ENDLESS.select(stageRng,levelIdx,CATALOG,scene,canClear,FALL_MODE);
         time=0;
       }
       moons=STAGE_MODE ? scene.moons : (MOONS ? MOONS.encounters(levelIdx,CATALOG) : []);
@@ -319,6 +328,10 @@ window.CE_GAME = {
         return Math.hypot(probe.x - orbit.x, probe.y - orbit.y) < planet.r + 5;
       });
       if (hit) return hit.id ? {kind:"planet",id:hit.id,x:probe.x,y:probe.y} : "crashed";
+      if(layout.falls) {
+        var fall=ENDLESS.hitFall(layout,probe.x,probe.y,at+FLIGHT_STEP);
+        if(fall)return {kind:"meteor",id:fall.id,x:probe.x,y:probe.y};
+      }
       if(layout.fragments) {
         var bit=ENDLESS.hitRock(layout,probe.x,probe.y,at+FLIGHT_STEP);
         if(bit) return {kind:"rocks",id:bit.id,x:probe.x,y:probe.y};
@@ -638,6 +651,26 @@ window.CE_GAME = {
         }
       });
 
+      // Bright heads and downward tails distinguish these from the drifting debris.
+      (lvl().falls||[]).forEach(function(stream){
+        var rock=ENDLESS.falling(stream,orbitTime);
+        if(!rock || rock.y<-6 || rock.y>H+rock.r)return;
+        var tx=rock.x-rock.dx*.26,ty=rock.y-rock.dy*.26;
+        var plume=g.createLinearGradient(tx,ty,rock.x,rock.y);
+        plume.addColorStop(0,"rgba(255,95,69,0)");
+        plume.addColorStop(1,"#ffc172");
+        g.strokeStyle=plume;g.lineWidth=rock.r*.95;g.lineCap="round";
+        g.beginPath();g.moveTo(tx,ty);g.lineTo(rock.x,rock.y);g.stroke();g.lineCap="butt";
+        var core=g.createRadialGradient(rock.x-4,rock.y-5,2,rock.x,rock.y,rock.r);
+        core.addColorStop(0,"#fff5cf");core.addColorStop(0.55,"#ffa06e");core.addColorStop(1,"#a93f41");
+        g.fillStyle=core;g.strokeStyle="#ffe3b0";g.lineWidth=1.5;
+        g.beginPath();g.arc(rock.x,rock.y,rock.r,0,Math.PI*2);g.fill();g.stroke();
+        if(rock.y>36) {
+          g.font="600 12px system-ui,sans-serif";g.textAlign="center";g.fillStyle="#ffe3b0";
+          g.fillText(fallWords.label,rock.x,rock.y+rock.r+15,150);
+        }
+      });
+
       /* target ring */
       var tg = lvl().target;
       var pulse = reducedMotion ? 1 : 1 + Math.sin(time * 3) * 0.08;
@@ -702,7 +735,7 @@ window.CE_GAME = {
         });
         g.globalAlpha = 1;
         if(marker) {
-          var crash=["moonCrash","planet","rocks"].includes(marker.kind);
+          var crash=["moonCrash","planet","rocks","meteor"].includes(marker.kind);
           g.beginPath();
           g.arc(marker.x,marker.y,11,0,6.29);
           g.strokeStyle=crash?"#ff8797":"#ffe8b3";
@@ -784,6 +817,7 @@ window.CE_GAME = {
 };
 if(STAGE_MODE) Object.keys(STAGE_WORDS).forEach(function(lang) {
   var w=STAGE_WORDS[lang];
+  if(FALL_MODE) w.desc+=" "+FALL_WORDS[lang].desc;
   var rule=window.CE_GAME.rules[lang];
   window.CE_GAME.rules[lang]=rule.slice(0,rule.lastIndexOf("<p>"))+"<p>"+w.desc+" "+w.physical+"</p>";
 });
