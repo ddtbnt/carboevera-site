@@ -25,7 +25,7 @@ def wire_game(game):
         ('    create: function (ctx) {', '''    create: function (ctx) {
       var flight = window.CE_STARDUST_FLIGHT.create(ctx, CE_STARDUST_FLIGHT_RECORDS);'''),
         ('        if (lv !== lastHud)', '''        var encounterCue = flight.hud();
-        if (encounterCue) lv += " · " + encounterCue;
+        if (encounterCue) lv = encounterCue + " · " + lv;
         if (lv !== lastHud)'''),
         ('      function endRun(cause) {', '''      var catalogCauses = CE_STARDUST_FLIGHT_CAUSES;
       function endRun(cause) {'''),
