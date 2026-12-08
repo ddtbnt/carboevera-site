@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 from astronomy_seed import expand
 from render_astronomy_library import publish_library
+from publish_stardust_flight import publish_scored_flight
 
 BASE = Path(__file__).resolve().parents[1]
 BEGIN = "<!-- ce-stardust-observatory:begin -->"
@@ -114,6 +115,7 @@ def publish(root=BASE):
     normalized = normalized.replace(OLD_COPY, NEW_COPY)
     rendered = normalized.replace(TARGET, TARGET + render_panel(data).strip("\n") + "\n", 1)
     rendered = rendered.replace("</head>", '<link rel="stylesheet" href="/adventure/stardust-observatory.v1.css">\n</head>', 1)
+    rendered = publish_scored_flight(root, data, rendered)
     target.write_text(rendered, "utf-8")
     (site / "adventure/astronomy-catalog.v1.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", "utf-8")
     for extension in ("js", "css"):

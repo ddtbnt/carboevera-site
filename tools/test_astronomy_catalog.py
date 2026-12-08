@@ -52,7 +52,7 @@ class CatalogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             shutil.copytree(self.pub,root/'publishing')
-            for path in ('adventure/games-data.js','adventure/index.html','vi/adventure/index.html','vi/adventure/games/stardust-flap/index.html'):
+            for path in ('adventure/games-data.js','adventure/games/stardust-flap.js','adventure/index.html','vi/adventure/index.html','vi/adventure/games/stardust-flap/index.html'):
                 dest=root/'site'/path
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(BASE/'site'/path,dest)
@@ -64,6 +64,7 @@ class CatalogTests(unittest.TestCase):
             public=json.loads(first[Path('adventure/astronomy-catalog.v1.json')])
             self.assertEqual(public,self.data)
             self.assertIn(b'ce-stardust-observatory',first[Path('vi/adventure/games/stardust-flap/index.html')])
+            self.assertIn(b'stardust-flap-flight.v1.js',first[Path('vi/adventure/games/stardust-flap/index.html')])
             for relative in ('en/adventure/astronomy-library/','vi/adventure/kho-thien-van/'):
                 page=first[Path(relative)/'index.html']
                 self.assertIn(b'id="jupiter-europa"',page)
