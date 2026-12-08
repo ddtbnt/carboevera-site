@@ -6,6 +6,8 @@ from json import dumps
 import re
 
 from publish_stories import BASE, ROOT, Shell, write
+from publish_reader_journey import (L, chapter_navigation, controls_with_print, map_path,
+                                    print_dialog, publish_reading_journey, section_picker)
 
 ROUTE = "read/before-the-light"
 LEGACY_ROUTE = "read/before-the-light-review"
@@ -209,17 +211,23 @@ def publish(lang):
 """
     output = prefix + f"""
 <main id="main"><section class="block"><div class="wrap" style="max-width:860px">
-<nav><a href="/{lang}/read/">{room_label}</a> ·
-<a href="/{lang}/ages/vol-000/">{book}</a> · <a href="/{lang}/sagas/saga-001/">{saga}</a></nav>
+{map_path(lang, "chapter")}
+<p><a href="/{lang}/ages/vol-000/">{escape(L[lang].contents)}</a> · <a href="/{lang}/sagas/saga-001/">{escape(saga)}</a></p>
 <p class="eyebrow knowledge-kicker">{edition}</p>
 <h1 class="sec knowledge-title">{title}</h1>
 <p>{series}</p>
 
+<p class="ce-print-title">{escape(title)} · {escape(L[lang].chapter)}</p>
 {chapter_audio(lang, digest)}
-<article class="reader" id="scrollReader" aria-label="{title}">{article}</article>
+<div id="read-text"></div>
+{controls_with_print(shell.controls, lang)}
+{section_picker(lang)}
+<article class="reader" id="scrollReader" aria-label="{escape(title)}">{article}</article>
+{chapter_navigation(lang)}
 {science_notes(lang)}
 {form}
 </div></section></main>
+{print_dialog(lang)}
 """ + shell.footer
     write(route, output)
     write(f"/{lang}/{LEGACY_ROUTE}/", f"""<!doctype html>
@@ -229,16 +237,9 @@ def publish(lang):
 </head><body>{chapter_link}</body></html>
 """)
     link_library_pages(lang, route, chapter_link)
-    room = ROOT / lang / "read/index.html"
-    current = room.read_text(encoding="utf-8")
-    if 'id="before-the-light-review-link"' not in current:
-        marker = '<div class="resume-banner"'
-        if marker not in current:
-            raise ValueError("Reading room insertion marker missing")
-        card = (f'<p id="before-the-light-review-link">{chapter_link}</p>\n')
-        room.write_text(current.replace(marker, card + marker, 1), encoding="utf-8")
 
 
 if __name__ == "__main__":
     for language in LOCALES:
         publish(language)
+    publish_reading_journey(LOCALES, Shell)
