@@ -4,12 +4,12 @@ import re
 
 IDS = ("jupiter", "jupiter-io", "jupiter-europa", "saturn", "saturn-titan", "saturn-enceladus",
        "jpl-1000036", "jpl-1000025", "comet-3i-atlas", "rubin-2025-mn45", "swift-tde-2025abcr")
-VISION = "/adventure/games/stardust-flap-flight.v1.js"
+VISION = "/adventure/games/stardust-flap-flight.v2.js"
 ORIGINAL = "/adventure/games/stardust-flap.js"
 CASES = {
     "planet": ("Chạm hành tinh hoặc vệ tinh", "Quỹ đạo và kích thước trong game đã được giản lược."),
-    "comet": ("Chạm sao chổi", "Vệt nét đứt báo trước vùng sao chổi sẽ bay qua."),
-    "asteroid": ("Chạm tiểu hành tinh hoặc đá vụn", "Các mảnh đá đi theo những đường khác nhau trong vùng cảnh báo."),
+    "comet": ("Chạm sao chổi", "Trong game, sao chổi bay ngang qua với chiếc đuôi sáng."),
+    "asteroid": ("Chạm tiểu hành tinh hoặc đá vụn", "Các mảnh đá đi theo những đường khác nhau."),
     "fragment": ("Chạm mảnh văng từ cảnh sao bị xé", "Ngoài đời, lực hút chênh lệch của hố đen kéo ngôi sao thành dòng vật chất, không phải các tảng đá. Mảnh sáng ở đây là hiệu ứng game."),
 }
 
@@ -24,8 +24,8 @@ def wire_game(game):
     pairs = (
         ('    create: function (ctx) {', '''    create: function (ctx) {
       var flight = window.CE_STARDUST_FLIGHT.create(ctx, CE_STARDUST_FLIGHT_RECORDS);'''),
-        ('        if (lv !== lastHud)', '''        var encounterCue = flight.hud();
-        if (encounterCue) lv = encounterCue + " · " + lv;
+        ('        if (lv !== lastHud)', '''        var encounterName = flight.hud();
+        if (encounterName) lv = encounterName + " · " + lv;
         if (lv !== lastHud)'''),
         ('      function endRun(cause) {', '''      var catalogCauses = CE_STARDUST_FLIGHT_CAUSES;
       function endRun(cause) {'''),
@@ -36,7 +36,7 @@ def wire_game(game):
         ('            fact: ctx.t("death_" + deathCause + "_fact")', '''            fact: catalogCause ? catalogCause[1] : ctx.t("death_" + deathCause + "_fact")'''),
         ('        // Spawning.', '''        var encounterHit = flight.update(dt, player, hazardLoad() === 0 && !wind && !nova && !inNebula);
         if (encounterHit) { endRun(encounterHit); return; }
-        var encounterActive = !!flight.hud();
+        var encounterActive = flight.active();
 
         // Spawning.'''),
         ('if (kind === 1) nebT -= dt;', 'if (kind === 1 && !encounterActive) nebT -= dt;'),
@@ -74,16 +74,14 @@ def publish_scored_flight(root, data, html):
     storage.write_text(source.read_text("utf-8") + "\nvar CE_STARDUST_FLIGHT_RECORDS = " +
                        json.dumps(payload, ensure_ascii=False) + ";\nvar CE_STARDUST_FLIGHT_CAUSES = " +
                        json.dumps(CASES, ensure_ascii=False) + ";\n" + wire_game(game), "utf-8")
-    pattern = r'src="' + re.escape(ORIGINAL) + r'(?:\?[^"]*)?"'
+    pattern = r'src="(?:' + re.escape(ORIGINAL) + r'|/adventure/games/stardust-flap-flight\.v\d+\.js)(?:\?[^"]*)?"'
     updated, count = re.subn(pattern, 'src="' + VISION + '"', html)
-    if count == 0 and ('src="' + VISION + '"') in html:
-        updated = html
-    elif count != 1:
+    if count != 1:
         raise ValueError("Expected a single VI Stardust game script")
     updated = re.sub(r'<!-- ce-stardust-flight:begin -->.*?<!-- ce-stardust-flight:end -->', '', updated, flags=re.S)
     teaser = '<!-- ce-stardust-flight:begin -->' + (
-        '<p><strong>Mới trong lượt tính điểm:</strong> Xem vùng nét đứt, rồi bay cao hoặc thấp để tránh hành tinh, '
-        'vệ tinh, sao chổi và mảnh văng. Quỹ đạo, kích thước và thời gian chỉ để minh họa. '
+        '<p><strong>Mới trong lượt tính điểm:</strong> Hành tinh, '
+        'vệ tinh, sao chổi và mảnh văng có thể băng ngang đường bay. Quỹ đạo, kích thước và thời gian chỉ để minh họa. '
         '<a href="/vi/adventure/kho-thien-van/#jupiter">Sao Mộc</a> · '
         '<a href="/vi/adventure/kho-thien-van/#saturn">Sao Thổ</a> · '
         '<a href="/vi/adventure/kho-thien-van/#swift-tde-2025abcr">Hiện tượng sao bị xé</a>.</p>'
