@@ -134,6 +134,11 @@ def chapter_audio(lang, digest):
         source = f"{base}{suffix}.mp3"
         asset = ROOT / source.lstrip("/")
         if asset.is_file() and asset.stat().st_size:
+            if not suffix:
+                return f"""<section aria-labelledby="chapter-audio-heading" style="margin-block:1.5rem">
+<h2 id="chapter-audio-heading">Listen to Chapter 1</h2>
+<p><a class="btn btn-gold" href="/en/listen/before-the-light/">Open the listening room →</a></p>
+<p>A quiet player with saved progress, playback speed and a sleep timer.</p></section>"""
             return f"""
 <section aria-labelledby="chapter-audio-heading" style="margin-block:1.5rem">
 <h2 id="chapter-audio-heading">{title}</h2>
