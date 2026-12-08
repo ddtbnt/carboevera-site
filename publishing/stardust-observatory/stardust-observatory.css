@@ -1,0 +1,6 @@
+.ce-stardust-observatory{margin:2rem auto 0;max-width:46rem;padding:1rem;border:1px solid currentColor;border-radius:.8rem;color:var(--hero-text,inherit)}
+.ce-stardust-observatory button{margin:.25rem;padding:.55rem .8rem;min-height:44px;font:inherit}
+.ce-stardust-observatory button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.ce-stardust-observatory [data-routes]:not([hidden]){display:grid;gap:.5rem}
+.ce-stardust-observatory [data-blocked=true]{border:2px dashed currentColor}
+.ce-stardust-observatory [hidden]{display:none!important}

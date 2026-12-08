@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2026-12-08.1",
+  "defaultLocale": "vi",
+  "sources": {
+    "nasa-sun": {
+      "publisher": "NASA",
+      "url": "https://science.nasa.gov/sun/"
+    },
+    "nasa-earth": {
+      "publisher": "NASA",
+      "url": "https://science.nasa.gov/earth/"
+    },
+    "nasa-moon": {
+      "publisher": "NASA",
+      "url": "https://science.nasa.gov/moon/"
+    },
+    "nasa-jupiter": {
+      "publisher": "NASA",
+      "url": "https://science.nasa.gov/jupiter/jupiter-moons/"
+    },
+    "nasa-saturn": {
+      "publisher": "NASA",
+      "url": "https://science.nasa.gov/saturn/moons/"
+    },
+    "rubin-mn45": {
+      "publisher": "NSF–DOE Vera C. Rubin Observatory",
+      "url": "https://rubinobservatory.org/news/rubin-record-breaking-asteroid-pre-survey"
+    },
+    "nasa-swift": {
+      "publisher": "NASA / Swift",
+      "url": "https://science.nasa.gov/missions/swift/nasas-swift-sees-wandering-mega-black-hole-shredding-star/"
+    },
+    "esa-gaia": {
+      "publisher": "ESA / Gaia",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond"
+    },
+    "esa-webb": {
+      "publisher": "ESA / Webb",
+      "url": "https://esawebb.org/news/weic2619/"
+    },
+    "mnras-wd": {
+      "publisher": "MNRAS / Casewell et al.",
+      "url": "https://doi.org/10.1093/mnras/stag2307"
+    },
+    "noaa-g4": {
+      "publisher": "NOAA Space Weather Prediction Center",
+      "url": "https://swpc-drupal.woc.noaa.gov/news/g4-severe-geomagnetic-storm-levels-reached-19-jan-2026"
+    }
+  },
+  "records": {
+    "sol-sun": {
+      "type": "star",
+      "system": "solar-system",
+      "status": "established",
+      "name": {
+        "vi": "Mặt Trời"
+      },
+      "fact": {
+        "vi": "Mặt Trời là một ngôi sao tự phát ra ánh sáng."
+      },
+      "sourceIds": [
+        "nasa-sun"
+      ]
+    },
+    "earth": {
+      "type": "planet",
+      "system": "solar-system",
+      "status": "established",
+      "name": {
+        "vi": "Trái Đất"
+      },
+      "fact": {
+        "vi": "Trái Đất chuyển động quanh Mặt Trời."
+      },
+      "sourceIds": [
+        "nasa-earth"
+      ],
+      "parentId": "sol-sun"
+    },
+    "moon-luna": {
+      "type": "moon",
+      "system": "solar-system",
+      "status": "established",
+      "name": {
+        "vi": "Mặt Trăng"
+      },
+      "fact": {
+        "vi": "Mặt Trăng phản chiếu ánh sáng Mặt Trời."
+      },
+      "sourceIds": [
+        "nasa-moon"
+      ],
+      "parentId": "earth"
+    },
+    "jupiter": {
+      "type": "planet",
+      "system": "solar-system",
+      "status": "established",
+      "name": {
+        "vi": "Sao Mộc"
+      },
+      "fact": {
+        "vi": "Io, Europa, Ganymede và Callisto là bốn vệ tinh Galilei, không phải toàn bộ vệ tinh của Sao Mộc."
+      },
+      "sourceIds": [
+        "nasa-jupiter"
+      ],
+      "parentId": "sol-sun"
+    },
+    "jupiter-io": {
+      "type": "moon",
+      "system": "solar-system",
+      "status": "established",
+      "name": {
+        "vi": "Io"
+      },
+      "fact": {
+        "vi": "Io có nhiều núi lửa đang hoạt động."
+      },
+      "sourceIds": [
+        "nasa-jupiter"
+      ],
+      "parentId": "jupiter",
+      "profileId": "orbiting-moon"
+    },
+    "jupiter-europa": {
+      "type": "moon",
+      "system": "solar-system",
+      "status": "established",
+      "name": {
+        "vi": "Europa"
+      },
+      "fact": {
+        "vi": "Europa có lớp vỏ băng; các bằng chứng cho thấy có thể có đại dương bên dưới."
+      },
+      "sourceIds": [
+        "nasa-jupiter"
+      ],
+      "parentId": "jupiter",
+      "profileId": "orbiting-moon"
+    },
+    "jupiter-ganymede": {
+      "type": "moon",
+      "system": "solar-system",
+      "status": "established",
+      "name": {
+        "vi": "Ganymede"
+      },
+      "fact": {
+        "vi": "Ganymede là vệ tinh lớn nhất trong Hệ Mặt Trời."
+      },
+      "sourceIds": [
+        "nasa-jupiter"
+      ],
+      "parentId": "jupiter",
+      "profileId": "orbiting-moon"
+    },
+    "jupiter-callisto": {
+      "type": "moon",
+      "system": "solar-system",
+      "status": "established",
+      "name": {
+        "vi": "Callisto"
+      },
+      "fact": {
+        "vi": "Bề mặt Callisto có rất nhiều hố va chạm."
+      },
+      "sourceIds": [
+        "nasa-jupiter"
+      ],
+      "parentId": "jupiter",
+      "profileId": "orbiting-moon"
+    },
+    "saturn": {
+      "type": "planet",
+      "system": "solar-system",
+      "status": "established",
+      "name": {
+        "vi": "Sao Thổ"
+      },
+      "fact": {
+        "vi": "Bên cạnh các vành, Sao Thổ có nhiều vệ tinh, gồm Titan và Enceladus."
+      },
+      "sourceIds": [
+        "nasa-saturn"
+      ],
+      "parentId": "sol-sun"
+    },
+    "saturn-titan": {
+      "type": "moon",
+      "system": "solar-system",
+      "status": "established",
+      "name": {
+        "vi": "Titan"
+      },
+      "fact": {
+        "vi": "Titan có khí quyển dày; các hồ trên bề mặt chứa methane và ethane lỏng."
+      },
+      "sourceIds": [
+        "nasa-saturn"
+      ],
+      "parentId": "saturn",
+      "profileId": "orbiting-moon"
+    },
+    "saturn-enceladus": {
+      "type": "moon",
+      "system": "solar-system",
+      "status": "established",
+      "name": {
+        "vi": "Enceladus"
+      },
+      "fact": {
+        "vi": "Nước và các hạt băng phun ra từ vùng cực nam Enceladus."
+      },
+      "sourceIds": [
+        "nasa-saturn"
+      ],
+      "parentId": "saturn",
+      "profileId": "orbiting-moon"
+    },
+    "rubin-2025-mn45": {
+      "type": "asteroid",
+      "system": "solar-system",
+      "status": "reported",
+      "name": {
+        "vi": "Tiểu hành tinh 2025 MN45"
+      },
+      "fact": {
+        "vi": "Rubin đo được tiểu hành tinh ở vành đai chính này tự quay một vòng trong khoảng 1,88 phút. Đây là nhịp tự quay, không phải thời gian đi quanh Mặt Trời."
+      },
+      "sourceIds": [
+        "rubin-mn45"
+      ],
+      "dates": {
+        "announced": "2026-01-07"
+      },
+      "profileId": "rotating-asteroid"
+    },
+    "swift-tde-2025abcr": {
+      "type": "tidal-disruption-event",
+      "system": "outside-solar-system",
+      "status": "reported",
+      "name": {
+        "vi": "Sự kiện TDE 2025abcr"
+      },
+      "fact": {
+        "vi": "Một ngôi sao đi quá gần hố đen. Phía gần bị kéo mạnh hơn phía xa, xé ngôi sao thành dải vật chất. Tàu không làm sao vỡ."
+      },
+      "sourceIds": [
+        "nasa-swift"
+      ],
+      "dates": {
+        "announced": "2026-07-27",
+        "firstObservedMonth": "2025-11"
+      },
+      "profileId": "tidal-ribbon"
+    },
+    "gaia-dr4-dormant-black-holes": {
+      "type": "black-hole-catalog",
+      "system": "outside-solar-system",
+      "status": "reported",
+      "name": {
+        "vi": "Nhóm hố đen ngủ từ Gaia DR4"
+      },
+      "fact": {
+        "vi": "Gaia tìm thêm 23 hố đen ngủ bằng cách đo chuyển động của các sao đồng hành. Không cần nhìn thấy đĩa vật chất sáng quanh hố đen để lần ra nó."
+      },
+      "sourceIds": [
+        "esa-gaia"
+      ],
+      "dates": {
+        "announced": "2026-12-02"
+      }
+    },
+    "webb-ic348-brown-dwarfs": {
+      "type": "brown-dwarf-group",
+      "system": "outside-solar-system",
+      "status": "reported",
+      "name": {
+        "vi": "Nhóm sao lùn nâu trong IC 348"
+      },
+      "fact": {
+        "vi": "Webb nghiên cứu các vật thể trẻ, mờ trong ảnh hồng ngoại. Sao lùn nâu không đủ khối lượng để duy trì quá trình biến hydro thành heli như Mặt Trời."
+      },
+      "sourceIds": [
+        "esa-webb"
+      ],
+      "dates": {
+        "announced": "2026-09-15"
+      }
+    },
+    "backyard-worlds-white-dwarf-pairs": {
+      "type": "white-dwarf-pair-sample",
+      "system": "outside-solar-system",
+      "status": "mixed-evidence",
+      "name": {
+        "vi": "Các cặp sao lùn trắng từ Backyard Worlds"
+      },
+      "fact": {
+        "vi": "Nghiên cứu báo cáo 10 hệ có sao lùn trắng đi cùng vật thể lùn cực lạnh. Sáu cặp được xác nhận bằng quang phổ; bốn cặp còn là ứng viên."
+      },
+      "sourceIds": [
+        "mnras-wd"
+      ],
+      "dates": {
+        "published": "2026-12-02"
+      }
+    },
+    "noaa-2026-01-19-g4": {
+      "type": "geomagnetic-storm",
+      "system": "solar-system",
+      "status": "observed",
+      "name": {
+        "vi": "Bão địa từ G4 ngày 19/01/2026"
+      },
+      "fact": {
+        "vi": "Một đợt phun trào vật chất từ Mặt Trời tác động tới từ trường Trái Đất. Bão địa từ là phản ứng của môi trường từ quanh Trái Đất, không phải vật thể bay."
+      },
+      "sourceIds": [
+        "noaa-g4"
+      ],
+      "dates": {
+        "occurred": "2026-01-19"
+      },
+      "parentId": "earth",
+      "profileId": "space-weather-signal"
+    }
+  },
+  "gameProfiles": {
+    "orbiting-moon": {
+      "role": "moving-obstacle-or-destination",
+      "forGames": [
+        "solar-system-voyage"
+      ],
+      "scienceRecordTypes": [
+        "moon"
+      ],
+      "model": "illustrative",
+      "cue": [
+        "visible-orbit",
+        "textual-arrival-position"
+      ],
+      "fairness": [
+        "predict-before-launch",
+        "allow-wait",
+        "goal-moon-is-not-hazard"
+      ]
+    },
+    "rotating-asteroid": {
+      "role": "timing-practice",
+      "forGames": [
+        "stardust-flap"
+      ],
+      "scienceRecordTypes": [
+        "asteroid"
+      ],
+      "model": "illustrative",
+      "cue": [
+        "phase-label",
+        "striped-shape"
+      ],
+      "fairness": [
+        "preview-before-choice",
+        "failure-does-not-end-main-run"
+      ]
+    },
+    "tidal-ribbon": {
+      "role": "choose-safe-passage",
+      "forGames": [
+        "stardust-flap"
+      ],
+      "scienceRecordTypes": [
+        "tidal-disruption-event"
+      ],
+      "model": "illustrative",
+      "cue": [
+        "hazard-text",
+        "hatched-danger-lane"
+      ],
+      "fairness": [
+        "hazard-never-on-both-lanes",
+        "retry-without-penalty"
+      ]
+    },
+    "space-weather-signal": {
+      "role": "early-warning",
+      "forGames": [
+        "solar-flare-dash"
+      ],
+      "scienceRecordTypes": [
+        "geomagnetic-storm"
+      ],
+      "model": "illustrative",
+      "cue": [
+        "text",
+        "shape"
+      ],
+      "fairness": [
+        "preview-before-movement"
+      ]
+    }
+  }
+}
