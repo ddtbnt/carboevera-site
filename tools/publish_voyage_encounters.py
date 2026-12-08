@@ -189,12 +189,22 @@ def publish(root: Path, data: dict) -> None:
     version = hashlib.sha256(result.encode("utf-8")).hexdigest()[:12]
     pages = {}
     for locale in COPY:
-        page = site / locale / GAME.removesuffix(".js") / "index.html"
+        folder = site if locale == "en" else site / locale
+        page = folder / GAME.removesuffix(".js") / "index.html"
         original = page.read_text(encoding="utf-8")
         updated, count = re.subn(r'(/' + re.escape(GAME) + r')(?:\?[^"]*)?(?=")', r'\g<1>?v=voyage-' + version, original)
         if count != 1:
             raise ValueError(f"Voyage script tag missing or repeated for {locale}")
         pages[page] = updated
+    # Some builds add a localized English redirect. Leave it alone unless it actually hosts the game.
+    alias = site / "en" / GAME.removesuffix(".js") / "index.html"
+    if alias.exists():
+        original = alias.read_text(encoding="utf-8")
+        updated, count = re.subn(r'(/' + re.escape(GAME) + r')(?:\?[^"]*)?(?=")', r'\g<1>?v=voyage-' + version, original)
+        if count > 1:
+            raise ValueError("Voyage script tag repeated for the English alias")
+        if count:
+            pages[alias] = updated
     game.write_text(result, encoding="utf-8")
     for page, updated in pages.items():
         page.write_text(updated, encoding="utf-8")
