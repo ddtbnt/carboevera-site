@@ -153,7 +153,8 @@
       g.restore();
     }
     function hud() {
-      return live ? label(live) + (live.top ? " · Né xuống" : " · Né lên") : "";
+      return live ? (live.top ? "Né xuống" : "Né lên") + " · " +
+        (live.type === "planet" ? name(live.ids[0]) : label(live)) : "";
     }
     function state() {
       return live && { type: live.type, ids: live.ids.slice(), top: live.top, warning: live.age <= live.warning,
