@@ -15,8 +15,9 @@
     function sample() {
       if (step++ === 0) return "planet";
       if ((step - 2) % 2 === 0) return "comet";
+      if (step === 3) { previous = "fragment"; return previous; }
       if (!bag.length) {
-        bag = ["planet", "asteroid", "fragment"];
+        bag = step === 5 ? ["planet", "asteroid"] : ["planet", "asteroid", "fragment"];
         for (var i = bag.length - 1; i > 0; i--) {
           var j = Math.floor(ctx.rng() * (i + 1));
           var tmp = bag[i]; bag[i] = bag[j]; bag[j] = tmp;
