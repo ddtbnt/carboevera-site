@@ -141,12 +141,14 @@
       g.setLineDash([]);
       drawObjects(e);
       g.fillStyle = "rgba(10,15,35,.94)";
-      g.fillRect(W / 2 - 247, 13, 494, 57);
+      // Stay visible even when the site header overlaps the top of the canvas.
+      var cx = W * 0.64, cy = H * 0.5;
+      g.fillRect(cx - 247, cy - 34, 494, 68);
       g.textAlign = "center"; g.textBaseline = "middle";
-      g.font = "bold 23px system-ui, sans-serif"; g.fillStyle = "#fff3d3";
-      g.fillText((e.type === "fragment" && !warning ? "Mảnh sáng đang tản ra" : label(e)), W / 2, 33, 472);
-      g.font = "bold 20px system-ui, sans-serif"; g.fillStyle = "#c8f5ff";
-      g.fillText(e.top ? "Lối trống: BAY THẤP" : "Lối trống: BAY CAO", W / 2, 56);
+      g.font = "bold 26px system-ui, sans-serif"; g.fillStyle = "#fff3d3";
+      g.fillText((e.type === "fragment" && !warning ? "Mảnh sáng đang tản ra" : label(e)), cx, cy - 14, 472);
+      g.font = "bold 24px system-ui, sans-serif"; g.fillStyle = "#c8f5ff";
+      g.fillText(e.top ? "Lối trống: BAY THẤP" : "Lối trống: BAY CAO", cx, cy + 14);
       g.restore();
     }
     function hud() {
