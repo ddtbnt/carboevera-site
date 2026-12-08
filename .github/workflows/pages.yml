@@ -30,6 +30,7 @@ jobs:
         run: |
           python3 -m py_compile tools/apply_knowledge_review.py
           python3 tools/apply_knowledge_review.py
+          node --test tools/test_gravity_encounters.cjs tools/test_gravity_endless.cjs
       - name: Generate the public chapter review draft
         run: python3 tools/publish_chapter_review.py
       - name: Generate revision-matched listening room
