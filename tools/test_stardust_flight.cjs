@@ -38,7 +38,7 @@ test('encounters repeat deterministically, both giant planets orbit with named m
     if(ev.type==='planet') assert.equal(ev.objects.length,3);
     if(ev.type==='fragment' && !ev.warning) assert.equal(ev.objects.length,3);
   }
-  assert.deepEqual(order.slice(0,2), ['planet','comet']);
+  assert.deepEqual(order.slice(0,3), ['planet','comet','fragment']);
   assert.ok(order.filter(x=>x==='comet').length >= 7);
   for(const id of ['jupiter','jupiter-io','jupiter-europa','saturn','saturn-titan','saturn-enceladus','rubin-2025-mn45','swift-tde-2025abcr']) assert.ok(ids.has(id),id);
 });
