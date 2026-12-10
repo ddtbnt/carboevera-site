@@ -3,6 +3,7 @@ const test = require('node:test');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const logic = require('../publishing/primeval-drop/rules.js');
+const orbits = require('../publishing/primeval-drop/orbits.js');
 const game = fs.readFileSync(require.resolve('../publishing/primeval-drop/primeval-drop.js'), 'utf8');
 
 test('continuous terrain never overlaps; even late gates leave a reachable overlap for full-size drops', () => {
@@ -43,15 +44,19 @@ const probe = `
           if (next.rows) rows = next.rows;
           if (next.drops) drops = next.drops;
           if (next.ledges) ledges = next.ledges;
+          if (next.special) special = next.special;
+          if (next.elapsed !== undefined) elapsed = next.elapsed;
         },
         state: function() { return {d:d, water:water, rows:rows, drops:drops, effect:effect,
-          elapsed:elapsed, effectUntil:effectUntil, state:state, hazards:hazards}; },
-        advance: update, cross: crossRows, spawn: spawnHazard
+          elapsed:elapsed, special:special, effectUntil:effectUntil, state:state, hazards:hazards}; },
+        advance: update, cross: crossRows, spawn: spawnHazard, spawnSpecial: spawnSpecial, updateSpecial: updateSpecial
       };
 `;
 function harness(lang='en') {
   const entry={name:{en:'Test Object', vi:'Thiên thể thử', fr:'Objet test'}};
-  const window={ CEPrimevalRules: logic, CEPrimevalCatalog:{pools:{sun:[entry],meteor:[entry],rock:[entry],hole:[entry]}} };
+  const system={planet:{id:'jupiter',name:{en:'Jupiter'}},moons:[{id:'jupiter-io',name:{en:'Io'}},{id:'jupiter-europa',name:{en:'Europa'}}]};
+  const window={ CEPrimevalRules: logic, CEPrimevalOrbits:orbits,
+    CEPrimevalCatalog:{systems:[system,system],pools:{sun:[entry],meteor:[entry],rock:[entry],hole:[entry]}} };
   vm.runInNewContext(game.replace('      ctx.onPointer(function (e) {', probe + '      ctx.onPointer(function (e) {'), {window});
   const g=()=>{};
   const stats={end:[], score:null, level:null};
@@ -108,4 +113,66 @@ test('reuses localized catalog labels and never displays 0% for a live positive 
   qa.set({water:0});for(let i=0;i<110;i++)qa.advance(.01);
   assert.equal(stats.end.length,1);
   assert.match(stats.end[0][1].cause.title,/Bốc hơi/);
+});
+
+test('asteroid speed increases; 18 fast fragments leave the opposite flank safe', () => {
+  assert.ok(logic.asteroidSpeed(0,0) > 60);
+  assert.ok(logic.asteroidSpeed(0.999,1) > 140);
+  for(const dir of [1,-1]){
+    const x=dir===1?130:670;
+    const rays=logic.makeBurst(x,300,dir,logic.random(21));
+    assert.equal(rays.length,18);
+    assert.ok(rays.every(r=>Math.hypot(r.vx,r.vy)>=238));
+    for (const r of rays) for(let t=0;t<2.2;t+=.01) if(logic.shardOnScreen(r,t,800)) {
+      const distance=dir===1?740-r.x-r.vx*t:r.x+r.vx*t-60;
+      assert.ok(distance>=16+r.r);
+    }
+  }
+  assert.ok(logic.swept(-40,0,40,0,8));
+  assert.equal(logic.swept(-40,20,40,20,8),false);
+});
+
+test('nova and planet events alternate; orbiting bodies move and hits do not stack', () => {
+  const {qa,run}=harness();
+  qa.spawnSpecial();
+  assert.equal(qa.state().special.kind,'nova');
+  assert.equal(qa.state().special.fragments.length,18);
+  qa.spawnSpecial();
+  const system=qa.state().special;
+  assert.equal(system.kind,'orbits');
+  const first=orbits.sample(system,0), later=orbits.sample(system,.4);
+  assert.equal(first.length,3);
+  assert.equal(first[0].planet,true);
+  assert.notEqual(first[1].x,later[1].x);
+  assert.ok(later.every(b=>Math.abs(b.x-system.x)+b.r<=110.01));
+  assert.ok(first.slice(1).every(b=>b.r<first[0].r));
+  qa.set({d:{x:first[0].x,y:first[0].y,r:16},water:80});
+  qa.updateSpecial(.01,first[0].x,first[0].y);assert.equal(qa.state().water,67);
+  qa.updateSpecial(.01,first[0].x,first[0].y);assert.equal(qa.state().water,67);
+  run.start();assert.equal(qa.state().special,null);
+});
+
+test('a passing nova fragment has one nonterminal hit, and expires', () => {
+  const {qa}=harness();
+  const t=logic.burstDelay + .1;
+  qa.set({elapsed:t, water:6, d:{x:117,y:110,r:16},
+    special:{kind:'nova',x:90,y:110,born:0,hit:false,fragments:[{x:90,y:110,vx:270,vy:0,dir:1,r:6}]}});
+  qa.updateSpecial(.01,117,110);assert.equal(qa.state().water,1);
+  qa.updateSpecial(.01,117,110);assert.equal(qa.state().water,1);
+  qa.set({elapsed:4});qa.updateSpecial(.01,117,110);assert.equal(qa.state().special,null);
+});
+
+test('four moons stay outside their planet and leave the far flank clear', () => {
+  for(const planet of ['jupiter','saturn','uranus','neptune'])for(const dir of [1,-1]){
+    const s={x:dir===1?130:670,y:240,dir,phase:1.6,planet:{id:planet,name:planet},
+      moons:[1,2,3,4].map(id=>({id,name:String(id)}))};
+    for(let t=0;t<12;t+=.025){
+      const [p,...moons]=orbits.sample(s,t);
+      assert.equal(p.ring,planet==='saturn');
+      for (const m of moons){
+        assert.ok(Math.hypot(m.x-p.x,m.y-p.y)>m.r+p.r);
+        assert.ok(dir===1?m.x+m.r+16<400:m.x-m.r-16>400);
+      }
+    }
+  }
 });

@@ -6,6 +6,8 @@
   "use strict";
   var rules = window.CEPrimevalRules;
   var catalog = window.CEPrimevalCatalog;
+  var orbits = window.CEPrimevalOrbits;
+  var reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.CE_GAME = {
     size: { w: 800, h: 500 },
     strings: {
@@ -16,7 +18,7 @@
         evaporated: "Evaporated…",
         swallowed: "Swallowed by the black hole!",
         plusWater: "+{n}% water",
-        minusWater: "−{n}% water", boost: "Speed boost", brake: "Slow fall", skim: "Scraped rock: half your water", catalog: "Explore these real objects", fiction: "Real objects inspired these hazards. Their orbits and encounters here are make-believe."
+        minusWater: "−{n}% water", boost: "Speed boost", brake: "Slow fall", skim: "Scraped rock: half your water", catalog: "Explore these real objects", nova: "Supernova", novaHit: "Supernova debris", orbitHit: "Planet or moon impact", fiction: "Real objects inspired these hazards. Their orbits and encounters here are make-believe."
       },
       vi: {
         water: "Nước còn",
@@ -25,7 +27,7 @@
         evaporated: "Bốc hơi mất rồi…",
         swallowed: "Bị hố đen nuốt chửng!",
         plusWater: "+{n}% nước",
-        minusWater: "−{n}% nước", boost: "Rơi nhanh", brake: "Rơi chậm", skim: "Sượt đá: mất nửa lượng nước", catalog: "Xem các vật thể thật", fiction: "Chướng ngại lấy cảm hứng từ vật thể thật. Đường bay và các cuộc gặp trong trò chơi là hư cấu."
+        minusWater: "−{n}% nước", boost: "Rơi nhanh", brake: "Rơi chậm", skim: "Sượt đá: mất nửa lượng nước", catalog: "Xem các vật thể thật", nova: "Siêu tân tinh", novaHit: "Mảnh văng siêu tân tinh", orbitHit: "Va vào hành tinh hoặc mặt trăng", fiction: "Chướng ngại lấy cảm hứng từ vật thể thật. Đường bay và các cuộc gặp trong trò chơi là hư cấu."
       },
       fr: {
         water: "Eau restante",
@@ -34,13 +36,13 @@
         evaporated: "Évaporée…",
         swallowed: "Avalée par le trou noir !",
         plusWater: "+{n} % d’eau",
-        minusWater: "−{n} % d’eau", boost: "Accélération", brake: "Chute ralentie", skim: "Roche frôlée : la moitié de ton eau", catalog: "Découvrir ces objets réels", fiction: "Ces obstacles s’inspirent d’objets réels. Leurs trajectoires et leurs rencontres sont fictives."
+        minusWater: "−{n} % d’eau", boost: "Accélération", brake: "Chute ralentie", skim: "Roche frôlée : la moitié de ton eau", catalog: "Découvrir ces objets réels", nova: "Supernova", novaHit: "Débris de supernova", orbitHit: "Collision avec une planète ou une lune", fiction: "Ces obstacles s’inspirent d’objets réels. Leurs trajectoires et leurs rencontres sont fictives."
       }
     },
     rules: {
-      en: "<p>Guide Hydra’s droplet through a make-believe descent. Start with 100% water and see how far you can go.</p><p>Use ◀ ▶ or drag to steer. Hold ▲ to slow down or ▼ to speed up. Arrow badges change your fall speed for four seconds.</p><p>Water rewards stay in place. Each reward spot has a 2.5% chance of a droplet that restores 1–5 percentage points of water. Aim for the gaps. If you hit a ledge, you keep falling but lose half your water; the ledge hit alone won’t end the run. Heat and space hazards can still end it.</p><p>Earn stars at 400, 900 and 1,600 m. The real objects in this game did not visit the young Earth this way.</p>",
-      vi: "<p>Lái giọt nước của Hydra qua một chuyến rơi giả tưởng. Bạn bắt đầu với 100% nước. Xuống được sâu bao nhiêu là do bạn!</p><p>Dùng ◀ ▶ hoặc kéo để lái, giữ ▲ để rơi chậm hay ▼ để rơi nhanh. Vật phẩm mũi tên đổi tốc độ rơi trong 4 giây.</p><p>Giọt thưởng đứng yên. Mỗi vị trí sinh quà có xác suất 2,5% xuất hiện giọt hồi 1–5 điểm phần trăm nước. Nhắm vào khe đá. Chạm gờ đá thì mất nửa lượng nước nhưng vẫn rơi tiếp; cú chạm đó không tự kết thúc ván. Nhiệt và các vật cản khác vẫn có thể làm bạn thua.</p><p>Nhận sao ở 400, 900 và 1.600 m. Các cuộc gặp vật thể thật trong game là hư cấu.</p>",
-      fr: "<p>Guide la goutte d’Hydra dans une chute imaginaire. Tu pars avec 100 % d’eau : jusqu’où iras-tu ?</p><p>Dirige la goutte avec ◀ ▶ ou en faisant glisser ton doigt. Maintiens ▲ pour ralentir ou ▼ pour accélérer. Les bonus fléchés modifient ta vitesse pendant quatre secondes.</p><p>Les gouttes bonus restent en place. À chaque emplacement, il y a 2,5 % de chances de trouver de l’eau. Une goutte rend de 1 à 5 points d’eau. Passe par les ouvertures : heurter un rebord te fait perdre la moitié de ton eau, mais tu continues à tomber. La chaleur et les autres obstacles peuvent mettre fin à la partie.</p><p>Gagne des étoiles à 400, 900 et 1 600 m. Les rencontres avec des objets réels sont fictives.</p>"
+      en: "<p>Guide Hydra’s droplet through a make-believe descent. Start with 100% water and see how far you can go.</p><p>Use ◀ ▶ or drag to steer. Hold ▲ to slow down or ▼ to speed up. Arrow badges change your fall speed for four seconds.</p><p>Water rewards stay in place. Each reward spot has a 2.5% chance of a droplet that restores 1–5 percentage points of water. Aim for the gaps. If you hit a ledge, you keep falling but lose half your water; the ledge hit alone won’t end the run. Dodge fast asteroids, orbiting moons, and the shards from a supernova. Heat and space hazards can still end the run.</p><p>Earn stars at 400, 900 and 1,600 m. The real objects in this game did not visit the young Earth this way.</p>",
+      vi: "<p>Lái giọt nước của Hydra qua một chuyến rơi giả tưởng. Bạn bắt đầu với 100% nước. Xuống được sâu bao nhiêu là do bạn!</p><p>Dùng ◀ ▶ hoặc kéo để lái, giữ ▲ để rơi chậm hay ▼ để rơi nhanh. Vật phẩm mũi tên đổi tốc độ rơi trong 4 giây.</p><p>Giọt thưởng đứng yên. Mỗi vị trí sinh quà có xác suất 2,5% xuất hiện giọt hồi 1–5 điểm phần trăm nước. Nhắm vào khe đá. Chạm gờ đá thì mất nửa lượng nước nhưng vẫn rơi tiếp; cú chạm đó không tự kết thúc ván. Né tiểu hành tinh bay nhanh, mặt trăng đang quay và mảnh văng từ siêu tân tinh. Nhiệt và các vật cản khác vẫn có thể làm bạn thua.</p><p>Nhận sao ở 400, 900 và 1.600 m. Các cuộc gặp vật thể thật trong game là hư cấu.</p>",
+      fr: "<p>Guide la goutte d’Hydra dans une chute imaginaire. Tu pars avec 100 % d’eau : jusqu’où iras-tu ?</p><p>Dirige la goutte avec ◀ ▶ ou en faisant glisser ton doigt. Maintiens ▲ pour ralentir ou ▼ pour accélérer. Les bonus fléchés modifient ta vitesse pendant quatre secondes.</p><p>Les gouttes bonus restent en place. À chaque emplacement, il y a 2,5 % de chances de trouver de l’eau. Une goutte rend de 1 à 5 points d’eau. Passe par les ouvertures : heurter un rebord te fait perdre la moitié de ton eau, mais tu continues à tomber. Esquive les astéroïdes rapides, les lunes en orbite et les débris de supernova. La chaleur et les autres obstacles peuvent mettre fin à la partie.</p><p>Gagne des étoiles à 400, 900 et 1 600 m. Les rencontres avec des objets réels sont fictives.</p>"
     },
     create: function (ctx) {
       var g = ctx.g, W = ctx.W, H = ctx.H;
@@ -59,6 +61,7 @@
       var nextGate = 235, nextLoot = 130, lastGap = W / 2;
       var terrainRng, lootRng, encounterRng;
       var effect = null, effectUntil = 0;
+      var spaceRng, special = null, nextSpecial = 42, nextKind = "nova", orbitCount = 0;
       function percent() { return water > 0 ? Math.max(1, Math.round(water)) : 0; }
 
       function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -156,12 +159,116 @@
           var dir = fromLeft ? 1 : -1;
           hazards.push(markEncounter({ kind: "meteor", x: fromLeft ? -40 : W + 40, y: camY - 20 + ctx.rng() * 80, vx: dir * (190 + ctx.rng() * 90 + diff * 80), vy: 120 + ctx.rng() * 70, r: 13, phase: ctx.rng() * 6.28 }));
         } else if (roll < 0.89 || depthM() < 28) {
-          hazards.push(markEncounter({ kind: "rock", x: fromLeft ? -40 : W + 40, y: y, vx: (fromLeft ? 1 : -1) * (60 + ctx.rng() * 40 + diff * 40), vy: (ctx.rng() - 0.5) * 30, r: 16 + ctx.rng() * 6, rot: ctx.rng() * 6.28, vr: (ctx.rng() - 0.5) * 2.4 }));
+          hazards.push(markEncounter({ kind: "rock", x: fromLeft ? -40 : W + 40, y: y, vx: (fromLeft ? 1 : -1) * rules.asteroidSpeed(ctx.rng(), diff), vy: (ctx.rng() - 0.5) * 30, r: 16 + ctx.rng() * 6, rot: ctx.rng() * 6.28, vr: (ctx.rng() - 0.5) * 2.4 }));
         } else {
           hazards.push(markEncounter({ kind: "hole", x: 70 + ctx.rng() * (W - 140), y: camY + H + 60, vx: (ctx.rng() - 0.5) * 24, vy: 0, r: 20, pullR: 150 + diff * 30, phase: ctx.rng() * 6.28 }));
         }
       }
 
+      function encounterDamage(hit, count, name) {
+        if (hit.hit) return;
+        hit.hit = true;
+        var cost = Math.min(count, Math.max(0, water - 1));
+        if (cost > 0) addWater(-cost, d.x, d.y);
+        floats.push({x:d.x, y:d.y-48,text:name,life:1.2,color:"#FFCB95"});
+        ctx.sound("hit");
+        spawnParticles(d.x, d.y, "#FFD27A", 8, 130, 160);
+      }
+      function spawnSpecial() {
+        var dir = spaceRng() < 0.5 ? 1 : -1;
+        var x = dir === 1 ? 130 : W - 130;
+        var y = d.y + 216;
+        var kind = nextKind;
+        special = {kind:kind, x:x, y:y, dir:dir, born:elapsed, hit:false};
+        if (kind === "nova") {
+          special.fragments = rules.makeBurst(x,y,dir,spaceRng);
+          nextKind = "orbits";
+        } else {
+          var entry = catalog.systems[Math.floor(spaceRng()*(orbitCount++ ? catalog.systems.length : 2))];
+          function local(item) { return {id:item.id, name:item.name[ctx.lang] || item.name.en}; }
+          special.planet = local(entry.planet);
+          special.moons = entry.moons.map(local);
+          special.phase = spaceRng()*Math.PI*2;
+          nextKind = "nova";
+        }
+        nextSpecial = depthM() + 34 + Math.floor(spaceRng()*16);
+      }
+      function updateSpecial(dt, prevX, prevY) {
+        if (!special && depthM() >= nextSpecial) spawnSpecial();
+        if (!special) return;
+        var ev = special;
+        var age = elapsed - ev.born;
+        if (ev.kind === "orbits") {
+          var old = orbits.sample(ev, Math.max(0, age-dt));
+          var bodies = orbits.sample(ev, age);
+          for (var i=0; i<bodies.length && !ev.hit; i++) {
+            var a=old[i], b=bodies[i];
+            if (rules.swept(prevX-a.x,prevY-a.y,d.x-b.x,d.y-b.y,d.r+b.r-1)) {
+              encounterDamage(ev, b.planet ? 13 : 8, b.name);
+            }
+          }
+          if (ev.y + 145 < camY) special = null;
+          return;
+        }
+        if (age > rules.burstDelay) {
+          var prevAge = Math.max(0, age-dt-rules.burstDelay);
+          var flight = age-rules.burstDelay;
+          for (var j=0;j<ev.fragments.length && !ev.hit;j++) {
+            var f=ev.fragments[j];
+            if (!rules.shardOnScreen(f, flight, W)) continue;
+            if (rules.swept(prevX-f.x-f.vx*prevAge,prevY-f.y-f.vy*prevAge,
+                d.x-f.x-f.vx*flight,d.y-f.y-f.vy*flight,d.r+f.r)) {
+              encounterDamage(ev, 12, ctx.t("novaHit"));
+            }
+          }
+        }
+        if (age > rules.burstDelay + rules.shardLife) special = null;
+      }
+      function drawSpecial() {
+        if (!special) return;
+        var ev=special, age=elapsed-ev.born, y=ev.y-camY;
+        if (ev.kind === "orbits") {
+          var bodies=orbits.draw(g,ev,age,camY);
+          g.font="700 11px system-ui"; g.textAlign="center"; g.textBaseline="middle";
+          for (var i=0;i<bodies.length;i++) {
+            var b=bodies[i], ly=b.y-camY+b.r+10;
+            if(ly<52||ly>H-10) continue;
+            g.fillStyle="#182035";g.fillText(b.name,b.x,ly+1,120);
+            g.fillStyle="#FFF3D9";g.fillText(b.name,b.x,ly,120);
+          }
+          return;
+        }
+        var t=age-rules.burstDelay;
+        g.save();
+        if(t<0.9){
+          var radius=t<0 ? 22+45*(age/rules.burstDelay) : 36+144*Math.min(1,t/0.72);
+          var alpha=t<0 ? 0.58 : Math.max(0,0.8-t*0.85);
+          g.globalAlpha=alpha*(reduced?0.73:1);
+          var flare=g.createRadialGradient(ev.x,y,2,ev.x,y,radius);
+          flare.addColorStop(0,"#FFF4D9");flare.addColorStop(0.28,"#FFBD65");
+          flare.addColorStop(0.7,"rgba(255,83,129,0.33)");flare.addColorStop(1,"rgba(255,83,129,0)");
+          g.fillStyle=flare;g.beginPath();g.arc(ev.x,y,radius,0,Math.PI*2);g.fill();
+          g.strokeStyle="#FFE7B5";g.lineWidth=3;g.beginPath();g.arc(ev.x,y,radius*.83,0,Math.PI*2);g.stroke();
+          g.globalAlpha=0.94;g.font="700 14px system-ui";g.textAlign="center";g.textBaseline="middle";
+          g.fillStyle="#161B35";g.fillText(ctx.t("nova"),ev.x,y-45,180);
+          g.fillStyle="#FFF8DC";g.fillText(ctx.t("nova"),ev.x,y-46,180);
+        }
+        if(t>=0){
+          for(var j=0;j<ev.fragments.length;j++){
+            var f=ev.fragments[j];
+            if(!rules.shardOnScreen(f,t,W))continue;
+            var tx=f.x+f.vx*t,ty=f.y+f.vy*t-camY;
+            if(ty < -60 || ty > H+60) continue;
+            g.globalAlpha=Math.min(1,Math.max(0,(rules.shardLife-t)*3));
+            if(!reduced){
+              g.strokeStyle="#FFA068";g.lineWidth=f.r*.72;g.beginPath();g.moveTo(tx-f.vx*.063,ty-f.vy*.063);g.lineTo(tx,ty);g.stroke();
+            }
+            g.fillStyle=j%3===0?"#FFCF79":"#FFF1BB";
+            g.beginPath();g.arc(tx,ty,f.r,0,Math.PI*2);g.fill();
+          }
+        }
+        g.restore();
+      }
       function crossRows(prevX, prevY, prevR) {
         if (d.y <= prevY) return;
         for (var i = 0; i < rows.length; i++) {
@@ -314,6 +421,7 @@
         if (d.y < camY + 30) { d.y = camY + 30; if (d.vy < 0) d.vy = 0; }
 
         crossRows(prevX, prevY, prevR);
+        updateSpecial(dt, prevX, prevY);
 
         // Camera follows; world generates endlessly below.
         var targetCam = d.y - H * 0.42;
@@ -738,6 +846,7 @@
         drawLedgesAndVents();
         drawDrops();
         drawHazards();
+        drawSpecial();
         g.textAlign = "center"; g.textBaseline = "middle"; g.font = "700 11px system-ui, sans-serif";
         for (var k = 0; k < hazards.length; k++) {
           var hz = hazards[k], hy = hz.y - camY + hz.r + 15;
@@ -816,6 +925,8 @@
           terrainRng = rules.random(Math.floor(ctx.rng() * 4294967296));
           lootRng = rules.random(Math.floor(ctx.rng() * 4294967296));
           encounterRng = rules.random(Math.floor(ctx.rng() * 4294967296));
+          spaceRng = rules.random(Math.floor(ctx.rng() * 4294967296));
+          special = null; nextKind = "nova"; orbitCount = 0; nextSpecial = 36 + Math.floor(spaceRng()*11);
           effect = null; effectUntil = 0;
           hazardTimer = 1.4;
           d = { x: W / 2, y: START_Y, vx: 0, vy: 0, r: 16 };
