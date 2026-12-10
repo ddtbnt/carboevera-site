@@ -181,6 +181,7 @@ print(f"Published {publish_astronomy_wiki()} bilingual astronomy Wiki articles")
 from publish_voyage_encounters import publish as publish_voyage_encounters
 from publish_gravity_encounters import publish as publish_gravity_encounters
 from publish_breaker_encounters import publish as publish_breaker_encounters
+from publish_primeval_drop import publish as publish_primeval_drop
 
 _repo = ROOT.resolve().parent
 _game_catalog = json.loads((ROOT / "adventure/astronomy-catalog.v1.json").read_text(encoding="utf-8"))
@@ -188,6 +189,7 @@ for _game, _publish in (
     ("Solar System Voyage", publish_voyage_encounters),
     ("Gravity Slingshot", publish_gravity_encounters),
     ("Orbital Saucer Breaker", publish_breaker_encounters),
+    ("Primeval Drop", publish_primeval_drop),
 ):
     _publish(_repo, _game_catalog)
     print(f"Published catalog-backed encounters for {_game}")
