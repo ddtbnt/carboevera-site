@@ -6,24 +6,24 @@ from pathlib import Path
 import re
 
 DIR = "adventure/games/primeval-descent"
-MODULES = ("catalog.js", "rules.js", "primeval-drop.js")
+MODULES = ("catalog.js", "rules.js", "orbits.js", "primeval-drop.js")
 SCRIPTS = re.compile(
     r'<script src="/adventure/games/primeval-drop\.js(?:\?[^"]*)?"></script>'
     rf'|<!-- ce-primeval-descent:start -->.*?<!-- ce-primeval-descent:end -->', re.S
 )
 COPY = {
     "adventure": (
-        "An endless fall: aim for the gaps, collect stationary water and grab speed boosts or brakes.",
+        "An endless fall: collect water, dodge supernova debris and slip past planets with moving moons.",
         "Real astronomical objects inspired the space hazards; their paths and encounters here are fictional.",
         "Explore the Astronomy Library", "/en/wiki/astronomy/",
     ),
     "vi/adventure": (
-        "Rơi vô hạn: lách qua khe đá, nhặt giọt nước đứng yên và vật phẩm tăng hoặc giảm tốc.",
+        "Rơi vô hạn: nhặt nước, né mảnh văng siêu tân tinh và lách qua hành tinh có mặt trăng đang quay.",
         "Vật thể thật truyền cảm hứng cho chướng ngại; đường bay và các cuộc gặp trong game là hư cấu.",
         "Khám phá Kho thiên văn", "/vi/wiki/astronomy/",
     ),
     "fr/adventure": (
-        "Une chute sans fin : faufile-toi entre les roches, récupère de l’eau et accélère ou ralentis grâce aux bonus.",
+        "Une chute sans fin : récupère de l’eau, esquive les débris de supernova et contourne les planètes et leurs lunes.",
         "Les obstacles s’inspirent d’objets astronomiques réels ; leurs trajectoires et rencontres sont fictives.",
         "Explorer le catalogue astronomique (en anglais)", "/en/wiki/astronomy/",
     ),
@@ -53,8 +53,31 @@ def publish(root: Path, data: dict) -> None:
             en = n["en"]
             items.append({"id": key, "name": {**n, "fr": n.get("fr", FR.get(en, en))}})
         localized[kind] = items
+    systems = []
+    for planet, moons in (
+        ("jupiter", ("io", "europa", "ganymede", "callisto")),
+        ("saturn", ("enceladus", "titan", "dione", "rhea")),
+        ("uranus", ("miranda", "ariel", "titania", "oberon")),
+        ("neptune", ("triton", "nereid", "proteus")),
+    ):
+        if records[planet]["type"] != "planet":
+            raise ValueError(f"bad planet in Primeval Drop: {planet}")
+        chosen = []
+        for moon in moons:
+            key = f"{planet}-{moon}"
+            record = records[key]
+            if record["type"] != "moon" or record["parentId"] != planet:
+                raise ValueError(f"bad moon parent in Primeval Drop: {key}")
+            chosen.append({"id": key, "name": {**record["name"], **(
+                {"fr": {"europa": "Europe", "ganymede": "Ganymède", "callisto": "Callisto",
+                        "rhea": "Rhéa", "titania": "Titania", "oberon": "Obéron",
+                        "nereid": "Néréide", "proteus": "Protée"}[moon]}
+                if moon in {"europa", "ganymede", "callisto", "rhea", "titania", "oberon", "nereid", "proteus"} else {})}})
+        name = records[planet]["name"]
+        fr = {"jupiter": "Jupiter", "saturn": "Saturne", "uranus": "Uranus", "neptune": "Neptune"}[planet]
+        systems.append({"planet": {"id": planet, "name": {**name, "fr": fr}}, "moons": chosen})
     payload = "window.CEPrimevalCatalog=" + json.dumps(
-        {"version": data["dataVersion"], "pools": localized}, ensure_ascii=True, separators=(",", ":")
+        {"version": data["dataVersion"], "pools": localized, "systems": systems}, ensure_ascii=True, separators=(",", ":")
     ) + ";\n"
     src = root / "publishing/primeval-drop"
     raws = {"catalog.js": payload.encode(), **{name: (src / name).read_bytes() for name in MODULES[1:]}}

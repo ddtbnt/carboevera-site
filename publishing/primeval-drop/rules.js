@@ -24,7 +24,29 @@
       return ((x ^ x >>> 14) >>> 0) / 4294967296;
     };
   }
-  var api = {makeGate: makeGate, loot: loot, slotSpacing: 28, remainingAfterSkim: remainingAfterSkim,
+  function asteroidSpeed(roll,diff) { return 106 + roll*43 + diff*49; }
+  function makeBurst(x,y,dir,rng) {
+    return Array.from({length:18}, function(_, i) {
+      var a=-0.80 + (i+rng()*0.68)*1.60/18;
+      var v=238+rng()*144;
+      return {x:x+Math.cos(a)*14*dir,y:y+Math.sin(a)*14,dir:dir,
+        vx:Math.cos(a)*v*dir,vy:Math.sin(a)*v,r:4+rng()*4.5};
+    });
+  }
+  function shardOnScreen(f,age,w) {
+    if(age<0||age>=2.15)return false;
+    var x=f.x+f.vx*age;
+    // Preserve the opposite flank, including clearance for the biggest droplet.
+    return f.dir===1 ? x+f.r < w*0.68 : x-f.r > w*0.32;
+  }
+  function swept(ax,ay,bx,by,r) {
+    var dx=bx-ax,dy=by-ay,den=dx*dx+dy*dy;
+    var t=den>0?clamp(-(ax*dx+ay*dy)/den,0,1):0;
+    var x=ax+dx*t,y=ay+dy*t;
+    return x*x+y*y<r*r;
+  }
+  var api = {asteroidSpeed:asteroidSpeed, makeBurst:makeBurst, shardOnScreen:shardOnScreen, swept:swept,
+    burstDelay:0.52, shardLife:2.15, makeGate: makeGate, loot: loot, slotSpacing: 28, remainingAfterSkim: remainingAfterSkim,
     speed: speed, overlaps: overlaps, effectDuration: 4, random: random};
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.CEPrimevalRules = api;
