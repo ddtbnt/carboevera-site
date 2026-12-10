@@ -40,9 +40,9 @@
       }
     },
     rules: {
-      en: "<p>Guide Hydra’s droplet through a make-believe descent. Start with 100% water and see how far you can go.</p><p>Use ◀ ▶ or drag to steer. Hold ▲ to slow down or ▼ to speed up. Arrow badges change your fall speed for four seconds.</p><p>Water rewards stay in place. Each reward spot has a 2.5% chance of a droplet that restores 1–5 percentage points of water. Aim for the gaps. If you hit a ledge, you keep falling but lose half your water; the ledge hit alone won’t end the run. Dodge fast asteroids, orbiting moons, and the shards from a supernova. Heat and space hazards can still end the run.</p><p>Earn stars at 400, 900 and 1,600 m. The real objects in this game did not visit the young Earth this way.</p>",
-      vi: "<p>Lái giọt nước của Hydra qua một chuyến rơi giả tưởng. Bạn bắt đầu với 100% nước. Xuống được sâu bao nhiêu là do bạn!</p><p>Dùng ◀ ▶ hoặc kéo để lái, giữ ▲ để rơi chậm hay ▼ để rơi nhanh. Vật phẩm mũi tên đổi tốc độ rơi trong 4 giây.</p><p>Giọt thưởng đứng yên. Mỗi vị trí sinh quà có xác suất 2,5% xuất hiện giọt hồi 1–5 điểm phần trăm nước. Nhắm vào khe đá. Chạm gờ đá thì mất nửa lượng nước nhưng vẫn rơi tiếp; cú chạm đó không tự kết thúc ván. Né tiểu hành tinh bay nhanh, mặt trăng đang quay và mảnh văng từ siêu tân tinh. Nhiệt và các vật cản khác vẫn có thể làm bạn thua.</p><p>Nhận sao ở 400, 900 và 1.600 m. Các cuộc gặp vật thể thật trong game là hư cấu.</p>",
-      fr: "<p>Guide la goutte d’Hydra dans une chute imaginaire. Tu pars avec 100 % d’eau : jusqu’où iras-tu ?</p><p>Dirige la goutte avec ◀ ▶ ou en faisant glisser ton doigt. Maintiens ▲ pour ralentir ou ▼ pour accélérer. Les bonus fléchés modifient ta vitesse pendant quatre secondes.</p><p>Les gouttes bonus restent en place. À chaque emplacement, il y a 2,5 % de chances de trouver de l’eau. Une goutte rend de 1 à 5 points d’eau. Passe par les ouvertures : heurter un rebord te fait perdre la moitié de ton eau, mais tu continues à tomber. Esquive les astéroïdes rapides, les lunes en orbite et les débris de supernova. La chaleur et les autres obstacles peuvent mettre fin à la partie.</p><p>Gagne des étoiles à 400, 900 et 1 600 m. Les rencontres avec des objets réels sont fictives.</p>"
+      en: "<p>Guide Hydra’s droplet through a make-believe descent. Start with 100% water and see how far you can go.</p><p>Use ◀ ▶ or drag to steer. Hold ▲ to slow down or ▼ to speed up. Arrow badges change your fall speed for four seconds.</p><p>Water rewards stay in place. Each reward spot has a 2.5% chance of a droplet that restores 1–5 percentage points of water. Aim for the gaps. If you hit a ledge, you keep falling but lose half your water; the ledge hit alone won’t end the run. Dodge quick comets, large asteroids, orbiting moons, and supernova debris. Heat and space hazards can still end the run.</p><p>Earn stars at 400, 900 and 1,600 m. The real objects in this game did not visit the young Earth this way.</p>",
+      vi: "<p>Lái giọt nước của Hydra qua một chuyến rơi giả tưởng. Bạn bắt đầu với 100% nước. Xuống được sâu bao nhiêu là do bạn!</p><p>Dùng ◀ ▶ hoặc kéo để lái, giữ ▲ để rơi chậm hay ▼ để rơi nhanh. Vật phẩm mũi tên đổi tốc độ rơi trong 4 giây.</p><p>Giọt thưởng đứng yên. Mỗi vị trí sinh quà có xác suất 2,5% xuất hiện giọt hồi 1–5 điểm phần trăm nước. Nhắm vào khe đá. Chạm gờ đá thì mất nửa lượng nước nhưng vẫn rơi tiếp; cú chạm đó không tự kết thúc ván. Né sao chổi lao nhanh, tiểu hành tinh lớn, mặt trăng đang quay và mảnh văng từ siêu tân tinh. Nhiệt và các vật cản khác vẫn có thể làm bạn thua.</p><p>Nhận sao ở 400, 900 và 1.600 m. Các cuộc gặp vật thể thật trong game là hư cấu.</p>",
+      fr: "<p>Guide la goutte d’Hydra dans une chute imaginaire. Tu pars avec 100 % d’eau : jusqu’où iras-tu ?</p><p>Dirige la goutte avec ◀ ▶ ou en faisant glisser ton doigt. Maintiens ▲ pour ralentir ou ▼ pour accélérer. Les bonus fléchés modifient ta vitesse pendant quatre secondes.</p><p>Les gouttes bonus restent en place. À chaque emplacement, il y a 2,5 % de chances de trouver de l’eau. Une goutte rend de 1 à 5 points d’eau. Passe par les ouvertures : heurter un rebord te fait perdre la moitié de ton eau, mais tu continues à tomber. Esquive les comètes rapides, les gros astéroïdes, les lunes en orbite et les débris de supernova. La chaleur et les autres obstacles peuvent mettre fin à la partie.</p><p>Gagne des étoiles à 400, 900 et 1 600 m. Les rencontres avec des objets réels sont fictives.</p>"
     },
     create: function (ctx) {
       var g = ctx.g, W = ctx.W, H = ctx.H;
@@ -150,16 +150,16 @@
       }
       function spawnHazard() {
         var diff = difficulty();
-        var roll = ctx.rng();
+        var kind = rules.hazardKind(ctx.rng(), depthM());
         var fromLeft = ctx.rng() < 0.5;
         var y = camY + 40 + ctx.rng() * (H - 120);
-        if (roll < 0.30) {
+        if (kind === "sun") {
           hazards.push(markEncounter({ kind: "sun", x: fromLeft ? -40 : W + 40, y: y, vx: (fromLeft ? 1 : -1) * (42 + ctx.rng() * 30 + diff * 30), vy: 0, r: 24, phase: ctx.rng() * 6.28 }));
-        } else if (roll < 0.58) {
+        } else if (kind === "meteor") {
           var dir = fromLeft ? 1 : -1;
-          hazards.push(markEncounter({ kind: "meteor", x: fromLeft ? -40 : W + 40, y: camY - 20 + ctx.rng() * 80, vx: dir * (190 + ctx.rng() * 90 + diff * 80), vy: 120 + ctx.rng() * 70, r: 13, phase: ctx.rng() * 6.28 }));
-        } else if (roll < 0.89 || depthM() < 28) {
-          hazards.push(markEncounter({ kind: "rock", x: fromLeft ? -40 : W + 40, y: y, vx: (fromLeft ? 1 : -1) * rules.asteroidSpeed(ctx.rng(), diff), vy: (ctx.rng() - 0.5) * 30, r: 16 + ctx.rng() * 6, rot: ctx.rng() * 6.28, vr: (ctx.rng() - 0.5) * 2.4 }));
+          hazards.push(markEncounter({ kind: "meteor", x: fromLeft ? -40 : W + 40, y: d.y + 42 + ctx.rng() * 134, vx: dir * rules.cometSpeed(ctx.rng(), diff), vy: 108 + ctx.rng() * 67, r: 13, phase: ctx.rng() * 6.28 }));
+        } else if (kind === "rock") {
+          hazards.push(markEncounter({ kind: "rock", x: fromLeft ? -40 : W + 40, y: y, vx: (fromLeft ? 1 : -1) * rules.asteroidSpeed(ctx.rng(), diff), vy: (ctx.rng() - 0.5) * 30, r: rules.asteroidRadius(ctx.rng(), diff), rot: ctx.rng() * 6.28, vr: (ctx.rng() - 0.5) * 2.4 }));
         } else {
           hazards.push(markEncounter({ kind: "hole", x: 70 + ctx.rng() * (W - 140), y: camY + H + 60, vx: (ctx.rng() - 0.5) * 24, vy: 0, r: 20, pullR: 150 + diff * 30, phase: ctx.rng() * 6.28 }));
         }
@@ -466,6 +466,7 @@
         // Hazards.
         for (i = hazards.length - 1; i >= 0; i--) {
           hz = hazards[i];
+          var oldHX = hz.x, oldHY = hz.y;
           hz.x += hz.vx * dt;
           hz.y += (hz.vy || 0) * dt;
           if (hz.kind === "sun") hz.y += Math.sin(time * 1.6 + hz.phase) * 14 * dt;
@@ -479,7 +480,8 @@
               if (ctx.rng() < dt * 6) spawnParticles(d.x, d.y - 6, "rgba(255,255,255,0.85)", 1, 40, -50);
             }
           }
-          if (hz.kind !== "hole" && hd2 < (hz.r + d.r * 0.8) * (hz.r + d.r * 0.8)) {
+          var hitR = hz.r + d.r * 0.8;
+          if (hz.kind !== "hole" && rules.swept(prevX-oldHX, prevY-oldHY, -hx, -hy, hitR)) {
             var dmg = hz.kind === "sun" ? 8 : hz.kind === "meteor" ? 10 : 6;
             addWater(-dmg, d.x, d.y);
             ctx.sound("hit");
@@ -664,12 +666,13 @@
             g.save();
             g.translate(hz.x, y);
             g.rotate(ang);
-            var tg = g.createLinearGradient(-70, 0, 0, 0);
+            var tail = Math.hypot(hz.vx, hz.vy) * 0.27;
+            var tg = g.createLinearGradient(-tail, 0, 0, 0);
             tg.addColorStop(0, "rgba(255,140,60,0)");
             tg.addColorStop(1, "rgba(255,170,80,0.85)");
             g.fillStyle = tg;
             g.beginPath();
-            g.moveTo(-70, 0);
+            g.moveTo(-tail, 0);
             g.lineTo(0, -hz.r * 0.8);
             g.lineTo(0, hz.r * 0.8);
             g.closePath();

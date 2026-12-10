@@ -24,6 +24,13 @@
       return ((x ^ x >>> 14) >>> 0) / 4294967296;
     };
   }
+  function hazardKind(roll, depth) {
+    if (roll < 0.23) return "sun";
+    if (roll < 0.65) return "meteor"; // catalog comets; 42% of regular flybys
+    return roll < 0.89 || depth < 28 ? "rock" : "hole";
+  }
+  function cometSpeed(roll, diff) { return 278 + roll*82 + diff*56; }
+  function asteroidRadius(roll, diff) { return 24 + roll*8 + diff*5; }
   function asteroidSpeed(roll,diff) { return 106 + roll*43 + diff*49; }
   function makeBurst(x,y,dir,rng) {
     return Array.from({length:18}, function(_, i) {
@@ -45,7 +52,7 @@
     var x=ax+dx*t,y=ay+dy*t;
     return x*x+y*y<r*r;
   }
-  var api = {asteroidSpeed:asteroidSpeed, makeBurst:makeBurst, shardOnScreen:shardOnScreen, swept:swept,
+  var api = {hazardKind:hazardKind, cometSpeed:cometSpeed, asteroidRadius:asteroidRadius, asteroidSpeed:asteroidSpeed, makeBurst:makeBurst, shardOnScreen:shardOnScreen, swept:swept,
     burstDelay:0.52, shardLife:2.15, makeGate: makeGate, loot: loot, slotSpacing: 28, remainingAfterSkim: remainingAfterSkim,
     speed: speed, overlaps: overlaps, effectDuration: 4, random: random};
   if (typeof module === "object" && module.exports) module.exports = api;
