@@ -176,3 +176,33 @@ test('four moons stay outside their planet and leave the far flank clear', () =>
     }
   }
 });
+
+test('frequent comets gain speed, asteroids grow, and black holes keep the same share', () => {
+  const counts = {};
+  for (let i=0; i<100; i++) {
+    const type = logic.hazardKind(i/100, 80);
+    counts[type] = (counts[type] || 0) + 1;
+  }
+  assert.equal(counts.meteor, 42);
+  assert.equal(counts.hole, 11);
+  assert.equal(logic.hazardKind(.95, 26), 'rock');
+  for (const diff of [0, .5, 1]) {
+    for (const roll of [0, .5, .999]) {
+      assert.ok(logic.cometSpeed(roll,diff) >= (190 + roll*90 + diff*80)*1.15);
+      assert.ok(logic.asteroidRadius(roll,diff) > 16 + roll*6);
+      assert.ok(logic.asteroidRadius(roll,diff) < 38);
+    }
+  }
+});
+
+test('a fast comet crossing between frames is detected and removed after one hit', () => {
+  const {qa}=harness();
+  qa.set({d:{x:400,y:145,vx:0,vy:0,r:16},water:82});
+  const state=qa.state();
+  state.hazards.push({kind:'meteor',x:355,y:123,vx:1800,vy:880,r:13});
+  qa.advance(.05);
+  assert.equal(qa.state().hazards.length, 0);
+  assert.ok(qa.state().water < 72 && qa.state().water > 71);
+  qa.advance(.05);
+  assert.ok(qa.state().water > 71);
+});
