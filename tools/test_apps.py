@@ -49,4 +49,36 @@ class Apps(unittest.TestCase):
         self.assertIn('<main>Approved content</main>',result)
         self.assertEqual(result,add_navigation(result,'vi'))
 
+    def test_about_lives_in_footer_not_navigation(self):
+        text=('<header><nav><a href="/vi/about/">Giới thiệu</a></nav>'
+              '<a href="/vi/about/" data-ce-lang="vi">Tiếng Việt</a></header>'
+              '<aside id="drawer"><h3>Menu</h3><a href="/vi/about/">Giới thiệu</a></aside>'
+              '<main><a href="/vi/about/">Read about this project</a></main>'
+              '<footer>CarboEvera</footer></body>')
+        result=add_navigation(text,'vi')
+        self.assertIn('<footer>CarboEvera<div class="wrap"><a href="/vi/about/">',result)
+        self.assertIn('data-ce-lang="vi"',result)
+        self.assertIn('<main><a href="/vi/about/">Read about this project</a></main>',result)
+        self.assertNotIn('>Giới thiệu</a>',result)
+        self.assertEqual(result,add_navigation(result,'vi'))
+
+    def test_apps_reuse_shared_shell_in_every_locale(self):
+        for lang in ('en','vi','fr'):
+            for suffix in ('','everaoffice/'):
+                text=(ROOT/'site'/lang/'apps'/suffix/'index.html').read_text(encoding='utf-8')
+                prefix = text.split('<main id="main" class="apps-main">',1)[0]
+                footer = text.split('</main>',1)[1]
+                self.assertIn('<header class="site">',prefix)
+                self.assertIn('id="drawer"',prefix)
+                self.assertIn('id="themeBtn"',prefix)
+                self.assertNotIn('class="apps-header"',prefix)
+                self.assertIn('href="/reader.css',prefix)
+                self.assertEqual(prefix.count('rel="canonical"'),1)
+                self.assertIn(f'carboevera.com/{lang}/apps/{suffix}"',prefix)
+                self.assertIn(f'href="/fr/apps/{suffix}" data-ce-lang="fr"',prefix)
+                self.assertIn('data-ce-apps-nav href=',prefix)
+                self.assertNotIn('window.CE_ROUTE_TYPE',prefix)
+                self.assertIn(f'href="/{lang}/about/"',footer)
+                self.assertIn('<footer class="site">',footer)
+
 if __name__=='__main__':unittest.main()
