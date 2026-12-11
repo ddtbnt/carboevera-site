@@ -1,12 +1,13 @@
 from hashlib import sha256
 #!/usr/bin/env python3
-"""Validate standalone published content without rebuilding existing pages."""
+"""Generate opt-in learning content and validate standalone published pages."""
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import json
 import re
 from xml.etree import ElementTree as ET
+from publish_astronomy_vi import publish as publish_astronomy_vi
 
 ROOT = Path("site")
 BASE = "https://carboevera.com"
@@ -103,5 +104,6 @@ def version_reader_assets():
 
 
 if __name__ == "__main__":
+    publish_astronomy_vi(ROOT)
     main()
     version_reader_assets()

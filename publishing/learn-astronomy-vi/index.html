@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bay cùng Carbo qua ba trạm: đếm các mặt trăng của Sao Mộc, tìm ánh sáng đến từ đâu và gửi một bản tin quan sát.">
+<link rel="canonical" href="https://carboevera.com/vi/learn/thien-van-co-ban/">
+<link rel="stylesheet" href="./lesson.css">
+<script src="./lesson.js" defer></script>
+<title>Thiên văn cơ bản: Chuyến bay đầu tiên | CarboEvera</title>
+</head>
+<body data-content-schema="1">
+<a class="skip" href="#main">Đến bài học</a>
+<header><a href="/vi/">CarboEvera</a> <a href="/vi/learn/">← Về mục Học</a></header>
+<main id="main"><article>
+<p class="eyebrow">TÀU CARBO · NHẬT KÝ 01</p>
+<h1>Thiên văn cơ bản: Chuyến bay đầu tiên</h1>
+<p class="lead">Carbo bay qua Sao Mộc và thấy mấy chấm sáng. “Tớ gửi về Trái Đất một bức ảnh nhé?” Byte hỏi lại: “Rồi họ biết cậu thấy gì bằng cách nào?”</p>
+<nav class="stations" aria-label="Ba trạm học"><a href="#dem">1. Đếm</a><a href="#anh-sang">2. Tìm nguồn sáng</a><a href="#ban-tin">3. Gửi bản tin</a></nav>
+<p class="note">Đây là mô hình minh họa, không theo tỉ lệ và không phải vị trí thiên thể thật hôm nay. Không cần tài khoản, không có điểm hay đồng hồ đếm ngược.</p>
+<section id="dem" aria-labelledby="count-title">
+<h2 id="count-title">1. Vì sao ta cần con số?</h2>
+<p>Mỗi mặt trăng nhìn thấy, đặt một dấu. Nếu bấm vào cùng một mặt trăng lần nữa, dấu cũ được bỏ đi.</p>
+<div class="scene" role="group" aria-label="Mô hình Sao Mộc và các mặt trăng nhìn thấy">
+<p class="jupiter">◉ Sao Mộc</p>
+<div class="moons">
+<button type="button" data-moon="jupiter-io" aria-pressed="false">Io</button>
+<button type="button" data-moon="jupiter-europa" aria-pressed="false">Europa</button>
+<button type="button" data-moon="jupiter-ganymede" aria-pressed="false">Ganymede</button>
+<button type="button" data-moon="jupiter-callisto" aria-pressed="false">Callisto</button>
+</div>
+</div>
+<p aria-hidden="true" id="marks">Chưa có dấu</p>
+<p id="total" role="status">Đã đánh dấu: 0</p>
+<p id="moon-fact" class="note" role="status" hidden></p>
+<button class="secondary" type="button" id="view" aria-pressed="false">Thử góc nhìn khác</button>
+<p id="view-note">Góc A: cả bốn mặt trăng trong mô hình đều nhìn thấy.</p>
+<details><summary>Carbo rút ra gì?</summary><p>Một dấu ứng với một vật. Thay vì gửi cả hàng dấu, Carbo có thể viết số <strong>4</strong> để ghi gọn “bốn vật”. Io, Europa, Ganymede và Callisto là bốn mặt trăng lớn nhất của Sao Mộc, không phải tất cả. Đôi khi một mặt trăng khuất sau hành tinh. Không nhìn thấy không có nghĩa là nó biến mất.</p></details>
+</section>
+<section id="anh-sang" aria-labelledby="light-title">
+<h2 id="light-title">2. Sáng như nhau, nguồn sáng có giống nhau?</h2>
+<p>Carbo sắp chặn đường ánh sáng từ Mặt Trời tới Sao Mộc. Theo em, vật nào sẽ tối đi? Chọn một dự đoán, rồi bật tấm chắn để kiểm tra.</p>
+<div class="signals" role="group" aria-label="Dự đoán vật nào sẽ tối đi">
+<button type="button" data-prediction="sun" aria-pressed="false">Mặt Trời</button>
+<button type="button" data-prediction="jupiter" aria-pressed="false">Sao Mộc</button>
+<button type="button" data-prediction="both" aria-pressed="false">Cả hai</button>
+</div>
+<p id="prediction-status" role="status"></p>
+<div class="scene light" role="group" aria-label="Mô hình đường đi của ánh sáng">
+<span class="sun">✹ Mặt Trời</span><span class="beam" id="beam" aria-hidden="true">⟶</span><span class="planet" id="planet">◉ Sao Mộc</span>
+</div>
+<button type="button" id="light-toggle" aria-pressed="false" disabled>Chặn đường ánh sáng</button>
+<p id="light-status" role="status">Tấm chắn đang mở. Chọn một dự đoán trước khi thử.</p>
+<details><summary>Màu vàng và xanh nói lên điều gì?</summary><p>Màu vàng để đánh dấu Mặt Trời (✹), màu xanh để đánh dấu Sao Mộc (◉). Đó là màu do người vẽ chọn, không phải bằng chứng vật nào tự phát sáng. Hãy dùng cả tên, ký hiệu và kết quả khi chặn đường ánh sáng.</p></details>
+<details><summary>Thử bằng đồ vật thật</summary><p>Dùng đèn pin và quả bóng trắng. Chiếu đèn vào bóng, rồi che đường đi của ánh sáng bằng tờ bìa. Mặt nhận ánh sáng thay đổi thế nào? Không chiếu đèn vào mắt và không nhìn thẳng vào Mặt Trời.</p></details>
+</section>
+<section id="ban-tin" aria-labelledby="radio-title">
+<h2 id="radio-title">3. Làm sao Byte hiểu điều Carbo thấy?</h2>
+<p>Carbo gửi “3” vào lúc xem góc B. Byte hỏi: “Ba gì? Quan sát ở đâu?” Hãy chọn bản tin giúp Byte biết rõ hơn. Đây là chuyện vì sao ta cần từ ngữ và ký hiệu chung, không phải câu chuyện một người phát minh ra ngôn ngữ.</p>
+<div class="signals" role="group" aria-label="Chọn cách báo cáo">
+<button type="button" data-report="number" aria-pressed="false">3</button>
+<button type="button" data-report="claim" aria-pressed="false">Sao Mộc chỉ có 3 mặt trăng.</button>
+<button type="button" data-report="observation" aria-pressed="false">Ở góc B, tớ nhìn thấy 3 mặt trăng trong mô hình Sao Mộc.</button>
+</div>
+<p id="radio-status" role="status"></p>
+</section>
+<section aria-labelledby="home-title">
+<h2 id="home-title">Mang chuyến bay ra ngoài đời</h2>
+<p>Nếu nhìn thấy Mặt Trăng, vẽ phần sáng và ghi ngày giờ. Lặp lại vào một tối khác. Nếu trời có mây, ghi “chưa quan sát được”. Nếu chưa thể quan sát, thử so sánh hai hình trong mô phỏng của NASA.</p>
+<p>Gửi cho người nhà một câu bắt đầu bằng “Tớ thấy…”. Nếu có một lời giải thích, bắt đầu bằng “Tớ đoán…”. Hai câu ấy khác nhau thế nào?</p>
+<p><a href="https://science.nasa.gov/moon/moon-phases/">Xem hình và mô phỏng các pha Mặt Trăng của NASA</a></p>
+<details><summary>Nguồn khoa học dành cho người đọc muốn tìm hiểu thêm</summary><ul>
+<li><a href="https://science.nasa.gov/jupiter/jupiter-moons/">NASA Science: Các mặt trăng của Sao Mộc</a></li>
+<li><a href="https://science.nasa.gov/sun/facts/">NASA Science: Mặt Trời</a></li>
+<li><a href="https://science.nasa.gov/moon/moonlight/">NASA Science: Vì sao Mặt Trăng sáng</a></li>
+</ul></details>
+</section>
+<noscript><p>Bản tương tác cần JavaScript. Bạn vẫn có thể ghép một dấu cho từng tên trên giấy và làm thí nghiệm đèn pin ở nhà: Mặt Trời tự phát ánh sáng; Sao Mộc sáng trong hình nhờ phản chiếu ánh sáng đó.</p></noscript>
+<a class="back" href="/vi/learn/">← Về mục Học</a>
+</article></main></body></html>
