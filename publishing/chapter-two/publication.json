@@ -1,0 +1,16 @@
+{
+  "id": "CH-000-002",
+  "chapter_id": "CH-000-002",
+  "title": "The Girl Who Wandered",
+  "slug": "the-girl-who-wandered",
+  "saga": "SAGA-001",
+  "language": "en",
+  "edition": "2.2",
+  "source_sha256": "fde2ccc5331a50941d87981ef2e82f20945c560d64490bca103e6f0ebed4d75c",
+  "prose_words": 10432,
+  "approved": true,
+  "science_review": true,
+  "public": true,
+  "translations": {},
+  "publication_date": "2026-12-11"
+}
