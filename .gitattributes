@@ -1,0 +1,2 @@
+publishing/apps/** -text whitespace=cr-at-eol
+site/downloads/apps/** -text whitespace=cr-at-eol
