@@ -1,0 +1,4 @@
+*.md text eol=lf
+*.json text eol=lf
+history/**/*.md text eol=lf
+history/**/*.json text eol=lf
