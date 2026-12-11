@@ -45,6 +45,8 @@ jobs:
           python3 tools/test_listening.py
           node --test tools/test_listening_player.cjs
           python3 tools/publish_listening.py
+      - name: Build official Chapter Two English edition
+        run: python3 tools/publish_chapter_two.py
       - name: Validate standalone HTML and refresh content index
         run: python3 tools/index_static_content.py
       - uses: actions/upload-pages-artifact@v3
