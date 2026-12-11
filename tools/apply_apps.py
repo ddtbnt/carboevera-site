@@ -1,7 +1,7 @@
 """Build a truthful app directory and add navigation without replacing existing pages.
 
-Standalone public copy lives at tools/apply_apps.py; only catalog metadata is public.
-No app source, installers, analytics or private files are exported by this module.
+Standalone public copy lives at tools/apply_apps.py. Release exports use an exact
+artifact allowlist and verified hashes; no private directory is copied.
 """
 from pathlib import Path
 from html import escape as E
@@ -282,4 +282,4 @@ if __name__ == '__main__':
     parser.add_argument('--site', type=Path, default=root/'site')
     args = parser.parse_args()
     integrate(root, args.site, catalog_path=root/'publishing/app-catalog.json', css_path=root/'publishing/app-directory.css')
-    print('Generated app directory and navigation; no installers or private sources copied')
+    print('Generated app directory/navigation and verified configured release artifacts')
