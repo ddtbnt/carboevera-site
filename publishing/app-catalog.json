@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "apps": [
+    {
+      "id": "everaoffice",
+      "name": "EveraOffice",
+      "status": "public-alpha",
+      "platforms": [
+        "Windows",
+        "Android",
+        "Linux",
+        "macOS",
+        "iOS / iPadOS"
+      ],
+      "summary_en": "Free experimental TXT/Markdown alpha: edit and save a copy on Windows, read-only on Android. PDF and Office formats are not supported.",
+      "summary_vi": "Bản alpha TXT/Markdown miễn phí: sửa và lưu bản sao trên Windows, chỉ đọc trên Android. Chưa hỗ trợ PDF và định dạng Office.",
+      "summary_fr": "Alpha TXT/Markdown gratuite : modification et enregistrement d’une copie sous Windows, lecture seule sous Android. PDF et formats Office non pris en charge.",
+      "planned_ui_languages": [
+        "en",
+        "vi",
+        "fr"
+      ],
+      "release": {
+        "version": "0.1.0-alpha.1",
+        "application_version": "0.1.0",
+        "channel": "public-alpha",
+        "owner_authorized": true,
+        "date": "2026-12-11",
+        "project_license": "MIT",
+        "languages": [
+          "en",
+          "vi",
+          "fr"
+        ],
+        "download_prefix": "/downloads/apps/everaoffice/0.1.0-alpha.1/",
+        "files": [
+          {
+            "name": "everaoffice-windows-x64.zip",
+            "bytes": 3302617,
+            "sha256": "32cba865e92940939f0bc9335931c1268e4ffea53e51f85867cde4369a3458cd"
+          },
+          {
+            "name": "everaoffice-android-arm64.apk",
+            "bytes": 28644428,
+            "sha256": "ba549db447cfd61def0744fbfb823e21b1dac3c9046691446434d685b282dd11"
+          },
+          {
+            "name": "source.zip",
+            "bytes": 814092,
+            "sha256": "f633810041a959cac7121d5414011ba0bb789878db2b019bf63b6268998eaba8"
+          },
+          {
+            "name": "third-party-notices.zip",
+            "bytes": 1239823,
+            "sha256": "434ef336f66b7ca4d19a97d2c0bbaa0cdc3b605556f32fba27328a16a68a5c4b"
+          },
+          {
+            "name": "third-party-sources.zip",
+            "bytes": 151421,
+            "sha256": "142895b05dac8d601786b08a2892a6488e7a412ab76e840d4f84f381c8a4f7d5"
+          },
+          {
+            "name": "sbom.json",
+            "bytes": 125866,
+            "sha256": "82a3ab2b556ada356051096d389ba5197838e831c6969bbf2584911f6478120b"
+          },
+          {
+            "name": "security.json",
+            "bytes": 1070,
+            "sha256": "4d3eeb66838b156673fb96e38f6d0ce162df599db26e4c042373d874d52dc214"
+          },
+          {
+            "name": "license.txt",
+            "bytes": 1080,
+            "sha256": "60ecd8bdde8030d2fd991975cf329b961382ed3b09d8e95aa0912b520bdd75d8"
+          },
+          {
+            "name": "README.txt",
+            "bytes": 885,
+            "sha256": "3a377e04ad8c76242f041c97cfeda19e7f60b09ba44c4ac9ea43167fd3ba0e5f"
+          },
+          {
+            "name": "ribbon.png",
+            "bytes": 28702,
+            "sha256": "30a20a9ed561f2a4a316bcbf232fbb649ba8d431881893781e79ae83c6c3565f"
+          },
+          {
+            "name": "checksums.sha256",
+            "bytes": 845,
+            "sha256": "bc795e7c1b9c4a0e41c260224fe0d8ab6f9581e52e648bbd5f2f31eeeb97864a"
+          }
+        ],
+        "windows": {
+          "file": "everaoffice-windows-x64.zip",
+          "signing": "unsigned",
+          "arch": "x64",
+          "mode": "text-edit"
+        },
+        "android": {
+          "file": "everaoffice-android-arm64.apk",
+          "signing": "debug",
+          "arch": "arm64-v8a",
+          "min_api": 29,
+          "target_api": 36,
+          "mode": "read-only",
+          "physical_device_tested": false
+        },
+        "quality": "Experimental text alpha, not production-qualified; no PDF/CSV/Office support; final native Ribbon acceptance incomplete"
+      }
+    }
+  ]
+}

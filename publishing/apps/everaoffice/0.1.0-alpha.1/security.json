@@ -1,0 +1,39 @@
+{
+  "rustsec_database": {
+    "advisory-count": 1641,
+    "last-commit": "9af89d8dc6de67777f9d58b78106c8add835ea2b",
+    "last-updated": "2026-12-11T09:57:40+01:00"
+  },
+  "rust_vulnerabilities": {
+    "found": false,
+    "count": 0,
+    "list": []
+  },
+  "informational_warnings": [
+    {
+      "package": "chrono",
+      "version": "0.4.46",
+      "id": "RUSTSEC-2026-0543",
+      "title": "chrono is unmaintained"
+    },
+    {
+      "package": "zbus_names",
+      "version": "4.3.5",
+      "id": "RUSTSEC-2026-0371",
+      "title": "`zbus_names` is unmaintained"
+    },
+    {
+      "package": "zvariant",
+      "version": "5.15.1",
+      "id": "RUSTSEC-2026-0370",
+      "title": "`zvariant` is unmaintained"
+    },
+    {
+      "package": "zvariant_derive",
+      "version": "5.15.1",
+      "id": "RUSTSEC-2026-0372",
+      "title": "`zvariant_derive` is unmaintained"
+    }
+  ],
+  "scope": "RustSec lockfile advisory check; not a penetration test. Android/system WebView and physical-device qualification remain incomplete."
+}
