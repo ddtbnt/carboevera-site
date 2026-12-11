@@ -39,6 +39,7 @@ jobs:
         run: |
           python3 tools/publish_chapter_two_review.py
           python3 tools/test_chapter_two_review.py
+          node --test tools/test_chapter_two_bookmarks.cjs
       - name: Generate revision-matched listening room
         run: |
           python3 tools/test_listening.py
