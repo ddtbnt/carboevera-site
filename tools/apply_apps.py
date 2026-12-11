@@ -208,27 +208,76 @@ def app_page(lang, app, base, preview):
             page = page.replace(original, translated)
     return page.replace('aria-current="page"', 'aria-current="true"')
 
+ABOUT_LABEL = {
+    'en': 'About &amp; privacy', 'vi': 'Giới thiệu &amp; riêng tư',
+    'fr': 'À propos et confidentialité', 'ja': 'このサイトについて',
+    'zh-Hans': '关于与隐私',
+}
+
 def add_navigation(text, lang):
     target_lang = lang if lang in COPY else 'en'
     label = COPY[target_lang]['title']
     href = f'/{target_lang}/apps/'
-    # Restrict edits to header nav and existing mobile drawer. Preserve all body content.
+    about_pattern = re.compile(
+        rf'<a\b(?=[^>]*\bhref=["\']/{re.escape(lang)}/about/["\'])(?![^>]*\bdata-ce-lang\b)[^>]*>.*?</a>',
+        re.S | re.I,
+    )
+    app_page_active = '<main id="main" class="apps-main">' in text
+    active = ' aria-current="true"' if app_page_active else ''
+    removed_about = False
+
+    def strip_about(section):
+        nonlocal removed_about
+        result, count = about_pattern.subn('', section)
+        removed_about |= bool(count)
+        return result
+
     def header(match):
         content = match.group()
-        link = f'<a class="desk ce-apps-nav" data-ce-apps-nav href="{href}">{label}</a>'
-        if 'class="apps-header"' in content:return content
-        if 'ce-apps-nav' in content:
-            return re.sub(r'<a\b[^>]*\bdata-ce-apps-nav\b[^>]*>.*?</a>', lambda _: link, content, count=1, flags=re.S)
-        if 'data-ce-apps-nav' in content or '</nav>' not in content:
+        if 'class="apps-header"' in content or '</nav>' not in content:
             return content
+        content = strip_about(content)
+        link = f'<a class="desk ce-apps-nav" data-ce-apps-nav href="{href}"{active}>{label}</a>'
+        content = re.sub(r'<a\b[^>]*\bdata-ce-apps-nav\b[^>]*>.*?</a>', '', content, flags=re.S)
         return content.replace('</nav>', link+'</nav>', 1)
-    text = re.sub(r'<header\b[^>]*>.*?</header>', header, text, count=1, flags=re.S)
+
     def drawer(match):
-        content = match.group()
-        if 'data-ce-apps-drawer' in content:
-            return re.sub(r'<a\b[^>]*\bdata-ce-apps-drawer\b[^>]*>.*?</a>', lambda _: f'<a data-ce-apps-drawer href="{href}">{label}</a>', content, count=1, flags=re.S)
-        return content.replace('</h3>', f'</h3><a data-ce-apps-drawer href="{href}">{label}</a>', 1)
-    return re.sub(r'<aside\b[^>]*\bid="drawer"[^>]*>.*?</aside>', drawer, text, count=1, flags=re.S)
+        content = strip_about(match.group())
+        link = f'<a data-ce-apps-drawer href="{href}"{active}>{label}</a>'
+        content = re.sub(r'<a\b[^>]*\bdata-ce-apps-drawer\b[^>]*>.*?</a>', '', content, flags=re.S)
+        return content.replace('</h3>', '</h3>'+link, 1)
+
+    text = re.sub(r'<header\b[^>]*>.*?</header>', header, text, count=1, flags=re.S)
+    text = re.sub(r'<aside\b[^>]*\bid="drawer"[^>]*>.*?</aside>', drawer, text, count=1, flags=re.S)
+    if removed_about:
+        about = f'<a href="/{lang}/about/">{ABOUT_LABEL[lang]}</a>'
+        def footer(match):
+            f = match.group()
+            if about_pattern.search(f):
+                return f
+            return f.replace('</footer>', f'<div class="wrap">{about}</div></footer>', 1)
+        if re.search(r'<footer\b', text):
+            text = re.sub(r'<footer\b[^>]*>.*?</footer>', footer, text, count=1, flags=re.S)
+        else:
+            text = text.replace('</body>', f'<footer class="site"><div class="wrap foot">{about}</div></footer></body>', 1)
+    return text
+
+def shared_app_layout(page, shell, lang, suffix=''):
+    """Reuse the locale's deployed site shell; keep Apps content and SEO."""
+    app_head = page.split('<head>',1)[1].split('</head>',1)[0]
+    metadata = re.findall(r'<title>.*?</title>|<meta (?:name="(?:description|robots)"|property="og:[^"]+")[^>]*>|<link rel="(?:canonical|alternate)"[^>]*>|<script type="application/ld\+json">.*?</script>', app_head, re.S)
+    article = re.search(r'<main\b[^>]*>(.*?)</main>', page, re.S)[1]
+    prefix, _, into_main = shell.partition('<main id="main">')
+    assert into_main and '</main>' in into_main, f'{lang}: Can’t find main content in the shared site shell'
+    tail = into_main.split('</main>',1)[1]
+    pattern = r'<title>.*?</title>|<meta (?:name="(?:description|robots)"|property="og:(?:title|description|url|type)")[^>]*>|<link rel="(?:canonical|alternate)"[^>]*>|<script type="application/ld\+json">.*?</script>'
+    prefix = re.sub(pattern, '', prefix, flags=re.S)
+    # Apps previously emitted no telemetry. Do not copy the About page's analytics.
+    prefix = re.sub(r'<script\b[^>]*>.*?</script>', lambda m: '' if re.search(r'CE_ROUTE_TYPE|CEAnalytics|(?:src="/(?:ce-analytics|analytics-config)\.js")',m[0]) else m[0], prefix, flags=re.S)
+    prefix = prefix.replace('</head>', '\n'.join(metadata)+'\n<link rel="stylesheet" href="/app-directory.css">\n</head>',1)
+    prefix = re.sub(r'href="(/(?:en|vi|fr))/about/"(\s+data-ce-lang=)',rf'href="\1/apps/{suffix}"\2',prefix)
+    return (prefix+'<main id="main" class="apps-main"><div class="wrap">'+article
+            +f'<p class="apps-release-note">{E(COPY[lang]["footer"])}</p></div></main>'+tail)
 
 def integrate(root, out, base='https://carboevera.com', preview=False, catalog_path=None, css_path=None):
     root, out = Path(root), Path(out)
@@ -244,13 +293,14 @@ def integrate(root, out, base='https://carboevera.com', preview=False, catalog_p
         for item in release['files']:shutil.copyfile(source/item['name'],target/item['name'])
         validate_release(release,target)
     for lang in COPY:
+        shell = (out/lang/'about/index.html').read_text(encoding='utf-8')
         page = out/lang/'apps/index.html'
         page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(catalog_page(lang, catalog, base, preview), encoding='utf-8')
+        page.write_text(shared_app_layout(catalog_page(lang, catalog, base, preview), shell, lang), encoding='utf-8')
         for app in catalog['apps']:
             detail = out/lang/'apps'/app['id']/'index.html'
             detail.parent.mkdir(parents=True, exist_ok=True)
-            detail.write_text(app_page(lang, app, base, preview), encoding='utf-8')
+            detail.write_text(shared_app_layout(app_page(lang, app, base, preview), shell, lang, app['id']+'/'), encoding='utf-8')
     if not preview:
         routes = [base+'/'+lang+'/apps/'+suffix for lang in COPY for suffix in ['']+[app['id']+'/' for app in catalog['apps']]]
         sitemap = out/'sitemap.xml'
