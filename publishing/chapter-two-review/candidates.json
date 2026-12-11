@@ -1,0 +1,12 @@
+[
+  {"term":"Belonging","scene":1,"kind":"Philosophy","question":"Can companionship allow someone to leave?","caution":"Belonging is not permanent possession or compulsory dependence."},
+  {"term":"Omission","scene":8,"kind":"Vocabulary / ethics","question":"What changes when an important difficulty is left out of a report?","caution":"Incomplete knowledge is not automatically deliberate deception."},
+  {"term":"Agency","scene":15,"kind":"Philosophy","question":"Whose choices make Siv's return possible?","caution":"Offering help can support agency; withholding help is not inherently respectful."},
+  {"term":"Accountability","scene":16,"kind":"Philosophy","question":"What can Hydra repair, and what remains lost?","caution":"An apology does not guarantee forgiveness or restore a missed opportunity."},
+  {"term":"Observation and inference","scene":17,"kind":"Knowledge","question":"Which part was noticed, and which part was an explanation?","caution":"An inference may be well supported; it is not synonymous with an arbitrary guess."},
+  {"term":"Pressure","scene":18,"kind":"Science","question":"Why can warmer compressed gas resist further contraction?","caution":"This local dispersal is fictional; not every gathering rebounds.","source":"https://arxiv.org/abs/0807.4928"},
+  {"term":"Gravitational well","scene":21,"kind":"Science","question":"How can matter gather while the universe expands?","caution":"A well here is a potential metaphor, not a hole with solid walls.","source":"https://arxiv.org/abs/astro-ph/0112088"},
+  {"term":"Dark matter","scene":21,"kind":"Science","question":"What can gravity reveal without identifying the matter's composition?","caution":"Part of the standard cosmological framework; its particle nature remains unknown.","source":"https://arxiv.org/abs/0807.4928"},
+  {"term":"Molecular cooling","scene":22,"kind":"Science","question":"How can hydrogen molecules help gas lose energy?","caution":"Requires suitable conditions and escaping radiation. H2 formation is not stellar fusion.","source":"https://arxiv.org/abs/astro-ph/0112088"},
+  {"term":"Uncertainty","scene":24,"kind":"Knowledge / vocabulary","question":"What can Hydra promise without knowing the whole route?","caution":"Uncertainty does not imply all explanations are equally plausible."}
+]
