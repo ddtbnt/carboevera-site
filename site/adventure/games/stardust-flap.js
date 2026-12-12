@@ -268,11 +268,20 @@
         }
       }
       function spawnNova() {
-        // Supernova: flash at the right edge, then an expanding shockwave ring.
+        // Supernova explosion: a giant star flares at the right edge, bursts
+        // into a bright flash with ejecta particles, then an expanding
+        // shockwave ring sweeps across the sky (survive it for +10).
+        var cx = W - 30, cy = 90 + ctx.rng() * (H - 180);
+        var ejecta = [];
+        for (var i = 0; i < 90; i++) {
+          var ang = ctx.rng() * 6.283, sp = 90 + ctx.rng() * 420;
+          ejecta.push({ x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+                        r: 1 + ctx.rng() * 2.6, life: 1.4 + ctx.rng() * 1.6 });
+        }
         nova = {
-          phase: "flash", t: 0.7,
-          cx: W - 30, cy: 90 + ctx.rng() * (H - 180),
-          r: 0, pushed: false, awarded: false
+          phase: "flash", t: 0.9,
+          cx: cx, cy: cy,
+          r: 0, pushed: false, awarded: false, ejecta: ejecta
         };
       }
       function spawnAsteroidBurst() {
@@ -532,6 +541,12 @@
             if (nova.t <= 0) { nova.phase = "ring"; ctx.sound("shoot"); }
           } else {
             nova.r += 540 * dtw;
+            for (var ei = nova.ejecta.length - 1; ei >= 0; ei--) {
+              var ep = nova.ejecta[ei];
+              ep.x += ep.vx * dtw; ep.y += ep.vy * dtw;
+              ep.vx *= 0.985; ep.vy *= 0.985; ep.life -= dtw;
+              if (ep.life <= 0) nova.ejecta.splice(ei, 1);
+            }
             var ndx = player.x - nova.cx, ndy = player.y - nova.cy;
             var nd = Math.sqrt(ndx * ndx + ndy * ndy) || 1;
             if (!nova.pushed && Math.abs(nd - nova.r) < 30) {
@@ -1069,20 +1084,32 @@
       function drawNova() {
         if (!nova) return;
         if (nova.phase === "flash") {
-          var fa = 0.5 + 0.5 * Math.sin(time * 30);
-          var fg = g.createRadialGradient(nova.cx, nova.cy, 2, nova.cx, nova.cy, 120);
-          fg.addColorStop(0, "rgba(255,255,255," + (0.9 * fa).toFixed(3) + ")");
-          fg.addColorStop(0.4, "rgba(255,220,160," + (0.5 * fa).toFixed(3) + ")");
-          fg.addColorStop(1, "rgba(255,220,160,0)");
+          // The doomed giant star swells, flickers, then collapses inward.
+          var prog = clamp(1 - nova.t / 0.9, 0, 1);
+          var fa = 0.55 + 0.45 * Math.sin(time * 34);
+          var starR = 16 + 30 * Math.sin(prog * 3.1416) * fa;
+          var fg = g.createRadialGradient(nova.cx, nova.cy, 2, nova.cx, nova.cy, 190);
+          fg.addColorStop(0, "rgba(255,255,255," + (0.95 * fa).toFixed(3) + ")");
+          fg.addColorStop(0.35, "rgba(255,214,150," + (0.55 * fa).toFixed(3) + ")");
+          fg.addColorStop(0.7, "rgba(255,150,110," + (0.22 * fa).toFixed(3) + ")");
+          fg.addColorStop(1, "rgba(255,150,110,0)");
           g.fillStyle = fg;
-          g.beginPath(); g.arc(nova.cx, nova.cy, 120, 0, 6.29); g.fill();
+          g.beginPath(); g.arc(nova.cx, nova.cy, 190, 0, 6.29); g.fill();
+          g.fillStyle = "rgba(255,252,240," + fa.toFixed(3) + ")";
+          g.beginPath(); g.arc(nova.cx, nova.cy, starR, 0, 6.29); g.fill();
           g.font = "800 16px system-ui, sans-serif";
           g.textAlign = "right";
           g.textBaseline = "middle";
           g.fillStyle = "rgba(255,240,200," + fa.toFixed(3) + ")";
-          g.fillText(ctx.t("novaLabel"), nova.cx - 14, nova.cy - 26);
+          g.fillText(ctx.t("novaLabel"), nova.cx - 14, nova.cy - 34);
           g.textAlign = "center";
         } else {
+          // Explosion flash: brief full-sky glow as the shockwave is born.
+          var glow = clamp(1 - nova.r / 420, 0, 1);
+          if (glow > 0) {
+            g.fillStyle = "rgba(255,236,200," + (0.34 * glow).toFixed(3) + ")";
+            g.fillRect(0, 0, W, H);
+          }
           var fade = clamp(1 - nova.r / 1700, 0.15, 1);
           g.strokeStyle = "rgba(255,225,170," + (0.85 * fade).toFixed(3) + ")";
           g.lineWidth = 7;
@@ -1093,12 +1120,25 @@
           g.strokeStyle = "rgba(255,255,255," + (0.5 * fade).toFixed(3) + ")";
           g.lineWidth = 2.5;
           g.beginPath(); g.arc(nova.cx, nova.cy, nova.r + 8, 0, 6.29); g.stroke();
-          // Bright remnant core at the center.
-          var cg2 = g.createRadialGradient(nova.cx, nova.cy, 2, nova.cx, nova.cy, 46);
-          cg2.addColorStop(0, "rgba(255,250,230,0.9)");
-          cg2.addColorStop(1, "rgba(255,200,130,0)");
+          // Second, slower shockwave ring trailing the first.
+          if (nova.r > 130) {
+            g.strokeStyle = "rgba(190,200,255," + (0.35 * fade).toFixed(3) + ")";
+            g.lineWidth = 4;
+            g.beginPath(); g.arc(nova.cx, nova.cy, nova.r - 110, 0, 6.29); g.stroke();
+          }
+          // Ejecta: glowing debris thrown out by the explosion.
+          for (var i = 0; i < nova.ejecta.length; i++) {
+            var ep = nova.ejecta[i];
+            g.fillStyle = "rgba(255,205,150," + clamp(ep.life, 0, 1).toFixed(3) + ")";
+            g.beginPath(); g.arc(ep.x, ep.y, ep.r, 0, 6.29); g.fill();
+          }
+          // Bright remnant core + young nebula glow at the center.
+          var cg2 = g.createRadialGradient(nova.cx, nova.cy, 2, nova.cx, nova.cy, 74);
+          cg2.addColorStop(0, "rgba(255,250,230,0.95)");
+          cg2.addColorStop(0.45, "rgba(255,200,140,0.45)");
+          cg2.addColorStop(1, "rgba(200,160,255,0)");
           g.fillStyle = cg2;
-          g.beginPath(); g.arc(nova.cx, nova.cy, 46, 0, 6.29); g.fill();
+          g.beginPath(); g.arc(nova.cx, nova.cy, 74, 0, 6.29); g.fill();
         }
       }
       function drawAsteroid(a) {
@@ -1470,3 +1510,4 @@
     }
   };
 })();
+
