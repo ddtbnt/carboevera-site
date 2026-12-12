@@ -23,7 +23,7 @@
         whiteholeLabel: "White hole (theoretical)!",
         bh_stellar: "Stellar black hole!",
         bh_intermediate: "Intermediate black hole!",
-        bh_supermassive: "Supermassive black hole!",
+        bh_supermassive: "Supermassive black hole!", bh_strong: "Strong pull — deadly core!", bh_gentle: "Gentle pull — slows you down",
         death_blackhole_stellar_title: "Swallowed by a stellar black hole!",
         death_blackhole_stellar_fact: "Stellar black holes are born when a giant star collapses under its own weight at the end of its life.",
         death_blackhole_intermediate_title: "Caught by an intermediate black hole!",
@@ -59,7 +59,7 @@
         whiteholeLabel: "Hố trắng (giả thuyết)!",
         bh_stellar: "Hố đen sao!",
         bh_intermediate: "Hố đen trung gian!",
-        bh_supermassive: "Hố đen siêu khối!",
+        bh_supermassive: "Hố đen siêu khối!", bh_strong: "Lực hút mạnh — chạm tâm là chết!", bh_gentle: "Lực hút nhẹ — chỉ làm chậm",
         death_blackhole_stellar_title: "Bị hố đen sao nuốt!",
         death_blackhole_stellar_fact: "Hố đen sao sinh ra khi một ngôi sao khổng lồ sụp đổ dưới chính trọng lượng của mình vào cuối đời.",
         death_blackhole_intermediate_title: "Lọt vào hố đen trung gian!",
@@ -95,7 +95,7 @@
         whiteholeLabel: "Trou blanc (théorique) !",
         bh_stellar: "Trou noir stellaire !",
         bh_intermediate: "Trou noir intermédiaire !",
-        bh_supermassive: "Trou noir supermassif !",
+        bh_supermassive: "Trou noir supermassif !", bh_strong: "Attraction forte — cœur mortel !", bh_gentle: "Attraction douce — elle te ralentit",
         death_blackhole_stellar_title: "Avalé par un trou noir stellaire !",
         death_blackhole_stellar_fact: "Les trous noirs stellaires naissent quand une étoile géante s’effondre sous son propre poids à la fin de sa vie.",
         death_blackhole_intermediate_title: "Pris par un trou noir intermédiaire !",
@@ -117,9 +117,9 @@
       }
     },
     rules: {
-      en: "<p>Carbo is a tiny grain of stardust flying through a young solar system. Catch the stars streaming toward you!</p><p><b>How to play:</b> Tap the canvas, press <b>Space</b>, or use the <b>Flap</b> button to flap upward. Gravity pulls you down between flaps.</p><p><b>Stars</b> score points. Catch them one after another to build a <b>combo</b> — up to <b>×5</b>! Rare <b>golden stars</b> are worth 5. Flying farther also adds points.</p><p><b>Nebula clouds</b> are soft and dreamy: inside one you drift slowly, your combo fades, and distance points pause. Float through or steer around them.</p><p><b>Black holes</b> come in three kinds: small <b>stellar</b> ones that yank hard up close, wide <b>intermediate</b> ones, and rare giant <b>supermassive</b> ones whose pull reaches far and slows everything near them. Inside a gravity ring your flaps grow weaker and your grain stretches — flap fast and cleverly to escape, and never touch the dark core! Touching the top or bottom edge also ends the flight.</p><p>Watch out for <b>comets</b>: a warning glint shows their path just before they streak across — dodge them! Small <b>dwarf stars</b> drift by with a strong pull in a tiny ring, and sometimes a <b>pulsar</b> sweeps its light beam across the sky — stay out of the beam!</p><p>Golden stars love the <b>dangerous edges</b> — chasing them means flirting with the border! Space can also <b>push</b> you: <b>stellar wind</b> gusts blow streams of star-particles that shove you sideways, and a rare <b>supernova shockwave</b> sweeps across and pushes everything away — survive it for +10 points! A theoretical <b>white hole</b> repels everything around it. Watch for sudden <b>asteroid bursts</b> and surprise comets with barely any warning!</p><p><b>Stars:</b> score 50 for 1 star, 140 for 2 stars, and 300 for 3 stars.</p>",
-      vi: "<p>Carbo là một hạt bụi sao nhỏ bé bay qua hệ Mặt Trời trẻ. Hãy bắt những ngôi sao đang bay về phía bạn!</p><p><b>Cách chơi:</b> Chạm vào màn hình, nhấn phím <b>Space</b>, hoặc dùng nút <b>Vỗ cánh</b> để vỗ cánh bay lên. Trọng lực sẽ kéo bạn xuống giữa các lần vỗ cánh.</p><p><b>Ngôi sao</b> cho điểm. Bắt sao liên tiếp để xây <b>combo</b> — tối đa <b>×5</b>! <b>Sao vàng</b> hiếm được 5 điểm. Bay càng xa càng thêm điểm.</p><p><b>Đám mây tinh vân</b> mềm và mơ màng: ở trong đó bạn trôi chậm lại, combo mờ dần và điểm quãng đường tạm dừng. Hãy trôi qua hoặc lách vòng qua.</p><p><b>Hố đen</b> có ba loại: <b>hố đen sao</b> nhỏ mà kéo gắt khi ở gần, <b>hố đen trung gian</b> vùng hút rộng, và <b>hố đen siêu khối</b> khổng lồ hiếm gặp với lực hút vươn xa, làm mọi thứ gần nó chậm lại. Ở trong vòng trọng lực, vỗ cánh sẽ yếu đi và hạt bụi bị kéo giãn — hãy vỗ cánh liên tục và khéo léo để thoát, và đừng bao giờ chạm vào lõi đen! Chạm mép trên hoặc mép dưới cũng kết thúc chuyến bay.</p><p>Hãy coi chừng <b>sao chổi</b>: một tia sáng cảnh báo hiện đường bay ngay trước khi chúng vụt qua — né ra nhé! <b>Sao lùn</b> nhỏ trôi qua với lực hút mạnh trong vòng hẹp, và đôi khi <b>pulsar</b> quét tia sáng ngang bầu trời — đừng ở trong tia sáng đó!</p><p>Sao vàng thích lẩn ở <b>sát mép nguy hiểm</b> — đuổi theo chúng là phải liều gần bờ vực! Vũ trụ cũng có thể <b>đẩy</b> bạn: <b>gió sao</b> thổi những dòng hạt từ ngôi sao, xô bạn lệch hướng, và <b>sóng xung kích siêu tân tinh</b> hiếm hoi quét qua đẩy mọi thứ ra xa — sống sót qua nó được +10 điểm! <b>Hố trắng</b> giả thuyết đẩy mọi thứ xung quanh ra. Hãy coi chừng <b>đợt tiểu hành tinh</b> bất ngờ và sao chổi bất ngờ gần như không cảnh báo!</p><p><b>Sao:</b> đạt 50 điểm được 1 sao, 140 điểm được 2 sao, và 300 điểm được 3 sao.</p>",
-      fr: "<p>Carbo est un minuscule grain de poussière d’étoiles qui vole dans un jeune système solaire. Attrape les étoiles qui foncent vers toi !</p><p><b>Comment jouer :</b> touche l’écran, appuie sur <b>Espace</b> ou utilise le bouton <b>Coup d’aile</b> pour monter. La gravité te tire vers le bas entre deux coups d’aile.</p><p>Les <b>étoiles</b> rapportent des points. Attrape-les les unes après les autres pour construire un <b>combo</b> — jusqu’à <b>×5</b> ! Les rares <b>étoiles dorées</b> valent 5 points. Voler plus loin rapporte aussi des points.</p><p>Les <b>nuages de nébuleuse</b> sont doux et rêveurs : à l’intérieur, tu dérives lentement, ton combo s’efface et les points de distance se mettent en pause. Traverse-les ou contourne-les.</p><p>Il existe trois sortes de <b>trous noirs</b> : les petits <b>stellaires</b>, qui tirent fort de près ; les <b>intermédiaires</b>, à l’attraction large ; et les rares géants <b>supermassifs</b>, dont la gravité va loin et ralentit tout ce qui les approche. Dans un anneau de gravité, tes coups d’aile faiblissent et ton grain s’étire — bats des ailes vite et habilement pour t’échapper, et ne touche jamais le cœur noir ! Toucher le bord du haut ou du bas met aussi fin au vol.</p><p>Attention aux <b>comètes</b> : un éclat d’alerte montre leur trajectoire juste avant qu’elles ne foncent — esquive-les ! De petites <b>naines blanches</b> dérivent avec une forte attraction dans un anneau minuscule, et parfois un <b>pulsar</b> balaye son faisceau de lumière dans le ciel — reste hors du faisceau !</p><p>Les étoiles dorées aiment les <b>bords dangereux</b> — les poursuivre, c’est flirter avec la limite ! L’espace peut aussi te <b>pousser</b> : le <b>vent stellaire</b> souffle des flux de particules qui te dévient, et une rare <b>onde de choc de supernova</b> balaie l’écran en repoussant tout — survis-y pour +10 points ! Un <b>trou blanc</b> théorique repousse tout autour de lui. Attention aux <b>averses d’astéroïdes</b> soudaines et aux comètes surprises presque sans alerte !</p><p><b>Étoiles :</b> 50 points pour 1 étoile, 140 points pour 2 étoiles et 300 points pour 3 étoiles.</p>"
+      en: "<p>Carbo is a tiny grain of stardust flying through a young solar system. Catch the stars streaming toward you!</p><p><b>How to play:</b> Tap the canvas, press <b>Space</b>, or use the <b>Flap</b> button to flap upward. Gravity pulls you down between flaps.</p><p><b>Stars</b> score points. Catch them one after another to build a <b>combo</b> — up to <b>×5</b>! Rare <b>golden stars</b> are worth 5. Flying farther also adds points.</p><p><b>Nebula clouds</b> are soft and dreamy: inside one you drift slowly, your combo fades, and distance points pause. Float through or steer around them.</p><p><b>Black holes</b> come in three kinds: small <b>stellar</b> ones that yank hard up close, wide <b>intermediate</b> ones, and rare giant <b>supermassive</b> ones whose pull reaches far and slows everything near them. Inside a gravity ring your flaps grow weaker and your grain stretches — flap fast and cleverly to escape, and never touch the dark core! Each black hole also rolls its own pull strength: <b>fiery orange rings</b> mean a strong, far-reaching pull with a deadly core, while <b>calm blue rings</b> mean a gentle pull that mostly slows you down — flap to escape. Touching the top or bottom edge also ends the flight.</p><p>Watch out for <b>comets</b>: a warning glint shows their path just before they streak across — dodge them! Small <b>dwarf stars</b> drift by with a strong pull in a tiny ring, and sometimes a <b>pulsar</b> sweeps its light beam across the sky — stay out of the beam!</p><p>Golden stars love the <b>dangerous edges</b> — chasing them means flirting with the border! Space can also <b>push</b> you: <b>stellar wind</b> gusts blow streams of star-particles that shove you sideways, and a rare <b>supernova shockwave</b> sweeps across and pushes everything away — survive it for +10 points! A theoretical <b>white hole</b> repels everything around it. Watch for sudden <b>asteroid bursts</b> and surprise comets with barely any warning!</p><p><b>Stars:</b> score 50 for 1 star, 140 for 2 stars, and 300 for 3 stars.</p>",
+      vi: "<p>Carbo là một hạt bụi sao nhỏ bé bay qua hệ Mặt Trời trẻ. Hãy bắt những ngôi sao đang bay về phía bạn!</p><p><b>Cách chơi:</b> Chạm vào màn hình, nhấn phím <b>Space</b>, hoặc dùng nút <b>Vỗ cánh</b> để vỗ cánh bay lên. Trọng lực sẽ kéo bạn xuống giữa các lần vỗ cánh.</p><p><b>Ngôi sao</b> cho điểm. Bắt sao liên tiếp để xây <b>combo</b> — tối đa <b>×5</b>! <b>Sao vàng</b> hiếm được 5 điểm. Bay càng xa càng thêm điểm.</p><p><b>Đám mây tinh vân</b> mềm và mơ màng: ở trong đó bạn trôi chậm lại, combo mờ dần và điểm quãng đường tạm dừng. Hãy trôi qua hoặc lách vòng qua.</p><p><b>Hố đen</b> có ba loại: <b>hố đen sao</b> nhỏ mà kéo gắt khi ở gần, <b>hố đen trung gian</b> vùng hút rộng, và <b>hố đen siêu khối</b> khổng lồ hiếm gặp với lực hút vươn xa, làm mọi thứ gần nó chậm lại. Ở trong vòng trọng lực, vỗ cánh sẽ yếu đi và hạt bụi bị kéo giãn — hãy vỗ cánh liên tục và khéo léo để thoát, và đừng bao giờ chạm vào lõi đen! Mỗi hố đen còn có mức lực hút ngẫu nhiên riêng: <b>vòng cam lửa</b> là lực hút mạnh, vươn xa, chạm tâm là chết; <b>vòng xanh dịu</b> là lực hút nhẹ, chủ yếu làm bạn chậm lại — vỗ cánh để thoát ra. Chạm mép trên hoặc mép dưới cũng kết thúc chuyến bay.</p><p>Hãy coi chừng <b>sao chổi</b>: một tia sáng cảnh báo hiện đường bay ngay trước khi chúng vụt qua — né ra nhé! <b>Sao lùn</b> nhỏ trôi qua với lực hút mạnh trong vòng hẹp, và đôi khi <b>pulsar</b> quét tia sáng ngang bầu trời — đừng ở trong tia sáng đó!</p><p>Sao vàng thích lẩn ở <b>sát mép nguy hiểm</b> — đuổi theo chúng là phải liều gần bờ vực! Vũ trụ cũng có thể <b>đẩy</b> bạn: <b>gió sao</b> thổi những dòng hạt từ ngôi sao, xô bạn lệch hướng, và <b>sóng xung kích siêu tân tinh</b> hiếm hoi quét qua đẩy mọi thứ ra xa — sống sót qua nó được +10 điểm! <b>Hố trắng</b> giả thuyết đẩy mọi thứ xung quanh ra. Hãy coi chừng <b>đợt tiểu hành tinh</b> bất ngờ và sao chổi bất ngờ gần như không cảnh báo!</p><p><b>Sao:</b> đạt 50 điểm được 1 sao, 140 điểm được 2 sao, và 300 điểm được 3 sao.</p>",
+      fr: "<p>Carbo est un minuscule grain de poussière d’étoiles qui vole dans un jeune système solaire. Attrape les étoiles qui foncent vers toi !</p><p><b>Comment jouer :</b> touche l’écran, appuie sur <b>Espace</b> ou utilise le bouton <b>Coup d’aile</b> pour monter. La gravité te tire vers le bas entre deux coups d’aile.</p><p>Les <b>étoiles</b> rapportent des points. Attrape-les les unes après les autres pour construire un <b>combo</b> — jusqu’à <b>×5</b> ! Les rares <b>étoiles dorées</b> valent 5 points. Voler plus loin rapporte aussi des points.</p><p>Les <b>nuages de nébuleuse</b> sont doux et rêveurs : à l’intérieur, tu dérives lentement, ton combo s’efface et les points de distance se mettent en pause. Traverse-les ou contourne-les.</p><p>Il existe trois sortes de <b>trous noirs</b> : les petits <b>stellaires</b>, qui tirent fort de près ; les <b>intermédiaires</b>, à l’attraction large ; et les rares géants <b>supermassifs</b>, dont la gravité va loin et ralentit tout ce qui les approche. Dans un anneau de gravité, tes coups d’aile faiblissent et ton grain s’étire — bats des ailes vite et habilement pour t’échapper, et ne touche jamais le cœur noir ! Chaque trou noir tire aussi sa propre force d’attraction au hasard : les <b>anneaux orange feu</b> signalent une attraction forte et lointaine au cœur mortel, tandis que les <b>anneaux bleus calmes</b> signalent une attraction douce qui te ralentit surtout — bats des ailes pour t’échapper. Toucher le bord du haut ou du bas met aussi fin au vol.</p><p>Attention aux <b>comètes</b> : un éclat d’alerte montre leur trajectoire juste avant qu’elles ne foncent — esquive-les ! De petites <b>naines blanches</b> dérivent avec une forte attraction dans un anneau minuscule, et parfois un <b>pulsar</b> balaye son faisceau de lumière dans le ciel — reste hors du faisceau !</p><p>Les étoiles dorées aiment les <b>bords dangereux</b> — les poursuivre, c’est flirter avec la limite ! L’espace peut aussi te <b>pousser</b> : le <b>vent stellaire</b> souffle des flux de particules qui te dévient, et une rare <b>onde de choc de supernova</b> balaie l’écran en repoussant tout — survis-y pour +10 points ! Un <b>trou blanc</b> théorique repousse tout autour de lui. Attention aux <b>averses d’astéroïdes</b> soudaines et aux comètes surprises presque sans alerte !</p><p><b>Étoiles :</b> 50 points pour 1 étoile, 140 points pour 2 étoiles et 300 points pour 3 étoiles.</p>"
     },
     create: function (ctx) {
       var g = ctx.g, W = ctx.W, H = ctx.H;
@@ -224,9 +224,9 @@
         });
       }
       var BH_TYPES = {
-        stellar:      { R: 118, pull: 660, coreR: 12, disk: 2.7, label: "bh_stellar" },
-        intermediate: { R: 188, pull: 640, coreR: 18, disk: 3.4, label: "bh_intermediate" },
-        supermassive: { R: 268, pull: 545, coreR: 27, disk: 4.3, label: "bh_supermassive" }
+        stellar:      { R: 158, pull: 660, coreR: 17, disk: 3.1, label: "bh_stellar" },
+        intermediate: { R: 248, pull: 640, coreR: 25, disk: 3.9, label: "bh_intermediate" },
+        supermassive: { R: 348, pull: 545, coreR: 37, disk: 4.9, label: "bh_supermassive" }
       };
       function spawnHole(forceType) {
         var type = forceType;
@@ -238,11 +238,16 @@
         var conf = BH_TYPES[type];
         var parts = [];
         for (var i = 0; i < 12; i++) parts.push({ a: ctx.rng() * 6.28, d: 0.25 + ctx.rng() * 0.75, s: 0.6 + ctx.rng() * 1.4 });
+        // Random pull strength per hole: strong holes reach farther, yank
+        // hard, and their core is deadly; gentle holes only slow Carbo
+        // down and can be escaped by flapping.
+        var strong = ctx.rng() < 0.45;
         holes.push({
-          x: W + 280, y: 100 + ctx.rng() * (H - 200), type: type,
+          x: W + 340, y: 100 + ctx.rng() * (H - 200), type: type, strong: strong,
           tier: type === "supermassive" ? 2 : type === "intermediate" ? 1 : 0,
-          R: conf.R, pull: conf.pull, coreR: conf.coreR, disk: conf.disk,
-          spin: ctx.rng() * 6.28, parts: parts, labelT: 2.4
+          R: conf.R * (strong ? 1.28 : 1), pull: conf.pull * (strong ? 1.55 : 0.42),
+          coreR: conf.coreR * (strong ? 1.25 : 0.85), disk: conf.disk,
+          spin: ctx.rng() * 6.28, parts: parts, labelT: 2.6
         });
       }
       function spawnCometWarn() {
@@ -475,6 +480,12 @@
             var a = bh.pull * f * f * 1.9 * shield;
             ax += (dx / d) * a + (-dy / d) * a * 0.32;
             ay += (dy / d) * a + (dx / d) * a * 0.32;
+            if (!bh.strong) {
+              // Gentle hole: drag slows Carbo instead of swallowing it.
+              player.vy *= (1 - 1.6 * f * dt);
+              ax -= (dx / d) * a * 0.35;
+              ay -= (dy / d) * a * 0.35;
+            }
           }
           if (d < bh.coreR + player.r * 0.62) { endRun("blackhole_" + bh.type); return; }
         }
@@ -848,14 +859,17 @@
         g.globalAlpha = 1;
       }
       function drawHole(bh) {
-        var tierA = [0.13, 0.22, 0.32][bh.tier];
-        // Gravity well rings (brighter = stronger pull).
-        g.strokeStyle = "rgba(190,150,255," + (tierA + 0.06 * Math.sin(time * 3)).toFixed(3) + ")";
+        var tierA = [0.13, 0.22, 0.32][bh.tier] * (bh.strong ? 1.7 : 0.75);
+        // Gravity well rings: fiery orange-red = strong/deadly pull,
+        // calm blue-violet = gentle pull that only slows you.
+        g.strokeStyle = bh.strong
+          ? "rgba(255,120,70," + (tierA + 0.08 * Math.sin(time * 5)).toFixed(3) + ")"
+          : "rgba(140,170,255," + (tierA + 0.04 * Math.sin(time * 2)).toFixed(3) + ")";
         g.lineWidth = 2;
         g.setLineDash([10, 9]);
         g.lineDashOffset = -time * 26;
         g.beginPath(); g.arc(bh.x, bh.y, bh.R, 0, 6.29); g.stroke();
-        g.strokeStyle = "rgba(255,170,120," + (tierA * 0.9).toFixed(3) + ")";
+        g.strokeStyle = bh.strong ? "rgba(255,170,90," + (tierA * 0.95).toFixed(3) + ")" : "rgba(170,200,255," + (tierA * 0.8).toFixed(3) + ")";
         g.beginPath(); g.arc(bh.x, bh.y, bh.R * 0.55, 0, 6.29); g.stroke();
         g.setLineDash([]);
         // Spiraling dust particles.
@@ -863,7 +877,7 @@
         for (var i = 0; i < bh.parts.length; i++) {
           var p = bh.parts[i];
           var rr2 = bh.R * (0.2 + 0.75 * ((p.d + time * 0.05 * p.s) % 1));
-          var a = p.a + time * (1.1 + p.s) + (bh.R - rr2) * 0.02;
+          var a = p.a + time * (1.1 + p.s) * (bh.strong ? 1.9 : 0.7) + (bh.R - rr2) * 0.02;
           g.globalAlpha = 0.25 + 0.55 * (1 - rr2 / bh.R);
           g.beginPath();
           g.arc(bh.x + Math.cos(a) * rr2, bh.y + Math.sin(a) * rr2 * 0.62, 1.9, 0, 6.29);
@@ -908,7 +922,7 @@
           g.font = "800 16px system-ui, sans-serif";
           g.textAlign = "center";
           g.textBaseline = "middle";
-          var label = ctx.t(BH_TYPES[bh.type].label);
+          var label = ctx.t(BH_TYPES[bh.type].label) + " · " + ctx.t(bh.strong ? "bh_strong" : "bh_gentle");
           var lw = g.measureText(label).width + 26;
           var lx = clamp(bh.x, lw / 2 + 6, W - lw / 2 - 6), ly = bh.y - bh.coreR - 34;
           g.fillStyle = "rgba(11,16,38," + (0.82 * la).toFixed(3) + ")";
