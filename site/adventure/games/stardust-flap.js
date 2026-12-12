@@ -1,3 +1,173 @@
+/* Stardust Flap: illustrative arcade encounters. Catalog facts are not physics constants. */
+(function (root) {
+  "use strict";
+  function create(ctx, records) {
+    var W = ctx.W, H = ctx.H, g = ctx.g;
+    var planets = [["jupiter", "jupiter-io", "jupiter-europa"],
+      ["saturn", "saturn-titan", "saturn-enceladus"]];
+    var comets = ["jpl-1000036", "jpl-1000025", "comet-3i-atlas"];
+    var bag, previous, step, delay, live, cometIndex, planetIndex, hit;
+    function reset() {
+      bag = []; previous = null; step = 0; delay = 0.25; live = null; hit = null;
+      planetIndex = Math.floor(ctx.rng() * planets.length);
+      cometIndex = Math.floor(ctx.rng() * comets.length);
+    }
+    function sample() {
+      if (step++ === 0) return "planet";
+      if ((step - 2) % 2 === 0) return "comet";
+      if (step === 3) { previous = "fragment"; return previous; }
+      if (!bag.length) {
+        bag = step === 5 ? ["planet", "asteroid"] : ["planet", "asteroid", "fragment"];
+        for (var i = bag.length - 1; i > 0; i--) {
+          var j = Math.floor(ctx.rng() * (i + 1));
+          var tmp = bag[i]; bag[i] = bag[j]; bag[j] = tmp;
+        }
+        if (bag[0] === previous) bag.push(bag.shift());
+      }
+      previous = bag.shift();
+      return previous;
+    }
+    function name(id) { return records[id].name.vi; }
+    function spawn() {
+      var type = sample();
+      var ids = type === "planet" ? planets[planetIndex++ % planets.length] :
+        type === "comet" ? [comets[cometIndex++ % comets.length]] :
+        type === "asteroid" ? ["rubin-2025-mn45"] : ["swift-tde-2025abcr"];
+      var top = ctx.rng() < 0.5;
+      var signs = type === "fragment" ? [-1, 0, 1] : [-1, 1];
+      live = { type: type, ids: ids, age: 0, splitAt: 0.95 + ctx.rng() * 0.35,
+        y: H * (top ? 0.24 : 0.76), phase: ctx.rng() * Math.PI * 2,
+        drift: signs.map(function (s) {
+          return { dy: s * (0.55 + ctx.rng() * 0.45), speed: 0.84 + ctx.rng() * 0.3 };
+        }) };
+    }
+    function label(e) {
+      if (e.type === "planet") return e.ids.map(name).join(" · ");
+      if (e.type === "fragment") return e.age < e.splitAt ? "Sao và hố đen" : "Sao bị xé · 2025abcr";
+      if (e.type === "comet") return /^Sao chổi/.test(name(e.ids[0])) ? name(e.ids[0]) : "Sao chổi " + name(e.ids[0]);
+      return name(e.ids[0]);
+    }
+    function objects(e, age) {
+      var t = age;
+      var x = W + 72, y = e.y;
+      if (e.type === "planet") {
+        x -= t * 235;
+        var large = { x: x, y: y, r: 37, draw: e.ids[0] };
+        return [large].concat(e.ids.slice(1).map(function (id, i) {
+          var a = e.phase + t * (i ? 2.9 : 2.0) + i * Math.PI;
+          var orbit = i ? 82 : 60;
+          return { x: x + Math.cos(a) * orbit, y: y + Math.sin(a) * orbit * 0.52,
+            r: i ? 9 : 11, draw: "moon", label: name(id) };
+        }));
+      }
+      if (e.type === "comet") return [{ x: x - t * 425, y: y + Math.sin(t * 0.93) * 35, r: 18, draw: "comet" }];
+      if (e.type === "fragment") {
+        x = W + 48 - Math.min(t, e.splitAt) * 195;
+        if (t < e.splitAt) return [{ x: x, y: y, r: 26, draw: "star" }];
+        t -= e.splitAt;
+      }
+      return e.drift.map(function (p, i) {
+        var split = e.type === "fragment";
+        return { x: x - (split ? 0 : i * 69) - t * (split ? 335 : 285) * p.speed,
+          y: y + p.dy * (split ? 78 * (1 - Math.exp(-t * 1.5)) : 31 + Math.sin(t * 1.5) * 22),
+          r: split ? 13 - i * 1.5 : 20 - i * 5, draw: split ? "fragment" : "rock",
+          spin: e.phase + t * (i + 1) * 1.8 };
+      });
+    }
+    function update(dt, player, canSpawn) {
+      if (!live) {
+        delay -= dt;
+        if (delay <= 0 && canSpawn) spawn();
+        return null;
+      }
+      live.age += dt;
+      var rocks = objects(live, live.age);
+      if (rocks.every(function (p) { return p.x + p.r < -25; })) {
+        live = null; delay = 0.85 + ctx.rng() * 0.75;
+        return null;
+      }
+      if (!rocks.some(function (p) {
+        return p.draw !== "star" && Math.hypot(p.x - player.x, p.y - player.y) < p.r * 0.91 + player.r * 0.57;
+      })) return null;
+      hit = live.ids[0];
+      return "catalog_" + live.type;
+    }
+    function ball(x, y, r, color) {
+      g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, 2 * Math.PI); g.fill();
+    }
+    function drawObjects(e) {
+      var x = W + 72 - e.age * 235;
+      if (e.type === "planet") {
+        g.strokeStyle = "rgba(210,225,255,.38)"; g.lineWidth = 2;
+        [60, 82].forEach(function (r) { g.beginPath(); g.ellipse(x, e.y, r, r * 0.52, 0, 0, 2 * Math.PI); g.stroke(); });
+      }
+      if (e.type === "fragment" && e.age < e.splitAt) {
+        var bx = W + 48 - e.age * 195 + 38;
+        ball(bx, e.y, 18, "#120f27");
+        g.strokeStyle = "#f4a85c"; g.lineWidth = 4;
+        g.beginPath(); g.ellipse(bx, e.y, 24, 11, -0.3, 0, 2 * Math.PI); g.stroke();
+      }
+      objects(e, e.age).forEach(function (p) {
+        var color = { jupiter: "#e6b07f", saturn: "#f1cf86", moon: "#d0def1", comet: "#aff5ff", star: "#ffd77f", fragment: "#ffb35d", rock: "#c39d94" }[p.draw];
+        if (p.draw === "comet") {
+          g.strokeStyle = "#68ccec"; g.lineWidth = 7;
+          g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + 66, p.y - 15); g.stroke();
+        }
+        if (p.draw === "fragment" || p.draw === "rock") {
+          g.fillStyle = color; g.strokeStyle = "#392130"; g.lineWidth = 2;
+          g.beginPath();
+          for (var i = 0; i < 7; i++) {
+            var a = p.spin + i * Math.PI * 2 / 7, r = p.r * (i % 2 ? 0.7 : 1);
+            if (i === 0) g.moveTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r);
+            else g.lineTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r);
+          }
+          g.closePath(); g.fill(); g.stroke();
+        } else ball(p.x, p.y, p.r, color);
+        if (p.draw === "jupiter") {
+          g.save(); g.beginPath(); g.arc(p.x, p.y, p.r, 0, 2 * Math.PI); g.clip();
+          g.fillStyle = "#a35c51";
+          [-18, 2, 15].forEach(function (dy) { g.fillRect(p.x - p.r, p.y + dy, p.r * 2, 7); });
+          g.restore();
+        }
+        if (p.draw === "saturn") {
+          g.strokeStyle = "#fff1cc"; g.lineWidth = 5;
+          g.beginPath(); g.ellipse(p.x, p.y, 53, 14, -0.16, 0, 2 * Math.PI); g.stroke();
+        }
+      });
+    }
+    function visibleBody(e) {
+      return objects(e, e.age).find(function (p) { return p.x + p.r > 0 && p.x - p.r < W; });
+    }
+    function draw() {
+      if (!live) return;
+      var body = visibleBody(live);
+      g.save();
+      drawObjects(live);
+      if (body) {
+        var tx = Math.max(128, Math.min(W - 128, body.x));
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.font = "bold 22px system-ui, sans-serif";
+        g.strokeStyle = "#10152b"; g.lineWidth = 4; g.lineJoin = "round";
+        g.fillStyle = "#fff3d3";
+        var caption = label(live), ty = body.y + (body.y < H / 2 ? 1 : -1) * (body.r + 26);
+        g.strokeText(caption, tx, ty, 250);
+        g.fillText(caption, tx, ty, 250);
+      }
+      g.restore();
+    }
+    function hud() { return live && visibleBody(live) ? label(live) : ""; }
+    function state() {
+      return live && { type: live.type, ids: live.ids.slice(), objects: objects(live, live.age), age: live.age };
+    }
+    reset();
+    return { reset: reset, update: update, draw: draw, hud: hud, state: state,
+      active: function () { return !!live; }, hit: function () { return hit; } };
+  }
+  root.CE_STARDUST_FLIGHT = { create: create };
+})(typeof window !== "undefined" ? window : globalThis);
+
+var CE_STARDUST_FLIGHT_RECORDS = {"jupiter": {"name": {"en": "Jupiter", "vi": "Sao Mộc"}}, "jupiter-io": {"name": {"en": "Io", "vi": "Io"}}, "jupiter-europa": {"name": {"en": "Europa", "vi": "Europa"}}, "saturn": {"name": {"en": "Saturn", "vi": "Sao Thổ"}}, "saturn-titan": {"name": {"en": "Titan", "vi": "Titan"}}, "saturn-enceladus": {"name": {"en": "Enceladus", "vi": "Enceladus"}}, "jpl-1000036": {"name": {"en": "1P/Halley", "vi": "1P/Halley"}}, "jpl-1000025": {"name": {"en": "2P/Encke", "vi": "2P/Encke"}}, "comet-3i-atlas": {"name": {"en": "Comet 3I/ATLAS", "vi": "Sao chổi 3I/ATLAS"}}, "rubin-2025-mn45": {"name": {"en": "Asteroid 2025 MN45", "vi": "Tiểu hành tinh 2025 MN45"}}, "swift-tde-2025abcr": {"name": {"en": "Tidal disruption event 2025abcr", "vi": "Sự kiện TDE 2025abcr"}}};
+var CE_STARDUST_FLIGHT_CAUSES = {"planet": ["Chạm hành tinh hoặc vệ tinh", "Quỹ đạo và kích thước trong game đã được giản lược."], "comet": ["Chạm sao chổi", "Trong game, sao chổi bay ngang qua với chiếc đuôi sáng."], "asteroid": ["Chạm tiểu hành tinh hoặc đá vụn", "Các mảnh đá đi theo những đường khác nhau."], "fragment": ["Chạm mảnh văng từ cảnh sao bị xé", "Ngoài đời, lực hút chênh lệch của hố đen kéo ngôi sao thành dòng vật chất, không phải các tảng đá. Mảnh sáng ở đây là hiệu ứng game."]};
 /* CarboEvera — Stardust Flap (Carbo). Canvas game for games-engine.js.
    Redesign 2026-12-03: no pipe gates. Catch streaming stars (combo ×),
    drift through nebula clouds that slow you, and escape black holes whose
@@ -117,11 +287,12 @@
       }
     },
     rules: {
-      en: "<p>Carbo is a tiny grain of stardust flying through a young solar system. Catch the stars streaming toward you!</p><p><b>How to play:</b> Tap the canvas, press <b>Space</b>, or use the <b>Flap</b> button to flap upward. Gravity pulls you down between flaps.</p><p><b>Stars</b> score points. Catch them one after another to build a <b>combo</b> — up to <b>×5</b>! Rare <b>golden stars</b> are worth 5. Flying farther also adds points.</p><p><b>Nebula clouds</b> are soft and dreamy: inside one you drift slowly, your combo fades, and distance points pause. Float through or steer around them.</p><p><b>Black holes</b> come in three kinds: small <b>stellar</b> ones that yank hard up close, wide <b>intermediate</b> ones, and rare giant <b>supermassive</b> ones whose pull reaches far and slows everything near them. Inside a gravity ring your flaps grow weaker and your grain stretches — flap fast and cleverly to escape, and never touch the dark core! Each black hole also rolls its own pull strength: <b>fiery orange rings</b> mean a strong, far-reaching pull with a deadly core, while <b>calm blue rings</b> mean a gentle pull that mostly slows you down — flap to escape. Touching the top or bottom edge also ends the flight.</p><p>Watch out for <b>comets</b>: a warning glint shows their path just before they streak across — dodge them! Small <b>dwarf stars</b> drift by with a strong pull in a tiny ring, and sometimes a <b>pulsar</b> sweeps its light beam across the sky — stay out of the beam!</p><p>Golden stars love the <b>dangerous edges</b> — chasing them means flirting with the border! Space can also <b>push</b> you: <b>stellar wind</b> gusts blow streams of star-particles that shove you sideways, and a rare <b>supernova shockwave</b> sweeps across and pushes everything away — survive it for +10 points! A theoretical <b>white hole</b> repels everything around it. Watch for sudden <b>asteroid bursts</b> and surprise comets with barely any warning!</p><p><b>Stars:</b> score 50 for 1 star, 140 for 2 stars, and 300 for 3 stars.</p>",
-      vi: "<p>Carbo là một hạt bụi sao nhỏ bé bay qua hệ Mặt Trời trẻ. Hãy bắt những ngôi sao đang bay về phía bạn!</p><p><b>Cách chơi:</b> Chạm vào màn hình, nhấn phím <b>Space</b>, hoặc dùng nút <b>Vỗ cánh</b> để vỗ cánh bay lên. Trọng lực sẽ kéo bạn xuống giữa các lần vỗ cánh.</p><p><b>Ngôi sao</b> cho điểm. Bắt sao liên tiếp để xây <b>combo</b> — tối đa <b>×5</b>! <b>Sao vàng</b> hiếm được 5 điểm. Bay càng xa càng thêm điểm.</p><p><b>Đám mây tinh vân</b> mềm và mơ màng: ở trong đó bạn trôi chậm lại, combo mờ dần và điểm quãng đường tạm dừng. Hãy trôi qua hoặc lách vòng qua.</p><p><b>Hố đen</b> có ba loại: <b>hố đen sao</b> nhỏ mà kéo gắt khi ở gần, <b>hố đen trung gian</b> vùng hút rộng, và <b>hố đen siêu khối</b> khổng lồ hiếm gặp với lực hút vươn xa, làm mọi thứ gần nó chậm lại. Ở trong vòng trọng lực, vỗ cánh sẽ yếu đi và hạt bụi bị kéo giãn — hãy vỗ cánh liên tục và khéo léo để thoát, và đừng bao giờ chạm vào lõi đen! Mỗi hố đen còn có mức lực hút ngẫu nhiên riêng: <b>vòng cam lửa</b> là lực hút mạnh, vươn xa, chạm tâm là chết; <b>vòng xanh dịu</b> là lực hút nhẹ, chủ yếu làm bạn chậm lại — vỗ cánh để thoát ra. Chạm mép trên hoặc mép dưới cũng kết thúc chuyến bay.</p><p>Hãy coi chừng <b>sao chổi</b>: một tia sáng cảnh báo hiện đường bay ngay trước khi chúng vụt qua — né ra nhé! <b>Sao lùn</b> nhỏ trôi qua với lực hút mạnh trong vòng hẹp, và đôi khi <b>pulsar</b> quét tia sáng ngang bầu trời — đừng ở trong tia sáng đó!</p><p>Sao vàng thích lẩn ở <b>sát mép nguy hiểm</b> — đuổi theo chúng là phải liều gần bờ vực! Vũ trụ cũng có thể <b>đẩy</b> bạn: <b>gió sao</b> thổi những dòng hạt từ ngôi sao, xô bạn lệch hướng, và <b>sóng xung kích siêu tân tinh</b> hiếm hoi quét qua đẩy mọi thứ ra xa — sống sót qua nó được +10 điểm! <b>Hố trắng</b> giả thuyết đẩy mọi thứ xung quanh ra. Hãy coi chừng <b>đợt tiểu hành tinh</b> bất ngờ và sao chổi bất ngờ gần như không cảnh báo!</p><p><b>Sao:</b> đạt 50 điểm được 1 sao, 140 điểm được 2 sao, và 300 điểm được 3 sao.</p>",
-      fr: "<p>Carbo est un minuscule grain de poussière d’étoiles qui vole dans un jeune système solaire. Attrape les étoiles qui foncent vers toi !</p><p><b>Comment jouer :</b> touche l’écran, appuie sur <b>Espace</b> ou utilise le bouton <b>Coup d’aile</b> pour monter. La gravité te tire vers le bas entre deux coups d’aile.</p><p>Les <b>étoiles</b> rapportent des points. Attrape-les les unes après les autres pour construire un <b>combo</b> — jusqu’à <b>×5</b> ! Les rares <b>étoiles dorées</b> valent 5 points. Voler plus loin rapporte aussi des points.</p><p>Les <b>nuages de nébuleuse</b> sont doux et rêveurs : à l’intérieur, tu dérives lentement, ton combo s’efface et les points de distance se mettent en pause. Traverse-les ou contourne-les.</p><p>Il existe trois sortes de <b>trous noirs</b> : les petits <b>stellaires</b>, qui tirent fort de près ; les <b>intermédiaires</b>, à l’attraction large ; et les rares géants <b>supermassifs</b>, dont la gravité va loin et ralentit tout ce qui les approche. Dans un anneau de gravité, tes coups d’aile faiblissent et ton grain s’étire — bats des ailes vite et habilement pour t’échapper, et ne touche jamais le cœur noir ! Chaque trou noir tire aussi sa propre force d’attraction au hasard : les <b>anneaux orange feu</b> signalent une attraction forte et lointaine au cœur mortel, tandis que les <b>anneaux bleus calmes</b> signalent une attraction douce qui te ralentit surtout — bats des ailes pour t’échapper. Toucher le bord du haut ou du bas met aussi fin au vol.</p><p>Attention aux <b>comètes</b> : un éclat d’alerte montre leur trajectoire juste avant qu’elles ne foncent — esquive-les ! De petites <b>naines blanches</b> dérivent avec une forte attraction dans un anneau minuscule, et parfois un <b>pulsar</b> balaye son faisceau de lumière dans le ciel — reste hors du faisceau !</p><p>Les étoiles dorées aiment les <b>bords dangereux</b> — les poursuivre, c’est flirter avec la limite ! L’espace peut aussi te <b>pousser</b> : le <b>vent stellaire</b> souffle des flux de particules qui te dévient, et une rare <b>onde de choc de supernova</b> balaie l’écran en repoussant tout — survis-y pour +10 points ! Un <b>trou blanc</b> théorique repousse tout autour de lui. Attention aux <b>averses d’astéroïdes</b> soudaines et aux comètes surprises presque sans alerte !</p><p><b>Étoiles :</b> 50 points pour 1 étoile, 140 points pour 2 étoiles et 300 points pour 3 étoiles.</p>"
+      en: "<p>Carbo is a tiny grain of stardust flying through a young solar system. Catch the stars streaming toward you!</p><p><b>How to play:</b> Tap the canvas, press <b>Space</b>, or use the <b>Flap</b> button to flap upward. Gravity pulls you down between flaps.</p><p><b>Stars</b> score points. Catch them one after another to build a <b>combo</b> — up to <b>×5</b>! Rare <b>golden stars</b> are worth 5. Flying farther also adds points.</p><p><b>Nebula clouds</b> are soft and dreamy: inside one you drift slowly, your combo fades, and distance points pause. Float through or steer around them.</p><p><b>Black holes</b> come in three kinds: small <b>stellar</b> ones that yank hard up close, wide <b>intermediate</b> ones, and rare giant <b>supermassive</b> ones whose pull reaches far and slows everything near them. Inside a gravity ring your flaps grow weaker and your grain stretches — flap fast and cleverly to escape, and never touch the dark core! Each black hole also rolls its own pull strength: <b>fiery orange rings</b> mean a strong, far-reaching pull with a deadly core, while <b>calm blue rings</b> mean a gentle pull that mostly slows you down — flap to escape. Touching the top or bottom edge also ends the flight.</p><p>Watch out for <b>comets</b>: a warning glint shows their path just before they streak across — dodge them! Small <b>dwarf stars</b> drift by with a strong pull in a tiny ring, and sometimes a <b>pulsar</b> sweeps its light beam across the sky — stay out of the beam!</p><p>Golden stars love the <b>dangerous edges</b> — chasing them means flirting with the border! Space can also <b>push</b> you: <b>stellar wind</b> gusts blow streams of star-particles that shove you sideways, and a <b>supernova shockwave</b> regularly sweeps across and pushes everything away — survive it for +10 points! A theoretical <b>white hole</b> repels everything around it. Watch for sudden <b>asteroid bursts</b> and surprise comets with barely any warning!</p><p><b>Stars:</b> score 50 for 1 star, 140 for 2 stars, and 300 for 3 stars.</p>",
+      vi: "<p>Carbo là một hạt bụi sao nhỏ bé bay qua hệ Mặt Trời trẻ. Hãy bắt những ngôi sao đang bay về phía bạn!</p><p><b>Cách chơi:</b> Chạm vào màn hình, nhấn phím <b>Space</b>, hoặc dùng nút <b>Vỗ cánh</b> để vỗ cánh bay lên. Trọng lực sẽ kéo bạn xuống giữa các lần vỗ cánh.</p><p><b>Ngôi sao</b> cho điểm. Bắt sao liên tiếp để xây <b>combo</b> — tối đa <b>×5</b>! <b>Sao vàng</b> hiếm được 5 điểm. Bay càng xa càng thêm điểm.</p><p><b>Đám mây tinh vân</b> mềm và mơ màng: ở trong đó bạn trôi chậm lại, combo mờ dần và điểm quãng đường tạm dừng. Hãy trôi qua hoặc lách vòng qua.</p><p><b>Hố đen</b> có ba loại: <b>hố đen sao</b> nhỏ mà kéo gắt khi ở gần, <b>hố đen trung gian</b> vùng hút rộng, và <b>hố đen siêu khối</b> khổng lồ hiếm gặp với lực hút vươn xa, làm mọi thứ gần nó chậm lại. Ở trong vòng trọng lực, vỗ cánh sẽ yếu đi và hạt bụi bị kéo giãn — hãy vỗ cánh liên tục và khéo léo để thoát, và đừng bao giờ chạm vào lõi đen! Mỗi hố đen còn có mức lực hút ngẫu nhiên riêng: <b>vòng cam lửa</b> là lực hút mạnh, vươn xa, chạm tâm là chết; <b>vòng xanh dịu</b> là lực hút nhẹ, chủ yếu làm bạn chậm lại — vỗ cánh để thoát ra. Chạm mép trên hoặc mép dưới cũng kết thúc chuyến bay.</p><p>Hãy coi chừng <b>sao chổi</b>: một tia sáng cảnh báo hiện đường bay ngay trước khi chúng vụt qua — né ra nhé! <b>Sao lùn</b> nhỏ trôi qua với lực hút mạnh trong vòng hẹp, và đôi khi <b>pulsar</b> quét tia sáng ngang bầu trời — đừng ở trong tia sáng đó!</p><p>Sao vàng thích lẩn ở <b>sát mép nguy hiểm</b> — đuổi theo chúng là phải liều gần bờ vực! Vũ trụ cũng có thể <b>đẩy</b> bạn: <b>gió sao</b> thổi những dòng hạt từ ngôi sao, xô bạn lệch hướng, và <b>sóng xung kích siêu tân tinh</b> thường xuyên quét qua đẩy mọi thứ ra xa — sống sót qua nó được +10 điểm! <b>Hố trắng</b> giả thuyết đẩy mọi thứ xung quanh ra. Hãy coi chừng <b>đợt tiểu hành tinh</b> bất ngờ và sao chổi bất ngờ gần như không cảnh báo!</p><p><b>Sao:</b> đạt 50 điểm được 1 sao, 140 điểm được 2 sao, và 300 điểm được 3 sao.</p>",
+      fr: "<p>Carbo est un minuscule grain de poussière d’étoiles qui vole dans un jeune système solaire. Attrape les étoiles qui foncent vers toi !</p><p><b>Comment jouer :</b> touche l’écran, appuie sur <b>Espace</b> ou utilise le bouton <b>Coup d’aile</b> pour monter. La gravité te tire vers le bas entre deux coups d’aile.</p><p>Les <b>étoiles</b> rapportent des points. Attrape-les les unes après les autres pour construire un <b>combo</b> — jusqu’à <b>×5</b> ! Les rares <b>étoiles dorées</b> valent 5 points. Voler plus loin rapporte aussi des points.</p><p>Les <b>nuages de nébuleuse</b> sont doux et rêveurs : à l’intérieur, tu dérives lentement, ton combo s’efface et les points de distance se mettent en pause. Traverse-les ou contourne-les.</p><p>Il existe trois sortes de <b>trous noirs</b> : les petits <b>stellaires</b>, qui tirent fort de près ; les <b>intermédiaires</b>, à l’attraction large ; et les rares géants <b>supermassifs</b>, dont la gravité va loin et ralentit tout ce qui les approche. Dans un anneau de gravité, tes coups d’aile faiblissent et ton grain s’étire — bats des ailes vite et habilement pour t’échapper, et ne touche jamais le cœur noir ! Chaque trou noir tire aussi sa propre force d’attraction au hasard : les <b>anneaux orange feu</b> signalent une attraction forte et lointaine au cœur mortel, tandis que les <b>anneaux bleus calmes</b> signalent une attraction douce qui te ralentit surtout — bats des ailes pour t’échapper. Toucher le bord du haut ou du bas met aussi fin au vol.</p><p>Attention aux <b>comètes</b> : un éclat d’alerte montre leur trajectoire juste avant qu’elles ne foncent — esquive-les ! De petites <b>naines blanches</b> dérivent avec une forte attraction dans un anneau minuscule, et parfois un <b>pulsar</b> balaye son faisceau de lumière dans le ciel — reste hors du faisceau !</p><p>Les étoiles dorées aiment les <b>bords dangereux</b> — les poursuivre, c’est flirter avec la limite ! L’espace peut aussi te <b>pousser</b> : le <b>vent stellaire</b> souffle des flux de particules qui te dévient, et une <b>onde de choc de supernova</b> balaie régulièrement l’écran en repoussant tout — survis-y pour +10 points ! Un <b>trou blanc</b> théorique repousse tout autour de lui. Attention aux <b>averses d’astéroïdes</b> soudaines et aux comètes surprises presque sans alerte !</p><p><b>Étoiles :</b> 50 points pour 1 étoile, 140 points pour 2 étoiles et 300 points pour 3 étoiles.</p>"
     },
     create: function (ctx) {
+      var flight = window.CE_STARDUST_FLIGHT.create(ctx, CE_STARDUST_FLIGHT_RECORDS);
       var g = ctx.g, W = ctx.W, H = ctx.H;
       var alive = true, finished = false, flying = false;
       var time = 0, flightTime = 0, scroll = 0, dist = 0;
@@ -131,7 +302,7 @@
       var starsCaught = 0, starScore = 0, streak = 0, comboTimer = 0, bestMult = 1;
       var starT = 0.6, nebT = 5, bhT = 7, wingT = 0, shieldT = 0, inNebula = false;
       var cometT = 11, dwarfT = 17, pulsarT = 26, deathCause = null;
-      var windT = 14, novaT = 42, astT = 16, whT = 55, nextStarGolden = false, novaSurvived = 0;
+      var windT = 14, novaT = 14, astT = 10, whT = 55, nextStarGolden = false, novaSurvived = 0;
       var windFx = 0, windFy = 0;
       var gravityDepth = 0, superDepth = 0, nearHoleAngle = 0, timeScale = 1;
       var lastHud = "", shooting = null;
@@ -167,6 +338,8 @@
         var m = mult();
         var names = window.CE_GAME.strings[ctx.lang] || window.CE_GAME.strings.en;
         var lv = ctx.t("sectorWord") + " " + (sector() + 1) + " · " + names.sectorNames[sectorKind()] + " · " + ctx.t("starsHud") + ": " + starsCaught + (m > 1 ? " · ×" + m : "");
+        var encounterName = flight.hud();
+        if (encounterName) lv = encounterName + " · " + lv;
         if (lv !== lastHud) { lastHud = lv; ctx.setLevel(lv); }
       }
       function makeBgStars() {
@@ -278,19 +451,19 @@
         // shockwave ring sweeps across the sky (survive it for +10).
         var cx = W - 30, cy = 90 + ctx.rng() * (H - 180);
         var ejecta = [];
-        for (var i = 0; i < 90; i++) {
+        for (var i = 0; i < 140; i++) {
           var ang = ctx.rng() * 6.283, sp = 90 + ctx.rng() * 420;
           ejecta.push({ x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
-                        r: 1 + ctx.rng() * 2.6, life: 1.4 + ctx.rng() * 1.6 });
+                        r: 1.6 + ctx.rng() * 3.4, life: 1.8 + ctx.rng() * 1.8 });
         }
         nova = {
-          phase: "flash", t: 0.9,
+          phase: "flash", t: 1.6,
           cx: cx, cy: cy,
           r: 0, pushed: false, awarded: false, ejecta: ejecta
         };
       }
       function spawnAsteroidBurst() {
-        var n = 3 + Math.floor(ctx.rng() * 4); // 3–6 rocks
+        var n = 5 + Math.floor(ctx.rng() * 4); // 5–8 rocks
         for (var i = 0; i < n; i++) {
           var verts = [];
           var nv = 7 + Math.floor(ctx.rng() * 3);
@@ -300,7 +473,7 @@
             y: 50 + ctx.rng() * (H - 100),
             vx: -(150 + ctx.rng() * 150),
             vy: (ctx.rng() - 0.5) * 90,
-            r: 11 + ctx.rng() * 9,
+            r: 16 + ctx.rng() * 11,
             rot: ctx.rng() * 6.28, vr: (ctx.rng() - 0.5) * 2.4, verts: verts
           });
         }
@@ -341,6 +514,7 @@
         ctx.sound("pop");
       }
       var CAUSE_ICONS = { blackhole_stellar: "🕳️", blackhole_intermediate: "🕳️", blackhole_supermassive: "🕳️", comet: "☄️", dwarf: "⭐", pulsar: "📡", drift: "🌌", asteroid: "🪨", whitehole: "⚪" };
+      var catalogCauses = CE_STARDUST_FLIGHT_CAUSES;
       function endRun(cause) {
         if (finished) return;
         finished = true;
@@ -352,13 +526,16 @@
         var s = currentScore();
         var st = s >= 300 ? 3 : s >= 140 ? 2 : s >= 50 ? 1 : 0;
         var meters = Math.round(dist / 50);
-        var causeTitle = ctx.t("death_" + deathCause + "_title");
+        var catalogCause = deathCause.indexOf("catalog_") === 0 ? catalogCauses[deathCause.slice(8)] : null;
+        var record = CE_STARDUST_FLIGHT_RECORDS[flight.hit()];
+        var causeTitle = catalogCause ? catalogCause[0] + (record && deathCause !== "catalog_fragment" ? " · " + record.name.vi : "") :
+          ctx.t("death_" + deathCause + "_title");
         ctx.end(s, {
           won: false, stars: st,
           cause: {
             icon: CAUSE_ICONS[deathCause] || "🌌",
             title: causeTitle,
-            fact: ctx.t("death_" + deathCause + "_fact")
+            fact: catalogCause ? catalogCause[1] : ctx.t("death_" + deathCause + "_fact")
           },
           stats: [
             { label: ctx.t("starsCollected"), value: "★ " + starsCaught },
@@ -607,15 +784,19 @@
           return;
         }
 
+        var encounterHit = flight.update(dt, player, hazardLoad() === 0 && !wind && !nova && !inNebula);
+        if (encounterHit) { endRun(encounterHit); return; }
+        var encounterActive = flight.active();
+
         // Spawning.
         starT -= dt;
         if (starT <= 0) {
           spawnStar();
           starT = Math.max(0.42, 0.55 + ctx.rng() * 0.55 - time * 0.0012);
         }
-        if (kind === 1) nebT -= dt;
+        if (kind === 1 && !encounterActive) nebT -= dt;
         if (nebT <= 0) { spawnNebula(); nebT = 6 + ctx.rng() * 5; }
-        if (kind === 1 && hazardLoad() < 1.5) bhT -= dt;
+        if (kind === 1 && !encounterActive && hazardLoad() < 1.5) bhT -= dt;
         if (bhT <= 0) {
           spawnHole();
           bhT = Math.max(3.4, 7.5 - time * 0.045) * (0.75 + ctx.rng() * 0.6);
@@ -625,41 +806,42 @@
           cometWarn.t -= dt;
           if (cometWarn.t <= 0) launchComet();
         } else {
-          if (kind === 2 && hazardLoad() < 1.5) cometT -= dt;
+          // Named comet crossings are scheduled by the catalog encounters.
           if (cometT <= 0) {
             spawnCometWarn();
             var late = Math.min(1, time / 90);
             cometT = (12 + ctx.rng() * 8) * (1 - late * 0.35);
           }
         }
-        if (kind === 3 && hazardLoad() < 1.5) dwarfT -= dt;
+        if (kind === 3 && !encounterActive && hazardLoad() < 1.5) dwarfT -= dt;
         if (dwarfT <= 0) { spawnDwarf(); dwarfT = 18 + ctx.rng() * 12; }
         if (!pulsar) {
-          if (kind === 3 && hazardLoad() < 1) pulsarT -= dt;
+          if (kind === 3 && !encounterActive && hazardLoad() < 1) pulsarT -= dt;
           if (pulsarT <= 0) { spawnPulsar(); pulsarT = 26 + ctx.rng() * 14; }
         }
         // Push events + surprise hazards, capped so the sky never turns impossible.
         if (!wind) {
-          if (kind === 4) windT -= dt;
+          if (kind === 4 && !encounterActive) windT -= dt;
           if (windT <= 0) {
             if (hazardLoad() < 4.5) { spawnWind(); windT = 17 + ctx.rng() * 10; }
             else windT = 2.5;
           }
         }
         if (!nova) {
-          if (kind === 4) novaT -= dt;
+          if (kind >= 2 && !encounterActive) novaT -= dt;
           if (novaT <= 0) {
-            if (hazardLoad() < 4) { spawnNova(); novaT = 48 + ctx.rng() * 24; }
+            if (hazardLoad() < 4) { spawnNova(); novaT = 26 + ctx.rng() * 14; }
             else novaT = 3;
           }
         }
-        if (kind === 4) astT -= dt;
+        // Asteroid debris bursts drift through most sectors.
+        if (!encounterActive) astT -= dt;
         if (astT <= 0) {
-          if (hazardLoad() < 4.5) { spawnAsteroidBurst(); astT = Math.max(11, 17 - time * 0.04) * (0.8 + ctx.rng() * 0.5); }
+          if (hazardLoad() < 4.5) { spawnAsteroidBurst(); astT = Math.max(8, 13 - time * 0.04) * (0.8 + ctx.rng() * 0.5); }
           else astT = 2.5;
         }
         if (whiteHoles.length === 0) {
-          if (kind === 4) whT -= dt;
+          if (kind === 4 && !encounterActive) whT -= dt;
           if (whT <= 0) {
             if (hazardLoad() < 3.5) { spawnWhiteHole(); whT = 55 + ctx.rng() * 30; }
             else whT = 3;
@@ -1099,16 +1281,16 @@
         if (!nova) return;
         if (nova.phase === "flash") {
           // The doomed giant star swells, flickers, then collapses inward.
-          var prog = clamp(1 - nova.t / 0.9, 0, 1);
+          var prog = clamp(1 - nova.t / 1.6, 0, 1);
           var fa = 0.55 + 0.45 * Math.sin(time * 34);
-          var starR = 16 + 30 * Math.sin(prog * 3.1416) * fa;
-          var fg = g.createRadialGradient(nova.cx, nova.cy, 2, nova.cx, nova.cy, 190);
+          var starR = 22 + 44 * Math.sin(prog * 3.1416) * fa;
+          var fg = g.createRadialGradient(nova.cx, nova.cy, 2, nova.cx, nova.cy, 260);
           fg.addColorStop(0, "rgba(255,255,255," + (0.95 * fa).toFixed(3) + ")");
           fg.addColorStop(0.35, "rgba(255,214,150," + (0.55 * fa).toFixed(3) + ")");
           fg.addColorStop(0.7, "rgba(255,150,110," + (0.22 * fa).toFixed(3) + ")");
           fg.addColorStop(1, "rgba(255,150,110,0)");
           g.fillStyle = fg;
-          g.beginPath(); g.arc(nova.cx, nova.cy, 190, 0, 6.29); g.fill();
+          g.beginPath(); g.arc(nova.cx, nova.cy, 260, 0, 6.29); g.fill();
           g.fillStyle = "rgba(255,252,240," + fa.toFixed(3) + ")";
           g.beginPath(); g.arc(nova.cx, nova.cy, starR, 0, 6.29); g.fill();
           g.font = "800 16px system-ui, sans-serif";
@@ -1321,6 +1503,7 @@
         drawNova();
         drawCometWarn();
         for (i = 0; i < comets.length; i++) drawComet(comets[i]);
+        flight.draw();
         drawPlayer();
         // End sparks.
         g.fillStyle = "#FFE9B0";
@@ -1403,6 +1586,7 @@
           nova: nova ? { phase: nova.phase, r: nova.r, pushed: nova.pushed } : null,
           novaSurvived: novaSurvived,
           asteroids: asteroids.length, whiteHoles: whiteHoles.length,
+          catalogEncounter: flight.state(),
           cometSurprise: cometWarn ? !!cometWarn.surprise : false,
           cometWarnT: cometWarn ? cometWarn.t : null,
           goldenYs: starItems.filter(function (s) { return s.golden; }).map(function (s) { return Math.round(s.baseY); })
@@ -1479,7 +1663,7 @@
           pulsarT = 26;
           windT = 14;
           novaT = 42;
-          astT = 16;
+          astT = 10;
           whT = 55;
           nextStarGolden = false;
           novaSurvived = 0;
@@ -1506,6 +1690,7 @@
           floats = [];
           trail = [];
           sparks = [];
+          flight.reset();
           makeBgStars();
           ctx.setScore(0);
           syncHud();
