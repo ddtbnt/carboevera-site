@@ -69,8 +69,21 @@ def publish_scored_flight(root, data, html):
         if any(records[moon].get("parentId") != planet for moon in moons):
             raise ValueError("Stardust moon catalog hierarchy changed")
     site = root / "site"
-    storage = site / VISION.lstrip("/")
     game = (site / ORIGINAL.lstrip("/")).read_text("utf-8")
+    teaser = '<!-- ce-stardust-flight:begin -->' + (
+        '<p><strong>Mới trong lượt tính điểm:</strong> Hành tinh, '
+        'vệ tinh, sao chổi và mảnh văng có thể băng ngang đường bay. Quỹ đạo, kích thước và thời gian chỉ để minh họa. '
+        '<a href="/vi/adventure/kho-thien-van/#jupiter">Sao Mộc</a> · '
+        '<a href="/vi/adventure/kho-thien-van/#saturn">Sao Thổ</a> · '
+        '<a href="/vi/adventure/kho-thien-van/#swift-tde-2025abcr">Hiện tượng sao bị xé</a>.</p>'
+    ) + '<!-- ce-stardust-flight:end -->'
+    if "CE_STARDUST_FLIGHT_RECORDS" in game and "flight.update(" in game:
+        # Unified engine already carries the encounter adapter, records and
+        # causes for every language. Re-wiring it would patch stale anchors
+        # and fail; keep the shared script and only refresh the teaser.
+        updated = re.sub(r'<!-- ce-stardust-flight:begin -->.*?<!-- ce-stardust-flight:end -->', '', html, flags=re.S)
+        return patch_once(updated, '<div class="ce-game" id="ceGame"', teaser + '<div class="ce-game" id="ceGame"')
+    storage = site / VISION.lstrip("/")
     storage.write_text(source.read_text("utf-8") + "\nvar CE_STARDUST_FLIGHT_RECORDS = " +
                        json.dumps(payload, ensure_ascii=False) + ";\nvar CE_STARDUST_FLIGHT_CAUSES = " +
                        json.dumps(CASES, ensure_ascii=False) + ";\n" + wire_game(game), "utf-8")
@@ -79,11 +92,5 @@ def publish_scored_flight(root, data, html):
     if count != 1:
         raise ValueError("Expected a single VI Stardust game script")
     updated = re.sub(r'<!-- ce-stardust-flight:begin -->.*?<!-- ce-stardust-flight:end -->', '', updated, flags=re.S)
-    teaser = '<!-- ce-stardust-flight:begin -->' + (
-        '<p><strong>Mới trong lượt tính điểm:</strong> Hành tinh, '
-        'vệ tinh, sao chổi và mảnh văng có thể băng ngang đường bay. Quỹ đạo, kích thước và thời gian chỉ để minh họa. '
-        '<a href="/vi/adventure/kho-thien-van/#jupiter">Sao Mộc</a> · '
-        '<a href="/vi/adventure/kho-thien-van/#saturn">Sao Thổ</a> · '
-        '<a href="/vi/adventure/kho-thien-van/#swift-tde-2025abcr">Hiện tượng sao bị xé</a>.</p>'
-    ) + '<!-- ce-stardust-flight:end -->'
     return patch_once(updated, '<div class="ce-game" id="ceGame"', teaser + '<div class="ce-game" id="ceGame"')
+
