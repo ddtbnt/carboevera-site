@@ -133,14 +133,15 @@ def alpha_page(lang, app, base, preview):
 def catalog_page(lang, catalog, base, preview):
     d = COPY[lang]
     cards = []
-    for app in catalog['apps']:
+    for idx,app in enumerate(catalog['apps']):
         d = dict(COPY[lang])
+        featured = idx==0
         if app.get('release'):
             c=release_copy(lang)
             d.update(status='Alpha',availability=c[0],gate=c[1],guide_note=c[8])
-        cards.append(f'''<article class="app-card" id="{E(app['id'])}">
-<div class="app-card-top"><span class="app-symbol" aria-hidden="true">E</span><span class="app-status">{d['status']}</span></div>
-<h2>{E(app['name'])}</h2><p>{E(app['summary_'+lang])}</p>
+        cards.append(f'''<article class="app-card{' app-featured' if featured else ''}" id="{E(app['id'])}">
+<div class="app-card-top">{'<img src="/icon-512.png" alt="Carbo" style="width:160px;border-radius:36px">' if featured else '<span class="app-symbol" aria-hidden="true">'+E(app['name'][:1])+'</span>'}<span class="app-status">{d['status']}</span></div>
+<h2>{E(app['name'])}</h2><p>{E(app['summary_'+lang])}</p>{('<p><a class="app-project-link" href="/'+lang+'/adventure/games/stardust-flap/">Stardust Flap</a> · <a class="app-project-link" href="/'+lang+'/adventure/games/primeval-drop/">Primeval Drop</a></p>') if featured else ''}
 <p class="app-priority">{d['priority']}</p><h3>{d['platforms']}</h3>
 <ul class="app-platforms">{''.join('<li>'+E(p)+'</li>' for p in app['platforms'])}</ul>
 <p class="app-unavailable">{d['availability']}</p><a class="app-project-link" href="/{lang}/apps/{E(app['id'])}/">{d['details']} →</a>

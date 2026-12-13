@@ -5,3 +5,5 @@
 .ribbon-preview{max-width:100%;height:auto;border-radius:18px;border:1px solid #ccd5e5}
 .platform-card a[download]{display:flex;justify-content:center;padding:12px 18px;background:#175c98;color:#fff;border-radius:10px;text-decoration:none;margin-top:12px}
 .platform-card a[download]:hover{background:#104773}
+
+.app-featured{grid-column:1/-1;max-width:none;text-align:center;padding:44px}.app-featured h2{font-size:40px}.app-featured .app-platforms{justify-content:center}
