@@ -36,9 +36,9 @@
       }
     },
     rules: {
-      en: "<p>Hydra's droplet falls forever toward the heart of young Earth. You begin with <b>100% water</b> — how deep can you go?</p><p><b>Controls:</b> Steer with <b>◀ ▶</b>, drag on the canvas, or use the touch buttons. Press <b>▲</b> to fall slowly and <b>▼</b> to fall faster.</p><p>Catch the <b>small droplets</b> drifting down: each one gives back <b>1–5% water</b>. But beware the hazards swimming across your path: <b>suns</b> scorch you with heat, <b>meteors</b> and <b>flying rocks</b> knock water out of you, hot ledges burn, and <b>black holes</b> pull you in — stray too close and you are swallowed at once! When your water reaches <b>0%</b>, the droplet evaporates and the journey ends.</p><p><b>Stars:</b> reach 400 m for 1 star, 900 m for 2 stars, and 1,600 m for 3 stars. The deeper you fall, the faster and hotter it gets!</p>",
-      vi: "<p>Giọt nước của Hydra rơi mãi xuống lòng Trái Đất trẻ. Bạn bắt đầu với <b>100% nước</b> — bạn xuống được sâu tới đâu?</p><p><b>Điều khiển:</b> Lái bằng phím <b>◀ ▶</b>, kéo trên màn hình, hoặc dùng các nút cảm ứng. Nhấn <b>▲</b> để rơi chậm và <b>▼</b> để rơi nhanh hơn.</p><p>Hãy hứng những <b>giọt nước nhỏ</b> trôi xuống: mỗi giọt hồi lại <b>1–5% nước</b>. Nhưng hãy coi chừng những hiểm họa bơi ngang đường rơi: <b>mặt trời</b> thiêu nóng bạn, <b>thiên thạch</b> và <b>đá bay</b> hất văng nước của bạn, gờ đá nóng đốt rát, còn <b>hố đen</b> sẽ hút bạn vào — đến quá gần là bị nuốt chửng ngay! Khi nước còn <b>0%</b>, giọt nước bốc hơi và hành trình kết thúc.</p><p><b>Sao:</b> xuống tới 400 m được 1 sao, 900 m được 2 sao, 1.600 m được 3 sao. Càng xuống sâu, càng nhanh và càng nóng!</p>",
-      fr: "<p>La gouttelette d’Hydra tombe sans fin vers le cœur de la jeune Terre. Tu commences avec <b>100 % d’eau</b> — jusqu’où descendras-tu ?</p><p><b>Commandes :</b> dirige-la avec <b>◀ ▶</b>, fais glisser ton doigt sur l’écran ou utilise les boutons tactiles. Appuie sur <b>▲</b> pour tomber lentement et sur <b>▼</b> pour tomber plus vite.</p><p>Attrape les <b>petites gouttelettes</b> qui descendent : chacune rend <b>1 à 5 % d’eau</b>. Mais attention aux dangers qui traversent ton chemin : les <b>soleils</b> te brûlent, les <b>météorites</b> et les <b>rochers volants</b> te font perdre de l’eau, les rebords chauds te roussissent, et les <b>trous noirs</b> t’attirent — trop près, et tu es avalée d’un coup ! Quand ton eau tombe à <b>0 %</b>, la gouttelette s’évapore et le voyage se termine.</p><p><b>Étoiles :</b> 400 m pour 1 étoile, 900 m pour 2 étoiles, 1 600 m pour 3 étoiles. Plus tu descends, plus c’est rapide et chaud !</p>"
+      en: "<p>Hydra's droplet falls forever toward the heart of young Earth. You begin with <b>100% water</b> — how deep can you go?</p><p><b>Controls:</b> Steer with <b>◀ ▶</b>, drag on the canvas, or use the touch buttons. Press <b>▲</b> to fall slowly and <b>▼</b> to fall faster.</p><p>Catch the <b>small droplets</b> drifting down: each one gives back <b>1–5% water</b>. But beware the hazards swimming across your path: <b>suns</b> scorch you with heat, <b>meteors</b> and <b>flying rocks</b> knock water out of you, hot ledges zigzag across your path — thread the gap they leave — and <b>black holes</b> pull you in — stray too close and you are swallowed at once! When your water reaches <b>0%</b>, the droplet evaporates and the journey ends.</p><p><b>Stars:</b> reach 400 m for 1 star, 900 m for 2 stars, and 1,600 m for 3 stars. The deeper you fall, the faster and hotter it gets!</p>",
+      vi: "<p>Giọt nước của Hydra rơi mãi xuống lòng Trái Đất trẻ. Bạn bắt đầu với <b>100% nước</b> — bạn xuống được sâu tới đâu?</p><p><b>Điều khiển:</b> Lái bằng phím <b>◀ ▶</b>, kéo trên màn hình, hoặc dùng các nút cảm ứng. Nhấn <b>▲</b> để rơi chậm và <b>▼</b> để rơi nhanh hơn.</p><p>Hãy hứng những <b>giọt nước nhỏ</b> trôi xuống: mỗi giọt hồi lại <b>1–5% nước</b>. Nhưng hãy coi chừng những hiểm họa bơi ngang đường rơi: <b>mặt trời</b> thiêu nóng bạn, <b>thiên thạch</b> và <b>đá bay</b> hất văng nước của bạn, gờ đá nóng xếp ziczac chắn đường — hãy luồn qua khe chúng chừa lại — còn <b>hố đen</b> sẽ hút bạn vào — đến quá gần là bị nuốt chửng ngay! Khi nước còn <b>0%</b>, giọt nước bốc hơi và hành trình kết thúc.</p><p><b>Sao:</b> xuống tới 400 m được 1 sao, 900 m được 2 sao, 1.600 m được 3 sao. Càng xuống sâu, càng nhanh và càng nóng!</p>",
+      fr: "<p>La gouttelette d’Hydra tombe sans fin vers le cœur de la jeune Terre. Tu commences avec <b>100 % d’eau</b> — jusqu’où descendras-tu ?</p><p><b>Commandes :</b> dirige-la avec <b>◀ ▶</b>, fais glisser ton doigt sur l’écran ou utilise les boutons tactiles. Appuie sur <b>▲</b> pour tomber lentement et sur <b>▼</b> pour tomber plus vite.</p><p>Attrape les <b>petites gouttelettes</b> qui descendent : chacune rend <b>1 à 5 % d’eau</b>. Mais attention aux dangers qui traversent ton chemin : les <b>soleils</b> te brûlent, les <b>météorites</b> et les <b>rochers volants</b> te font perdre de l’eau, les rebords chauds zigzaguent sur ton chemin — glisse-toi dans le passage qu’ils laissent — et les <b>trous noirs</b> t’attirent — trop près, et tu es avalée d’un coup ! Quand ton eau tombe à <b>0 %</b>, la gouttelette s’évapore et le voyage se termine.</p><p><b>Étoiles :</b> 400 m pour 1 étoile, 900 m pour 2 étoiles, 1 600 m pour 3 étoiles. Plus tu descends, plus c’est rapide et chaud !</p>"
     },
     create: function (ctx) {
       var g = ctx.g, W = ctx.W, H = ctx.H;
@@ -54,6 +54,8 @@
       var pointerDown = false, pointerX = 0, pointerY = 0;
       var lastScore = -1, lastLevel = "";
       var dropTimer = 0, hazardTimer = 1.2;
+      // Zigzag channel state: the escape gap swings side to side row by row.
+      var lastGapC = W / 2, zigDir = 1;
 
       function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
       function rr(x, y, w, h, r) {
@@ -94,27 +96,46 @@
         floats.push({ x: x, y: y - 24, text: txt, life: 1, color: n >= 0 ? "#8FE3FF" : "#FFB37A" });
       }
 
+      // Every barrier row leaves one escape channel for the water: the gap is
+      // always >= 198 px wide (droplet diameter <= 32 px) and its centre swings
+      // to the opposite side of the previous row, so the fall path zigzags.
+      // The swing is capped at 255 px so the next gap is always reachable,
+      // especially while falling slowly (▲). Bars also tilt, alternating sign
+      // each row. The channel is never closed across the full width.
+      var GAP_MIN = 198, SWING_MAX = 255;
       function genChunk(fromY, toY) {
         var y = fromY;
         while (y < toY) {
           var h = 24 + ctx.rng() * 9;
-          if (ctx.rng() < 0.55) {
-            var gapW = 210 + ctx.rng() * 70;
-            var gapC = gapW / 2 + 30 + ctx.rng() * (W - gapW - 60);
-            var lw = gapC - gapW / 2, rx = gapC + gapW / 2, rw = W - rx;
-            if (lw > 46) ledges.push({ x: 0, y: y, w: lw, h: h });
-            if (rw > 46) ledges.push({ x: rx, y: y, w: rw, h: h });
+          var gapW = GAP_MIN + ctx.rng() * 58; // 198–256 (was 210–280)
+          if (ctx.rng() < 0.82) zigDir = -zigDir; // mostly alternate, sometimes repeat
+          var swing = 155 + ctx.rng() * 95; // 155–250 px sideways per row
+          var gapC = lastGapC + zigDir * swing;
+          gapC = clamp(gapC, gapW / 2 + 24, W - gapW / 2 - 24);
+          if (Math.abs(gapC - lastGapC) > SWING_MAX) {
+            gapC = lastGapC + (gapC > lastGapC ? SWING_MAX : -SWING_MAX);
+            gapC = clamp(gapC, gapW / 2 + 24, W - gapW / 2 - 24);
+          }
+          lastGapC = gapC;
+          var tilt = zigDir * (0.04 + ctx.rng() * 0.06); // ~2.3–5.7 degrees
+          var lw = gapC - gapW / 2, rx = gapC + gapW / 2, rw = W - rx;
+          if (ctx.rng() < 0.68) {
+            // Full channel row: bars reach both walls, only the gap is open.
+            if (lw > 40) ledges.push({ x: 0, y: y, w: lw, h: h, a: tilt });
+            if (rw > 40) ledges.push({ x: rx, y: y, w: rw, h: h, a: tilt });
           } else {
-            var w = 150 + ctx.rng() * 140;
-            var x = 30 + ctx.rng() * (W - w - 60);
-            ledges.push({ x: x, y: y, w: w, h: h });
-            if (ctx.rng() < 0.45) {
-              var w2 = 90 + ctx.rng() * 80;
-              var x2 = x > W / 2 ? 20 + ctx.rng() * 60 : W - w2 - 20 - ctx.rng() * 60;
-              ledges.push({ x: x2, y: y + 6, w: w2, h: h });
+            // Staggered row: one long bar plus a lower stub on the far side,
+            // same channel width, so the water must thread an S-bend.
+            var drop = 34 + ctx.rng() * 20;
+            if (lw >= rw) {
+              if (lw > 40) ledges.push({ x: 0, y: y, w: lw, h: h, a: tilt });
+              if (rw > 40) ledges.push({ x: rx, y: y + drop, w: rw, h: h, a: -tilt });
+            } else {
+              if (rw > 40) ledges.push({ x: rx, y: y, w: rw, h: h, a: tilt });
+              if (lw > 40) ledges.push({ x: 0, y: y + drop, w: lw, h: h, a: -tilt });
             }
           }
-          y += 150 + ctx.rng() * 60;
+          y += 148 + ctx.rng() * 52; // rows a little closer than before (150–210)
         }
         for (var i = 0; i < ledges.length; i++) {
           var L = ledges[i];
@@ -161,31 +182,44 @@
         ctx.sound("pop");
         spawnParticles(d.x, d.y, "#BFE9FF", 6, 90, 200);
       }
+      // Closest point on a (possibly tilted) ledge to the droplet, in world px.
+      function ledgeClosest(L) {
+        var a = L.a || 0, cos = Math.cos(a), sin = Math.sin(a);
+        var cx = L.x + L.w / 2, cy = L.y + L.h / 2;
+        var dx = d.x - cx, dy = d.y - cy;
+        var lx = dx * cos + dy * sin, ly = -dx * sin + dy * cos;
+        var qx = clamp(lx, -L.w / 2, L.w / 2), qy = clamp(ly, -L.h / 2, L.h / 2);
+        return {
+          x: cx + qx * cos - qy * sin, y: cy + qx * sin + qy * cos,
+          lx: lx, ly: ly, a: a
+        };
+      }
       function collideLedge(L) {
-        var nx = clamp(d.x, L.x, L.x + L.w);
-        var ny = clamp(d.y, L.y, L.y + L.h);
-        var dx = d.x - nx, dy = d.y - ny;
+        var c = ledgeClosest(L);
+        var dx = d.x - c.x, dy = d.y - c.y;
         var distSq = dx * dx + dy * dy;
         if (distSq >= d.r * d.r) return;
         var dist = Math.sqrt(distSq);
         if (dist < 0.001) {
-          d.y = L.y - d.r;
+          // Centre inside the bar: push out through its top face.
+          var delta = -L.h / 2 - d.r - c.ly;
+          d.x += delta * Math.sin(c.a);
+          d.y += -delta * Math.cos(c.a);
           d.vy = -Math.max(70, Math.abs(d.vy) * 0.45);
           touchLedge();
           return;
         }
         var ux = dx / dist, uy = dy / dist;
-        d.x = nx + ux * d.r;
-        d.y = ny + uy * d.r;
+        d.x = c.x + ux * d.r;
+        d.y = c.y + uy * d.r;
         var vn = d.vx * ux + d.vy * uy;
         if (vn < 0) { d.vx -= 1.55 * vn * ux; d.vy -= 1.55 * vn * uy; }
         if (uy < -0.6 && d.vy > -70) d.vy = -70;
         touchLedge();
       }
       function distToLedge(L) {
-        var nx = clamp(d.x, L.x, L.x + L.w);
-        var ny = clamp(d.y, L.y, L.y + L.h);
-        var dx = d.x - nx, dy = d.y - ny;
+        var c = ledgeClosest(L);
+        var dx = d.x - c.x, dy = d.y - c.y;
         return Math.sqrt(dx * dx + dy * dy);
       }
       function inSteamJet() {
@@ -440,27 +474,31 @@
           g.beginPath();
           g.ellipse(L.x + L.w / 2, sy + L.h + 8, L.w / 2, 12, 0, 0, 6.29);
           g.fill();
-          var grad = g.createLinearGradient(0, sy, 0, sy + L.h);
+          g.save();
+          g.translate(L.x + L.w / 2, sy + L.h / 2);
+          g.rotate(L.a || 0);
+          var grad = g.createLinearGradient(0, -L.h / 2, 0, L.h / 2);
           grad.addColorStop(0, "#8A5A33");
           grad.addColorStop(1, "#5E3A1F");
           g.fillStyle = grad;
-          rr(L.x, sy, L.w, L.h, 9);
+          rr(-L.w / 2, -L.h / 2, L.w, L.h, 9);
           g.fill();
           g.strokeStyle = "#3E2712";
           g.lineWidth = 2;
-          rr(L.x, sy, L.w, L.h, 9);
+          rr(-L.w / 2, -L.h / 2, L.w, L.h, 9);
           g.stroke();
           g.fillStyle = "#C08A4E";
-          rr(L.x, sy, L.w, 6, 3);
+          rr(-L.w / 2, -L.h / 2, L.w, 6, 3);
           g.fill();
           g.strokeStyle = "rgba(255,150,60," + (0.55 + 0.35 * Math.sin(time * 4 + L.x)).toFixed(2) + ")";
           g.lineWidth = 2;
           g.beginPath();
-          g.moveTo(L.x + L.w * 0.25, sy + 6);
-          g.lineTo(L.x + L.w * 0.32, sy + L.h - 5);
-          g.moveTo(L.x + L.w * 0.62, sy + 5);
-          g.lineTo(L.x + L.w * 0.56, sy + L.h - 6);
+          g.moveTo(-L.w * 0.25, -L.h / 2 + 6);
+          g.lineTo(-L.w * 0.18, L.h / 2 - 5);
+          g.moveTo(L.w * 0.12, -L.h / 2 + 5);
+          g.lineTo(L.w * 0.06, L.h / 2 - 6);
           g.stroke();
+          g.restore();
         }
         for (i = 0; i < vents.length; i++) {
           var v = vents[i];
@@ -805,6 +843,8 @@
           dropTimer = 0.4;
           hazardTimer = 1.4;
           d = { x: W / 2, y: START_Y, vx: 0, vy: 0, r: 16 };
+          lastGapC = W / 2;
+          zigDir = ctx.rng() < 0.5 ? -1 : 1;
           ledges = []; vents = []; clouds = [];
           drops = []; hazards = []; particles = []; floats = [];
           bgStars = [];
