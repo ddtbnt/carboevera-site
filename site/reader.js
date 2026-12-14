@@ -1,7 +1,7 @@
 
 (function(){
   /* ===== V3.8 preference module: carboevera.preferences.v2 ===== */
-  var THEMES=['blue','light','dark'];
+  var THEMES=['blue','light','paper','sepia','dark','system'];
   var DEFAULTS={version:2,theme:'blue',reader:{mode:'continuous',fontScale:1,lineHeight:'comfortable',width:'comfortable',fontFamily:'serif'},libraryView:'bookshelf'};
   var storeOK=true;
   function lsGet(k){try{return localStorage.getItem(k)}catch(e){storeOK=false;return null}}
@@ -9,7 +9,7 @@
   function clampScale(s){s=parseFloat(s);if(!isFinite(s))return 1;return Math.min(2,Math.max(.8,Math.round(s*10)/10))}
   function validate(p){
     var out=JSON.parse(JSON.stringify(DEFAULTS)); if(!p||typeof p!=='object')return out;
-    if(THEMES.indexOf(p.theme)>=0)out.theme=p.theme; else if(p.theme==='paper'||p.theme==='sepia')out.theme='light'; else if(p.theme==='system')out.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'blue';
+    if(THEMES.indexOf(p.theme)>=0)out.theme=p.theme;
     var r=p.reader||{};
     if(['continuous','page','comic'].indexOf(r.mode)>=0)out.reader.mode=r.mode;
     out.reader.fontScale=clampScale(r.fontScale);
@@ -25,7 +25,7 @@
     var p=JSON.parse(JSON.stringify(DEFAULTS));
     try{
       var legacy=JSON.parse(lsGet('ce-prefs')||'{}');
-      var map={paper:'light',sepia:'light',night:'dark',dark:'dark',light:'light'};
+      var map={paper:'paper',sepia:'sepia',night:'dark',dark:'dark',light:'light'};
       if(legacy.theme&&map[legacy.theme])p.theme=map[legacy.theme];
       if(legacy.size)p.reader.fontScale=clampScale(legacy.size/20);
       var m=lsGet('ce-read-mode');
@@ -52,7 +52,7 @@
     root.style.setProperty('--reader-scale',r.fontScale);
     root.style.setProperty('--reader-lh',{compact:'1.5',comfortable:'1.75',relaxed:'2'}[r.lineHeight]);
     root.style.setProperty('--reader-width',{narrow:'55ch',comfortable:'68ch',wide:'78ch'}[r.width]);
-    root.style.setProperty('--font-read',r.fontFamily==='sans'?'var(--font-body)':'var(--font-serif)');
+    root.style.setProperty('--font-read',r.fontFamily==='sans'?'var(--font-body)':'Georgia,"Noto Serif",serif');
     document.querySelectorAll('[data-set-theme]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setTheme===prefs.theme))});
     document.querySelectorAll('[data-rset]').forEach(function(b){
       var k=b.dataset.rset,v=b.dataset.rval;
@@ -80,7 +80,6 @@
       save();applyTheme();applyReader();if(window.CE_applyMode)window.CE_applyMode(prefs.reader.mode);if(_fromTheme!==prefs.theme)ceTrack('theme_change',{from_theme:_fromTheme,to_theme:prefs.theme});return;}
   });
   /* Theme menu: radio group, keyboard, Escape, focus return */
-  document.querySelectorAll('[data-theme-opt],[data-set-theme]').forEach(function(el){var t=el.dataset.themeOpt||el.dataset.setTheme;if(THEMES.indexOf(t)<0)el.remove();});
   var themeBtn=document.getElementById('themeBtn'),themeMenu=document.getElementById('themeMenu');
   function setThemeMenu(open){
     if(!themeMenu)return; themeMenu.classList.toggle('open',open);
