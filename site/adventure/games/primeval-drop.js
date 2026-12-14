@@ -56,7 +56,7 @@
       var animT = 0, touchCd = 0, swallowedBy = null;
       var pointerDown = false, pointerX = 0, pointerY = 0;
       var lastScore = -1, lastLevel = "";
-      var dropTimer = 0, hazardTimer = 1.2;
+      var dropTimer = 0, hazardTimer = 1.2, cometTimer = 0.8;
       var speedMode = 0; // -1 slow, 0 normal, 1 fast
       // Zigzag channel state: the escape gap swings side to side row by row.
       var lastGapC = W / 2, zigDir = 1;
@@ -106,42 +106,34 @@
       // so the fall path zigzags hard. Bars tilt steeply down toward the gap,
       // so a droplet resting on a bar rolls toward the opening; falling
       // slowly (▲) gives time to cross. The channel is never closed.
-      var GAP_MIN = 198;
+      var GAP_MIN = 150;
       function genChunk(fromY, toY) {
         var y = fromY;
         while (y < toY) {
           var h = 24 + ctx.rng() * 9;
-          var gapW = GAP_MIN + ctx.rng() * 34; // 198-232, always an escape gap
-          if (ctx.rng() < 0.96) zigDir = -zigDir; // alternate sides almost every row
-          // Hard zigzag: the gap jumps between the far-left zone and the
-          // far-right zone, so consecutive gaps swing at least ~320 px.
-          var gapC = zigDir < 0 ? 140 + ctx.rng() * 100 : W - 240 + ctx.rng() * 100;
-          gapC = clamp(gapC, gapW / 2 + 16, W - gapW / 2 - 16);
-          if (Math.abs(gapC - lastGapC) < 300 && lastGapC !== W / 2) {
-            // Guarantee a hard swing even on the rare same-side repeat.
-            gapC = clamp(lastGapC < W / 2 ? W - 170 : 170, gapW / 2 + 16, W - gapW / 2 - 16);
-            zigDir = gapC < W / 2 ? -1 : 1;
-          }
-          lastGapC = gapC;
-          var tilt = 0.11 + ctx.rng() * 0.10; // ~6-12 degrees, sloping down toward the gap
-          var lw = gapC - gapW / 2, rx = gapC + gapW / 2, rw = W - rx;
-          if (ctx.rng() < 0.80) {
-            // Full channel row: bars reach both walls, only the gap is open.
-            if (lw > 40) ledges.push({ x: 0, y: y, w: lw, h: h, a: tilt, dir: 1 });
-            if (rw > 40) ledges.push({ x: rx, y: y, w: rw, h: h, a: -tilt, dir: -1 });
+          // Diagonal-symmetric zigzag: each row has one LONG bar and one
+          // SHORT bar on opposite walls, offset vertically (the short bar
+          // sits lower), and the long side alternates strictly every row.
+          // Widths are random; the diagonal gap between the bar tips is
+          // 150-240 px, always wide enough for the droplet (<=32 px).
+          zigDir = -zigDir; // long side flips every row: true zigzag
+          var gapW = GAP_MIN + ctx.rng() * 90; // 150-240
+          var longW = W * (0.52 + ctx.rng() * 0.16); // 416-544
+          var shortW = W - longW - gapW;
+          if (shortW < 70) { shortW = 70 + ctx.rng() * 50; longW = W - shortW - gapW; }
+          var diag = 54 + ctx.rng() * 34; // vertical offset: diagonal pair
+          var tilt = 0.10 + ctx.rng() * 0.09;
+          var leftLong = zigDir < 0;
+          if (leftLong) {
+            ledges.push({ x: 0, y: y, w: longW, h: h, a: tilt, dir: 1 });
+            ledges.push({ x: W - shortW, y: y + diag, w: shortW, h: h, a: -tilt, dir: -1 });
+            lastGapC = longW + gapW / 2;
           } else {
-            // Staggered row: one long bar plus a lower stub on the far side,
-            // same channel width, so the water must thread an S-bend.
-            var drop = 44 + ctx.rng() * 30;
-            if (lw >= rw) {
-              if (lw > 40) ledges.push({ x: 0, y: y, w: lw, h: h, a: tilt, dir: 1 });
-              if (rw > 40) ledges.push({ x: rx, y: y + drop, w: rw, h: h, a: -tilt, dir: -1 });
-            } else {
-              if (rw > 40) ledges.push({ x: rx, y: y, w: rw, h: h, a: -tilt, dir: -1 });
-              if (lw > 40) ledges.push({ x: 0, y: y + drop, w: lw, h: h, a: tilt, dir: 1 });
-            }
+            ledges.push({ x: W - longW, y: y, w: longW, h: h, a: -tilt, dir: -1 });
+            ledges.push({ x: 0, y: y + diag, w: shortW, h: h, a: tilt, dir: 1 });
+            lastGapC = shortW + gapW / 2;
           }
-          y += 116 + ctx.rng() * 38; // closer rows: 116-154 px apart
+          y += 158 + ctx.rng() * 42; // rows 158-200 apart incl. diagonal drop
         }
         for (var i = 0; i < ledges.length; i++) {
           var L = ledges[i];
@@ -184,11 +176,17 @@
         }
       }
 
+      var BONKS = ["💥😵", "🌀😖", "⭐💫", "💦😵‍💫", "🔔😲"];
+      function bonk(x, y) {
+        ctx.sound("hit"); ctx.sound("pop"); // thud + splash
+        floats.push({ x: x, y: y - 34, text: BONKS[Math.floor(ctx.rng() * BONKS.length)], life: 0.9, color: "#FDE68A", size: 26 });
+        spawnParticles(x, y, "#FDE68A", 8, 130, 220);
+      }
       function touchLedge() {
         if (touchCd > 0) return;
         touchCd = 0.8; // one touch, one penalty — no repeated draining
         addWater(-(1 + Math.floor(ctx.rng() * 4)), d.x, d.y); // random 1-4%
-        ctx.sound("pop");
+        bonk(d.x, d.y);
         spawnParticles(d.x, d.y, "#BFE9FF", 6, 90, 200);
       }
       // Closest point on a (possibly tilted) ledge to the droplet, in world px.
@@ -375,8 +373,8 @@
         for (var st = 0; st < steps; st++) {
           d.x += d.vx * sdt;
           d.y += d.vy * sdt;
-          if (d.x < d.r + 6) { d.x = d.r + 6; d.vx = Math.abs(d.vx) * 0.5; }
-          if (d.x > W - d.r - 6) { d.x = W - d.r - 6; d.vx = -Math.abs(d.vx) * 0.5; }
+          if (d.x < d.r + 6) { if (Math.abs(d.vx) > 150 && touchCd <= 0) { touchCd = 0.8; bonk(d.x, d.y); } d.x = d.r + 6; d.vx = Math.abs(d.vx) * 0.5; }
+          if (d.x > W - d.r - 6) { if (Math.abs(d.vx) > 150 && touchCd <= 0) { touchCd = 0.8; bonk(d.x, d.y); } d.x = W - d.r - 6; d.vx = -Math.abs(d.vx) * 0.5; }
           if (d.y < camY + 30) { d.y = camY + 30; if (d.vy < 0) d.vy = 0; }
           for (i = 0; i < ledges.length; i++) collideLedge(ledges[i], sdt);
         }
@@ -399,6 +397,13 @@
           spawnDrop();
           if (ctx.rng() < 0.55) spawnDrop(); // water much more plentiful
           dropTimer = 0.32 + ctx.rng() * 0.45;
+        }
+        cometTimer -= dt;
+        if (cometTimer <= 0) {
+          // Comets rain straight down the screen, often.
+          hazards.push({ kind: "comet", x: 30 + ctx.rng() * (W - 60), y: camY - 50, vx: (ctx.rng() - 0.5) * 60, vy: 270 + ctx.rng() * 160 + diff * 90, r: 9 + ctx.rng() * 4, phase: ctx.rng() * 6.28 });
+          if (ctx.rng() < 0.4) hazards.push({ kind: "comet", x: 30 + ctx.rng() * (W - 60), y: camY - 130, vx: (ctx.rng() - 0.5) * 60, vy: 270 + ctx.rng() * 160 + diff * 90, r: 9 + ctx.rng() * 4, phase: ctx.rng() * 6.28 });
+          cometTimer = 0.55 + ctx.rng() * 0.7;
         }
         hazardTimer -= dt;
         if (hazardTimer <= 0) {
@@ -439,9 +444,9 @@
             }
           }
           if (hz.kind !== "hole" && hd2 < (hz.r + d.r * 0.8) * (hz.r + d.r * 0.8)) {
-            var dmg = hz.kind === "sun" ? 8 : hz.kind === "meteor" ? 10 : hz.kind === "shard" ? 7 : 6;
+            var dmg = hz.kind === "sun" ? 8 : hz.kind === "meteor" ? 10 : hz.kind === "comet" ? 9 : hz.kind === "shard" ? 7 : 6;
             addWater(-dmg, d.x, d.y);
-            ctx.sound("hit");
+            bonk(d.x, d.y);
             spawnParticles(d.x, d.y, hz.kind === "sun" ? "#FFD27A" : "#FFB37A", 10, 110, 200);
             d.vx += (d.x < hz.x ? -1 : 1) * 130; // knocked aside
             hazards.splice(i, 1);
@@ -649,6 +654,20 @@
             g.arc(-3, -3, hz.r * 0.45, 0, 6.29);
             g.fill();
             g.restore();
+          } else if (hz.kind === "comet") {
+            var cang = Math.atan2(hz.vy, hz.vx);
+            g.save(); g.translate(hz.x, y); g.rotate(cang);
+            var cg = g.createLinearGradient(-110, 0, 0, 0);
+            cg.addColorStop(0, "rgba(147,197,253,0)");
+            cg.addColorStop(0.7, "rgba(147,197,253,0.55)");
+            cg.addColorStop(1, "rgba(224,242,254,0.95)");
+            g.fillStyle = cg;
+            g.beginPath(); g.moveTo(-110, 0); g.lineTo(0, -hz.r * 0.85); g.lineTo(0, hz.r * 0.85); g.closePath(); g.fill();
+            g.shadowBlur = 14; g.shadowColor = "rgba(147,197,253,0.95)";
+            var hg = g.createRadialGradient(-2, -2, 1, 0, 0, hz.r * 1.2);
+            hg.addColorStop(0, "#FFFFFF"); hg.addColorStop(0.6, "#BAE6FD"); hg.addColorStop(1, "#38BDF8");
+            g.fillStyle = hg; g.beginPath(); g.arc(0, 0, hz.r, 0, 6.29); g.fill();
+            g.restore(); g.shadowBlur = 0;
           } else if (hz.kind === "rock") {
             g.save();
             g.translate(hz.x, y);
@@ -817,8 +836,17 @@
           g.fillStyle = speedMode < 0 ? "rgba(8,105,140,0.95)" : "rgba(190,55,8,0.95)";
           rr(px2, py2, lw2, 46, 23); g.fill();
           g.strokeStyle = "#FFFFFF"; g.lineWidth = 2.5; rr(px2, py2, lw2, 46, 23); g.stroke();
-          // Speedometer icon: needle low + minus = slower, high + plus = faster.
+          // Slow: speedometer needle low + minus. Fast: lightning bolt.
           var gx = px2 + 30, gy = py2 + 34;
+          if (speedMode > 0) {
+            g.fillStyle = "#FACC15"; g.strokeStyle = "#92400E"; g.lineWidth = 1.6; g.lineJoin = "round";
+            g.beginPath();
+            g.moveTo(gx + 5, py2 + 5); g.lineTo(gx - 9, py2 + 26); g.lineTo(gx - 2, py2 + 26);
+            g.lineTo(gx - 5, py2 + 41); g.lineTo(gx + 11, py2 + 19); g.lineTo(gx + 3, py2 + 19);
+            g.closePath(); g.fill(); g.stroke();
+            g.fillStyle = "#FFFFFF"; g.font = "800 20px system-ui, sans-serif"; g.textAlign = "left";
+            g.fillText(label, px2 + 66, py2 + 24);
+          } else {
           g.strokeStyle = "#FFFFFF"; g.lineWidth = 3; g.lineCap = "round";
           g.beginPath(); g.arc(gx, gy, 15, Math.PI, 0); g.stroke();
           g.lineWidth = 2;
@@ -836,6 +864,7 @@
           g.fillText(speedMode < 0 ? "\u2212" : "+", gx + 24, py2 + 24);
           g.font = "800 20px system-ui, sans-serif"; g.textAlign = "left";
           g.fillText(label, px2 + 66, py2 + 24);
+          }
         }
         if (water < 25 && state === "play") {
           g.strokeStyle = "rgba(255,80,60," + (0.25 + 0.2 * Math.sin(time * 6)).toFixed(2) + ")";
@@ -862,8 +891,8 @@
         g.globalAlpha = 1;
         g.textAlign = "center";
         g.textBaseline = "middle";
-        g.font = "700 16px system-ui, sans-serif";
         for (i = 0; i < floats.length; i++) {
+          g.font = "700 " + (floats[i].size || 16) + "px system-ui, sans-serif";
           g.globalAlpha = clamp(floats[i].life, 0, 1);
           g.fillStyle = floats[i].color;
           g.fillText(floats[i].text, floats[i].x, floats[i].y - camY);
@@ -919,6 +948,7 @@
           lastLevel = "";
           dropTimer = 0.4;
           hazardTimer = 1.4;
+          cometTimer = 0.8;
           d = { x: W / 2, y: START_Y, vx: 0, vy: 0, r: 16 };
           lastGapC = W / 2;
           zigDir = ctx.rng() < 0.5 ? -1 : 1;
@@ -933,7 +963,7 @@
           ctx.setScore(0);
           syncHud();
           var svgSlow = '<svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path d="M5 24a13 13 0 0 1 26 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 24h3.5M18 11v3.5M31 24h-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 24l-8.5-7.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="18" cy="24" r="2.8" fill="currentColor"/><circle cx="34" cy="6" r="5.5" fill="#fff"/><path d="M31 6h6" stroke="#08698c" stroke-width="2.8" stroke-linecap="round"/></svg>';
-          var svgFast = '<svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path d="M5 24a13 13 0 0 1 26 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 24h3.5M18 11v3.5M31 24h-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 24l8.5-7.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="18" cy="24" r="2.8" fill="currentColor"/><circle cx="34" cy="6" r="5.5" fill="#fff"/><path d="M31 6h6M34 3v6" stroke="#be3708" stroke-width="2.8" stroke-linecap="round"/></svg>';
+          var svgFast = '<svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path d="M23 1 9 16h7l-3 11L29 11h-8l2-10z" fill="#FACC15" stroke="#92400E" stroke-width="1.6" stroke-linejoin="round"/></svg>';
           ctx.touchButtons([
             { id: "left", label: "◀", key: "left" },
             { id: "up", label: ctx.t("slow"), aria: ctx.t("slowAria"), cls: "ce-speed ce-speed-slow", html: svgSlow + "<span>" + ctx.t("slow") + "</span>", key: "up" },
