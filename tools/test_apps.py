@@ -65,6 +65,19 @@ class Apps(unittest.TestCase):
         self.assertNotIn('>Giới thiệu</a>',result)
         self.assertEqual(result,add_navigation(result,'vi'))
 
+    def test_apps_takes_feedback_slot_feedback_in_footer(self):
+        for lang in ('en','vi','fr'):
+            text=(f'<header><nav><a class="desk" href="/{lang}/learn/">Learn</a>'
+                  f'<a class="desk" href="/{lang}/feedback/">Feedback</a>'
+                  f'<a class="desk" href="/{lang}/wiki/">Wiki</a></nav></header>'
+                  '<main>x</main><footer>CarboEvera</footer></body>')
+            result=add_navigation(text,lang)
+            header=result.split('</header>')[0]
+            self.assertNotIn(f'href="/{lang}/feedback/"',header)
+            self.assertLess(header.index(f'href="/{lang}/apps/"'),header.index(f'href="/{lang}/wiki/"'))
+            self.assertIn(f'href="/{lang}/feedback/"',result.split('<footer>')[1])
+            self.assertEqual(result,add_navigation(result,lang))
+
     def test_apps_reuse_shared_shell_in_every_locale(self):
         for lang in ('en','vi','fr'):
             for suffix in ('','everaoffice/'):
@@ -85,4 +98,5 @@ class Apps(unittest.TestCase):
                 self.assertIn('<footer class="site">',footer)
 
 if __name__=='__main__':unittest.main()
+
 

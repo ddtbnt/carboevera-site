@@ -263,6 +263,11 @@ def app_page(lang, app, base, preview):
             page = page.replace(original, translated)
     return page.replace('aria-current="page"', 'aria-current="true"')
 
+FEEDBACK_LABEL = {
+    'en': 'Reader feedback', 'vi': 'Góp ý độc giả',
+    'fr': 'Avis des lecteurs', 'ja': '読者のフィードバック',
+    'zh-Hans': '读者反馈',
+}
 ABOUT_LABEL = {
     'en': 'About &amp; privacy', 'vi': 'Giới thiệu &amp; riêng tư',
     'fr': 'À propos et confidentialité', 'ja': 'このサイトについて',
@@ -280,6 +285,11 @@ def add_navigation(text, lang):
     app_page_active = '<main id="main" class="apps-main">' in text
     active = ' aria-current="true"' if app_page_active else ''
     removed_about = False
+    removed_feedback = False
+    feedback_pattern = re.compile(
+        rf'<a\b(?=[^>]*\bclass=["\'][^"\']*\bdesk\b)(?=[^>]*\bhref=["\']/{re.escape(lang)}/feedback/["\'])[^>]*>.*?</a>',
+        re.S | re.I,
+    )
 
     def strip_about(section):
         nonlocal removed_about
@@ -288,12 +298,21 @@ def add_navigation(text, lang):
         return result
 
     def header(match):
+        nonlocal removed_feedback
         content = match.group()
         if 'class="apps-header"' in content or '</nav>' not in content:
             return content
         content = strip_about(content)
         link = f'<a class="desk ce-apps-nav" data-ce-apps-nav href="{href}"{active}>{label}</a>'
-        content = re.sub(r'<a\b[^>]*\bdata-ce-apps-nav\b[^>]*>.*?</a>', '', content, flags=re.S)
+        # Apps takes the Feedback slot in the header; Feedback lives in the footer.
+        content, count = feedback_pattern.subn(link, content, count=1)
+        removed_feedback |= bool(count)
+        if count:
+            content = re.sub(r'<a\b[^>]*\bdata-ce-apps-nav\b[^>]*>.*?</a>', lambda m: m.group() if m.group()==link else '', content, flags=re.S)
+            return content
+        content, kept = re.subn(r'<a\b[^>]*\bdata-ce-apps-nav\b[^>]*>.*?</a>', link, content, count=1, flags=re.S)
+        if kept:
+            return content
         return content.replace('</nav>', link+'</nav>', 1)
 
     def drawer(match):
@@ -304,17 +323,26 @@ def add_navigation(text, lang):
 
     text = re.sub(r'<header\b[^>]*>.*?</header>', header, text, count=1, flags=re.S)
     text = re.sub(r'<aside\b[^>]*\bid="drawer"[^>]*>.*?</aside>', drawer, text, count=1, flags=re.S)
-    if removed_about:
+    if removed_about or removed_feedback:
         about = f'<a href="/{lang}/about/">{ABOUT_LABEL[lang]}</a>'
+        feedback = f'<a href="/{lang}/feedback/">{FEEDBACK_LABEL.get(lang, FEEDBACK_LABEL["en"])}</a>'
         def footer(match):
             f = match.group()
-            if about_pattern.search(f):
+            extra = ''
+            if removed_about and not about_pattern.search(f):
+                extra += about
+            if removed_feedback and f'href="/{lang}/feedback/"' not in f:
+                extra += (' · ' if extra else '') + feedback
+            if not extra:
                 return f
-            return f.replace('</footer>', f'<div class="wrap">{about}</div></footer>', 1)
+            return f.replace('</footer>', f'<div class="wrap">{extra}</div></footer>', 1)
         if re.search(r'<footer\b', text):
             text = re.sub(r'<footer\b[^>]*>.*?</footer>', footer, text, count=1, flags=re.S)
         else:
-            text = text.replace('</body>', f'<footer class="site"><div class="wrap foot">{about}</div></footer></body>', 1)
+            extra = about if removed_about else ''
+            if removed_feedback:
+                extra += (' · ' if extra else '') + feedback
+            text = text.replace('</body>', f'<footer class="site"><div class="wrap foot">{extra}</div></footer></body>', 1)
     return text
 
 def shared_app_layout(page, shell, lang, suffix=''):
@@ -392,4 +420,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     integrate(root, args.site, catalog_path=root/'publishing/app-catalog.json', css_path=root/'publishing/app-directory.css')
     print('Generated app directory/navigation and verified configured release artifacts')
+
 
