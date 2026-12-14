@@ -1,7 +1,7 @@
 
 (function(){
   /* ===== V3.8 preference module: carboevera.preferences.v2 ===== */
-  var THEMES=['blue','paper','dark'];
+  var THEMES=['blue','white','dark'];
   var DEFAULTS={version:2,theme:'blue',reader:{mode:'continuous',fontScale:1,lineHeight:'comfortable',width:'comfortable',fontFamily:'serif'},libraryView:'bookshelf'};
   var storeOK=true;
   function lsGet(k){try{return localStorage.getItem(k)}catch(e){storeOK=false;return null}}
@@ -9,7 +9,7 @@
   function clampScale(s){s=parseFloat(s);if(!isFinite(s))return 1;return Math.min(2,Math.max(.8,Math.round(s*10)/10))}
   function validate(p){
     var out=JSON.parse(JSON.stringify(DEFAULTS)); if(!p||typeof p!=='object')return out;
-    out.theme={blue:'blue',paper:'paper',dark:'dark',light:'blue',sepia:'paper',system:'blue'}[p.theme]||'blue';
+    out.theme={blue:'blue',white:'white',dark:'dark',paper:'white',light:'white',sepia:'white',system:'blue'}[p.theme]||'blue';
     var r=p.reader||{};
     if(['continuous','page','comic'].indexOf(r.mode)>=0)out.reader.mode=r.mode;
     out.reader.fontScale=clampScale(r.fontScale);
@@ -25,7 +25,7 @@
     var p=JSON.parse(JSON.stringify(DEFAULTS));
     try{
       var legacy=JSON.parse(lsGet('ce-prefs')||'{}');
-      var map={paper:'paper',sepia:'sepia',night:'dark',dark:'dark',light:'light'};
+      var map={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'};
       if(legacy.theme&&map[legacy.theme])p.theme=map[legacy.theme];
       if(legacy.size)p.reader.fontScale=clampScale(legacy.size/20);
       var m=lsGet('ce-read-mode');
@@ -41,7 +41,7 @@
     document.documentElement.dataset.theme=resolvedTheme();
     document.documentElement.dataset.themePref=prefs.theme;
     var tc=document.querySelector('meta[name="theme-color"]');
-    if(tc)tc.setAttribute('content',{blue:'#2583D5',light:'#FFFFFF',paper:'#E9DFCB',sepia:'#D7C29D',dark:'#182234'}[resolvedTheme()]);
+    if(tc)tc.setAttribute('content',{blue:'#090D16',white:'#F8FAFC',dark:'#182234'}[resolvedTheme()]);
     document.querySelectorAll('[data-theme-opt]').forEach(function(b){
       var on=b.dataset.themeOpt===prefs.theme; b.setAttribute('aria-checked',String(on));
       var c=b.querySelector('.check'); if(c)c.textContent=on?'✓':'';

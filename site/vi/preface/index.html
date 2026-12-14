@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2583D5">
-<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'paper',sepia:'paper',night:'dark',dark:'dark',light:'blue'}[l.theme]||'blue';}var r=t;if(['blue','paper','dark'].indexOf(r)<0)r='blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
 <title>Lời tựa — Một câu chuyện nhỏ giữa vũ trụ bao la | CarboEvera</title>
 <meta name="description" content="Lời tựa của Đứa trẻ của những vì sao — một câu chuyện nhỏ giữa vũ trụ bao la. Hãy đọc trước Tập 1.">
 <link rel="canonical" href="https://carboevera.com/vi/preface/">
@@ -27,7 +27,7 @@
 <a class="desk" href="/vi/read/">Đọc</a><a class="desk" href="/vi/learn/">Học</a><a class="desk" href="/vi/adventure/">Chơi &amp; Khám phá</a><a class="desk" href="/vi/feedback/">Góp ý</a><a class="desk" href="/vi/about/">Giới thiệu</a>
 <span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Chọn chủ đề">🎨 <span class="tlabel">Chủ đề</span> <span aria-hidden="true">▾</span></button>
 <span class="theme-menu" id="themeMenu" role="menu" aria-label="Chọn chủ đề">
-<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Xanh cổ điển<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="paper"><span class="sw" style="background:#F3EEE4"></span>Giấy ngà<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Nửa đêm<span class="check" aria-hidden="true"></span></button>
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Xanh cổ điển<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>Trắng<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Tối<span class="check" aria-hidden="true"></span></button>
 </span></span>
 <span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> VI <span aria-hidden="true">▾</span></button>
 <span class="flag-menu" id="flagMenu" role="menu" aria-label="Chọn ngôn ngữ">
@@ -65,7 +65,7 @@
 <button id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">Aa Cài đặt</button>
 </div>
 <div class="settings-panel" id="settingsPanel" hidden>
-<div class="row"><span class="lbl">Chủ đề</span><button data-set-theme="blue">Xanh cổ điển</button><button data-set-theme="light">Trắng sáng</button><button data-set-theme="paper">Giấy ngà</button><button data-set-theme="sepia">Nâu cổ điển</button><button data-set-theme="dark">Nửa đêm</button><button data-set-theme="system">Theo thiết bị</button></div>
+<div class="row"><span class="lbl">Chủ đề</span><button data-set-theme="blue">Xanh cổ điển</button><button data-set-theme="white">Trắng</button><button data-set-theme="dark">Tối</button></div>
 <div class="row"><span class="lbl">Cỡ chữ</span><button data-size="-1" aria-label="Chữ nhỏ hơn">A−</button><span id="scaleVal">100%</span><button data-size="1" aria-label="Chữ lớn hơn">A+</button><button data-rset="scale" data-rval="auto">Tự động</button></div>
 <div class="row"><span class="lbl">Giãn dòng</span><button data-rset="lineHeight" data-rval="compact">Hẹp</button><button data-rset="lineHeight" data-rval="comfortable">Vừa</button><button data-rset="lineHeight" data-rval="relaxed">Rộng</button></div>
 <div class="row"><span class="lbl">Độ rộng đọc</span><button data-rset="width" data-rval="narrow">Hẹp</button><button data-rset="width" data-rval="comfortable">Vừa</button><button data-rset="width" data-rval="wide">Rộng</button></div>

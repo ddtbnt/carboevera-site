@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarboEvera — Cây Tri Thức Vật Lý (V2.5) · 14 Chương · 174 Chủ Đề</title>
+<meta name="description" content="Cây Tri Thức Vật Lý CarboEvera V2.5 gồm 14 chương (00–13) và 174 chủ đề: nguyên nhân ra đời, kiến thức chi tiết L0–L5, thí nghiệm tương tác, Quiz thực hành chuẩn W3Schools và quy tắc thêm bài chuẩn SEO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --accent-hover: #0369a1;
+    --accent-soft: #f0f9ff;
+    --accent-2: #059669;
+    --accent-2-soft: #ecfdf5;
+    --astro: #7c3aed;
+    --astro-soft: #f5f3ff;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --success: #15803d;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --radius: 18px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 26px -14px rgba(15, 23, 42, 0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(2, 132, 199, 0.06) 0%, transparent 36%),
+      radial-gradient(circle at 90% 14%, rgba(124, 58, 237, 0.05) 0%, transparent 40%),
+      radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  code, pre, .mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px;
+    letter-spacing: -0.3px; cursor: pointer; background: none; border: none; color: var(--text); text-align: left;
+  }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 11px;
+    background: linear-gradient(135deg, #0284c7, #059669);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 800; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+  }
+  .brand-sub { display: block; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .brand-badge {
+    background: var(--accent-soft); color: var(--accent-hover); border: 1px solid #bae6fd;
+    padding: 2px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700; margin-left: 6px;
+  }
+  .nav-tabs {
+    display: flex; gap: 6px; flex-wrap: wrap; background: var(--surface-2);
+    padding: 4px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .nav-btn {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    padding: 7px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .nav-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.65); }
+  .nav-btn.active {
+    background: var(--surface); color: var(--accent-hover); border-color: var(--border);
+    font-weight: 700; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+  .search-wrap { position: relative; min-width: 240px; flex: 1; max-width: 360px; }
+  .search-wrap input {
+    width: 100%; padding: 9px 34px 9px 36px; border-radius: 11px;
+    border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; color: var(--text); outline: none;
+    transition: all 0.15s ease;
+  }
+  .search-wrap input:focus { background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12); }
+  .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13.5px; pointer-events: none; }
+  .clear-search-btn {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    border: none; background: #e2e8f0; color: var(--text); font-size: 11px; font-weight: 700;
+    padding: 2px 7px; border-radius: 6px; cursor: pointer; display: none;
+  }
+  .clear-search-btn.visible { display: inline-block; }
+
+  .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+
+  /* Hero & Quick Utility Dock */
+  .hero-banner {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    padding: 24px 28px; margin-bottom: 18px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
+  }
+  .hero-copy { max-width: 780px; }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
+    color: var(--accent-hover); background: var(--accent-soft); border: 1px solid #bae6fd;
+    padding: 4px 11px; border-radius: 99px; margin-bottom: 10px;
+  }
+  .hero-title { font-size: clamp(22px, 3vw, 32px); font-weight: 800; letter-spacing: -0.5px; line-height: 1.22; margin-bottom: 8px; }
+  .hero-title span { color: var(--accent); }
+  .hero-desc { font-size: 14px; color: var(--muted); }
+  .hero-progress-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 18px; min-width: 270px; flex: 0 1 320px;
+  }
+  .hero-progress-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; }
+  .hero-progress-badge {
+    background: var(--accent-2-soft); color: var(--success); border: 1px solid #a7f3d0;
+    padding: 2px 9px; border-radius: 99px; font-size: 11.5px;
+  }
+  .hero-track { height: 8px; background: #cbd5e1; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+  .hero-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0%; transition: width 0.35s ease; }
+  .hero-mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+  .hero-mini-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 4px; }
+  .hero-mini-box strong { display: block; font-size: 14px; color: var(--text); }
+  .hero-mini-box span { font-size: 10.5px; color: var(--muted); }
+
+  .utility-bar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 20px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .stats-group { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .stat-pill { font-size: 13px; color: var(--muted); }
+  .stat-pill strong { color: var(--text); font-size: 14.5px; }
+  .depth-selector { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .depth-btn {
+    padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--muted);
+    transition: all 0.14s ease;
+  }
+  .depth-btn:hover { border-color: var(--accent); color: var(--text); }
+  .depth-btn.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+  .action-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-sm {
+    padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn-sm:hover { background: var(--surface-2); border-color: var(--border-strong); }
+
+  .quick-jump-strip {
+    display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+    margin-bottom: 20px;
+  }
+  .quick-jump-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0; margin-right: 4px; }
+  .jump-chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 5px 11px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: all 0.14s ease;
+  }
+  .jump-chip:hover { background: var(--accent-soft); border-color: #93c5fd; color: var(--accent-hover); }
+
+  /* Bento Grid */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 440px) { .bento-grid { grid-template-columns: 1fr; } }
+  .chapter-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .chapter-card:hover { border-color: #93c5fd; box-shadow: 0 10px 28px -14px rgba(2, 132, 199, 0.22); }
+  .chapter-card.highlight-jump { outline: 2px solid var(--accent); }
+  .chapter-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    cursor: pointer; user-select: none;
+  }
+  .chap-code {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.6px;
+    color: var(--accent-hover); background: var(--accent-soft); border: 1px solid #bae6fd;
+    padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+  }
+  .chap-title { font-size: 15.5px; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .chap-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .toggle-icon {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); flex-shrink: 0;
+  }
+  .progress-track {
+    height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 12px 0 14px;
+  }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0%; transition: width 0.3s ease; }
+  .topic-list { display: flex; flex-direction: column; gap: 6px; }
+  .topic-list.collapsed { display: none; }
+  .topic-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 12px; border-radius: 11px; background: var(--surface-2);
+    font-size: 13px; cursor: pointer; transition: all 0.14s ease; border: 1px solid transparent;
+    width: 100%; text-align: left; color: var(--text);
+  }
+  .topic-item:hover { background: var(--accent-soft); border-color: #bae6fd; color: var(--accent-hover); transform: translateX(2px); }
+  .topic-item.done { background: var(--accent-2-soft); border-color: #a7f3d0; }
+  .topic-code { font-size: 11px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+  .topic-status { font-size: 11.5px; font-weight: 700; color: var(--accent-2); flex-shrink: 0; }
+
+  /* Dedicated Lesson Page View */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+  .lesson-page-shell { max-width: 1020px; margin: 0 auto; }
+  .lesson-top-nav {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 12px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .back-tree-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--text); color: #fff; border: none; padding: 9px 15px;
+    border-radius: 11px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .back-tree-btn:hover { background: #1e293b; transform: translateX(-1px); }
+  .step-nav-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-step {
+    padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn-step:hover { background: var(--accent-soft); border-color: #93c5fd; color: var(--accent-hover); }
+
+  .lesson-main {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    padding: 28px; box-shadow: var(--shadow);
+  }
+  @media (max-width: 640px) { .lesson-main { padding: 20px 16px; } }
+  .breadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .breadcrumb strong { color: var(--text); }
+  .lesson-header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; }
+  .lesson-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .lesson-title { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.4px; margin-bottom: 12px; line-height: 1.25; }
+  .lesson-en { font-weight: 500; color: var(--muted); font-size: 17px; }
+  .cross-links { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .lens-chip {
+    font-size: 12px; padding: 4px 11px; border-radius: 99px; background: var(--surface-2);
+    border: 1px solid var(--border); color: var(--text); font-weight: 600;
+  }
+  .lens-chip.astro-chip {
+    background: var(--astro-soft); border-color: #ddd6fe; color: var(--astro); cursor: pointer;
+  }
+  .lens-chip.astro-chip:hover { background: #ede9fe; }
+  .section-jump-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--border); }
+  .sec-pill-link {
+    font-size: 12px; font-weight: 700; color: var(--accent-hover); background: var(--accent-soft);
+    border: 1px solid #bae6fd; padding: 4px 11px; border-radius: 8px; text-decoration: none;
+  }
+  .sec-pill-link:hover { background: #e0f2fe; }
+
+  .block-card {
+    border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-bottom: 20px;
+    background: #fcfdff; scroll-margin-top: 86px;
+  }
+  .block-card.origin-card { border-left: 4px solid var(--warn); }
+  .block-card.knowledge-card { border-left: 4px solid var(--accent); }
+  .block-title { font-size: 16px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; color: var(--text); }
+  .depth-callout {
+    background: var(--accent-soft); border: 1px solid #bae6fd; color: var(--accent-hover);
+    padding: 10px 14px; border-radius: 11px; font-size: 12.5px; font-weight: 600; margin-bottom: 12px;
+  }
+  .formula-box {
+    background: #0f172a; color: #f8fafc;
+    padding: 14px 18px; border-radius: 12px; margin: 14px 0; font-size: 13.5px; overflow-x: auto;
+  }
+  .lab-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-top: 14px;
+  }
+  .lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: center; margin: 12px 0; }
+  .lab-controls label { font-size: 13px; font-weight: 600; display: flex; flex-direction: column; gap: 6px; }
+  .lab-controls input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .lab-result-line {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 14px; font-weight: 700; color: var(--accent-hover); font-size: 13.5px;
+  }
+
+  /* W3Schools-style Quiz */
+  .quiz-box {
+    border: 2px solid var(--accent-2); border-left-width: 5px; border-radius: 16px;
+    padding: 22px; background: var(--surface); margin-top: 22px; scroll-margin-top: 86px;
+  }
+  .quiz-header-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .quiz-q { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px dashed var(--border); }
+  .quiz-q:last-of-type { border-bottom: none; margin-bottom: 6px; }
+  .quiz-opt {
+    display: flex; align-items: center; gap: 10px; padding: 11px 14px; margin: 7px 0; border-radius: 11px;
+    border: 1px solid var(--border); cursor: pointer; font-size: 13.5px; background: var(--surface-2);
+    transition: all 0.14s ease;
+  }
+  .quiz-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .quiz-opt.correct { background: var(--accent-2-soft); border-color: #16a34a; color: #14532d; font-weight: 700; }
+  .quiz-opt.wrong { background: var(--danger-soft); border-color: #dc2626; color: #7f1d1d; }
+  .quiz-exp {
+    font-size: 13px; margin-top: 8px; padding: 10px 13px; border-radius: 10px;
+    background: #f8fafc; border: 1px solid var(--border); color: var(--text); display: none;
+  }
+  .quiz-exp.show { display: block; }
+  .btn-primary {
+    background: var(--accent-2); color: #fff; border: none; padding: 10px 18px;
+    border-radius: 11px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-primary:hover { filter: brightness(0.95); }
+
+  /* SEO & Map views */
+  .seo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .seo-grid { grid-template-columns: 1fr; } }
+  textarea, select, input.form-ctrl {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-family: inherit; font-size: 13px; margin-top: 4px; margin-bottom: 12px;
+  }
+  pre.code-out {
+    background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 12px;
+    font-size: 12px; overflow-x: auto; line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button type="button" class="brand" id="brandHomeBtn">
+    <span class="brand-mark">⚛</span>
+    <span>
+      <span>CARBOEVERA <span class="brand-badge">V2.5</span></span>
+      <span class="brand-sub">Cây Tri Thức Vật Lý · 14 Chương · 174 Chủ Đề</span>
+    </span>
+  </button>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Tìm 14 chương, 174 chủ đề hoặc mã 02.06..." autocomplete="off">
+    <button type="button" class="clear-search-btn" id="clearSearchBtn">Xóa</button>
+  </div>
+
+  <nav class="nav-tabs" aria-label="Điều hướng chính">
+    <button type="button" class="nav-btn active" data-view="home">🌳 Cây Tri Thức</button>
+    <button type="button" class="nav-btn" data-view="lesson">📘 Trang Bài Học</button>
+    <button type="button" class="nav-btn" data-view="map">🕸️ Sơ Đồ Liên Kết</button>
+    <button type="button" class="nav-btn" data-view="seo">📐 Quy Tắc SEO</button>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- Hero Summary + Overall Quiz Progress -->
+  <section class="hero-banner" id="heroBanner">
+    <div class="hero-copy">
+      <div class="hero-kicker">⚛ PHYSICS — VẬT LÝ · TỪ QUAN SÁT TỰ NHIÊN ĐẾN BIÊN GIỚI LƯỢNG TỬ</div>
+      <h1 class="hero-title">Cây Tri Thức <span>Vật Lý</span> CarboEvera</h1>
+      <p class="hero-desc">
+        Khám phá đầy đủ <strong>14 chương (00 → 13)</strong> và <strong>174 chủ đề vật lý</strong> trên hệ thống thẻ Bento gọn gàng. Nhấp vào bất kỳ bài học nào để mở <strong>trang bài học chuyên sâu riêng biệt</strong> gồm: <em>Nguyên nhân ra đời</em>, <em>Kiến thức chi tiết &amp; thí nghiệm tương tác</em>, <em>Quiz thực hành chuẩn W3Schools</em> và <em>Liên kết 10 quỹ đạo Thiên văn</em>.
+      </p>
+    </div>
+    <div class="hero-progress-card">
+      <div class="hero-progress-top">
+        <span>Tiến độ Quiz Vật lý</span>
+        <span class="hero-progress-badge" id="globalProgress">0 / 174 bài</span>
+      </div>
+      <div class="hero-track"><div class="hero-fill" id="heroProgressFill"></div></div>
+      <div class="hero-mini-stats">
+        <div class="hero-mini-box"><strong>14</strong><span>Chương</span></div>
+        <div class="hero-mini-box"><strong>174</strong><span>Chủ đề</span></div>
+        <div class="hero-mini-box"><strong>L0–L5</strong><span>Độ sâu</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Utility Dock -->
+  <div class="utility-bar">
+    <div class="stats-group">
+      <div class="stat-pill">Cấu trúc chuẩn: <strong>14 Chương · 174 Chủ đề</strong></div>
+      <div class="stat-pill" id="filterStatusPill">Đang hiển thị: <strong>Toàn bộ cây</strong></div>
+    </div>
+    <div class="depth-selector">
+      <span style="font-size:12px;font-weight:700;color:var(--muted);">Độ sâu:</span>
+      <button type="button" class="depth-btn" data-depth="L0">L0 Mầm non</button>
+      <button type="button" class="depth-btn" data-depth="L1">L1 Tiểu học</button>
+      <button type="button" class="depth-btn active" data-depth="L2">L2 THCS</button>
+      <button type="button" class="depth-btn" data-depth="L3">L3 THPT</button>
+      <button type="button" class="depth-btn" data-depth="L4">L4 Đại học</button>
+      <button type="button" class="depth-btn" data-depth="L5">L5 Nghiên cứu</button>
+    </div>
+    <div class="action-group">
+      <button type="button" class="btn-sm" id="expandAllBtn">▾ Mở tất cả</button>
+      <button type="button" class="btn-sm" id="collapseAllBtn">▸ Thu gọn tất cả</button>
+    </div>
+  </div>
+
+  <!-- Quick Chapter Jump Strip -->
+  <div class="quick-jump-strip" id="quickJumpStrip" aria-label="Nhảy nhanh tới chương"></div>
+
+  <!-- VIEW 1: BENTO TREE -->
+  <section id="view-home" class="view-section active">
+    <div class="bento-grid" id="bentoGrid"></div>
+  </section>
+
+  <!-- VIEW 2: DEDICATED LESSON PAGE -->
+  <section id="view-lesson" class="view-section">
+    <div class="lesson-page-shell">
+      <div class="lesson-top-nav">
+        <button type="button" class="back-tree-btn" id="backToTree">← Quay lại Cây Tri Thức</button>
+        <div class="step-nav-group">
+          <button type="button" class="btn-step" id="prevTopicBtn">← Bài trước</button>
+          <button type="button" class="btn-step" id="nextTopicBtn">Bài tiếp →</button>
+        </div>
+      </div>
+      <main class="lesson-main" id="lessonMain"></main>
+    </div>
+  </section>
+
+  <!-- VIEW 3: CONCEPT MAP -->
+  <section id="view-map" class="view-section">
+    <div class="lesson-main">
+      <h2 style="margin-bottom:8px;">Bản Đồ Liên Kết 14 Phân Ngành Vật Lý & Liên Môn CarboEvera</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Bấm vào bất kỳ nút chương nào trên sơ đồ để mở trực tiếp chương đó trong Cây Tri Thức.</p>
+      <div id="svgMapContainer" style="width:100%;overflow-x:auto;text-align:center;"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: SEO & CONTENT RULEBOOK -->
+  <section id="view-seo" class="view-section">
+    <div class="seo-grid">
+      <div class="lesson-main">
+        <h2 style="margin-bottom:12px;">Quy Tắc Chuẩn SEO & Cấu Trúc Thêm Bài Mới</h2>
+        <div class="block-card">
+          <div class="block-title">1. Kiến trúc URL & Slug chuẩn</div>
+          <p style="font-size:13.5px;">Định dạng chuẩn: <code>/learn/physics/{chapter-slug}/{topic-code}-{topic-slug}</code><br>
+          Ví dụ: <code>/learn/physics/co-hoc/02-06-ba-dinh-luat-newton</code></p>
+        </div>
+        <div class="block-card">
+          <div class="block-title">2. Cấu trúc nội dung 4 lớp bắt buộc</div>
+          <ul style="padding-left:18px;font-size:13.5px;">
+            <li><strong>H1 duy nhất:</strong> Mã chủ đề + Tên chuẩn tiếng Việt + Thuật ngữ tiếng Anh gốc.</li>
+            <li><strong>Nguyên nhân ra đời (Problem-First):</strong> Bắt đầu bằng hiện tượng quan sát được và câu hỏi thực tiễn trước khi nêu công thức.</li>
+            <li><strong>Kiến thức chi tiết & Mô hình hóa:</strong> Có đủ 6 mức độ sâu (L0–L5), nêu rõ giả định và giới hạn áp dụng của mô hình vật lý.</li>
+            <li><strong>Quiz thực hành + Liên kết liên môn:</strong> Tối thiểu 3 câu hỏi trắc nghiệm phản hồi tức thì + liên kết tới Toán học, Hóa học, Thiên văn học.</li>
+          </ul>
+        </div>
+        <div class="block-card">
+          <div class="block-title">3. Phân vai Vật Lý vs. Thiên Văn Học (10 Quỹ Đạo)</div>
+          <p style="font-size:13.5px;">10 mô phỏng quỹ đạo Hệ Mặt Trời đặt nhà chính tại <strong>Thiên văn học (Cosmic Explorer)</strong> để quan sát hệ thống & bối cảnh không gian–thời gian, đồng thời liên kết hai chiều sang <strong>Vật lý (02.08 Trọng lực & 11.02 Cơ học quỹ đạo)</strong> để phân tích lực hướng tâm, định luật Kepler và biến thiên năng lượng.</p>
+        </div>
+      </div>
+
+      <div class="lesson-main">
+        <h2 style="margin-bottom:12px;">Trình Tạo Metadata & Schema JSON-LD Tự Động</h2>
+        <label style="font-size:12.5px;font-weight:700;">Chọn Chương Vật Lý</label>
+        <select id="seoChapterSelect" class="form-ctrl"></select>
+        <label style="font-size:12.5px;font-weight:700;">Tên chủ đề mới (Tiếng Việt)</label>
+        <input type="text" id="seoTopicVi" class="form-ctrl" value="Hiệu ứng đường hầm lượng tử">
+        <label style="font-size:12.5px;font-weight:700;">Tên chuẩn Tiếng Anh (Canonical)</label>
+        <input type="text" id="seoTopicEn" class="form-ctrl" value="Quantum Tunneling">
+        <label style="font-size:12.5px;font-weight:700;">Câu hỏi hiện tượng mở đầu (Meta Description)</label>
+        <textarea id="seoDesc" rows="2">Vì sao hạt hạ nguyên tử có thể vượt qua hàng rào thế năng mà theo cơ học cổ điển là bất khả thi, giúp Mặt Trời duy trì phản ứng nhiệt hạch?</textarea>
+        <pre class="code-out" id="seoOutput"></pre>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const PHYSICS_DATA = [
+  {
+    code: "00", slug: "lich-su-va-ban-chat-cua-vat-ly",
+    title: "00. LỊCH SỬ VÀ BẢN CHẤT CỦA VẬT LÝ",
+    topics: [
+      "Con người bắt đầu quan sát tự nhiên",
+      "Từ triết học tự nhiên đến khoa học thực nghiệm",
+      "Lịch sử cơ học và thiên văn học",
+      "Sự hình thành nhiệt học",
+      "Sự thống nhất điện và từ",
+      "Sự ra đời của vật lý hiện đại",
+      "Cách mạng lượng tử và tương đối",
+      "Vật lý hạt và vũ trụ học hiện đại",
+      "Vai trò của công cụ đo và thí nghiệm",
+      "Sự thay đổi và giới hạn của các mô hình vật lý"
+    ]
+  },
+  {
+    code: "01", slug: "nen-tang-va-phuong-phap-vat-ly",
+    title: "01. NỀN TẢNG VÀ PHƯƠNG PHÁP VẬT LÝ",
+    topics: [
+      "Quan sát hiện tượng",
+      "Đại lượng vật lý",
+      "Đơn vị và hệ SI",
+      "Đo lường và sai số",
+      "Độ chính xác và độ không đảm bảo",
+      "Giả thuyết và dự đoán",
+      "Biến độc lập và biến phụ thuộc",
+      "Thiết kế thí nghiệm",
+      "Mô hình hóa vật lý",
+      "Phân tích thứ nguyên",
+      "Đồ thị và xử lý dữ liệu",
+      "Kiểm chứng và phản biện khoa học"
+    ]
+  },
+  {
+    code: "02", slug: "co-hoc",
+    title: "02. CƠ HỌC",
+    topics: [
+      "Vị trí, quãng đường và độ dịch chuyển",
+      "Tốc độ và vận tốc",
+      "Gia tốc",
+      "Chuyển động thẳng",
+      "Chuyển động cong và chuyển động tròn",
+      "Ba định luật Newton",
+      "Các loại lực",
+      "Trọng lực và hấp dẫn",
+      "Ma sát và lực cản",
+      "Động lượng và xung lượng",
+      "Va chạm",
+      "Mô-men lực và cân bằng",
+      "Chuyển động quay",
+      "Cơ học vật rắn",
+      "Cơ học vật thể biến dạng"
+    ]
+  },
+  {
+    code: "03", slug: "chat-luu-va-vat-ly-moi-truong",
+    title: "03. CHẤT LƯU VÀ VẬT LÝ MÔI TRƯỜNG",
+    topics: [
+      "Khối lượng riêng và áp suất",
+      "Áp suất chất lỏng",
+      "Lực đẩy Archimedes",
+      "Sức căng bề mặt",
+      "Hiện tượng mao dẫn",
+      "Dòng chảy và phương trình liên tục",
+      "Nguyên lý Bernoulli",
+      "Độ nhớt",
+      "Dòng chảy tầng và dòng chảy rối",
+      "Khí quyển và áp suất khí quyển",
+      "Vật lý đại dương và khí quyển"
+    ]
+  },
+  {
+    code: "04", slug: "cong-nang-luong-va-nhiet-dong-luc-hoc",
+    title: "04. CÔNG, NĂNG LƯỢNG VÀ NHIỆT ĐỘNG LỰC HỌC",
+    topics: [
+      "Công cơ học",
+      "Động năng",
+      "Thế năng",
+      "Công suất",
+      "Bảo toàn năng lượng",
+      "Các dạng chuyển hóa năng lượng",
+      "Nhiệt độ và cân bằng nhiệt",
+      "Nhiệt dung và nhiệt dung riêng",
+      "Truyền nhiệt: dẫn, đối lưu, bức xạ",
+      "Chuyển thể của vật chất",
+      "Các định luật nhiệt động lực học",
+      "Entropy",
+      "Động cơ nhiệt và máy lạnh",
+      "Cơ học thống kê"
+    ]
+  },
+  {
+    code: "05", slug: "dao-dong-va-song",
+    title: "05. DAO ĐỘNG VÀ SÓNG",
+    topics: [
+      "Dao động tuần hoàn",
+      "Dao động điều hòa",
+      "Con lắc",
+      "Hệ lò xo",
+      "Cộng hưởng",
+      "Sóng cơ học",
+      "Giao thoa và nhiễu xạ",
+      "Sóng dừng",
+      "Hiệu ứng Doppler",
+      "Âm học",
+      "Siêu âm và hạ âm",
+      "Sóng địa chấn"
+    ]
+  },
+  {
+    code: "06", slug: "dien-hoc-va-dien-tu-hoc",
+    title: "06. ĐIỆN HỌC VÀ ĐIỆN TỪ HỌC",
+    topics: [
+      "Điện tích và tương tác điện",
+      "Điện trường",
+      "Điện thế và hiệu điện thế",
+      "Dòng điện và mạch điện",
+      "Điện trở và định luật Ohm",
+      "Tụ điện",
+      "Từ trường",
+      "Lực từ",
+      "Cảm ứng điện từ",
+      "Máy phát điện và động cơ điện",
+      "Mạch xoay chiều",
+      "Phương trình Maxwell",
+      "Sóng điện từ"
+    ]
+  },
+  {
+    code: "07", slug: "quang-hoc-va-buc-xa",
+    title: "07. QUANG HỌC VÀ BỨC XẠ",
+    topics: [
+      "Ánh sáng và sự truyền ánh sáng",
+      "Phản xạ và khúc xạ",
+      "Gương và thấu kính",
+      "Tạo ảnh và hệ quang học",
+      "Giao thoa ánh sáng",
+      "Nhiễu xạ và phân cực",
+      "Quang phổ",
+      "Bức xạ vật đen",
+      "Hiệu ứng quang điện",
+      "Laser",
+      "Sợi quang và truyền thông quang học",
+      "Quang học lượng tử"
+    ]
+  },
+  {
+    code: "08", slug: "vat-ly-vat-chat-va-vat-lieu",
+    title: "08. VẬT LÝ VẬT CHẤT VÀ VẬT LIỆU",
+    topics: [
+      "Cấu trúc nguyên tử",
+      "Liên kết và cấu trúc tinh thể",
+      "Chất rắn, chất lỏng và chất khí",
+      "Chất bán dẫn",
+      "Vật liệu dẫn điện và cách điện",
+      "Siêu dẫn",
+      "Vật liệu từ",
+      "Vật liệu nano",
+      "Vật liệu quang học",
+      "Vật liệu lượng tử",
+      "Tính chất vật liệu mới"
+    ]
+  },
+  {
+    code: "09", slug: "vat-ly-nguyen-tu-hat-nhan-va-hat-co-ban",
+    title: "09. VẬT LÝ NGUYÊN TỬ, HẠT NHÂN VÀ HẠT CƠ BẢN",
+    topics: [
+      "Mô hình nguyên tử",
+      "Electron và các mức năng lượng",
+      "Hạt nhân nguyên tử",
+      "Đồng vị",
+      "Phóng xạ",
+      "Phân rã alpha, beta và gamma",
+      "Phản ứng hạt nhân",
+      "Phân hạch và nhiệt hạch",
+      "Proton, neutron và quark",
+      "Lepton và neutrino",
+      "Boson và các hạt tải lực",
+      "Mô hình Chuẩn",
+      "Máy gia tốc và detector hạt"
+    ]
+  },
+  {
+    code: "10", slug: "vat-ly-hien-dai-va-luong-tu",
+    title: "10. VẬT LÝ HIỆN ĐẠI VÀ LƯỢNG TỬ",
+    topics: [
+      "Cơ sở của vật lý lượng tử",
+      "Lưỡng tính sóng – hạt",
+      "Hàm sóng",
+      "Nguyên lý bất định",
+      "Chồng chập lượng tử",
+      "Vướng víu lượng tử",
+      "Phép đo lượng tử",
+      "Spin",
+      "Trường lượng tử",
+      "Thuyết tương đối hẹp",
+      "Thuyết tương đối rộng",
+      "Không-thời gian và độ cong",
+      "Hố đen và chân trời sự kiện",
+      "Hấp dẫn lượng tử"
+    ]
+  },
+  {
+    code: "11", slug: "vat-ly-thien-van-va-vu-tru-hoc",
+    title: "11. VẬT LÝ THIÊN VĂN VÀ VŨ TRỤ HỌC",
+    topics: [
+      "Trọng lực và chuyển động thiên thể",
+      "Cơ học quỹ đạo",
+      "Bức xạ và phổ sao",
+      "Cấu trúc và tiến hóa sao",
+      "Sao neutron và hố đen",
+      "Thiên hà và vật chất liên sao",
+      "Tia vũ trụ",
+      "Thấu kính hấp dẫn",
+      "Sóng hấp dẫn",
+      "Vật chất tối",
+      "Năng lượng tối",
+      "Vũ trụ giãn nở",
+      "Vũ trụ sơ khai",
+      "Nguồn gốc và tương lai vũ trụ"
+    ]
+  },
+  {
+    code: "12", slug: "vat-ly-ung-dung-va-cong-nghe",
+    title: "12. VẬT LÝ ỨNG DỤNG VÀ CÔNG NGHỆ",
+    topics: [
+      "Cơ khí và robot",
+      "Hàng không và vũ trụ",
+      "Năng lượng tái tạo",
+      "Điện tử và vi mạch",
+      "Máy tính lượng tử",
+      "Công nghệ laser",
+      "Y học hạt nhân và chẩn đoán hình ảnh",
+      "Công nghệ vật liệu",
+      "Địa vật lý và thăm dò Trái Đất",
+      "Khí tượng và khí hậu",
+      "Công nghệ nhiệt và lạnh",
+      "Công nghệ năng lượng tương lai"
+    ]
+  },
+  {
+    code: "13", slug: "bien-gioi-vat-ly-nhung-dieu-chua-biet",
+    title: "13. BIÊN GIỚI VẬT LÝ — NHỮNG ĐIỀU CHƯA BIẾT",
+    topics: [
+      "Các câu hỏi mở của thế kỷ XXI",
+      "Những vấn đề nghiên cứu kéo dài hàng thập kỷ",
+      "Những bí ẩn tồn tại hàng thế kỷ",
+      "Bản chất vật chất tối",
+      "Bản chất năng lượng tối",
+      "Hấp dẫn lượng tử",
+      "Bất đối xứng vật chất – phản vật chất",
+      "Nền tảng và phép đo lượng tử",
+      "Nguồn gốc khối lượng neutrino",
+      "Vật lý hố đen và thông tin",
+      "Nguồn gốc entropy và chiều thời gian",
+      "Vật lý plasma và nhiệt hạch",
+      "Bản chất siêu dẫn nhiệt độ cao",
+      "Những giới hạn của Mô hình Chuẩn",
+      "Các khám phá có thể làm thay đổi vật lý"
+    ]
+  }
+];
+
+const CURATED_DETAILS = {
+  "02.06": {
+    en: "Newton's Three Laws of Motion",
+    origin: "Từ thời Aristotle, con người tin rằng vật chỉ chuyển động khi có lực liên tục đẩy nó. Galileo và Isaac Newton đã đặt câu hỏi: nếu loại bỏ hoàn toàn ma sát, một vật đang chuyển động sẽ ra sao? Ba định luật Newton ra đời năm 1687 để thống nhất chuyển động trên Trái Đất và quỹ đạo thiên thể.",
+    formula: "F_net = m · a   |   F_AB = -F_BA",
+    levels: {
+      L0: "Vật đứng yên sẽ tiếp tục đứng yên nếu không có ai đẩy; đẩy mạnh thì xe chạy nhanh hơn.",
+      L1: "Quả bóng lăn dừng lại vì mặt sân ma sát với nó. Nếu sân trơn như băng, bóng lăn mãi.",
+      L2: "Định luật I nêu tính quán tính; Định luật II liên hệ lực tổng hợp F = m·a; Định luật III chỉ ra lực luôn xuất hiện theo cặp trực đối.",
+      L3: "Trong hệ quy chiếu quán tính, gia tốc của vật tỷ lệ thuận với hợp lực tác dụng và tỷ lệ nghịch với khối lượng quán tính: a = ΣF / m.",
+      L4: "Phát biểu dạng động lượng tổng quát F = dp/dt cho phép xử lý cả hệ có khối lượng biến thiên (như tên lửa) và bảo toàn động lượng.",
+      L5: "Định luật Newton là giới hạn vận tốc thấp (v ≪ c) và trường hấp dẫn yếu của Cơ học Lagrange/Hamilton và Thuyết tương đối rộng."
+    },
+    lab: {
+      type: "newton",
+      label1: "Hợp lực F (N)", min1: 10, max1: 200, val1: 60,
+      label2: "Khối lượng m (kg)", min2: 2, max2: 50, val2: 12
+    },
+    quiz: [
+      {
+        q: "Một tàu vũ trụ ở ngoài không gian sâu tắt hoàn toàn động cơ khi đang bay với vận tốc 12 km/s. Điều gì xảy ra tiếp theo?",
+        opts: ["Tàu chậm dần rồi dừng lại", "Tàu tiếp tục chuyển động thẳng đều với vận tốc 12 km/s", "Tàu rơi tự do theo đường xoắn ốc", "Tàu đổi hướng ngẫu nhiên"],
+        ans: 1,
+        exp: "Theo Định luật I Newton (Quán tính), khi hợp lực bằng 0, vật giữ nguyên trạng thái chuyển động thẳng đều."
+      },
+      {
+        q: "Tác dụng một hợp lực 60 N lên một vật có khối lượng 12 kg. Gia tốc của vật là bao nhiêu?",
+        opts: ["720 m/s²", "5 m/s²", "0,2 m/s²", "48 m/s²"],
+        ans: 1,
+        exp: "Áp dụng Định luật II Newton: a = F / m = 60 / 12 = 5 m/s²."
+      },
+      {
+        q: "Khi bạn đẩy tường với lực 100 N, bức tường đẩy ngược lại bạn một lực bao nhiêu?",
+        opts: ["0 N vì tường không di chuyển", "50 N", "100 N theo chiều ngược lại", "Lớn hơn 100 N"],
+        ans: 2,
+        exp: "Theo Định luật III Newton, lực và phản lực luôn cùng độ lớn, ngược chiều và đặt vào hai vật khác nhau."
+      }
+    ]
+  },
+  "02.08": {
+    en: "Gravity and Universal Gravitation",
+    origin: "Vì sao quả táo rơi thẳng xuống đất trong khi Mặt Trăng không rơi vào Trái Đất? Newton nhận ra cả hai đều chịu cùng một lực hấp dẫn vạn vật, chỉ khác nhau ở vận tốc tiếp tuyến của Mặt Trăng.",
+    formula: "F = G · (m₁ · m₂) / r²   (G = 6.674 × 10⁻¹¹ N·m²/kg²)",
+    levels: {
+      L0: "Trái Đất như một nam châm khổng lồ kéo mọi thứ về phía mặt đất nên ta không bị bay lơ lửng.",
+      L1: "Trọng lực kéo vật rơi xuống đất và giữ Mặt Trăng quay quanh Trái Đất.",
+      L2: "Mọi vật có khối lượng đều hút nhau. Khoảng cách tăng gấp đôi thì lực hấp dẫn giảm đi 4 lần.",
+      L3: "Lực hấp dẫn tỷ lệ thuận với tích hai khối lượng và tỷ lệ nghịch với bình phương khoảng cách tâm r².",
+      L4: "Trường hấp dẫn bảo toàn có thế năng U(r) = -GMm/r, dẫn tới ba định luật Kepler về quỹ đạo conic.",
+      L5: "Trong Thuyết tương đối rộng của Einstein, hấp dẫn không phải lực truyền tức thời mà là độ cong của không-thời gian."
+    },
+    lab: {
+      type: "gravity",
+      label1: "Khoảng cách tương đối r (R_TráiĐất)", min1: 1, max1: 10, val1: 2,
+      label2: "Khối lượng vệ tinh m (tấn)", min2: 1, max2: 20, val2: 5
+    },
+    quiz: [
+      {
+        q: "Nếu khoảng cách giữa hai thiên thể tăng lên gấp 3 lần, lực hấp dẫn giữa chúng thay đổi thế nào?",
+        opts: ["Giảm đi 3 lần", "Giảm đi 9 lần", "Tăng lên 3 lần", "Không đổi"],
+        ans: 1,
+        exp: "Vì F tỷ lệ nghịch với r², khi r tăng 3 lần thì F giảm 3² = 9 lần."
+      },
+      {
+        q: "Trạm vũ trụ ISS bay ở độ cao ~408 km vẫn chịu ~89% trọng lực Trái Đất. Vì sao phi hành gia lại lơ lửng?",
+        opts: ["Vì ngoài vũ trụ không có không khí", "Vì trạm ISS và phi hành gia đang cùng rơi tự do liên tục quanh Trái Đất", "Vì từ trường Trái Đất đẩy lên", "Vì khối lượng phi hành gia bằng 0"],
+        ans: 1,
+        exp: "Trạng thái vi trọng lực trên quỹ đạo chính là trạng thái rơi tự do liên tục với vận tốc tiếp tuyến ~7,66 km/s."
+      }
+    ]
+  },
+  "06.05": {
+    en: "Electrical Resistance and Ohm's Law",
+    origin: "Đầu thế kỷ XIX, khi pin điện Volta ra đời, các nhà vật lý cần biết làm thế nào để kiểm soát cường độ dòng điện chạy qua dây dẫn mà không làm nóng chảy mạch. Georg Ohm đã đo mối quan hệ giữa hiệu điện thế và dòng điện năm 1827.",
+    formula: "I = U / R   |   R = ρ · (L / S)",
+    levels: {
+      L0: "Dây điện giống như ống nước: ống càng hẹp thì nước chảy qua càng khó.",
+      L1: "Pin mạnh hơn thì đèn sáng hơn; dây cản trở dòng điện gọi là điện trở.",
+      L2: "Cường độ dòng điện I chạy qua dây dẫn tỷ lệ thuận với hiệu điện thế U và tỷ lệ nghịch với điện trở R.",
+      L3: "Định luật Ohm cho đoạn mạch thuần trở I = U/R; điện trở phụ thuộc điện trở suất ρ, chiều dài L và tiết diện S.",
+      L4: "Dạng vi mô J = σE mô tả mật độ dòng điện tỷ lệ với cường độ điện trường trong vật liệu dẫn tuyến tính.",
+      L5: "Định luật Ohm bị vi phạm trong vật liệu phi tuyến (diode, transistor), chất siêu dẫn (R = 0) và vận chuyển đạn đạo cấp độ nano."
+    },
+    lab: {
+      type: "ohm",
+      label1: "Hiệu điện thế U (V)", min1: 1, max1: 24, val1: 12,
+      label2: "Điện trở R (Ω)", min2: 2, max2: 100, val2: 24
+    },
+    quiz: [
+      {
+        q: "Đặt hiệu điện thế 12 V vào hai đầu một điện trở 24 Ω. Cường độ dòng điện qua điện trở là bao nhiêu?",
+        opts: ["2 A", "0,5 A", "288 A", "12 A"],
+        ans: 1,
+        exp: "Theo định luật Ohm: I = U / R = 12 / 24 = 0,5 A."
+      },
+      {
+        q: "Nếu kéo dãn một dây đồng đồng chất cho chiều dài tăng gấp đôi (thể tích không đổi), điện trở của nó thay đổi ra sao?",
+        opts: ["Tăng 2 lần", "Tăng 4 lần", "Giảm 2 lần", "Không đổi"],
+        ans: 1,
+        exp: "Chiều dài L tăng 2 lần thì tiết diện S giảm 2 lần; do R = ρL/S nên R tăng 4 lần."
+      }
+    ]
+  }
+};
+
+let state = {
+  view: "home",
+  depth: "L2",
+  search: "",
+  activeTopicCode: "02.06",
+  expandedChapters: new Set(["00", "02"]),
+  completedTopics: new Set(JSON.parse(localStorage.getItem("ce_phys_done") || "[]"))
+};
+
+function saveCompleted() {
+  const total = getAllTopics().length;
+  const done = state.completedTopics.size;
+  localStorage.setItem("ce_phys_done", JSON.stringify([...state.completedTopics]));
+  document.getElementById("globalProgress").textContent = `${done} / ${total} bài`;
+  const fill = document.getElementById("heroProgressFill");
+  if (fill) fill.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+}
+
+function renderQuickJumpStrip() {
+  const strip = document.getElementById("quickJumpStrip");
+  if (!strip) return;
+  strip.innerHTML = `<span class="quick-jump-label">Nhảy nhanh:</span>` + PHYSICS_DATA.map(ch => {
+    const shortName = ch.title.replace(/^\d+\.\s*/, "").split(" ").slice(0, 2).join(" ");
+    return `<button type="button" class="jump-chip" data-jump="${ch.code}">${ch.code} · ${shortName}</button>`;
+  }).join("");
+
+  strip.querySelectorAll(".jump-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const code = btn.dataset.jump;
+      state.expandedChapters.add(code);
+      switchView("home");
+      setTimeout(() => {
+        const card = document.querySelector(`.chapter-card[data-chap="${code}"]`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.add("highlight-jump");
+          setTimeout(() => card.classList.remove("highlight-jump"), 1400);
+        }
+      }, 60);
+    });
+  });
+}
+
+function getAllTopics() {
+  const list = [];
+  PHYSICS_DATA.forEach(ch => {
+    ch.topics.forEach((t, idx) => {
+      const code = `${ch.code}.${String(idx + 1).padStart(2, "0")}`;
+      list.push({ code, title: t, chapter: ch });
+    });
+  });
+  return list;
+}
+
+function getTopicContent(code, title, chapter) {
+  if (CURATED_DETAILS[code]) return CURATED_DETAILS[code];
+  return {
+    en: `Physics Topic ${code}`,
+    origin: `Chủ đề "${title}" thuộc chương ${chapter.title} nảy sinh từ nhu cầu quan sát, đo lường định lượng và tìm kiếm quy luật nhất quán của tự nhiên trong phân ngành ${chapter.title.replace(/^\d+\.\s*/, "")}.`,
+    formula: `Mô hình hóa định lượng · Phân tích thứ nguyên [SI] · Kiểm chứng thực nghiệm`,
+    levels: {
+      L0: `Quan sát trực quan hiện tượng liên quan đến "${title}" trong đời sống hằng ngày.`,
+      L1: `Nhận biết các yếu tố chính tạo nên "${title}" qua thí nghiệm đơn giản và an toàn.`,
+      L2: `Nắm vững khái niệm cốt lõi, đại lượng đặc trưng và mối quan hệ nhân quả của "${title}".`,
+      L3: `Vận dụng công thức vật lý, đồ thị thực nghiệm và bảo toàn đại lượng để giải bài toán "${title}".`,
+      L4: `Phân tích cơ sở toán học, phương trình vi phân và điều kiện biên chi phối "${title}".`,
+      L5: `Đánh giá giới hạn hiệu lực của mô hình, sai số đo lường và hướng nghiên cứu mở rộng quanh "${title}".`
+    },
+    lab: {
+      type: "generic",
+      label1: "Tham số đầu vào X (đơn vị SI)", min1: 1, max1: 50, val1: 10,
+      label2: "Hệ số tỷ lệ k", min2: 1, max2: 10, val2: 2
+    },
+    quiz: [
+      {
+        q: `Bước đầu tiên đúng chuẩn phương pháp khoa học khi nghiên cứu "${title}" là gì?`,
+        opts: [
+          "Đưa ra kết luận trước rồi tìm số liệu chứng minh",
+          "Quan sát hiện tượng, xác định biến độc lập/phụ thuộc và thiết kế phép đo có kiểm chứng",
+          "Bỏ qua sai số đo lường để công thức đẹp hơn",
+          "Chỉ dùng suy luận thuần túy mà không cần thí nghiệm"
+        ],
+        ans: 1,
+        exp: "Mọi quy luật vật lý đều bắt đầu từ quan sát thực nghiệm, đo lường định lượng và kiểm chứng độc lập."
+      },
+      {
+        q: `Trong kiến trúc CarboEvera, chủ đề "${title}" liên kết trực tiếp với công cụ xuyên suốt nào?`,
+        opts: [
+          "Toán học (mô hình hóa, đo lường) và Ngôn ngữ học (thuật ngữ chuẩn, lập luận bằng chứng)",
+          "Chỉ tồn tại độc lập trong môn Vật lý",
+          "Chỉ dùng cho bậc Đại học",
+          "Không cần kiểm tra độ bất định"
+        ],
+        ans: 0,
+        exp: "Toán học và Ngôn ngữ học là hai công cụ xuyên suốt mọi bài học trong CarboEvera."
+      }
+    ]
+  };
+}
+
+function renderBento() {
+  const grid = document.getElementById("bentoGrid");
+  const q = state.search.trim().toLowerCase();
+  const statusPill = document.getElementById("filterStatusPill");
+  let matchedCount = 0;
+  grid.innerHTML = "";
+
+  PHYSICS_DATA.forEach(ch => {
+    const matchedTopics = ch.topics.map((t, i) => ({
+      code: `${ch.code}.${String(i + 1).padStart(2, "0")}`,
+      title: t
+    })).filter(item => !q || ch.title.toLowerCase().includes(q) || item.title.toLowerCase().includes(q) || item.code.includes(q));
+
+    if (q && matchedTopics.length === 0) return;
+    matchedCount += matchedTopics.length;
+
+    const doneCount = ch.topics.filter((_, i) => state.completedTopics.has(`${ch.code}.${String(i + 1).padStart(2, "0")}`)).length;
+    const pct = Math.round((doneCount / ch.topics.length) * 100);
+    const isOpen = q ? true : state.expandedChapters.has(ch.code);
+
+    const card = document.createElement("div");
+    card.className = "chapter-card";
+    card.dataset.chap = ch.code;
+    card.innerHTML = `
+      <div class="chapter-head">
+        <div>
+          <span class="chap-code">CHƯƠNG ${ch.code}</span>
+          <div class="chap-title">${ch.title.replace(/^\d+\.\s*/, "")}</div>
+          <div class="chap-meta">${ch.topics.length} chủ đề · Quiz xong ${doneCount}/${ch.topics.length} (${pct}%)</div>
+        </div>
+        <div class="toggle-icon">${isOpen ? "▾" : "▸"}</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="topic-list ${isOpen ? "" : "collapsed"}">
+        ${matchedTopics.map(t => {
+          const isDone = state.completedTopics.has(t.code);
+          return `
+            <button type="button" class="topic-item ${isDone ? "done" : ""}" data-code="${t.code}">
+              <span><span class="topic-code mono">${t.code}</span> &nbsp;${t.title}</span>
+              <span class="topic-status">${isDone ? "✓ Đã xong" : "Mở bài →"}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    card.querySelector(".chapter-head").addEventListener("click", () => {
+      if (state.expandedChapters.has(ch.code)) state.expandedChapters.delete(ch.code);
+      else state.expandedChapters.add(ch.code);
+      renderBento();
+    });
+
+    card.querySelectorAll(".topic-item").forEach(el => {
+      el.addEventListener("click", () => {
+        state.activeTopicCode = el.dataset.code;
+        switchView("lesson");
+      });
+    });
+
+    grid.appendChild(card);
+  });
+
+  if (statusPill) {
+    statusPill.innerHTML = q
+      ? `Tìm thấy: <strong>${matchedCount} chủ đề</strong> cho "${q}"`
+      : `Đang hiển thị: <strong>Toàn bộ 174 chủ đề</strong>`;
+  }
+}
+
+function stepTopic(delta) {
+  const all = getAllTopics();
+  const idx = all.findIndex(x => x.code === state.activeTopicCode);
+  const safeIdx = idx === -1 ? 0 : idx;
+  const next = all[(safeIdx + delta + all.length) % all.length];
+  state.activeTopicCode = next.code;
+  renderLesson();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderLesson() {
+  const all = getAllTopics();
+  const current = all.find(x => x.code === state.activeTopicCode) || all[0];
+  state.activeTopicCode = current.code;
+  window.location.hash = `lesson/${current.code}`;
+  const data = getTopicContent(current.code, current.title, current.chapter);
+  const isOrbitLinked = current.code === "02.08" || current.code === "11.02" || current.chapter.code === "11";
+
+  const depthIntro = {
+    L0: "Góc nhìn trực quan L0 (Mầm non): Quan sát gần gũi qua hình ảnh và trải nghiệm đời sống.",
+    L1: "Góc nhìn nền tảng L1 (Tiểu học): Nhận diện hiện tượng và thao tác thực hành cơ bản.",
+    L2: "Góc nhìn chuẩn L2 (THCS): Định nghĩa rõ ràng, quan hệ định lượng và ví dụ thực tế.",
+    L3: "Góc nhìn nâng cao L3 (THPT): Công thức tổng quát, biến đổi đại số/đồ thị và giải bài toán.",
+    L4: "Góc nhìn học thuật L4 (Đại học): Cơ sở toán học chặt chẽ, điều kiện biên và bảo toàn.",
+    L5: "Góc nhìn biên giới L5 (Nghiên cứu): Giới hạn hiệu lực mô hình, sai số và hướng mở rộng."
+  };
+
+  const main = document.getElementById("lessonMain");
+  main.innerHTML = `
+    <div class="breadcrumb">
+      <span>Vật lý</span>
+      <span>/</span>
+      <span>${current.chapter.title}</span>
+      <span>/</span>
+      <strong class="mono">${current.code}</strong>
+    </div>
+    <div class="lesson-header">
+      <div class="lesson-meta-row">
+        <span class="chap-code mono">BÀI HỌC ${current.code} · ĐỘ SÂU ${state.depth}</span>
+        <span class="topic-status">${state.completedTopics.has(current.code) ? "✓ Đã hoàn thành Quiz" : "Chưa làm Quiz"}</span>
+      </div>
+      <h1 class="lesson-title">${current.title} <span class="lesson-en">(${data.en})</span></h1>
+      <div class="cross-links">
+        <span class="lens-chip">📐 Toán học: Mô hình &amp; Đo lường</span>
+        <span class="lens-chip">🗣️ Ngôn ngữ: Thuật ngữ chuẩn SI</span>
+        <button type="button" class="lens-chip astro-chip" id="openOrbitNoteBtn">
+          🌌 Thiên văn (10 Quỹ đạo): ${isOrbitLinked ? "Có liên kết trực tiếp →" : "Xem quy tắc liên kết →"}
+        </button>
+      </div>
+      <div class="section-jump-bar">
+        <a href="#sec-origin" class="sec-pill-link">01 · Nguyên nhân ra đời</a>
+        <a href="#sec-knowledge" class="sec-pill-link">02 · Kiến thức chi tiết &amp; Lab</a>
+        <a href="#sec-quiz" class="sec-pill-link">03 · Quiz thực hành</a>
+      </div>
+    </div>
+
+    <div class="block-card origin-card" id="sec-origin">
+      <div class="block-title">01 · Nguyên nhân ra đời &amp; Câu hỏi thực tiễn</div>
+      <p style="font-size:14.5px;">${data.origin}</p>
+    </div>
+
+    <div class="block-card knowledge-card" id="sec-knowledge">
+      <div class="block-title">02 · Kiến thức chi tiết &amp; Thí nghiệm tương tác</div>
+      <div class="depth-callout">${depthIntro[state.depth] || depthIntro.L2}</div>
+      <p style="font-size:14.5px;">${data.levels[state.depth]}</p>
+      <div class="formula-box mono">${data.formula}</div>
+      <div class="lab-box">
+        <strong>🔬 Thí nghiệm tương tác nhanh:</strong>
+        <div class="lab-controls">
+          <label>${data.lab.label1}: <strong class="mono" id="v1">${data.lab.val1}</strong>
+            <input type="range" id="r1" min="${data.lab.min1}" max="${data.lab.max1}" value="${data.lab.val1}">
+          </label>
+          <label>${data.lab.label2}: <strong class="mono" id="v2">${data.lab.val2}</strong>
+            <input type="range" id="r2" min="${data.lab.min2}" max="${data.lab.max2}" value="${data.lab.val2}">
+          </label>
+        </div>
+        <div class="lab-result-line mono" id="labOutput"></div>
+      </div>
+    </div>
+
+    <div class="quiz-box" id="sec-quiz">
+      <div class="quiz-header-bar">
+        <h2 style="font-size:17px;font-weight:800;color:var(--accent-2);">03 · Bài tập thực hành dạng Quiz (Chuẩn W3Schools)</h2>
+        <span class="mono" style="font-size:12px;color:var(--muted);">${data.quiz.length} câu hỏi · Lưu tiến độ tự động</span>
+      </div>
+      <div id="quizContainer">
+        ${data.quiz.map((item, qi) => `
+          <div class="quiz-q" data-qi="${qi}">
+            <div style="font-weight:700;margin-bottom:8px;font-size:14.5px;">Câu ${qi + 1}: ${item.q}</div>
+            ${item.opts.map((opt, oi) => `
+              <label class="quiz-opt" data-oi="${oi}">
+                <input type="radio" name="q_${qi}" value="${oi}">
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+            <div class="quiz-exp" id="exp_${qi}">${item.exp}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px;">
+        <button type="button" class="btn-primary" id="submitQuizBtn">✓ Kiểm tra đáp án</button>
+        <span id="quizResultText" style="font-weight:700;font-size:13.5px;"></span>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("openOrbitNoteBtn").addEventListener("click", () => switchView("seo"));
+
+  // Lab calculation
+  const r1 = document.getElementById("r1"), r2 = document.getElementById("r2");
+  const updateLab = () => {
+    const a = Number(r1.value), b = Number(r2.value);
+    document.getElementById("v1").textContent = a;
+    document.getElementById("v2").textContent = b;
+    let out = "";
+    if (data.lab.type === "newton") out = `Kết quả đo: Gia tốc a = F / m = ${(a / b).toFixed(2)} m/s²`;
+    else if (data.lab.type === "gravity") out = `Kết quả đo: Cường độ trường hấp dẫn còn ${(100 / (a * a)).toFixed(1)}% so với bề mặt (Tỷ lệ 1/r²)`;
+    else if (data.lab.type === "ohm") out = `Kết quả đo: Dòng điện I = ${(a / b).toFixed(3)} A · Công suất tỏa nhiệt P = ${((a * a) / b).toFixed(2)} W`;
+    else out = `Kết quả mô hình: Đại lượng đầu ra Y = k · X = ${(a * b).toFixed(2)} (đơn vị dẫn xuất SI)`;
+    document.getElementById("labOutput").textContent = out;
+  };
+  r1.addEventListener("input", updateLab);
+  r2.addEventListener("input", updateLab);
+  updateLab();
+
+  // Quiz evaluation
+  document.getElementById("submitQuizBtn").addEventListener("click", () => {
+    let score = 0;
+    data.quiz.forEach((item, qi) => {
+      const qEl = main.querySelector(`.quiz-q[data-qi="${qi}"]`);
+      const checked = qEl.querySelector(`input[name="q_${qi}"]:checked`);
+      qEl.querySelectorAll(".quiz-opt").forEach(optEl => {
+        optEl.classList.remove("correct", "wrong");
+        const oi = Number(optEl.dataset.oi);
+        if (oi === item.ans) optEl.classList.add("correct");
+        else if (checked && Number(checked.value) === oi) optEl.classList.add("wrong");
+      });
+      if (checked && Number(checked.value) === item.ans) score++;
+      document.getElementById(`exp_${qi}`).classList.add("show");
+    });
+    const res = document.getElementById("quizResultText");
+    if (score === data.quiz.length) {
+      state.completedTopics.add(current.code);
+      saveCompleted();
+      res.style.color = "var(--success)";
+      res.textContent = `🎉 Tuyệt vời! Đạt ${score}/${data.quiz.length} — Đã lưu hoàn thành chủ đề ${current.code}.`;
+    } else {
+      res.style.color = "var(--warn)";
+      res.textContent = `Bạn đạt ${score}/${data.quiz.length} câu. Hãy đọc giải thích từng câu và thử lại nhé!`;
+    }
+  });
+}
+
+function renderMap() {
+  const cx = 420, cy = 270, R = 205;
+  let nodes = "";
+  PHYSICS_DATA.forEach((ch, idx) => {
+    const angle = (idx / PHYSICS_DATA.length) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + R * Math.cos(angle);
+    const y = cy + R * Math.sin(angle);
+    nodes += `
+      <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#cbd5e1" stroke-width="1.5"/>
+      <g class="svg-node" data-code="${ch.code}" style="cursor:pointer;">
+        <circle cx="${x}" cy="${y}" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">${ch.code}</text>
+      </g>
+    `;
+  });
+  document.getElementById("svgMapContainer").innerHTML = `
+    <svg width="840" height="540" viewBox="0 0 840 540" style="max-width:100%;height:auto;">
+      ${nodes}
+      <circle cx="${cx}" cy="${cy}" r="54" fill="#2563eb"/>
+      <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">PHYSICS</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="11" fill="#dbeafe">14 Chương · 174 Bài</text>
+    </svg>
+  `;
+  document.querySelectorAll(".svg-node").forEach(n => {
+    n.addEventListener("click", () => {
+      state.expandedChapters.add(n.dataset.code);
+      switchView("home");
+    });
+  });
+}
+
+function initSeoTool() {
+  const sel = document.getElementById("seoChapterSelect");
+  sel.innerHTML = PHYSICS_DATA.map(c => `<option value="${c.slug}">${c.title}</option>`).join("");
+  const updateSeo = () => {
+    const chSlug = sel.value;
+    const vi = document.getElementById("seoTopicVi").value.trim();
+    const en = document.getElementById("seoTopicEn").value.trim();
+    const desc = document.getElementById("seoDesc").value.trim();
+    const slug = vi.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      "name": `${vi} (${en})`,
+      "description": desc,
+      "url": `https://carboevera.com/learn/physics/${chSlug}/${slug}`,
+      "inLanguage": "vi",
+      "educationalLevel": ["L0", "L1", "L2", "L3", "L4", "L5"],
+      "isPartOf": { "@type": "Course", "name": "CarboEvera Physics Exploration Universe" }
+    };
+    document.getElementById("seoOutput").textContent = JSON.stringify(schema, null, 2);
+  };
+  ["seoChapterSelect", "seoTopicVi", "seoTopicEn", "seoDesc"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateSeo);
+  });
+  updateSeo();
+}
+
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${v}`));
+  const isHome = v === "home";
+  const hero = document.getElementById("heroBanner");
+  const jump = document.getElementById("quickJumpStrip");
+  const util = document.querySelector(".utility-bar");
+  if (hero) hero.style.display = isHome ? "flex" : "none";
+  if (jump) jump.style.display = isHome ? "flex" : "none";
+  if (util) util.style.display = v === "seo" ? "none" : "flex";
+
+  if (v === "home") {
+    if (window.location.hash.startsWith("#lesson/")) history.replaceState(null, "", "#home");
+    renderBento();
+  }
+  if (v === "lesson") renderLesson();
+  if (v === "map") renderMap();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("home"));
+document.getElementById("backToTree").addEventListener("click", () => switchView("home"));
+document.getElementById("prevTopicBtn").addEventListener("click", () => stepTopic(-1));
+document.getElementById("nextTopicBtn").addEventListener("click", () => stepTopic(1));
+
+document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+document.querySelectorAll(".depth-btn").forEach(btn => btn.addEventListener("click", () => {
+  state.depth = btn.dataset.depth;
+  document.querySelectorAll(".depth-btn").forEach(b => b.classList.toggle("active", b === btn));
+  if (state.view === "lesson") renderLesson();
+}));
+
+const searchInput = document.getElementById("searchInput");
+const clearSearchBtn = document.getElementById("clearSearchBtn");
+searchInput.addEventListener("input", e => {
+  state.search = e.target.value;
+  clearSearchBtn.classList.toggle("visible", Boolean(state.search.trim()));
+  if (state.view !== "home") switchView("home");
+  else renderBento();
+});
+clearSearchBtn.addEventListener("click", () => {
+  state.search = "";
+  searchInput.value = "";
+  clearSearchBtn.classList.remove("visible");
+  renderBento();
+});
+
+document.getElementById("expandAllBtn").addEventListener("click", () => {
+  PHYSICS_DATA.forEach(c => state.expandedChapters.add(c.code));
+  renderBento();
+});
+document.getElementById("collapseAllBtn").addEventListener("click", () => {
+  state.expandedChapters.clear();
+  renderBento();
+});
+
+saveCompleted();
+renderQuickJumpStrip();
+renderBento();
+initSeoTool();
+
+if (window.location.hash.startsWith("#lesson/")) {
+  const hashCode = window.location.hash.replace("#lesson/", "").trim();
+  if (getAllTopics().some(t => t.code === hashCode)) {
+    state.activeTopicCode = hashCode;
+    switchView("lesson");
+  }
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2583D5">
-<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'paper',sepia:'paper',night:'dark',dark:'dark',light:'blue'}[l.theme]||'blue';}var r=t;if(['blue','paper','dark'].indexOf(r)<0)r='blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
 <title>Saga 19 — Small and Warm | CarboEvera</title>
 <meta name="description" content="Saga 19 of 30: Small and Warm. In the ashes, small furred creatures inherit the Earth.">
 <link rel="canonical" href="https://carboevera.com/en/sagas/saga-019/">
@@ -27,7 +27,7 @@
 <a class="desk" href="/en/read/">Read</a><a class="desk" href="/en/learn/">Learn</a><a class="desk" href="/adventure/">Play &amp; Discover</a><a class="desk" href="/en/feedback/">Feedback</a><a class="desk" href="/en/about/">About</a>
 <span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose theme">🎨 <span class="tlabel">Theme</span> <span aria-hidden="true">▾</span></button>
 <span class="theme-menu" id="themeMenu" role="menu" aria-label="Choose theme">
-<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Classic Blue<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="paper"><span class="sw" style="background:#F3EEE4"></span>Warm Paper<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Midnight<span class="check" aria-hidden="true"></span></button>
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Classic Blue<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>White<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Dark<span class="check" aria-hidden="true"></span></button>
 </span></span>
 <span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> EN <span aria-hidden="true">▾</span></button>
 <span class="flag-menu" id="flagMenu" role="menu" aria-label="Choose language">
