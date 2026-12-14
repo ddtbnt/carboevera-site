@@ -308,7 +308,13 @@ def add_navigation(text, lang):
         content, count = feedback_pattern.subn(link, content, count=1)
         removed_feedback |= bool(count)
         if count:
-            content = re.sub(r'<a\b[^>]*\bdata-ce-apps-nav\b[^>]*>.*?</a>', lambda m: m.group() if m.group()==link else '', content, flags=re.S)
+            seen = [False]
+            def dedupe(m):
+                if m.group() == link and not seen[0]:
+                    seen[0] = True
+                    return m.group()
+                return ''
+            content = re.sub(r'<a\b[^>]*\bdata-ce-apps-nav\b[^>]*>.*?</a>', dedupe, content, flags=re.S)
             return content
         content, kept = re.subn(r'<a\b[^>]*\bdata-ce-apps-nav\b[^>]*>.*?</a>', link, content, count=1, flags=re.S)
         if kept:
