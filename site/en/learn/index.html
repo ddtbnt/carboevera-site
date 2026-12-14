@@ -50,34 +50,26 @@
 </aside>
 
 <main id="main">
-<section class="hero" style="min-height:44vh"><div class="wrap hero-inner">
+<style>
+.cosmic{background:radial-gradient(circle at 20% 15%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 45%),radial-gradient(circle at 80% 75%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 50%),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:auto,auto,36px 36px,36px 36px;background-color:var(--ink);color:#F3F4F6}
+.cosmic .lead{color:#CBD5E1}.simgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.simcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+.simcard canvas{width:100%;height:220px;display:block;background:var(--ink);border-radius:12px}
+.simcard input[type=range]{width:100%;accent-color:var(--accent)}
+</style>
+<section class="hero cosmic" style="min-height:44vh"><div class="wrap hero-inner">
 <p class="eyebrow">Learn with Carbo</p>
-<h2 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);margin:.2em 0">100,000 Whys</h2>
-<p class="lead">Every CarboEvera chapter grows from a question. Ask <b>Why?</b> — then explore, play, and ask a better question. From your first star to real research, one rung at a time.</p>
-<p><a class="btn btn-gold" href="/en/read/">Read chapter 1</a> <a class="btn btn-ghost" href="/en/feedback/">Ask your own Why?</a></p>
+<h2 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);margin:.2em 0">Science Exploration Universe</h2>
+<p class="lead">The real world at the centre — mathematics and language are tools; physics, chemistry, biology, Earth and astronomy are lenses. Move the sliders to explore.</p>
 </div></section>
 <section class="block"><div class="wrap">
-<h2 class="sec">The six rungs</h2>
-<p class="sub">You grow up with the story. The same wonders return deeper each time — from a child's "Why?" to a researcher's "What proof?"</p>
-<div class="grid g3" id="rungGrid"></div>
-</div></section>
-<section class="block" style="background:var(--paper2)"><div class="wrap">
-<h2 class="sec">Wonder Questions</h2>
-<p class="sub">From Chapter 1, "A World Without a Home". New questions arrive with every chapter — and the best reader questions become future chapters.</p>
-<div class="grid g2" id="qGrid"></div>
-<p style="margin-top:18px"><a class="btn btn-gold" href="/en/feedback/">💬 Send your own Why? question</a></p>
-</div></section>
-<section class="block"><div class="wrap">
-<h2 class="sec">Word Treasure</h2>
-<p class="sub">Tap a card to flip it. Learn the English words of Chapter 1 — they will return in later chapters and games.</p>
-<div class="grid g3" id="vocabGrid"></div>
-</div></section>
-<section class="block" style="background:var(--paper2)"><div class="wrap">
-<h2 class="sec">Explorer Quests</h2>
-<p class="sub">Real-world missions from the story. Tick them off as you complete them — your progress is saved on this device.</p>
-<div class="panel" id="questPanel"></div>
-<p id="questStatus" aria-live="polite" style="font-weight:600"></p>
-</div></section>
+<h2 class="sec">Interactive simulations</h2><p class="sub">Simplified learning models; see trusted sources in each lesson for real data.</p>
+<div class="simgrid">
+<div class="simcard"><h3>Orbit: why does the Moon not fall?</h3><canvas id="orbitalCanvas" width="520" height="220"></canvas><label>Tangential velocity <span id="velVal">1.00</span></label><input id="velSlider" type="range" min="0.2" max="1.65" step="0.05" value="1"></div>
+<div class="simcard"><h3>Earth Time Machine</h3><canvas id="earthCanvas" width="520" height="220"></canvas><label>Epoch <span id="epochVal"></span></label><input id="earthEpochSlider" type="range" min="0" max="5" step="1" value="2"></div>
+<div class="simcard"><h3>Cosmic Address</h3><canvas id="cosmicCanvas" width="520" height="220"></canvas><label>Scale <span id="cosmicVal"></span></label><input id="cosmicAddressSlider" type="range" min="0" max="6" step="1" value="2"></div>
+<div class="simcard"><h3>Star life & elements</h3><canvas id="starCanvas" width="520" height="220"></canvas><label>Star mass (Sun = 1) <span id="starVal">1.0</span></label><input id="starMassSlider" type="range" min="0.3" max="25" step="0.5" value="1"></div>
+</div></div></section>
 
 <section class="block"><div class="wrap">
 <h2 class="sec">The Science Exploration Universe</h2><p class="sub">Start from the real world, not from a school subject. Mathematics and language are tools you carry everywhere; physics, chemistry, biology, Earth science and astronomy are ways of looking at the same world.</p>
@@ -92,25 +84,31 @@
 <h2 class="sec">Trusted sources</h2><p class="sub">Every lesson links to verifiable sources — IUPAC, NIST, NASA, ESA, ICS, USGS, NOAA and peer institutions worldwide. We separate fact, model, hypothesis and fiction, and we revise when evidence changes.</p>
 </div></section>
 
+<section class="block"><div class="wrap">
+<h2 class="sec">Word Treasure</h2><p class="sub">Tap a card to flip it. Learn the English words of Chapter 1 — they will return in later chapters and games.</p>
+<div class="grid g3" id="vocabGrid"></div></div></section>
+<section class="block" style="background:var(--paper2)"><div class="wrap">
+<h2 class="sec">Explorer Quests</h2><p class="sub">Real-world missions from the story. Tick them off as you complete them — your progress is saved on this device.</p>
+<div class="panel" id="questPanel"></div><p id="questStatus" aria-live="polite" style="font-weight:600"></p>
+</div></section>
 </main>
 <script>
 (function(){
-function ceTrack(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}
-var RUNGS=[["0", "Wonder Sprout", "Ages 3–6", "Observe, name things, ask Why?", "🌱"], ["1", "Explorer", "Ages 6–11", "Basic concepts, measuring, sorting", "🔭"], ["2", "System Thinker", "Ages 11–15", "Models, causes and effects", "🧩"], ["3", "Deep Diver", "Ages 15–18", "Numbers, experiments, evidence", "🧪"], ["4", "Researcher", "University", "Methods, papers, data", "📊"], ["5", "Scholar", "Master's & PhD", "Critique, replicate, create knowledge", "🎓"]];
-document.getElementById('rungGrid').innerHTML=RUNGS.map(function(r){return '<div class="card"><div class="emoji">'+r[4]+'</div><h3>'+r[0]+' — '+r[1]+'</h3><p><b>'+r[2]+'</b><br>'+r[3]+'</p></div>';}).join('');
-var QS=[["Why do stars shine?", "A star squeezes gas so hard that atoms fuse and release light. Chapter 1 begins here — Carbo was made in the heart of an old star.", "Answered in Ch.1"], ["Why does everything keep changing?", "Carbo's first big question. Hydra's answer: changing doesn't mean forgetting who we are. The whole saga explores this.", "Saga question"], ["Where did carbon come from?", "Carbon is forged inside stars. Every carbon atom in your body is older than Earth itself.", "Answered in Ch.1"], ["Why is space so dark if there are so many stars?", "A wonderful open question — the answer involves the expanding universe. Keep it for a later rung!", "Open — rung 3"], ["Can tiny dust really become a whole planet?", "Yes — grain by grain, gravity gathers dust into worlds. Carbo keeps one grain: home can start small.", "Answered in Ch.1"]];
-document.getElementById('qGrid').innerHTML=QS.map(function(q,i){return '<div class="card"><h3>Q'+(i+1)+'. '+q[0]+'</h3><p>'+q[1]+'</p><span class="chip">'+q[2]+'</span></div>';}).join('');
-try{var _qg=document.getElementById('qGrid');if(_qg&&window.IntersectionObserver){var _qio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){ceTrack('science_article_open',{content_id:'ch-000-001',entry_point:'learn_hub'});_qio.disconnect();}});},{threshold:0.3});_qio.observe(_qg);}}catch(e){}
+function ctx(id){var c=document.getElementById(id);return [c,c.getContext('2d')];}
+function orbit(){var a=ctx('orbitalCanvas'),c=a[0],x=a[1],v=parseFloat(document.getElementById('velSlider').value);document.getElementById('velVal').textContent=v.toFixed(2);x.clearRect(0,0,c.width,c.height);x.fillStyle='#38BDF8';x.beginPath();x.arc(260,110,26,0,7);x.fill();x.strokeStyle='#818CF8';x.beginPath();x.ellipse(260,110,90*v,90/Math.max(v,.4),0,0,7);x.stroke();x.fillStyle='#F3F4F6';x.beginPath();x.arc(260+90*v,110,9,0,7);x.fill();}
+var epochs=['Hadean','Archean','Proterozoic','Paleozoic','Mesozoic','Cenozoic'];
+function earth(){var a=ctx('earthCanvas'),c=a[0],x=a[1],i=+document.getElementById('earthEpochSlider').value;document.getElementById('epochVal').textContent=epochs[i];x.clearRect(0,0,c.width,c.height);x.fillStyle='#1D4ED8';x.beginPath();x.arc(260,110,85,0,7);x.fill();x.fillStyle='#34D399';for(var k=0;k<6;k++){x.beginPath();x.ellipse(200+((k*37+i*23)%130),70+((k*29)%80),34-i*3,18,0.5,0,7);x.fill();}}
+var scales=['Earth','Earth–Moon','Solar System','Stellar neighbourhood','Milky Way','Local Group','Observable Universe'];
+function cosmic(){var a=ctx('cosmicCanvas'),c=a[0],x=a[1],i=+document.getElementById('cosmicAddressSlider').value;document.getElementById('cosmicVal').textContent=scales[i];x.clearRect(0,0,c.width,c.height);for(var k=0;k<90;k++){x.fillStyle='#F3F4F6';x.fillRect((k*53)%520,(k*37)%220,2,2);}x.strokeStyle='#38BDF8';x.beginPath();x.arc(260,110,18+i*13,0,7);x.stroke();x.fillStyle='#F59E0B';x.beginPath();x.arc(260,110,8,0,7);x.fill();}
+function star(){var a=ctx('starCanvas'),c=a[0],x=a[1],m=parseFloat(document.getElementById('starMassSlider').value);document.getElementById('starVal').textContent=m.toFixed(1);x.clearRect(0,0,c.width,c.height);var r=Math.min(80,18+m*3);var g=x.createRadialGradient(260,110,5,260,110,r);g.addColorStop(0,'#FEF3C7');g.addColorStop(1,m>8?'#38BDF8':'#F59E0B');x.fillStyle=g;x.beginPath();x.arc(260,110,r,0,7);x.fill();}
+['velSlider','earthEpochSlider','cosmicAddressSlider','starMassSlider'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){orbit();earth();cosmic();star();});});
+orbit();earth();cosmic();star();
 var VOCAB=[["star", "ngôi sao", "🌟"], ["dust", "bụi", "✨"], ["carbon", "cacbon", "⬢"], ["home", "nhà, tổ ấm", "🏠"], ["change", "thay đổi", "🦋"], ["born", "được sinh ra", "🐣"]];
 document.getElementById('vocabGrid').innerHTML=VOCAB.map(function(v){return '<button class="card" data-vocab style="cursor:pointer;text-align:center;border:1px solid var(--line)"><div class="emoji">'+v[2]+'</div><h3 data-front>'+v[0]+'</h3><p data-back style="display:none;font-size:1.15rem"><b>'+v[1]+'</b></p><small style="color:var(--muted)">tap to flip</small></button>';}).join('');
-document.querySelectorAll('[data-vocab]').forEach(function(el){el.addEventListener('click',function(){var f=el.querySelector('[data-front]'),b=el.querySelector('[data-back]');var show=b.style.display==='none';b.style.display=show?'block':'none';f.style.display=show?'none':'block';ceTrack('flashcard_flip',{content_id:'ch-000-001',flip_direction:show?'to_back':'to_front',deck_kind:'word_treasure'});if(show){try{var _ln={};try{_ln=JSON.parse(localStorage.getItem('ce-learn-v1')||'{}');}catch(e){}if(!_ln.flips)_ln.flips={};_ln.flips[f.textContent]=true;_ln.flipsCount=(_ln.flipsCount||0)+1;localStorage.setItem('ce-learn-v1',JSON.stringify(_ln));}catch(e){}try{if(window.CE_act)CE_act('learn');}catch(e){}}});});
-var QUESTS=[["Find the brightest star in tonight's sky and draw it"], ["Write your own Why? question under the drawing"], ["Watch dust dancing in a sunbeam — stardust's little cousin"], ["Learn all 6 Word Treasure words and say them aloud"], ["Send your question to the author"]];
-var done={}; try{done=JSON.parse(localStorage.getItem('ce-quests')||'{}');}catch(e){}
-function renderQuests(){
- document.getElementById('questPanel').innerHTML=QUESTS.map(function(q,i){return '<label style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" data-quest="'+i+'" '+(done[i]?'checked':'')+' style="width:22px;height:22px;margin-top:2px"><span><b>'+q[0]+'</b></span></label>';}).join('');
- document.querySelectorAll('[data-quest]').forEach(function(el){el.addEventListener('change',function(){done[el.dataset.quest]=el.checked;try{localStorage.setItem('ce-quests',JSON.stringify(done));}catch(e){}try{if(window.CE_act)CE_act('learn');}catch(e){}status();try{var _qn=Object.keys(done).filter(function(k){return done[k];}).length;if(el.checked&&_qn===QUESTS.length)ceTrack('discovery_card_unlock',{content_id:'milestone-rung-0-1',unlock_kind:'milestone'});}catch(e){}});});
- status();
-}
+document.querySelectorAll('[data-vocab]').forEach(function(el){el.addEventListener('click',function(){var f=el.querySelector('[data-front]'),b=el.querySelector('[data-back]');var show=b.style.display==='none';b.style.display=show?'block':'none';f.style.display=show?'none':'block';});});
+var QUESTS=[["Find the brightest star in tonight's sky and draw it"], ["Write your own Why? question under the drawing"], ["Watch dust dancing in a sunbeam — stardust's little cousin"], ["Learn all 6 Word Treasure words and say them aloud"], ["Send your question to the author"]];var done={};try{done=JSON.parse(localStorage.getItem('ce-quests')||'{}');}catch(e){}
+function renderQuests(){document.getElementById('questPanel').innerHTML=QUESTS.map(function(q,i){return '<label style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" data-quest="'+i+'" '+(done[i]?'checked':'')+' style="width:22px;height:22px;margin-top:2px"><span><b>'+q[0]+'</b></span></label>';}).join('');
+document.querySelectorAll('[data-quest]').forEach(function(el){el.addEventListener('change',function(){done[el.dataset.quest]=el.checked;try{localStorage.setItem('ce-quests',JSON.stringify(done));}catch(e){}status();});});status();}
 function status(){var n=Object.keys(done).filter(function(k){return done[k];}).length;document.getElementById('questStatus').textContent=n===QUESTS.length?"🏆 All quests complete — you earned the Rung 0–1 Explorer badge!":"Progress: "+n+' / '+QUESTS.length+" quests complete. Keep exploring!";}
 renderQuests();
 })();

@@ -50,34 +50,26 @@
 </aside>
 
 <main id="main">
-<section class="hero" style="min-height:44vh"><div class="wrap hero-inner">
+<style>
+.cosmic{background:radial-gradient(circle at 20% 15%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 45%),radial-gradient(circle at 80% 75%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 50%),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:auto,auto,36px 36px,36px 36px;background-color:var(--ink);color:#F3F4F6}
+.cosmic .lead{color:#CBD5E1}.simgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.simcard{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
+.simcard canvas{width:100%;height:220px;display:block;background:var(--ink);border-radius:12px}
+.simcard input[type=range]{width:100%;accent-color:var(--accent)}
+</style>
+<section class="hero cosmic" style="min-height:44vh"><div class="wrap hero-inner">
 <p class="eyebrow">Apprendre avec Carbo</p>
-<h2 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);margin:.2em 0">100 000 Pourquoi</h2>
-<p class="lead">Chaque chapitre de CarboEvera naît d’une question. Demandez <b>Pourquoi ?</b> — puis explorez, jouez, et posez une question encore meilleure. De votre première étoile à la recherche véritable, un degré à la fois.</p>
-<p><a class="btn btn-gold" href="/fr/read/">Lire le chapitre 1</a> <a class="btn btn-ghost" href="/fr/feedback/">Posez votre propre Pourquoi ?</a></p>
+<h2 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);margin:.2em 0">Science Exploration Universe</h2>
+<p class="lead">Le monde réel au centre — mathématiques et langage sont des outils ; physique, chimie, biologie, Terre et astronomie sont des prismes. Déplace les curseurs pour explorer.</p>
 </div></section>
 <section class="block"><div class="wrap">
-<h2 class="sec">Les six degrés</h2>
-<p class="sub">Vous grandissez avec l’histoire. Les mêmes merveilles reviennent, plus profondes à chaque fois : du « Pourquoi ? » de l’enfant au « Quelles preuves ? » du chercheur.</p>
-<div class="grid g3" id="rungGrid"></div>
-</div></section>
-<section class="block" style="background:var(--paper2)"><div class="wrap">
-<h2 class="sec">Les grands pourquoi</h2>
-<p class="sub">Tirés du Chapitre 1, « Un monde sans maison ». Chaque chapitre apporte de nouveaux pourquoi — et les meilleures questions des lecteurs deviennent de futurs chapitres.</p>
-<div class="grid g2" id="qGrid"></div>
-<p style="margin-top:18px"><a class="btn btn-gold" href="/fr/feedback/">💬 Envoyez votre propre pourquoi</a></p>
-</div></section>
-<section class="block"><div class="wrap">
-<h2 class="sec">Trésor de mots</h2>
-<p class="sub">Touchez une carte pour la retourner et découvrir les mots d’anglais du Chapitre 1 : vous les retrouverez dans les chapitres et les jeux suivants.</p>
-<div class="grid g3" id="vocabGrid"></div>
-</div></section>
-<section class="block" style="background:var(--paper2)"><div class="wrap">
-<h2 class="sec">Missions d’explorateur</h2>
-<p class="sub">Des missions à vivre pour de vrai, inspirées de l’histoire. Cochez-les au fur et à mesure : votre progression est conservée sur cet appareil.</p>
-<div class="panel" id="questPanel"></div>
-<p id="questStatus" aria-live="polite" style="font-weight:600"></p>
-</div></section>
+<h2 class="sec">Simulations interactives</h2><p class="sub">Modèles simplifiés pour apprendre ; données réelles dans les sources de chaque leçon.</p>
+<div class="simgrid">
+<div class="simcard"><h3>Orbite : pourquoi la Lune ne tombe-t-elle pas ?</h3><canvas id="orbitalCanvas" width="520" height="220"></canvas><label>Vitesse tangentielle <span id="velVal">1.00</span></label><input id="velSlider" type="range" min="0.2" max="1.65" step="0.05" value="1"></div>
+<div class="simcard"><h3>Machine à remonter la Terre</h3><canvas id="earthCanvas" width="520" height="220"></canvas><label>Époque <span id="epochVal"></span></label><input id="earthEpochSlider" type="range" min="0" max="5" step="1" value="2"></div>
+<div class="simcard"><h3>Adresse cosmique</h3><canvas id="cosmicCanvas" width="520" height="220"></canvas><label>Échelle <span id="cosmicVal"></span></label><input id="cosmicAddressSlider" type="range" min="0" max="6" step="1" value="2"></div>
+<div class="simcard"><h3>Vie des étoiles et éléments</h3><canvas id="starCanvas" width="520" height="220"></canvas><label>Masse stellaire (Soleil = 1) <span id="starVal">1.0</span></label><input id="starMassSlider" type="range" min="0.3" max="25" step="0.5" value="1"></div>
+</div></div></section>
 
 <section class="block"><div class="wrap">
 <h2 class="sec">L’univers d’exploration scientifique</h2><p class="sub">Commencez par le monde réel, pas par une matière scolaire. Les mathématiques et le langage sont des outils que l’on emporte partout ; la physique, la chimie, la biologie, les sciences de la Terre et l’astronomie sont des regards sur le même monde.</p>
@@ -92,25 +84,31 @@
 <h2 class="sec">Sources fiables et vérifiables</h2><p class="sub">Chaque leçon renvoie à des sources vérifiables — IUPAC, NIST, NASA, ESA, ICS, USGS, NOAA et des institutions du monde entier. Nous distinguons fait, modèle, hypothèse et fiction, et nous révisons quand les preuves changent.</p>
 </div></section>
 
+<section class="block"><div class="wrap">
+<h2 class="sec">Trésor de mots</h2><p class="sub">Touchez une carte pour la retourner et découvrir les mots d’anglais du Chapitre 1 : vous les retrouverez dans les chapitres et les jeux suivants.</p>
+<div class="grid g3" id="vocabGrid"></div></div></section>
+<section class="block" style="background:var(--paper2)"><div class="wrap">
+<h2 class="sec">Missions d’explorateur</h2><p class="sub">Des missions à vivre pour de vrai, inspirées de l’histoire. Cochez-les au fur et à mesure : votre progression est conservée sur cet appareil.</p>
+<div class="panel" id="questPanel"></div><p id="questStatus" aria-live="polite" style="font-weight:600"></p>
+</div></section>
 </main>
 <script>
 (function(){
-function ceTrack(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}
-var RUNGS=[["0", "Graine de curiosité", "3–6 ans", "Observer, nommer, demander Pourquoi ?", "🌱"], ["1", "Explorateur", "6–11 ans", "Notions de base, mesurer, classer", "🔭"], ["2", "Penseur systémique", "11–15 ans", "Modèles, causes et effets", "🧩"], ["3", "Plongeur des profondeurs", "15–18 ans", "Chiffres, expériences, preuves", "🧪"], ["4", "Chercheur", "Université", "Méthodes, publications, données", "📊"], ["5", "Érudit", "Master et doctorat", "Critiquer, reproduire, créer des connaissances", "🎓"]];
-document.getElementById('rungGrid').innerHTML=RUNGS.map(function(r){return '<div class="card"><div class="emoji">'+r[4]+'</div><h3>'+r[0]+' — '+r[1]+'</h3><p><b>'+r[2]+'</b><br>'+r[3]+'</p></div>';}).join('');
-var QS=[["Pourquoi les étoiles brillent-elles ?", "Une étoile comprime le gaz si fort que les atomes fusionnent et libèrent de la lumière. C’est là que commence le Chapitre 1 : Carbo est né au cœur d’une vieille étoile.", "Réponse au chapitre 1"], ["Pourquoi tout change-t-il sans cesse ?", "C’est la première grande question de Carbo. Hydra répond : changer, ce n’est pas oublier qui l’on est. Toute la saga tourne autour de cette question.", "Question de la saga"], ["D’où vient le carbone ?", "Le carbone naît au cœur des étoiles. Chaque atome de carbone de votre corps est plus vieux que la Terre elle-même.", "Réponse au chapitre 1"], ["Pourquoi l’espace est-il si sombre alors qu’il y a tant d’étoiles ?", "Une magnifique question encore ouverte : la réponse fait intervenir l’expansion de l’univers. Gardez-la pour un degré supérieur !", "Encore ouverte — degré 3"], ["Une minuscule poussière peut-elle vraiment devenir une planète entière ?", "Oui : grain après grain, la gravité rassemble la poussière jusqu’à former des mondes. Carbo garde un grain : une maison peut commencer par quelque chose de tout petit.", "Réponse au chapitre 1"]];
-document.getElementById('qGrid').innerHTML=QS.map(function(q,i){return '<div class="card"><h3>Q'+(i+1)+'. '+q[0]+'</h3><p>'+q[1]+'</p><span class="chip">'+q[2]+'</span></div>';}).join('');
-try{var _qg=document.getElementById('qGrid');if(_qg&&window.IntersectionObserver){var _qio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){ceTrack('science_article_open',{content_id:'ch-000-001',entry_point:'learn_hub'});_qio.disconnect();}});},{threshold:0.3});_qio.observe(_qg);}}catch(e){}
+function ctx(id){var c=document.getElementById(id);return [c,c.getContext('2d')];}
+function orbit(){var a=ctx('orbitalCanvas'),c=a[0],x=a[1],v=parseFloat(document.getElementById('velSlider').value);document.getElementById('velVal').textContent=v.toFixed(2);x.clearRect(0,0,c.width,c.height);x.fillStyle='#38BDF8';x.beginPath();x.arc(260,110,26,0,7);x.fill();x.strokeStyle='#818CF8';x.beginPath();x.ellipse(260,110,90*v,90/Math.max(v,.4),0,0,7);x.stroke();x.fillStyle='#F3F4F6';x.beginPath();x.arc(260+90*v,110,9,0,7);x.fill();}
+var epochs=['Hadean','Archean','Proterozoic','Paleozoic','Mesozoic','Cenozoic'];
+function earth(){var a=ctx('earthCanvas'),c=a[0],x=a[1],i=+document.getElementById('earthEpochSlider').value;document.getElementById('epochVal').textContent=epochs[i];x.clearRect(0,0,c.width,c.height);x.fillStyle='#1D4ED8';x.beginPath();x.arc(260,110,85,0,7);x.fill();x.fillStyle='#34D399';for(var k=0;k<6;k++){x.beginPath();x.ellipse(200+((k*37+i*23)%130),70+((k*29)%80),34-i*3,18,0.5,0,7);x.fill();}}
+var scales=['Earth','Earth–Moon','Solar System','Stellar neighbourhood','Milky Way','Local Group','Observable Universe'];
+function cosmic(){var a=ctx('cosmicCanvas'),c=a[0],x=a[1],i=+document.getElementById('cosmicAddressSlider').value;document.getElementById('cosmicVal').textContent=scales[i];x.clearRect(0,0,c.width,c.height);for(var k=0;k<90;k++){x.fillStyle='#F3F4F6';x.fillRect((k*53)%520,(k*37)%220,2,2);}x.strokeStyle='#38BDF8';x.beginPath();x.arc(260,110,18+i*13,0,7);x.stroke();x.fillStyle='#F59E0B';x.beginPath();x.arc(260,110,8,0,7);x.fill();}
+function star(){var a=ctx('starCanvas'),c=a[0],x=a[1],m=parseFloat(document.getElementById('starMassSlider').value);document.getElementById('starVal').textContent=m.toFixed(1);x.clearRect(0,0,c.width,c.height);var r=Math.min(80,18+m*3);var g=x.createRadialGradient(260,110,5,260,110,r);g.addColorStop(0,'#FEF3C7');g.addColorStop(1,m>8?'#38BDF8':'#F59E0B');x.fillStyle=g;x.beginPath();x.arc(260,110,r,0,7);x.fill();}
+['velSlider','earthEpochSlider','cosmicAddressSlider','starMassSlider'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){orbit();earth();cosmic();star();});});
+orbit();earth();cosmic();star();
 var VOCAB=[["star", "étoile", "🌟"], ["dust", "poussière", "✨"], ["carbon", "carbone", "⬢"], ["home", "maison, foyer", "🏠"], ["change", "changer", "🦋"], ["born", "né, naître", "🐣"]];
 document.getElementById('vocabGrid').innerHTML=VOCAB.map(function(v){return '<button class="card" data-vocab style="cursor:pointer;text-align:center;border:1px solid var(--line)"><div class="emoji">'+v[2]+'</div><h3 data-front>'+v[0]+'</h3><p data-back style="display:none;font-size:1.15rem"><b>'+v[1]+'</b></p><small style="color:var(--muted)">touchez pour retourner</small></button>';}).join('');
-document.querySelectorAll('[data-vocab]').forEach(function(el){el.addEventListener('click',function(){var f=el.querySelector('[data-front]'),b=el.querySelector('[data-back]');var show=b.style.display==='none';b.style.display=show?'block':'none';f.style.display=show?'none':'block';ceTrack('flashcard_flip',{content_id:'ch-000-001',flip_direction:show?'to_back':'to_front',deck_kind:'word_treasure'});if(show){try{var _ln={};try{_ln=JSON.parse(localStorage.getItem('ce-learn-v1')||'{}');}catch(e){}if(!_ln.flips)_ln.flips={};_ln.flips[f.textContent]=true;_ln.flipsCount=(_ln.flipsCount||0)+1;localStorage.setItem('ce-learn-v1',JSON.stringify(_ln));}catch(e){}try{if(window.CE_act)CE_act('learn');}catch(e){}}});});
-var QUESTS=[["Trouvez l’étoile la plus brillante du ciel ce soir et dessinez-la"], ["Écrivez votre propre pourquoi sous le dessin"], ["Regardez la poussière danser dans un rayon de soleil — la petite cousine de la poussière d’étoiles"], ["Apprenez les 6 mots du trésor et prononcez-les à voix haute"], ["Envoyez votre question à l’auteur"]];
-var done={}; try{done=JSON.parse(localStorage.getItem('ce-quests')||'{}');}catch(e){}
-function renderQuests(){
- document.getElementById('questPanel').innerHTML=QUESTS.map(function(q,i){return '<label style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" data-quest="'+i+'" '+(done[i]?'checked':'')+' style="width:22px;height:22px;margin-top:2px"><span><b>'+q[0]+'</b></span></label>';}).join('');
- document.querySelectorAll('[data-quest]').forEach(function(el){el.addEventListener('change',function(){done[el.dataset.quest]=el.checked;try{localStorage.setItem('ce-quests',JSON.stringify(done));}catch(e){}try{if(window.CE_act)CE_act('learn');}catch(e){}status();try{var _qn=Object.keys(done).filter(function(k){return done[k];}).length;if(el.checked&&_qn===QUESTS.length)ceTrack('discovery_card_unlock',{content_id:'milestone-rung-0-1',unlock_kind:'milestone'});}catch(e){}});});
- status();
-}
+document.querySelectorAll('[data-vocab]').forEach(function(el){el.addEventListener('click',function(){var f=el.querySelector('[data-front]'),b=el.querySelector('[data-back]');var show=b.style.display==='none';b.style.display=show?'block':'none';f.style.display=show?'none':'block';});});
+var QUESTS=[["Trouvez l’étoile la plus brillante du ciel ce soir et dessinez-la"], ["Écrivez votre propre pourquoi sous le dessin"], ["Regardez la poussière danser dans un rayon de soleil — la petite cousine de la poussière d’étoiles"], ["Apprenez les 6 mots du trésor et prononcez-les à voix haute"], ["Envoyez votre question à l’auteur"]];var done={};try{done=JSON.parse(localStorage.getItem('ce-quests')||'{}');}catch(e){}
+function renderQuests(){document.getElementById('questPanel').innerHTML=QUESTS.map(function(q,i){return '<label style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" data-quest="'+i+'" '+(done[i]?'checked':'')+' style="width:22px;height:22px;margin-top:2px"><span><b>'+q[0]+'</b></span></label>';}).join('');
+document.querySelectorAll('[data-quest]').forEach(function(el){el.addEventListener('change',function(){done[el.dataset.quest]=el.checked;try{localStorage.setItem('ce-quests',JSON.stringify(done));}catch(e){}status();});});status();}
 function status(){var n=Object.keys(done).filter(function(k){return done[k];}).length;document.getElementById('questStatus').textContent=n===QUESTS.length?"🏆 Toutes les missions sont terminées : vous avez gagné le badge Explorateur des degrés 0 et 1 !":"Progression : "+n+' / '+QUESTS.length+" missions terminées. Continuez à explorer !";}
 renderQuests();
 })();
