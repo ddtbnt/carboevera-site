@@ -15,7 +15,7 @@
         swallowed: "Swallowed by the black hole!",
         plusWater: "+{n}% water",
         minusWater: "−{n}%",
-        slow: "🐢 SLOW ▲", fast: "🚀 FAST ▼", gulp: "GULP! 😋", burp: "BURP! 💨"
+        slow: "SLOW ▲", fast: "FAST ▼", slowAria: "Decrease speed: fall slowly", fastAria: "Increase speed: fall faster", gulp: "GULP! 😋", burp: "BURP! 💨"
       },
       vi: {
         water: "Nước còn",
@@ -25,7 +25,7 @@
         swallowed: "Bị hố đen nuốt chửng!",
         plusWater: "+{n}% nước",
         minusWater: "−{n}%",
-        slow: "🐢 CHẬM ▲", fast: "🚀 NHANH ▼", gulp: "ỰC! 😋", burp: "Ợ! 💨"
+        slow: "CHẬM ▲", fast: "NHANH ▼", slowAria: "Giảm tốc độ: rơi chậm lại", fastAria: "Tăng tốc độ: rơi nhanh hơn", gulp: "ỰC! 😋", burp: "Ợ! 💨"
       },
       fr: {
         water: "Eau restante",
@@ -35,7 +35,7 @@
         swallowed: "Avalée par le trou noir !",
         plusWater: "+{n} % d’eau",
         minusWater: "−{n} %",
-        slow: "🐢 LENT ▲", fast: "🚀 VITE ▼", gulp: "GLOUP ! 😋", burp: "ROTS ! 💨"
+        slow: "LENT ▲", fast: "VITE ▼", slowAria: "Réduire la vitesse : tomber lentement", fastAria: "Augmenter la vitesse : tomber plus vite", gulp: "GLOUP ! 😋", burp: "ROTS ! 💨"
       }
     },
     rules: {
@@ -101,45 +101,47 @@
       }
 
       // Every barrier row leaves one escape channel for the water: the gap is
-      // always >= 205 px wide (droplet diameter <= 32 px) and its centre swings
-      // to the opposite side of the previous row, so the fall path zigzags.
-      // The swing is capped at 235 px so the next gap is always reachable,
-      // especially while falling slowly (▲). Bars also tilt, alternating sign
-      // each row. The channel is never closed across the full width.
-      var GAP_MIN = 198, SWING_MAX = 268;
+      // always >= 198 px wide (droplet diameter <= 32 px) and its centre jumps
+      // between the far-left and far-right zones row by row (swing >= ~320 px),
+      // so the fall path zigzags hard. Bars tilt steeply down toward the gap,
+      // so a droplet resting on a bar rolls toward the opening; falling
+      // slowly (▲) gives time to cross. The channel is never closed.
+      var GAP_MIN = 198;
       function genChunk(fromY, toY) {
         var y = fromY;
         while (y < toY) {
           var h = 24 + ctx.rng() * 9;
-          var gapW = GAP_MIN + ctx.rng() * 48; // 198–246, always an escape gap
-          if (ctx.rng() < 0.94) zigDir = -zigDir; // mostly alternate, sometimes repeat
-          var swing = 195 + ctx.rng() * 70; // 195–265 px: much stronger zigzag
-          var gapC = lastGapC + zigDir * swing;
-          gapC = clamp(gapC, gapW / 2 + 24, W - gapW / 2 - 24);
-          if (Math.abs(gapC - lastGapC) > SWING_MAX) {
-            gapC = lastGapC + (gapC > lastGapC ? SWING_MAX : -SWING_MAX);
-            gapC = clamp(gapC, gapW / 2 + 24, W - gapW / 2 - 24);
+          var gapW = GAP_MIN + ctx.rng() * 34; // 198-232, always an escape gap
+          if (ctx.rng() < 0.96) zigDir = -zigDir; // alternate sides almost every row
+          // Hard zigzag: the gap jumps between the far-left zone and the
+          // far-right zone, so consecutive gaps swing at least ~320 px.
+          var gapC = zigDir < 0 ? 140 + ctx.rng() * 100 : W - 240 + ctx.rng() * 100;
+          gapC = clamp(gapC, gapW / 2 + 16, W - gapW / 2 - 16);
+          if (Math.abs(gapC - lastGapC) < 300 && lastGapC !== W / 2) {
+            // Guarantee a hard swing even on the rare same-side repeat.
+            gapC = clamp(lastGapC < W / 2 ? W - 170 : 170, gapW / 2 + 16, W - gapW / 2 - 16);
+            zigDir = gapC < W / 2 ? -1 : 1;
           }
           lastGapC = gapC;
-          var tilt = 0.07 + ctx.rng() * 0.09; // ~2.3–5.7 degrees, sloping down toward the gap
+          var tilt = 0.11 + ctx.rng() * 0.10; // ~6-12 degrees, sloping down toward the gap
           var lw = gapC - gapW / 2, rx = gapC + gapW / 2, rw = W - rx;
-          if (ctx.rng() < 0.68) {
+          if (ctx.rng() < 0.80) {
             // Full channel row: bars reach both walls, only the gap is open.
-            if (lw > 40) ledges.push({ x: 0, y: y, w: lw, h: h, a: tilt });
-            if (rw > 40) ledges.push({ x: rx, y: y, w: rw, h: h, a: -tilt });
+            if (lw > 40) ledges.push({ x: 0, y: y, w: lw, h: h, a: tilt, dir: 1 });
+            if (rw > 40) ledges.push({ x: rx, y: y, w: rw, h: h, a: -tilt, dir: -1 });
           } else {
             // Staggered row: one long bar plus a lower stub on the far side,
             // same channel width, so the water must thread an S-bend.
-            var drop = 34 + ctx.rng() * 20;
+            var drop = 44 + ctx.rng() * 30;
             if (lw >= rw) {
-              if (lw > 40) ledges.push({ x: 0, y: y, w: lw, h: h, a: tilt });
-              if (rw > 40) ledges.push({ x: rx, y: y + drop, w: rw, h: h, a: -tilt });
+              if (lw > 40) ledges.push({ x: 0, y: y, w: lw, h: h, a: tilt, dir: 1 });
+              if (rw > 40) ledges.push({ x: rx, y: y + drop, w: rw, h: h, a: -tilt, dir: -1 });
             } else {
-              if (rw > 40) ledges.push({ x: rx, y: y, w: rw, h: h, a: -tilt });
-              if (lw > 40) ledges.push({ x: 0, y: y + drop, w: lw, h: h, a: tilt });
+              if (rw > 40) ledges.push({ x: rx, y: y, w: rw, h: h, a: -tilt, dir: -1 });
+              if (lw > 40) ledges.push({ x: 0, y: y + drop, w: lw, h: h, a: tilt, dir: 1 });
             }
           }
-          y += 132 + ctx.rng() * 44; // rows a little closer than before (150–210)
+          y += 116 + ctx.rng() * 38; // closer rows: 116-154 px apart
         }
         for (var i = 0; i < ledges.length; i++) {
           var L = ledges[i];
@@ -526,6 +528,16 @@
           g.moveTo(L.w * 0.12, -L.h / 2 + 5);
           g.lineTo(L.w * 0.06, L.h / 2 - 6);
           g.stroke();
+          // Bright chevrons at the gap edge point the way through.
+          if (L.dir && L.w > 90) {
+            g.strokeStyle = "#FFE08A"; g.lineWidth = 3.5; g.lineCap = "round"; g.lineJoin = "round";
+            for (var ci = 0; ci < 2; ci++) {
+              var cxp = L.dir * (L.w / 2 - 16 - ci * 15);
+              g.beginPath();
+              g.moveTo(cxp - L.dir * 6, -7); g.lineTo(cxp + L.dir * 4, 0); g.lineTo(cxp - L.dir * 6, 7);
+              g.stroke();
+            }
+          }
           g.restore();
         }
         for (i = 0; i < vents.length; i++) {
@@ -800,11 +812,30 @@
         if (speedMode !== 0 && state === "play") {
           var label = ctx.t(speedMode < 0 ? "slow" : "fast");
           g.font = "800 20px system-ui, sans-serif";
-          var lw2 = g.measureText(label).width + 36;
-          g.fillStyle = speedMode < 0 ? "rgba(14,116,144,0.92)" : "rgba(194,65,12,0.94)";
-          rr(W / 2 - lw2 / 2, H - 58, lw2, 42, 21); g.fill();
-          g.strokeStyle = "#FFFFFF"; g.lineWidth = 2.5; rr(W / 2 - lw2 / 2, H - 58, lw2, 42, 21); g.stroke();
-          g.fillStyle = "#FFFFFF"; g.textAlign = "center"; g.fillText(label, W / 2, H - 36);
+          var lw2 = g.measureText(label).width + 92;
+          var px2 = W / 2 - lw2 / 2, py2 = H - 60;
+          g.fillStyle = speedMode < 0 ? "rgba(8,105,140,0.95)" : "rgba(190,55,8,0.95)";
+          rr(px2, py2, lw2, 46, 23); g.fill();
+          g.strokeStyle = "#FFFFFF"; g.lineWidth = 2.5; rr(px2, py2, lw2, 46, 23); g.stroke();
+          // Speedometer icon: needle low + minus = slower, high + plus = faster.
+          var gx = px2 + 30, gy = py2 + 34;
+          g.strokeStyle = "#FFFFFF"; g.lineWidth = 3; g.lineCap = "round";
+          g.beginPath(); g.arc(gx, gy, 15, Math.PI, 0); g.stroke();
+          g.lineWidth = 2;
+          g.beginPath();
+          g.moveTo(gx - 15, gy); g.lineTo(gx - 11, gy);
+          g.moveTo(gx, gy - 15); g.lineTo(gx, gy - 11);
+          g.moveTo(gx + 15, gy); g.lineTo(gx + 11, gy);
+          g.stroke();
+          var na = speedMode < 0 ? Math.PI * 0.82 : Math.PI * 0.18;
+          g.lineWidth = 3.5;
+          g.beginPath(); g.moveTo(gx, gy);
+          g.lineTo(gx + Math.cos(na) * 12, gy - Math.sin(na) * 12); g.stroke();
+          g.fillStyle = "#FFFFFF"; g.beginPath(); g.arc(gx, gy, 3, 0, 6.29); g.fill();
+          g.font = "900 22px system-ui, sans-serif"; g.textAlign = "center";
+          g.fillText(speedMode < 0 ? "\u2212" : "+", gx + 24, py2 + 24);
+          g.font = "800 20px system-ui, sans-serif"; g.textAlign = "left";
+          g.fillText(label, px2 + 66, py2 + 24);
         }
         if (water < 25 && state === "play") {
           g.strokeStyle = "rgba(255,80,60," + (0.25 + 0.2 * Math.sin(time * 6)).toFixed(2) + ")";
@@ -901,10 +932,12 @@
           genY = H + 1200;
           ctx.setScore(0);
           syncHud();
+          var svgSlow = '<svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path d="M5 24a13 13 0 0 1 26 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 24h3.5M18 11v3.5M31 24h-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 24l-8.5-7.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="18" cy="24" r="2.8" fill="currentColor"/><circle cx="34" cy="6" r="5.5" fill="#fff"/><path d="M31 6h6" stroke="#08698c" stroke-width="2.8" stroke-linecap="round"/></svg>';
+          var svgFast = '<svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path d="M5 24a13 13 0 0 1 26 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 24h3.5M18 11v3.5M31 24h-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 24l8.5-7.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="18" cy="24" r="2.8" fill="currentColor"/><circle cx="34" cy="6" r="5.5" fill="#fff"/><path d="M31 6h6M34 3v6" stroke="#be3708" stroke-width="2.8" stroke-linecap="round"/></svg>';
           ctx.touchButtons([
             { id: "left", label: "◀", key: "left" },
-            { id: "up", label: ctx.t("slow"), key: "up" },
-            { id: "down", label: ctx.t("fast"), key: "down" },
+            { id: "up", label: ctx.t("slow"), aria: ctx.t("slowAria"), cls: "ce-speed ce-speed-slow", html: svgSlow + "<span>" + ctx.t("slow") + "</span>", key: "up" },
+            { id: "down", label: ctx.t("fast"), aria: ctx.t("fastAria"), cls: "ce-speed ce-speed-fast", html: svgFast + "<span>" + ctx.t("fast") + "</span>", key: "down" },
             { id: "right", label: "▶", key: "right" }
           ]);
           ctx.loop(function (dt) {

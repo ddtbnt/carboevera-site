@@ -114,6 +114,10 @@
 .ce-touch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .ce-touch button{font:inherit;font-weight:700;font-size:1.05rem;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);border-radius:14px;padding:.8rem 1.2rem;min-height:56px;min-width:64px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 .ce-touch button:active{outline:2px solid var(--gold2)}
+.ce-touch button.ce-speed{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:.45rem .3rem;font-size:.95rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;border-width:2px;color:#fff}
+.ce-touch button.ce-speed svg{width:40px;height:28px;flex:0 0 auto}
+.ce-touch button.ce-speed-slow{background:#08698c;border-color:#7dd3fc}
+.ce-touch button.ce-speed-fast{background:#be3708;border-color:#fdba74}
 .ce-dom{margin-top:10px}
 .ce-dom .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:6px 0}
 .ce-dom button{font:inherit;font-weight:600;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);border-radius:10px;padding:.5rem .8rem;cursor:pointer;min-height:44px}

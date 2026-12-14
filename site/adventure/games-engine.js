@@ -414,7 +414,7 @@ function boot(){
    restart:function(){startGame();},
    touchButtons:function(defs){
      var wrap=document.getElementById("ceTouch");wrap.innerHTML="";
-     defs.forEach(function(d){var b=document.createElement("button");b.type="button";b.textContent=d.label;b.setAttribute("aria-label",d.label);
+     defs.forEach(function(d){var b=document.createElement("button");b.type="button";if(d.html)b.innerHTML=d.html;else b.textContent=d.label;if(d.cls)b.className=d.cls;b.setAttribute("aria-label",d.aria||d.label);
        function on(e){e.preventDefault();if(d.key)keys[d.key]=true;if(d.onDown)d.onDown();else keyHandlers.forEach(function(h){h({key:d.id,down:true});});}
        function off(e){e.preventDefault();if(d.key)keys[d.key]=false;if(d.onUp)d.onUp();else if(!d.onDown)keyHandlers.forEach(function(h){h({key:d.id,down:false});});}
        b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off);
