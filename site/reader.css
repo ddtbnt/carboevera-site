@@ -39,13 +39,13 @@
   --reader-scale:1; --reader-lh:1.75; --reader-width:68ch;
   --read-size:calc(var(--reader-base) * var(--reader-scale));
 }
-/* V3.8 semantic tokens — Classic Blue default */
-:root,html[data-theme="blue"]{color-scheme:light;
-  --canvas:#F0F7FF; --surface:#FFFFFF; --surface-raised:#FFFFFF; --text:#17334E; --text-muted:#465D73; --heading:#102B43;
-  --link:#165DA0; --border:#C4D6E8; --header-bg:#2583D5; --header-text:#102B43; --action-bg:#165DA0; --action-text:#FFFFFF;
-  --focus-ring:#165DA0; --selection-bg:#B9D9F7; --selection-text:#102B43; --overlay:rgba(16,43,67,.55);
-  --reader-bg:#FFFFFF; --reader-text:#17334E; --success:#1E7A46; --warning:#8A5A00; --error:#B3261E;
-  --hero-a:#0B1026; --hero-b:#23396C; --hero-text:#FFFFFF; --hero-muted:#D9DEFF; --hero-card:rgba(255,255,255,.07); --hero-line:rgba(255,255,255,.16); --hero-accent:#FFD98A;}
+/* Classic Blue = expert cosmic palette (Science Exploration Universe V2) */
+:root,html[data-theme="blue"]{color-scheme:dark;
+  --canvas:#090D16; --surface:#111827; --surface-raised:#182236; --text:#F3F4F6; --text-muted:#CBD5E1; --heading:#FFFFFF;
+  --link:#38BDF8; --border:#1F2937; --header-bg:#090D16; --header-text:#F3F4F6; --action-bg:#38BDF8; --action-text:#090D16;
+  --focus-ring:#38BDF8; --selection-bg:rgba(56,189,248,.3); --selection-text:#E0F2FE; --overlay:rgba(9,13,22,.7);
+  --reader-bg:#111827; --reader-text:#F3F4F6; --success:#34D399; --warning:#F59E0B; --error:#FB7185;
+  --hero-a:#090D16; --hero-b:#182236; --hero-text:#FFFFFF; --hero-muted:#CBD5E1; --hero-card:rgba(24,34,54,.75); --hero-line:#1F2937; --hero-accent:#F59E0B;}
 html[data-theme="light"]{color-scheme:light;
   --canvas:#F5F6F8; --surface:#FFFFFF; --surface-raised:#FFFFFF; --text:#202B38; --text-muted:#526070; --heading:#202B38;
   --link:#165DA0; --border:#CCD3DB; --header-bg:#FFFFFF; --header-text:#202B38; --action-bg:#165DA0; --action-text:#FFFFFF;

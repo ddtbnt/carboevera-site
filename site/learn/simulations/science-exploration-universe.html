@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARBOEVERA · Science Exploration Universe V2.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cosmic: {
+              bg: '#090D16',
+              surface: '#111827',
+              elevated: '#182236',
+              border: '#1F2937',
+              cyan: '#38BDF8',
+              indigo: '#818CF8',
+              emerald: '#34D399',
+              amber: '#F59E0B',
+              rose: '#FB7185'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #090D16;
+      color: #F3F4F6;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090D16; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Subtle cosmic grid & starfield background */
+    .cosmic-grid {
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(129, 140, 248, 0.08) 0%, transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Custom range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #1E293B;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      background: #38BDF8;
+      margin-top: -5px;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+      border: 2px solid #090D16;
+    }
+
+    /* Uncertainty hatch pattern */
+    .uncertainty-hatch {
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(245, 158, 11, 0.12),
+        rgba(245, 158, 11, 0.12) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .pulse-glow { animation: pulseGlow 3s infinite ease-in-out; }
+  </style>
+</head>
+<body class="cosmic-grid min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-[#090D16]/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Left: Brand + Mobile Drawer Button -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="toggleLeftDrawerBtn" onclick="toggleLeftDrawer()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/70 transition hidden lg:inline-flex" title="Thu gọn/Mở rộng cây tri thức">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h10M4 18h16"/></svg>
+        </button>
+        <button onclick="switchMainView('learn')" class="flex items-center gap-2.5 text-left group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-emerald-400 p-[1.5px] shadow-lg shadow-sky-500/15">
+            <div class="w-full h-full bg-[#090D16] rounded-[10px] flex items-center justify-center">
+              <svg class="w-5 h-5 text-sky-400 group-hover:rotate-45 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="3" stroke-width="2"/>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)" stroke-width="1.5"/>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(35 12 12)" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold tracking-wider text-sm sm:text-base text-white">CARBOEVERA</span>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">V2.0</span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Science Exploration Universe</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Center: Main Navigation Tabs -->
+      <nav class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800 overflow-x-auto max-w-full">
+        <button onclick="switchMainView('learn')" id="nav-learn" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap bg-sky-500/15 text-sky-300 border border-sky-500/30">
+          LEARN
+        </button>
+        <button onclick="switchMainView('explore')" id="nav-explore" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition whitespace-nowrap">
+          EXPLORE MAPS
+        </button>
+        <button onclick="switchMainView('journey')" id="nav-journey" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition whitespace-nowrap">
+          JOURNEY
+        </button>
+        <button onclick="switchMainView('why')" id="nav-why" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition whitespace-nowrap flex items-center gap-1.5">
+          <span>WHY ENGINE</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        </button>
+      </nav>
+
+      <!-- Right: Global Search & Depth Pill Selector (L0-L5) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quick Search Trigger / Input -->
+        <div class="relative hidden md:block w-56 xl:w-72">
+          <input id="globalSearchInput" type="text" placeholder="Hỏi: Vì sao bầu trời xanh?..." 
+            onfocus="openSearchDropdown()" oninput="filterSearchQueries(this.value)"
+            class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-sky-400 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none transition" />
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+          
+          <!-- Instant Search Dropdown -->
+          <div id="searchDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-[#111827] border border-slate-700 rounded-2xl shadow-2xl p-2 z-50">
+            <div class="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400 flex justify-between">
+              <span>Câu hỏi thực tế & Đối tượng tri thức</span>
+              <button onclick="closeSearchDropdown()" class="text-slate-500 hover:text-white">ESC</button>
+            </div>
+            <div id="searchResultsList" class="space-y-1 max-h-72 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- Learning Depth Selector Pill (L0 - L5) -->
+        <div class="relative flex items-center bg-slate-900 border border-slate-700/80 rounded-xl p-0.5" title="Độ sâu học tập L0–L5 (Cùng một sự thật khoa học, cách trình bày thích ứng)">
+          <span class="text-[10px] font-mono text-slate-400 pl-2 pr-1 hidden sm:inline">ĐỘ SÂU:</span>
+          <select id="depthSelector" onchange="setLearningDepth(this.value)" class="bg-transparent text-xs font-mono font-semibold text-amber-300 px-2 py-1.5 rounded-lg outline-none cursor-pointer">
+            <option value="L0" class="bg-slate-900 text-white">L0 · Mầm non</option>
+            <option value="L1" class="bg-slate-900 text-white">L1 · Tiểu học</option>
+            <option value="L2" class="bg-slate-900 text-white" selected>L2 · THCS</option>
+            <option value="L3" class="bg-slate-900 text-white">L3 · THPT</option>
+            <option value="L4" class="bg-slate-900 text-white">L4 · Đại học</option>
+            <option value="L5" class="bg-slate-900 text-white">L5 · Nghiên cứu</option>
+          </select>
+        </div>
+
+        <!-- Inspector Toggle Button -->
+        <button onclick="toggleInspector()" class="p-2 rounded-xl bg-slate-900 border border-slate-700/80 text-sky-400 hover:bg-slate-800 transition relative" title="Mở/Đóng Knowledge Inspector">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-sky-400"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Strip -->
+    <div class="md:hidden px-3 pb-2.5">
+      <div class="relative">
+        <input type="text" placeholder="Tìm câu hỏi thực tế: Vì sao Mặt Trăng không rơi?..." 
+          oninput="mobileSearchTrigger(this.value)"
+          class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none focus:border-sky-400" />
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="flex-1 flex max-w-[1600px] w-full mx-auto relative">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: LEARN HOME (Unified Entry - No 7 Isolated Silos)              -->
+    <!-- ===================================================================== -->
+    <main id="view-learn" class="flex-1 px-4 sm:px-8 py-6 sm:py-10 space-y-10">
+      
+      <!-- Hero Banner -->
+      <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#111827] via-[#0F172A] to-[#131C31] border border-slate-800 p-6 sm:p-10 shadow-2xl">
+        <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-sky-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute left-1/3 -bottom-24 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none"></div>
+        
+        <div class="relative z-10 max-w-4xl space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-xs font-mono text-sky-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>KIẾN TRÚC HỌC TẬP LIÊN NGÀNH V2.0 · ICS 2026 · NASA/GPLATES PROVENANCE</span>
+          </div>
+          
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Đừng chỉ học từng môn.<br/>
+            <span class="bg-gradient-to-r from-sky-400 via-indigo-300 to-emerald-300 bg-clip-text text-transparent">Hãy học cách thế giới vận hành.</span>
+          </h1>
+          
+          <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+            Thế giới thực không chia thành 7 ngăn tủ độc lập. Bắt đầu từ một hiện tượng hoặc câu hỏi thực tế — CarboEvera kết nối <strong class="text-sky-300 font-medium">Toán học</strong> và <strong class="text-indigo-300 font-medium">Ngôn ngữ học</strong> làm công cụ xuyên suốt để khám phá Vật lý, Hóa học, Sinh học, Trái Đất và Vũ trụ.
+          </p>
+
+          <!-- Cross-cutting Pill Strip -->
+          <div class="pt-2 flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-mono text-slate-400 mr-1">TRỤC XUYÊN SUỐT:</span>
+            <button onclick="openWorkspace('multilens', 'water')" class="px-3 py-1.5 rounded-xl bg-sky-500/10 text-sky-300 border border-sky-500/30 hover:bg-sky-500/20 transition flex items-center gap-1.5">
+              <span>∑ Toán học (Định lượng & Mô hình)</span>
+            </button>
+            <button onclick="openWorkspace('multilens', 'carbon')" class="px-3 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/20 transition flex items-center gap-1.5">
+              <span>⌘ Ngôn ngữ học (Khái niệm & Lập luận)</span>
+            </button>
+            <button onclick="switchMainView('why')" class="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 transition flex items-center gap-1.5">
+              <span>◈ Bằng chứng & Tư duy biện chứng</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- A. EXPLORE BY REAL-WORLD QUESTION -->
+      <section class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs text-sky-400 uppercase tracking-wider">A · Khởi đầu từ hiện tượng</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Khám phá theo câu hỏi thực tế</h2>
+          </div>
+          <p class="text-xs text-slate-400">Người học không cần biết trước câu hỏi thuộc môn nào</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Question Card 1 -->
+          <div onclick="openWorkspace('orbital')" class="group cursor-pointer rounded-2xl bg-[#111827] hover:bg-[#162033] border border-slate-800 hover:border-sky-500/50 p-5 transition flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">PHYSICS LAB</span>
+                <span class="text-slate-500 group-hover:text-sky-400 transition">→</span>
+              </div>
+              <h3 class="font-bold text-base text-white group-hover:text-sky-300 transition">Vì sao Mặt Trăng không rơi xuống Trái Đất?</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">Thay đổi vận tốc tiếp tuyến và khoảng cách để quan sát quỹ đạo tròn, elip, va chạm hay thoát ly.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80 text-[10px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300">Vật lý</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300">Toán: Vector</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-indigo-300">Thiên văn</span>
+            </div>
+          </div>
+
+          <!-- Question Card 2 -->
+          <div onclick="openWorkspace('earth')" class="group cursor-pointer rounded-2xl bg-[#111827] hover:bg-[#162033] border border-slate-800 hover:border-emerald-500/50 p-5 transition flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">EARTH TIME MACHINE</span>
+                <span class="text-slate-500 group-hover:text-emerald-400 transition">→</span>
+              </div>
+              <h3 class="font-bold text-base text-white group-hover:text-emerald-300 transition">Vì sao một vùng đất từng dưới biển lại trở thành núi?</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">Tua ngược thời gian địa chất về siêu lục địa Pangaea và theo dõi sự hội tụ mảng kiến tạo nâng đáy biển thành dãy núi.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80 text-[10px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-300">Địa chất</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300">Vật lý</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300">Hóa thạch</span>
+            </div>
+          </div>
+
+          <!-- Question Card 3 -->
+          <div onclick="openWorkspace('cosmic')" class="group cursor-pointer rounded-2xl bg-[#111827] hover:bg-[#162033] border border-slate-800 hover:border-indigo-500/50 p-5 transition flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">COSMIC EXPLORER</span>
+                <span class="text-slate-500 group-hover:text-indigo-400 transition">→</span>
+              </div>
+              <h3 class="font-bold text-base text-white group-hover:text-indigo-300 transition">Một ngôi sao tạo ra các nguyên tố hóa học như thế nào?</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">Điều chỉnh khối lượng sao ban đầu để theo dõi phản ứng nhiệt hạch và số phận sao lùn trắng hay siêu tân tinh.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80 text-[10px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-indigo-300">Thiên văn</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-rose-300">Hóa học</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300">Hạt nhân</span>
+            </div>
+          </div>
+
+          <!-- Question Card 4 -->
+          <div onclick="openWorkspace('multilens', 'kpg')" class="group cursor-pointer rounded-2xl bg-[#111827] hover:bg-[#162033] border border-slate-800 hover:border-amber-500/50 p-5 transition flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">MULTI-LENS ATLAS</span>
+                <span class="text-slate-500 group-hover:text-amber-400 transition">→</span>
+              </div>
+              <h3 class="font-bold text-base text-white group-hover:text-amber-300 transition">Khủng long tuyệt chủng như thế nào (Ranh giới K–Pg)?</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">Kết nối bằng chứng lớp trầm tích Iridium, va chạm thiên thể, biến đổi khí hậu và phân biệt dữ kiện với giả thuyết.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-800/80 text-[10px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-300">Sinh học</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300">Địa hóa</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300">Ngôn ngữ</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. EXPLORE BY SPECIALIZED ATLAS (4 Interactive Engines) -->
+      <section class="space-y-4">
+        <div>
+          <span class="font-mono text-xs text-indigo-400 uppercase tracking-wider">B · Giao diện khám phá đặc trưng</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white">Bản đồ & Phòng thí nghiệm tương tác</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button onclick="openWorkspace('orbital')" class="text-left p-5 rounded-2xl bg-gradient-to-b from-sky-950/40 to-[#111827] border border-sky-500/30 hover:border-sky-400 transition space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center font-mono font-bold text-lg">⚛</div>
+            <div>
+              <h3 class="font-bold text-white">Physics Phenomena Lab</h3>
+              <p class="text-xs text-slate-400 mt-1">Mô phỏng quỹ đạo hấp dẫn, vector vận tốc, lực hướng tâm và các định luật tự nhiên.</p>
+            </div>
+            <span class="inline-block font-mono text-[11px] text-sky-400">Mở mô phỏng Canvas →</span>
+          </button>
+
+          <button onclick="openWorkspace('earth')" class="text-left p-5 rounded-2xl bg-gradient-to-b from-emerald-950/40 to-[#111827] border border-emerald-500/30 hover:border-emerald-400 transition space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-mono font-bold text-lg">🌍</div>
+            <div>
+              <h3 class="font-bold text-white">Earth Time Machine</h3>
+              <p class="text-xs text-slate-400 mt-1">Tái dựng cổ địa lý 4.54 tỷ năm, trôi dạt lục địa Pangaea, lớp hóa thạch và chỉ số bất định.</p>
+            </div>
+            <span class="inline-block font-mono text-[11px] text-emerald-400">Du hành thời gian địa chất →</span>
+          </button>
+
+          <button onclick="openWorkspace('cosmic')" class="text-left p-5 rounded-2xl bg-gradient-to-b from-indigo-950/40 to-[#111827] border border-indigo-500/30 hover:border-indigo-400 transition space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-mono font-bold text-lg">✦</div>
+            <div>
+              <h3 class="font-bold text-white">Cosmic Explorer</h3>
+              <p class="text-xs text-slate-400 mt-1">Địa chỉ vũ trụ từ Trái Đất đến Vũ trụ quan sát được & mô phỏng tiến hóa vòng đời sao.</p>
+            </div>
+            <span class="inline-block font-mono text-[11px] text-indigo-400">Khám phá không–thời gian →</span>
+          </button>
+
+          <button onclick="openWorkspace('multilens', 'water')" class="text-left p-5 rounded-2xl bg-gradient-to-b from-amber-950/40 to-[#111827] border border-amber-500/30 hover:border-amber-400 transition space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-mono font-bold text-lg">❖</div>
+            <div>
+              <h3 class="font-bold text-white">Multi-Lens Reality Hub</h3>
+              <p class="text-xs text-slate-400 mt-1">Một thực thể (Nước, Carbon, K-Pg) dưới 7 lăng kính ngành học để xóa bỏ rào cản môn học.</p>
+            </div>
+            <span class="inline-block font-mono text-[11px] text-amber-400">Xem mạng lưới liên ngành →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- C & D. 12 REFERENCE LESSONS MATRIX (Section 13) -->
+      <section class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">C · Ma trận kiểm chứng kiến trúc (Mục 13)</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-white">12 Trải nghiệm học tập liên ngành tiêu biểu</h2>
+          </div>
+          <span class="text-xs font-mono text-slate-400">Nhấp vào bất kỳ bài học nào để mở Workspace 3 ngăn</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-[#111827]">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] font-mono uppercase text-slate-400 bg-slate-900/60">
+                <th class="py-3 px-4 w-12">#</th>
+                <th class="py-3 px-4">Câu hỏi / Bài học thực tế</th>
+                <th class="py-3 px-4">Trục chính</th>
+                <th class="py-3 px-4 hidden md:table-cell">Công cụ & Ngành kết nối</th>
+                <th class="py-3 px-4 text-right">Trải nghiệm</th>
+              </tr>
+            </thead>
+            <tbody id="lessonsMatrixBody" class="divide-y divide-slate-800/70 text-xs sm:text-sm">
+              <!-- Populated dynamically by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: INTERACTIVE LESSON & ATLAS WORKSPACE (3-Pane Architecture)    -->
+    <!-- ===================================================================== -->
+    <div id="view-explore" class="hidden flex-1 flex flex-col lg:flex-row min-h-[calc(100vh-4rem)]">
+      
+      <!-- PANE 1: LEFT NAVIGATION DRAWER (Collapsible Subject/Phenomenon Tree) -->
+      <aside id="leftNavDrawer" class="w-full lg:w-72 xl:w-80 shrink-0 bg-[#0D1320] border-b lg:border-b-0 lg:border-r border-slate-800/90 p-4 space-y-5 overflow-y-auto">
+        
+        <!-- Breadcrumb -->
+        <div class="space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">VỊ TRÍ TRONG CÂY TRI THỨC</div>
+          <div id="workspaceBreadcrumb" class="text-xs font-mono text-sky-300 flex flex-wrap items-center gap-1">
+            <span>CarboEvera</span>
+            <span class="text-slate-600">/</span>
+            <span>Physics Lab</span>
+            <span class="text-slate-600">/</span>
+            <span class="text-white">Quỹ đạo hấp dẫn</span>
+          </div>
+        </div>
+
+        <!-- Atlas Switcher Tree -->
+        <div class="space-y-2">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">BẢN ĐỒ & MÔ PHỎNG</div>
+          <div class="space-y-1.5">
+            <button onclick="openWorkspace('orbital')" id="tree-orbital" class="tree-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between bg-sky-500/15 text-sky-300 border border-sky-500/30">
+              <span class="flex items-center gap-2"><span>⚛</span> Physics: Quỹ đạo Mặt Trăng</span>
+              <span class="font-mono text-[10px] opacity-75">SIM</span>
+            </button>
+            <button onclick="openWorkspace('earth')" id="tree-earth" class="tree-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between text-slate-300 hover:bg-slate-800/70 transition">
+              <span class="flex items-center gap-2"><span>🌍</span> Earth Time Machine (ICS)</span>
+              <span class="font-mono text-[10px] opacity-75">4.5Ga</span>
+            </button>
+            <button onclick="openWorkspace('cosmic')" id="tree-cosmic" class="tree-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between text-slate-300 hover:bg-slate-800/70 transition">
+              <span class="flex items-center gap-2"><span>✦</span> Cosmic Explorer & Vòng đời sao</span>
+              <span class="font-mono text-[10px] opacity-75">3D/2D</span>
+            </button>
+            <button onclick="openWorkspace('multilens', 'water')" id="tree-multilens" class="tree-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between text-slate-300 hover:bg-slate-800/70 transition">
+              <span class="flex items-center gap-2"><span>❖</span> Thực thể liên ngành (Nước / C)</span>
+              <span class="font-mono text-[10px] opacity-75">HUB</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cross-Cutting Tool Overlays (Toán học & Ngôn ngữ học) -->
+        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-amber-400">CÔNG CỤ XUYÊN SUỐT (TẦNG A)</div>
+          
+          <label class="flex items-center justify-between cursor-pointer text-xs">
+            <span class="text-slate-300 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              <span>Lớp phủ Toán học (Định lượng)</span>
+            </span>
+            <input type="checkbox" id="toggleMathOverlay" checked onchange="toggleCrossCuttingOverlays()" class="accent-sky-400 w-4 h-4 rounded" />
+          </label>
+
+          <label class="flex items-center justify-between cursor-pointer text-xs">
+            <span class="text-slate-300 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+              <span>Lớp phủ Ngôn ngữ (Thuật ngữ)</span>
+            </span>
+            <input type="checkbox" id="toggleLangOverlay" checked onchange="toggleCrossCuttingOverlays()" class="accent-indigo-400 w-4 h-4 rounded" />
+          </label>
+        </div>
+
+        <!-- Related Knowledge Objects -->
+        <div class="space-y-2">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">ĐỐI TƯỢNG TRI THỨC LIÊN QUAN</div>
+          <div id="leftRelatedObjects" class="flex flex-wrap gap-1.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- PANE 2: CENTRAL MAIN EXPERIENCE STAGE -->
+      <section class="flex-1 flex flex-col min-w-0 bg-[#090D16]">
+        
+        <!-- Top Stage Header + 3 Content Depth Layers (Understand | Explore | Investigate) -->
+        <div class="px-4 sm:px-6 py-4 border-b border-slate-800/80 bg-[#0C1220] flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="stageDomainBadge" class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">PHYSICS LAB</span>
+              <span id="stageDepthIndicator" class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">CẤP ĐỘ L2 · THCS</span>
+            </div>
+            <h2 id="stageTitle" class="text-lg sm:text-xl font-bold text-white mt-1">Vì sao Mặt Trăng không rơi xuống Trái Đất?</h2>
+          </div>
+
+          <!-- 3 Content Depth Tabs -->
+          <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800 self-start xl:self-auto">
+            <button onclick="switchContentLayer('understand')" id="layer-understand" class="layer-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+              1. UNDERSTAND
+            </button>
+            <button onclick="switchContentLayer('explore')" id="layer-explore" class="layer-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30 transition">
+              2. EXPLORE (Mô phỏng)
+            </button>
+            <button onclick="switchContentLayer('investigate')" id="layer-investigate" class="layer-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+              3. INVESTIGATE (Bằng chứng)
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage Dynamic Body -->
+        <div class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-6">
+          
+          <!-- LAYER 1: UNDERSTAND (Depth-calibrated explanation L0-L5) -->
+          <div id="content-layer-understand" class="hidden space-y-5 max-w-4xl">
+            <div class="p-5 sm:p-6 rounded-2xl bg-[#111827] border border-slate-800 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <span class="font-mono text-xs text-sky-400">GIẢI THÍCH HIỆU CHỈNH THEO ĐỘ SÂU (<span class="depth-label-text">L2 · THCS</span>)</span>
+                <span class="text-xs text-slate-400">Đổi bậc L0–L5 ở thanh trên cùng để xem sự thích ứng</span>
+              </div>
+              <div id="understandBodyText" class="text-sm sm:text-base text-slate-200 leading-relaxed space-y-3"></div>
+            </div>
+
+            <!-- Cross-cutting Callouts inside Understand -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div id="understandMathBox" class="p-5 rounded-2xl bg-sky-950/20 border border-sky-500/30 space-y-2">
+                <div class="font-mono text-xs text-sky-400 font-semibold">∑ CÔNG CỤ TOÁN HỌC ĐI CÙNG</div>
+                <div id="understandMathText" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+              </div>
+              <div id="understandLangBox" class="p-5 rounded-2xl bg-indigo-950/20 border border-indigo-500/30 space-y-2">
+                <div class="font-mono text-xs text-indigo-400 font-semibold">⌘ CHÍNH XÁC NGÔN NGỮ & THUẬT NGỮ</div>
+                <div id="understandLangText" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAYER 2: EXPLORE (Interactive Simulations) -->
+          <div id="content-layer-explore" class="space-y-5">
+            
+            <!-- SIMULATION A: ORBITAL MECHANICS (Physics Lab) -->
+            <div id="sim-orbital" class="space-y-4">
+              <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+                <!-- Interactive Canvas Container -->
+                <div class="xl:col-span-2 rounded-2xl bg-[#060911] border border-slate-800 overflow-hidden relative flex flex-col">
+                  <div class="px-4 py-2.5 bg-slate-900/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="font-mono text-sky-300 flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                      MÔ PHỎNG HẤP DẪN NEWTON 2D
+                    </span>
+                    <div class="flex items-center gap-3 font-mono text-[11px]">
+                      <span id="orbitStatusBadge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">QUỸ ĐẠO ỔN ĐỊNH</span>
+                      <button onclick="resetOrbitalSim()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition">↺ Đặt lại</button>
+                    </div>
+                  </div>
+                  <div class="relative w-full h-[360px] sm:h-[420px]">
+                    <canvas id="orbitalCanvas" class="w-full h-full block"></canvas>
+                    <!-- Live Telemetry Overlay -->
+                    <div class="absolute bottom-3 left-3 bg-[#090D16]/85 backdrop-blur border border-slate-800 rounded-xl p-2.5 font-mono text-[11px] space-y-1 pointer-events-none">
+                      <div class="text-slate-400">Vận tốc tiếp tuyến (v): <span id="teleVelocity" class="text-emerald-400 font-bold">1.02 km/s</span></div>
+                      <div class="text-slate-400">Khoảng cách tâm (r): <span id="teleDistance" class="text-sky-400 font-bold">384,400 km</span></div>
+                      <div class="text-slate-400">Gia tốc hướng tâm (a_c): <span id="teleAccel" class="text-amber-400 font-bold">2.72 mm/s²</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Controls & Cross-Cutting Math/Language Panel -->
+                <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                  <div class="space-y-4">
+                    <h3 class="font-bold text-sm text-white border-b border-slate-800 pb-2">Biến đầu vào & Điều kiện biên</h3>
+                    
+                    <div class="space-y-1.5">
+                      <div class="flex justify-between text-xs">
+                        <span class="text-slate-300">Vận tốc tiếp tuyến ban đầu</span>
+                        <span id="velSliderVal" class="font-mono text-emerald-400 font-semibold">1.00× (v₀)</span>
+                      </div>
+                      <input id="velSlider" type="range" min="0.2" max="1.65" step="0.05" value="1.00" oninput="updateOrbitalParams()" class="w-full" />
+                      <div class="flex justify-between text-[10px] font-mono text-slate-500">
+                        <span>0.2× (Rơi va chạm)</span>
+                        <span>1.0× (Tròn)</span>
+                        <span>1.41× (Thoát ly)</span>
+                      </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                      <div class="flex justify-between text-xs">
+                        <span class="text-slate-300">Bán kính quỹ đạo ban đầu (r)</span>
+                        <span id="distSliderVal" class="font-mono text-sky-400 font-semibold">150 px (384k km)</span>
+                      </div>
+                      <input id="distSlider" type="range" min="90" max="210" step="5" value="150" oninput="updateOrbitalParams()" class="w-full" />
+                    </div>
+
+                    <div class="space-y-2 pt-1">
+                      <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                        <input id="showVelVector" type="checkbox" checked class="accent-emerald-400" />
+                        <span>Hiển thị Vector vận tốc tiếp tuyến (<span class="font-mono text-emerald-400">v⃗</span>)</span>
+                      </label>
+                      <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                        <input id="showGravVector" type="checkbox" checked class="accent-amber-400" />
+                        <span>Hiển thị Vector lực hấp dẫn (<span class="font-mono text-amber-400">F⃗_g</span>)</span>
+                      </label>
+                      <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                        <input id="showTrail" type="checkbox" checked class="accent-sky-400" />
+                        <span>Vẽ vết quỹ đạo (Trajectory)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Live Math & Language Overlay Box -->
+                  <div class="math-overlay-box p-3 rounded-xl bg-slate-900/90 border border-sky-500/30 text-xs space-y-1.5">
+                    <div class="font-mono text-[10px] text-sky-400 uppercase">∑ Định luật Kepler & Newton</div>
+                    <p class="font-mono text-[11px] text-slate-200">v_tròn = √(G·M / r) &nbsp;|&nbsp; v_thoát = √2 · v_tròn</p>
+                    <p class="lang-overlay-box text-[11px] text-indigo-300 pt-1 border-t border-slate-800">
+                      <strong>Ngôn ngữ chính xác:</strong> Mặt Trăng <em>đang rơi tự do</em> về phía Trái Đất, nhưng vận tốc ngang đủ lớn khiến bề mặt Trái Đất cong đi đúng bằng độ rơi của nó.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SIMULATION B: EARTH TIME MACHINE (Paleogeography & Plate Tectonics) -->
+            <div id="sim-earth" class="hidden space-y-4">
+              <div class="rounded-2xl bg-[#111827] border border-slate-800 p-4 sm:p-5 space-y-4">
+                
+                <!-- Geological Time Scrubber Header -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span id="geoEraName" class="font-bold text-base sm:text-lg text-emerald-300">Kỷ Permi – Trias · Siêu lục địa Pangaea</span>
+                      <span id="geoMaBadge" class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">250 Ma (Triệu năm trước)</span>
+                    </div>
+                    <p id="geoSummaryDesc" class="text-xs text-slate-400 mt-1">Các lục địa hội tụ thành một khối đất liền khổng lồ bao quanh bởi siêu đại dương Panthalassa.</p>
+                  </div>
+
+                  <!-- Confidence / Provenance Badge -->
+                  <div id="geoConfidenceBadge" class="px-3 py-2 rounded-xl bg-slate-900 border border-amber-500/40 text-xs shrink-0">
+                    <div class="font-mono text-[10px] text-amber-400 uppercase">ĐỘ TIN CẬY TÁI DỰNG (ICS / GPLATES)</div>
+                    <div id="geoConfidenceText" class="font-medium text-slate-200">Model Reconstruction + Cổ từ & Hóa thạch</div>
+                  </div>
+                </div>
+
+                <!-- Interactive Era Preset Buttons & Timeline Slider -->
+                <div class="space-y-3">
+                  <div class="flex flex-wrap gap-1.5">
+                    <button onclick="setEarthEpoch(0)" class="epoch-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300">4,540 Ma · Hadean</button>
+                    <button onclick="setEarthEpoch(1)" class="epoch-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300">541 Ma · Bùng nổ Cambri</button>
+                    <button onclick="setEarthEpoch(2)" class="epoch-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">250 Ma · Pangaea</button>
+                    <button onclick="setEarthEpoch(3)" class="epoch-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300">66 Ma · Phấn Trắng (K–Pg)</button>
+                    <button onclick="setEarthEpoch(4)" class="epoch-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-300">0 Ma · Hiện tại</button>
+                    <button onclick="setEarthEpoch(5)" class="epoch-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-amber-300">+50 Ma · Kịch bản tương lai</button>
+                  </div>
+
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono text-[11px] text-slate-400">Quá khứ sâu</span>
+                    <input id="earthEpochSlider" type="range" min="0" max="5" step="1" value="2" oninput="setEarthEpoch(parseInt(this.value))" class="flex-1" />
+                    <span class="font-mono text-[11px] text-amber-400">Tương lai</span>
+                  </div>
+                </div>
+
+                <!-- Globe Canvas + Layer Toggles -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                  <div class="lg:col-span-2 relative rounded-2xl bg-[#050A14] border border-slate-800 h-[340px] sm:h-[380px] overflow-hidden flex items-center justify-center">
+                    <canvas id="earthCanvas" class="w-full h-full block"></canvas>
+                    
+                    <!-- Legend overlay -->
+                    <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-[#090D16]/85 backdrop-blur px-3 py-2 rounded-xl border border-slate-800 text-[11px] font-mono">
+                      <div class="flex items-center gap-3">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/70 inline-block"></span> Lục địa tái dựng</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/80 inline-block"></span> Ranh giới mảng / Tạo núi</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Mẫu hóa thạch</span>
+                      </div>
+                      <span class="text-slate-400">Bản đồ mô hình hóa, không phải ảnh vệ tinh</span>
+                    </div>
+                  </div>
+
+                  <!-- Map Layers & Geological Data -->
+                  <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-4">
+                    <div class="font-mono text-xs text-emerald-400 uppercase">Lớp dữ liệu địa chất (Layers)</div>
+                    <div class="space-y-2 text-xs">
+                      <label class="flex items-center justify-between cursor-pointer">
+                        <span class="text-slate-300">1. Ranh giới mảng kiến tạo</span>
+                        <input id="layerPlates" type="checkbox" checked onchange="drawEarthGlobe()" class="accent-rose-400" />
+                      </label>
+                      <label class="flex items-center justify-between cursor-pointer">
+                        <span class="text-slate-300">2. Phân bố hóa thạch (Mesosaurus/Glossopteris)</span>
+                        <input id="layerFossils" type="checkbox" checked onchange="drawEarthGlobe()" class="accent-amber-400" />
+                      </label>
+                      <label class="flex items-center justify-between cursor-pointer">
+                        <span class="text-slate-300">3. Vùng băng hà & Khí hậu cổ</span>
+                        <input id="layerClimate" type="checkbox" onchange="drawEarthGlobe()" class="accent-sky-400" />
+                      </label>
+                      <label class="flex items-center justify-between cursor-pointer">
+                        <span class="text-amber-300">4. Lưới phủ bất định (Uncertainty Overlay)</span>
+                        <input id="layerUncertainty" type="checkbox" checked onchange="drawEarthGlobe()" class="accent-amber-400" />
+                      </label>
+                    </div>
+
+                    <div id="geoEpochFacts" class="p-3 rounded-xl bg-[#090D16] border border-slate-800 text-xs space-y-1.5 text-slate-300">
+                      <!-- Populated dynamically -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SIMULATION C: COSMIC EXPLORER & STAR LIFE SIMULATOR -->
+            <div id="sim-cosmic" class="hidden space-y-4">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                
+                <!-- Mode 1: Cosmic Address Scale Zoomer -->
+                <div class="rounded-2xl bg-[#111827] border border-slate-800 p-5 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="font-mono text-[10px] text-indigo-400 uppercase">CHẾ ĐỘ 1 · ĐỊA CHỈ VŨ TRỤ</span>
+                      <h3 class="font-bold text-base text-white">Tuyến điều hướng quy mô không gian</h3>
+                    </div>
+                    <span id="cosmicScaleBadge" class="font-mono text-xs px-2.5 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">10⁷ m</span>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <input id="cosmicAddressSlider" type="range" min="0" max="6" step="1" value="2" oninput="updateCosmicAddress(parseInt(this.value))" class="w-full" />
+                    <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                      <span>Trái Đất</span>
+                      <span>Hệ Mặt Trời</span>
+                      <span>Ngân Hà</span>
+                      <span>Vũ trụ quan sát</span>
+                    </div>
+                  </div>
+
+                  <div id="cosmicAddressCard" class="p-4 rounded-2xl bg-[#090D16] border border-indigo-500/30 space-y-2">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <!-- Mode 2: Star Life Simulator -->
+                <div class="rounded-2xl bg-[#111827] border border-slate-800 p-5 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="font-mono text-[10px] text-amber-400 uppercase">CHẾ ĐỘ 2 · STAR LIFE SIMULATOR</span>
+                      <h3 class="font-bold text-base text-white">Khối lượng sao & Nguồn gốc nguyên tố</h3>
+                    </div>
+                    <span id="starMassBadge" class="font-mono text-xs px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">1.0 M☉</span>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs">
+                      <span class="text-slate-300">Khối lượng ban đầu (so với Mặt Trời M☉)</span>
+                      <span id="starTypeLabel" class="font-mono text-amber-300">Sao dãy chính kiểu Mặt Trời</span>
+                    </div>
+                    <input id="starMassSlider" type="range" min="0.3" max="25" step="0.5" value="1.0" oninput="updateStarLife(parseFloat(this.value))" class="w-full" />
+                  </div>
+
+                  <div id="starEvolutionStage" class="p-4 rounded-2xl bg-[#090D16] border border-slate-800 space-y-3">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- SIMULATION D: MULTI-LENS REAL-WORLD ENTITY EXPLORER (Mục 5) -->
+            <div id="sim-multilens" class="hidden space-y-4">
+              <div class="rounded-2xl bg-[#111827] border border-slate-800 p-5 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                  <div>
+                    <span class="font-mono text-[10px] text-amber-400 uppercase">MỤC 5 · MỘT THẾ GIỚI THỰC, NHIỀU GÓC NHÌN KHOA HỌC</span>
+                    <h3 class="font-bold text-lg text-white">Chọn thực thể trung tâm để chiếu qua 7 lăng kính ngành học</h3>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button onclick="selectMultiLensEntity('water')" id="ml-btn-water" class="ml-entity-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40">💧 Nước (H₂O)</button>
+                    <button onclick="selectMultiLensEntity('carbon')" id="ml-btn-carbon" class="ml-entity-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">⬢ Carbon (C)</button>
+                    <button onclick="selectMultiLensEntity('kpg')" id="ml-btn-kpg" class="ml-entity-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">☄ Tuyệt chủng K–Pg</button>
+                  </div>
+                </div>
+
+                <div id="multiLensGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- LAYER 3: INVESTIGATE (Evidence, Provenance, Uncertainty & Open Questions) -->
+          <div id="content-layer-investigate" class="hidden space-y-5 max-w-4xl">
+            <div class="p-5 sm:p-6 rounded-2xl bg-[#111827] border border-slate-800 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                <span class="font-mono text-xs text-emerald-400 uppercase">PROVENANCE · BẰNG CHỨNG & GIỚI HẠN MÔ HÌNH</span>
+                <span id="invVersionBadge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Version 2.0.2026-12</span>
+              </div>
+              
+              <div id="investigateContent" class="space-y-4 text-xs sm:text-sm text-slate-300">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PANE 3: RIGHT KNOWLEDGE INSPECTOR (Slide-over / Docked on Desktop, Bottom Sheet on Mobile) -->
+      <aside id="rightInspector" class="w-full lg:w-80 xl:w-96 shrink-0 bg-[#0D1320] border-t lg:border-t-0 lg:border-l border-slate-800/90 p-4 sm:p-5 space-y-4 overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-200">Knowledge Inspector</span>
+          </div>
+          <button onclick="toggleInspector()" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800/70">Ẩn</button>
+        </div>
+
+        <!-- Selected Knowledge Object Card -->
+        <div id="inspectorBody" class="space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: CROSS-DISCIPLINARY JOURNEYS                                   -->
+    <!-- ===================================================================== -->
+    <main id="view-journey" class="hidden flex-1 px-4 sm:px-8 py-8 max-w-6xl mx-auto space-y-8">
+      <div class="space-y-2">
+        <span class="font-mono text-xs text-indigo-400 uppercase tracking-wider">EXPLORE BY JOURNEY · HÀNH TRÌNH LIÊN NGÀNH</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Từ Big Bang đến Trái Đất và Sự Sống</h2>
+        <p class="text-sm text-slate-400">Mỗi chặng kết nối nhiều ngành khoa học theo tiến trình lịch sử tự nhiên và tư duy duy vật biện chứng.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-[#111827] border border-slate-800 space-y-4">
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-indigo-500/15 text-indigo-300">HÀNH TRÌNH 01</span>
+          <h3 class="text-lg font-bold text-white">Từ Hạt nhân Sao đến Nguyên tử Sự sống</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Theo chân nguyên tử Carbon được tổng hợp trong lõi sao khổng lồ, phát tán qua siêu tân tinh, ngưng tụ thành Trái Đất và cấu tạo nên phân tử DNA.</p>
+          <div class="space-y-2 pt-2 border-t border-slate-800 text-xs font-mono text-slate-300">
+            <div>1. Nhiệt hạch sao (Thiên văn + Vật lý)</div>
+            <div>2. Liên kết cộng hóa trị (Hóa học)</div>
+            <div>3. Chu trình Carbon & Khí hậu (Địa chất)</div>
+            <div>4. Trao đổi chất tế bào (Sinh học)</div>
+          </div>
+          <button onclick="openWorkspace('multilens', 'carbon')" class="w-full py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-xs font-semibold transition">
+            Bắt đầu hành trình Carbon →
+          </button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#111827] border border-slate-800 space-y-4">
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300">HÀNH TRÌNH 02</span>
+          <h3 class="text-lg font-bold text-white">Lịch sử Biến đổi Hành tinh Trái Đất</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Từ Hadean nóng chảy đến đại dương cổ, sự hình thành và tan rã của siêu lục địa Pangaea và tác động lên tiến hóa sinh giới.</p>
+          <div class="space-y-2 pt-2 border-t border-slate-800 text-xs font-mono text-slate-300">
+            <div>1. Cấu trúc lõi & Từ trường (Địa vật lý)</div>
+            <div>2. Đối lưu Manti & Mảng kiến tạo (Vật lý)</div>
+            <div>3. Phân bố hóa thạch cổ (Cổ sinh vật)</div>
+            <div>4. Đọc bản đồ bất định (Toán + Ngôn ngữ)</div>
+          </div>
+          <button onclick="openWorkspace('earth')" class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition">
+            Mở Earth Time Machine →
+          </button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#111827] border border-slate-800 space-y-4">
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-sky-500/15 text-sky-300">HÀNH TRÌNH 03</span>
+          <h3 class="text-lg font-bold text-white">Hành trình của Nước trong Hệ Mặt Trời</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Tại sao phân tử H₂O phân cực lại quyết định khí hậu đại dương, bào mòn núi non và khả năng tồn tại sự sống ngoài Trái Đất?</p>
+          <div class="space-y-2 pt-2 border-t border-slate-800 text-xs font-mono text-slate-300">
+            <div>1. Góc liên kết 104.5° (Hóa học + Hình học)</div>
+            <div>2. Nhiệt dung riêng & Thủy triều (Vật lý)</div>
+            <div>3. Chu trình thủy văn (Địa lý)</div>
+            <div>4. Băng trên Europa & Enceladus (Thiên văn)</div>
+          </div>
+          <button onclick="openWorkspace('multilens', 'water')" class="w-full py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-semibold transition">
+            Khám phá Thực thể Nước →
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: GLOBAL WHY ENGINE (Mục 8 - Atomic Propositions & Provenance)  -->
+    <!-- ===================================================================== -->
+    <main id="view-why" class="hidden flex-1 px-4 sm:px-8 py-8 max-w-6xl mx-auto space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-5">
+        <div class="space-y-1.5">
+          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">MỤC 8 · GLOBAL WHY ENGINE</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Phân rã câu hỏi khoa học thành các mệnh đề có bằng chứng</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Không gắn một nhãn trạng thái chung cho chủ đề phức tạp. Mỗi mệnh đề có trạng thái bằng chứng và ngành kiểm chứng riêng.</p>
+        </div>
+        <div class="font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-amber-300">
+          Đang hiển thị ở độ sâu: <span class="depth-label-text font-bold">L2 · THCS</span>
+        </div>
+      </div>
+
+      <!-- Question Selector Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="selectWhyQuestion('magnetic')" id="why-btn-magnetic" class="why-q-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+          Vì sao Trái Đất có từ trường?
+        </button>
+        <button onclick="selectWhyQuestion('sky')" id="why-btn-sky" class="why-q-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">
+          Vì sao bầu trời có màu xanh?
+        </button>
+        <button onclick="selectWhyQuestion('continents')" id="why-btn-continents" class="why-q-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600">
+          Vì sao các lục địa trôi dạt?
+        </button>
+      </div>
+
+      <!-- Why Engine Decomposition Output -->
+      <div id="whyEngineContainer" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT ENGINE: STATE, SIMULATIONS, KNOWLEDGE GRAPH & L0-L5 ADAPTATION -->
+  <!-- ========================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. GLOBAL STATE & KNOWLEDGE DATABASE (V2.0 Specification)
+    // -------------------------------------------------------------------------
+    const state = {
+      currentView: 'learn',         // 'learn' | 'explore' | 'journey' | 'why'
+      currentSim: 'orbital',        // 'orbital' | 'earth' | 'cosmic' | 'multilens'
+      currentLayer: 'explore',      // 'understand' | 'explore' | 'investigate'
+      depth: 'L2',                  // 'L0' | 'L1' | 'L2' | 'L3' | 'L4' | 'L5'
+      selectedEntity: 'water',      // 'water' | 'carbon' | 'kpg'
+      selectedWhy: 'magnetic',      // 'magnetic' | 'sky' | 'continents'
+      selectedObjectId: 'gravity_orbit',
+      earthEpochIdx: 2,
+      cosmicScaleIdx: 2,
+      starMass: 1.0,
+      leftDrawerOpen: true,
+      inspectorOpen: true
+    };
+
+    const depthLabels = {
+      L0: 'L0 · Mầm non',
+      L1: 'L1 · Tiểu học',
+      L2: 'L2 · THCS',
+      L3: 'L3 · THPT',
+      L4: 'L4 · Đại học',
+      L5: 'L5 · Nghiên cứu'
+    };
+
+    // Knowledge Objects (Mục 9.1 & 9.2)
+    const knowledgeObjects = {
+      gravity_orbit: {
+        id: 'gravity_orbit',
+        canonical_name: 'Orbital Motion & Gravitation',
+        vietnamese_name: 'Chuyển động quỹ đạo & Hấp dẫn',
+        symbol: 'F_g = G·m₁m₂ / r²',
+        pronunciation: '/ˈɔːrbɪtəl ˈmoʊʃən/',
+        domain: 'Vật lý · Thiên văn · Toán học',
+        definitions: {
+          L0: 'Mặt Trăng bay quanh Trái Đất như một quả bóng quay tròn trên sợi dây vô hình, vừa đi ngang vừa được Trái Đất giữ lại nên không bay mất.',
+          L1: 'Trái Đất hút Mặt Trăng về phía mình, nhưng vì Mặt Trăng đang bay ngang rất nhanh nên nó luôn rơi vòng quanh Trái Đất thay vì rơi thẳng xuống.',
+          L2: 'Chuyển động quỹ đạo là sự cân bằng động giữa lực hấp dẫn hướng vào tâm Trái Đất và vận tốc tiếp tuyến của Mặt Trăng, tạo nên đường đi khép kín.',
+          L3: 'Lực hấp dẫn đóng vai trò là lực hướng tâm: G·M·m/r² = m·v²/r. Khi v = √(GM/r) quỹ đạo là đường tròn; khi v_tròn < v < √2·v_tròn quỹ đạo là hình elip.',
+          L4: 'Bài toán hai vật trong trường thế xuyên tâm bảo toàn năng lượng cơ học E và mômen động lượng L, nghiệm quỹ đạo là các đường conic theo định luật Kepler.',
+          L5: 'Mô tả chính xác đòi hỏi hiệu chỉnh tương đối rộng (tiến động điểm cận nhật) và nhiễu loạn đa vật thể từ Mặt Trời cùng các hành tinh khác.'
+        },
+        math_tool: 'Vector vận tốc tiếp tuyến (v⃗), gia tốc hướng tâm a_c = v²/r, sai số đo khoảng cách bằng phản xạ laser Mặt Trăng (LLR ~ mm).',
+        lang_note: 'Phân biệt chính xác "lực hấp dẫn" (tương tác kéo vào tâm) với "vận tốc tiếp tuyến" (quán tính chuyển động thẳng). Tránh nhầm lẫn lực ly tâm là một lực tác dụng thực trong hệ quy chiếu quán tính.',
+        relationships: [
+          { type: 'causes', target: 'Thủy triều đại dương trên Trái Đất' },
+          { type: 'modeled_by', target: 'Định luật vạn vật hấp dẫn Newton & Định luật Kepler' },
+          { type: 'measured_by', target: 'Phép đo khoảng cách Laser Mặt Trăng (NASA LLR)' }
+        ],
+        provenance: {
+          source: 'NASA JPL Ephemeris DE440 / PhET Gravity & Orbits',
+          status: 'Well supported explanation',
+          uncertainty: 'Rất thấp (±1.5 mm với dữ liệu LLR hiện đại)',
+          version: 'v2.0-ICS2026'
+        }
+      },
+      pangaea: {
+        id: 'pangaea',
+        canonical_name: 'Pangaea Supercontinent',
+        vietnamese_name: 'Siêu lục địa Pangaea',
+        symbol: '335 – 175 Ma',
+        pronunciation: '/pænˈdʒiːə/',
+        domain: 'Địa chất · Địa lý · Cổ sinh vật',
+        definitions: {
+          L0: 'Ngày xưa rất lâu, tất cả các vùng đất trên Trái Đất dính liền thành một hòn đảo khổng lồ trước khi tách ra như miếng ghép hình.',
+          L1: 'Cách đây khoảng 250 triệu năm, các châu lục ngày nay từng nối liền thành một lục địa duy nhất tên là Pangaea.',
+          L2: 'Pangaea là siêu lục địa tồn tại cuối Đại Cổ Sinh đến đầu Đại Trung Sinh, hình thành do sự va chạm của các mảng kiến tạo và sau đó tách ra tạo thành các đại dương hiện nay.',
+          L3: 'Tái dựng cổ địa lý dựa trên sự trùng khớp đường bờ thềm lục địa, phân bố hóa thạch (Mesosaurus, Glossopteris), cổ từ trường đá và các đới tạo núi cổ.',
+          L4: 'Chu trình siêu lục địa Wilson điều khiển bởi đối lưu manti và lực kéo mảng hút chìm (slab pull), làm thay đổi hoàn lưu đại dương và khí hậu toàn cầu kỷ Permi–Trias.',
+          L5: 'Các mô hình toàn mảng (Merdith et al. 2021; Wu et al. 2024) sử dụng dữ liệu cổ từ và địa tầng để ràng buộc kinh độ cổ, vốn có độ bất định cao hơn vĩ độ cổ.'
+        },
+        math_tool: 'Phép quay Euler trên mặt cầu (Euler poles), tính tốc độ tách giãn mảng (cm/năm) từ dải dị thường từ đáy biển.',
+        lang_note: 'Bản đồ Pangaea là "mô hình tái dựng cổ địa lý" (paleogeographic reconstruction), tuyệt đối không gọi là "ảnh chụp Trái Đất quá khứ".',
+        relationships: [
+          { type: 'evidence_for', target: 'Hóa thạch bò sát nước ngọt Mesosaurus ở Nam Mỹ & Châu Phi' },
+          { type: 'occurs_during', target: 'Kỷ Permi – Trias (299 – 201 Ma, chuẩn ICS)' },
+          { type: 'modeled_by', target: 'Phần mềm tái dựng kiến tạo GPlates' }
+        ],
+        provenance: {
+          source: 'International Commission on Stratigraphy (ICS) & GPlates Consortium',
+          status: 'Geological evidence + Model reconstruction',
+          uncertainty: 'Trung bình (Kinh độ cổ trước kỷ Jura có sai số ±5–10°)',
+          version: 'ICS-2026.04'
+        }
+      },
+      nucleosynthesis: {
+        id: 'nucleosynthesis',
+        canonical_name: 'Stellar Nucleosynthesis',
+        vietnamese_name: 'Tổng hợp hạt nhân trong sao',
+        symbol: '4 ¹H → ⁴He + 2e⁺ + 2ν_e + γ',
+        pronunciation: '/ˈstɛlər ˌnjuːklioʊˈsɪnθəsɪs/',
+        domain: 'Thiên văn · Vật lý hạt nhân · Hóa học',
+        definitions: {
+          L0: 'Các ngôi sao giống như những chiếc lò khổng lồ trên bầu trời, nấu các hạt nhỏ xíu thành chất tạo nên Trái Đất và cơ thể chúng ta.',
+          L1: 'Bên trong các ngôi sao rất nóng, khí Hydro kết hợp lại thành Heli và tạo ra các nguyên tố như Carbon, Oxy giúp tạo nên hành tinh.',
+          L2: 'Tổng hợp hạt nhân trong sao là quá trình các hạt nhân nguyên tử nhẹ hợp nhất thành hạt nhân nặng hơn dưới nhiệt độ và áp suất cực lớn trong lõi sao.',
+          L3: 'Chuỗi phản ứng proton-proton và chu trình CNO chuyển hóa Hydro thành Heli; sao khối lượng lớn tiếp tục tổng hợp tới Sắt (Fe-56) trước khi bùng nổ siêu tân tinh.',
+          L4: 'Cân bằng thủy tĩnh duy trì áp suất bức xạ chống lại suy sụp hấp dẫn. Các nguyên tố nặng hơn Sắt hình thành qua quá trình bắt neutron chậm (s-process) và nhanh (r-process).',
+          L5: 'Phổ hấp thụ sao và tỷ số đồng vị trong thiên thạch nguyên thủy kiểm chứng tiết diện phản ứng hạt nhân và mô hình tiến hóa hóa học thiên hà.'
+        },
+        math_tool: 'Phương trình năng lượng khối lượng E = Δm·c², hàm số mũ tốc độ phản ứng nhiệt hạch theo nhiệt độ T⁴ – T⁴⁰.',
+        lang_note: 'Không phải mọi ngôi sao đều nổ siêu tân tinh: sao khối lượng thấp/trung bình (< 8 M☉) kết thúc thành sao lùn trắng; chỉ sao khối lượng lớn mới tạo siêu tân tinh lõi suy sụp.',
+        relationships: [
+          { type: 'formed_from', target: 'Đám mây phân tử khí Hydro và Heli nguyên thủy' },
+          { type: 'causes', target: 'Sự làm giàu nguyên tố nặng (kim loại tính) trong môi trường liên sao' },
+          { type: 'evidence_for', target: 'Vạch phổ phát xạ/hấp thụ ánh sáng sao (Spectroscopy)' }
+        ],
+        provenance: {
+          source: 'NASA Astrophysics / ESA Webb Stellar Evolution Datasets',
+          status: 'Well supported explanation',
+          uncertainty: 'Thấp với sao dãy chính; trung bình ở giai đoạn trộn đối lưu siêu tân tinh',
+          version: 'v2.0-NASA2026'
+        }
+      },
+      water_entity: {
+        id: 'water_entity',
+        canonical_name: 'Water (Dihydrogen Monoxide)',
+        vietnamese_name: 'Nước — Thực thể liên ngành',
+        symbol: 'H₂O (104.5°)',
+        pronunciation: '/ˈwɔːtər/',
+        domain: 'Hóa học · Vật lý · Sinh học · Địa lý · Thiên văn',
+        definitions: {
+          L0: 'Nước có ở sông, biển, mây và trong cơ thể người; nước có thể lỏng, đóng băng thành đá hoặc bay thành hơi.',
+          L1: 'Nước được tạo từ 2 nguyên tử Hydro và 1 nguyên tử Oxy, giúp cây cối và con người sống sót và tạo ra mưa trên Trái Đất.',
+          L2: 'Nước là hợp chất phân cực có liên kết hydro mạnh, tồn tại ở cả 3 thể trên bề mặt Trái Đất, là dung môi của sự sống và điều hòa khí hậu hành tinh.',
+          L3: 'Góc liên kết 104.5° tạo lưỡng cực điện, giải thích nhiệt dung riêng cao (4.184 J/g·K), sức căng bề mặt lớn và khối lượng riêng cực đại ở 4°C.',
+          L4: 'Mạng lưới liên kết hydro động học chi phối cơ chế gấp protein, vận chuyển màng tế bào, phong hóa hóa học đá silicat và tuần hoàn nhiệt muối đại dương.',
+          L5: 'Tỷ số đồng vị D/H trong nước đại dương Trái Đất so với sao chổi và chondrite carbon là chìa khóa truy tìm nguồn gốc nước hành tinh.'
+        },
+        math_tool: 'Hình học phân tử (góc 104.5°), phương trình cân bằng lưu lượng thủy văn Q = A·v, nhiệt lượng Q = m·c·ΔT.',
+        lang_note: 'Phân biệt "hơi nước" (khí vô hình) với "mây/sương mù" (các giọt nước lỏng hoặc tinh thể băng li ti lơ lửng).',
+        relationships: [
+          { type: 'interacts_with', target: 'Chu trình Carbon qua phong hóa đá silicat' },
+          { type: 'observed_at', target: 'Đại dương Trái Đất, chỏm băng Sao Hỏa, đại dương ngầm Europa' }
+        ],
+        provenance: {
+          source: 'IUPAC / USGS Water Science / NASA Astrobiology',
+          status: 'Well supported explanation',
+          uncertainty: 'Đã đo trực tiếp; đang nghiên cứu tỷ lệ nguồn gốc nước từ tiểu hành tinh vs sao chổi',
+          version: 'v2.0-2026'
+        }
+      }
+    };
+
+    // 12 Reference Lessons Matrix (Section 13)
+    const lessonsMatrix = [
+      { id: 1, title: 'Đo kích thước và khoảng cách trong lớp học', main: 'Toán học', links: 'Ngôn ngữ, Vật lý (Sai số đo)', sim: 'multilens', entity: 'water' },
+      { id: 2, title: 'Vì sao bóng thay đổi theo vị trí Mặt Trời?', main: 'Vật lý', links: 'Toán (Góc), Thiên văn', sim: 'cosmic', entity: null },
+      { id: 3, title: 'Vì sao các vật rơi & Mặt Trăng không rơi?', main: 'Vật lý', links: 'Toán (Vector, Gia tốc)', sim: 'orbital', entity: null },
+      { id: 4, title: 'Bảng tuần hoàn và nguyên tố Carbon', main: 'Hóa học', links: 'Vật lý, Sinh học, Khí hậu', sim: 'multilens', entity: 'carbon' },
+      { id: 5, title: 'Một tế bào hoạt động như thế nào?', main: 'Sinh học', links: 'Hóa học (H₂O, Carbon)', sim: 'multilens', entity: 'water' },
+      { id: 6, title: 'Vì sao có ngày và đêm?', main: 'Thiên văn', links: 'Vật lý, Toán, Địa lý', sim: 'cosmic', entity: null },
+      { id: 7, title: 'Các lục địa đã di chuyển như thế nào?', main: 'Khoa học Trái Đất', links: 'Toán (Tọa độ), Vật lý', sim: 'earth', entity: null },
+      { id: 8, title: 'Trái Đất thời siêu lục địa Pangaea', main: 'Địa lý / Địa chất', links: 'Cổ sinh vật, Ngôn ngữ', sim: 'earth', entity: null },
+      { id: 9, title: 'Vì sao có núi và động đất?', main: 'Địa chất', links: 'Vật lý (Lực kiến tạo), Toán', sim: 'earth', entity: null },
+      { id: 10, title: 'Một ngôi sao tạo ra nguyên tố thế nào?', main: 'Thiên văn', links: 'Vật lý hạt nhân, Hóa học', sim: 'cosmic', entity: null },
+      { id: 11, title: 'Nước đi qua hệ Trái Đất ra sao?', main: 'Địa lý', links: 'Hóa học, Sinh học, Vật lý', sim: 'multilens', entity: 'water' },
+      { id: 12, title: 'Đọc một bản đồ và đánh giá bằng chứng (K–Pg)', main: 'Ngôn ngữ / Toán', links: 'Tất cả 7 ngành khoa học', sim: 'multilens', entity: 'kpg' }
+    ];
+
+    // Quick Search Items
+    const searchItems = [
+      { q: 'Vì sao Mặt Trăng không rơi xuống Trái Đất?', tag: 'Physics Lab', action: () => openWorkspace('orbital') },
+      { q: 'Vì sao một vùng đất từng dưới biển lại trở thành núi?', tag: 'Earth Time Machine', action: () => openWorkspace('earth') },
+      { q: 'Trái Đất thời siêu lục địa Pangaea trông ra sao?', tag: 'Earth Time Machine', action: () => { openWorkspace('earth'); setEarthEpoch(2); } },
+      { q: 'Một ngôi sao tạo ra các nguyên tố hóa học như thế nào?', tag: 'Cosmic Explorer', action: () => openWorkspace('cosmic') },
+      { q: 'Khủng long tuyệt chủng như thế nào (Ranh giới K–Pg)?', tag: 'Multi-Lens Hub', action: () => openWorkspace('multilens', 'kpg') },
+      { q: 'Vì sao Trái Đất có từ trường?', tag: 'Why Engine', action: () => { switchMainView('why'); selectWhyQuestion('magnetic'); } },
+      { q: 'Vì sao bầu trời có màu xanh?', tag: 'Why Engine', action: () => { switchMainView('why'); selectWhyQuestion('sky'); } },
+      { q: 'Nước (H₂O) kết nối 7 ngành khoa học như thế nào?', tag: 'Multi-Lens Hub', action: () => openWorkspace('multilens', 'water') },
+      { q: 'Carbon đến từ đâu trong vũ trụ?', tag: 'Multi-Lens Hub', action: () => openWorkspace('multilens', 'carbon') }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. INITIALIZATION & NAVIGATION
+    // -------------------------------------------------------------------------
+    window.onload = function () {
+      renderLessonsMatrix();
+      filterSearchQueries('');
+      updateDepthUI();
+      initOrbitalSimulation();
+      setEarthEpoch(2);
+      updateCosmicAddress(2);
+      updateStarLife(1.0);
+      selectMultiLensEntity('water');
+      selectWhyQuestion('magnetic');
+      inspectObject('gravity_orbit');
+      
+      // Handle window resize for canvases
+      window.addEventListener('resize', () => {
+        resizeOrbitalCanvas();
+        drawEarthGlobe();
+      });
+    };
+
+    function switchMainView(viewName) {
+      state.currentView = viewName;
+      ['learn', 'explore', 'journey', 'why'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+        const btn = document.getElementById(`nav-${v}`);
+        if (btn) {
+          btn.classList.remove('bg-sky-500/15', 'text-sky-300', 'border', 'border-sky-500/30');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-${viewName}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-sky-500/15', 'text-sky-300', 'border', 'border-sky-500/30');
+        activeBtn.classList.remove('text-slate-400');
+      }
+
+      if (viewName === 'explore') {
+        resizeOrbitalCanvas();
+        drawEarthGlobe();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openWorkspace(simName, entityKey = null) {
+      switchMainView('explore');
+      state.currentSim = simName;
+
+      // Update Left Tree active state
+      document.querySelectorAll('.tree-btn').forEach(btn => {
+        btn.classList.remove('bg-sky-500/15', 'text-sky-300', 'border', 'border-sky-500/30');
+        btn.classList.add('text-slate-300');
+      });
+      const activeTree = document.getElementById(`tree-${simName}`);
+      if (activeTree) {
+        activeTree.classList.add('bg-sky-500/15', 'text-sky-300', 'border', 'border-sky-500/30');
+        activeTree.classList.remove('text-slate-300');
+      }
+
+      // Hide all sims, show selected
+      ['orbital', 'earth', 'cosmic', 'multilens'].forEach(s => {
+        document.getElementById(`sim-${s}`).classList.add('hidden');
+      });
+      document.getElementById(`sim-${simName}`).classList.remove('hidden');
+
+      // Configure Stage Header & Linked Knowledge Object
+      const badge = document.getElementById('stageDomainBadge');
+      const title = document.getElementById('stageTitle');
+      const crumb = document.getElementById('workspaceBreadcrumb');
+
+      if (simName === 'orbital') {
+        badge.textContent = 'PHYSICS LAB · PHENOMENA ATLAS';
+        title.textContent = 'Vì sao Mặt Trăng không rơi xuống Trái Đất?';
+        crumb.innerHTML = `<span>CarboEvera</span> / <span>Physics Lab</span> / <span class="text-white">Quỹ đạo hấp dẫn</span>`;
+        inspectObject('gravity_orbit');
+        resizeOrbitalCanvas();
+      } else if (simName === 'earth') {
+        badge.textContent = 'EARTH & GEOGRAPHY · TIME MACHINE';
+        title.textContent = 'Tái dựng Trái Đất qua Thời gian Địa chất (ICS)';
+        crumb.innerHTML = `<span>CarboEvera</span> / <span>Earth Explorer</span> / <span class="text-white">Time Machine</span>`;
+        inspectObject('pangaea');
+        drawEarthGlobe();
+      } else if (simName === 'cosmic') {
+        badge.textContent = 'ASTRONOMY · COSMIC EXPLORER';
+        title.textContent = 'Địa chỉ Vũ trụ & Vòng đời Tổng hợp Nguyên tố của Sao';
+        crumb.innerHTML = `<span>CarboEvera</span> / <span>Cosmic Explorer</span> / <span class="text-white">Không–Thời gian</span>`;
+        inspectObject('nucleosynthesis');
+      } else if (simName === 'multilens') {
+        badge.textContent = 'INTERDISCIPLINARY REALITY HUB';
+        title.textContent = 'Một thế giới thực — Bảy góc nhìn khoa học';
+        crumb.innerHTML = `<span>CarboEvera</span> / <span>Multi-Lens Hub</span> / <span class="text-white">${entityKey || 'Thực thể'}</span>`;
+        if (entityKey) selectMultiLensEntity(entityKey);
+        inspectObject('water_entity');
+      }
+
+      switchContentLayer('explore');
+    }
+
+    function switchContentLayer(layer) {
+      state.currentLayer = layer;
+      ['understand', 'explore', 'investigate'].forEach(l => {
+        document.getElementById(`content-layer-${l}`).classList.add('hidden');
+        const tab = document.getElementById(`layer-${l}`);
+        tab.classList.remove('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-500/30');
+        tab.classList.add('text-slate-400');
+      });
+
+      document.getElementById(`content-layer-${layer}`).classList.remove('hidden');
+      const activeTab = document.getElementById(`layer-${layer}`);
+      activeTab.classList.add('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-500/30');
+      activeTab.classList.remove('text-slate-400');
+
+      if (layer === 'explore') {
+        resizeOrbitalCanvas();
+        drawEarthGlobe();
+      }
+    }
+
+    function toggleLeftDrawer() {
+      const drawer = document.getElementById('leftNavDrawer');
+      state.leftDrawerOpen = !state.leftDrawerOpen;
+      drawer.classList.toggle('hidden', !state.leftDrawerOpen);
+      setTimeout(() => { resizeOrbitalCanvas(); drawEarthGlobe(); }, 50);
+    }
+
+    function toggleInspector() {
+      const insp = document.getElementById('rightInspector');
+      state.inspectorOpen = !state.inspectorOpen;
+      insp.classList.toggle('hidden', !state.inspectorOpen);
+      setTimeout(() => { resizeOrbitalCanvas(); drawEarthGlobe(); }, 50);
+    }
+
+    function toggleCrossCuttingOverlays() {
+      const showMath = document.getElementById('toggleMathOverlay').checked;
+      const showLang = document.getElementById('toggleLangOverlay').checked;
+      document.querySelectorAll('.math-overlay-box').forEach(el => el.classList.toggle('hidden', !showMath));
+      document.querySelectorAll('.lang-overlay-box').forEach(el => el.classList.toggle('hidden', !showLang));
+      document.getElementById('understandMathBox').classList.toggle('hidden', !showMath);
+      document.getElementById('understandLangBox').classList.toggle('hidden', !showLang);
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. DEPTH SELECTOR (L0 - L5) DYNAMIC ADAPTATION
+    // -------------------------------------------------------------------------
+    function setLearningDepth(newDepth) {
+      state.depth = newDepth;
+      document.getElementById('depthSelector').value = newDepth;
+      updateDepthUI();
+    }
+
+    function updateDepthUI() {
+      const label = depthLabels[state.depth];
+      document.getElementById('stageDepthIndicator').textContent = `CẤP ĐỘ ${label.toUpperCase()}`;
+      document.querySelectorAll('.depth-label-text').forEach(el => el.textContent = label);
+      
+      // Re-render active object in Understand, Investigate & Inspector
+      inspectObject(state.selectedObjectId);
+      selectWhyQuestion(state.selectedWhy);
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. KNOWLEDGE INSPECTOR & LAYER 1/3 RENDERING
+    // -------------------------------------------------------------------------
+    function inspectObject(objId) {
+      const obj = knowledgeObjects[objId] || knowledgeObjects.gravity_orbit;
+      state.selectedObjectId = obj.id;
+      const d = state.depth;
+
+      // Update Layer 1 (Understand)
+      document.getElementById('understandBodyText').innerHTML = `
+        <p>${obj.definitions[d]}</p>
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 font-mono text-xs text-sky-300">
+          Ký hiệu / Biểu thức cốt lõi: <span class="text-white font-bold">${obj.symbol}</span>
+        </div>
+      `;
+      document.getElementById('understandMathText').textContent = obj.math_tool;
+      document.getElementById('understandLangText').textContent = obj.lang_note;
+
+      // Update Layer 3 (Investigate)
+      document.getElementById('invVersionBadge').textContent = obj.provenance.version;
+      document.getElementById('investigateContent').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="font-mono text-[10px] text-slate-400 uppercase">Nguồn dữ liệu chuẩn (Provenance)</div>
+            <div class="font-semibold text-white mt-1">${obj.provenance.source}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="font-mono text-[10px] text-slate-400 uppercase">Trạng thái giải thích khoa học</div>
+            <div class="font-semibold text-emerald-400 mt-1">${obj.provenance.status}</div>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-950/20 border border-amber-500/30">
+          <div class="font-mono text-[10px] text-amber-400 uppercase">Đánh giá bất định & Giới hạn mô hình</div>
+          <div class="text-slate-200 mt-1">${obj.provenance.uncertainty}</div>
+        </div>
+        <div class="space-y-2">
+          <div class="font-mono text-[10px] text-slate-400 uppercase">Đồ thị quan hệ định kiểu (Typed Relationships)</div>
+          <div class="space-y-1.5">
+            ${obj.relationships.map(r => `
+              <div class="flex items-center gap-2 text-xs bg-slate-900/70 px-3 py-2 rounded-lg border border-slate-800">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">${r.type}</span>
+                <span class="text-slate-200">${r.target}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Update Left Related Chips
+      document.getElementById('leftRelatedObjects').innerHTML = Object.values(knowledgeObjects).map(item => `
+        <button onclick="inspectObject('${item.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono transition ${item.id === obj.id ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40' : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'}">
+          ${item.vietnamese_name.split('—')[0].trim()}
+        </button>
+      `).join('');
+
+      // Update Right Inspector Panel
+      document.getElementById('inspectorBody').innerHTML = `
+        <div class="space-y-1.5">
+          <div class="font-mono text-[10px] text-sky-400 uppercase">${obj.domain}</div>
+          <h3 class="text-base font-bold text-white leading-snug">${obj.vietnamese_name}</h3>
+          <div class="text-xs text-slate-400">${obj.canonical_name} · <span class="font-mono text-slate-500">${obj.pronunciation}</span></div>
+          <div class="inline-block font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-300 mt-1">
+            ${obj.symbol}
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] text-amber-400 uppercase">Định nghĩa (${depthLabels[d]})</span>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">${obj.definitions[d]}</p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-sky-950/20 border border-sky-500/25 space-y-1">
+          <div class="font-mono text-[10px] text-sky-400 uppercase">∑ Toán học liên kết</div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">${obj.math_tool}</p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-indigo-950/20 border border-indigo-500/25 space-y-1">
+          <div class="font-mono text-[10px] text-indigo-400 uppercase">⌘ Ngôn ngữ học & Thuật ngữ</div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">${obj.lang_note}</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="font-mono text-[10px] text-slate-400 uppercase">Quan hệ tri thức</div>
+          ${obj.relationships.map(r => `
+            <div class="text-[11px] p-2 rounded-lg bg-slate-900 border border-slate-800 flex flex-col gap-0.5">
+              <span class="font-mono text-[10px] text-emerald-400">${r.type} →</span>
+              <span class="text-slate-300">${r.target}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 font-mono text-[10px] text-slate-400 space-y-1">
+          <div>Nguồn: <span class="text-slate-200">${obj.provenance.source}</span></div>
+          <div>Bất định: <span class="text-amber-300">${obj.provenance.uncertainty}</span></div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. SIMULATION A: ORBITAL MECHANICS (HTML5 CANVAS GRAVITY PHYSICS LAB)
+    // -------------------------------------------------------------------------
+    let orb = {
+      x: 0, y: -150, vx: 1.9, vy: 0,
+      trail: [], crashed: false, escaped: false,
+      GM: 540
+    };
+    let orbAnimId = null;
+
+    function initOrbitalSimulation() {
+      resizeOrbitalCanvas();
+      resetOrbitalSim();
+      if (orbAnimId) cancelAnimationFrame(orbAnimId);
+      animateOrbital();
+    }
+
+    function resizeOrbitalCanvas() {
+      const canvas = document.getElementById('orbitalCanvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+    }
+
+    function updateOrbitalParams() {
+      const vMult = parseFloat(document.getElementById('velSlider').value);
+      const rDist = parseInt(document.getElementById('distSlider').value);
+      document.getElementById('velSliderVal').textContent = `${vMult.toFixed(2)}× (v₀)`;
+      document.getElementById('distSliderVal').textContent = `${rDist} px (${Math.round(rDist * 2562).toLocaleString()} km)`;
+      resetOrbitalSim();
+    }
+
+    function resetOrbitalSim() {
+      const vMult = parseFloat(document.getElementById('velSlider').value);
+      const rDist = parseInt(document.getElementById('distSlider').value);
+      const vCirc = Math.sqrt(orb.GM / rDist);
+      
+      orb.x = 0;
+      orb.y = -rDist;
+      orb.vx = vCirc * vMult;
+      orb.vy = 0;
+      orb.trail = [];
+      orb.crashed = false;
+      orb.escaped = false;
+
+      const badge = document.getElementById('orbitStatusBadge');
+      if (vMult < 0.72) {
+        badge.textContent = 'CẢNH BÁO: QUỸ ĐẠO VA CHẠM';
+        badge.className = 'px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      } else if (vMult >= 1.41) {
+        badge.textContent = 'VẬN TỐC THOÁT LY (PARABOL/HYPERBOL)';
+        badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      } else if (Math.abs(vMult - 1.0) <= 0.05) {
+        badge.textContent = 'QUỸ ĐẠO TRÒN ỔN ĐỊNH';
+        badge.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else {
+        badge.textContent = 'QUỸ ĐẠO ELIP (KEPLER I)';
+        badge.className = 'px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40';
+      }
+    }
+
+    function animateOrbital() {
+      const canvas = document.getElementById('orbitalCanvas');
+      if (canvas && !document.getElementById('view-explore').classList.contains('hidden') && !document.getElementById('sim-orbital').classList.contains('hidden')) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+
+        // Physics sub-steps for smooth Keplerian integration (Velocity Verlet)
+        if (!orb.crashed && !orb.escaped) {
+          const dt = 0.45;
+          for (let i = 0; i < 4; i++) {
+            const r2 = orb.x * orb.x + orb.y * orb.y;
+            const r = Math.sqrt(r2);
+            if (r < 28) {
+              orb.crashed = true;
+              break;
+            }
+            if (r > Math.max(w, h) * 0.95) {
+              orb.escaped = true;
+              break;
+            }
+            const a = -orb.GM / r2;
+            const ax = a * (orb.x / r);
+            const ay = a * (orb.y / r);
+            orb.vx += ax * dt;
+            orb.vy += ay * dt;
+            orb.x += orb.vx * dt;
+            orb.y += orb.vy * dt;
+          }
+          orb.trail.push({ x: orb.x, y: orb.y });
+          if (orb.trail.length > 260) orb.trail.shift();
+
+          // Update Live Telemetry
+          const rNow = Math.sqrt(orb.x * orb.x + orb.y * orb.y);
+          const vNow = Math.sqrt(orb.vx * orb.vx + orb.vy * orb.vy);
+          document.getElementById('teleVelocity').textContent = `${(vNow * 0.54).toFixed(2)} km/s`;
+          document.getElementById('teleDistance').textContent = `${Math.round(rNow * 2562).toLocaleString()} km`;
+          document.getElementById('teleAccel').textContent = `${((orb.GM / (rNow * rNow)) * 113).toFixed(2)} mm/s²`;
+        }
+
+        // Clear & draw background stars
+        ctx.fillStyle = '#060911';
+        ctx.fillRect(0, 0, w, h);
+
+        // Reference dashed circle
+        const initR = parseInt(document.getElementById('distSlider').value);
+        ctx.beginPath();
+        ctx.setLineDash([4, 6]);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+        ctx.arc(cx, cy, initR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Draw Trail
+        if (document.getElementById('showTrail').checked && orb.trail.length > 1) {
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+          ctx.lineWidth = 2;
+          orb.trail.forEach((pt, idx) => {
+            if (idx === 0) ctx.moveTo(cx + pt.x, cy + pt.y);
+            else ctx.lineTo(cx + pt.x, cy + pt.y);
+          });
+          ctx.stroke();
+        }
+
+        // Draw Earth at Center
+        const earthGrad = ctx.createRadialGradient(cx - 6, cy - 6, 4, cx, cy, 26);
+        earthGrad.addColorStop(0, '#38BDF8');
+        earthGrad.addColorStop(0.6, '#0284C7');
+        earthGrad.addColorStop(1, '#0F172A');
+        ctx.beginPath();
+        ctx.fillStyle = earthGrad;
+        ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Earth Label
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText('TRÁI ĐẤT', cx - 24, cy + 38);
+
+        // Draw Moon
+        const mx = cx + orb.x;
+        const my = cy + orb.y;
+
+        if (!orb.crashed) {
+          // Gravity Vector (Amber)
+          if (document.getElementById('showGravVector').checked) {
+            const r = Math.sqrt(orb.x * orb.x + orb.y * orb.y) || 1;
+            const gx = (-orb.x / r) * 44;
+            const gy = (-orb.y / r) * 44;
+            drawArrow(ctx, mx, my, mx + gx, my + gy, '#F59E0B', 'F_g');
+          }
+
+          // Velocity Vector (Emerald)
+          if (document.getElementById('showVelVector').checked) {
+            drawArrow(ctx, mx, my, mx + orb.vx * 24, my + orb.vy * 24, '#34D399', 'v');
+          }
+
+          // Moon Body
+          ctx.beginPath();
+          ctx.fillStyle = '#E2E8F0';
+          ctx.arc(mx, my, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#38BDF8';
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = '#FB7185';
+          ctx.font = 'bold 13px Inter, sans-serif';
+          ctx.fillText('💥 Va chạm! Vận tốc ngang quá nhỏ nên lực hấp dẫn kéo Mặt Trăng rơi xuống.', cx - 210, cy - 45);
+        }
+      }
+      orbAnimId = requestAnimationFrame(animateOrbital);
+    }
+
+    function drawArrow(ctx, fromX, fromY, toX, toY, color, label) {
+      const headlen = 7;
+      const dx = toX - fromX;
+      const dy = toY - fromY;
+      const angle = Math.atan2(dy, dx);
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.moveTo(fromX, fromY);
+      ctx.lineTo(toX, toY);
+      ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+      ctx.moveTo(toX, toY);
+      ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.fillText(label, toX + 5, toY + 4);
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. SIMULATION B: EARTH TIME MACHINE (Paleogeography & Plate Tectonics)
+    // -------------------------------------------------------------------------
+    const earthEpochs = [
+      {
+        ma: '4,540 – 4,000 Ma',
+        name: 'Liên đại Hadean · Trái Đất sơ khai',
+        desc: 'Bề mặt magma nguội dần, hình thành vỏ nguyên thủy và đại dương đầu tiên dưới các trận mưa thiên thạch.',
+        confidence: 'Hypothesis + Dữ liệu tinh thể Zircon Jack Hills',
+        uncertaintyLevel: 0.85,
+        co2: '~10,000+ ppm (Giả thuyết)',
+        temp: '~70–90°C',
+        life: 'Chưa có bằng chứng sự sống trực tiếp',
+        continents: [
+          { x: -30, y: -20, w: 35, h: 25, rot: 0.2 },
+          { x: 25, y: 15, w: 30, h: 20, rot: -0.3 }
+        ]
+      },
+      {
+        ma: '541 – 485 Ma',
+        name: 'Kỷ Cambri · Bùng nổ đa dạng sinh học đại dương',
+        desc: 'Siêu lục địa Pannotia vừa tách ra (Gondwana ở cực Nam). Sự sống đa bào bùng nổ mạnh mẽ trong các biển nông ấm.',
+        confidence: 'Geological Evidence + Cổ từ & Địa tầng ICS',
+        uncertaintyLevel: 0.55,
+        co2: '~4,500 ppm',
+        temp: '~22°C',
+        life: 'Bọ ba thùy (Trilobita), Anomalocaris, động vật có vỏ cứng',
+        continents: [
+          { x: -55, y: -15, w: 45, h: 35, rot: -0.2 },
+          { x: -10, y: 35, w: 95, h: 45, rot: 0.1 },
+          { x: 50, y: -25, w: 40, h: 30, rot: 0.4 }
+        ]
+      },
+      {
+        ma: '250 Ma (Permi – Trias)',
+        name: 'Siêu lục địa Pangaea · Một khối đất liền khổng lồ',
+        desc: 'Các mảng kiến tạo hội tụ hoàn toàn tạo nên Pangaea và dãy núi Hercynian/Appalachian; nội địa khô hạn khắc nghiệt.',
+        confidence: 'Model Reconstruction (GPlates) + Hóa thạch liên lục địa',
+        uncertaintyLevel: 0.35,
+        co2: '~2,000 ppm (Đỉnh núi lửa Siberia Traps)',
+        temp: '~25–28°C',
+        life: 'Lystrosaurus, Glossopteris, Mesosaurus (trước đại tuyệt chủng P–Tr)',
+        continents: [
+          { x: -25, y: -35, w: 72, h: 52, rot: -0.1 },
+          { x: -15, y: 18, w: 78, h: 58, rot: 0.08 }
+        ]
+      },
+      {
+        ma: '66 Ma (Cuối Kỷ Phấn Trắng)',
+        name: 'Kỷ Phấn Trắng · Đại Tây Dương mở rộng & Sự kiện K–Pg',
+        desc: 'Pangaea đã tách thành Laurasia và Gondwana; mực nước biển dâng cao chia cắt Bắc Mỹ và Châu Âu trước cú va chạm Chicxulub.',
+        confidence: 'Observed Stratigraphy + Dị thường từ đáy đại dương',
+        uncertaintyLevel: 0.2,
+        co2: '~1,000 ppm',
+        temp: '~24°C',
+        life: 'Khủng long không biết bay, Ammonite, thực vật có hoa phát triển',
+        continents: [
+          { x: -65, y: -32, w: 50, h: 42, rot: -0.15 },
+          { x: -52, y: 20, w: 38, h: 48, rot: 0.1 },
+          { x: 18, y: -35, w: 68, h: 40, rot: 0.05 },
+          { x: 15, y: 15, w: 46, h: 52, rot: -0.05 }
+        ]
+      },
+      {
+        ma: '0 Ma (Thế Toàn Tân)',
+        name: 'Trái Đất Hiện Tại · 7 Châu lục & Hệ sinh thái hiện đại',
+        desc: 'Các mảng kiến tạo dịch chuyển với tốc độ 2–10 cm/năm. Dãy Himalaya vẫn đang tiếp tục được nâng cao do mảng Ấn Độ đâm vào Á–Âu.',
+        confidence: 'Observed / Directly Measured (Vệ tinh GPS, InSAR)',
+        uncertaintyLevel: 0.02,
+        co2: '~426 ppm (Đo trực tiếp)',
+        temp: '~15°C',
+        life: 'Đa dạng sinh học hiện đại & Nền văn minh loài người',
+        continents: [
+          { x: -72, y: -35, w: 48, h: 42, rot: -0.1 },
+          { x: -50, y: 22, w: 35, h: 52, rot: 0.08 },
+          { x: 22, y: -38, w: 75, h: 42, rot: 0 },
+          { x: 18, y: 12, w: 44, h: 52, rot: 0 },
+          { x: 75, y: 38, w: 32, h: 24, rot: 0.1 }
+        ]
+      },
+      {
+        ma: '+50 Ma (Tương lai)',
+        name: 'Kịch bản Tương lai · Đại Tây Dương mở rộng, Địa Trung Hải khép lại',
+        desc: 'Mô hình ngoại suy từ vector vận tốc mảng hiện tại: Châu Phi va chạm với Châu Âu tạo dãy núi mới, Úc tiến lên xích đạo.',
+        confidence: 'Speculative / Future Kinematic Extrapolation',
+        uncertaintyLevel: 0.9,
+        co2: 'Phụ thuộc kịch bản khí hậu & chu trình carbon dài hạn',
+        temp: 'Kịch bản mô hình',
+        life: 'Tiến hóa thích nghi theo địa lý mới',
+        continents: [
+          { x: -85, y: -32, w: 46, h: 42, rot: -0.15 },
+          { x: -65, y: 22, w: 34, h: 50, rot: 0.1 },
+          { x: 25, y: -25, w: 78, h: 68, rot: -0.05 },
+          { x: 65, y: 10, w: 34, h: 26, rot: -0.2 }
+        ]
+      }
+    ];
+
+    function setEarthEpoch(idx) {
+      state.earthEpochIdx = idx;
+      document.getElementById('earthEpochSlider').value = idx;
+      const ep = earthEpochs[idx];
+
+      document.getElementById('geoEraName').textContent = ep.name;
+      document.getElementById('geoMaBadge').textContent = ep.ma;
+      document.getElementById('geoSummaryDesc').textContent = ep.desc;
+      document.getElementById('geoConfidenceText').textContent = ep.confidence;
+
+      document.querySelectorAll('.epoch-btn').forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border', 'border-emerald-500/40');
+          btn.classList.remove('bg-slate-800', 'text-slate-300');
+        } else {
+          btn.classList.remove('bg-emerald-500/20', 'text-emerald-300', 'border', 'border-emerald-500/40');
+          btn.classList.add('bg-slate-800', 'text-slate-300');
+        }
+      });
+
+      document.getElementById('geoEpochFacts').innerHTML = `
+        <div class="font-mono text-[10px] text-sky-400 uppercase">Hồ sơ thời kỳ địa chất</div>
+        <div>• <strong>CO₂ khí quyển:</strong> ${ep.co2}</div>
+        <div>• <strong>Nhiệt độ TB toàn cầu:</strong> ${ep.temp}</div>
+        <div>• <strong>Sinh giới tiêu biểu:</strong> ${ep.life}</div>
+        <div>• <strong>Chỉ số bất định mô hình:</strong> <span class="font-mono text-amber-300">${Math.round(ep.uncertaintyLevel * 100)}%</span></div>
+      `;
+
+      drawEarthGlobe();
+    }
+
+    function drawEarthGlobe() {
+      const canvas = document.getElementById('earthCanvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const radius = Math.min(w, h) * 0.38;
+      const ep = earthEpochs[state.earthEpochIdx];
+
+      ctx.fillStyle = '#050A14';
+      ctx.fillRect(0, 0, w, h);
+
+      // Ocean Sphere
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      const oceanGrad = ctx.createRadialGradient(cx - radius * 0.3, cy - radius * 0.3, 10, cx, cy, radius);
+      oceanGrad.addColorStop(0, state.earthEpochIdx === 0 ? '#7C2D12' : '#0369A1');
+      oceanGrad.addColorStop(1, state.earthEpochIdx === 0 ? '#1C1917' : '#082F49');
+      ctx.fillStyle = oceanGrad;
+      ctx.fill();
+      ctx.clip();
+
+      // Latitude / Longitude Grid
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 1;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        const yOff = (lat / 90) * radius;
+        ctx.beginPath();
+        ctx.moveTo(cx - radius, cy + yOff);
+        ctx.lineTo(cx + radius, cy + yOff);
+        ctx.stroke();
+      }
+      for (let lon = -60; lon <= 60; lon += 30) {
+        const xOff = (lon / 90) * radius;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, Math.abs(xOff) || 2, radius, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Draw Reconstructed Continents
+      const scale = radius / 120;
+      ep.continents.forEach(c => {
+        ctx.save();
+        ctx.translate(cx + c.x * scale, cy + c.y * scale);
+        ctx.rotate(c.rot);
+        
+        ctx.beginPath();
+        ctx.roundRect(-c.w * scale * 0.5, -c.h * scale * 0.5, c.w * scale, c.h * scale, 14);
+        ctx.fillStyle = state.earthEpochIdx === 0 ? 'rgba(234, 88, 12, 0.65)' : 'rgba(16, 185, 129, 0.72)';
+        ctx.fill();
+
+        // Layer 1: Tectonic Plate Boundaries
+        if (document.getElementById('layerPlates').checked) {
+          ctx.strokeStyle = '#FB7185';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 3]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+      });
+
+      // Layer 2: Fossil Distribution Pins
+      if (document.getElementById('layerFossils').checked && state.earthEpochIdx >= 1 && state.earthEpochIdx <= 4) {
+        const fossilPts = [
+          { x: -18 * scale, y: 22 * scale, label: 'Mesosaurus' },
+          { x: 22 * scale, y: 25 * scale, label: 'Glossopteris' }
+        ];
+        fossilPts.forEach(pt => {
+          ctx.beginPath();
+          ctx.fillStyle = '#FBBF24';
+          ctx.arc(cx + pt.x, cy + pt.y, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FEF3C7';
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillText(pt.label, cx + pt.x + 7, cy + pt.y + 3);
+        });
+      }
+
+      // Layer 3: Paleoclimate Polar Ice Caps
+      if (document.getElementById('layerClimate').checked && state.earthEpochIdx >= 1) {
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.45)';
+        ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 0.22);
+        ctx.fillRect(cx - radius, cy + radius * 0.78, radius * 2, radius * 0.22);
+      }
+
+      // Layer 4: Uncertainty Overlay (Visual distinction for non-observed data)
+      if (document.getElementById('layerUncertainty').checked && ep.uncertaintyLevel > 0.1) {
+        ctx.strokeStyle = `rgba(245, 158, 11, ${ep.uncertaintyLevel * 0.45})`;
+        ctx.lineWidth = 1.5;
+        for (let i = -radius * 2; i < radius * 2; i += 14) {
+          ctx.beginPath();
+          ctx.moveTo(cx + i, cy - radius);
+          ctx.lineTo(cx + i - radius, cy + radius);
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+
+      // Outer Atmosphere Rim
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. SIMULATION C: COSMIC ADDRESS & STAR LIFE SIMULATOR
+    // -------------------------------------------------------------------------
+    const cosmicScales = [
+      { name: 'Trái Đất (Earth)', scale: '1.27 × 10⁷ m', lightTime: '0.042 giây ánh sáng', desc: 'Hành tinh đá có sinh quyển, từ trường bảo vệ và nước lỏng trên bề mặt.' },
+      { name: 'Hệ Trái Đất – Mặt Trăng', scale: '7.68 × 10⁸ m', lightTime: '1.28 giây ánh sáng', desc: 'Khoảng cách trung bình 384,400 km. Mọi hành tinh trong Hệ Mặt Trời đều có thể xếp vừa vào khoảng trống này.' },
+      { name: 'Hệ Mặt Trời (Solar System)', scale: '9.0 × 10¹² m (60 AU)', lightTime: '8.3 phút ánh sáng (tới Trái Đất)', desc: 'Gồm Mặt Trời chiếm 99.86% khối lượng, 8 hành tinh, vành đai tiểu hành tinh và vành đai Kuiper.' },
+      { name: 'Vùng Lân cận Sao Địa phương', scale: '~30 Năm ánh sáng', lightTime: '4.24 năm (tới Proxima Centauri)', desc: 'Hàng chục ngôi sao lân cận trong nhánh xoắn Orion của Ngân Hà, nhiều sao có hệ ngoại hành tinh.' },
+      { name: 'Thiên hà Ngân Hà (Milky Way)', scale: '~100,000 Năm ánh sáng', lightTime: '100,000 năm ánh sáng', desc: 'Thiên hà xoắn ốc có thanh chắn chứa 100–400 tỷ ngôi sao và hố đen siêu nặng Sagittarius A* ở tâm.' },
+      { name: 'Nhóm Địa phương & Siêu đám Laniakea', scale: '~520 Triệu năm ánh sáng', lightTime: '520 triệu năm ánh sáng', desc: 'Ngân Hà, thiên hà Tiên Nữ (Andromeda) và hàng trăm nghìn thiên hà liên kết qua mạng lưới sợi vật chất tối.' },
+      { name: 'Vũ trụ Quan sát được (Observable Universe)', scale: '~93 Tỷ năm ánh sáng', lightTime: 'Tuổi vũ trụ ~13.8 tỷ năm', desc: 'Giới hạn chân trời hạt nhân của ánh sáng từ sau Big Bang; chứa ước tính 2 nghìn tỷ thiên hà.' }
+    ];
+
+    function updateCosmicAddress(idx) {
+      state.cosmicScaleIdx = idx;
+      const item = cosmicScales[idx];
+      document.getElementById('cosmicScaleBadge').textContent = item.scale;
+      document.getElementById('cosmicAddressCard').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-indigo-300 text-sm">${idx + 1}. ${item.name}</span>
+          <span class="font-mono text-[11px] text-amber-300">⏱ ${item.lightTime}</span>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">${item.desc}</p>
+        <div class="text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800">
+          Lưu ý thiên văn: Nhìn càng xa trong không gian tức là đang nhìn càng sâu về quá khứ.
+        </div>
+      `;
+    }
+
+    function updateStarLife(mass) {
+      state.starMass = mass;
+      document.getElementById('starMassBadge').textContent = `${mass.toFixed(1)} M☉`;
+      
+      let typeLabel = '', path = '', elements = '', endState = '', lifespan = '';
+      if (mass < 0.8) {
+        typeLabel = 'Sao lùn đỏ (Khối lượng thấp)';
+        lifespan = '> 100 tỷ năm (Lâu hơn tuổi vũ trụ hiện tại)';
+        path = 'Đám mây phân tử → Tiền sao → Sao dãy chính → Sao lùn Heli';
+        elements = 'Chủ yếu tổng hợp Hydro → Heli (Chuỗi p-p)';
+        endState = 'Không bùng nổ siêu tân tinh; nguội dần thành sao lùn trắng Heli.';
+      } else if (mass <= 8.0) {
+        typeLabel = 'Sao khối lượng trung bình (Kiểu Mặt Trời)';
+        lifespan = '~10 tỷ năm (ở mức 1.0 M☉)';
+        path = 'Đám mây phân tử → Dãy chính → Sao khổng lồ đỏ → Tinh vân hành tinh';
+        elements = 'Tổng hợp Hydro → Heli → Carbon (C) & Oxy (O) trong lõi';
+        endState = 'Phóng lớp vỏ khí tạo tinh vân hành tinh, lõi để lại Sao Lùn Trắng (White Dwarf).';
+      } else {
+        typeLabel = 'Sao khối lượng lớn (Supergiant)';
+        lifespan = 'Chỉ vài triệu – vài chục triệu năm';
+        path = 'Đám mây phân tử → Sao xanh khổng lồ → Siêu khổng lồ đỏ → Siêu tân tinh (Supernova)';
+        elements = 'Tổng hợp các lớp vỏ: H → He → C → Ne → O → Si → Sắt (Fe), và nguyên tố nặng hơn Sắt khi nổ siêu tân tinh!';
+        endState = 'Bùng nổ Siêu tân tinh lõi suy sụp, để lại Sao Neutron hoặc Hố đen khối lượng sao.';
+      }
+
+      document.getElementById('starTypeLabel').textContent = typeLabel;
+      document.getElementById('starEvolutionStage').innerHTML = `
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between font-mono text-[11px]">
+            <span class="text-slate-400">Tuổi thọ ước tính:</span>
+            <span class="text-sky-300 font-semibold">${lifespan}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="font-mono text-[10px] text-indigo-400 uppercase">Tiến trình tiến hóa</div>
+            <div class="text-slate-200 mt-0.5 font-medium">${path}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="font-mono text-[10px] text-emerald-400 uppercase">Nguyên tố hóa học tạo thành</div>
+            <div class="text-slate-200 mt-0.5">${elements}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-amber-950/20 border border-amber-500/30 text-amber-200">
+            <strong>Kết cục mô hình:</strong> ${endState}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. SIMULATION D: MULTI-LENS REAL-WORLD ENTITY EXPLORER (Mục 5)
+    // -------------------------------------------------------------------------
+    const multiLensData = {
+      water: [
+        { domain: 'Chemistry · Hóa học', color: 'sky', points: ['Phân tử H₂O, góc liên kết 104.5°', 'Tính phân cực & Liên kết hydro', 'Dung môi phổ biến của phản ứng sinh hóa'] },
+        { domain: 'Physics · Vật lý', color: 'indigo', points: ['Ba trạng thái rắn, lỏng, khí', 'Nhiệt dung riêng lớn & Sức căng bề mặt', 'Dòng chảy thủy động lực học'] },
+        { domain: 'Biology · Sinh học', color: 'emerald', points: ['Chiếm ~60–70% khối lượng cơ thể', 'Môi trường trao đổi chất trong tế bào', 'Điều hòa thân nhiệt & Hệ sinh thái'] },
+        { domain: 'Earth Science · Địa lý', color: 'amber', points: ['Chu trình nước (bốc hơi, ngưng tụ, mưa)', 'Đại dương, sông ngòi, băng hà, nước ngầm', 'Phong hóa và kiến tạo địa hình'] },
+        { domain: 'Astronomy · Thiên văn', color: 'purple', points: ['Băng nước trên cực Sao Hỏa', 'Đại dương ngầm dưới lớp băng Europa', 'Dấu hiệu tìm kiếm vùng sống được'] },
+        { domain: 'Mathematics · Toán học', color: 'cyan', points: ['Đo thể tích, lưu lượng dòng chảy (m³/s)', 'Cân bằng khối lượng lưu vực', 'Mô hình thống kê lượng mưa'] },
+        { domain: 'Linguistics · Ngôn ngữ', color: 'rose', points: ['Phân biệt hơi nước (khí) với sương/mây', 'Đọc biểu đồ thủy văn & thuật ngữ khoa học', 'Diễn đạt quan hệ nhân quả'] }
+      ],
+      carbon: [
+        { domain: 'Astronomy · Thiên văn', color: 'indigo', points: ['Tạo thành qua quá trình Triple-Alpha trong lõi sao', 'Phát tán vào vũ trụ qua gió sao & siêu tân tinh', 'Có mặt trong bụi liên sao & thiên thạch'] },
+        { domain: 'Chemistry · Hóa học', color: 'sky', points: ['Nguyên tố số 6, 4 electron hóa trị', 'Tạo mạch thẳng, mạch vòng, đồng vị C-12, C-13, C-14', 'Vật liệu kim cương, than chì, graphene'] },
+        { domain: 'Biology · Sinh học', color: 'emerald', points: ['Bộ khung của mọi phân tử hữu cơ (DNA, Protein)', 'Quang hợp cố định CO₂ thành đường', 'Hô hấp tế bào giải phóng năng lượng'] },
+        { domain: 'Earth Science · Địa chất', color: 'amber', points: ['Đá vôi carbonate (CaCO₃) & Nhiên liệu hóa thạch', 'Chu trình Carbon nhanh và chậm', 'Định tuổi phóng xạ Carbon-14 (< 50,000 năm)'] },
+        { domain: 'Climate · Khí hậu học', color: 'rose', points: ['Khí nhà kính CO₂ và CH₄ hấp thụ bức xạ hồng ngoại', 'Trao đổi carbon giữa đại dương và khí quyển', 'Mô hình kịch bản phát thải tương lai'] },
+        { domain: 'Mathematics · Toán học', color: 'cyan', points: ['Hàm mũ phân rã phóng xạ C-14', 'Cân bằng thông lượng (GtC/năm)', 'Phân tích chuỗi thời gian dữ liệu lõi băng'] },
+        { domain: 'Linguistics · Ngôn ngữ', color: 'purple', points: ['Phân biệt rõ: Carbon (C), Carbon dioxide (CO₂), Carbonate (CO₃²⁻)', 'Tránh đánh đồng thuật ngữ hóa học trong truyền thông'] }
+      ],
+      kpg: [
+        { domain: 'Astronomy · Thiên văn', color: 'indigo', points: ['Tiểu hành tinh đường kính ~10–15 km', 'Quỹ đạo cắt ngang Trái Đất 66 triệu năm trước', 'Tạo hố va chạm Chicxulub (bán đảo Yucatán)'] },
+        { domain: 'Geology · Địa chất', color: 'amber', points: ['Lớp ranh giới K–Pg mỏng toàn cầu', 'Nồng độ Iridium cao gấp hàng chục lần vỏ Trái Đất', 'Thạch anh biến dạng sốc (Shocked quartz) & Tektite'] },
+        { domain: 'Physics · Vật lý', color: 'sky', points: ['Động năng va chạm E = ½mv² cực lớn', 'Sóng xung kích, sóng thần khổng lồ và bức xạ nhiệt', 'Bụi aerosol che khuất ánh sáng Mặt Trời'] },
+        { domain: 'Chemistry · Địa hóa', color: 'purple', points: ['Phát tán lưu huỳnh từ tầng đá bay hơi Yucatán', 'Mưa axit và axit hóa đại dương bề mặt', 'Dị thường đồng vị Carbon-13'] },
+        { domain: 'Biology · Sinh học', color: 'emerald', points: ['~75% loài sinh vật tuyệt chủng (gồm khủng long không biết bay)', 'Sụp đổ chuỗi thức ăn quang hợp', 'Mở ra ổ sinh thái cho thú có vú & chim phát triển'] },
+        { domain: 'Mathematics · Toán học', color: 'cyan', points: ['Mô hình động lực va chạm & phát tán bụi', 'Thống kê tỷ lệ sống sót theo kích thước cơ thể', 'Sai số định tuổi đồng vị Argon-Argon (±0.01 Ma)'] },
+        { domain: 'Linguistics · Ngôn ngữ', color: 'rose', points: ['Phân biệt dữ kiện (lớp Iridium) với mô hình hậu quả (mùa đông va chạm)', 'Đánh giá giả thuyết cạnh tranh (núi lửa Deccan Traps)'] }
+      ]
+    };
+
+    function selectMultiLensEntity(entityKey) {
+      state.selectedEntity = entityKey;
+      document.querySelectorAll('.ml-entity-btn').forEach(btn => {
+        btn.classList.remove('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-500/40');
+        btn.classList.add('bg-slate-800', 'text-slate-300');
+      });
+      const activeBtn = document.getElementById(`ml-btn-${entityKey}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-500/40');
+        activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
+      }
+
+      const items = multiLensData[entityKey];
+      document.getElementById('multiLensGrid').innerHTML = items.map(lens => `
+        <div class="p-4 rounded-2xl bg-[#090D16] border border-slate-800 hover:border-slate-600 transition space-y-2.5">
+          <div class="font-mono text-xs font-bold text-sky-300 border-b border-slate-800 pb-2">${lens.domain}</div>
+          <ul class="space-y-1.5 text-xs text-slate-300">
+            ${lens.points.map(p => `<li class="flex items-start gap-1.5"><span class="text-sky-400 mt-0.5">•</span><span>${p}</span></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. VIEW 4: GLOBAL WHY ENGINE (Mục 8)
+    // -------------------------------------------------------------------------
+    const whyEngineDB = {
+      magnetic: {
+        question: 'Vì sao Trái Đất có từ trường?',
+        summary: 'Câu hỏi này không có một câu trả lời đơn lẻ mà gồm 4 mệnh đề khoa học với mức độ kiểm chứng khác nhau:',
+        propositions: [
+          {
+            claim: 'Mệnh đề 1: Trái Đất có một trường từ lưỡng cực nghiêng ~11° so với trục quay, bảo vệ khí quyển khỏi gió Mặt Trời.',
+            status: 'Well supported explanation',
+            statusColor: 'emerald',
+            disciplines: 'Vật lý (Điện từ) · Địa vật lý · Thiên văn',
+            explanation: {
+              L0: 'Trái Đất giống như có một cục nam châm khổng lồ bên trong giúp kim la bàn luôn chỉ hướng Bắc.',
+              L1: 'Từ trường Trái Đất tạo ra một lá chắn vô hình chặn các hạt năng lượng từ Mặt Trời và tạo cực quang.',
+              L2: 'Từ trường Trái Đất được đo trực tiếp bằng từ kế và vệ tinh, có cực Bắc từ và cực Nam từ đổi chỗ trong quá khứ.',
+              L3: 'Cường độ từ trường bề mặt khoảng 25–65 µT, tương tác với gió Mặt Trời tạo nên từ quyển (Magnetosphere).',
+              L4: 'Phân tích hài cầu từ trường IGRF cho thấy thành phần lưỡng cực chiếm ~90% và đang suy giảm nhẹ theo thế kỷ.',
+              L5: 'Dữ liệu vệ tinh ESA Swarm theo dõi biến thiên thế kỷ của từ trường và dị thường Nam Đại Tây Dương.'
+            },
+            evidence: 'Đo đạc trực tiếp từ trạm địa từ mặt đất, vệ tinh ESA Swarm và cổ từ trường trong đá bazan đáy biển.'
+          },
+          {
+            claim: 'Mệnh đề 2: Từ trường được duy trì bởi cơ chế Geodynamo (đối lưu kim loại lỏng dẫn điện ở lõi ngoài).',
+            status: 'Well supported explanation',
+            statusColor: 'emerald',
+            disciplines: 'Vật lý chất lưu · Địa chất · Toán học',
+            explanation: {
+              L0: 'Sắt nóng chảy bên trong lòng Trái Đất chuyển động xoáy tạo ra điện và từ trường.',
+              L1: 'Lõi ngoài của Trái Đất là sắt và niken lỏng chuyển động liên tục, hoạt động giống như một máy phát điện.',
+              L2: 'Chuyển động đối lưu của hợp kim sắt–niken lỏng kết hợp với chuyển động tự quay (lực Coriolis) tạo dòng điện cảm ứng duy trì từ trường.',
+              L3: 'Hệ phương trình từ thủy động lực học (MHD) mô tả cách năng lượng nhiệt và thành phần chuyển thành năng lượng từ trường.',
+              L4: 'Mô phỏng số 3D tự nhất quán (Glatzmaier & Roberts) tái tạo được cả hiện tượng đảo cực địa từ ngẫu nhiên.',
+              L5: 'Giới hạn nghiên cứu hiện nay nằm ở độ dẫn nhiệt của sắt ở áp suất >130 GPa trong lõi ngoài.'
+            },
+            evidence: 'Sóng địa chấn S không truyền qua lõi ngoài (chứng minh thể lỏng) + mô phỏng MHD.'
+          },
+          {
+            claim: 'Mệnh đề 3: Cơ chế kích hoạt chính xác sự đảo cực địa từ và thời điểm khởi phát geodynamo đầu tiên (Hadean hay Archean).',
+            status: 'Active research / Competing hypotheses',
+            statusColor: 'amber',
+            disciplines: 'Địa hóa · Vật lý khoáng vật · Mô hình hóa',
+            explanation: {
+              L0: 'Các nhà khoa học vẫn đang tìm hiểu từ trường bắt đầu có từ khi nào.',
+              L1: 'Đôi khi cực Bắc và cực Nam của nam châm Trái Đất đổi chỗ cho nhau, các nhà khoa học đang nghiên cứu nguyên nhân chính xác.',
+              L2: 'Các nhà khoa học đang tranh luận từ trường xuất hiện từ 4.2 tỷ năm trước hay muộn hơn, và điều gì kích hoạt mỗi lần đảo cực.',
+              L3: 'Các giả thuyết cạnh tranh về sự đóng rắn của lõi trong và vai trò của các nguyên tố nhẹ (O, Si, S) trong lõi ngoài.',
+              L4: 'Bằng chứng cổ từ trong tinh thể zircon cổ đại vẫn đang được phản biện về khả năng tái từ hóa thứ cấp.',
+              L5: 'Tranh luận mở về ngân sách nhiệt lõi–manti (CMB heat flux) trước khi lõi trong kết tinh khoảng 0.5–1.5 Ga.'
+            },
+            evidence: 'Dữ liệu cổ từ đá cổ & thí nghiệm nén đe kim cương (Diamond Anvil Cell).'
+          }
+        ]
+      },
+      sky: {
+        question: 'Vì sao bầu trời có màu xanh?',
+        summary: 'Kết hợp Vật lý quang học, Khí quyển học, Toán học (luật lũy thừa) và Sinh học thị giác:',
+        propositions: [
+          {
+            claim: 'Mệnh đề 1: Ánh sáng Mặt Trời gồm nhiều bước sóng; phân tử khí quyển (N₂, O₂) tán xạ ánh sáng bước sóng ngắn (xanh lam) mạnh hơn ánh sáng đỏ.',
+            status: 'Well supported explanation',
+            statusColor: 'emerald',
+            disciplines: 'Vật lý (Quang học) · Hóa học khí quyển · Toán học',
+            explanation: {
+              L0: 'Ánh nắng Mặt Trời có đủ màu cầu vồng, nhưng không khí làm màu xanh tỏa ra khắp bầu trời.',
+              L1: 'Khi ánh sáng Mặt Trời đi vào khí quyển, các hạt khí làm ánh sáng xanh lam tản ra mọi hướng nhiều hơn ánh sáng đỏ.',
+              L2: 'Hiện tượng tán xạ Rayleigh xảy ra khi hạt khí nhỏ hơn nhiều so với bước sóng ánh sáng, khiến ánh sáng xanh bị tán xạ mạnh gấp ~5–10 lần ánh sáng đỏ.',
+              L3: 'Cường độ tán xạ Rayleigh tỷ lệ nghịch với lũy thừa bậc 4 của bước sóng: I ∝ 1 / λ⁴.',
+              L4: 'Tiết diện tán xạ phụ thuộc độ phân cực phân tử khí quyển và mật độ cột khí quyển theo độ cao.',
+              L5: 'Mô hình truyền bức xạ khí quyển kết hợp tán xạ Rayleigh với tán xạ Mie của aerosol và hấp thụ ozone băng Chappuis.'
+            },
+            evidence: 'Phổ kế bầu trời, thí nghiệm tán xạ ánh sáng trong phòng thí nghiệm và ảnh chụp từ quỹ đạo.'
+          },
+          {
+            claim: 'Mệnh đề 2: Tại sao bầu trời không có màu tím dù ánh sáng tím có bước sóng ngắn hơn màu xanh lam?',
+            status: 'Well supported explanation',
+            statusColor: 'emerald',
+            disciplines: 'Vật lý (Phổ Mặt Trời) · Sinh học (Thị giác người)',
+            explanation: {
+              L0: 'Mắt người nhìn thấy màu xanh dương rõ hơn màu tím trên bầu trời.',
+              L1: 'Mặt Trời phát ra ít ánh sáng tím hơn và mắt chúng ta nhạy với màu xanh lam hơn.',
+              L2: 'Mặt Trời phát ít năng lượng ở vùng tím hơn vùng xanh lam, đồng thời tế bào nón trong võng mạc người nhạy với ánh sáng xanh lam hơn.',
+              L3: 'Sự kết hợp giữa phổ phát xạ vật đen ~5778 K của Mặt Trời, hấp thụ tầng cao và hàm độ nhạy quang phổ của ba loại tế bào nón (S, M, L).',
+              L4: 'Tọa độ sắc độ CIE của ánh sáng bầu trời tán xạ nằm trong vùng xanh da trời (cyan-blue) chứ không nằm ở vùng tím đơn sắc.',
+              L5: 'Phân tích trắc quang học phổ bầu trời kết hợp mô hình sinh lý thần kinh thị giác.'
+            },
+            evidence: 'Đường cong độ nhạy tế bào nón võng mạc & phổ bức xạ Mặt Trời chuẩn ASTM.'
+          }
+        ]
+      },
+      continents: {
+        question: 'Vì sao các lục địa trôi dạt?',
+        summary: 'Phân biệt lịch sử giả thuyết Wegener với cơ chế kiến tạo mảng hiện đại:',
+        propositions: [
+          {
+            claim: 'Mệnh đề 1: Thạch quyển Trái Đất chia thành các mảng kiến tạo di chuyển trên quyển mềm (Asthenosphere).',
+            status: 'Well supported explanation',
+            statusColor: 'emerald',
+            disciplines: 'Địa chất · Vật lý · Toán học (Đo đạc GPS)',
+            explanation: {
+              L0: 'Lớp vỏ Trái Đất giống như các miếng ghép khổng lồ trôi rất chậm trên lớp đá nóng dẻo bên dưới.',
+              L1: 'Các châu lục nằm trên các mảng đá khổng lồ gọi là mảng kiến tạo, mỗi năm di chuyển vài centimet.',
+              L2: 'Thạch quyển gồm vỏ Trái Đất và phần trên của manti bị chia cắt thành các mảng kiến tạo di chuyển với tốc độ 2–10 cm/năm.',
+              L3: 'Đo đạc trực tiếp bằng mạng lưới vệ tinh định vị toàn cầu (GNSS/GPS) và giao thoa đường cơ sở rất dài (VLBI).',
+              L4: 'Động học mảng trên mặt cầu tuân theo định lý quay Euler với các cực quay tức thời xác định từ dải từ đáy biển.',
+              L5: 'Mô hình NNR-MORVEL56 định lượng vận tốc góc tương đối của 56 mảng kiến tạo.'
+            },
+            evidence: 'Dữ liệu GPS toàn cầu đo trực tiếp chuyển dịch từng milimet mỗi năm.'
+          },
+          {
+            claim: 'Mệnh đề 2: Tỷ trọng đóng góp giữa lực kéo mảng hút chìm (Slab Pull), lực đẩy sống núi (Ridge Push) và lực kéo đáy manti.',
+            status: 'Partially explained / Active research',
+            statusColor: 'amber',
+            disciplines: 'Địa vật lý · Động lực học chất lưu',
+            explanation: {
+              L0: 'Sức nóng bên trong Trái Đất làm đá chuyển động và kéo các mảng đi.',
+              L1: 'Phần rìa mảng nặng chìm xuống lòng đất kéo theo cả mảng di chuyển cùng.',
+              L2: 'Lực kéo của mảng đại dương lạnh, nặng chìm xuống tại rãnh hút chìm (slab pull) được xem là động lực mạnh nhất cùng với đối lưu manti.',
+              L3: 'Mảng đại dương nguội đi, tăng mật độ vượt manti quyển mềm và chìm xuống, kéo phần còn lại của mảng theo sau.',
+              L4: 'Cân bằng lực kiến tạo cho thấy slab pull lớn hơn ridge push khoảng một bậc độ lớn ở các mảng có đới hút chìm.',
+              L5: 'Vẫn đang nghiên cứu sự tương tác giữa mảng hút chìm với ranh giới chuyển pha 660 km trong manti.'
+            },
+            evidence: 'Chụp cắt lớp địa chấn (Seismic Tomography) & mô hình địa động lực.'
+          }
+        ]
+      }
+    };
+
+    function selectWhyQuestion(qKey) {
+      state.selectedWhy = qKey;
+      document.querySelectorAll('.why-q-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-500/40');
+        btn.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-800');
+      });
+      const active = document.getElementById(`why-btn-${qKey}`);
+      if (active) {
+        active.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border-emerald-500/40');
+        active.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-800');
+      }
+
+      const data = whyEngineDB[qKey];
+      const d = state.depth;
+
+      document.getElementById('whyEngineContainer').innerHTML = `
+        <div class="p-5 rounded-2xl bg-[#111827] border border-slate-800 space-y-2">
+          <h3 class="text-xl font-bold text-white">${data.question}</h3>
+          <p class="text-xs sm:text-sm text-slate-400">${data.summary}</p>
+        </div>
+
+        <div class="space-y-4">
+          ${data.propositions.map((prop, idx) => `
+            <div class="p-5 rounded-2xl bg-[#111827] border border-slate-800 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg ${prop.statusColor === 'emerald' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">
+                  TRẠNG THÁI: ${prop.status.toUpperCase()}
+                </span>
+                <span class="font-mono text-[11px] text-sky-400">${prop.disciplines}</span>
+              </div>
+              <h4 class="font-bold text-sm sm:text-base text-white">${prop.claim}</h4>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed bg-[#090D16] p-3.5 rounded-xl border border-slate-800/90">
+                ${prop.explanation[d]}
+              </p>
+              <div class="text-[11px] font-mono text-slate-400">
+                <strong class="text-slate-300">Bằng chứng kiểm chứng:</strong> ${prop.evidence}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. LESSONS MATRIX & INSTANT SEARCH BAR
+    // -------------------------------------------------------------------------
+    function renderLessonsMatrix() {
+      const tbody = document.getElementById('lessonsMatrixBody');
+      tbody.innerHTML = lessonsMatrix.map(item => `
+        <tr onclick="openWorkspace('${item.sim}', ${item.entity ? `'${item.entity}'` : 'null'})" class="hover:bg-slate-800/50 cursor-pointer transition group">
+          <td class="py-3 px-4 font-mono text-xs text-slate-500">${String(item.id).padStart(2, '0')}</td>
+          <td class="py-3 px-4 font-medium text-slate-200 group-hover:text-sky-300 transition">${item.title}</td>
+          <td class="py-3 px-4 font-mono text-xs text-sky-400">${item.main}</td>
+          <td class="py-3 px-4 text-xs text-slate-400 hidden md:table-cell">${item.links}</td>
+          <td class="py-3 px-4 text-right font-mono text-xs text-emerald-400">Mở →</td>
+        </tr>
+      `).join('');
+    }
+
+    function openSearchDropdown() {
+      document.getElementById('searchDropdown').classList.remove('hidden');
+    }
+
+    function closeSearchDropdown() {
+      document.getElementById('searchDropdown').classList.add('hidden');
+    }
+
+    function filterSearchQueries(query) {
+      openSearchDropdown();
+      const qLower = query.toLowerCase().trim();
+      const filtered = searchItems.filter(item =>
+        item.q.toLowerCase().includes(qLower) || item.tag.toLowerCase().includes(qLower)
+      );
+      const list = document.getElementById('searchResultsList');
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="p-3 text-xs text-slate-400">Không tìm thấy câu hỏi khớp. Hãy thử: "Mặt Trăng", "Pangaea", "Carbon"...</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map((item, idx) => `
+        <button onclick="executeSearchItem(${searchItems.indexOf(item)})" class="w-full text-left p-2.5 rounded-xl hover:bg-slate-800/80 transition flex items-start justify-between gap-2">
+          <span class="text-xs text-slate-200">${item.q}</span>
+          <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 shrink-0">${item.tag}</span>
+        </button>
+      `).join('');
+    }
+
+    function executeSearchItem(idx) {
+      closeSearchDropdown();
+      searchItems[idx].action();
+    }
+
+    function mobileSearchTrigger(val) {
+      if (!val.trim()) return;
+      const match = searchItems.find(i => i.q.toLowerCase().includes(val.toLowerCase()));
+      if (match && val.length > 4) {
+        match.action();
+      }
+    }
+
+    // Close search dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      const input = document.getElementById('globalSearchInput');
+      const drop = document.getElementById('searchDropdown');
+      if (input && drop && !input.contains(e.target) && !drop.contains(e.target)) {
+        closeSearchDropdown();
+      }
+    });
+  </script>
+</body>
+</html>
