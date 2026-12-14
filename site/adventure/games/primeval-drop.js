@@ -14,7 +14,8 @@
         evaporated: "Evaporated…",
         swallowed: "Swallowed by the black hole!",
         plusWater: "+{n}% water",
-        minusWater: "−{n}%"
+        minusWater: "−{n}%",
+        slow: "🐢 SLOW ▲", fast: "🚀 FAST ▼", gulp: "GULP! 😋", burp: "BURP! 💨"
       },
       vi: {
         water: "Nước còn",
@@ -23,7 +24,8 @@
         evaporated: "Bốc hơi mất rồi…",
         swallowed: "Bị hố đen nuốt chửng!",
         plusWater: "+{n}% nước",
-        minusWater: "−{n}%"
+        minusWater: "−{n}%",
+        slow: "🐢 CHẬM ▲", fast: "🚀 NHANH ▼", gulp: "ỰC! 😋", burp: "Ợ! 💨"
       },
       fr: {
         water: "Eau restante",
@@ -32,7 +34,8 @@
         evaporated: "Évaporée…",
         swallowed: "Avalée par le trou noir !",
         plusWater: "+{n} % d’eau",
-        minusWater: "−{n} %"
+        minusWater: "−{n} %",
+        slow: "🐢 LENT ▲", fast: "🚀 VITE ▼", gulp: "GLOUP ! 😋", burp: "ROTS ! 💨"
       }
     },
     rules: {
@@ -54,6 +57,7 @@
       var pointerDown = false, pointerX = 0, pointerY = 0;
       var lastScore = -1, lastLevel = "";
       var dropTimer = 0, hazardTimer = 1.2;
+      var speedMode = 0; // -1 slow, 0 normal, 1 fast
       // Zigzag channel state: the escape gap swings side to side row by row.
       var lastGapC = W / 2, zigDir = 1;
 
@@ -102,14 +106,14 @@
       // The swing is capped at 235 px so the next gap is always reachable,
       // especially while falling slowly (▲). Bars also tilt, alternating sign
       // each row. The channel is never closed across the full width.
-      var GAP_MIN = 205, SWING_MAX = 235;
+      var GAP_MIN = 198, SWING_MAX = 268;
       function genChunk(fromY, toY) {
         var y = fromY;
         while (y < toY) {
           var h = 24 + ctx.rng() * 9;
-          var gapW = GAP_MIN + ctx.rng() * 58; // 205–263 (was 210–280)
-          if (ctx.rng() < 0.82) zigDir = -zigDir; // mostly alternate, sometimes repeat
-          var swing = 145 + ctx.rng() * 85; // 145–230 px sideways per row
+          var gapW = GAP_MIN + ctx.rng() * 48; // 198–246, always an escape gap
+          if (ctx.rng() < 0.94) zigDir = -zigDir; // mostly alternate, sometimes repeat
+          var swing = 195 + ctx.rng() * 70; // 195–265 px: much stronger zigzag
           var gapC = lastGapC + zigDir * swing;
           gapC = clamp(gapC, gapW / 2 + 24, W - gapW / 2 - 24);
           if (Math.abs(gapC - lastGapC) > SWING_MAX) {
@@ -117,7 +121,7 @@
             gapC = clamp(gapC, gapW / 2 + 24, W - gapW / 2 - 24);
           }
           lastGapC = gapC;
-          var tilt = 0.04 + ctx.rng() * 0.06; // ~2.3–5.7 degrees, sloping down toward the gap
+          var tilt = 0.07 + ctx.rng() * 0.09; // ~2.3–5.7 degrees, sloping down toward the gap
           var lw = gapC - gapW / 2, rx = gapC + gapW / 2, rw = W - rx;
           if (ctx.rng() < 0.68) {
             // Full channel row: bars reach both walls, only the gap is open.
@@ -135,7 +139,7 @@
               if (lw > 40) ledges.push({ x: 0, y: y + drop, w: lw, h: h, a: tilt });
             }
           }
-          y += 148 + ctx.rng() * 52; // rows a little closer than before (150–210)
+          y += 132 + ctx.rng() * 44; // rows a little closer than before (150–210)
         }
         for (var i = 0; i < ledges.length; i++) {
           var L = ledges[i];
@@ -163,15 +167,18 @@
         var roll = ctx.rng();
         var fromLeft = ctx.rng() < 0.5;
         var y = camY + 40 + ctx.rng() * (H - 120);
-        if (roll < 0.30) {
+        if (roll < 0.16) {
           hazards.push({ kind: "sun", x: fromLeft ? -40 : W + 40, y: y, vx: (fromLeft ? 1 : -1) * (42 + ctx.rng() * 30 + diff * 30), vy: 0, r: 24, phase: ctx.rng() * 6.28 });
-        } else if (roll < 0.58) {
+        } else if (roll < 0.52) { // comets much more often
           var dir = fromLeft ? 1 : -1;
           hazards.push({ kind: "meteor", x: fromLeft ? -40 : W + 40, y: camY - 20 + ctx.rng() * 80, vx: dir * (190 + ctx.rng() * 90 + diff * 80), vy: 120 + ctx.rng() * 70, r: 13, phase: ctx.rng() * 6.28 });
-        } else if (roll < 0.84) {
+        } else if (roll < 0.68) {
           hazards.push({ kind: "rock", x: fromLeft ? -40 : W + 40, y: y, vx: (fromLeft ? 1 : -1) * (60 + ctx.rng() * 40 + diff * 40), vy: (ctx.rng() - 0.5) * 30, r: 16 + ctx.rng() * 6, rot: ctx.rng() * 6.28, vr: (ctx.rng() - 0.5) * 2.4 });
+        } else if (roll < 0.86) {
+          // Supernova shards: bright spinning fragments, plentiful.
+          hazards.push({ kind: "shard", x: fromLeft ? -40 : W + 40, y: y, vx: (fromLeft ? 1 : -1) * (95 + ctx.rng() * 80 + diff * 50), vy: (ctx.rng() - 0.3) * 70, r: 11 + ctx.rng() * 7, rot: ctx.rng() * 6.28, vr: (ctx.rng() - 0.5) * 7, phase: ctx.rng() * 6.28 });
         } else {
-          hazards.push({ kind: "hole", x: 70 + ctx.rng() * (W - 140), y: camY + H + 60, vx: (ctx.rng() - 0.5) * 24, vy: 0, r: 20, pullR: 150 + diff * 30, phase: ctx.rng() * 6.28 });
+          hazards.push({ kind: "hole", x: 70 + ctx.rng() * (W - 140), y: camY + H + 60, vx: (ctx.rng() - 0.5) * 24, vy: 0, r: 20, pullR: 120 + ctx.rng() * 110 + diff * 30, strength: 0.3 + ctx.rng() * 1.7, pulse: 0.5 + ctx.rng() * 1.6, phase: ctx.rng() * 6.28 }); // random weak..very strong
         }
       }
 
@@ -289,7 +296,8 @@
             d.y += d.vy * dt;
             d.r = Math.max(2, d.r - 14 * dt);
           }
-          if (animT >= 1.0) finish();
+          if (animT > 0.75 && !swallowedBy.burped) { swallowedBy.burped = true; floats.push({ x: swallowedBy.x, y: swallowedBy.y - 58, text: ctx.t("burp"), life: 0.8, color: "#A7F3D0" }); spawnParticles(swallowedBy.x, swallowedBy.y - 24, "#A7F3D0", 14, 90, -80); }
+          if (animT >= 1.45) finish();
           updateParticles(dt);
           syncHud();
           return;
@@ -316,6 +324,7 @@
         // Steering.
         var screenY = d.y - camY;
         var slow = ctx.keys.up, fast = ctx.keys.down;
+        speedMode = 0;
         if (ctx.keys.left) d.vx -= 700 * dt;
         if (ctx.keys.right) d.vx += 700 * dt;
         if (pointerDown) {
@@ -324,6 +333,7 @@
           if (pointerY < screenY - 50) slow = true;
           else if (pointerY > screenY + 50) fast = true;
         }
+        speedMode = slow ? -1 : fast ? 1 : 0;
         d.vx *= Math.exp(-3.5 * dt);
 
         var baseFall = 88 + diff * 55;
@@ -338,7 +348,9 @@
           var hdx = hz.x - d.x, hdy = hz.y - d.y;
           var hd = Math.sqrt(hdx * hdx + hdy * hdy);
           if (hd < hz.pullR && hd > 1) {
-            var pull = (1 - hd / hz.pullR) * 520;
+            var liveStrength = hz.strength * (0.55 + 0.75 * (0.5 + 0.5 * Math.sin(time * hz.pulse + hz.phase)));
+            hz.liveStrength = liveStrength;
+            var pull = (1 - hd / hz.pullR) * 560 * liveStrength;
             d.vx += (hdx / hd) * pull * dt;
             d.vy += (hdy / hd) * pull * dt;
           }
@@ -346,6 +358,8 @@
             state = "swallowAnim";
             animT = 0;
             swallowedBy = hz;
+            floats.push({ x: hz.x, y: hz.y - 46, text: ctx.t("gulp"), life: 1.4, color: "#FDE68A" });
+            spawnParticles(hz.x, hz.y, "#C4B5FD", 22, 150, 0);
             ctx.sound("hit");
             syncHud();
             return;
@@ -381,12 +395,13 @@
         dropTimer -= dt;
         if (dropTimer <= 0) {
           spawnDrop();
-          dropTimer = 0.6 + ctx.rng() * 0.8;
+          if (ctx.rng() < 0.55) spawnDrop(); // water much more plentiful
+          dropTimer = 0.32 + ctx.rng() * 0.45;
         }
         hazardTimer -= dt;
         if (hazardTimer <= 0) {
           spawnHazard();
-          hazardTimer = Math.max(0.85, 2.1 - diff * 1.1) * (0.7 + ctx.rng() * 0.6);
+          hazardTimer = Math.max(0.55, 1.45 - diff * 0.75) * (0.65 + ctx.rng() * 0.55);
         }
 
         // Drops.
@@ -411,7 +426,7 @@
           hz.x += hz.vx * dt;
           hz.y += (hz.vy || 0) * dt;
           if (hz.kind === "sun") hz.y += Math.sin(time * 1.6 + hz.phase) * 14 * dt;
-          if (hz.kind === "rock") hz.rot += hz.vr * dt;
+          if (hz.kind === "rock" || hz.kind === "shard") hz.rot += hz.vr * dt;
           var hx = hz.x - d.x, hy = hz.y - d.y;
           var hd2 = hx * hx + hy * hy;
           if (hz.kind === "sun") {
@@ -422,7 +437,7 @@
             }
           }
           if (hz.kind !== "hole" && hd2 < (hz.r + d.r * 0.8) * (hz.r + d.r * 0.8)) {
-            var dmg = hz.kind === "sun" ? 8 : hz.kind === "meteor" ? 10 : 6;
+            var dmg = hz.kind === "sun" ? 8 : hz.kind === "meteor" ? 10 : hz.kind === "shard" ? 7 : 6;
             addWater(-dmg, d.x, d.y);
             ctx.sound("hit");
             spawnParticles(d.x, d.y, hz.kind === "sun" ? "#FFD27A" : "#FFB37A", 10, 110, 200);
@@ -645,11 +660,19 @@
             g.arc(-hz.r * 0.25, -hz.r * 0.2, hz.r * 0.3, 0, 6.29);
             g.fill();
             g.restore();
+          } else if (hz.kind === "shard") {
+            g.save(); g.translate(hz.x, y); g.rotate(hz.rot);
+            g.shadowBlur = 16; g.shadowColor = "rgba(251,191,36,0.95)";
+            g.fillStyle = "#FDE68A"; g.strokeStyle = "#F59E0B"; g.lineWidth = 2;
+            g.beginPath();
+            for (var q = 0; q < 10; q++) { var aa = q * Math.PI / 5, rad2 = q % 2 ? hz.r * 0.45 : hz.r * 1.25; var qx = Math.cos(aa) * rad2, qy = Math.sin(aa) * rad2; if (q === 0) g.moveTo(qx, qy); else g.lineTo(qx, qy); }
+            g.closePath(); g.fill(); g.stroke(); g.restore(); g.shadowBlur = 0;
           } else if (hz.kind === "hole") {
             // Gravity zone hint.
-            g.strokeStyle = "rgba(167,139,250,0.25)";
+            var hs = hz.liveStrength || hz.strength || 1;
+            g.strokeStyle = hs > 1.25 ? "rgba(248,113,113,0.75)" : hs < 0.55 ? "rgba(147,197,253,0.35)" : "rgba(167,139,250,0.5)";
             g.setLineDash([6, 8]);
-            g.lineWidth = 1.5;
+            g.lineWidth = 1.5 + Math.min(3, hs * 1.6);
             g.beginPath();
             g.arc(hz.x, y, hz.pullR, 0, 6.29);
             g.stroke();
@@ -688,6 +711,7 @@
         var r = d.r * scale;
         g.save();
         g.translate(x, y);
+        if (state === "swallowAnim") { g.rotate(animT * 9); g.scale(1 + Math.sin(animT * 18) * 0.35, 1 - Math.sin(animT * 18) * 0.28); }
         var grad = g.createRadialGradient(-r * 0.3, -r * 0.4, 2, 0, 0, r * 1.3);
         grad.addColorStop(0, "#DFF6FF");
         grad.addColorStop(0.55, "#7AC7F2");
@@ -773,6 +797,15 @@
         g.font = "600 11px system-ui, sans-serif";
         g.fillStyle = "rgba(223,246,255,0.75)";
         g.fillText(ctx.t("depth"), W - 16, 42);
+        if (speedMode !== 0 && state === "play") {
+          var label = ctx.t(speedMode < 0 ? "slow" : "fast");
+          g.font = "800 20px system-ui, sans-serif";
+          var lw2 = g.measureText(label).width + 36;
+          g.fillStyle = speedMode < 0 ? "rgba(14,116,144,0.92)" : "rgba(194,65,12,0.94)";
+          rr(W / 2 - lw2 / 2, H - 58, lw2, 42, 21); g.fill();
+          g.strokeStyle = "#FFFFFF"; g.lineWidth = 2.5; rr(W / 2 - lw2 / 2, H - 58, lw2, 42, 21); g.stroke();
+          g.fillStyle = "#FFFFFF"; g.textAlign = "center"; g.fillText(label, W / 2, H - 36);
+        }
         if (water < 25 && state === "play") {
           g.strokeStyle = "rgba(255,80,60," + (0.25 + 0.2 * Math.sin(time * 6)).toFixed(2) + ")";
           g.lineWidth = 10;
@@ -870,8 +903,8 @@
           syncHud();
           ctx.touchButtons([
             { id: "left", label: "◀", key: "left" },
-            { id: "up", label: "▲", key: "up" },
-            { id: "down", label: "▼", key: "down" },
+            { id: "up", label: ctx.t("slow"), key: "up" },
+            { id: "down", label: ctx.t("fast"), key: "down" },
             { id: "right", label: "▶", key: "right" }
           ]);
           ctx.loop(function (dt) {
