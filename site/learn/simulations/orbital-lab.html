@@ -1905,5 +1905,5 @@
       document.getElementById('hudExtraRow').textContent = extra;
     }
   </script>
-<script>window.addEventListener('load',function(){var h=location.hash.slice(1);if(h&&typeof selectOrbit==='function')selectOrbit(h);});</script></body>
+<script>if(location.search.indexOf('embed=1')>-1){var st=document.createElement('style');st.textContent='#leftOrbitNav{display:none!important}';document.head.appendChild(st);}window.addEventListener('load',function(){var h=location.hash.slice(1);if(h&&typeof selectOrbit==='function')selectOrbit(h);});</script></body>
 </html>
