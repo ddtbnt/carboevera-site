@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarboEvera — Cây Tri Thức Thiên Văn Học (18 Chương · 10 Quỹ Đạo Chuẩn)</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #edf2fa;
+    --border: #dce3f0;
+    --text: #0f172a;
+    --muted: #526077;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-2: #0f766e;
+    --accent-2-soft: #f0fdfa;
+    --cosmic: #4338ca;
+    --cosmic-soft: #eef2ff;
+    --warn: #d97706;
+    --success: #15803d;
+    --danger: #dc2626;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
+  .brand-badge {
+    background: linear-gradient(135deg, #1d4ed8, #4338ca);
+    color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  }
+  .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .search-wrap { position: relative; min-width: 240px; flex: 1; max-width: 360px; }
+  .search-wrap input {
+    width: 100%; padding: 9px 14px 9px 36px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; outline: none;
+  }
+  .search-wrap input:focus { background: #fff; border-color: var(--accent); }
+  .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+
+  .container { max-width: 1440px; margin: 0 auto; padding: 24px; }
+
+  /* Utility Dock */
+  .utility-bar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 20px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .stats-group { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .stat-pill { font-size: 13px; color: var(--muted); }
+  .stat-pill strong { color: var(--text); font-size: 15px; }
+  .depth-selector { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .depth-btn {
+    padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--muted);
+  }
+  .depth-btn.active { background: var(--cosmic); color: #fff; border-color: var(--cosmic); }
+  .action-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-sm {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn-sm:hover { background: var(--surface-2); }
+  .btn-orbit-shortcut {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid #c7d2fe;
+    background: var(--cosmic-soft); color: var(--cosmic); font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn-orbit-shortcut:hover { background: #e0e7ff; }
+
+  /* Chapter Quick Jump Bar */
+  .jump-bar {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px;
+  }
+  .jump-chip {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 99px;
+    padding: 5px 12px; font-size: 12px; font-weight: 700; color: var(--muted);
+    cursor: pointer; white-space: nowrap; transition: all 0.12s;
+  }
+  .jump-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  /* Bento Grid */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+  }
+  .chapter-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    transition: transform 0.15s, border-color 0.15s; scroll-margin-top: 140px;
+  }
+  .chapter-card:hover { border-color: #bfdbfe; }
+  .chapter-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    cursor: pointer; user-select: none;
+  }
+  .chap-code {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.6px;
+    color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 6px; margin-bottom: 6px;
+  }
+  .chap-title { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .chap-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .toggle-icon {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;
+  }
+  .progress-track {
+    height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 12px 0 14px;
+  }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cosmic)); width: 0%; transition: width 0.3s; }
+  .topic-list { display: flex; flex-direction: column; gap: 6px; }
+  .topic-list.collapsed { display: none; }
+  .topic-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 12px; border-radius: 10px; background: var(--surface-2);
+    font-size: 13px; cursor: pointer; transition: all 0.12s; border: 1px solid transparent;
+  }
+  .topic-item:hover { background: var(--accent-soft); border-color: #bfdbfe; color: var(--accent); }
+  .topic-item.done { background: #dcfce7; border-color: #86efac; }
+  .topic-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .topic-status { font-size: 12px; font-weight: 700; color: var(--success); }
+
+  /* Views */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+  .detail-layout { display: grid; grid-template-columns: 295px 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 960px) { .detail-layout { grid-template-columns: 1fr; } }
+  .sidebar-tree {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; max-height: calc(100vh - 120px); overflow-y: auto; position: sticky; top: 82px;
+  }
+  .side-chap { margin-bottom: 12px; }
+  .side-chap-title { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .side-topic {
+    padding: 6px 10px; border-radius: 8px; font-size: 12.5px; cursor: pointer; margin-bottom: 2px;
+  }
+  .side-topic:hover { background: var(--surface-2); }
+  .side-topic.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+  .lesson-main {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px; box-shadow: var(--shadow);
+  }
+  .breadcrumb { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; font-weight: 600; cursor: pointer; }
+  .lesson-header { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 22px; }
+  .lesson-title { font-size: 25px; font-weight: 800; letter-spacing: -0.4px; margin: 6px 0 10px; }
+  .cross-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .lens-chip {
+    font-size: 12px; padding: 4px 10px; border-radius: 99px; background: var(--surface-2);
+    border: 1px solid var(--border); color: var(--text); font-weight: 600;
+  }
+  .orbit-jump-pill {
+    font-size: 12px; padding: 5px 12px; border-radius: 99px; background: var(--cosmic-soft);
+    border: 1px solid #c7d2fe; color: var(--cosmic); font-weight: 700; cursor: pointer;
+  }
+  .orbit-jump-pill:hover { background: var(--cosmic); color: #fff; }
+
+  .block-card {
+    border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px;
+    background: #fcfdff;
+  }
+  .block-title { font-size: 16px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; color: var(--accent); }
+  .formula-box {
+    background: #0f172a; color: #f8fafc; font-family: ui-monospace, monospace;
+    padding: 14px 18px; border-radius: 10px; margin: 12px 0; font-size: 13.5px; overflow-x: auto;
+  }
+
+  /* 10 Orbits Lab Styling */
+  .orbit-selector-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 18px;
+  }
+  .orbit-card-btn {
+    text-align: left; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface-2); cursor: pointer; transition: all 0.14s;
+  }
+  .orbit-card-btn:hover { border-color: var(--cosmic); background: var(--cosmic-soft); }
+  .orbit-card-btn.active { background: var(--cosmic); color: #fff; border-color: var(--cosmic); }
+  .orbit-card-btn .o-num { font-size: 11px; font-weight: 800; opacity: 0.8; }
+  .orbit-card-btn .o-name { font-size: 13px; font-weight: 700; display: block; margin-top: 2px; }
+
+  .sim-stage {
+    display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start;
+  }
+  @media (max-width: 1040px) { .sim-stage { grid-template-columns: 1fr; } }
+  canvas.orbit-canvas {
+    width: 100%; height: 470px; background: #050814; border-radius: 14px;
+    border: 1px solid #1e293b; display: block; cursor: grab; touch-action: none;
+  }
+  canvas.orbit-canvas:active { cursor: grabbing; }
+  .sim-panel {
+    background: #fcfdff; border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+  }
+  .sim-controls-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin-top: 12px; padding: 12px 14px; background: var(--surface-2); border-radius: 12px;
+  }
+
+  /* W3Schools-style Quiz */
+  .quiz-box {
+    border: 2px solid var(--accent); border-radius: 14px; padding: 22px; background: #fff; margin-top: 24px;
+  }
+  .quiz-q { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px dashed var(--border); }
+  .quiz-q:last-of-type { border-bottom: none; }
+  .quiz-opt {
+    display: block; padding: 10px 14px; margin: 6px 0; border-radius: 10px;
+    border: 1px solid var(--border); cursor: pointer; font-size: 13.5px; background: var(--surface-2);
+  }
+  .quiz-opt:hover { border-color: var(--accent); }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .quiz-exp { font-size: 13px; margin-top: 8px; padding: 10px; border-radius: 8px; background: #f8fafc; display: none; }
+  .btn-primary {
+    background: var(--accent); color: #fff; border: none; padding: 10px 18px;
+    border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .lesson-nav-footer {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border); flex-wrap: wrap;
+  }
+
+  /* SEO & Map views */
+  .seo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .seo-grid { grid-template-columns: 1fr; } }
+  textarea, select, input.form-ctrl {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    font-family: inherit; font-size: 13px; margin-top: 4px; margin-bottom: 12px;
+  }
+  pre.code-out {
+    background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 12px;
+    font-size: 12px; overflow-x: auto; line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">CARBOEVERA V2.5</span>
+    <span>Cây Tri Thức Thiên Văn Học</span>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Tìm 18 chương hoặc 282 chủ đề thiên văn...">
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-btn active" data-view="home">🌌 Cây Bento (18 Chương)</button>
+    <button class="nav-btn" data-view="orbits">🛸 10 Quỹ Đạo Chuẩn</button>
+    <button class="nav-btn" data-view="lesson">📘 Trang Bài Học & Quiz</button>
+    <button class="nav-btn" data-view="map">🕸️ Sơ Đồ Liên Kết</button>
+    <button class="nav-btn" data-view="seo">⚙️ Quy Tắc SEO & Thêm Bài</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Utility Dock -->
+  <div class="utility-bar">
+    <div class="stats-group">
+      <div class="stat-pill">Cấu trúc: <strong id="structureSummary">18 Chương · 282 Chủ đề</strong></div>
+      <div class="stat-pill">Tiến độ Quiz: <strong id="globalProgress">0 / 282</strong></div>
+    </div>
+    <div class="depth-selector">
+      <span style="font-size:12px;font-weight:700;color:var(--muted);">Độ sâu:</span>
+      <button class="depth-btn" data-depth="L0">L0 Mầm non</button>
+      <button class="depth-btn" data-depth="L1">L1 Tiểu học</button>
+      <button class="depth-btn active" data-depth="L2">L2 THCS</button>
+      <button class="depth-btn" data-depth="L3">L3 THPT</button>
+      <button class="depth-btn" data-depth="L4">L4 Đại học</button>
+      <button class="depth-btn" data-depth="L5">L5 Nghiên cứu</button>
+    </div>
+    <div class="action-group">
+      <button class="btn-orbit-shortcut" id="quickOpenOrbitsBtn">🛸 Mở 10 Quỹ Đạo Chuẩn</button>
+      <button class="btn-sm" id="expandAllBtn">Mở tất cả</button>
+      <button class="btn-sm" id="collapseAllBtn">Thu gọn tất cả</button>
+    </div>
+  </div>
+
+  <!-- Jump Bar -->
+  <div class="jump-bar" id="jumpBar"></div>
+
+  <!-- VIEW 1: BENTO TREE -->
+  <section id="view-home" class="view-section active">
+    <div class="bento-grid" id="bentoGrid"></div>
+  </section>
+
+  <!-- VIEW 2: 10 STANDARD ORBITS LAB -->
+  <section id="view-orbits" class="view-section">
+    <div class="lesson-main">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+        <div>
+          <span class="chap-code">COSMIC & ORBITAL EXPLORER · 10 QUỸ ĐẠO CHUẨN</span>
+          <h2 style="font-size:22px;font-weight:800;">Phòng Thí Nghiệm 10 Quỹ Đạo Chuẩn Hệ Mặt Trời, Hành Tinh & Vệ Tinh</h2>
+          <p style="color:var(--muted);font-size:13.5px;">Kéo chuột hoặc chạm trực tiếp lên khung mô phỏng để thay đổi góc nhìn nghiêng mặt phẳng quỹ đạo (0° → 89°) và quan sát thông số cơ học thiên thể theo độ sâu <strong id="orbitDepthLabel">L2</strong>.</p>
+        </div>
+        <button class="btn-sm" id="backHomeFromOrbits">← Về Cây Bento 18 Chương</button>
+      </div>
+
+      <div class="orbit-selector-grid" id="orbitSelectorGrid"></div>
+
+      <div class="sim-stage">
+        <div>
+          <canvas id="orbitCanvas" class="orbit-canvas"></canvas>
+          <div class="sim-controls-bar">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button class="btn-primary" id="togglePlayBtn">⏸ Tạm dừng</button>
+              <button class="btn-sm" id="resetViewBtn">↺ Đặt lại góc nhìn</button>
+              <button class="btn-sm" id="triggerActionBtn" style="display:none;background:#eef2ff;color:#4338ca;border-color:#c7d2fe;"></button>
+            </div>
+            <label style="font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:8px;">
+              Tốc độ mô phỏng:
+              <input type="range" id="simSpeedRange" min="0.2" max="4" step="0.2" value="1">
+              <span id="simSpeedVal">1.0x</span>
+            </label>
+          </div>
+        </div>
+
+        <aside class="sim-panel" id="orbitInfoPanel"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: LESSON DETAIL -->
+  <section id="view-lesson" class="view-section">
+    <div class="detail-layout">
+      <aside class="sidebar-tree" id="sidebarTree"></aside>
+      <main class="lesson-main" id="lessonMain"></main>
+    </div>
+  </section>
+
+  <!-- VIEW 4: CONCEPT MAP -->
+  <section id="view-map" class="view-section">
+    <div class="lesson-main">
+      <h2 style="margin-bottom:8px;">Bản Đồ Liên Kết 18 Phân Ngành Thiên Văn Học & Liên Môn CarboEvera</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Bấm vào bất kỳ nút chương nào để mở nhanh trong Cây Bento 18 chương.</p>
+      <div id="svgMapContainer" style="width:100%;overflow-x:auto;text-align:center;"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: SEO & CONTENT RULEBOOK -->
+  <section id="view-seo" class="view-section">
+    <div class="seo-grid">
+      <div class="lesson-main">
+        <h2 style="margin-bottom:12px;">Quy Tắc Chuẩn SEO & Cấu Trúc Thêm Bài Mới</h2>
+        <div class="block-card">
+          <div class="block-title">1. Kiến trúc URL & Slug chuẩn</div>
+          <p style="font-size:13.5px;">Định dạng chuẩn: <code>/learn/astronomy/{chapter-slug}/{topic-code}-{topic-slug}</code><br>
+          Ví dụ: <code>/learn/astronomy/he-mat-troi/03-05-trai-dat</code></p>
+        </div>
+        <div class="block-card">
+          <div class="block-title">2. Cấu trúc nội dung 4 lớp bắt buộc</div>
+          <ul style="padding-left:18px;font-size:13.5px;">
+            <li><strong>H1 duy nhất:</strong> Mã chủ đề + Tên chuẩn tiếng Việt + Thuật ngữ quốc tế.</li>
+            <li><strong>01 · Nguyên nhân ra đời & Câu hỏi thực tiễn:</strong> Bắt đầu từ quan sát bầu trời / hiện tượng thực tế trước khi nêu công thức hoặc mô hình.</li>
+            <li><strong>02 · Kiến thức chi tiết & Mô phỏng:</strong> Hỗ trợ 6 mức độ sâu (L0–L5), nêu rõ giới hạn mô hình và liên kết trực tiếp tới <strong>10 Quỹ Đạo Chuẩn</strong> khi thuộc mảng cơ học quỹ đạo / hệ hành tinh / vệ tinh.</li>
+            <li><strong>03 · Quiz thực hành chuẩn W3Schools:</strong> Phản hồi tức thì, giải thích chi tiết và lưu tiến độ hoàn thành.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lesson-main">
+        <h2 style="margin-bottom:12px;">Trình Tạo Metadata & Schema JSON-LD Tự Động</h2>
+        <label style="font-size:12.5px;font-weight:700;">Chọn Chương Thiên Văn Học</label>
+        <select id="seoChapterSelect" class="form-ctrl"></select>
+        <label style="font-size:12.5px;font-weight:700;">Tên chủ đề mới (Tiếng Việt)</label>
+        <input type="text" id="seoTopicVi" class="form-ctrl" value="Quỹ đạo Halo và điểm Lagrange L2">
+        <label style="font-size:12.5px;font-weight:700;">Tên chuẩn Tiếng Anh (Canonical)</label>
+        <input type="text" id="seoTopicEn" class="form-ctrl" value="Halo Orbits and Sun-Earth L2 Lagrange Point">
+        <label style="font-size:12.5px;font-weight:700;">Câu hỏi hiện tượng mở đầu (Meta Description)</label>
+        <textarea id="seoDesc" rows="2">Vì sao kính viễn vọng James Webb có thể duy trì vị trí gần điểm L2 cách Trái Đất khoảng 1,5 triệu km và luôn hướng tấm chắn nhiệt về phía Mặt Trời, Trái Đất và Mặt Trăng?</textarea>
+        <pre class="code-out" id="seoOutput"></pre>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const ASTRONOMY_DATA = [
+  {
+    code: "00", slug: "lich-su-va-ban-chat-cua-thien-van-hoc",
+    title: "00. LỊCH SỬ VÀ BẢN CHẤT CỦA THIÊN VĂN HỌC",
+    topics: [
+      "Con người quan sát bầu trời thời cổ đại",
+      "Thiên văn học trong các nền văn minh cổ",
+      "Lịch pháp và sự hình thành các hệ thống lịch",
+      "Thiên văn học Hy Lạp và mô hình địa tâm",
+      "Cách mạng Copernicus và mô hình nhật tâm",
+      "Galileo và sự ra đời của thiên văn học kính viễn vọng",
+      "Kepler và các định luật chuyển động hành tinh",
+      "Newton và sự thống nhất cơ học thiên thể",
+      "Sự phát triển của quang phổ học thiên văn",
+      "Kính thiên văn vô tuyến và thiên văn học đa bước sóng",
+      "Kỷ nguyên vệ tinh và kính thiên văn không gian",
+      "Thiên văn học hiện đại và tương lai"
+    ]
+  },
+  {
+    code: "01", slug: "nen-tang-va-phuong-phap-thien-van-hoc",
+    title: "01. NỀN TẢNG VÀ PHƯƠNG PHÁP THIÊN VĂN HỌC",
+    topics: [
+      "Bầu trời và thiên cầu",
+      "Hệ tọa độ thiên văn",
+      "Xích kinh và xích vĩ",
+      "Hoàng đạo và thiên cực",
+      "Phương vị và độ cao",
+      "Đơn vị thiên văn (AU)",
+      "Năm ánh sáng và parsec",
+      "Độ sáng biểu kiến và độ sáng tuyệt đối",
+      "Khoảng cách và phương pháp thị sai",
+      "Dịch chuyển Doppler trong thiên văn học",
+      "Đo phổ và phân tích ánh sáng",
+      "Kính thiên văn và thiết bị quan sát",
+      "Thiên văn học quan sát và xử lý dữ liệu",
+      "Thiên văn học tính toán",
+      "Phương pháp kiểm chứng giả thuyết thiên văn"
+    ]
+  },
+  {
+    code: "02", slug: "trai-dat-va-bau-troi",
+    title: "02. TRÁI ĐẤT VÀ BẦU TRỜI",
+    topics: [
+      "Trái Đất trong không gian",
+      "Sự tự quay của Trái Đất",
+      "Chuyển động quanh Mặt Trời",
+      "Ngày và đêm",
+      "Các mùa trong năm",
+      "Các pha của Mặt Trăng",
+      "Nhật thực",
+      "Nguyệt thực",
+      "Thủy triều và tương tác hấp dẫn",
+      "Tuế sai và chương động",
+      "Chuyển động biểu kiến của các hành tinh",
+      "Mưa sao băng",
+      "Hiện tượng thiên văn có thể quan sát từ Trái Đất"
+    ]
+  },
+  {
+    code: "03", slug: "he-mat-troi",
+    title: "03. HỆ MẶT TRỜI",
+    topics: [
+      "Nguồn gốc và sự hình thành Hệ Mặt Trời",
+      "Mặt Trời",
+      "Sao Thủy",
+      "Sao Kim",
+      "Trái Đất",
+      "Sao Hỏa",
+      "Vành đai tiểu hành tinh",
+      "Sao Mộc",
+      "Sao Thổ",
+      "Sao Thiên Vương",
+      "Sao Hải Vương",
+      "Các hành tinh lùn",
+      "Sao Diêm Vương và các vật thể xuyên Hải Vương",
+      "Vành đai Kuiper",
+      "Đám mây Oort",
+      "Các vùng cấu trúc của Hệ Mặt Trời",
+      "Sự tiến hóa lâu dài của Hệ Mặt Trời"
+    ]
+  },
+  {
+    code: "04", slug: "mat-trang-va-cac-ve-tinh-tu-nhien",
+    title: "04. MẶT TRĂNG VÀ CÁC VỆ TINH TỰ NHIÊN",
+    topics: [
+      "Nguồn gốc hình thành Mặt Trăng",
+      "Cấu trúc bên trong Mặt Trăng",
+      "Bề mặt và địa chất Mặt Trăng",
+      "Các miệng hố va chạm",
+      "Nước và băng trên Mặt Trăng",
+      "Thủy triều và khóa thủy triều",
+      "Phobos và Deimos",
+      "Io và hoạt động núi lửa",
+      "Europa và đại dương dưới băng",
+      "Ganymede và Callisto",
+      "Titan và khí quyển đặc biệt",
+      "Enceladus và các cột phun vật chất",
+      "Triton và chuyển động nghịch hành",
+      "Các vệ tinh có đại dương ngầm",
+      "Khả năng tồn tại môi trường sống trên vệ tinh"
+    ]
+  },
+  {
+    code: "05", slug: "tieu-hanh-tinh-sao-choi-va-vat-the-nho",
+    title: "05. TIỂU HÀNH TINH, SAO CHỔI VÀ VẬT THỂ NHỎ",
+    topics: [
+      "Tiểu hành tinh và sự phân loại",
+      "Các nhóm tiểu hành tinh theo quỹ đạo",
+      "Vật thể gần Trái Đất (NEO)",
+      "Các vật thể có khả năng gây nguy hiểm",
+      "Sao chổi và cấu trúc nhân sao chổi",
+      "Đuôi ion và đuôi bụi",
+      "Thiên thạch và thiên thạch rơi",
+      "Mưa sao băng và dòng thiên thạch",
+      "Centaur và vật thể xuyên Hải Vương",
+      "Vật chất nguyên thủy của Hệ Mặt Trời",
+      "Va chạm thiên thể",
+      "Phòng thủ hành tinh",
+      "Khai thác tài nguyên ngoài không gian"
+    ]
+  },
+  {
+    code: "06", slug: "mat-troi-va-vat-ly-mat-troi",
+    title: "06. MẶT TRỜI VÀ VẬT LÝ MẶT TRỜI",
+    topics: [
+      "Cấu trúc bên trong Mặt Trời",
+      "Lõi và phản ứng nhiệt hạch",
+      "Vùng bức xạ",
+      "Vùng đối lưu",
+      "Quang quyển",
+      "Sắc quyển",
+      "Nhật hoa",
+      "Vết đen Mặt Trời",
+      "Chu kỳ hoạt động Mặt Trời",
+      "Bùng phát Mặt Trời",
+      "Phun trào nhật hoa (CME)",
+      "Gió Mặt Trời",
+      "Từ trường Mặt Trời",
+      "Bão địa từ và thời tiết không gian",
+      "Tương lai tiến hóa của Mặt Trời"
+    ]
+  },
+  {
+    code: "07", slug: "cac-loai-sao-va-su-tien-hoa-sao",
+    title: "07. CÁC LOẠI SAO VÀ SỰ TIẾN HÓA SAO",
+    topics: [
+      "Sự hình thành sao từ đám mây phân tử",
+      "Tiền sao (Protostar)",
+      "Sao dãy chính",
+      "Phân loại quang phổ sao",
+      "Biểu đồ Hertzsprung–Russell",
+      "Khối lượng, bán kính và nhiệt độ sao",
+      "Sao lùn đỏ",
+      "Sao lùn vàng",
+      "Sao khổng lồ và siêu khổng lồ",
+      "Sao biến quang",
+      "Sao đôi và hệ sao nhiều thành viên",
+      "Sao Wolf–Rayet",
+      "Sao carbon và sao giàu kim loại",
+      "Sao tiền dãy chính",
+      "Sao lùn trắng",
+      "Sao khổng lồ đỏ và nhánh tiệm cận",
+      "Siêu tân tinh",
+      "Vòng đời và cái chết của các ngôi sao"
+    ]
+  },
+  {
+    code: "08", slug: "tan-du-sao-va-cac-vat-the-cuc-doan",
+    title: "08. TÀN DƯ SAO VÀ CÁC VẬT THỂ CỰC ĐOAN",
+    topics: [
+      "Sao lùn trắng",
+      "Sao neutron",
+      "Pulsar",
+      "Magnetar",
+      "Hố đen khối lượng sao",
+      "Hố đen khối lượng trung gian",
+      "Hố đen siêu nặng",
+      "Đĩa bồi tụ",
+      "Tia vật chất tương đối tính",
+      "Sự kiện phá vỡ thủy triều (TDE)",
+      "Hệ sao đôi phát tia X",
+      "Sự hợp nhất sao neutron",
+      "Sự hợp nhất các hố đen",
+      "Giới hạn vật lý trong môi trường cực đoan"
+    ]
+  },
+  {
+    code: "09", slug: "ngoai-hanh-tinh-va-he-sao-khac",
+    title: "09. NGOẠI HÀNH TINH VÀ HỆ SAO KHÁC",
+    topics: [
+      "Khái niệm ngoại hành tinh",
+      "Lịch sử phát hiện ngoại hành tinh",
+      "Phương pháp vận tốc xuyên tâm",
+      "Phương pháp quá cảnh",
+      "Phương pháp vi thấu kính hấp dẫn",
+      "Chụp ảnh trực tiếp ngoại hành tinh",
+      "Các hành tinh khí khổng lồ nóng",
+      "Siêu Trái Đất",
+      "Hành tinh đại dương",
+      "Hành tinh đá và hành tinh dung nham",
+      "Hành tinh tự do (Rogue Planets)",
+      "Hệ hành tinh đa thành viên",
+      "Khí quyển ngoại hành tinh",
+      "Phân tích quang phổ ngoại hành tinh",
+      "Vùng có thể ở được (Habitable Zone)",
+      "Khả năng phát hiện dấu hiệu sự sống"
+    ]
+  },
+  {
+    code: "10", slug: "tinh-van-va-moi-truong-lien-sao",
+    title: "10. TINH VÂN VÀ MÔI TRƯỜNG LIÊN SAO",
+    topics: [
+      "Môi trường liên sao (ISM)",
+      "Khí hydro nguyên tử và phân tử",
+      "Bụi vũ trụ",
+      "Tinh vân phát xạ",
+      "Tinh vân phản xạ",
+      "Tinh vân tối",
+      "Tinh vân hành tinh",
+      "Tàn dư siêu tân tinh",
+      "Đám mây phân tử khổng lồ",
+      "Vùng hình thành sao",
+      "Phân tử hữu cơ trong không gian",
+      "Hóa học liên sao",
+      "Chu trình tái chế vật chất trong thiên hà"
+    ]
+  },
+  {
+    code: "11", slug: "thien-ha-va-cau-truc-vu-tru-lon",
+    title: "11. THIÊN HÀ VÀ CẤU TRÚC VŨ TRỤ LỚN",
+    topics: [
+      "Thiên hà là gì?",
+      "Thiên hà xoắn ốc",
+      "Thiên hà elip",
+      "Thiên hà thấu kính",
+      "Thiên hà bất định hình",
+      "Dải Ngân Hà",
+      "Vị trí Hệ Mặt Trời trong Ngân Hà",
+      "Các thành phần cấu trúc của Ngân Hà",
+      "Nhóm Địa Phương",
+      "Cụm thiên hà",
+      "Siêu cụm thiên hà",
+      "Sợi vũ trụ và mạng lưới vũ trụ",
+      "Khoảng trống vũ trụ",
+      "Thiên hà hoạt động (AGN)",
+      "Quasar",
+      "Blazar",
+      "Sự hình thành và tiến hóa thiên hà"
+    ]
+  },
+  {
+    code: "12", slug: "vu-tru-hoc-va-nguon-goc-vu-tru",
+    title: "12. VŨ TRỤ HỌC VÀ NGUỒN GỐC VŨ TRỤ",
+    topics: [
+      "Vũ trụ quan sát được",
+      "Không gian và thời gian",
+      "Thuyết Big Bang",
+      "Vũ trụ sơ khai",
+      "Lạm phát vũ trụ",
+      "Tổng hợp hạt nhân Big Bang",
+      "Bức xạ nền vi sóng vũ trụ (CMB)",
+      "Sự hình thành nguyên tử đầu tiên",
+      "Thời kỳ tái kết hợp",
+      "Bình minh vũ trụ",
+      "Kỷ nguyên tái ion hóa",
+      "Sự hình thành những ngôi sao đầu tiên",
+      "Sự hình thành thiên hà đầu tiên",
+      "Vũ trụ giãn nở",
+      "Định luật Hubble–Lemaître",
+      "Dịch chuyển đỏ vũ trụ học",
+      "Lịch sử nhiệt của vũ trụ",
+      "Các kịch bản tương lai của vũ trụ"
+    ]
+  },
+  {
+    code: "13", slug: "vat-chat-toi-va-nang-luong-toi",
+    title: "13. VẬT CHẤT TỐI VÀ NĂNG LƯỢNG TỐI",
+    topics: [
+      "Bằng chứng về vật chất tối",
+      "Đường cong quay thiên hà",
+      "Thấu kính hấp dẫn và khối lượng ẩn",
+      "Cấu trúc quy mô lớn và vật chất tối",
+      "Các ứng viên vật chất tối",
+      "WIMP và các mô hình hạt tối",
+      "Axion và hạt siêu nhẹ",
+      "Phương pháp tìm kiếm vật chất tối",
+      "Năng lượng tối là gì?",
+      "Hằng số vũ trụ",
+      "Mô hình Lambda-CDM",
+      "Sự gia tốc giãn nở vũ trụ",
+      "Mô hình quintessence",
+      "Các phương pháp đo năng lượng tối",
+      "Những giới hạn trong hiểu biết hiện nay"
+    ]
+  },
+  {
+    code: "14", slug: "thien-van-hoc-da-su-gia-va-cong-nghe-quan-sat",
+    title: "14. THIÊN VĂN HỌC ĐA SỨ GIẢ VÀ CÔNG NGHỆ QUAN SÁT",
+    topics: [
+      "Thiên văn học quang học",
+      "Thiên văn học vô tuyến",
+      "Thiên văn học hồng ngoại",
+      "Thiên văn học tử ngoại",
+      "Thiên văn học tia X",
+      "Thiên văn học tia gamma",
+      "Thiên văn học neutrino",
+      "Thiên văn học sóng hấp dẫn",
+      "Kính thiên văn mặt đất",
+      "Kính thiên văn không gian",
+      "Kính viễn vọng James Webb",
+      "Kính viễn vọng Hubble",
+      "Đài quan sát Gaia",
+      "Đài quan sát Vera C. Rubin",
+      "Mạng kính thiên văn vô tuyến",
+      "Xử lý ảnh thiên văn",
+      "Trí tuệ nhân tạo trong thiên văn học",
+      "Dữ liệu lớn và khoa học thiên văn mở"
+    ]
+  },
+  {
+    code: "15", slug: "sinh-hoc-vu-tru-va-nguon-goc-su-song",
+    title: "15. SINH HỌC VŨ TRỤ VÀ NGUỒN GỐC SỰ SỐNG",
+    topics: [
+      "Nguồn gốc các nguyên tố hóa học",
+      "Hóa học tiền sinh học",
+      "Các phân tử hữu cơ trong vũ trụ",
+      "Nước trong Hệ Mặt Trời",
+      "Nguồn gốc sự sống trên Trái Đất",
+      "Môi trường sống ngoài Trái Đất",
+      "Sinh vật cực hạn trên Trái Đất",
+      "Khả năng sống trên Sao Hỏa",
+      "Đại dương ngầm Europa và Enceladus",
+      "Khả năng sống trên Titan",
+      "Sinh học ngoại hành tinh",
+      "Dấu hiệu sinh học (Biosignatures)",
+      "Dấu hiệu công nghệ (Technosignatures)",
+      "Phương trình Drake",
+      "Nghịch lý Fermi",
+      "SETI và tìm kiếm trí tuệ ngoài Trái Đất",
+      "Giới hạn của việc xác nhận sự sống ngoài Trái Đất"
+    ]
+  },
+  {
+    code: "16", slug: "kham-pha-khong-gian-va-cong-nghe-vu-tru",
+    title: "16. KHÁM PHÁ KHÔNG GIAN VÀ CÔNG NGHỆ VŨ TRỤ",
+    topics: [
+      "Lịch sử khám phá không gian",
+      "Tên lửa và cơ học phóng",
+      "Vệ tinh nhân tạo",
+      "Trạm vũ trụ",
+      "Tàu thăm dò liên hành tinh",
+      "Robot khám phá hành tinh",
+      "Chương trình Apollo",
+      "Chương trình Artemis",
+      "Khám phá Sao Hỏa",
+      "Khám phá các hành tinh khí khổng lồ",
+      "Sứ mệnh nghiên cứu tiểu hành tinh",
+      "Sứ mệnh nghiên cứu sao chổi",
+      "Du hành liên sao",
+      "Động cơ đẩy tiên tiến",
+      "Khai thác tài nguyên không gian",
+      "Định cư ngoài Trái Đất",
+      "Tương lai của nền văn minh không gian"
+    ]
+  },
+  {
+    code: "17", slug: "bien-gioi-thien-van-hoc-nhung-dieu-chua-biet",
+    title: "17. BIÊN GIỚI THIÊN VĂN HỌC — NHỮNG ĐIỀU CHƯA BIẾT",
+    topics: [
+      "Bản chất thực sự của vật chất tối",
+      "Bản chất thực sự của năng lượng tối",
+      "Điều gì xảy ra bên trong hố đen?",
+      "Nghịch lý thông tin hố đen",
+      "Có tồn tại hố đen nguyên thủy?",
+      "Nguồn gốc của lỗ đen siêu nặng",
+      "Ngôi sao đầu tiên của vũ trụ (Population III)",
+      "Nguồn gốc và bản chất của các vụ nổ nhanh vô tuyến (FRB)",
+      "Bất thường trong phép đo hằng số Hubble",
+      "Căng thẳng Hubble (Hubble Tension)",
+      "Khả năng tồn tại vũ trụ đa vũ trụ",
+      "Vũ trụ có hữu hạn hay vô hạn?",
+      "Có sự sống ngoài Trái Đất?",
+      "Có tồn tại nền văn minh ngoài Trái Đất?",
+      "Nguồn gốc của vật chất và phản vật chất",
+      "Bản chất của không-thời gian",
+      "Có thể quan sát thời kỳ trước Big Bang?",
+      "Số phận cuối cùng của vũ trụ",
+      "Những phát hiện có thể thay đổi hiểu biết về vũ trụ"
+    ]
+  }
+];
+
+const STANDARD_ORBITS = [
+  {
+    id: 0, code: "O01", shortName: "Trái Đất quanh Mặt Trời",
+    title: "01. Quỹ Đạo Trái Đất Quanh Mặt Trời (1 AU)",
+    topicCode: "02.03",
+    params: "a = 1,000 AU · e = 0,0167 · Độ nghiêng trục = 23,44° · Chu kỳ = 365,256 ngày",
+    origin: "Vì sao thời tiết thay đổi theo mùa dù khoảng cách Trái Đất – Mặt Trời biến thiên rất ít (chỉ ~3,3%)? Câu trả lời nằm ở độ nghiêng trục tự quay 23,44° so với pháp tuyến mặt phẳng Hoàng đạo.",
+    explain: {
+      L0: "Trái Đất đi vòng quanh Mặt Trời mất một năm và hơi nghiêng mình nên có Xuân, Hạ, Thu, Đông.",
+      L1: "Khi bán cầu Bắc nghiêng về phía Mặt Trời, ánh sáng chiếu thẳng hơn nên trời ấm áp hơn.",
+      L2: "Quỹ đạo Trái Đất gần tròn (e ≈ 0,0167); các mùa chủ yếu do trục nghiêng 23,44° làm góc chiếu và độ dài ngày/đêm biến đổi.",
+      L3: "Vận tốc quỹ đạo trung bình ~29,78 km/s; tại cận nhật (~147,1 triệu km, đầu tháng 1) nhanh hơn viễn nhật (~152,1 triệu km, đầu tháng 7) theo Định luật II Kepler.",
+      L4: "Độ nghiêng xích đạo so với Hoàng đạo (ε ≈ 23°26') xác định vòng cực, chí tuyến và điểm phân – điểm chí.",
+      L5: "Độ lệch tâm e, độ nghiêng trục ε và kinh độ cận nhật biến thiên chậm theo chu kỳ Milankovitch (hàng chục đến hàng trăm nghìn năm), tác động khí hậu cổ Trái Đất."
+    }
+  },
+  {
+    id: 1, code: "O02", shortName: "Hệ Trái Đất – Mặt Trăng",
+    title: "02. Hệ Trái Đất – Mặt Trăng & Các Nút Giao (i = 5,14°)",
+    topicCode: "02.07",
+    params: "Khoảng cách TB ≈ 384.400 km · i_Bạch đạo = 5,145° · Chu kỳ giao hội ≈ 29,53 ngày",
+    origin: "Vì sao mỗi tháng đều có Trăng tròn và Trăng non nhưng không phải tháng nào cũng xảy ra nhật thực hay nguyệt thực?",
+    explain: {
+      L0: "Mặt Trăng quay quanh Trái Đất và thay đổi hình dạng sáng tối theo từng tuần.",
+      L1: "Nhật thực và nguyệt thực chỉ xảy ra khi Mặt Trời, Trái Đất và Mặt Trăng thẳng hàng.",
+      L2: "Quỹ đạo Mặt Trăng nghiêng ~5,14° so với Hoàng đạo nên thường nằm hơi cao hoặc thấp hơn đường nối tâm; chỉ khi ở gần nút giao mới có thực.",
+      L3: "Hai điểm giao giữa mặt phẳng Bạch đạo và Hoàng đạo gọi là nút lên và nút xuống; chu kỳ giao hội ~29,53 ngày khác chu kỳ giao điểm (năm thực ~346,6 ngày).",
+      L4: "Khối tâm hệ Trái Đất – Mặt Trăng (Barycenter) nằm cách tâm Trái Đất ~4.670 km (vẫn bên trong bán kính Trái Đất ~6.371 km).",
+      L5: "Nhiễu loạn hấp dẫn Mặt Trời làm đường nút giao lùi dần (~18,6 năm/chu kỳ) và Mặt Trăng đang rời xa Trái Đất ~3,8 cm/năm do tương tác thủy triều."
+    }
+  },
+  {
+    id: 2, code: "O03", shortName: "8 Hành Tinh Hệ Mặt Trời",
+    title: "03. Toàn Cảnh 8 Hành Tinh & Định Luật III Kepler (T² = a³)",
+    topicCode: "03.16",
+    params: "Sao Thủy → Sao Hải Vương · 0,39 AU → 30,07 AU · T² (năm) ≈ a³ (AU)",
+    origin: "Vì sao các hành tinh ở xa Mặt Trời lại di chuyển chậm hơn và có chu kỳ năm dài hơn nhiều so với các hành tinh vòng trong?",
+    explain: {
+      L0: "Có 8 hành tinh cùng chạy quanh Mặt Trời trên những vòng quỹ đạo xếp từ gần đến xa.",
+      L1: "Hành tinh càng ở xa Mặt Trời thì đường đi càng dài và đi càng chậm.",
+      L2: "Theo Định luật III Kepler, bình phương chu kỳ quỹ đạo tỷ lệ với lập phương bán trục lớn: hành tinh xa hơn có chu kỳ dài hơn rất nhiều.",
+      L3: "Với đơn vị năm và AU, T² ≈ a³: Sao Hỏa (a ≈ 1,52 AU) mất ~1,88 năm, còn Sao Hải Vương (a ≈ 30,07 AU) mất ~164,8 năm.",
+      L4: "Từ cân bằng lực hấp dẫn và lực hướng tâm GMm/r² = mω²r suy ra ω² = GM/r³, giải thích cơ sở động lực học của Định luật III Kepler.",
+      L5: "Trong mô hình có các hành tinh tương tác lẫn nhau, các quỹ đạo có cộng hưởng dài hạn và biên độ lệch tâm/độ nghiêng biến thiên tựa tuần hoàn."
+    }
+  },
+  {
+    id: 3, code: "O04", shortName: "Vệ Tinh Địa Tĩnh (GEO)",
+    title: "04. Quỹ Đạo Địa Tĩnh GEO (35.786 km · 23h 56m 04s)",
+    topicCode: "16.03",
+    params: "Độ cao ≈ 35.786 km (r ≈ 42.164 km) · i = 0° · Chu kỳ = 1 ngày sao (86.164 s)",
+    origin: "Làm thế nào một vệ tinh viễn thông hay khí tượng có thể 'treo' gần như cố định trên một điểm mặt đất để ăng-ten parabol không phải quét liên tục?",
+    explain: {
+      L0: "Vệ tinh bay cao và đi cùng tốc độ quay của Trái Đất nên nhìn từ mặt đất có vẻ đứng yên trên trời.",
+      L1: "Nhờ đứng yên trên một vùng trời, vệ tinh truyền sóng tivi và thời tiết ổn định cho khu vực đó.",
+      L2: "Quỹ đạo địa tĩnh nằm trên mặt phẳng xích đạo (i = 0°), tròn, ở độ cao ~35.786 km với chu kỳ bằng đúng thời gian Trái Đất tự quay một vòng.",
+      L3: "Chu kỳ quỹ đạo bằng 1 ngày sao (~23 giờ 56 phút 04 giây), không phải 24 giờ đồng hồ mặt trời, với vận tốc quỹ đạo ~3,07 km/s.",
+      L4: "Từ GM / r³ = (2π / T_sidereal)² tính được bán kính quỹ đạo r ≈ 42.164 km, trừ bán kính xích đạo Trái Đất (~6.378 km) ra độ cao ~35.786 km.",
+      L5: "Vệ tinh GEO chịu nhiễu loạn của độ dẹt xích đạo (điểm cân bằng kinh độ ~75°Đ và ~105°T), hấp dẫn Mặt Trăng/Mặt Trời và áp suất bức xạ nên cần đốt nhiên liệu giữ vị trí (North-South / East-West station-keeping)."
+    }
+  },
+  {
+    id: 4, code: "O05", shortName: "Quỹ Đạo Tầm Thấp & ISS (LEO)",
+    title: "05. Quỹ Đạo Tầm Thấp LEO & Trạm ISS (~408 km · i = 51,6°)",
+    topicCode: "16.04",
+    params: "Độ cao ≈ 408 km · v ≈ 7,66 km/s · Chu kỳ ≈ 92,6 phút · Độ nghiêng i = 51,6°",
+    origin: "Vì sao trạm vũ trụ ISS bay ở độ cao chỉ khoảng 408 km (gần hơn khoảng cách Hà Nội – TP. Hồ Chí Minh theo đường chim bay) mà không rơi thẳng xuống đất?",
+    explain: {
+      L0: "Trạm ISS bay vù vù quanh Trái Đất mỗi tiếng rưỡi một vòng như đang rơi vòng qua mặt đất.",
+      L1: "Vì bay quá nhanh theo chiều ngang nên khi trạm rơi xuống, mặt đất cũng cong xuống theo.",
+      L2: "Ở độ cao LEO (~400–2.000 km), trọng lực vẫn mạnh nhưng vận tốc ngang ~7,66 km/s giúp trạm duy trì quỹ đạo quanh Trái Đất.",
+      L3: "Mỗi vòng mất ~92,6 phút (khoảng 15,5 vòng/ngày); độ nghiêng 51,6° giúp trạm bay qua phần lớn các vùng dân cư và bãi phóng quốc tế.",
+      L4: "Khí quyển loãng ở ~408 km vẫn tạo lực cản khí động nhỏ làm quỹ đạo giảm độ cao dần, đòi hỏi tàu tiếp tế nâng quỹ đạo (reboost) định kỳ.",
+      L5: "Sự kết hợp giữa ma sát thượng tầng khí quyển, biến thiên mật độ theo chu kỳ hoạt động Mặt Trời và trường trọng lực không đều quyết định bài toán dự đoán quỹ đạo và hồi quyển."
+    }
+  },
+  {
+    id: 5, code: "O06", shortName: "Quỹ Đạo Đồng Bộ Mặt Trời (SSO)",
+    title: "06. Quỹ Đạo Đồng Bộ Mặt Trời SSO (~700 km · i ≈ 98,2°)",
+    topicCode: "16.03",
+    params: "Độ cao ~600–800 km · Độ nghiêng i ≈ 97°–99° (hơi nghịch hành) · Tiến động ≈ +0,9856°/ngày",
+    origin: "Làm sao vệ tinh quan sát Trái Đất, viễn thám hay khí hậu chụp ảnh các khu vực với cùng góc chiếu sáng Mặt Trời qua nhiều ngày?",
+    explain: {
+      L0: "Vệ tinh bay gần như đi qua hai cực và chỉnh góc nghiêng để luôn gặp ánh sáng mặt trời giống nhau mỗi lần đi qua.",
+      L1: "Nhờ vậy ảnh chụp vệ tinh dễ so sánh sự thay đổi của rừng, sông ngòi hay mây bão qua từng ngày.",
+      L2: "Quỹ đạo SSO có độ nghiêng khoảng 98° nên mặt phẳng quỹ đạo quay đều ~0,9856° mỗi ngày, khớp với tốc độ Trái Đất đi quanh Mặt Trời.",
+      L3: "Góc nghiêng > 90° gọi là quỹ đạo hơi nghịch hành; tại độ cao ~700 km, độ nghiêng khoảng 98,2° giúp giữ góc giờ địa phương (LTAN) gần như không đổi.",
+      L4: "Hiệu ứng độ dẹt Trái Đất (hệ số điều hòa cầu J₂) gây mô-men làm mặt phẳng quỹ đạo tiến động với tốc độ tỷ lệ với cos(i) / (a^(7/2)).",
+      L5: "Thiết kế quỹ đạo lặp lại (repeating ground-track SSO) kết hợp chu kỳ tự quay và tiến động nút giao để vệ tinh đi qua lại đúng một dải bề mặt sau N ngày."
+    }
+  },
+  {
+    id: 6, code: "O07", shortName: "Chuyển Tiếp Hohmann (Trái Đất → Sao Hỏa)",
+    title: "07. Quỹ Đạo Chuyển Tiếp Hohmann (Trái Đất → Sao Hỏa)",
+    topicCode: "16.05",
+    params: "a_transfer = (1,00 + 1,524)/2 ≈ 1,262 AU · Thời gian bay ≈ 259 ngày · Góc pha phóng ≈ 44,3°",
+    origin: "Vì sao tàu thăm dò đi Sao Hỏa không bay theo đường thẳng ngắn nhất mà thường chọn quỹ đạo elip tiếp xúc hai quỹ đạo và chờ đúng 'cửa sổ phóng'?",
+    explain: {
+      L0: "Đi từ quỹ đạo Trái Đất sang quỹ đạo Sao Hỏa giống như chuyển làn trên đường tròn bằng một cung bán nguyệt tiết kiệm nhiên liệu nhất.",
+      L1: "Nếu phóng sai thời điểm, khi tàu tới nơi thì Sao Hỏa chưa bay tới hoặc đã đi qua mất.",
+      L2: "Quỹ đạo Hohmann dùng hai lần đốt động cơ (ở cận điểm gần Trái Đất và viễn điểm chạm quỹ đạo Sao Hỏa) để chuyển giữa hai quỹ đạo đồng phẳng gần tròn.",
+      L3: "Bán trục lớn elip chuyển tiếp bằng trung bình cộng hai bán kính (~1,262 AU), thời gian nửa chu kỳ khoảng 259 ngày (~8,5 tháng) cho tuyến Trái Đất – Sao Hỏa.",
+      L4: "Δv₁ = √(μ/r₁)·(√(2r₂/(r₁+r₂)) − 1) và Δv₂ = √(μ/r₂)·(1 − √(2r₁/(r₁+r₂))); góc pha cần thiết phụ thuộc chuyển động góc của hành tinh đích trong thời gian bay.",
+      L5: "Quỹ đạo Hohmann tối ưu năng lượng cho hai quỹ đạo đồng phẳng tròn, nhưng thực tế các sứ mệnh liên hành tinh dùng quỹ đạo ba chiều có độ nghiêng, bay ngang qua hành tinh hỗ trợ (gravity assist) hoặc đẩy năng lượng thấp."
+    }
+  },
+  {
+    id: 7, code: "O08", shortName: "Vệ Tinh Galileo & Cộng Hưởng 1:2:4",
+    title: "08. Hệ Vệ Tinh Galileo Của Sao Mộc (Cộng Hưởng Laplace 1:2:4)",
+    topicCode: "04.08",
+    params: "Io (~1,77 ngày) : Europa (~3,55 ngày) : Ganymede (~7,15 ngày) · Tỷ lệ chu kỳ ≈ 1 : 2 : 4",
+    origin: "Vì sao vệ tinh Io của Sao Mộc lại có hoạt động núi lửa dữ dội bậc nhất Hệ Mặt Trời trong khi chu kỳ quay của nó không đổi theo thời gian?",
+    explain: {
+      L0: "Ba vệ tinh lớn của Sao Mộc chạy theo nhịp 1, 2 và 4 vòng nên cứ sau mỗi chu kỳ lại kéo nhịp nhau một chút.",
+      L1: "Lực kéo qua lại làm Io bị bóp giãn liên tục giống như nặn cục đất sét, sinh ra nhiệt làm núi lửa phun trào.",
+      L2: "Io, Europa và Ganymede nằm trong cộng hưởng quỹ đạo Laplace (1:2:4), giữ độ lệch tâm của Io không bị triệt tiêu và tạo nung nóng thủy triều.",
+      L3: "Cứ mỗi 1 vòng của Ganymede thì Europa quay ~2 vòng và Io quay ~4 vòng; mối quan hệ pha thỏa mãn n₁ − 3n₂ + 2n₃ ≈ 0.",
+      L4: "Biến dạng thủy triều tuần hoàn chuyển cơ năng quỹ đạo thành nội năng tiêu tán qua ma sát nhớt bên trong lớp manti/lõi, duy trì đại dương ngầm dưới lớp băng Europa.",
+      L5: "Cộng hưởng Laplace là ví dụ điển hình về ổn định động lực học phi tuyến trong hệ nhiều thiên thể, được bảo toàn qua hàng tỷ năm nhờ cân bằng tiêu tán thủy triều."
+    }
+  },
+  {
+    id: 8, code: "O09", shortName: "Sao Chổi Halley (e = 0,967)",
+    title: "09. Sao Chổi Halley (Quỹ Đạo Elip Dẹt e = 0,967 · Nghịch Hành)",
+    topicCode: "05.05",
+    params: "Chu kỳ ≈ 75–76 năm · Độ lệch tâm e ≈ 0,967 · Độ nghiêng i ≈ 162,3° (nghịch hành) · Cận nhật ≈ 0,59 AU",
+    origin: "Vì sao sao chổi Halley có lúc ở xa hơn cả Sao Hải Vương (~35 AU) rồi lại lao vào gần hơn cả quỹ đạo Sao Kim (~0,59 AU), và đuôi sao chổi luôn hướng ra xa Mặt Trời?",
+    explain: {
+      L0: "Sao chổi Halley bay theo hình bầu dục rất dài, lúc xa tít lạnh giá, lúc lao lại gần Mặt Trời và mọc thêm chiếc đuôi sáng.",
+      L1: "Đuôi sao chổi không bay theo sau như khói xe mà bị gió và ánh sáng Mặt Trời thổi hướng ra xa Mặt Trời.",
+      L2: "Độ lệch tâm cao (e ≈ 0,967) khiến sao chổi đi rất chậm khi ở xa và tăng tốc rất mạnh khi tiến gần Mặt Trời; quỹ đạo của nó ngược chiều (nghịch hành) với các hành tinh.",
+      L3: "Bán trục lớn a ≈ 17,8 AU, viễn nhật q_max ≈ 35,1 AU, cận nhật q_min ≈ 0,59 AU; khi băng thăng hoa tạo khí và bụi, áp suất bức xạ đẩy đuôi bụi cong nhẹ còn gió Mặt Trời đẩy đuôi ion thẳng hơn.",
+      L4: "Từ phương trình quỹ đạo r = a(1 − e²)/(1 + e cos ν) và bảo toàn momen động lượng riêng h = √(μa(1 − e²)), tỷ số vận tốc cận nhật/viễn nhật là (1 + e)/(1 − e) ≈ 59,6 lần.",
+      L5: "Chu kỳ thực tế của sao chổi Halley dao động quanh ~75–76 năm do nhiễu loạn hấp dẫn của các hành tinh khí khổng lồ (đặc biệt Sao Mộc và Sao Thổ) và hiệu ứng phản lực không hấp dẫn do khí thoát ra từ nhân."
+    }
+  },
+  {
+    id: 9, code: "O10", shortName: "Điểm Lagrange L1 & L2 (Quỹ Đạo Halo)",
+    title: "10. Điểm Lagrange L1 & L2 Và Quỹ Đạo Halo Của Kính JWST",
+    topicCode: "14.11",
+    params: "Cách Trái Đất ≈ 1,5 triệu km (~0,01 AU) · Đồng chu kỳ quay với hệ Mặt Trời – Trái Đất · Quỹ đạo Halo 3D",
+    origin: "Vì sao kính viễn vọng không gian James Webb (JWST) không quay quanh Trái Đất như Hubble mà lại bay quanh điểm Lagrange L2 cách Trái Đất ~1,5 triệu km?",
+    explain: {
+      L0: "Có những điểm cân bằng đặc biệt trong không gian nơi tàu vũ trụ giữ được nhịp đi cùng Trái Đất quanh Mặt Trời.",
+      L1: "Ở điểm L2, Mặt Trời và Trái Đất nằm cùng một phía nên tấm chắn nhiệt của kính JWST chắn sáng và giữ kính luôn lạnh.",
+      L2: "Trong hệ quy chiếu quay cùng hệ Mặt Trời – Trái Đất, lực hấp dẫn kết hợp lực ly tâm tạo nên các điểm cân bằng Lagrange; L1 nằm giữa hai thiên thể, L2 nằm phía xa Trái Đất.",
+      L3: "JWST đi theo quỹ đạo Halo (quỹ đạo 3 chiều quanh L2) để tránh bị Trái Đất che khuất ánh sáng Mặt Trời liên tục lên pin quang điện và duy trì liên lạc ổn định.",
+      L4: "Trong bài toán ba vật hạn chế tròn (CR3BP), các điểm cộng tuyến L1, L2, L3 là điểm cân bằng yên ngựa (không ổn định tuyến tính), nên tàu cần hiệu chỉnh quỹ đạo định kỳ (station-keeping).",
+      L5: "Quỹ đạo Halo/Lissajous quanh L1 và L2 được tối ưu hóa bằng hệ động lực phi tuyến, tiết kiệm nhiên liệu và giữ góc nhìn trời ổn định cho quan sát hồng ngoại sâu."
+    }
+  }
+];
+
+const EXTRA_CURATED_ASTRO = {
+  "00.05": {
+    en: "Copernican Revolution & Heliocentric Model",
+    origin: "Mô hình địa tâm Ptolemy cần ngày càng nhiều ngoại luân (epicycle) để khớp chuyển động nghịch hành của các hành tinh. Câu hỏi đặt ra là nếu chọn Mặt Trời làm tâm gần đúng cho hệ hành tinh, bức tranh bầu trời đơn giản hóa ra sao?",
+    formula: "T_synodic:  1 / S = |1 / P_planet - 1 / P_Earth|   (năm)",
+    orbitId: 2,
+    levels: {
+      L0: "Copernicus đề xuất các hành tinh, gồm cả Trái Đất, cùng đi quanh Mặt Trời.",
+      L1: "Chuyển động ngược tạm thời của hành tinh trên bầu trời dễ hiểu hơn khi xe chạy nhanh vượt xe chạy chậm hơn.",
+      L2: "Mô hình nhật tâm đặt Mặt Trời gần trung tâm hệ hành tinh, giải thích tự nhiên hiện tượng nghịch hành biểu kiến của các hành tinh ngoài.",
+      L3: "Từ chu kỳ thiên văn P của hành tinh và Trái Đất, ta tính được chu kỳ giao hội S giữa hai lần liên tiếp chúng thẳng hàng với Mặt Trời.",
+      L4: "Dù quỹ đạo thực tế là elip chứ không phải tròn đều (nên Copernicus vẫn dùng một số vòng tròn phụ), bước ngoặt này mở đường cho Kepler và Newton.",
+      L5: "Sự chuyển dịch hệ quy chiếu từ địa tâm sang nhật tâm (và rộng hơn là khối tâm hệ) minh họa nguyên lý bất biến động lực học và vai trò của tối giản mô hình."
+    },
+    quiz: [
+      {
+        q: "Hiện tượng chuyển động nghịch hành biểu kiến của các hành tinh ngoài được giải thích tự nhiên nhất nhờ điều gì?",
+        opts: [
+          "Trái Đất chuyển động trên quỹ đạo bên trong với tốc độ góc lớn hơn nên 'vượt mặt' hành tinh ngoài theo góc nhìn từ Trái Đất",
+          "Hành tinh thật sự quay ngược chiều quanh Mặt Trời mỗi năm",
+          "Lực hấp dẫn đẩy lùi hành tinh ra xa",
+          "Khí quyển Trái Đất bẻ cong ánh sáng thành hình số 8"
+        ],
+        ans: 0,
+        exp: "Khi Trái Đất đi qua đoạn quỹ đạo gần hành tinh ngoài hơn, đường ngắm từ Trái Đất tới hành tinh quét ngược lại trên thiên cầu."
+      }
+    ]
+  },
+  "01.07": {
+    en: "Light-Year & Parsec",
+    origin: "Khoảng cách giữa các ngôi sao lớn tới mức dùng đơn vị km hay AU tạo ra những con số khổng lồ khó so sánh. Làm sao định nghĩa đơn vị khoảng cách gắn trực tiếp với ánh sáng và góc thị sai?",
+    formula: "1 pc ≈ 206.265 AU ≈ 3,2616 năm ánh sáng ≈ 3,0857 × 10¹⁶ m",
+    orbitId: 0,
+    levels: {
+      L0: "Năm ánh sáng là quãng đường ánh sáng đi được trong một năm — rất xa so với Trái Đất.",
+      L1: "Ánh sáng đi cực nhanh nên quãng đường 1 năm ánh sáng dài bằng hàng nghìn tỷ kilômét.",
+      L2: "1 năm ánh sáng (ly) là quãng đường ánh sáng truyền trong chân không trong 1 năm; 1 parsec (pc) là khoảng cách ứng với góc thị sai 1 giây cung (1\").",
+      L3: "Khoảng cách tính bằng parsec liên hệ trực tiếp với góc thị sai p (tính bằng giây cung): d (pc) = 1 / p (\").",
+      L4: "1 parsec tương đương 1 AU chia cho tan(1\"), xấp strip 3,086 × 10¹⁶ m; sao gần Mặt Trời nhất (Proxima Centauri) cách khoảng 1,30 pc (~4,24 ly).",
+      L5: "Với khoảng cách lớn hơn nhiều chục–hàng trăm parsec (nơi góc thị sai nhỏ và chịu sai số đo góc của Gaia), thiên văn học chuyển sang nến chuẩn và dịch chuyển đỏ."
+    },
+    quiz: [
+      {
+        q: "1 parsec (pc) được định nghĩa gắn với góc thị sai bằng bao nhiêu?",
+        opts: ["1 giây cung (1\") khi bán trục lớn quỹ đạo Trái Đất là 1 AU", "1 độ (1°)", "1 phút cung (1')", "90 độ"],
+        ans: 0,
+        exp: "Parsec là viết tắt của 'parallax of one arcsecond': khoảng cách mà 1 AU chắn góc 1 giây cung (1/3600 độ)."
+      }
+    ]
+  },
+  "02.06": {
+    en: "Phases of the Moon",
+    origin: "Mặt Trăng không tự phát sáng mạnh như sao mà phản xạ ánh sáng Mặt Trời, nhưng tại sao ta lại thấy khi thì trăng lưỡi liềm, lúc trăng bán nguyệt, lúc trăng tròn?",
+    formula: "Chu kỳ giao hội (Trăng tròn → Trăng tròn) ≈ 29,53 ngày",
+    orbitId: 1,
+    levels: {
+      L0: "Mặt Trăng đổi dáng từ lưỡi liềm mảnh sang tròn đầy rồi lại nhỏ dần.",
+      L1: "Ta chỉ nhìn thấy phần bề mặt Mặt Trăng đang được Mặt Trời chiếu sáng và hướng về phía Trái Đất.",
+      L2: "Các pha Mặt Trăng (Trăng non, lưỡi liềm, bán nguyệt, Trăng tròn) sinh ra do vị trí tương đối giữa Mặt Trời, Mặt Trăng và Trái Đất.",
+      L3: "Chu kỳ pha (~29,53 ngày) dài hơn chu kỳ Mặt Trăng quay 1 vòng quanh Trái Đất so với sao (~27,32 ngày) vì Trái Đất cũng dịch chuyển quanh Mặt Trời.",
+      L4: "Góc pha giữa hướng tới Mặt Trời và hướng tới Trái Đất quyết định phần đĩa sáng quan sát được; Trăng tròn xảy ra khi Mặt Trăng gần đối diện Mặt Trời trên bầu trời.",
+      L5: "Độ phản xạ bề mặt Mặt Trăng (albedo trung bình thấp ~0,12) và hiệu ứng đối lập (opposition surge) làm độ sáng tăng vọt khi gần pha Trăng tròn."
+    },
+    quiz: [
+      {
+        q: "Vì sao chu kỳ các pha của Mặt Trăng (~29,53 ngày) dài hơn chu kỳ quỹ đạo sao (~27,32 ngày)?",
+        opts: [
+          "Vì Trái Đất cũng tiếp tục tiến quanh Mặt Trời nên Mặt Trăng cần thêm ~2,2 ngày để lặp lại cùng góc chiếu sáng",
+          "Vì Mặt Trăng đi chậm dần vào nửa cuối tháng",
+          "Vì Mặt Trăng đổi chiều quay mỗi tháng",
+          "Vì ánh sáng Mặt Trời đi chậm hơn vào mùa đông"
+        ],
+        ans: 0,
+        exp: "Sau 27,32 ngày, Mặt Trăng hoàn thành 1 vòng quanh Trái Đất theo hệ quy chiếu sao, nhưng Trái Đất đã đi thêm ~27° quanh Mặt Trời."
+      }
+    ]
+  },
+  "03.02": {
+    en: "The Sun as a Star",
+    origin: "Mặt Trời cung cấp năng lượng duy trì sự sống và khí hậu Trái Đất, nhưng đốt cháy cái gì mà có thể tỏa sáng suốt hàng tỷ năm mà không cạn kiệt nhanh chóng?",
+    formula: "L_☉ ≈ 3,828 × 10²⁶ W   |   M_☉ ≈ 1,989 × 10³⁰ kg   |   T_eff ≈ 5.772 K",
+    orbitId: 0,
+    levels: {
+      L0: "Mặt Trời là một ngôi sao khổng lồ nóng rực ở trung tâm Hệ Mặt Trời.",
+      L1: "Mặt Trời cho ta ánh sáng và hơi ấm ban ngày, lớn hơn Trái Đất rất nhiều.",
+      L2: "Mặt Trời là ngôi sao dãy chính kiểu G2V, cấu tạo chủ yếu từ hydro và heli, tỏa năng lượng nhờ phản ứng nhiệt hạch ở lõi.",
+      L3: "Từ quang quyển (~5.772 K) ra sắc quyển và nhật hoa (hàng triệu K), từ trường Mặt Trời tạo nên vết đen, bùng phát và gió Mặt Trời.",
+      L4: "Áp suất bức xạ và áp suất khí nóng ở lõi cân bằng với lực hấp dẫn (cân bằng thủy tĩnh), giúp Mặt Trời ổn định trong khoảng ~10 tỷ năm trên dãy chính.",
+      L5: "Địa chấn học Mặt Trời (helioseismology) dùng dao động sóng âm bề mặt để suy ra cấu trúc vi sai quay, độ sâu vùng đối lưu và thành phần nguyên tố bên trong."
+    },
+    quiz: [
+      {
+        q: "Nguồn năng lượng chính giúp Mặt Trời phát sáng bền bỉ qua hàng tỷ năm là gì?",
+        opts: [
+          "Phản ứng nhiệt hạch tổng hợp hạt nhân hydro thành heli ở lõi",
+          "Sự cháy hóa học của than đá và dầu mỏ",
+          "Phản xạ ánh sáng từ các ngôi sao khác",
+          "Sự nguội đi đơn thuần của khối đá nóng"
+        ],
+        ans: 0,
+        exp: "Ở lõi Mặt Trời (nhiệt độ ~15 triệu K, áp suất cực lớn), chuỗi phản ứng proton–proton hợp nhất hạt nhân hydro thành heli và giải phóng năng lượng."
+      }
+    ]
+  },
+  "04.08": {
+    en: "Io and Volcanic Activity",
+    origin: "Vệ tinh Io có kích thước tương đương Mặt Trăng — vốn là thiên thể nguội lạnh, ít hoạt động — nhưng lại có hàng trăm núi lửa phun trào liên tục. Nguồn nhiệt đến từ đâu?",
+    formula: "Cộng hưởng Laplace (Io : Europa : Ganymede) ≈ 4 : 2 : 1 chu kỳ quỹ đạo",
+    orbitId: 7,
+    levels: {
+      L0: "Io là vệ tinh có nhiều núi lửa phun trào nhất trong Hệ Mặt Trời.",
+      L1: "Sức hút của Sao Mộc và các vệ tinh lân cận làm Io bị nắn bóp và nóng lên bên trong.",
+      L2: "Do cộng hưởng quỹ đạo với Europa và Ganymede, quỹ đạo Io hơi elip nên lực thủy triều của Sao Mộc biến thiên liên tục, sinh nhiệt nung chảy đá và lưu huỳnh.",
+      L3: "Sự chênh lệch lực hấp dẫn giữa phía gần và phía xa Sao Mộc thay đổi theo khoảng cách quỹ đạo, gây ma sát thủy triều mạnh bên trong Io.",
+      L4: "Núi lửa trên Io có thể phun dung nham silicat ở nhiệt độ cao hơn nhiều so với núi lửa Trái Đất cùng các cột phun lưu huỳnh/SO₂ vươn cao hàng trăm km.",
+      L5: "Vật chất núi lửa từ Io tạo nên vòng plasma lưu huỳnh–oxy quanh Sao Mộc (Io plasma torus) và tương tác điện từ mạnh với từ quyển hành tinh khí khổng lồ."
+    },
+    quiz: [
+      {
+        q: "Yếu tố động lực học nào giữ cho Io bị nung nóng thủy triều mạnh mẽ?",
+        opts: [
+          "Cộng hưởng quỹ đạo với các vệ tinh lân cận (Europa, Ganymede) duy trì độ lệch tâm của Io trước lực hấp dẫn Sao Mộc",
+          "Io nằm sát bề mặt nóng rực của Sao Mộc",
+          "Io có bầu khí quyển dày giữ nhiệt như nhà kính",
+          "Io tự phát nổ hạt nhân ở tâm"
+        ],
+        ans: 0,
+        exp: "Cộng hưởng quỹ đạo ngăn không cho quỹ đạo Io tròn hóa hoàn toàn, giúp biến dạng thủy triều duy trì liên tục."
+      }
+    ]
+  },
+  "05.05": {
+    en: "Comets and Cometary Nuclei",
+    origin: "Khác với tiểu hành tinh chủ yếu gồm đá và kim loại, sao chổi khi tiến gần Mặt Trời bỗng mọc lên quầng sáng và chiếc đuôi dài hàng triệu kilômét. Nhân sao chổi chứa gì?",
+    formula: "q_perihelion = a · (1 - e)   |   Q_aphelion = a · (1 + e)",
+    orbitId: 8,
+    levels: {
+      L0: "Sao chổi giống như 'quả cầu tuyết bẩn' bay qua bầu trời và sáng rực khi gần Mặt Trời.",
+      L1: "Khi lại gần Mặt Trời, băng trên sao chổi nóng lên và tỏa ra khí cùng bụi tạo thành đuôi.",
+      L2: "Nhân sao chổi gồm băng dễ bay hơi (nước, CO, CO₂...) trộn với bụi và đá; khi đến gần Mặt Trời, lớp băng thăng hoa tạo khí quyển tạm thời gọi là đầu sao chổi (coma).",
+      L3: "Gió Mặt Trời thổi khí ion hóa tạo đuôi ion thẳng, còn áp suất bức xạ đẩy hạt bụi tạo đuôi bụi cong nhẹ theo quỹ đạo.",
+      L4: "Sao chổi chu kỳ ngắn thường xuất phát từ vành đai Kuiper, còn sao chổi chu kỳ dài có nguồn gốc từ đám mây Oort ở rìa xa Hệ Mặt Trời.",
+      L5: "Thành phần đồng vị (như tỷ lệ D/H trong băng sao chổi so với đại dương Trái Đất) giúp kiểm chứng nguồn gốc nước và vật chất dễ bay hơi thời sơ khai."
+    },
+    quiz: [
+      {
+        q: "Đuôi sao chổi luôn có xu hướng hướng về phía nào?",
+        opts: [
+          "Hướng ra xa Mặt Trời do tác dụng của gió Mặt Trời và áp suất bức xạ",
+          "Luôn hướng thẳng về phía Trái Đất",
+          "Luôn hướng về phía Mặt Trời",
+          "Luôn nằm ngang so với mặt đất"
+        ],
+        ans: 0,
+        exp: "Gió Mặt Trời và áp suất bức xạ đẩy khí và bụi ra xa Mặt Trời, nên đuôi sao chổi hướng ra xa Mặt Trời chứ không nhất thiết ngược chiều chuyển động."
+      }
+    ]
+  },
+  "07.05": {
+    en: "Hertzsprung–Russell Diagram",
+    origin: "Khi khảo sát hàng nghìn ngôi sao, làm sao sắp xếp chúng để thấy mối liên hệ giữa nhiệt độ bề mặt, độ sáng (độ sáng tuyệt đối) và giai đoạn tiến hóa của sao?",
+    formula: "L = 4π R² σ T_eff⁴   (Độ sáng tăng mạnh theo bán kính bình phương và nhiệt độ lũy thừa 4)",
+    orbitId: 0,
+    levels: {
+      L0: "Biểu đồ HR giống như tấm bản đồ phân loại các ngôi sao từ nóng xanh sang mát đỏ, từ mờ tới rất sáng.",
+      L1: "Sao nóng hơn thường có màu xanh hoặc trắng, còn sao mát hơn có màu cam hoặc đỏ.",
+      L2: "Biểu đồ Hertzsprung–Russell (H–R) đặt độ sáng (hoặc cấp sao tuyệt đối) theo trục dọc và nhiệt độ/quang phổ theo trục ngang, làm lộ rõ dãy chính, sao khổng lồ và sao lùn trắng.",
+      L3: "Phần lớn các sao nằm trên dãy chính nơi chúng đốt cháy hydro ở lõi; sao khổng lồ nằm phía trên vì có bán kính rất lớn dù nhiệt độ không quá cao.",
+      L4: "Từ L = 4πR²σT⁴, hai sao cùng nhiệt độ T nhưng khác độ sáng L sẽ khác nhau về bán kính R; sao lùn trắng nằm dưới dãy chính vì bán kính nhỏ nhưng nhiệt độ ban đầu cao.",
+      L5: "Vị trí và đường đi của một quần thể sao trên biểu đồ H–R (như cụm sao cầu hay cụm sao mở) là công cụ xác định tuổi và độ kim loại của hệ sao."
+    },
+    quiz: [
+      {
+        q: "Trên biểu đồ Hertzsprung–Russell, các ngôi sao nằm trên 'dãy chính' đặc trưng bởi quá trình nào?",
+        opts: [
+          "Tổng hợp nhiệt hạch hydro thành heli ổn định ở lõi sao",
+          "Đang sụp đổ hoàn toàn thành hố đen",
+          "Đã ngừng mọi phản ứng nhiệt hạch và chỉ còn là khối đá lạnh",
+          "Chỉ gồm các sao không có từ trường"
+        ],
+        ans: 0,
+        exp: "Dãy chính là giai đoạn ổn định dài nhất của ngôi sao khi nó đốt cháy hydro thành heli ở lõi."
+      }
+    ]
+  },
+  "09.04": {
+    en: "Transit Method for Exoplanets",
+    origin: "Ngoại hành tinh ở cách xa hàng chục đến hàng nghìn năm ánh sáng và mờ hơn ngôi sao chủ hàng tỷ lần. Làm sao phát hiện được sự tồn tại của chúng?",
+    formula: "ΔF / F ≈ (R_p / R_*)²   (Độ sụt giảm thông lượng sáng xấp xỉ tỷ lệ diện tích hành tinh và sao)",
+    orbitId: 2,
+    levels: {
+      L0: "Khi hành tinh đi ngang qua trước mặt ngôi sao, ánh sáng sao hơi mờ đi một chút rồi sáng lại.",
+      L1: "Hiện tượng mờ đi đều đặn này giống như một chiếc 'nhật thực tí hon' lặp lại theo chu kỳ.",
+      L2: "Phương pháp quá cảnh (transit) đo sự giảm nhẹ độ sáng của ngôi sao khi hành tinh đi qua giữa ngôi sao và kính thiên văn.",
+      L3: "Độ sâu của đường cong sáng (ΔF/F) cho biết tỷ lệ bán kính hành tinh so với sao, còn chu kỳ lặp lại cho biết chu kỳ quỹ đạo.",
+      L4: "Phương pháp này đòi hỏi mặt phẳng quỹ đạo hành tinh gần như nằm trên đường ngắm từ Trái Đất; ánh sáng sao lướt qua khí quyển hành tinh còn giúp phân tích phổ hấp thụ.",
+      L5: "Độ lệch thời gian quá cảnh (TTV — Transit Timing Variations) giúp phát hiện thêm các hành tinh khác trong hệ thông qua lực hút hấp dẫn lẫn nhau."
+    },
+    quiz: [
+      {
+        q: "Trong phương pháp quá cảnh, độ sụt giảm tương đối độ sáng của ngôi sao (ΔF/F) liên hệ chủ yếu với đại lượng nào?",
+        opts: [
+          "Tỷ lệ bình phương bán kính hành tinh và bán kính ngôi sao: (R_p / R_*)²",
+          "Khối lượng riêng của thiên hà chủ",
+          "Nhiệt độ bề mặt của Trái Đất",
+          "Khoảng cách từ Trái Đất tới Mặt Trăng"
+        ],
+        ans: 0,
+        exp: "Hành tinh che khuất một phần đĩa sáng của ngôi sao nên mức giảm sáng tỷ lệ với diện tích chắn của hành tinh so với diện tích đĩa sao."
+      }
+    ]
+  },
+  "12.15": {
+    en: "Hubble–Lemaître Law & Cosmic Expansion",
+    origin: "Vào đầu thế kỷ XX, các nhà thiên văn nhận thấy ánh sáng từ hầu hết các thiên hà xa đều bị dịch chuyển đỏ. Điều này nói lên điều gì về cấu trúc động lực của vũ trụ ở quy mô lớn?",
+    formula: "v ≈ H₀ · d   |   1 + z = λ_obs / λ_emit",
+    orbitId: 0,
+    levels: {
+      L0: "Vũ trụ đang giãn nở nên các thiên hà ở xa đang tách xa nhau ra theo thời gian.",
+      L1: "Giống như các chấm vẽ trên quả bóng bay khi thổi phồng, khoảng cách giữa các điểm xa nhau tăng nhanh hơn.",
+      L2: "Định luật Hubble–Lemaître cho biết vận tốc lùi xa biểu kiến của thiên hà tỷ lệ thuận với khoảng cách tới nó (v ≈ H₀d).",
+      L3: "Dịch chuyển đỏ vũ trụ học (z > 0) xảy ra khi bước sóng ánh sáng bị kéo giãn cùng với sự giãn nở của không gian trên đường truyền tới ta.",
+      L4: "Mọi thiên hà đều thấy các thiên hà khác lùi xa mình — điều này không có nghĩa Trái Đất là 'tâm' mà phản ánh tính đồng nhất và đẳng hướng ở quy mô lớn.",
+      L5: "Nghịch đảo của hằng số Hubble (1/H₀) cho thang thời gian đặc trưng của sự giãn nở, còn sự khác biệt giữa các phương pháp đo H₀ tạo nên bài toán Căng thẳng Hubble (Hubble Tension)."
+    },
+    quiz: [
+      {
+        q: "Theo định luật Hubble–Lemaître, thiên hà nằm xa ta gấp 3 lần (trong vùng áp dụng) có vận tốc lùi xa biểu kiến thế nào?",
+        opts: [
+          "Lớn hơn khoảng 3 lần",
+          "Nhỏ hơn 3 lần",
+          "Bằng 0",
+          "Luôn bằng tốc độ ánh sáng"
+        ],
+        ans: 0,
+        exp: "Theo v ≈ H₀d, với cùng hằng số Hubble H₀, khoảng cách d tăng 3 lần thì vận tốc lùi xa v cũng tăng khoảng 3 lần."
+      }
+    ]
+  }
+};
+
+const CURATED_ASTRO = {
+  "02.03": {
+    en: "Earth's Revolution Around the Sun",
+    origin: "Con người từ xưa đã nhận thấy Mặt Trời mọc – lặn lệch dần theo mùa và độ dài ngày thay đổi trong năm. Câu hỏi đặt ra là chuyển động nào của Trái Đất tạo ra chu kỳ năm và sự biến đổi chiếu sáng theo vĩ độ?",
+    formula: "v_tb ≈ 2πa / T ≈ 29,78 km/s   |   e_TráiĐất ≈ 0,0167",
+    orbitId: 0,
+    levels: {
+      L0: "Trái Đất đi vòng quanh Mặt Trời mất 1 năm để tạo nên bốn mùa.",
+      L1: "Trái Đất đi một vòng quanh Mặt Trời gọi là tự chuyển động quanh Mặt Trời, tạo thành một năm.",
+      L2: "Quỹ đạo của Trái Đất quanh Mặt Trời có dạng gần tròn (hơi elip), chu kỳ khoảng 365,25 ngày.",
+      L3: "Theo Định luật Kepler, Trái Đất chuyển động nhanh hơn ở gần cận nhật (đầu tháng 1) và chậm hơn ở gần viễn nhật (đầu tháng 7).",
+      L4: "Quỹ đạo xác định mặt phẳng Hoàng đạo; góc nghiêng giữa trục quay Trái Đất và pháp tuyến Hoàng đạo là ~23,44°.",
+      L5: "Các tham số quỹ đạo của Trái Đất biến thiên chậm theo chu kỳ Milankovitch dưới tác dụng nhiễu loạn của các hành tinh khác."
+    },
+    quiz: [
+      {
+        q: "Nguyên nhân chính gây ra sự khác biệt rõ rệt giữa các mùa trên Trái Đất là gì?",
+        opts: [
+          "Độ nghiêng của trục quay Trái Đất (~23,44°) kết hợp chuyển động quanh Mặt Trời",
+          "Trái Đất lúc ở gần Mặt Trời thì nóng, lúc ở xa thì lạnh như lò sưởi",
+          "Mặt Trời tắt bớt năng lượng vào mùa đông",
+          "Trái Đất đảo chiều tự quay mỗi 6 tháng"
+        ],
+        ans: 0,
+        exp: "Trục quay nghiêng ~23,44° làm thay đổi góc nhập xạ và thời gian chiếu sáng giữa hai bán cầu theo từng thời điểm trong năm."
+      },
+      {
+        q: "Thời điểm Trái Đất ở gần Mặt Trời nhất (cận nhật) rơi vào khoảng tháng nào trong năm?",
+        opts: ["Tháng 1", "Tháng 4", "Tháng 7", "Tháng 10"],
+        ans: 0,
+        exp: "Trái Đất đạt cận nhật (~147,1 triệu km) vào khoảng đầu tháng 1 và viễn nhật (~152,1 triệu km) vào đầu tháng 7."
+      }
+    ]
+  },
+  "02.07": {
+    en: "Solar Eclipse & Lunar Nodes",
+    origin: "Vì sao Mặt Trăng nhỏ hơn Mặt Trời tới ~400 lần nhưng đôi khi lại che khuất gần trọn đĩa Mặt Trời, và vì sao hiện tượng này không lặp lại mỗi tháng?",
+    formula: "i_Bạch đạo ≈ 5,145°   |   Chu kỳ giao hội ≈ 29,53 ngày",
+    orbitId: 1,
+    levels: {
+      L0: "Nhật thực xảy ra khi Mặt Trăng đi ngang qua che bớt ánh sáng Mặt Trời chiếu tới Trái Đất.",
+      L1: "Nhật thực chỉ có thể xảy ra vào ngày Trăng non khi Mặt Trăng nằm giữa Mặt Trời và Trái Đất.",
+      L2: "Do quỹ đạo Mặt Trăng nghiêng ~5,14° so với Hoàng đạo nên Trăng non thường lệch lên trên hoặc xuống dưới, chỉ tạo nhật thực khi gần nút giao.",
+      L3: "Nhật thực toàn phần xảy ra khi kích thước góc biểu kiến của Mặt Trăng lớn hơn hoặc bằng Mặt Trời, tạo vùng bóng tối (umbra) trên Trái Đất.",
+      L4: "Sự thay đổi khoảng cách Trái Đất – Mặt Trăng theo quỹ đạo elip quyết định nhật thực toàn phần, hình khuyên hay lai.",
+      L5: "Chu kỳ Saros (~18 năm 11 ngày) phản ánh sự đồng pha gần đúng của tháng giao hội, tháng cận điểm và năm thực (chu kỳ nút giao)."
+    },
+    quiz: [
+      {
+        q: "Vì sao nhật thực không xảy ra vào mọi kỳ Trăng non hàng tháng?",
+        opts: [
+          "Vì mặt phẳng quỹ đạo Mặt Trăng nghiêng khoảng 5,14° so với mặt phẳng Hoàng đạo",
+          "Vì Mặt Trăng chỉ xuất hiện vào ban đêm",
+          "Vì Trái Đất ngừng quay quanh Mặt Trời vào mùa hè",
+          "Vì Mặt Trăng luôn lớn hơn Mặt Trời"
+        ],
+        ans: 0,
+        exp: "Độ nghiêng ~5,14° khiến Mặt Trăng thường đi qua phía trên hoặc phía dưới đường nối Mặt Trời – Trái Đất, trừ khi ở gần điểm nút giao."
+      }
+    ]
+  },
+  "14.11": {
+    en: "James Webb Space Telescope (JWST) & L2 Halo Orbit",
+    origin: "Kính thiên văn hồng ngoại cần nhiệt độ cực thấp để bức xạ nhiệt từ chính thân kính không làm nhiễu tín hiệu yếu ớt từ các thiên hà xa xôi. Làm sao đặt kính ở vị trí ổn định xa Trái Đất?",
+    formula: "r_L2 ≈ a · (m_TráiĐất / (3 M_MặtTrời))^(1/3) ≈ 1,5 triệu km",
+    orbitId: 9,
+    levels: {
+      L0: "Kính viễn vọng James Webb bay ở xa Trái Đất để nhìn rõ những ngôi sao rất xa và cổ xưa.",
+      L1: "Tấm chắn nhiệt như chiếc dù bạc giúp giữ cho kính luôn mát lạnh để bắt tia hồng ngoại.",
+      L2: "JWST hoạt động gần điểm Lagrange L2 (cách Trái Đất ~1,5 triệu km) theo quỹ đạo Halo để duy trì nhiệt độ thấp và góc nhìn ổn định.",
+      L3: "Ở L2, Mặt Trời, Trái Đất và Mặt Trăng nằm cùng phía so với gương chính nên tấm chắn nhiệt 5 lớp bảo vệ hiệu quả phần quang học.",
+      L4: "Điểm L2 là điểm cân bằng yên ngựa trong hệ quay đồng bộ Mặt Trời – Trái Đất; quỹ đạo Halo tránh nhật thực/nguyệt thực kéo dài lên tới hàng chục giờ.",
+      L5: "Đài quan sát L2 kết hợp điều khiển tư thế, hiệu chỉnh quỹ đạo định kỳ và quan sát hồng ngoại trung/gần để khảo sát bình minh vũ trụ và khí quyển ngoại hành tinh."
+    },
+    quiz: [
+      {
+        q: "Khoảng cách từ Trái Đất đến điểm Lagrange L2 xấp xỉ bao nhiêu?",
+        opts: ["384.400 km", "1,5 triệu km", "150 triệu km", "4,22 năm ánh sáng"],
+        ans: 1,
+        exp: "Điểm Lagrange L2 của hệ Mặt Trời – Trái Đất nằm cách Trái Đất khoảng 1,5 triệu km (~0,01 AU) theo hướng ra xa Mặt Trời."
+      }
+    ]
+  }
+};
+
+let state = {
+  view: "home",
+  depth: "L2",
+  search: "",
+  activeTopicCode: "02.03",
+  activeOrbitId: 0,
+  expandedChapters: new Set(["00", "02", "03", "14"]),
+  completedTopics: new Set(JSON.parse(localStorage.getItem("ce_astro_done") || "[]"))
+};
+
+function getAllTopics() {
+  const arr = [];
+  ASTRONOMY_DATA.forEach(ch => {
+    ch.topics.forEach((t, idx) => {
+      const code = `${ch.code}.${String(idx + 1).padStart(2, "0")}`;
+      arr.push({ code, title: t, chapter: ch });
+    });
+  });
+  return arr;
+}
+
+function saveCompleted() {
+  const total = getAllTopics().length;
+  localStorage.setItem("ce_astro_done", JSON.stringify([...state.completedTopics]));
+  document.getElementById("structureSummary").textContent = `${ASTRONOMY_DATA.length} Chương · ${total} Chủ đề`;
+  document.getElementById("globalProgress").textContent = `${state.completedTopics.size} / ${total}`;
+}
+
+function getTopicContent(code, title, chapter) {
+  if (CURATED_ASTRO[code]) return CURATED_ASTRO[code];
+  if (EXTRA_CURATED_ASTRO[code]) return EXTRA_CURATED_ASTRO[code];
+  const matchedOrbit = STANDARD_ORBITS.find(o => o.topicCode === code);
+  return {
+    en: `Astronomy Topic ${code}`,
+    origin: `Chủ đề "${title}" thuộc ${chapter.title} nảy sinh từ nhu cầu quan sát vũ trụ, đo đạc khoảng cách – thời gian ánh sáng và xây dựng mô hình giải thích cấu trúc, tiến hóa của các hệ thống thiên văn.`,
+    formula: `Quan sát đa bước sóng · Cơ học thiên thể · Phân tích quang phổ & dữ liệu`,
+    orbitId: matchedOrbit ? matchedOrbit.id : 0,
+    levels: {
+      L0: `Khám phá hình ảnh trực quan và câu hỏi đơn giản về "${title}" trên bầu trời.`,
+      L1: `Nhận biết đặc điểm chính và ví dụ dễ hiểu gắn với "${title}".`,
+      L2: `Nắm vững khái niệm cốt lõi, đặc điểm quan sát và ý nghĩa thiên văn của "${title}".`,
+      L3: `Vận dụng đại lượng thiên văn, định luật vật lý và dữ liệu quan sát để phân tích "${title}".`,
+      L4: `Phân tích cơ sở vật lý – toán học, mô hình cấu trúc/tiến hóa và phương pháp đo cho "${title}".`,
+      L5: `Đánh giá độ bất định quan sát, giới hạn mô hình và các câu hỏi nghiên cứu mở liên quan "${title}".`
+    },
+    quiz: [
+      {
+        q: `Nguyên tắc quan trọng khi đọc dữ liệu hoặc hình ảnh thiên văn trong chủ đề "${title}" là gì?`,
+        opts: [
+          "Phân biệt quan sát/dữ liệu thực tế với mô hình diễn giải, đồng thời chú ý khoảng cách và thời gian nhìn lại",
+          "Xem mọi hình ảnh minh họa thiên văn đều là ảnh chụp màu thật 100% ở hiện tại",
+          "Bỏ qua sai số đo đạc và khoảng bất định",
+          "Chỉ học tên thiên thể mà không cần hiểu cơ chế"
+        ],
+        ans: 0,
+        exp: "Thiên văn học gắn liền với khoảng cách lớn, tốc độ ánh sáng hữu hạn và mô hình tái dựng nên cần phân biệt rõ dữ liệu, mô hình và giả thuyết."
+      },
+      {
+        q: `Chủ đề "${title}" thuộc cấu trúc nào trong Cây Tri Thức Thiên Văn Học CarboEvera?`,
+        opts: [
+          `${chapter.title} (${ASTRONOMY_DATA.length} chương liên kết liên ngành)`,
+          "Một danh sách hành tinh tách rời không liên quan vật lý/toán học",
+          "Chỉ dành riêng cho người nghiên cứu chuyên sâu",
+          "Không có liên kết với các chủ đề khác"
+        ],
+        ans: 0,
+        exp: "Mỗi chủ đề nằm trong cây 18 chương thống nhất và kết nối với Vật lý, Toán học, Hóa học và Khoa học Trái Đất."
+      }
+    ]
+  };
+}
+
+function renderJumpBar() {
+  const bar = document.getElementById("jumpBar");
+  bar.innerHTML = ASTRONOMY_DATA.map(ch => {
+    const shortLabel = ch.title.replace(/^\d+\.\s*/, "").split(" ").slice(0, 2).join(" ");
+    return `<button class="jump-chip" data-jump="${ch.code}">${ch.code}. ${shortLabel}…</button>`;
+  }).join("");
+  bar.querySelectorAll(".jump-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const code = btn.dataset.jump;
+      state.expandedChapters.add(code);
+      switchView("home");
+      setTimeout(() => {
+        const el = document.getElementById(`chap-card-${code}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 40);
+    });
+  });
+}
+
+function renderBento() {
+  const grid = document.getElementById("bentoGrid");
+  const q = state.search.trim().toLowerCase();
+  grid.innerHTML = "";
+
+  ASTRONOMY_DATA.forEach(ch => {
+    const matched = ch.topics.map((t, i) => ({
+      code: `${ch.code}.${String(i + 1).padStart(2, "0")}`,
+      title: t
+    })).filter(item => !q || ch.title.toLowerCase().includes(q) || item.title.toLowerCase().includes(q) || item.code.includes(q));
+
+    if (q && matched.length === 0) return;
+
+    const doneCount = ch.topics.filter((_, i) => state.completedTopics.has(`${ch.code}.${String(i + 1).padStart(2, "0")}`)).length;
+    const pct = Math.round((doneCount / ch.topics.length) * 100);
+    const isOpen = q ? true : state.expandedChapters.has(ch.code);
+
+    const card = document.createElement("div");
+    card.className = "chapter-card";
+    card.id = `chap-card-${ch.code}`;
+    card.innerHTML = `
+      <div class="chapter-head">
+        <div>
+          <span class="chap-code">CHƯƠNG ${ch.code}</span>
+          <div class="chap-title">${ch.title.replace(/^\d+\.\s*/, "")}</div>
+          <div class="chap-meta">${ch.topics.length} chủ đề · Quiz xong ${doneCount}/${ch.topics.length} (${pct}%)</div>
+        </div>
+        <div class="toggle-icon">${isOpen ? "▾" : "▸"}</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="topic-list ${isOpen ? "" : "collapsed"}">
+        ${matched.map(t => {
+          const isDone = state.completedTopics.has(t.code);
+          return `
+            <div class="topic-item ${isDone ? "done" : ""}" data-code="${t.code}">
+              <div><span class="topic-code">${t.code}</span> &nbsp;${t.title}</div>
+              <span class="topic-status">${isDone ? "✓ Đã đạt" : "Học →"}</span>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    card.querySelector(".chapter-head").addEventListener("click", () => {
+      if (state.expandedChapters.has(ch.code)) state.expandedChapters.delete(ch.code);
+      else state.expandedChapters.add(ch.code);
+      renderBento();
+    });
+
+    card.querySelectorAll(".topic-item").forEach(el => {
+      el.addEventListener("click", () => {
+        state.activeTopicCode = el.dataset.code;
+        switchView("lesson");
+      });
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+function renderLesson() {
+  const all = getAllTopics();
+  const idx = all.findIndex(x => x.code === state.activeTopicCode);
+  const current = all[idx >= 0 ? idx : 0];
+  const prevTopic = idx > 0 ? all[idx - 1] : null;
+  const nextTopic = idx < all.length - 1 ? all[idx + 1] : null;
+  const data = getTopicContent(current.code, current.title, current.chapter);
+
+  const sb = document.getElementById("sidebarTree");
+  sb.innerHTML = ASTRONOMY_DATA.map(ch => `
+    <div class="side-chap">
+      <div class="side-chap-title">${ch.title}</div>
+      ${ch.topics.map((t, i) => {
+        const c = `${ch.code}.${String(i + 1).padStart(2, "0")}`;
+        return `<div class="side-topic ${c === current.code ? "active" : ""}" data-code="${c}">${c} · ${t}</div>`;
+      }).join("")}
+    </div>
+  `).join("");
+
+  sb.querySelectorAll(".side-topic").forEach(el => {
+    el.addEventListener("click", () => {
+      state.activeTopicCode = el.dataset.code;
+      renderLesson();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  const main = document.getElementById("lessonMain");
+  main.innerHTML = `
+    <div class="breadcrumb">
+      <a id="backToTree">← Cây Bento Thiên Văn (18 Chương)</a>
+      <span>/</span>
+      <span>${current.chapter.title}</span>
+      <span>/</span>
+      <strong>${current.code}</strong>
+    </div>
+    <div class="lesson-header">
+      <span class="chap-code">MÃ TRI THỨC: ${current.code} · ĐỘ SÂU ${state.depth}</span>
+      <h1 class="lesson-title">${current.title} <span style="font-weight:500;color:var(--muted);font-size:17px;">(${data.en})</span></h1>
+      <div class="cross-links">
+        <span class="lens-chip">⚛️ Vật lý: Lực & Năng lượng</span>
+        <span class="lens-chip">📐 Toán học: Tỷ lệ & Hình học quỹ đạo</span>
+        <button class="orbit-jump-pill" id="openLinkedOrbitBtn">🛸 Mở mô phỏng quỹ đạo liên quan</button>
+      </div>
+    </div>
+
+    <div class="block-card">
+      <div class="block-title">01 · Nguyên nhân ra đời & Câu hỏi thực tiễn</div>
+      <p style="font-size:14.5px;">${data.origin}</p>
+    </div>
+
+    <div class="block-card">
+      <div class="block-title">02 · Kiến thức chi tiết (Trình độ ${state.depth})</div>
+      <p style="font-size:14.5px;">${data.levels[state.depth]}</p>
+      <div class="formula-box">${data.formula}</div>
+      <p style="font-size:13px;color:var(--muted);">💡 Mẹo trải nghiệm: Bấm nút <strong>"🛸 Mở mô phỏng quỹ đạo liên quan"</strong> ở phía trên để thao tác trực tiếp trên 10 quỹ đạo chuẩn.</p>
+    </div>
+
+    <div class="quiz-box">
+      <h3 style="margin-bottom:14px;color:var(--accent);">03 · Quiz Thực Hành Kiểm Chứng (Chuẩn W3Schools)</h3>
+      <div id="quizContainer">
+        ${data.quiz.map((item, qi) => `
+          <div class="quiz-q" data-qi="${qi}">
+            <div style="font-weight:700;margin-bottom:8px;">Câu ${qi + 1}: ${item.q}</div>
+            ${item.opts.map((opt, oi) => `
+              <label class="quiz-opt" data-oi="${oi}">
+                <input type="radio" name="q_${qi}" value="${oi}" style="margin-right:8px;"> ${opt}
+              </label>
+            `).join("")}
+            <div class="quiz-exp" id="exp_${qi}">${item.exp}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn-primary" id="submitQuizBtn">Nộp bài & Kiểm tra kết quả</button>
+        <span id="quizResultText" style="font-weight:700;font-size:14px;"></span>
+      </div>
+    </div>
+
+    <div class="lesson-nav-footer">
+      <button class="btn-sm" id="prevTopicBtn" ${!prevTopic ? "disabled style='opacity:0.45'" : ""}>
+        ${prevTopic ? `← ${prevTopic.code} · ${prevTopic.title}` : "← Đầu cây"}
+      </button>
+      <button class="btn-sm" id="nextTopicBtn" ${!nextTopic ? "disabled style='opacity:0.45'" : ""}>
+        ${nextTopic ? `${nextTopic.code} · ${nextTopic.title} →` : "Cuối cây →"}
+      </button>
+    </div>
+  `;
+
+  document.getElementById("backToTree").addEventListener("click", () => switchView("home"));
+  document.getElementById("openLinkedOrbitBtn").addEventListener("click", () => {
+    state.activeOrbitId = data.orbitId || 0;
+    switchView("orbits");
+  });
+  if (prevTopic) document.getElementById("prevTopicBtn").addEventListener("click", () => {
+    state.activeTopicCode = prevTopic.code; renderLesson(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  if (nextTopic) document.getElementById("nextTopicBtn").addEventListener("click", () => {
+    state.activeTopicCode = nextTopic.code; renderLesson(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("submitQuizBtn").addEventListener("click", () => {
+    let score = 0;
+    data.quiz.forEach((item, qi) => {
+      const qEl = main.querySelector(`.quiz-q[data-qi="${qi}"]`);
+      const checked = qEl.querySelector(`input[name="q_${qi}"]:checked`);
+      qEl.querySelectorAll(".quiz-opt").forEach(optEl => {
+        optEl.classList.remove("correct", "wrong");
+        const oi = Number(optEl.dataset.oi);
+        if (oi === item.ans) optEl.classList.add("correct");
+        else if (checked && Number(checked.value) === oi) optEl.classList.add("wrong");
+      });
+      if (checked && Number(checked.value) === item.ans) score++;
+      document.getElementById(`exp_${qi}`).style.display = "block";
+    });
+    const res = document.getElementById("quizResultText");
+    if (score === data.quiz.length) {
+      state.completedTopics.add(current.code);
+      saveCompleted();
+      res.style.color = "var(--success)";
+      res.textContent = `🎉 Đạt ${score}/${data.quiz.length} — Đã lưu hoàn thành chủ đề ${current.code}.`;
+    } else {
+      res.style.color = "var(--warn)";
+      res.textContent = `Đạt ${score}/${data.quiz.length}. Xem giải thích và thử lại để hoàn thành chủ đề!`;
+    }
+  });
+}
+
+/* ================= 10 ORBITS INTERACTIVE CANVAS ================= */
+let orbitAnim = {
+  playing: true,
+  speed: 1.0,
+  simTime: 0,
+  tilt: 0.58,
+  yaw: 0.25,
+  dragging: false,
+  lastX: 0, lastY: 0,
+  hohmannLaunched: false,
+  hohmannProgress: 0
+};
+
+function resizeOrbitCanvas() {
+  const canvas = document.getElementById("orbitCanvas");
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width > 0 && rect.height > 0) {
+    canvas.width = Math.round(rect.width);
+    canvas.height = Math.round(rect.height);
+  } else {
+    canvas.width = 840;
+    canvas.height = 470;
+  }
+}
+
+function renderOrbitSelector() {
+  const grid = document.getElementById("orbitSelectorGrid");
+  grid.innerHTML = STANDARD_ORBITS.map(o => `
+    <button class="orbit-card-btn ${o.id === state.activeOrbitId ? "active" : ""}" data-oid="${o.id}">
+      <div class="o-num">${o.code}</div>
+      <span class="o-name">${o.shortName}</span>
+    </button>
+  `).join("");
+  grid.querySelectorAll(".orbit-card-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.activeOrbitId = Number(btn.dataset.oid);
+      orbitAnim.hohmannLaunched = false;
+      orbitAnim.hohmannProgress = 0;
+      renderOrbitSelector();
+      renderOrbitInfoPanel();
+    });
+  });
+}
+
+function renderOrbitInfoPanel() {
+  const o = STANDARD_ORBITS[state.activeOrbitId];
+  document.getElementById("orbitDepthLabel").textContent = state.depth;
+  const actionBtn = document.getElementById("triggerActionBtn");
+  if (o.id === 6) {
+    actionBtn.style.display = "inline-block";
+    actionBtn.textContent = orbitAnim.hohmannLaunched ? "↺ Đặt lại pha phóng Hohmann" : "🚀 Phóng tàu Hohmann (Δv₁)";
+  } else {
+    actionBtn.style.display = "none";
+  }
+
+  document.getElementById("orbitInfoPanel").innerHTML = `
+    <span class="chap-code">${o.code} · MÃ BÀI ${o.topicCode}</span>
+    <h3 style="font-size:17px;font-weight:800;margin:6px 0 8px;">${o.title}</h3>
+    <div class="formula-box" style="font-size:12px;padding:10px 12px;">${o.params}</div>
+    <div style="margin-bottom:12px;">
+      <div style="font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:4px;">Nguyên nhân & Câu hỏi thực tiễn</div>
+      <p style="font-size:13px;">${o.origin}</p>
+    </div>
+    <div style="background:var(--cosmic-soft);border:1px solid #c7d2fe;border-radius:10px;padding:12px;">
+      <div style="font-size:12px;font-weight:800;color:var(--cosmic);margin-bottom:4px;">Giải thích cơ chế (${state.depth})</div>
+      <p style="font-size:13px;">${o.explain[state.depth]}</p>
+    </div>
+  `;
+}
+
+function project3D(x, y, z, cx, cy, cosT, sinT) {
+  const py = y * cosT - z * sinT;
+  const pz = y * sinT + z * cosT;
+  return { x: cx + x, y: cy + py, depth: pz };
+}
+
+function drawOrbitScene() {
+  const canvas = document.getElementById("orbitCanvas");
+  if (!canvas || canvas.width === 0) return;
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  const cx = w * 0.5, cy = h * 0.52;
+  const scale = Math.min(w / 840, h / 470);
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.fillStyle = "#94a3b8";
+  for (let i = 0; i < 65; i++) {
+    const sx = ((i * 197) % w);
+    const sy = ((i * 113) % h);
+    ctx.fillRect(sx, sy, (i % 3 === 0 ? 1.8 : 1), (i % 3 === 0 ? 1.8 : 1));
+  }
+
+  const cosT = Math.cos(orbitAnim.tilt);
+  const sinT = Math.sin(orbitAnim.tilt);
+  const t = orbitAnim.simTime;
+  const oid = state.activeOrbitId;
+
+  const drawEllipse = (rx, ry, stroke = "rgba(148,163,184,0.45)", tiltPlane = 0, dash = []) => {
+    ctx.save();
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    const steps = 120;
+    const cP = Math.cos(tiltPlane), sP = Math.sin(tiltPlane);
+    for (let i = 0; i <= steps; i++) {
+      const th = (i / steps) * Math.PI * 2;
+      const ox = Math.cos(th) * rx * scale;
+      const oy = Math.sin(th) * ry * scale;
+      const px = ox;
+      const py = oy * cP;
+      const pz = oy * sP;
+      const p = project3D(px, py, pz, cx, cy, cosT, sinT);
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  const drawBody = (x, y, z, r, color, label) => {
+    const p = project3D(x * scale, y * scale, z * scale, cx, cy, cosT, sinT);
+    const rr = Math.max(3.5, r * scale);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    if (label) {
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "600 12px sans-serif";
+      ctx.fillText(label, p.x + rr + 6, p.y + 4);
+    }
+    return p;
+  };
+
+  if (oid === 0) {
+    drawEllipse(220, 216, "rgba(96,165,250,0.5)");
+    drawBody(0, 0, 0, 22, "#f59e0b", "Mặt Trời");
+    const ang = t * 0.7;
+    const ex = Math.cos(ang) * 220, ey = Math.sin(ang) * 216;
+    const ep = drawBody(ex, ey, 0, 10, "#38bdf8", "Trái Đất (23,44°)");
+    const tiltRad = 23.44 * Math.PI / 180;
+    ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(ep.x - Math.sin(tiltRad) * 20, ep.y - Math.cos(tiltRad) * 20);
+    ctx.lineTo(ep.x + Math.sin(tiltRad) * 20, ep.y + Math.cos(tiltRad) * 20);
+    ctx.stroke();
+  } else if (oid === 1) {
+    drawBody(0, 0, 0, 24, "#2563eb", "Trái Đất");
+    const moonInc = 5.14 * Math.PI / 180;
+    drawEllipse(175, 175, "rgba(226,232,240,0.45)", moonInc, [4, 4]);
+    const mang = t * 2.2;
+    drawBody(Math.cos(mang) * 175, Math.sin(mang) * 175 * Math.cos(moonInc), Math.sin(mang) * 175 * Math.sin(moonInc), 8, "#e2e8f0", "Mặt Trăng (i=5,14°)");
+  } else if (oid === 2) {
+    drawBody(0, 0, 0, 18, "#fbbf24", "Mặt Trời");
+    const planets = [
+      { r: 42, period: 0.24, col: "#9ca3af", n: "Thủy" },
+      { r: 68, period: 0.62, col: "#facc15", n: "Kim" },
+      { r: 98, period: 1.0, col: "#38bdf8", n: "Trái Đất" },
+      { r: 128, period: 1.88, col: "#f87171", n: "Hỏa" },
+      { r: 168, period: 11.86, col: "#fdba74", n: "Mộc" },
+      { r: 205, period: 29.45, col: "#fde68a", n: "Thổ" },
+      { r: 238, period: 84.0, col: "#67e8f9", n: "Thiên Vương" },
+      { r: 268, period: 164.8, col: "#60a5fa", n: "Hải Vương" }
+    ];
+    planets.forEach((pl, idx) => {
+      drawEllipse(pl.r, pl.r, "rgba(148,163,184,0.22)");
+      const ang = (t * 2.2) / Math.sqrt(pl.period) + idx;
+      drawBody(Math.cos(ang) * pl.r, Math.sin(ang) * pl.r, 0, idx >= 4 ? 7 : 4.5, pl.col, idx < 6 ? pl.n : "");
+    });
+  } else if (oid === 3) {
+    drawBody(0, 0, 0, 28, "#2563eb", "Trái Đất (quay đồng bộ)");
+    drawEllipse(175, 175, "rgba(52,211,153,0.55)");
+    const geoAng = t * 1.4;
+    drawBody(Math.cos(geoAng) * 175, Math.sin(geoAng) * 175, 0, 7, "#34d399", "Vệ tinh GEO (35.786 km)");
+  } else if (oid === 4) {
+    const leoInc = 51.6 * Math.PI / 180;
+    drawBody(0, 0, 0, 44, "#1d4ed8", "Trái Đất");
+    drawEllipse(82, 82, "rgba(251,146,60,0.65)", leoInc);
+    const lang = t * 4.2;
+    drawBody(Math.cos(lang) * 82, Math.sin(lang) * 82 * Math.cos(leoInc), Math.sin(lang) * 82 * Math.sin(leoInc), 6.5, "#fb923c", "ISS (v=7,66 km/s)");
+  } else if (oid === 5) {
+    const ssoInc = 98.2 * Math.PI / 180;
+    const prec = t * 0.25;
+    drawBody(0, 0, 0, 42, "#0284c7", "Trái Đất");
+    ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const th = (i / 100) * Math.PI * 2;
+      const x0 = Math.cos(th) * 95 * scale;
+      const y0 = Math.sin(th) * 95 * scale * Math.cos(ssoInc);
+      const z0 = Math.sin(th) * 95 * scale * Math.sin(ssoInc);
+      const xr = x0 * Math.cos(prec) - z0 * Math.sin(prec);
+      const zr = x0 * Math.sin(prec) + z0 * Math.cos(prec);
+      const p = project3D(xr, y0, zr, cx, cy, cosT, sinT);
+      if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+    const sang = t * 3.5;
+    const sx0 = Math.cos(sang) * 95, sy0 = Math.sin(sang) * 95 * Math.cos(ssoInc), sz0 = Math.sin(sang) * 95 * Math.sin(ssoInc);
+    drawBody(sx0 * Math.cos(prec) - sz0 * Math.sin(prec), sy0, sx0 * Math.sin(prec) + sz0 * Math.cos(prec), 6, "#2dd4bf", "Vệ tinh SSO (i≈98,2°)");
+  } else if (oid === 6) {
+    const rE = 115, rM = 205;
+    drawBody(0, 0, 0, 18, "#f59e0b", "Mặt Trời");
+    drawEllipse(rE, rE, "rgba(56,189,248,0.55)");
+    drawEllipse(rM, rM, "rgba(248,113,113,0.55)");
+    const eAng = t * 1.3;
+    const mAng = eAng * 0.53 + 0.77;
+    drawBody(Math.cos(eAng) * rE, Math.sin(eAng) * rE, 0, 8, "#38bdf8", "Trái Đất");
+    drawBody(Math.cos(mAng) * rM, Math.sin(mAng) * rM, 0, 7, "#f87171", "Sao Hỏa");
+
+    const aTr = (rE + rM) / 2;
+    const cTr = rM - aTr;
+    const bTr = Math.sqrt(Math.max(10, aTr * aTr - cTr * cTr));
+    drawEllipse(aTr, bTr, "rgba(167,139,250,0.75)", 0, [5, 4]);
+
+    if (orbitAnim.hohmannLaunched) {
+      orbitAnim.hohmannProgress = Math.min(1, orbitAnim.hohmannProgress + 0.005 * orbitAnim.speed);
+      const th = orbitAnim.hohmannProgress * Math.PI;
+      const px = Math.cos(th) * aTr - cTr;
+      const py = Math.sin(th) * bTr;
+      drawBody(px, py, 0, 6.5, "#c084fc", `Tàu Hohmann (${Math.round(orbitAnim.hohmannProgress * 259)}/259 ngày)`);
+    }
+  } else if (oid === 7) {
+    drawBody(0, 0, 0, 26, "#fb923c", "Sao Mộc");
+    const moons = [
+      { r: 72, rate: 4.0, col: "#fde047", n: "Io (1x)" },
+      { r: 118, rate: 2.0, col: "#bae6fd", n: "Europa (2x)" },
+      { r: 175, rate: 1.0, col: "#cbd5e1", n: "Ganymede (4x)" }
+    ];
+    moons.forEach(m => {
+      drawEllipse(m.r, m.r, "rgba(148,163,184,0.35)");
+      const a = t * m.rate;
+      drawBody(Math.cos(a) * m.r, Math.sin(a) * m.r, 0, 6.5, m.col, m.n);
+    });
+  } else if (oid === 8) {
+    const aC = 175, bC = 46, cC = 169;
+    drawBody(0, 0, 0, 18, "#fbbf24", "Mặt Trời");
+    drawEllipse(95, 95, "rgba(56,189,248,0.3)");
+    drawEllipse(aC, bC, "rgba(125,211,252,0.7)");
+    const hAng = -t * 1.1;
+    const hx = Math.cos(hAng) * aC + cC * 0.55;
+    const hy = Math.sin(hAng) * bC;
+    const hp = drawBody(hx, hy, 0, 6.5, "#e0f2fe", "Sao chổi Halley");
+    const sunP = project3D(0, 0, 0, cx, cy, cosT, sinT);
+    const dx = hp.x - sunP.x, dy = hp.y - sunP.y;
+    const len = Math.hypot(dx, dy) || 1;
+    ctx.strokeStyle = "rgba(125,211,252,0.55)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(hp.x, hp.y); ctx.lineTo(hp.x + (dx / len) * 48, hp.y + (dy / len) * 48); ctx.stroke();
+  } else if (oid === 9) {
+    drawBody(-130, 0, 0, 20, "#f59e0b", "Mặt Trời");
+    drawBody(95, 0, 0, 11, "#38bdf8", "Trái Đất");
+    const l2p = project3D(185 * scale, 0, 0, cx, cy, cosT, sinT);
+    ctx.fillStyle = "#f472b6"; ctx.beginPath(); ctx.arc(l2p.x, l2p.y, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f9a8d4"; ctx.font = "600 12px sans-serif"; ctx.fillText("L2 (~1,5M km)", l2p.x + 8, l2p.y + 4);
+    const haloAng = t * 2.4;
+    const jx = 185 + Math.cos(haloAng) * 28;
+    const jy = Math.sin(haloAng) * 18;
+    const jz = Math.sin(haloAng) * 22;
+    drawBody(jx, jy, jz, 6, "#fde047", "JWST Halo");
+  }
+}
+
+function loopOrbits() {
+  if (state.view === "orbits" && orbitAnim.playing) {
+    orbitAnim.simTime += 0.016 * orbitAnim.speed;
+  }
+  if (state.view === "orbits") {
+    drawOrbitScene();
+  }
+  requestAnimationFrame(loopOrbits);
+}
+
+function initOrbitEvents() {
+  const canvas = document.getElementById("orbitCanvas");
+  canvas.addEventListener("mousedown", e => { orbitAnim.dragging = true; orbitAnim.lastX = e.clientX; orbitAnim.lastY = e.clientY; });
+  window.addEventListener("mouseup", () => { orbitAnim.dragging = false; });
+  window.addEventListener("mousemove", e => {
+    if (!orbitAnim.dragging) return;
+    const dy = (e.clientY - orbitAnim.lastY) * 0.008;
+    orbitAnim.tilt = Math.max(0.08, Math.min(1.52, orbitAnim.tilt + dy));
+    orbitAnim.lastY = e.clientY;
+  });
+
+  canvas.addEventListener("touchstart", e => {
+    if (e.touches.length > 0) {
+      orbitAnim.dragging = true;
+      orbitAnim.lastY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+  canvas.addEventListener("touchend", () => { orbitAnim.dragging = false; });
+  canvas.addEventListener("touchmove", e => {
+    if (!orbitAnim.dragging || e.touches.length === 0) return;
+    const dy = (e.touches[0].clientY - orbitAnim.lastY) * 0.008;
+    orbitAnim.tilt = Math.max(0.08, Math.min(1.52, orbitAnim.tilt + dy));
+    orbitAnim.lastY = e.touches[0].clientY;
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    if (state.view === "orbits") resizeOrbitCanvas();
+  });
+
+  document.getElementById("togglePlayBtn").addEventListener("click", e => {
+    orbitAnim.playing = !orbitAnim.playing;
+    e.target.textContent = orbitAnim.playing ? "⏸ Tạm dừng" : "▶ Tiếp tục";
+  });
+  document.getElementById("resetViewBtn").addEventListener("click", () => {
+    orbitAnim.tilt = 0.58; orbitAnim.speed = 1.0;
+    document.getElementById("simSpeedRange").value = 1;
+    document.getElementById("simSpeedVal").textContent = "1.0x";
+  });
+  document.getElementById("simSpeedRange").addEventListener("input", e => {
+    orbitAnim.speed = Number(e.target.value);
+    document.getElementById("simSpeedVal").textContent = `${orbitAnim.speed.toFixed(1)}x`;
+  });
+  document.getElementById("triggerActionBtn").addEventListener("click", () => {
+    orbitAnim.hohmannLaunched = !orbitAnim.hohmannLaunched;
+    orbitAnim.hohmannProgress = 0;
+    renderOrbitInfoPanel();
+  });
+  document.getElementById("backHomeFromOrbits").addEventListener("click", () => switchView("home"));
+  document.getElementById("quickOpenOrbitsBtn").addEventListener("click", () => switchView("orbits"));
+}
+
+/* ================= MAP & SEO ================= */
+function renderMap() {
+  const cx = 430, cy = 280, R = 215;
+  let nodes = "";
+  ASTRONOMY_DATA.forEach((ch, idx) => {
+    const angle = (idx / ASTRONOMY_DATA.length) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + R * Math.cos(angle);
+    const y = cy + R * Math.sin(angle);
+    nodes += `
+      <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#cbd5e1" stroke-width="1.4"/>
+      <g class="svg-node" data-code="${ch.code}" style="cursor:pointer;">
+        <circle cx="${x}" cy="${y}" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">${ch.code}</text>
+      </g>
+    `;
+  });
+  document.getElementById("svgMapContainer").innerHTML = `
+    <svg width="860" height="560" viewBox="0 0 860 560" style="max-width:100%;height:auto;">
+      ${nodes}
+      <circle cx="${cx}" cy="${cy}" r="58" fill="#1d4ed8"/>
+      <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">ASTRONOMY</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="11" fill="#dbeafe">${ASTRONOMY_DATA.length} Chương · ${getAllTopics().length} Bài</text>
+    </svg>
+  `;
+  document.querySelectorAll(".svg-node").forEach(n => {
+    n.addEventListener("click", () => {
+      state.expandedChapters.add(n.dataset.code);
+      switchView("home");
+    });
+  });
+}
+
+function initSeoTool() {
+  const sel = document.getElementById("seoChapterSelect");
+  sel.innerHTML = ASTRONOMY_DATA.map(c => `<option value="${c.slug}">${c.title}</option>`).join("");
+  const updateSeo = () => {
+    const chSlug = sel.value;
+    const vi = document.getElementById("seoTopicVi").value.trim();
+    const en = document.getElementById("seoTopicEn").value.trim();
+    const desc = document.getElementById("seoDesc").value.trim();
+    const slug = vi.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      "name": `${vi} (${en})`,
+      "description": desc,
+      "url": `https://carboevera.com/learn/astronomy/${chSlug}/${slug}`,
+      "inLanguage": ["vi", "en", "fr"],
+      "educationalLevel": ["L0", "L1", "L2", "L3", "L4", "L5"],
+      "isPartOf": { "@type": "Course", "name": "CarboEvera Astronomy & Cosmic Exploration Universe" }
+    };
+    document.getElementById("seoOutput").textContent = JSON.stringify(schema, null, 2);
+  };
+  ["seoChapterSelect", "seoTopicVi", "seoTopicEn", "seoDesc"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateSeo);
+  });
+  updateSeo();
+}
+
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${v}`));
+  if (v === "home") renderBento();
+  if (v === "orbits") {
+    renderOrbitSelector();
+    renderOrbitInfoPanel();
+    requestAnimationFrame(resizeOrbitCanvas);
+  }
+  if (v === "lesson") renderLesson();
+  if (v === "map") renderMap();
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+document.querySelectorAll(".depth-btn").forEach(btn => btn.addEventListener("click", () => {
+  state.depth = btn.dataset.depth;
+  document.querySelectorAll(".depth-btn").forEach(b => b.classList.toggle("active", b === btn));
+  if (state.view === "lesson") renderLesson();
+  if (state.view === "orbits") renderOrbitInfoPanel();
+}));
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.search = e.target.value;
+  if (state.view !== "home") switchView("home");
+  else renderBento();
+});
+document.getElementById("expandAllBtn").addEventListener("click", () => {
+  ASTRONOMY_DATA.forEach(c => state.expandedChapters.add(c.code));
+  renderBento();
+});
+document.getElementById("collapseAllBtn").addEventListener("click", () => {
+  state.expandedChapters.clear();
+  renderBento();
+});
+
+window.onload = function () {
+  renderJumpBar();
+  saveCompleted();
+  renderBento();
+  initOrbitEvents();
+  initSeoTool();
+  requestAnimationFrame(loopOrbits);
+};
+</script>
+</body>
+</html>

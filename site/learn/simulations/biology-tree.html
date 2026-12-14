@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarboEvera — Biology Knowledge Tree &amp; Tree of Life (v1.0)</title>
+<style>
+  :root {
+    --bg: #f3f7f5;
+    --surface: #ffffff;
+    --surface-2: #eaf2ee;
+    --border: #d3e2da;
+    --text: #0f241b;
+    --muted: #4a6358;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    --bio: #15803d;
+    --bio-soft: #dcfce7;
+    --phylo: #1d4ed8;
+    --phylo-soft: #eff6ff;
+    --warn: #d97706;
+    --success: #15803d;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(15, 36, 27, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
+  .brand-badge {
+    background: linear-gradient(135deg, #0f766e, #15803d);
+    color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+  }
+  .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    padding: 7px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .search-wrap { position: relative; min-width: 220px; flex: 1; max-width: 320px; }
+  .search-wrap input {
+    width: 100%; padding: 8px 14px 8px 34px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; outline: none;
+  }
+  .search-wrap input:focus { background: #fff; border-color: var(--accent); }
+  .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13px; }
+
+  .container { max-width: 1440px; margin: 0 auto; padding: 22px 24px 48px; }
+
+  /* Architecture Banner */
+  .arch-banner {
+    background: linear-gradient(135deg, #0b291e 0%, #114232 55%, #0f3b57 100%);
+    color: #f0fdf4; border-radius: var(--radius); padding: 22px 24px; margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .arch-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .arch-kicker {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.7px;
+    background: rgba(255,255,255,0.14); padding: 3px 10px; border-radius: 99px; margin-bottom: 8px;
+  }
+  .arch-title { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+  .arch-sub { font-size: 13.5px; color: #d1fae5; max-width: 860px; margin-top: 6px; }
+  .arch-pillars {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px; margin-top: 16px;
+  }
+  .pillar-box {
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: background 0.15s;
+  }
+  .pillar-box:hover { background: rgba(255,255,255,0.17); }
+  .pillar-box strong { display: block; font-size: 13.5px; color: #fff; }
+  .pillar-box span { font-size: 12px; color: #bbf7d0; }
+
+  /* Utility Dock */
+  .utility-bar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 13px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .stats-group { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .stat-pill { font-size: 13px; color: var(--muted); }
+  .stat-pill strong { color: var(--text); font-size: 14.5px; }
+  .depth-selector { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .depth-btn {
+    padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--muted);
+  }
+  .depth-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .action-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-sm {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text);
+  }
+  .btn-sm:hover { background: var(--surface-2); }
+  .btn-tol-shortcut {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid #86efac;
+    background: var(--bio-soft); color: var(--bio); font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn-tol-shortcut:hover { background: #bbf7d0; }
+
+  /* Jump Bar */
+  .jump-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 18px; }
+  .jump-chip {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 99px;
+    padding: 5px 12px; font-size: 12px; font-weight: 700; color: var(--muted);
+    cursor: pointer; white-space: nowrap; transition: all 0.12s;
+  }
+  .jump-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  /* Bento Grid */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 18px;
+  }
+  .chapter-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    transition: transform 0.15s, border-color 0.15s; scroll-margin-top: 140px;
+  }
+  .chapter-card:hover { border-color: #86efac; }
+  .chapter-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    cursor: pointer; user-select: none;
+  }
+  .chap-code {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.6px;
+    color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 6px; margin-bottom: 6px;
+  }
+  .chap-title { font-size: 15.5px; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .chap-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .toggle-icon {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;
+  }
+  .progress-track {
+    height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 11px 0 13px;
+  }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--bio)); width: 0%; transition: width 0.3s; }
+  .topic-list { display: flex; flex-direction: column; gap: 5px; }
+  .topic-list.collapsed { display: none; }
+  .topic-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 7px 11px; border-radius: 10px; background: var(--surface-2);
+    font-size: 12.8px; cursor: pointer; transition: all 0.12s; border: 1px solid transparent;
+  }
+  .topic-item:hover { background: var(--accent-soft); border-color: #99f6e4; color: var(--accent); }
+  .topic-item.done { background: #dcfce7; border-color: #86efac; }
+  .topic-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .topic-status { font-size: 11.5px; font-weight: 700; color: var(--success); white-space: nowrap; }
+
+  /* Views */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+  .panel-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+  }
+
+  /* Tree of Life & Modes */
+  .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .mode-btn {
+    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 12.5px; font-weight: 700; cursor: pointer; color: var(--text);
+  }
+  .mode-btn.active { background: var(--bio); color: #fff; border-color: var(--bio); }
+
+  .tol-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
+  @media (max-width: 1020px) { .tol-layout { grid-template-columns: 1fr; } }
+
+  .ascii-tree-box {
+    background: #0b1914; color: #d1fae5; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 18px; border-radius: 14px; font-size: 12.2px; line-height: 1.58; overflow-x: auto;
+    border: 1px solid #1e3a2f; white-space: pre;
+  }
+  .clade-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+  .clade-pill {
+    padding: 6px 11px; border-radius: 99px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .clade-pill:hover, .clade-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .callout-note {
+    background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid var(--warn);
+    border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #451a03; margin-top: 14px;
+  }
+  .callout-note ul { padding-left: 18px; margin-top: 6px; }
+  .callout-note li { margin-bottom: 4px; }
+
+  /* Table */
+  table.comp-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  table.comp-table th, table.comp-table td {
+    border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top;
+  }
+  table.comp-table th { background: var(--surface-2); font-weight: 800; color: var(--text); }
+
+  /* Organism Profile */
+  .org-header {
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; align-items: center;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 820px) { .org-header { grid-template-columns: 1fr; } }
+  .org-visual {
+    background: linear-gradient(135deg, #14532d 0%, #0f766e 60%, #1e3a8a 100%);
+    color: #fff; border-radius: 12px; padding: 18px; min-height: 150px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .status-badge {
+    display: inline-block; background: rgba(255,255,255,0.2); padding: 3px 10px;
+    border-radius: 99px; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; width: fit-content;
+  }
+  .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .block-card {
+    border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: #fcfdfb;
+  }
+  .block-title { font-size: 14.5px; font-weight: 800; margin-bottom: 8px; color: var(--accent); }
+  .tag-chip {
+    display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600;
+    background: var(--phylo-soft); color: var(--phylo); border: 1px solid #bfdbfe; margin: 3px 4px 3px 0;
+  }
+
+  /* Lesson Detail */
+  .detail-layout { display: grid; grid-template-columns: 295px 1fr; gap: 22px; align-items: start; }
+  @media (max-width: 960px) { .detail-layout { grid-template-columns: 1fr; } }
+  .sidebar-tree {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px; max-height: calc(100vh - 115px); overflow-y: auto; position: sticky; top: 82px;
+  }
+  .side-chap { margin-bottom: 11px; }
+  .side-chap-title { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .side-topic {
+    padding: 5px 9px; border-radius: 8px; font-size: 12.2px; cursor: pointer; margin-bottom: 2px;
+  }
+  .side-topic:hover { background: var(--surface-2); }
+  .side-topic.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+  .breadcrumb { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; font-weight: 600; cursor: pointer; }
+  .lesson-header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
+  .lesson-title { font-size: 24px; font-weight: 800; letter-spacing: -0.3px; margin: 6px 0 10px; }
+  .cross-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .lens-chip {
+    font-size: 12px; padding: 4px 10px; border-radius: 99px; background: var(--surface-2);
+    border: 1px solid var(--border); color: var(--text); font-weight: 600;
+  }
+
+  .quiz-box {
+    border: 2px solid var(--accent); border-radius: 14px; padding: 20px; background: #fff; margin-top: 20px;
+  }
+  .quiz-q { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px dashed var(--border); }
+  .quiz-q:last-of-type { border-bottom: none; }
+  .quiz-opt {
+    display: block; padding: 9px 13px; margin: 6px 0; border-radius: 10px;
+    border: 1px solid var(--border); cursor: pointer; font-size: 13px; background: var(--surface-2);
+  }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .quiz-exp { font-size: 12.8px; margin-top: 7px; padding: 9px 12px; border-radius: 8px; background: #f8fafc; display: none; }
+  .btn-primary {
+    background: var(--accent); color: #fff; border: none; padding: 9px 16px;
+    border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .lesson-nav-footer {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap;
+  }
+  select.form-ctrl {
+    padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+    font-family: inherit; font-size: 13px; background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">CARBOEVERA · v1.0</span>
+    <span>BIOLOGY — SINH HỌC · TREE OF LIFE</span>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Tìm 19 chương, 332 chủ đề hoặc sinh vật...">
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-btn active" data-view="home">🌿 Cây Kiến Thức (19 Chương)</button>
+    <button class="nav-btn" data-view="tol">🌳 Tree of Life</button>
+    <button class="nav-btn" data-view="organism">🐘 Hồ Sơ Sinh Vật &amp; So Sánh</button>
+    <button class="nav-btn" data-view="lesson">📘 Bài Học &amp; Quiz</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- 1. Kiến trúc tổng thể -->
+  <section class="arch-banner">
+    <div class="arch-top">
+      <div>
+        <span class="arch-kicker">CARBOEVERA KNOWLEDGE ARCHITECTURE · TREE OF LIFE · VERSION 1.0</span>
+        <h1 class="arch-title">LIFE ON EARTH — SỰ SỐNG TRÊN TRÁI ĐẤT</h1>
+        <p class="arch-sub">
+          Hai hệ thống tri thức cùng tồn tại, dùng chung dữ liệu sinh vật, bằng chứng, tài liệu khoa học và Knowledge Graph để người học có thể đi theo hai chiều: từ một kiến thức khoa học đến các sinh vật minh họa, hoặc từ một sinh vật cụ thể đi ngược về tổ tiên chung, lịch sử tiến hóa, di truyền học, sinh thái học và những câu hỏi nghiên cứu.
+        </p>
+      </div>
+    </div>
+    <div class="arch-pillars">
+      <div class="pillar-box" data-jump-view="home">
+        <strong>1. BIOLOGY KNOWLEDGE — Cây kiến thức</strong>
+        <span>Phân tử (Molecular) → Cơ thể (Organism) → Hệ sinh thái (Ecology) · 19 chương chính thức.</span>
+      </div>
+      <div class="pillar-box" data-jump-view="tol">
+        <strong>2. TREE OF LIFE — Cây tiến hóa</strong>
+        <span>Hệ thống biểu diễn giả thuyết quan hệ tổ tiên chung, được cập nhật khi có bằng chứng mới.</span>
+      </div>
+      <div class="pillar-box" data-jump-view="organism">
+        <strong>3. ORGANISM PROFILE &amp; COMPARE</strong>
+        <span>Hồ sơ khoa học thống nhất &amp; so sánh cấu trúc cơ thể, gene, đặc điểm thích nghi, lịch sử tiến hóa.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Utility Dock -->
+  <div class="utility-bar">
+    <div class="stats-group">
+      <div class="stat-pill">Cấu trúc: <strong id="structureSummary">19 Chương · 332 Chủ đề</strong></div>
+      <div class="stat-pill">Tiến độ Quiz: <strong id="globalProgress">0 / 332</strong></div>
+    </div>
+    <div class="depth-selector">
+      <span style="font-size:12px;font-weight:700;color:var(--muted);">Độ sâu:</span>
+      <button class="depth-btn" data-depth="L0">L0 Mầm non</button>
+      <button class="depth-btn" data-depth="L1">L1 Tiểu học</button>
+      <button class="depth-btn active" data-depth="L2">L2 THCS</button>
+      <button class="depth-btn" data-depth="L3">L3 THPT</button>
+      <button class="depth-btn" data-depth="L4">L4 Đại học</button>
+      <button class="depth-btn" data-depth="L5">L5 Nghiên cứu</button>
+    </div>
+    <div class="action-group">
+      <button class="btn-tol-shortcut" data-jump-view="tol">🌳 Mở Tree of Life</button>
+      <button class="btn-sm" id="expandAllBtn">Mở tất cả</button>
+      <button class="btn-sm" id="collapseAllBtn">Thu gọn tất cả</button>
+    </div>
+  </div>
+
+  <!-- Jump Bar -->
+  <div class="jump-bar" id="jumpBar"></div>
+
+  <!-- VIEW 1: BIOLOGY KNOWLEDGE TREE -->
+  <section id="view-home" class="view-section active">
+    <div class="bento-grid" id="bentoGrid"></div>
+  </section>
+
+  <!-- VIEW 2: TREE OF LIFE & TAXONOMY VS PHYLOGENY -->
+  <section id="view-tol" class="view-section">
+    <div class="panel-card">
+      <span class="chap-code">3. TREE OF LIFE — CÂY SỰ SỐNG</span>
+      <h2 style="font-size:21px;font-weight:800;margin-top:4px;">Cây Sự Sống Tổng Quan &amp; 4 Chế Độ Hiển Thị</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:4px;">
+        Phân biệt ba nhóm sinh vật nhân sơ và nhân thực ở cấp độ khái quát, đồng thời thể hiện bằng chứng hiện đại rằng nguồn gốc sinh vật nhân thực gắn với một dòng cổ khuẩn và quá trình nội cộng sinh với vi khuẩn. Chuyển đổi giữa 4 chế độ không làm mất đối tượng đang được lựa chọn.
+      </p>
+
+      <div class="mode-bar" id="tolModeBar">
+        <button class="mode-btn active" data-mode="phylo">A. Phylogenetic Tree (Phát sinh chủng loại)</button>
+        <button class="mode-btn" data-mode="taxo">B. Taxonomic Tree (Phân loại)</button>
+        <button class="mode-btn" data-mode="timeline">C. Evolutionary Timeline (Dòng thời gian)</button>
+        <button class="mode-btn" data-mode="network">D. Evolutionary Network (Mạng lưới tiến hóa)</button>
+      </div>
+
+      <div class="tol-layout">
+        <div>
+          <div class="ascii-tree-box" id="tolTreeDisplay"></div>
+          <div class="clade-pills" id="cladePills"></div>
+        </div>
+        <div>
+          <div class="block-card" id="cladeDetailCard"></div>
+          <div class="callout-note">
+            <strong>Lưu ý khoa học khi triển khai:</strong>
+            <ul>
+              <li><strong>LUCA</strong> là tổ tiên chung cuối cùng của các dòng sự sống tế bào hiện còn, không đồng nghĩa với sinh vật đầu tiên.</li>
+              <li><strong>Protists</strong> không phải một nhánh đơn ngành thống nhất. Đây là tên gọi tiện dụng cho nhiều nhóm nhân thực không thuộc động vật, thực vật và nấm theo cách phân loại truyền thống.</li>
+              <li><strong>Chim</strong> nằm trong dòng tiến hóa của khủng long theropod; không phải một nhánh độc lập bên ngoài nhóm bò sát theo nghĩa phát sinh chủng loại.</li>
+              <li><strong>Nấm</strong> có quan hệ họ hàng gần với động vật hơn thực vật.</li>
+              <li><strong>Virus</strong> được trình bày trong một lớp bản đồ riêng liên kết với Tree of Life, không tự động đặt thành nhánh thuộc cây sự sống tế bào.</li>
+              <li>Cây sự sống thực tế có thể cần các mạng lưới bổ sung để biểu diễn chuyển gene ngang, nội cộng sinh và lai ghép.</li>
+            </ul>
+            <p style="margin-top:6px;font-size:12px;">Nguồn tham khảo: Open Tree of Life, NCBI Taxonomy, Catalogue of Life, Open Tree Browser (không sử dụng NCBI Taxonomy Common Tree thay thế cho dữ liệu phylogeny).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TAXONOMY VÀ PHYLOGENY -->
+    <div class="panel-card">
+      <span class="chap-code">4. TAXONOMY VÀ PHYLOGENY — HAI HỆ THỐNG KHÁC NHAU</span>
+      <h3 style="font-size:18px;font-weight:800;margin:6px 0 10px;">Quy Tắc Kiến Trúc Bắt Buộc</h3>
+      <div style="overflow-x:auto;">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Taxonomy</th>
+              <th>Phylogeny</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Mục tiêu</strong></td><td>Phân loại sinh vật</td><td>Tái dựng lịch sử tiến hóa</td></tr>
+            <tr><td><strong>Đối tượng</strong></td><td>Taxon</td><td>Nhánh và tổ tiên chung</td></tr>
+            <tr><td><strong>Cấu trúc</strong></td><td>Phân cấp</td><td>Cây hoặc mạng</td></tr>
+            <tr><td><strong>Dữ liệu</strong></td><td>Tên, cấp, định danh</td><td>Gene, hóa thạch, hình thái</td></tr>
+            <tr><td><strong>Kết quả</strong></td><td>Hệ thống phân loại</td><td>Giả thuyết quan hệ họ hàng</td></tr>
+            <tr><td><strong>Cập nhật</strong></td><td>Khi phân loại thay đổi</td><td>Khi bằng chứng thay đổi</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px;">
+        <div class="block-card">
+          <div class="block-title">Ví dụ phân loại voi (Taxonomy)</div>
+          <pre style="font-size:12px;font-family:ui-monospace,monospace;line-height:1.5;overflow-x:auto;">Eukaryota
+└── Animalia
+    └── Chordata
+        └── Mammalia
+            └── Proboscidea
+                └── Elephantidae
+                    ├── Loxodonta
+                    │   └── Loxodonta africana
+                    └── Elephas
+                        └── Elephas maximus</pre>
+          <p style="font-size:12px;color:var(--muted);margin-top:6px;">Cây phát sinh chủng loại thể hiện quan hệ họ hàng và các tổ tiên chung suy luận từ bằng chứng; không mặc định mọi cấp phân loại đều tương ứng với một sự kiện phân nhánh cụ thể.</p>
+        </div>
+        <div class="block-card">
+          <div class="block-title">Các nguồn dữ liệu nên tích hợp</div>
+          <table class="comp-table">
+            <thead><tr><th>Nguồn</th><th>Vai trò</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Open Tree of Life</strong></td><td>Cây phát sinh chủng loại tổng hợp</td></tr>
+              <tr><td><strong>NCBI Taxonomy</strong></td><td>Tên khoa học, TaxID, lineage</td></tr>
+              <tr><td><strong>Catalogue of Life</strong></td><td>Danh mục và phân loại sinh vật</td></tr>
+              <tr><td><strong>Open Tree Browser</strong></td><td>Tham khảo trải nghiệm cây tương tác</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: INTERACTIVE ORGANISM PROFILE & COMPARE ORGANISMS -->
+  <section id="view-organism" class="view-section">
+    <div class="panel-card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <div>
+          <span class="chap-code">5. INTERACTIVE ORGANISM PROFILE — HỒ SƠ SINH VẬT</span>
+          <h2 style="font-size:20px;font-weight:800;margin-top:4px;">Hồ Sơ Khoa Học Thống Nhất &amp; So Sánh Sinh Vật</h2>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <label style="font-size:12.5px;font-weight:700;">Chọn sinh vật:</label>
+          <select id="organismSelect" class="form-ctrl"></select>
+        </div>
+      </div>
+
+      <div id="organismProfileView"></div>
+    </div>
+
+    <div class="panel-card">
+      <span class="chap-code">COMPARE ORGANISMS</span>
+      <h3 style="font-size:18px;font-weight:800;margin:6px 0 10px;">So Sánh Cấu Trúc Cơ Thể, Gene, Đặc Điểm Thích Nghi &amp; Lịch Sử Tiến Hóa</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;">
+        <label style="font-size:12.5px;font-weight:700;">Sinh vật A: <select id="cmpOrgA" class="form-ctrl"></select></label>
+        <label style="font-size:12.5px;font-weight:700;">Sinh vật B: <select id="cmpOrgB" class="form-ctrl"></select></label>
+      </div>
+      <div id="compareTableWrap" style="overflow-x:auto;"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: LESSON & QUIZ -->
+  <section id="view-lesson" class="view-section">
+    <div class="detail-layout">
+      <aside class="sidebar-tree" id="sidebarTree"></aside>
+      <main class="panel-card" id="lessonMain"></main>
+    </div>
+  </section>
+</div>
+
+<script>
+const BIOLOGY_DATA = [
+  {
+    code: "00", slug: "lich-su-va-ban-chat-cua-sinh-hoc",
+    title: "00. LỊCH SỬ VÀ BẢN CHẤT CỦA SINH HỌC",
+    topics: [
+      "Nguồn gốc nghiên cứu sự sống",
+      "Sinh học trong các nền văn minh cổ đại",
+      "Aristotle và phân loại sinh vật thời cổ",
+      "Sự ra đời của kính hiển vi",
+      "Robert Hooke và tế bào học",
+      "Antonie van Leeuwenhoek và vi sinh vật",
+      "Carl Linnaeus và hệ thống phân loại",
+      "Lý thuyết tế bào",
+      "Darwin và chọn lọc tự nhiên",
+      "Mendel và di truyền học",
+      "Sự khám phá cấu trúc DNA",
+      "Cách mạng sinh học phân tử",
+      "Giải trình tự bộ gene",
+      "Sinh học hệ thống và sinh học tính toán",
+      "Sinh học hiện đại và những giới hạn tri thức"
+    ]
+  },
+  {
+    code: "01", slug: "nen-tang-va-phuong-phap-sinh-hoc",
+    title: "01. NỀN TẢNG VÀ PHƯƠNG PHÁP SINH HỌC",
+    topics: [
+      "Đặc điểm cơ bản của sự sống",
+      "Tổ chức của thế giới sống",
+      "Các cấp độ tổ chức sinh học",
+      "Quan sát và đặt câu hỏi khoa học",
+      "Giả thuyết và dự đoán",
+      "Thiết kế thí nghiệm sinh học",
+      "Đối chứng và biến số",
+      "Lấy mẫu và phương pháp khảo sát",
+      "Kính hiển vi và kỹ thuật quan sát",
+      "Phương pháp nhuộm và phân tích mẫu",
+      "Phương pháp thống kê sinh học",
+      "Phân tích dữ liệu thực nghiệm",
+      "Độ tin cậy và sai số",
+      "Đạo đức nghiên cứu sinh học",
+      "Khả năng tái lập kết quả nghiên cứu"
+    ]
+  },
+  {
+    code: "02", slug: "hoa-sinh-hoc",
+    title: "02. HÓA SINH HỌC",
+    topics: [
+      "Nguyên tố hóa học trong cơ thể sống",
+      "Nước và vai trò sinh học",
+      "Liên kết hóa học trong hệ sống",
+      "Carbohydrate",
+      "Lipid",
+      "Protein",
+      "Amino acid",
+      "Enzyme và xúc tác sinh học",
+      "Acid nucleic",
+      "ATP và chuyển hóa năng lượng",
+      "Vitamin và coenzyme",
+      "Cân bằng acid–base",
+      "Oxy hóa và khử trong sinh học",
+      "Cấu trúc phân tử sinh học",
+      "Tương tác phân tử",
+      "Hóa sinh của sự sống"
+    ]
+  },
+  {
+    code: "03", slug: "sinh-hoc-te-bao",
+    title: "03. SINH HỌC TẾ BÀO",
+    topics: [
+      "Lịch sử khám phá tế bào",
+      "Học thuyết tế bào",
+      "Tế bào nhân sơ",
+      "Tế bào nhân thực",
+      "Màng sinh chất",
+      "Vận chuyển qua màng",
+      "Nhân tế bào",
+      "Ribosome",
+      "Ty thể",
+      "Lục lạp",
+      "Lưới nội chất",
+      "Bộ máy Golgi",
+      "Lysosome và peroxisome",
+      "Bộ xương tế bào",
+      "Tín hiệu và giao tiếp tế bào",
+      "Chu kỳ tế bào",
+      "Nguyên phân",
+      "Giảm phân",
+      "Chết tế bào theo chương trình",
+      "Biệt hóa tế bào",
+      "Tế bào gốc"
+    ]
+  },
+  {
+    code: "04", slug: "di-truyen-hoc-va-sinh-hoc-phan-tu",
+    title: "04. DI TRUYỀN HỌC VÀ SINH HỌC PHÂN TỬ",
+    topics: [
+      "Gene và allele",
+      "DNA và cấu trúc xoắn kép",
+      "RNA và các loại RNA",
+      "Nhiễm sắc thể",
+      "Bộ gene (Genome)",
+      "Sao chép DNA",
+      "Phiên mã",
+      "Dịch mã",
+      "Mã di truyền",
+      "Điều hòa biểu hiện gene",
+      "Di truyền Mendel",
+      "Di truyền không Mendel",
+      "Di truyền liên kết",
+      "Tái tổ hợp di truyền",
+      "Đột biến gene",
+      "Đột biến nhiễm sắc thể",
+      "Di truyền ngoài nhân",
+      "Di truyền biểu sinh (Epigenetics)",
+      "Di truyền quần thể",
+      "Di truyền học tiến hóa",
+      "Di truyền học người"
+    ]
+  },
+  {
+    code: "05", slug: "sinh-hoc-phat-trien-va-sinh-san",
+    title: "05. SINH HỌC PHÁT TRIỂN VÀ SINH SẢN",
+    topics: [
+      "Sinh sản vô tính",
+      "Sinh sản hữu tính",
+      "Giao tử và thụ tinh",
+      "Phát triển phôi",
+      "Phân cắt phôi",
+      "Hình thành lá phôi",
+      "Hình thành cơ quan",
+      "Điều hòa phát triển",
+      "Tế bào gốc phôi",
+      "Biệt hóa mô",
+      "Phát triển thực vật",
+      "Phát triển động vật",
+      "Sinh trưởng và trưởng thành",
+      "Lão hóa sinh học",
+      "Tái sinh mô và cơ quan",
+      "Tiến hóa của quá trình phát triển"
+    ]
+  },
+  {
+    code: "06", slug: "giai-phau-hoc-va-sinh-ly-hoc",
+    title: "06. GIẢI PHẪU HỌC VÀ SINH LÝ HỌC",
+    topics: [
+      "Tổ chức mô và cơ quan",
+      "Hệ vận động",
+      "Hệ tiêu hóa",
+      "Hệ hô hấp",
+      "Hệ tuần hoàn",
+      "Hệ bài tiết",
+      "Hệ thần kinh",
+      "Hệ nội tiết",
+      "Hệ miễn dịch",
+      "Hệ sinh sản",
+      "Cân bằng nội môi",
+      "Điều hòa thân nhiệt",
+      "Sinh lý cơ và thần kinh",
+      "Sinh lý tuần hoàn",
+      "Sinh lý hô hấp",
+      "Sinh lý tiêu hóa",
+      "Sinh lý thận",
+      "Sinh lý sinh sản",
+      "Sự thích nghi sinh lý"
+    ]
+  },
+  {
+    code: "07", slug: "sinh-hoc-thuc-vat",
+    title: "07. SINH HỌC THỰC VẬT",
+    topics: [
+      "Nguồn gốc và tiến hóa thực vật",
+      "Cấu trúc tế bào thực vật",
+      "Mô thực vật",
+      "Rễ",
+      "Thân",
+      "Lá",
+      "Hoa",
+      "Quả và hạt",
+      "Quang hợp",
+      "Hô hấp thực vật",
+      "Vận chuyển nước và khoáng",
+      "Thoát hơi nước",
+      "Hormone thực vật",
+      "Sinh trưởng và phát triển",
+      "Sinh sản thực vật",
+      "Thụ phấn và phát tán hạt",
+      "Cơ chế phòng vệ thực vật",
+      "Thực vật thích nghi môi trường",
+      "Thực vật C3, C4 và CAM",
+      "Thực vật và biến đổi khí hậu"
+    ]
+  },
+  {
+    code: "08", slug: "sinh-hoc-dong-vat",
+    title: "08. SINH HỌC ĐỘNG VẬT",
+    topics: [
+      "Nguồn gốc và tiến hóa động vật",
+      "Đặc điểm cơ thể động vật",
+      "Đối xứng cơ thể",
+      "Các kiểu cấu trúc cơ thể",
+      "Sinh lý và hành vi động vật",
+      "Động vật không xương sống",
+      "Bọt biển",
+      "Ruột khoang",
+      "Giun dẹp",
+      "Giun tròn",
+      "Giun đốt",
+      "Thân mềm",
+      "Chân khớp",
+      "Da gai",
+      "Động vật có dây sống",
+      "Cá và các nhóm động vật có xương sống dưới nước",
+      "Lưỡng cư",
+      "Sauropsida: bò sát và chim",
+      "Thú",
+      "Tiến hóa khả năng bay",
+      "Tiến hóa hệ thần kinh",
+      "Tiến hóa hành vi xã hội"
+    ]
+  },
+  {
+    code: "09", slug: "vi-sinh-vat-hoc",
+    title: "09. VI SINH VẬT HỌC",
+    topics: [
+      "Thế giới vi sinh vật",
+      "Vi khuẩn",
+      "Cổ khuẩn",
+      "Vi sinh vật nhân thực",
+      "Nấm men",
+      "Nấm mốc",
+      "Tảo đơn bào",
+      "Động vật nguyên sinh",
+      "Virus và các tác nhân dưới tế bào",
+      "Cấu trúc và chức năng vi sinh vật",
+      "Trao đổi chất vi sinh vật",
+      "Sinh sản và tăng trưởng",
+      "Cộng đồng vi sinh vật",
+      "Màng sinh học (Biofilm)",
+      "Vi sinh vật môi trường",
+      "Vi sinh vật cực hạn",
+      "Vi sinh vật gây bệnh",
+      "Kháng kháng sinh",
+      "Ứng dụng công nghệ vi sinh"
+    ]
+  },
+  {
+    code: "10", slug: "nam-hoc",
+    title: "10. NẤM HỌC",
+    topics: [
+      "Nguồn gốc và tiến hóa của nấm",
+      "Cấu trúc tế bào nấm",
+      "Sợi nấm và hệ sợi",
+      "Nấm men",
+      "Nấm mốc",
+      "Nấm túi",
+      "Nấm đảm",
+      "Nấm tiếp hợp và các nhóm liên quan",
+      "Sinh sản hữu tính và vô tính",
+      "Dinh dưỡng và phân giải",
+      "Nấm cộng sinh",
+      "Địa y",
+      "Nấm gây bệnh",
+      "Nấm và hệ sinh thái",
+      "Ứng dụng nấm trong công nghệ sinh học"
+    ]
+  },
+  {
+    code: "11", slug: "sinh-hoc-tien-hoa",
+    title: "11. SINH HỌC TIẾN HÓA",
+    topics: [
+      "Nguồn gốc tư tưởng tiến hóa",
+      "Darwin và chọn lọc tự nhiên",
+      "Bằng chứng tiến hóa",
+      "Hóa thạch và hồ sơ địa chất",
+      "Giải phẫu học so sánh",
+      "Phôi sinh học so sánh",
+      "Sinh học phân tử và bằng chứng di truyền",
+      "Biến dị di truyền",
+      "Chọn lọc tự nhiên",
+      "Phiêu bạt di truyền",
+      "Dòng gene",
+      "Đột biến và tái tổ hợp",
+      "Chọn lọc giới tính",
+      "Thích nghi và đồng thích nghi",
+      "Hình thành loài",
+      "Tuyệt chủng và bức xạ thích nghi",
+      "Tiến hóa hội tụ",
+      "Tiến hóa phân kỳ",
+      "Tiến hóa phân tử",
+      "Đồng tiến hóa",
+      "Phát sinh chủng loại (Phylogenetics)",
+      "Lịch sử tiến hóa của sự sống"
+    ]
+  },
+  {
+    code: "12", slug: "sinh-thai-hoc-va-da-dang-sinh-hoc",
+    title: "12. SINH THÁI HỌC VÀ ĐA DẠNG SINH HỌC",
+    topics: [
+      "Cá thể và môi trường",
+      "Quần thể sinh vật",
+      "Quần xã sinh vật",
+      "Hệ sinh thái",
+      "Sinh quyển",
+      "Quan hệ cạnh tranh",
+      "Quan hệ vật ăn thịt và con mồi",
+      "Ký sinh và cộng sinh",
+      "Lưới thức ăn",
+      "Dòng năng lượng",
+      "Chu trình carbon",
+      "Chu trình nitrogen",
+      "Chu trình phosphorus",
+      "Diễn thế sinh thái",
+      "Đa dạng di truyền",
+      "Đa dạng loài",
+      "Đa dạng hệ sinh thái",
+      "Sinh thái học cảnh quan",
+      "Sinh thái học toàn cầu",
+      "Tuyệt chủng và suy giảm đa dạng sinh học",
+      "Bảo tồn thiên nhiên"
+    ]
+  },
+  {
+    code: "13", slug: "sinh-hoc-con-nguoi-va-y-hoc",
+    title: "13. SINH HỌC CON NGƯỜI VÀ Y HỌC",
+    topics: [
+      "Nguồn gốc tiến hóa của loài người",
+      "Giải phẫu học người",
+      "Sinh lý học người",
+      "Hệ miễn dịch",
+      "Hệ thần kinh và não bộ",
+      "Di truyền học người",
+      "Hệ vi sinh vật cơ thể",
+      "Vi sinh vật và bệnh truyền nhiễm",
+      "Sinh học ung thư",
+      "Sinh học lão hóa",
+      "Bệnh di truyền",
+      "Sinh học tái tạo",
+      "Y học cá thể hóa",
+      "Sinh học thần kinh",
+      "Dinh dưỡng và chuyển hóa",
+      "Sức khỏe cộng đồng",
+      "Tiến hóa và sức khỏe con người"
+    ]
+  },
+  {
+    code: "14", slug: "cong-nghe-sinh-hoc-va-sinh-hoc-tong-hop",
+    title: "14. CÔNG NGHỆ SINH HỌC VÀ SINH HỌC TỔNG HỢP",
+    topics: [
+      "Công nghệ DNA tái tổ hợp",
+      "PCR và giải trình tự DNA",
+      "Giải trình tự thế hệ mới",
+      "CRISPR và chỉnh sửa gene",
+      "Công nghệ tế bào gốc",
+      "Nuôi cấy tế bào và mô",
+      "Công nghệ sinh học thực vật",
+      "Công nghệ sinh học động vật",
+      "Công nghệ sinh học vi sinh",
+      "Sinh học tổng hợp",
+      "Thiết kế hệ thống sinh học",
+      "Sinh học cấu trúc",
+      "Protein engineering",
+      "Organoids và mô hình cơ quan",
+      "Sinh học tính toán",
+      "Bioinformatics",
+      "Genomics và proteomics",
+      "Single-cell sequencing",
+      "Multi-omics",
+      "Đạo đức và quản trị công nghệ sinh học"
+    ]
+  },
+  {
+    code: "15", slug: "sinh-hoc-bien-va-sinh-hoc-moi-truong",
+    title: "15. SINH HỌC BIỂN VÀ SINH HỌC MÔI TRƯỜNG",
+    topics: [
+      "Nguồn gốc và tiến hóa sự sống dưới biển",
+      "Sinh vật phù du",
+      "Sinh vật đáy",
+      "Rạn san hô",
+      "Hệ sinh thái biển sâu",
+      "Sinh vật vùng cực",
+      "Sinh vật biển phát sáng",
+      "Hệ sinh thái nước ngọt",
+      "Hệ sinh thái đất ngập nước",
+      "Sinh học đất",
+      "Ô nhiễm và độc học sinh thái",
+      "Vi nhựa và tác động sinh học",
+      "Biến đổi khí hậu và sinh quyển",
+      "Axit hóa đại dương",
+      "Phục hồi hệ sinh thái",
+      "Sinh học bảo tồn biển"
+    ]
+  },
+  {
+    code: "16", slug: "co-sinh-vat-hoc-va-lich-su-su-song",
+    title: "16. CỔ SINH VẬT HỌC VÀ LỊCH SỬ SỰ SỐNG",
+    topics: [
+      "Nguồn gốc sự sống",
+      "Hóa thạch và quá trình hóa thạch",
+      "Các dạng sự sống cổ đại",
+      "Sự sống thời Tiền Cambri",
+      "Sự kiện oxy hóa lớn",
+      "Sự xuất hiện sinh vật nhân thực",
+      "Sự bùng nổ Cambri",
+      "Sự chinh phục môi trường đất liền",
+      "Kỷ Ordovic và Silur",
+      "Kỷ Devon",
+      "Kỷ Carbon và Permi",
+      "Các cuộc đại tuyệt chủng",
+      "Kỷ Trias, Jura và Phấn Trắng",
+      "Khủng long và các nhóm bò sát cổ",
+      "Nguồn gốc và tiến hóa của chim",
+      "Sự phát triển của thú",
+      "Kỷ Paleogene và Neogene",
+      "Tiến hóa của linh trưởng",
+      "Lịch sử sự sống trong Đại Tân Sinh"
+    ]
+  },
+  {
+    code: "17", slug: "nguon-goc-su-song-va-sinh-hoc-vu-tru",
+    title: "17. NGUỒN GỐC SỰ SỐNG VÀ SINH HỌC VŨ TRỤ",
+    topics: [
+      "Điều kiện tiền sinh học",
+      "Hóa học tiền sinh học",
+      "Sự hình thành phân tử hữu cơ",
+      "Thế giới RNA",
+      "Nguồn gốc màng tế bào sơ khai",
+      "Protocells và hệ tự sao chép",
+      "Giả thuyết nguồn gốc sự sống",
+      "Môi trường miệng phun thủy nhiệt",
+      "Nguồn gốc sự sống trên Trái Đất",
+      "Sinh học cực hạn",
+      "Khả năng tồn tại sự sống ngoài Trái Đất",
+      "Dấu hiệu sinh học ngoài hành tinh",
+      "Sinh học ngoại hành tinh",
+      "Giới hạn của khoa học về nguồn gốc sự sống"
+    ]
+  },
+  {
+    code: "18", slug: "bien-gioi-sinh-hoc-nhung-dieu-chua-biet",
+    title: "18. BIÊN GIỚI SINH HỌC — NHỮNG ĐIỀU CHƯA BIẾT",
+    topics: [
+      "Nguồn gốc chính xác của sự sống",
+      "Bản chất của sự sống và ranh giới sự sống",
+      "Nguồn gốc tế bào nhân thực",
+      "Bản chất của tổ tiên chung cuối cùng LUCA",
+      "Vai trò của virus trong tiến hóa sự sống",
+      "Mạng lưới chuyển gene ngang cổ đại",
+      "Những nhánh tiến hóa chưa được phát hiện",
+      "Giới hạn của việc tái dựng cây sự sống",
+      "Cơ chế hình thành ý thức",
+      "Nguồn gốc và tiến hóa trí thông minh",
+      "Giới hạn tái sinh của cơ thể sống",
+      "Bản chất của quá trình lão hóa",
+      "Cơ chế phức tạp của ung thư",
+      "Tiến hóa và khả năng thích nghi khí hậu",
+      "Giới hạn của chỉnh sửa gene",
+      "Khả năng thiết kế sự sống nhân tạo",
+      "Tiềm năng của sinh học tổng hợp",
+      "Sự sống trong các môi trường cực đoan",
+      "Những khám phá có thể thay đổi sinh học"
+    ]
+  }
+];
+
+const TOL_ASCII = {
+  phylo: `TREE OF LIFE — CÂY SỰ SỐNG (PHYLOGENETIC HYPOTHESIS)
+│
+└── LUCA — Last Universal Common Ancestor
+    │   Tổ tiên chung cuối cùng của sự sống tế bào hiện nay
+    │   Không nhất thiết là sinh vật sống đầu tiên
+    │
+    ├── BACTERIA — VI KHUẨN
+    │   ├── Pseudomonadota (Alphaproteobacteria, Betaproteobacteria, Gammaproteobacteria, các dòng liên quan)
+    │   ├── Bacillota (Bacilli, Clostridia)
+    │   ├── Actinomycetota · Bacteroidota · Cyanobacteriota
+    │   └── Spirochaetota · Chlamydiota · Deinococcota · Aquificota · Các dòng vi khuẩn khác
+    │
+    ├── ARCHAEA — CỔ KHUẨN
+    │   ├── Asgardarchaeota (Lokiarchaeia, Thorarchaeia, Odinarchaeia, các dòng Asgard khác)
+    │   ├── Euryarchaeota (Methanogens, các nhóm liên quan)
+    │   └── Thermoproteota · DPANN archaea · Các dòng cổ khuẩn khác
+    │
+    └── EUKARYOTA — SINH VẬT NHÂN THỰC
+        ├── AMOEBOZOA (Amoebae, Slime molds, các nhóm liên quan)
+        ├── OBazoa
+        │   ├── HOLOZOA (Choanoflagellates · METAZOA — ĐỘNG VẬT: Porifera, Ctenophora, Cnidaria,
+        │   │            Platyhelminthes, Annelida, Mollusca, Nematoda, Arthropoda, Echinodermata,
+        │   │            Chordata [Tunicata, Cephalochordata, Vertebrata: Jawless/Jawed/Cartilaginous/
+        │   │            Bony vertebrates, Tetrapoda -> Amphibians, Amniotes -> Synapsida/Mammalia &
+        │   │            Sauropsida/Reptile lineages & Aves — CHIM])
+        │   └── HOLOMYCOTA (Nấm men, Nấm mốc, Nấm túi, Nấm đảm)
+        ├── ARCHAEPLASTIDA
+        │   ├── Glaucophyta · Rhodophyta (Tảo đỏ)
+        │   └── Viridiplantae (Chlorophyta · Streptophyta [Tảo lục gần thực vật đất · Embryophyta:
+        │       Bryophyte lineages, Tracheophyta -> Lycophytes, Euphyllophytes -> Fern lineages,
+        │       Seed plants -> Gymnosperms & Angiosperms])
+        ├── SAR (Stramenopiles, Alveolata, Rhizaria)
+        ├── Haptista · Cryptista · Các nhánh nhân thực khác`,
+  taxo: `TAXONOMIC HIERARCHY VIEW — PHÂN CẤP PHÂN LOẠI
+Cấp bậc phân loại tổ chức tên khoa học và định danh (TaxID):
+Domain → Kingdom → Phylum → Class → Order → Family → Genus → Species
+
+Ví dụ minh họa — Voi:
+Eukaryota
+└── Animalia
+    └── Chordata
+        └── Mammalia
+            └── Proboscidea
+                └── Elephantidae
+                    ├── Loxodonta
+                    │   └── Loxodonta africana
+                    └── Elephas
+                        └── Elephas maximus`,
+  timeline: `EVOLUTIONARY TIMELINE — MỐC TIẾN HÓA TƯƠNG ĐỐI
+• LUCA: Tổ tiên chung cuối cùng của các dòng tế bào hiện còn.
+• Phân hóa sớm các dòng Bacteria, Archaea và dòng cổ khuẩn gắn với nguồn gốc Eukaryota.
+• Nội cộng sinh nguyên thủy (tế bào chủ liên quan cổ khuẩn + vi khuẩn tiền ty thể Alphaproteobacteria;
+  nội cộng sinh thứ cấp/phức tạp tạo nên các dòng tảo như Archaeplastida, SAR, Haptista, Cryptista).
+• Bùng nổ đa dạng hóa các ngành Metazoa, chinh phục đất liền của Embryophyta và động vật có xương sống (Tetrapoda),
+  dòng chim (Aves) tiến hóa từ khủng long theropod trong Sauropsida.`,
+  network: `EVOLUTIONARY NETWORK — CHUYỂN GENE NGANG, NỘI CỘNG SINH & LAI GHÉP
+LUCA ═══(HGT / Chuyển gene ngang cổ đại)═══> Bacteria & Archaea
+Archaea (dòng liên quan Asgardarchaeota) + Alphaproteobacteria ═══(Nội cộng sinh)═══> Eukaryota
+Eukaryota + Cyanobacteriota / Tảo ═══(Nội cộng sinh sơ khai & thứ cấp)═══> Archaeplastida, SAR, Haptista, Cryptista
+[Lớp bản đồ riêng liên kết]: Virus & tác nhân di truyền di động (không tự động đặt thành nhánh tế bào).`
+};
+
+const CLADE_DETAILS = {
+  luca: {
+    name: "LUCA — Last Universal Common Ancestor",
+    desc: "Tổ tiên chung cuối cùng của các dòng sự sống tế bào hiện còn (Bacteria, Archaea, Eukaryota). Không đồng nghĩa với sinh vật sống đầu tiên trên Trái Đất.",
+    links: ["04.20 Di truyền học tiến hóa", "17.09 Nguồn gốc sự sống trên Trái Đất", "18.04 Bản chất LUCA"]
+  },
+  bacteria: {
+    name: "Bacteria — Vi khuẩn",
+    desc: "Bao gồm Pseudomonadota (Alphaproteobacteria, Betaproteobacteria, Gammaproteobacteria...), Bacillota (Bacilli, Clostridia), Actinomycetota, Bacteroidota, Cyanobacteriota, Spirochaetota, Chlamydiota, Deinococcota, Aquificota và các dòng khác.",
+    links: ["03.03 Tế bào nhân sơ", "09.02 Vi khuẩn", "12.11 Chu trình carbon"]
+  },
+  archaea: {
+    name: "Archaea — Cổ khuẩn",
+    desc: "Bao gồm Asgardarchaeota (Lokiarchaeia, Thorarchaeia, Odinarchaeia...), Euryarchaeota (Methanogens...), Thermoproteota, DPANN archaea và các dòng cổ khuẩn khác; có quan hệ gần với nguồn gốc sinh vật nhân thực.",
+    links: ["03.03 Tế bào nhân sơ", "09.03 Cổ khuẩn", "18.03 Nguồn gốc tế bào nhân thực"]
+  },
+  eukaryota: {
+    name: "Eukaryota — Sinh vật nhân thực",
+    desc: "Gồm Amoebozoa, Obazoa (Holozoa: Choanoflagellates & Metazoa; Holomycota: nấm), Archaeplastida (Glaucophyta, Rhodophyta, Viridiplantae/Embryophyta), SAR, Haptista, Cryptista và các nhánh khác.",
+    links: ["03.04 Tế bào nhân thực", "08.01 Nguồn gốc động vật", "10.01 Nguồn gốc nấm"]
+  }
+};
+
+const ORGANISMS = [
+  {
+    id: "elephant",
+    en: "African bush elephant",
+    vi: "Voi đồng cỏ châu Phi",
+    sci: "Loxodonta africana",
+    status: "ESTABLISHED · HỒ SƠ MẪU",
+    taxonomy: {
+      Domain: "Eukaryota", Kingdom: "Animalia", Phylum: "Chordata", Class: "Mammalia",
+      Order: "Proboscidea", Family: "Elephantidae", Genus: "Loxodonta", Species: "L. africana"
+    },
+    traits: {
+      env: "Hệ sinh thái trên cạn châu Phi (xavan, rừng thưa, đồng cỏ).",
+      diet: "Động vật ăn thực vật (cỏ, lá, vỏ cây, rễ, quả).",
+      repro: "Hữu tính, đẻ con; thời gian mang thai dài, chăm sóc con kỹ lưỡng.",
+      nervous: "Hệ thần kinh phát triển rất cao, trí nhớ tốt, hành vi xã hội phức tạp (đàn mẫu hệ)."
+    },
+    evolution: [
+      "Họ hàng gần (cùng chi Loxodonta / họ Elephantidae với voi rừng châu Phi và voi châu Á Elephas maximus).",
+      "Lịch sử tiến hóa của bộ Proboscidea.",
+      "Hóa thạch voi cổ đại.",
+      "Sự thay đổi ngà, hộp sọ và kích thước cơ thể.",
+      "Sự thích nghi với môi trường và khí hậu."
+    ],
+    evidence: ["Hóa thạch", "DNA và dữ liệu di truyền", "Giải phẫu so sánh", "Phân bố địa lý", "Nghiên cứu sinh thái học"],
+    explore: ["Evolution", "Genetics", "Ecology", "Paleontology", "Anatomy"],
+    compare: {
+      body: "Thú lớn nhất trên cạn, vòi cơ bắp linh hoạt, ngà phát triển, tai lớn tản nhiệt.",
+      gene: "Bộ gene lớn, nghiên cứu sao chép gene liên quan ức chế khối u (như TP53) và biến dị theo quần thể.",
+      adapt: "Thích nghi khí hậu nóng, kiếm ăn tầng cao/thấp, di cư theo mùa nước.",
+      history: "Thuộc nhánh Proboscidea / Elephantidae trên cây tiến hóa thú có vú (Mammalia)."
+    }
+  },
+  {
+    id: "chicken",
+    en: "Red junglefowl / Domestic chicken",
+    vi: "Gà rừng / Chim (Aves)",
+    sci: "Gallus gallus",
+    status: "CLADE / TAXON LINKED",
+    taxonomy: {
+      Domain: "Eukaryota", Kingdom: "Animalia", Phylum: "Chordata", Class: "Reptilia / Aves (Sauropsida)",
+      Order: "Galliformes", Family: "Phasianidae", Genus: "Gallus", Species: "G. gallus"
+    },
+    traits: {
+      env: "Rừng nhiệt đới, vùng bán hoang dã và môi trường sống gắn với con người.",
+      diet: "Động vật ăn tạp (hạt, côn trùng, chồi non).",
+      repro: "Hữu tính, đẻ trứng có vỏ đá vôi.",
+      nervous: "Hệ thần kinh phát triển, hành vi bầy đàn và giao tiếp âm thanh đa dạng."
+    },
+    evolution: [
+      "Nằm trong dòng tiến hóa của khủng long theropod thuộc Sauropsida.",
+      "Tiến hóa xương rỗng khí hóa, lông vũ và cơ chế bay/chạy.",
+      "Hóa thạch khủng long có lông vũ và chim cổ.",
+      "Thuần hóa và đa dạng giống."
+    ],
+    evidence: ["Hóa thạch chuyển tiếp", "DNA và hệ phát sinh phân tử", "Giải phẫu khung xương & phôi học", "Phân bố địa lý"],
+    explore: ["Evolution", "Genetics", "Paleontology", "Anatomy"],
+    compare: {
+      body: "Có mỏ sừng, lông vũ, xương khí hóa, đẻ trứng có vỏ vôi.",
+      gene: "Bộ gene mô hình quan trọng cho sinh học phát triển phôi và tiến hóa động vật có xương sống.",
+      adapt: "Trao đổi chất cao, thích nghi nhiều kiểu môi trường sống trên cạn.",
+      history: "Thuộc dòng khủng long theropod trong Sauropsida (không tách rời ngoài nhóm bò sát theo nghĩa phát sinh chủng loại)."
+    }
+  },
+  {
+    id: "arabidopsis",
+    en: "Thale cress",
+    vi: "Cải dại Arabidopsis (Thực vật hạt kín)",
+    sci: "Arabidopsis thaliana",
+    status: "MODEL ORGANISM · VIRIDIPLANTAE",
+    taxonomy: {
+      Domain: "Eukaryota", Kingdom: "Plantae", Phylum: "Streptophyta (Tracheophyta)", Class: "Magnoliopsida",
+      Order: "Brassicales", Family: "Brassicaceae", Genus: "Arabidopsis", Species: "A. thaliana"
+    },
+    traits: {
+      env: "Môi trường đất liền ôn đới, đất trống, ven đường.",
+      diet: "Tự dưỡng quang hợp (thực vật C3).",
+      repro: "Hữu tính qua hoa, tự thụ phấn hoặc thụ phấn chéo, tạo hạt.",
+      nervous: "Không có hệ thần kinh; điều hòa qua hormone thực vật và tín hiệu điện/hóa học."
+    },
+    evolution: [
+      "Thuộc Archaeplastida → Viridiplantae → Streptophyta → Embryophyta (thực vật trên cạn).",
+      "Tiến hóa mô mạch dẫn, biểu bì cutin, khí khổng và thực vật có hạt/hoa.",
+      "Hóa thạch bào tử, thực vật mạch và thực vật hạt kín."
+    ],
+    evidence: ["Giải trình tự bộ gene thực vật đầu tiên", "Giải phẫu thực vật", "Hóa thạch thực vật", "Sinh lý quang hợp"],
+    explore: ["Evolution", "Genetics", "Ecology", "Anatomy"],
+    compare: {
+      body: "Rễ, thân, lá, hoa, quả và hạt; tế bào có vách cellulose và lục lạp.",
+      gene: "Bộ gene nhỏ gọn, là sinh vật mô hình chuẩn của di truyền và sinh học phát triển thực vật.",
+      adapt: "Vòng đời ngắn, cơ chế cảm ứng ánh sáng, nhiệt độ và stress môi trường.",
+      history: "Đại diện thực vật hạt kín (Angiosperms) trong dòng thực vật trên cạn (Embryophyta)."
+    }
+  }
+];
+
+let state = {
+  view: "home",
+  depth: "L2",
+  tolMode: "phylo",
+  activeClade: "luca",
+  activeOrganismId: "elephant",
+  search: "",
+  activeTopicCode: "00.01",
+  expandedChapters: new Set(["00", "01", "02", "03"]),
+  completedTopics: new Set(JSON.parse(localStorage.getItem("ce_bio_done") || "[]"))
+};
+
+function getAllTopics() {
+  const arr = [];
+  BIOLOGY_DATA.forEach(ch => {
+    ch.topics.forEach((t, idx) => {
+      const code = `${ch.code}.${String(idx + 1).padStart(2, "0")}`;
+      arr.push({ code, title: t, chapter: ch });
+    });
+  });
+  return arr;
+}
+
+function updateStats() {
+  const total = getAllTopics().length;
+  try { localStorage.setItem("ce_bio_done", JSON.stringify([...state.completedTopics])); } catch (e) {}
+  document.getElementById("structureSummary").textContent = `${BIOLOGY_DATA.length} Chương · ${total} Chủ đề`;
+  document.getElementById("globalProgress").textContent = `${state.completedTopics.size} / ${total}`;
+}
+
+function renderJumpBar() {
+  const bar = document.getElementById("jumpBar");
+  bar.innerHTML = BIOLOGY_DATA.map(ch => {
+    const shortLabel = ch.title.replace(/^\d+\.\s*/, "").split(" ").slice(0, 2).join(" ");
+    return `<button class="jump-chip" data-jump="${ch.code}">${ch.code}. ${shortLabel}…</button>`;
+  }).join("");
+  bar.querySelectorAll(".jump-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const code = btn.dataset.jump;
+      state.expandedChapters.add(code);
+      switchView("home");
+      setTimeout(() => {
+        const el = document.getElementById(`chap-card-${code}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 40);
+    });
+  });
+}
+
+function renderBento() {
+  const grid = document.getElementById("bentoGrid");
+  const q = state.search.trim().toLowerCase();
+  grid.innerHTML = "";
+
+  BIOLOGY_DATA.forEach(ch => {
+    const matched = ch.topics.map((t, i) => ({
+      code: `${ch.code}.${String(i + 1).padStart(2, "0")}`,
+      title: t
+    })).filter(item => !q || ch.title.toLowerCase().includes(q) || item.title.toLowerCase().includes(q) || item.code.includes(q));
+
+    if (q && matched.length === 0) return;
+
+    const doneCount = ch.topics.filter((_, i) => state.completedTopics.has(`${ch.code}.${String(i + 1).padStart(2, "0")}`)).length;
+    const pct = Math.round((doneCount / ch.topics.length) * 100);
+    const isOpen = q ? true : state.expandedChapters.has(ch.code);
+
+    const card = document.createElement("div");
+    card.className = "chapter-card";
+    card.id = `chap-card-${ch.code}`;
+    card.innerHTML = `
+      <div class="chapter-head">
+        <div>
+          <span class="chap-code">CHƯƠNG ${ch.code}</span>
+          <div class="chap-title">${ch.title.replace(/^\d+\.\s*/, "")}</div>
+          <div class="chap-meta">${ch.topics.length} chủ đề · Quiz xong ${doneCount}/${ch.topics.length} (${pct}%)</div>
+        </div>
+        <div class="toggle-icon">${isOpen ? "▾" : "▸"}</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="topic-list ${isOpen ? "" : "collapsed"}">
+        ${matched.map(t => {
+          const isDone = state.completedTopics.has(t.code);
+          return `
+            <div class="topic-item ${isDone ? "done" : ""}" data-code="${t.code}">
+              <div><span class="topic-code">${t.code}</span> &nbsp;${t.title}</div>
+              <span class="topic-status">${isDone ? "✓ Đã đạt" : "Học →"}</span>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    card.querySelector(".chapter-head").addEventListener("click", () => {
+      if (state.expandedChapters.has(ch.code)) state.expandedChapters.delete(ch.code);
+      else state.expandedChapters.add(ch.code);
+      renderBento();
+    });
+
+    card.querySelectorAll(".topic-item").forEach(el => {
+      el.addEventListener("click", () => {
+        state.activeTopicCode = el.dataset.code;
+        switchView("lesson");
+      });
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+function renderTreeOfLife() {
+  document.querySelectorAll("#tolModeBar .mode-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === state.tolMode);
+  });
+  document.getElementById("tolTreeDisplay").textContent = TOL_ASCII[state.tolMode] || TOL_ASCII.phylo;
+
+  const pillsWrap = document.getElementById("cladePills");
+  pillsWrap.innerHTML = Object.entries(CLADE_DETAILS).map(([k, v]) =>
+    `<button class="clade-pill ${state.activeClade === k ? "active" : ""}" data-clade="${k}">${v.name}</button>`
+  ).join("");
+  pillsWrap.querySelectorAll(".clade-pill").forEach(b => {
+    b.addEventListener("click", () => {
+      state.activeClade = b.dataset.clade;
+      renderTreeOfLife();
+    });
+  });
+
+  const info = CLADE_DETAILS[state.activeClade];
+  document.getElementById("cladeDetailCard").innerHTML = `
+    <div class="block-title">${info.name}</div>
+    <p style="font-size:13.5px;margin-bottom:10px;">${info.desc}</p>
+    <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">Liên kết tới Biology Knowledge Tree:</div>
+    <div>${info.links.map(l => `<span class="tag-chip">${l}</span>`).join("")}</div>
+  `;
+}
+
+function renderOrganisms() {
+  const sel = document.getElementById("organismSelect");
+  const selA = document.getElementById("cmpOrgA");
+  const selB = document.getElementById("cmpOrgB");
+
+  const prevA = selA.value || "elephant";
+  const prevB = selB.value || "chicken";
+
+  const optsHtml = ORGANISMS.map(o => `<option value="${o.id}">${o.vi} (${o.sci})</option>`).join("");
+  sel.innerHTML = optsHtml;
+  selA.innerHTML = optsHtml;
+  selB.innerHTML = optsHtml;
+
+  sel.value = state.activeOrganismId;
+  selA.value = prevA;
+  selB.value = prevB;
+
+  const org = ORGANISMS.find(o => o.id === state.activeOrganismId) || ORGANISMS[0];
+  document.getElementById("organismProfileView").innerHTML = `
+    <div class="org-header">
+      <div>
+        <span class="chap-code">${org.en}</span>
+        <h3 style="font-size:21px;font-weight:800;margin-top:4px;">${org.vi} · <em>${org.sci}</em></h3>
+        <p style="font-size:13px;color:var(--muted);margin-top:4px;">Độ sâu giải thích hiện tại: <strong>${state.depth}</strong> · Kết nối hai chiều giữa Tree of Life và Cây kiến thức Sinh học.</p>
+      </div>
+      <div class="org-visual">
+        <span class="status-badge">${org.status}</span>
+        <div style="margin-top:12px;">
+          <div style="font-size:12px;opacity:0.85;">Nhánh &amp; Phân loại</div>
+          <div style="font-size:15px;font-weight:700;">${org.taxonomy.Domain} · ${org.taxonomy.Class}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-grid">
+      <div class="block-card">
+        <div class="block-title">01. Taxonomic classification</div>
+        <table class="comp-table">
+          <thead><tr><th>Cấp</th><th>Phân loại</th></tr></thead>
+          <tbody>
+            ${Object.entries(org.taxonomy).map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${v}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="block-card">
+        <div class="block-title">02. Biological characteristics</div>
+        <ul style="padding-left:18px;font-size:13px;">
+          <li><strong>Môi trường:</strong> ${org.traits.env}</li>
+          <li><strong>Dinh dưỡng:</strong> ${org.traits.diet}</li>
+          <li><strong>Sinh sản:</strong> ${org.traits.repro}</li>
+          <li><strong>Hệ thần kinh:</strong> ${org.traits.nervous}</li>
+        </ul>
+      </div>
+
+      <div class="block-card">
+        <div class="block-title">03. Evolutionary exploration</div>
+        <ul style="padding-left:18px;font-size:13px;">
+          ${org.evolution.map(e => `<li>${e}</li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="block-card">
+        <div class="block-title">04. Scientific evidence &amp; 05. Explore further</div>
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">Bằng chứng khoa học:</div>
+        <div style="margin-bottom:10px;">${org.evidence.map(ev => `<span class="tag-chip">${ev}</span>`).join("")}</div>
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">Các liên kết học tập mở rộng:</div>
+        <div>${org.explore.map(ex => `<span class="lens-chip">${ex}</span>`).join(" ")}</div>
+      </div>
+    </div>
+  `;
+
+  const a = ORGANISMS.find(o => o.id === selA.value) || ORGANISMS[0];
+  const b = ORGANISMS.find(o => o.id === selB.value) || ORGANISMS[1];
+  document.getElementById("compareTableWrap").innerHTML = `
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Tiêu chí so sánh</th>
+          <th>${a.vi} (<em>${a.sci}</em>)</th>
+          <th>${b.vi} (<em>${b.sci}</em>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Cấu trúc cơ thể</strong></td><td>${a.compare.body}</td><td>${b.compare.body}</td></tr>
+        <tr><td><strong>Gene &amp; Di truyền</strong></td><td>${a.compare.gene}</td><td>${b.compare.gene}</td></tr>
+        <tr><td><strong>Đặc điểm thích nghi</strong></td><td>${a.compare.adapt}</td><td>${b.compare.adapt}</td></tr>
+        <tr><td><strong>Lịch sử tiến hóa</strong></td><td>${a.compare.history}</td><td>${b.compare.history}</td></tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function renderLesson() {
+  const all = getAllTopics();
+  const idx = all.findIndex(x => x.code === state.activeTopicCode);
+  const current = all[idx >= 0 ? idx : 0];
+  const prevTopic = idx > 0 ? all[idx - 1] : null;
+  const nextTopic = idx < all.length - 1 ? all[idx + 1] : null;
+
+  const sb = document.getElementById("sidebarTree");
+  sb.innerHTML = BIOLOGY_DATA.map(ch => `
+    <div class="side-chap">
+      <div class="side-chap-title">${ch.title}</div>
+      ${ch.topics.map((t, i) => {
+        const c = `${ch.code}.${String(i + 1).padStart(2, "0")}`;
+        return `<div class="side-topic ${c === current.code ? "active" : ""}" data-code="${c}">${c} · ${t}</div>`;
+      }).join("")}
+    </div>
+  `).join("");
+
+  sb.querySelectorAll(".side-topic").forEach(el => {
+    el.addEventListener("click", () => {
+      state.activeTopicCode = el.dataset.code;
+      renderLesson();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  const depthNotes = {
+    L0: `Khám phá trực quan và quan sát đời sống gần gũi gắn với "${current.title}".`,
+    L1: `Nhận diện các khái niệm nền tảng và ví dụ sinh vật tiêu biểu của "${current.title}".`,
+    L2: `Tìm hiểu cấu trúc, cơ chế hoạt động và mối liên hệ với môi trường sống trong "${current.title}".`,
+    L3: `Phân tích cơ chế sinh học, di truyền/sinh lý và bằng chứng thực nghiệm của "${current.title}".`,
+    L4: `Liên kết dữ liệu phân tử, giải phẫu/sinh thái và giả thuyết phát sinh chủng loại trong "${current.title}".`,
+    L5: `Đánh giá bằng chứng cập nhật, giới hạn phương pháp và câu hỏi nghiên cứu mở của "${current.title}".`
+  };
+
+  const main = document.getElementById("lessonMain");
+  main.innerHTML = `
+    <div class="breadcrumb">
+      <a id="backToHomeLink">← Cây Kiến Thức Sinh Học (19 Chương)</a>
+      <span>/</span>
+      <span>${current.chapter.title}</span>
+      <span>/</span>
+      <strong>${current.code}</strong>
+    </div>
+    <div class="lesson-header">
+      <span class="chap-code">MÃ TRI THỨC: ${current.code} · ĐỘ SÂU ${state.depth}</span>
+      <h1 class="lesson-title">${current.title}</h1>
+      <div class="cross-links">
+        <span class="lens-chip">🧬 Molecular → Organism → Ecology</span>
+        <button class="btn-tol-shortcut" id="lessonToTolBtn">🌳 Đối chiếu Tree of Life</button>
+        <button class="btn-sm" id="lessonToOrgBtn">🐘 Mở Hồ Sơ Sinh Vật</button>
+      </div>
+    </div>
+
+    <div class="block-card" style="margin-bottom:14px;">
+      <div class="block-title">01 · Câu hỏi khoa học &amp; Liên kết hai chiều</div>
+      <p style="font-size:13.8px;">Chủ đề <strong>"${current.title}"</strong> thuộc <em>${current.chapter.title}</em>, kết nối trực tiếp với bằng chứng thực nghiệm, Knowledge Graph và các nhánh sinh vật minh họa trên Tree of Life.</p>
+    </div>
+
+    <div class="block-card">
+      <div class="block-title">02 · Nội dung trọng tâm (Mức ${state.depth})</div>
+      <p style="font-size:13.8px;">${depthNotes[state.depth]}</p>
+    </div>
+
+    <div class="quiz-box">
+      <h3 style="margin-bottom:12px;color:var(--accent);">03 · Quiz Kiểm Chứng Kiến Thức</h3>
+      <div class="quiz-q" data-qi="0">
+        <div style="font-weight:700;margin-bottom:6px;">Câu 1: Trong kiến trúc CarboEvera Biology v1.0, Tree of Life khác gì với một danh mục phân loại tĩnh?</div>
+        <label class="quiz-opt" data-oi="0"><input type="radio" name="q_0" value="0" style="margin-right:8px;"> Biểu diễn các giả thuyết về quan hệ tổ tiên chung và cập nhật khi có bằng chứng mới</label>
+        <label class="quiz-opt" data-oi="1"><input type="radio" name="q_0" value="1" style="margin-right:8px;"> Chỉ liệt kê tên gọi cố định theo bảng chữ cái</label>
+        <label class="quiz-opt" data-oi="2"><input type="radio" name="q_0" value="2" style="margin-right:8px;"> Không liên kết với dữ liệu sinh vật hay kiến thức Sinh học</label>
+        <div class="quiz-exp" id="exp_0">Tree of Life là hệ thống biểu diễn giả thuyết quan hệ tổ tiên chung, cập nhật khi có bằng chứng mới và dùng chung dữ liệu với Cây kiến thức Sinh học.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button class="btn-primary" id="submitQuizBtn">Nộp bài &amp; Lưu tiến độ</button>
+        <span id="quizResultText" style="font-weight:700;font-size:13.5px;"></span>
+      </div>
+    </div>
+
+    <div class="lesson-nav-footer">
+      <button class="btn-sm" id="prevTopicBtn" ${!prevTopic ? "disabled style='opacity:0.45'" : ""}>
+        ${prevTopic ? `← ${prevTopic.code} · ${prevTopic.title}` : "← Đầu cây"}
+      </button>
+      <button class="btn-sm" id="nextTopicBtn" ${!nextTopic ? "disabled style='opacity:0.45'" : ""}>
+        ${nextTopic ? `${nextTopic.code} · ${nextTopic.title} →` : "Cuối cây →"}
+      </button>
+    </div>
+  `;
+
+  document.getElementById("backToHomeLink").addEventListener("click", () => switchView("home"));
+  document.getElementById("lessonToTolBtn").addEventListener("click", () => switchView("tol"));
+  document.getElementById("lessonToOrgBtn").addEventListener("click", () => switchView("organism"));
+  if (prevTopic) document.getElementById("prevTopicBtn").addEventListener("click", () => {
+    state.activeTopicCode = prevTopic.code; renderLesson(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  if (nextTopic) document.getElementById("nextTopicBtn").addEventListener("click", () => {
+    state.activeTopicCode = nextTopic.code; renderLesson(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.getElementById("submitQuizBtn").addEventListener("click", () => {
+    const qEl = main.querySelector('.quiz-q[data-qi="0"]');
+    const checked = qEl.querySelector('input[name="q_0"]:checked');
+    qEl.querySelectorAll(".quiz-opt").forEach(optEl => {
+      optEl.classList.remove("correct", "wrong");
+      if (Number(optEl.dataset.oi) === 0) optEl.classList.add("correct");
+      else if (checked && Number(checked.value) === Number(optEl.dataset.oi)) optEl.classList.add("wrong");
+    });
+    document.getElementById("exp_0").style.display = "block";
+    const res = document.getElementById("quizResultText");
+    if (checked && Number(checked.value) === 0) {
+      state.completedTopics.add(current.code);
+      updateStats();
+      res.style.color = "var(--success)";
+      res.textContent = `✓ Chính xác — Đã lưu hoàn thành ${current.code}.`;
+    } else {
+      res.style.color = "var(--warn)";
+      res.textContent = "Xem giải thích và chọn đáp án đúng để ghi nhận hoàn thành.";
+    }
+  });
+}
+
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${v}`));
+  if (v === "home") renderBento();
+  if (v === "tol") renderTreeOfLife();
+  if (v === "organism") renderOrganisms();
+  if (v === "lesson") renderLesson();
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+document.querySelectorAll("[data-jump-view]").forEach(el => el.addEventListener("click", () => switchView(el.dataset.jumpView)));
+document.querySelectorAll("#tolModeBar .mode-btn").forEach(btn => btn.addEventListener("click", () => {
+  state.tolMode = btn.dataset.mode;
+  renderTreeOfLife();
+}));
+document.querySelectorAll(".depth-btn").forEach(btn => btn.addEventListener("click", () => {
+  state.depth = btn.dataset.depth;
+  document.querySelectorAll(".depth-btn").forEach(b => b.classList.toggle("active", b === btn));
+  if (state.view === "lesson") renderLesson();
+  if (state.view === "organism") renderOrganisms();
+}));
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.search = e.target.value;
+  if (state.view !== "home") switchView("home");
+  else renderBento();
+});
+document.getElementById("expandAllBtn").addEventListener("click", () => {
+  BIOLOGY_DATA.forEach(c => state.expandedChapters.add(c.code));
+  renderBento();
+});
+document.getElementById("collapseAllBtn").addEventListener("click", () => {
+  state.expandedChapters.clear();
+  renderBento();
+});
+document.getElementById("organismSelect").addEventListener("change", e => {
+  state.activeOrganismId = e.target.value;
+  renderOrganisms();
+});
+document.getElementById("cmpOrgA").addEventListener("change", renderOrganisms);
+document.getElementById("cmpOrgB").addEventListener("change", renderOrganisms);
+
+window.onload = function () {
+  updateStats();
+  renderJumpBar();
+  renderBento();
+  renderTreeOfLife();
+  renderOrganisms();
+};
+</script>
+</body>
+</html>

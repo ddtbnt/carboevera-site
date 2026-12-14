@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarboEvera — GEOGRAPHY · Living Earth Explorer</title>
+<style>
+  :root {
+    --bg: #f2f6f8;
+    --surface: #ffffff;
+    --surface-2: #e7eff4;
+    --border: #cfe0ea;
+    --text: #0d2230;
+    --muted: #466072;
+    --accent: #0369a1;
+    --accent-soft: #e0f2fe;
+    --earth: #15803d;
+    --earth-soft: #dcfce7;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --indigo: #4338ca;
+    --indigo-soft: #eef2ff;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(13, 34, 48, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16.5px; letter-spacing: -0.3px; }
+  .brand-badge {
+    background: linear-gradient(135deg, #0369a1, #15803d);
+    color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+  }
+  .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .search-wrap { position: relative; min-width: 210px; flex: 1; max-width: 300px; }
+  .search-wrap input {
+    width: 100%; padding: 8px 14px 8px 34px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; outline: none;
+  }
+  .search-wrap input:focus { background: #fff; border-color: var(--accent); }
+  .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13px; }
+
+  .container { max-width: 1460px; margin: 0 auto; padding: 20px 24px 52px; }
+
+  /* Hero */
+  .hero-banner {
+    background: linear-gradient(135deg, #082f49 0%, #0f4c5c 52%, #14532d 100%);
+    color: #f0f9ff; border-radius: var(--radius); padding: 20px 24px; margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .hero-kicker {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.7px;
+    background: rgba(255,255,255,0.14); padding: 3px 10px; border-radius: 99px; margin-bottom: 6px;
+  }
+  .hero-title { font-size: 21px; font-weight: 800; }
+  .hero-sub { font-size: 13.5px; color: #bae6fd; margin-top: 5px; max-width: 960px; }
+
+  /* Utility Dock */
+  .utility-bar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .stats-group { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .stat-pill { font-size: 12.8px; color: var(--muted); }
+  .stat-pill strong { color: var(--text); font-size: 14px; }
+  .depth-selector { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .depth-btn {
+    padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 11.8px; font-weight: 600; cursor: pointer; color: var(--muted);
+  }
+  .depth-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-sm {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text);
+  }
+  .btn-sm:hover { background: var(--surface-2); }
+  .btn-primary {
+    background: var(--accent); color: #fff; border: none; padding: 8px 15px;
+    border-radius: 10px; font-weight: 700; font-size: 12.5px; cursor: pointer;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+
+  /* Jump Bar */
+  .jump-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+  .jump-chip {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 99px;
+    padding: 5px 11px; font-size: 11.8px; font-weight: 700; color: var(--muted);
+    cursor: pointer; white-space: nowrap; transition: all 0.12s;
+  }
+  .jump-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  /* Views */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+  .panel-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .chap-code {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.6px;
+    color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 6px; margin-bottom: 6px;
+  }
+
+  /* Bento Tree */
+  .bento-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(365px, 1fr)); gap: 18px;
+  }
+  .chapter-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: var(--shadow); scroll-margin-top: 135px;
+  }
+  .chapter-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; cursor: pointer; user-select: none;
+  }
+  .chap-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .chap-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .toggle-icon {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;
+  }
+  .topic-list { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; }
+  .topic-list.collapsed { display: none; }
+  .topic-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 11px; border-radius: 10px; background: var(--surface-2);
+    font-size: 12.6px; cursor: pointer; border: 1px solid transparent;
+  }
+  .topic-item:hover { background: var(--accent-soft); border-color: #bae6fd; color: var(--accent); }
+  .topic-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; color: var(--muted); }
+
+  /* Living Earth Explorer */
+  .layer-bar, .mode-bar { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+  .layer-chip {
+    padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 12px; font-weight: 700; cursor: pointer; color: var(--muted);
+  }
+  .layer-chip.active { background: var(--earth); color: #fff; border-color: var(--earth); }
+  .mode-chip {
+    padding: 6px 11px; border-radius: 9px; border: 1px solid var(--border);
+    background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--text);
+  }
+  .mode-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .sim-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 18px; align-items: start; }
+  @media (max-width: 1020px) { .sim-grid { grid-template-columns: 1fr; } }
+  canvas.geo-canvas {
+    width: 100%; height: 420px; background: #071b26; border-radius: 14px;
+    border: 1px solid #1e3a4c; display: block; cursor: pointer;
+  }
+  .callout-warn {
+    background: var(--warn-soft); border: 1px solid #fcd34d; border-left: 4px solid var(--warn);
+    border-radius: 12px; padding: 12px 15px; font-size: 12.8px; color: #451a03; margin-top: 12px;
+  }
+
+  /* Entity Profile */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .block-card {
+    border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: #fcfefe;
+  }
+  .block-title { font-size: 14.5px; font-weight: 800; margin-bottom: 8px; color: var(--accent); }
+  table.geo-table { width: 100%; border-collapse: collapse; font-size: 12.8px; margin-top: 6px; }
+  table.geo-table th, table.geo-table td {
+    border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+  }
+  table.geo-table th { background: var(--surface-2); font-weight: 800; }
+  .tree-code {
+    background: #0b1f2a; color: #bae6fd; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 14px 16px; border-radius: 12px; font-size: 12px; line-height: 1.5; overflow-x: auto; white-space: pre;
+  }
+
+  /* Status badges for Global Why Engine */
+  .status-tag {
+    display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 800;
+    background: var(--indigo-soft); color: var(--indigo); border: 1px solid #c7d2fe;
+  }
+  .q-pill {
+    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .q-pill.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+  select.form-ctrl {
+    padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+    font-family: inherit; font-size: 13px; background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">CARBOEVERA · GEOGRAPHY</span>
+    <span>LIVING EARTH EXPLORER</span>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Tìm 20 chương, chủ đề hoặc địa danh...">
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-btn active" data-view="explorer">🌍 2. Living Earth Explorer</button>
+    <button class="nav-btn" data-view="tree">🌿 1. Cây Tri Thức (20 Chương)</button>
+    <button class="nav-btn" data-view="profile">📍 3. Hồ Sơ Địa Lý</button>
+    <button class="nav-btn" data-view="timemachine">⏳ 4. Cỗ Máy Thời Gian</button>
+    <button class="nav-btn" data-view="whyengine">❓ 5. Global Why Engine</button>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero-banner">
+    <span class="hero-kicker">GEOGRAPHY — ĐỊA LÝ · KHÔNG GIAN · TỰ NHIÊN · CON NGƯỜI · BIẾN ĐỔI THEO THỜI GIAN</span>
+    <h1 class="hero-title">Trình Khám Phá Trái Đất Sống (Living Earth Explorer)</h1>
+    <p class="hero-sub">
+      Mọi kiến thức địa lý gắn với vị trí, quy mô không gian, thời gian và bằng chứng. Bản đồ chỉ là một cách biểu diễn; phía sau là hệ thống dữ liệu, quan hệ địa lý, hồ sơ đối tượng, cỗ máy thời gian và chuỗi nhân quả "Vì sao?".
+    </p>
+  </section>
+
+  <!-- Utility Bar -->
+  <div class="utility-bar">
+    <div class="stats-group">
+      <div class="stat-pill">Cây tri thức: <strong>20 Chương (00–19)</strong></div>
+      <div class="stat-pill">Địa điểm đang chọn: <strong id="activePlaceLabel">Dãy Himalaya</strong></div>
+    </div>
+    <div class="depth-selector">
+      <span style="font-size:12px;font-weight:700;color:var(--muted);">Độ sâu:</span>
+      <button class="depth-btn" data-depth="L0">L0</button>
+      <button class="depth-btn" data-depth="L1">L1</button>
+      <button class="depth-btn active" data-depth="L2">L2</button>
+      <button class="depth-btn" data-depth="L3">L3</button>
+      <button class="depth-btn" data-depth="L4">L4</button>
+      <button class="depth-btn" data-depth="L5">L5</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn-sm" data-quick-view="profile">Mở Hồ Sơ Địa Lý →</button>
+      <button class="btn-sm" data-quick-view="timemachine">Mở Cỗ Máy Thời Gian →</button>
+      <button class="btn-sm" data-quick-view="whyengine">Mở Why Engine →</button>
+    </div>
+  </div>
+
+  <!-- VIEW 1 (DEFAULT): 2. LIVING EARTH EXPLORER -->
+  <section id="view-explorer" class="view-section active">
+    <div class="panel-card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <span class="chap-code">2. LIVING EARTH EXPLORER — BẢN ĐỒ TRÁI ĐẤT TƯƠNG TÁC</span>
+          <h2 style="font-size:20px;font-weight:800;margin-top:4px;">Bốn Lớp Khám Phá &amp; Chế Độ Bản Đồ Nhiều Chiều</h2>
+          <p style="font-size:13px;color:var(--muted);margin-top:3px;">Bấm trực tiếp lên các điểm neo trên mô phỏng (Himalaya, Đồng bằng sông Mekong, Sa mạc Sahara, Rừng Amazon) hoặc bật/tắt lớp và chế độ hiển thị.</p>
+        </div>
+        <select id="explorerPlaceSelect" class="form-ctrl"></select>
+      </div>
+
+      <div style="margin-top:10px;">
+        <span style="font-size:12px;font-weight:700;color:var(--muted);margin-right:6px;">2.1. Bốn lớp khám phá (chồng nhiều lớp):</span>
+        <div class="layer-bar" id="layerBar">
+          <button class="layer-chip active" data-layer="physical">Physical Earth (Địa hình, khí hậu)</button>
+          <button class="layer-chip active" data-layer="living">Living Earth (Hệ sinh thái, đất)</button>
+          <button class="layer-chip active" data-layer="human">Human Earth (Dân cư, đô thị, kinh tế)</button>
+          <button class="layer-chip active" data-layer="changing">Changing Earth (Biến đổi thời gian)</button>
+        </div>
+      </div>
+
+      <div>
+        <span style="font-size:12px;font-weight:700;color:var(--muted);margin-right:6px;">2.2. Chế độ biểu diễn nhiều chiều:</span>
+        <div class="mode-bar" id="mapModeBar">
+          <button class="mode-chip active" data-mode="2d">1. 2D Map</button>
+          <button class="mode-chip" data-mode="globe">2. 3D Globe</button>
+          <button class="mode-chip" data-mode="terrain">3. Terrain View</button>
+          <button class="mode-chip" data-mode="climate">4. Climate View</button>
+          <button class="mode-chip" data-mode="population">5. Population View</button>
+          <button class="mode-chip" data-mode="time">6. Time Slider</button>
+          <button class="mode-chip" data-mode="compare">7. Comparison View</button>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div>
+          <canvas id="earthCanvas" class="geo-canvas"></canvas>
+          <div id="timeSliderWrap" style="display:none;margin-top:10px;padding:10px 14px;background:var(--surface-2);border-radius:10px;font-size:12.5px;font-weight:700;">
+            Mốc thời gian (Time Slider): <span id="timeSliderVal">70% tiến trình thời gian (Hiện tại)</span>
+            <input type="range" id="timeSliderInput" min="0" max="100" value="70" style="width:100%;margin-top:6px;">
+          </div>
+          <div class="callout-warn">
+            <strong>Lưu ý về bản đồ &amp; phép chiếu:</strong> Bản đồ là một mô hình chọn lọc của thực tại. Mỗi phép chiếu bảo toàn một số thuộc tính nhưng làm biến dạng những thuộc tính khác; không hiểu một bản đồ duy nhất là hình ảnh hoàn toàn chính xác của Trái Đất.
+          </div>
+        </div>
+        <aside class="block-card" id="explorerSidePanel"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: 1. GEOGRAPHY KNOWLEDGE TREE -->
+  <section id="view-tree" class="view-section">
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+      <button class="btn-sm" id="expandAllBtn">Mở tất cả 20 chương</button>
+      <button class="btn-sm" id="collapseAllBtn">Thu gọn tất cả</button>
+    </div>
+    <div class="jump-bar" id="jumpBar"></div>
+    <div class="bento-grid" id="bentoGrid"></div>
+  </section>
+
+  <!-- VIEW 3: 3. GEOGRAPHIC ENTITY PROFILE -->
+  <section id="view-profile" class="view-section">
+    <div class="panel-card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <div>
+          <span class="chap-code">3. GEOGRAPHIC ENTITY PROFILE — HỒ SƠ ĐỊA LÝ</span>
+          <h2 style="font-size:20px;font-weight:800;margin-top:4px;">Hồ Sơ Đối Tượng Địa Lý &amp; Cấu Trúc Chuẩn</h2>
+        </div>
+        <select id="profilePlaceSelect" class="form-ctrl"></select>
+      </div>
+
+      <div id="profileContent"></div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="block-card">
+          <div class="block-title">Cấu trúc hồ sơ chuẩn (GEOGRAPHIC ENTITY)</div>
+          <div class="tree-code">GEOGRAPHIC ENTITY
+├── Identity (Tên chuẩn, Tên địa phương, Loại, Định danh)
+├── Location (Tọa độ, Phạm vi không gian, Quốc gia/khu vực, Hành chính)
+├── Physical Characteristics (Địa hình, Địa chất, Khí hậu, Thủy văn, Thổ nhưỡng)
+├── Human Geography (Dân cư, Văn hóa, Kinh tế, Hạ tầng, Quản trị lãnh thổ)
+├── Temporal Changes (Lịch sử hình thành, Quá khứ, Hiện trạng, Tương lai)
+├── Interactions (Tự nhiên, Sinh thái, Con người, Xuyên vùng)
+└── Scientific Evidence (Dữ liệu, Nghiên cứu, Độ tin cậy, Điều chưa rõ)</div>
+        </div>
+        <div class="block-card">
+          <div class="block-title">Nguyên tắc phân tích đồng bằng (như Đồng bằng sông Mekong)</div>
+          <p style="font-size:13px;margin-bottom:8px;">
+            Không giải thích mọi biến đổi ở đồng bằng chỉ bằng biến đổi khí hậu. Cần tách bạch và phân tích riêng tác động của:
+          </p>
+          <ul style="padding-left:18px;font-size:12.8px;">
+            <li>Dòng chảy và vận chuyển/bồi tụ trầm tích (phù sa).</li>
+            <li>Công trình thượng nguồn (như đập thủy điện) làm thay đổi dòng chảy và phù sa.</li>
+            <li>Khai thác nước ngầm, sử dụng đất và sụt lún/xâm nhập mặn/xói lở.</li>
+            <li>Mực nước biển dâng và các kịch bản biến đổi khí hậu.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: 4. GEOGRAPHIC TIME MACHINE -->
+  <section id="view-timemachine" class="view-section">
+    <div class="panel-card">
+      <span class="chap-code">4. GEOGRAPHIC TIME MACHINE — CỖ MÁY THỜI GIAN ĐỊA LÝ</span>
+      <h2 style="font-size:20px;font-weight:800;margin-top:4px;">4 Thang Thời Gian &amp; 4 Trải Nghiệm Mô Phỏng</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:3px;">
+        Với dữ liệu lịch sử, hệ thống hiển thị rõ năm thu thập, độ phân giải và phương pháp tái dựng; không dùng một ảnh vệ tinh đơn lẻ để kết luận xu hướng dài hạn.
+      </p>
+
+      <div class="mode-bar" id="tmExpBar">
+        <button class="mode-chip active" data-exp="drift">1. Continental Drift (Hàng triệu–tỷ năm)</button>
+        <button class="mode-chip" data-exp="lakes">2. Vanishing Lakes (Hàng trăm–nghìn năm)</button>
+        <button class="mode-chip" data-exp="cities">3. Growing Cities (Hàng chục–trăm năm)</button>
+        <button class="mode-chip" data-exp="coast">4. Changing Coastlines (Hàng năm–thập kỷ)</button>
+      </div>
+
+      <div class="sim-grid">
+        <div>
+          <canvas id="tmCanvas" class="geo-canvas" style="height:360px;"></canvas>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap;">
+            <button class="btn-primary" id="tmPlayBtn">▶ Chạy hoạt ảnh thời gian</button>
+            <label style="font-size:12.5px;font-weight:700;flex:1;min-width:200px;">
+              Tiến trình thời gian: <span id="tmProgressLabel">50%</span>
+              <input type="range" id="tmProgressSlider" min="0" max="100" value="50" style="width:100%;">
+            </label>
+          </div>
+        </div>
+        <aside class="block-card" id="tmInfoCard"></aside>
+      </div>
+
+      <div style="margin-top:16px;overflow-x:auto;">
+        <table class="geo-table">
+          <thead><tr><th>Thang thời gian</th><th>Nội dung khám phá</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Hàng triệu – hàng tỷ năm</strong></td><td>Kiến tạo mảng, siêu lục địa, biển cổ, khí hậu cổ</td></tr>
+            <tr><td><strong>Hàng nghìn – hàng triệu năm</strong></td><td>Băng hà, biến đổi mực nước biển, hình thành địa hình</td></tr>
+            <tr><td><strong>Hàng trăm – hàng nghìn năm</strong></td><td>Mở rộng đô thị, thay đổi đường bờ, lịch sử sử dụng đất</td></tr>
+            <tr><td><strong>Hàng ngày – hàng năm</strong></td><td>Thời tiết, lũ lụt, cháy rừng, biến động lớp phủ đất</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: 5. GLOBAL WHY ENGINE -->
+  <section id="view-whyengine" class="view-section">
+    <div class="panel-card">
+      <span class="chap-code">5. GLOBAL WHY ENGINE — HỆ THỐNG CÂU HỎI VÌ SAO?</span>
+      <h2 style="font-size:20px;font-weight:800;margin-top:4px;">Chuỗi Nhân Quả Liên Ngành &amp; Trạng Thái Tri Thức</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:3px;">
+        Kết nối Địa lý với Vật lý, Sinh học, Hóa học, Lịch sử, Kinh tế học; phân biệt dữ liệu quan sát, giải thích nguyên nhân và dự báo tương lai.
+      </p>
+
+      <div class="mode-bar" id="whyGroupBar"></div>
+
+      <div class="grid-2">
+        <div class="block-card" id="whyChainCard"></div>
+        <div class="block-card">
+          <div class="block-title">5.3. Chuẩn Trạng Thái Tri Thức Toàn CarboEvera</div>
+          <ul style="list-style:none;font-size:12.8px;display:flex;flex-direction:column;gap:8px;">
+            <li><span class="status-tag">WELL_SUPPORTED</span> — Có bằng chứng khoa học vững chắc.</li>
+            <li><span class="status-tag">PARTIALLY_EXPLAINED</span> — Đã hiểu một phần cơ chế.</li>
+            <li><span class="status-tag">COMPETING_HYPOTHESES</span> — Có nhiều giả thuyết cạnh tranh.</li>
+            <li><span class="status-tag">SCENARIO_BASED</span> — Kết quả phụ thuộc giả định và kịch bản.</li>
+            <li><span class="status-tag">OPEN_QUESTION</span> — Vẫn là câu hỏi nghiên cứu mở.</li>
+            <li><span class="status-tag">INSUFFICIENT_EVIDENCE</span> — Chưa đủ dữ liệu để kết luận.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const GEOGRAPHY_TREE = [
+  { code: "00", title: "00. LỊCH SỬ VÀ BẢN CHẤT CỦA ĐỊA LÝ", topics: ["Lịch sử tư duy địa lý", "Các nhà địa lý và nhà thám hiểm", "Địa lý cổ đại và bản đồ cổ", "Địa lý hiện đại", "Địa lý định lượng", "Địa lý nhân văn và phê phán", "Địa lý trong kỷ nguyên dữ liệu"] },
+  { code: "01", title: "01. TƯ DUY KHÔNG GIAN VÀ BẢN ĐỒ", topics: ["Vị trí tuyệt đối và tương đối", "Kinh độ và vĩ độ", "Hệ tọa độ địa lý", "Hệ quy chiếu và datum", "Tỷ lệ bản đồ", "Phép chiếu bản đồ", "Bản đồ địa hình", "Bản đồ chuyên đề", "Bản đồ số và bản đồ 3D", "Đọc và phân tích bản đồ", "Sai số và giới hạn biểu diễn"] },
+  { code: "02", title: "02. TRÁI ĐẤT VÀ CẤU TRÚC ĐỊA CẦU", topics: ["Hình dạng và kích thước Trái Đất", "Cấu trúc bên trong Trái Đất", "Thạch quyển", "Manti và lõi", "Kiến tạo mảng", "Ranh giới mảng", "Trôi dạt lục địa", "Lịch sử hình thành lục địa"] },
+  { code: "03", title: "03. ĐỊA MẠO VÀ ĐỊA HÌNH", topics: ["Núi và dãy núi", "Cao nguyên", "Đồng bằng", "Thung lũng", "Hẻm vực và hang động", "Địa hình karst", "Địa hình núi lửa", "Địa hình băng hà", "Xói mòn và bồi tụ", "Quá trình biến đổi địa hình"] },
+  { code: "04", title: "04. KHÍ HẬU VÀ KHÍ QUYỂN", topics: ["Thành phần khí quyển", "Bức xạ Mặt Trời", "Nhiệt độ và áp suất", "Gió và hoàn lưu khí quyển", "Độ ẩm và mây", "Mưa và tuyết", "Các đới khí hậu", "Hệ thống khí hậu toàn cầu", "El Niño và La Niña", "Gió mùa", "Bão nhiệt đới", "Biến đổi khí hậu"] },
+  { code: "05", title: "05. THỦY VĂN VÀ TÀI NGUYÊN NƯỚC", topics: ["Vòng tuần hoàn nước", "Sông và lưu vực sông", "Hồ tự nhiên", "Nước ngầm", "Băng tuyết và sông băng", "Lũ lụt và hạn hán", "Xâm nhập mặn", "Chất lượng nước", "Quản lý lưu vực", "An ninh nguồn nước"] },
+  { code: "06", title: "06. ĐẠI DƯƠNG VÀ ĐỊA LÝ BIỂN", topics: ["Cấu trúc đáy đại dương", "Các đại dương", "Dòng biển", "Thủy triều và sóng", "Nhiệt độ và độ mặn", "Rạn san hô", "Vùng ven biển", "Nước biển dâng", "Tài nguyên biển", "Địa chính trị biển"] },
+  { code: "07", title: "07. THỔ NHƯỠNG VÀ ĐỊA LÝ ĐẤT", topics: ["Quá trình hình thành đất", "Thành phần và cấu trúc đất", "Các nhóm đất chính", "Đất nhiệt đới", "Đất phù sa", "Đất núi", "Xói mòn và thoái hóa đất", "Sa mạc hóa", "Bảo tồn đất"] },
+  { code: "08", title: "08. SINH ĐỊA LÝ VÀ CẢNH QUAN", topics: ["Phân bố sinh vật theo không gian", "Các quần xã sinh vật", "Rừng nhiệt đới", "Rừng ôn đới và rừng lá kim", "Đồng cỏ và thảo nguyên", "Sa mạc", "Đài nguyên", "Đất ngập nước", "Hệ sinh thái núi", "Hệ sinh thái biển", "Các vùng sinh thái toàn cầu"] },
+  { code: "09", title: "09. ĐỊA LÝ TỰ NHIÊN KHU VỰC", topics: ["Châu Á", "Châu Âu", "Châu Phi", "Bắc Mỹ", "Nam Mỹ", "Châu Đại Dương", "Nam Cực", "Các đảo và quần đảo", "Các vùng địa lý đặc biệt"] },
+  { code: "10", title: "10. ĐỊA LÝ DÂN CƯ", topics: ["Phân bố dân cư", "Mật độ dân số", "Gia tăng dân số", "Cơ cấu dân số", "Di cư", "Đô thị hóa", "Dân cư nông thôn", "Siêu đô thị", "Già hóa dân số", "Biến động dân số"] },
+  { code: "11", title: "11. ĐỊA LÝ VĂN HÓA VÀ XÃ HỘI", topics: ["Phân bố ngôn ngữ", "Không gian văn hóa", "Di sản và cảnh quan văn hóa", "Tôn giáo và không gian xã hội", "Bản sắc địa phương", "Bất bình đẳng không gian", "Tiếp cận giáo dục và y tế", "Quan hệ giữa con người và môi trường"] },
+  { code: "12", title: "12. ĐỊA LÝ KINH TẾ", topics: ["Nông nghiệp", "Công nghiệp", "Dịch vụ", "Tài nguyên và khoáng sản", "Năng lượng", "Thương mại quốc tế", "Chuỗi cung ứng", "Giao thông và logistics", "Du lịch", "Phân bố hoạt động kinh tế"] },
+  { code: "13", title: "13. ĐỊA LÝ ĐÔ THỊ VÀ QUY HOẠCH", topics: ["Cấu trúc đô thị", "Mở rộng đô thị", "Sử dụng đất", "Hạ tầng đô thị", "Giao thông đô thị", "Nhà ở và không gian công cộng", "Đô thị thông minh", "Đô thị thích ứng khí hậu", "Quy hoạch vùng"] },
+  { code: "14", title: "14. ĐỊA LÝ CHÍNH TRỊ VÀ ĐỊA CHÍNH TRỊ", topics: ["Quốc gia và lãnh thổ", "Biên giới quốc gia", "Phân chia hành chính", "Địa lý bầu cử", "Tổ chức quyền lực không gian", "Địa chính trị khu vực", "Tuyến hàng hải chiến lược", "Tranh chấp lãnh thổ", "Luật pháp và không gian quốc tế"] },
+  { code: "15", title: "15. MÔI TRƯỜNG VÀ PHÁT TRIỂN BỀN VỮNG", topics: ["Hệ thống môi trường", "Ô nhiễm không khí", "Ô nhiễm nước và đất", "Suy giảm đa dạng sinh học", "Phá rừng", "Biến đổi sử dụng đất", "Dấu chân sinh thái", "Kinh tế tuần hoàn", "Phát triển bền vững", "Mục tiêu SDGs"] },
+  { code: "16", title: "16. THIÊN TAI VÀ RỦI RO ĐỊA LÝ", topics: ["Động đất", "Núi lửa phun trào", "Sóng thần", "Lũ quét", "Sạt lở đất", "Bão và nước dâng", "Hạn hán", "Cháy rừng", "Nắng nóng cực đoan", "Đánh giá và giảm thiểu rủi ro"] },
+  { code: "17", title: "17. LỊCH SỬ ĐỊA LÝ VÀ CỔ ĐỊA LÝ", topics: ["Siêu lục địa", "Pangaea", "Gondwana và Laurasia", "Biển cổ và đại dương cổ", "Khí hậu cổ", "Băng hà trong lịch sử Trái Đất", "Biến đổi mực nước biển", "Tái dựng cảnh quan cổ"] },
+  { code: "18", title: "18. CÔNG NGHỆ ĐỊA KHÔNG GIAN", topics: ["GIS", "Viễn thám", "GPS và GNSS", "Ảnh vệ tinh", "LiDAR", "Mô hình độ cao số", "Phân tích không gian", "Bản đồ 3D", "Digital Twin Trái Đất", "AI và địa lý dữ liệu lớn"] },
+  { code: "19", title: "19. BIÊN GIỚI TRI THỨC VÀ CÂU HỎI MỞ", topics: ["Dự báo khí hậu khu vực", "Điểm tới hạn của hệ thống Trái Đất", "Tương lai các vùng ven biển", "Tương lai các siêu đô thị", "Di cư do biến đổi khí hậu", "An ninh lương thực và nước", "Tái dựng địa hình hành tinh", "Những vùng Trái Đất chưa được hiểu rõ"] }
+];
+
+const PLACES = [
+  {
+    id: "himalaya", name: "Dãy Himalaya", type: "Hệ thống núi", region: "Nam Á",
+    coords: "27.9881° N, 86.9250° E (khu vực đỉnh Everest)",
+    xNorm: 0.68, yNorm: 0.36, color: "#f8fafc",
+    formation: "Hội tụ và va chạm mảng kiến tạo (mảng Ấn Độ – Úc va chạm mảng Á–Âu).",
+    features: "Địa hình núi cao, băng hà, thung lũng sâu; khí hậu biến đổi mạnh theo độ cao và hướng sườn; đầu nguồn nhiều hệ thống sông lớn; nguy cơ động đất, sạt lở, biến động băng hà.",
+    questions: [
+      "Vì sao Himalaya tiếp tục nâng cao?",
+      "Vì sao khu vực này có nhiều động đất?",
+      "Vì sao hai sườn núi có lượng mưa khác nhau?",
+      "Băng hà Himalaya ảnh hưởng thế nào đến nguồn nước?",
+      "Địa hình núi cao ảnh hưởng đến giao thông và dân cư ra sao?"
+    ]
+  },
+  {
+    id: "mekong", name: "Đồng bằng sông Mekong", type: "Đồng bằng châu thổ", region: "Đông Nam Á (hạ lưu sông Mekong)",
+    coords: "10.0452° N, 105.7469° E (vùng châu thổ)",
+    xNorm: 0.74, yNorm: 0.47, color: "#4ade80",
+    formation: "Bồi tụ trầm tích và phù sa qua hàng nghìn năm của hệ thống sông Mekong kết hợp tương tác thủy triều – biển.",
+    features: "Đất phù sa, mạng lưới sông rạch chằng chịt, nông nghiệp lúa gạo và thủy sản quan trọng; chịu tác động đồng thời của xâm nhập mặn, sụt lún, xói lở, công trình thượng nguồn và nước biển dâng.",
+    questions: [
+      "Quá trình vận chuyển và bồi tụ trầm tích tạo nên đồng bằng ra sao?",
+      "Vì sao cần tách riêng tác động của dòng chảy/phù sa, khai thác nước ngầm, đập thủy điện và nước biển dâng?",
+      "Xâm nhập mặn, sụt lún và xói lở ảnh hưởng thế nào tới canh tác và dân cư?"
+    ]
+  },
+  {
+    id: "sahara", name: "Sa mạc Sahara", type: "Sa mạc cận nhiệt", region: "Bắc Phi",
+    coords: "23.4162° N, 25.6628° E",
+    xNorm: 0.51, yNorm: 0.40, color: "#fbbf24",
+    formation: "Nằm trong đới áp cao cận nhiệt, hoàn lưu khí quyển, địa hình và biến đổi khí hậu lịch sử.",
+    features: "Lượng mưa rất thấp, chênh lệch nhiệt ngày – đêm lớn, cồn cát và cao nguyên đá; quá khứ từng có các giai đoạn ẩm hơn gắn với biến đổi quỹ đạo Trái Đất.",
+    questions: [
+      "Vì sao sa mạc Sahara khô hạn?",
+      "Hoàn lưu khí quyển hạ xuống làm thay đổi độ ẩm tương đối ra sao?",
+      "Vì sao Sahara từng có các giai đoạn ẩm hơn trong lịch sử khí hậu?"
+    ]
+  },
+  {
+    id: "amazon", name: "Rừng mưa Amazon", type: "Quần xã rừng nhiệt đới & lưu vực sông", region: "Nam Mỹ",
+    coords: "3.4653° S, 62.2159° W",
+    xNorm: 0.30, yNorm: 0.56, color: "#22c55e",
+    formation: "Lưu vực xích đạo ẩm ướt, khí hậu nóng ẩm quanh năm và hệ thống sông Amazon rộng lớn.",
+    features: "Đa dạng sinh học rất cao, chu trình nước và carbon gắn chặt với lớp phủ rừng, chịu áp lực từ phá rừng và biến đổi sử dụng đất.",
+    questions: [
+      "Vì sao rừng Amazon có đa dạng sinh học cao?",
+      "Phá rừng và biến đổi sử dụng đất tác động thế nào đến thủy văn và khí hậu khu vực?"
+    ]
+  }
+];
+
+const WHY_GROUPS = [
+  { key: "WHY HERE?", q: "Vì sao các thành phố thường phát triển gần sông?", status: "WELL_SUPPORTED",
+    chain: ["Nguồn nước ngọt cho sinh hoạt, nông nghiệp và sản xuất", "Đất phù sa thuận lợi canh tác ở các thung lũng/đồng bằng sông", "Hành lang giao thông thủy và kết nối thương mại liên vùng"] },
+  { key: "WHY THIS SHAPE?", q: "Vì sao dãy núi có hình dạng như hiện nay?", status: "WELL_SUPPORTED",
+    chain: ["Trường ứng suất kiến tạo mảng (hội tụ, uốn nếp, đứt gãy)", "Tốc độ nâng kiến tạo tương tác với quá trình xói mòn do sông, băng hà và phong hóa"] },
+  { key: "WHY THIS CLIMATE?", q: "Vì sao sa mạc Sahara khô hạn? (Chuỗi ví dụ)", status: "PARTIALLY_EXPLAINED",
+    chain: [
+      "Hoàn lưu khí quyển toàn cầu: không khí hạ xuống trong đới áp cao cận nhiệt",
+      "Nhiệt động lực khí quyển: không khí hạ xuống ấm lên và giảm độ ẩm tương đối",
+      "Vị trí địa lý: nằm trong khu vực cận nhiệt, một số vùng chịu ảnh hưởng dòng biển lạnh hoặc chắn mưa",
+      "Lịch sử khí hậu: từng có các giai đoạn ẩm hơn gắn với biến đổi quỹ đạo Trái Đất"
+    ] },
+  { key: "WHY THIS DISTRIBUTION?", q: "Vì sao dân cư phân bố không đồng đều?", status: "WELL_SUPPORTED",
+    chain: ["Điều kiện tự nhiên (khí hậu ôn hòa, nguồn nước, đất đai, địa hình bằng phẳng)", "Lịch sử định cư, đô thị hóa, hạ tầng giao thông và cơ hội kinh tế"] },
+  { key: "WHY THIS CHANGE?", q: "Vì sao biển Aral thu hẹp?", status: "WELL_SUPPORTED",
+    chain: ["Chuyển hướng lớn dòng chảy từ các sông cấp nước phục vụ tưới tiêu nông nghiệp", "Cân bằng nước (bốc hơi vượt cấp nước) làm diện tích mặt nước suy giảm mạnh"] },
+  { key: "WHAT IF?", q: "Nếu mực nước biển tăng, vùng nào bị ảnh hưởng?", status: "SCENARIO_BASED",
+    chain: ["Đồng bằng châu thổ thấp, vùng ven biển trũng và đảo thấp", "Mức độ ảnh hưởng phụ thuộc kịch bản phát thải, độ sụt lún và công trình thích ứng"] },
+  { key: "HOW CONNECTED?", q: "Vì sao phá rừng ở thượng nguồn ảnh hưởng đến hạ lưu?", status: "PARTIALLY_EXPLAINED",
+    chain: ["Giảm khả năng giữ nước và ổn định đất trên sườn dốc", "Tăng nguy cơ lũ quét/biến động dòng chảy và thay đổi bồi lắng trầm tích về hạ lưu"] },
+  { key: "WHAT NEXT?", q: "Các thành phố ven biển có thể thay đổi ra sao?", status: "SCENARIO_BASED",
+    chain: ["Kết hợp quy hoạch thích ứng khí hậu, bảo vệ vùng đệm tự nhiên, hạ tầng và kịch bản biến động dân số – mực nước biển"] }
+];
+
+const TM_EXPS = {
+  drift: {
+    title: "1. Continental Drift (Hàng triệu – hàng tỷ năm)",
+    meta: "Thang thời gian: Hàng triệu – hàng tỷ năm · Bằng chứng: địa chất, hóa thạch, cổ từ học.",
+    desc: "Quan sát sự dịch chuyển tương đối của các khối lục địa qua các giai đoạn siêu lục địa và đại dương cổ (như Pangaea, Panthalassa, Paleo-Tethys) đến cấu trúc hiện nay."
+  },
+  lakes: {
+    title: "2. Vanishing Lakes (Hàng trăm – hàng nghìn năm)",
+    meta: "Thang thời gian: Hàng trăm – hàng nghìn năm · Cần đối chiếu chuỗi dữ liệu, không dùng 1 ảnh đơn lẻ.",
+    desc: "So sánh diện tích hồ và đường bờ qua các mốc thời gian để phân tích cân bằng thủy văn tự nhiên và tác động khai thác nước của con người."
+  },
+  cities: {
+    title: "3. Growing Cities (Hàng chục – hàng trăm năm)",
+    meta: "Thang thời gian: Hàng trăm – hàng nghìn năm (hoặc chuỗi quan trắc nhiều thập kỷ) · Ghi rõ năm & độ phân giải.",
+    desc: "Theo dõi mở rộng khu dân cư, biến đổi lớp phủ/sử dụng đất và áp lực lên không gian xanh, hạ tầng quanh đô thị."
+  },
+  coast: {
+    title: "4. Changing Coastlines (Hàng năm – thập kỷ)",
+    meta: "Thang thời gian: Hàng năm đến hàng trăm năm · Phân biệt xu hướng dài hạn và biến động ngắn hạn.",
+    desc: "Quan sát xói lở và bồi tụ đường bờ; so sánh dữ liệu quan trắc với mô hình dự báo để tránh nhầm lẫn bão/mùa ngắn hạn với xu hướng dài hạn."
+  }
+};
+
+let state = {
+  view: "explorer",
+  depth: "L2",
+  placeId: "himalaya",
+  layers: new Set(["physical", "living", "human", "changing"]),
+  mapMode: "2d",
+  tmExp: "drift",
+  tmProgress: 50,
+  tmPlaying: false,
+  whyKey: "WHY THIS CLIMATE?",
+  search: "",
+  expandedChapters: new Set(["00", "01", "02", "03", "04", "05"])
+};
+
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${v}`));
+  if (v === "explorer") { renderExplorerPanel(); requestAnimationFrame(drawEarthCanvas); }
+  if (v === "tree") renderTree();
+  if (v === "profile") renderProfile();
+  if (v === "timemachine") { renderTmInfo(); requestAnimationFrame(drawTmCanvas); }
+  if (v === "whyengine") renderWhyEngine();
+}
+
+function setActivePlace(id) {
+  state.placeId = id;
+  const p = PLACES.find(x => x.id === id) || PLACES[0];
+  document.getElementById("activePlaceLabel").textContent = p.name;
+  document.getElementById("explorerPlaceSelect").value = p.id;
+  document.getElementById("profilePlaceSelect").value = p.id;
+  if (state.view === "explorer") { renderExplorerPanel(); drawEarthCanvas(); }
+  if (state.view === "profile") renderProfile();
+}
+
+function renderExplorerPanel() {
+  const p = PLACES.find(x => x.id === state.placeId) || PLACES[0];
+  const activeLayers = [...state.layers];
+  document.getElementById("explorerSidePanel").innerHTML = `
+    <span class="chap-code">${p.type} · ${p.region}</span>
+    <h3 style="font-size:18px;font-weight:800;margin:4px 0 6px;">${p.name}</h3>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Tọa độ tham chiếu: ${p.coords} · Chế độ: <strong>${state.mapMode.toUpperCase()}</strong> · Độ sâu: <strong>${state.depth}</strong></p>
+    <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">Lớp đang bật (${activeLayers.length}/4):</div>
+    <p style="font-size:12.8px;margin-bottom:10px;">${activeLayers.length ? activeLayers.join(" · ") : "Chưa bật lớp nào (hãy bật ít nhất 1 lớp để chồng thông tin)."}</p>
+    <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">Quá trình hình thành &amp; đặc trưng:</div>
+    <p style="font-size:12.8px;margin-bottom:10px;">${p.formation} ${p.features}</p>
+    <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">Câu hỏi khám phá gắn địa điểm:</div>
+    <ul style="padding-left:18px;font-size:12.5px;">${p.questions.map(q => `<li>${q}</li>`).join("")}</ul>
+  `;
+}
+
+function drawEarthCanvas() {
+  const canvas = document.getElementById("earthCanvas");
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = rect.width || 780;
+  const h = rect.height || 420;
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+
+  const sliderVal = Number(document.getElementById("timeSliderInput")?.value || 70);
+  const mode = state.mapMode;
+
+  if (mode === "climate") {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, "#1e3a8a");
+    grad.addColorStop(0.35, "#d97706");
+    grad.addColorStop(0.5, "#dc2626");
+    grad.addColorStop(0.65, "#d97706");
+    grad.addColorStop(1, "#1e3a8a");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  } else {
+    ctx.fillStyle = "#082436";
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  ctx.strokeStyle = "rgba(186, 230, 253, 0.16)";
+  ctx.lineWidth = 1;
+  for (let i = 1; i < 6; i++) {
+    const y = (h / 6) * i;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+  for (let j = 1; j < 8; j++) {
+    const x = (w / 8) * j;
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+  }
+
+  if (mode === "globe") {
+    ctx.strokeStyle = "rgba(125, 211, 252, 0.35)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(w * 0.5, h * 0.5, Math.min(w, h) * 0.44, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  if (state.layers.has("physical") || state.layers.has("living")) {
+    const warp = mode === "globe" ? 0.92 : 1.0;
+    ctx.fillStyle = state.layers.has("living") ? "rgba(34, 197, 94, 0.25)" : "rgba(148, 163, 184, 0.26)";
+    ctx.beginPath();
+    ctx.ellipse(w * 0.24, h * 0.45, w * 0.08 * warp, h * 0.26, 0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(w * 0.56, h * 0.42, w * 0.18 * warp, h * 0.22, -0.05, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  if (mode === "terrain") {
+    ctx.strokeStyle = "#f8fafc";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.62, h * 0.40);
+    ctx.lineTo(w * 0.68, h * 0.27);
+    ctx.lineTo(w * 0.74, h * 0.40);
+    ctx.stroke();
+  }
+
+  if (state.layers.has("human") || mode === "population") {
+    ctx.fillStyle = "rgba(250, 204, 21, 0.35)";
+    [[0.74, 0.47], [0.68, 0.36], [0.55, 0.35]].forEach(([px, py]) => {
+      ctx.beginPath();
+      ctx.arc(w * px, h * py, mode === "population" ? 22 : 12, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  if (mode === "compare") {
+    ctx.strokeStyle = "rgba(255,255,255,0.45)";
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(w * 0.5, 0); ctx.lineTo(w * 0.5, h); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#bae6fd";
+    ctx.font = "700 11.5px sans-serif";
+    ctx.fillText("VÙNG / THỜI KỲ A", 16, h - 16);
+    ctx.fillText("VÙNG / THỜI KỲ B", w * 0.5 + 16, h - 16);
+  }
+
+  if (state.layers.has("changing") || mode === "time") {
+    ctx.fillStyle = "#e0f2fe";
+    ctx.font = "700 12px sans-serif";
+    ctx.fillText(`Chế độ: ${mode.toUpperCase()} · Mốc thời gian: ${sliderVal}%`, 16, 24);
+  }
+
+  PLACES.forEach(p => {
+    const px = w * p.xNorm;
+    const py = h * p.yNorm;
+    const selected = p.id === state.placeId;
+    ctx.beginPath();
+    ctx.arc(px, py, selected ? 10 : 7, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    if (selected) {
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#ffffff";
+    ctx.font = selected ? "700 12.5px sans-serif" : "600 11.5px sans-serif";
+    ctx.fillText(p.name, px + 12, py + 4);
+  });
+
+  ctx.restore();
+}
+
+function renderTree() {
+  const q = state.search.trim().toLowerCase();
+  const jumpBar = document.getElementById("jumpBar");
+  jumpBar.innerHTML = GEOGRAPHY_TREE.map(ch =>
+    `<button class="jump-chip" data-jump="${ch.code}">${ch.code}. ${ch.title.replace(/^\d+\.\s*/, "").split(" ").slice(0, 2).join(" ")}…</button>`
+  ).join("");
+  jumpBar.querySelectorAll(".jump-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.expandedChapters.add(btn.dataset.jump);
+      renderTree();
+      document.getElementById(`gchap-${btn.dataset.jump}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  const grid = document.getElementById("bentoGrid");
+  grid.innerHTML = "";
+  GEOGRAPHY_TREE.forEach(ch => {
+    const matched = ch.topics.map((t, i) => ({ code: `${ch.code}.${String(i + 1).padStart(2, "0")}`, title: t }))
+      .filter(item => !q || ch.title.toLowerCase().includes(q) || item.title.toLowerCase().includes(q) || item.code.includes(q));
+    if (q && matched.length === 0) return;
+    const isOpen = q ? true : state.expandedChapters.has(ch.code);
+
+    const card = document.createElement("div");
+    card.className = "chapter-card";
+    card.id = `gchap-${ch.code}`;
+    card.innerHTML = `
+      <div class="chapter-head">
+        <div>
+          <span class="chap-code">CHƯƠNG ${ch.code}</span>
+          <div class="chap-title">${ch.title.replace(/^\d+\.\s*/, "")}</div>
+          <div class="chap-meta">${ch.topics.length} chủ đề · Độ sâu ${state.depth}</div>
+        </div>
+        <div class="toggle-icon">${isOpen ? "▾" : "▸"}</div>
+      </div>
+      <div class="topic-list ${isOpen ? "" : "collapsed"}">
+        ${matched.map(t => `<div class="topic-item"><div><span class="topic-code">${t.code}</span> &nbsp;${t.title}</div><span>${state.depth}</span></div>`).join("")}
+      </div>
+    `;
+    card.querySelector(".chapter-head").addEventListener("click", () => {
+      if (state.expandedChapters.has(ch.code)) state.expandedChapters.delete(ch.code);
+      else state.expandedChapters.add(ch.code);
+      renderTree();
+    });
+    grid.appendChild(card);
+  });
+}
+
+function renderProfile() {
+  const p = PLACES.find(x => x.id === state.placeId) || PLACES[0];
+  document.getElementById("profileContent").innerHTML = `
+    <div class="grid-2">
+      <div class="block-card">
+        <div class="block-title">Hồ sơ đối tượng: ${p.name}</div>
+        <table class="geo-table">
+          <tbody>
+            <tr><th>Tên</th><td>${p.name}</td></tr>
+            <tr><th>Loại</th><td>${p.type}</td></tr>
+            <tr><th>Vị trí</th><td>${p.region} (${p.coords})</td></tr>
+            <tr><th>Quá trình hình thành</th><td>${p.formation}</td></tr>
+            <tr><th>Đặc trưng</th><td>${p.features}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block-card">
+        <div class="block-title">Các hướng khám phá</div>
+        <ul style="padding-left:18px;font-size:13px;">
+          ${p.questions.map(q => `<li style="margin-bottom:6px;">${q}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function renderTmInfo() {
+  const exp = TM_EXPS[state.tmExp] || TM_EXPS.drift;
+  document.getElementById("tmInfoCard").innerHTML = `
+    <span class="chap-code">GEOGRAPHIC TIME MACHINE</span>
+    <h3 style="font-size:17px;font-weight:800;margin:4px 0 6px;">${exp.title}</h3>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">${exp.meta}</p>
+    <p style="font-size:13px;">${exp.desc}</p>
+  `;
+}
+
+function drawTmCanvas() {
+  const canvas = document.getElementById("tmCanvas");
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = rect.width || 760;
+  const h = rect.height || 360;
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+
+  ctx.fillStyle = "#071b26";
+  ctx.fillRect(0, 0, w, h);
+
+  const prog = state.tmProgress / 100;
+  if (state.tmExp === "drift") {
+    const spread = prog * 110;
+    ctx.fillStyle = "#22c55e";
+    ctx.beginPath(); ctx.ellipse(w * 0.45 - spread * 0.6, h * 0.5, 46, 65, 0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#4ade80";
+    ctx.beginPath(); ctx.ellipse(w * 0.55 + spread * 0.5, h * 0.46, 62, 50, -0.1, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#e0f2fe"; ctx.font = "700 12px sans-serif";
+    ctx.fillText(`Mô phỏng dịch chuyển lục địa — Pha: ${Math.round(prog * 100)}%`, 16, 24);
+  } else if (state.tmExp === "lakes") {
+    const r = Math.max(14, 95 * (1 - prog * 0.78));
+    ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
+    ctx.beginPath(); ctx.ellipse(w * 0.5, h * 0.52, r * 1.4, r * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#f59e0b"; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.ellipse(w * 0.5, h * 0.52, 95 * 1.4, 95 * 0.8, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#e0f2fe"; ctx.font = "700 12px sans-serif";
+    ctx.fillText(`Biến động diện tích hồ theo chuỗi mốc thời gian (${Math.round(prog * 100)}%)`, 16, 24);
+  } else if (state.tmExp === "cities") {
+    const rad = 18 + prog * 95;
+    ctx.fillStyle = "rgba(251, 191, 36, 0.22)";
+    ctx.beginPath(); ctx.arc(w * 0.5, h * 0.52, rad, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath(); ctx.arc(w * 0.5, h * 0.52, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#e0f2fe"; ctx.font = "700 12px sans-serif";
+    ctx.fillText(`Mở rộng không gian đô thị qua các thời kỳ (${Math.round(prog * 100)}%)`, 16, 24);
+  } else {
+    ctx.fillStyle = "rgba(14, 165, 233, 0.35)";
+    ctx.fillRect(0, h * 0.55 - prog * 35, w, h);
+    ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, h * 0.55); ctx.lineTo(w, h * 0.55); ctx.stroke();
+    ctx.fillStyle = "#e0f2fe"; ctx.font = "700 12px sans-serif";
+    ctx.fillText(`Đường bờ & tương tác biển/trầm tích (${Math.round(prog * 100)}%)`, 16, 24);
+  }
+  ctx.restore();
+}
+
+function renderWhyEngine() {
+  const bar = document.getElementById("whyGroupBar");
+  bar.innerHTML = WHY_GROUPS.map(g =>
+    `<button class="q-pill ${state.whyKey === g.key ? "active" : ""}" data-key="${g.key}">${g.key}</button>`
+  ).join("");
+  bar.querySelectorAll(".q-pill").forEach(btn => {
+    btn.addEventListener("click", () => { state.whyKey = btn.dataset.key; renderWhyEngine(); });
+  });
+
+  const item = WHY_GROUPS.find(g => g.key === state.whyKey) || WHY_GROUPS[2];
+  document.getElementById("whyChainCard").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <span class="chap-code">${item.key}</span>
+      <span class="status-tag">${item.status}</span>
+    </div>
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:10px;">${item.q}</h3>
+    <ol style="padding-left:20px;font-size:13px;">
+      ${item.chain.map(step => `<li style="margin-bottom:6px;">${step}</li>`).join("")}
+    </ol>
+  `;
+}
+
+window.onload = function () {
+  const pOpts = PLACES.map(p => `<option value="${p.id}">${p.name} (${p.region})</option>`).join("");
+  document.getElementById("explorerPlaceSelect").innerHTML = pOpts;
+  document.getElementById("profilePlaceSelect").innerHTML = pOpts;
+  document.getElementById("explorerPlaceSelect").addEventListener("change", e => setActivePlace(e.target.value));
+  document.getElementById("profilePlaceSelect").addEventListener("change", e => setActivePlace(e.target.value));
+
+  document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+  document.querySelectorAll("[data-quick-view]").forEach(b => b.addEventListener("click", () => switchView(b.dataset.quickView)));
+  document.querySelectorAll(".depth-btn").forEach(b => b.addEventListener("click", () => {
+    state.depth = b.dataset.depth;
+    document.querySelectorAll(".depth-btn").forEach(x => x.classList.toggle("active", x === b));
+    if (state.view === "explorer") renderExplorerPanel();
+    if (state.view === "tree") renderTree();
+  }));
+  document.querySelectorAll("#layerBar .layer-chip").forEach(ch => {
+    ch.addEventListener("click", () => {
+      const l = ch.dataset.layer;
+      if (state.layers.has(l)) state.layers.delete(l); else state.layers.add(l);
+      ch.classList.toggle("active", state.layers.has(l));
+      renderExplorerPanel(); drawEarthCanvas();
+    });
+  });
+  document.querySelectorAll("#mapModeBar .mode-chip").forEach(mb => {
+    mb.addEventListener("click", () => {
+      state.mapMode = mb.dataset.mode;
+      document.querySelectorAll("#mapModeBar .mode-chip").forEach(x => x.classList.toggle("active", x === mb));
+      document.getElementById("timeSliderWrap").style.display = state.mapMode === "time" ? "block" : "none";
+      renderExplorerPanel(); drawEarthCanvas();
+    });
+  });
+  document.getElementById("timeSliderInput").addEventListener("input", e => {
+    document.getElementById("timeSliderVal").textContent = `${e.target.value}% tiến trình thời gian`;
+    drawEarthCanvas();
+  });
+  document.getElementById("earthCanvas").addEventListener("click", e => {
+    const rect = e.target.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    let best = PLACES[0], bestDist = Infinity;
+    PLACES.forEach(p => {
+      const d = Math.hypot(p.xNorm - nx, p.yNorm - ny);
+      if (d < bestDist) { bestDist = d; best = p; }
+    });
+    setActivePlace(best.id);
+  });
+
+  document.querySelectorAll("#tmExpBar .mode-chip").forEach(b => {
+    b.addEventListener("click", () => {
+      state.tmExp = b.dataset.exp;
+      document.querySelectorAll("#tmExpBar .mode-chip").forEach(x => x.classList.toggle("active", x === b));
+      renderTmInfo(); drawTmCanvas();
+    });
+  });
+  document.getElementById("tmProgressSlider").addEventListener("input", e => {
+    state.tmProgress = Number(e.target.value);
+    document.getElementById("tmProgressLabel").textContent = `${state.tmProgress}%`;
+    drawTmCanvas();
+  });
+  document.getElementById("tmPlayBtn").addEventListener("click", e => {
+    state.tmPlaying = !state.tmPlaying;
+    e.target.textContent = state.tmPlaying ? "⏸ Tạm dừng" : "▶ Chạy hoạt ảnh thời gian";
+  });
+  setInterval(() => {
+    if (state.view === "timemachine" && state.tmPlaying) {
+      state.tmProgress = (state.tmProgress + 1) % 101;
+      document.getElementById("tmProgressSlider").value = state.tmProgress;
+      document.getElementById("tmProgressLabel").textContent = `${state.tmProgress}%`;
+      drawTmCanvas();
+    }
+  }, 60);
+
+  document.getElementById("searchInput").addEventListener("input", e => {
+    state.search = e.target.value;
+    if (state.view !== "tree") switchView("tree");
+    else renderTree();
+  });
+  document.getElementById("expandAllBtn").addEventListener("click", () => {
+    GEOGRAPHY_TREE.forEach(c => state.expandedChapters.add(c.code)); renderTree();
+  });
+  document.getElementById("collapseAllBtn").addEventListener("click", () => {
+    state.expandedChapters.clear(); renderTree();
+  });
+  window.addEventListener("resize", () => {
+    if (state.view === "explorer") drawEarthCanvas();
+    if (state.view === "timemachine") drawTmCanvas();
+  });
+
+  renderExplorerPanel();
+  drawEarthCanvas();
+};
+</script>
+</body>
+</html>
