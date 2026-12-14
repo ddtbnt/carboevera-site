@@ -42,7 +42,7 @@ window.CE_GAME = {
       aimHint: "Drag back from the probe to aim, then release to launch. Or use ↑ ↓ for angle, ← → for power, Space to launch. Let gravity bend your path into the glowing ring!",
       crashed: "💥 Crashed into a planet!", lostSpace: "🌌 Lost in deep space!", drifted: "🌀 Drifted too long!",
       levelClear: "🎯 Ring reached!", levelFailed: "Out of launches — onward!",
-      targetWord: "Target"
+      targetWord: "Target", bhName: "Black hole", bhWeak: "weak pull", bhMed: "medium pull", bhStrong: "STRONG pull", swallowed: "🕳️ Swallowed by the black hole!"
     },
     vi: {
       levelWord: "Màn", launchesLeft: "lần phóng còn lại",
@@ -52,7 +52,7 @@ window.CE_GAME = {
       aimHint: "Kéo ngược từ tàu thăm dò để ngắm, rồi thả ra để phóng. Hoặc dùng ↑ ↓ chỉnh góc, ← → chỉnh lực, Space để phóng. Hãy để trọng lực bẻ cong đường bay vào vòng sáng!",
       crashed: "💥 Va vào hành tinh!", lostSpace: "🌌 Lạc vào không gian sâu!", drifted: "🌀 Trôi quá lâu!",
       levelClear: "🎯 Đã vào vòng đích!", levelFailed: "Hết lần phóng — đi tiếp nào!",
-      targetWord: "Đích"
+      targetWord: "Đích", bhName: "Hố đen", bhWeak: "hút yếu", bhMed: "hút vừa", bhStrong: "hút MẠNH", swallowed: "🕳️ Bị hố đen nuốt chửng!"
     },
     fr: {
       levelWord: "Niveau", launchesLeft: "lancements restants",
@@ -62,13 +62,13 @@ window.CE_GAME = {
       aimHint: "Tire la sonde en arrière pour viser, puis relâche pour la lancer. Ou utilise ↑ ↓ pour l’angle, ← → pour la puissance, Espace pour lancer. Laisse la gravité courber ta trajectoire jusqu’à l’anneau lumineux !",
       crashed: "💥 Collision avec une planète !", lostSpace: "🌌 Perdu dans l’espace profond !", drifted: "🌀 Dérive trop longue !",
       levelClear: "🎯 Anneau atteint !", levelFailed: "Plus de lancements — on continue !",
-      targetWord: "Cible"
+      targetWord: "Cible", bhName: "Trou noir", bhWeak: "attraction faible", bhMed: "attraction moyenne", bhStrong: "attraction FORTE", swallowed: "🕳️ Avalé par le trou noir !"
     }
   },
   rules: {
-    en: "<p>Launch the probe from the pad on the left and guide it into the <b>glowing target ring</b> on the right. Planets pull the probe with gravity — fly close to bend your path, but don't crash!</p><p><b>Aim:</b> drag back from the probe and release, or set angle with ↑ ↓ and power with ← →, then press <b>Space</b> to launch. The dotted line previews your flight.</p><p>You have <b>5 launches</b> per level and 3 levels. Fewer launches = more points. Real spacecraft use exactly this gravity slingshot to save fuel!</p>",
-    vi: "<p>Phóng tàu thăm dò từ bệ bên trái và dẫn nó vào <b>vòng đích phát sáng</b> bên phải. Các hành tinh hút tàu bằng trọng lực — bay sát để bẻ cong đường bay, nhưng đừng va chạm!</p><p><b>Ngắm:</b> kéo ngược từ tàu rồi thả ra, hoặc chỉnh góc bằng ↑ ↓ và lực bằng ← →, rồi nhấn <b>Space</b> để phóng. Đường chấm cho xem trước đường bay.</p><p>Bạn có <b>5 lần phóng</b> cho mỗi màn và 3 màn. Càng ít lần phóng càng nhiều điểm. Tàu vũ trụ thật cũng dùng cú quăng trọng lực này để tiết kiệm nhiên liệu!</p>",
-    fr: "<p>Lance la sonde depuis la rampe de lancement, à gauche, et guide-la jusqu’à l’<b>anneau cible lumineux</b>, à droite. Les planètes attirent la sonde par leur gravité : frôle-les pour courber ta trajectoire, mais attention à ne pas t’écraser !</p><p><b>Visée :</b> tire la sonde en arrière puis relâche, ou règle l’angle avec ↑ ↓ et la puissance avec ← →, puis appuie sur <b>Espace</b> pour lancer. La ligne en pointillés te montre ta trajectoire à l’avance.</p><p>Tu as <b>5 lancements</b> par niveau et 3 niveaux. Moins de lancements = plus de points. Les vrais vaisseaux spatiaux utilisent exactement cette fronde gravitationnelle pour économiser du carburant !</p>"
+    en: "<p>Launch the probe from the pad on the left and guide it into the <b>glowing target ring</b> on the right. Planets pull the probe with gravity — fly close to bend your path, but don't crash!</p><p><b>Aim:</b> drag back from the probe and release, or set angle with ↑ ↓ and power with ← →, then press <b>Space</b> to launch. The dotted line previews your flight.</p><p>You have <b>5 launches</b> per level and 3 levels. Fewer launches = more points. Watch out: a <b>black hole</b> appears at a random spot with random strength on every launch — it can bend your path helpfully or swallow the probe! Real spacecraft use exactly this gravity slingshot to save fuel!</p>",
+    vi: "<p>Phóng tàu thăm dò từ bệ bên trái và dẫn nó vào <b>vòng đích phát sáng</b> bên phải. Các hành tinh hút tàu bằng trọng lực — bay sát để bẻ cong đường bay, nhưng đừng va chạm!</p><p><b>Ngắm:</b> kéo ngược từ tàu rồi thả ra, hoặc chỉnh góc bằng ↑ ↓ và lực bằng ← →, rồi nhấn <b>Space</b> để phóng. Đường chấm cho xem trước đường bay.</p><p>Bạn có <b>5 lần phóng</b> cho mỗi màn và 3 màn. Càng ít lần phóng càng nhiều điểm. Cẩn thận: một <b>hố đen</b> xuất hiện ở vị trí ngẫu nhiên với cường độ ngẫu nhiên trong mỗi lượt phóng — nó có thể bẻ đường bay giúp bạn hoặc nuốt chửng tàu! Tàu vũ trụ thật cũng dùng cú quăng trọng lực này để tiết kiệm nhiên liệu!</p>",
+    fr: "<p>Lance la sonde depuis la rampe de lancement, à gauche, et guide-la jusqu’à l’<b>anneau cible lumineux</b>, à droite. Les planètes attirent la sonde par leur gravité : frôle-les pour courber ta trajectoire, mais attention à ne pas t’écraser !</p><p><b>Visée :</b> tire la sonde en arrière puis relâche, ou règle l’angle avec ↑ ↓ et la puissance avec ← →, puis appuie sur <b>Espace</b> pour lancer. La ligne en pointillés te montre ta trajectoire à l’avance.</p><p>Tu as <b>5 lancements</b> par niveau et 3 niveaux. Moins de lancements = plus de points. Attention : un <b>trou noir</b> apparaît à un endroit aléatoire avec une force aléatoire à chaque lancement — il peut courber ta trajectoire ou avaler la sonde ! Les vrais vaisseaux spatiaux utilisent exactement cette fronde gravitationnelle pour économiser du carburant !</p>"
   },
   create: function (ctx) {
     var g = ctx.g, W = ctx.W, H = ctx.H;
@@ -81,10 +81,29 @@ window.CE_GAME = {
     var dragging = false, drag = { x: 0, y: 0 }, dragLen = 0;
     var bannerText = "", bannerTimer = 0, afterBanner = null;
     var time = 0;
+    var bh = null; /* random black hole, re-rolled every launch attempt */
     var readoutEl = null, lastReadout = "";
 
     function t(k) { return ctx.t(k); }
     function lvl() { return LEVELS[levelIdx]; }
+
+    function spawnBlackHole() {
+      for (var tries = 0; tries < 80; tries++) {
+        var x = 210 + Math.random() * 440, y = 85 + Math.random() * 330;
+        var ok = true;
+        lvl().planets.forEach(function (p) { var dx=x-p.x, dy=y-p.y; if (dx*dx+dy*dy < (p.r+95)*(p.r+95)) ok=false; });
+        var tg = lvl().target, dtx=x-tg.x, dty=y-tg.y;
+        if (dtx*dtx+dty*dty < 115*115) ok = false;
+        var dpx=x-PAD.x, dpy=y-PAD.y;
+        if (dpx*dpx+dpy*dpy < 150*150) ok = false;
+        if (!ok) continue;
+        var strength = Math.random(); /* 0 weak .. 1 strong */
+        bh = { x: x, y: y, r: 15 + strength * 10, mu: 1.1e6 + strength * 3.6e6, strength: strength };
+        return;
+      }
+      bh = { x: 480, y: 110, r: 18, mu: 2.2e6, strength: 0.35 };
+    }
+    function bhLabel() { return t("bhName") + " · " + t(bh.strength < 0.34 ? "bhWeak" : bh.strength < 0.7 ? "bhMed" : "bhStrong"); }
 
     function accel(x, y) {
       var ax = 0, ay = 0;
@@ -95,6 +114,13 @@ window.CE_GAME = {
         ax += dx * inv;
         ay += dy * inv;
       });
+      if (bh) {
+        var bdx = bh.x - x, bdy = bh.y - y;
+        var bd2 = bdx * bdx + bdy * bdy + 260;
+        var binv = bh.mu / (bd2 * Math.sqrt(bd2));
+        ax += bdx * binv;
+        ay += bdy * binv;
+      }
       return [ax, ay];
     }
 
@@ -110,6 +136,7 @@ window.CE_GAME = {
       probe = { x: PAD.x, y: PAD.y, vx: 0, vy: 0 };
       trail = [];
       dragging = false;
+      spawnBlackHole();
       phase = "aim";
       updateLevel();
       updateReadout(true);
@@ -118,6 +145,7 @@ window.CE_GAME = {
     function resetProbe() {
       probe = { x: PAD.x, y: PAD.y, vx: 0, vy: 0 };
       trail = [];
+      spawnBlackHole();
       phase = "aim";
       updateLevel();
     }
@@ -192,6 +220,7 @@ window.CE_GAME = {
           var dx = probe.x - p.x, dy = probe.y - p.y;
           if (dx * dx + dy * dy < (p.r + 5) * (p.r + 5)) crashed = true;
         });
+        if (bh) { var bhx=probe.x-bh.x, bhy=probe.y-bh.y; if (bhx*bhx+bhy*bhy < (bh.r+4)*(bh.r+4)) { onFail("swallowed"); return; } }
         if (crashed) { onFail("crashed"); return; }
         if (probe.x < -40 || probe.x > W + 40 || probe.y < -40 || probe.y > H + 40) { onFail("lostSpace"); return; }
       }
@@ -217,6 +246,7 @@ window.CE_GAME = {
         var tg = lvl().target;
         var dtx = px - tg.x, dty = py - tg.y;
         if (dtx * dtx + dty * dty < tg.r * tg.r) stop = true;
+        if (bh) { var pbx=px-bh.x, pby=py-bh.y; if (pbx*pbx+pby*pby < (bh.r+4)*(bh.r+4)) stop = true; }
         if (stop) break;
       }
       return dots;
@@ -375,6 +405,26 @@ window.CE_GAME = {
         g.textAlign = "center";
         g.fillText(t(p.nameKey), p.x, p.y + p.r + 18);
       });
+
+      /* black hole: random spot + random strength each launch */
+      if (bh) {
+        var infl = 55 + bh.strength * 85;
+        g.beginPath(); g.arc(bh.x, bh.y, infl, 0, 6.29);
+        g.strokeStyle = bh.strength > 0.7 ? "rgba(255,90,90,.35)" : bh.strength > 0.34 ? "rgba(255,170,80,.3)" : "rgba(150,180,255,.28)";
+        g.lineWidth = 1.5; g.setLineDash([4,7]); g.stroke(); g.setLineDash([]);
+        for (var ai = 0; ai < 3; ai++) {
+          g.beginPath();
+          g.arc(bh.x, bh.y, bh.r + 7 + ai * 6, time * (1.6 - ai * 0.35) + ai * 2.1, time * (1.6 - ai * 0.35) + ai * 2.1 + 3.6);
+          g.strokeStyle = ["rgba(255,190,90,.95)","rgba(255,120,80,.75)","rgba(190,120,255,.6)"][ai];
+          g.lineWidth = 3.5 - ai * 0.8; g.stroke();
+        }
+        g.beginPath(); g.arc(bh.x, bh.y, bh.r, 0, 6.29);
+        g.fillStyle = "#000000"; g.fill();
+        g.strokeStyle = "#ffe9b0"; g.lineWidth = 1.6; g.stroke();
+        g.fillStyle = bh.strength > 0.7 ? "#ff9a9a" : "#ffd98a";
+        g.font = "700 12.5px system-ui, sans-serif"; g.textAlign = "center";
+        g.fillText("🕳️ " + bhLabel(), bh.x, bh.y - bh.r - 16);
+      }
 
       /* target ring */
       var tg = lvl().target;
