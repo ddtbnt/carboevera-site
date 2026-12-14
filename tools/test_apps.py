@@ -5,9 +5,9 @@ import unittest
 from pathlib import Path
 from html.parser import HTMLParser
 try:
-    from apply_apps import load_catalog, validate_release, add_navigation
+    from apply_apps import load_catalog, validate_release, validate_carbo_release, add_navigation
 except ImportError:
-    from integrate_apps import load_catalog, validate_release, add_navigation
+    from integrate_apps import load_catalog, validate_release, validate_carbo_release, add_navigation
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -24,13 +24,15 @@ class Apps(unittest.TestCase):
         catalog=load_catalog(ROOT/'publishing/app-catalog.json')
         for app in catalog['apps']:
             if not app.get('release'):continue
-            r=app['release'];validate_release(r,ROOT/'publishing/apps'/app['id']/r['version'])
-            validate_release(r,ROOT/'site'/r['download_prefix'].lstrip('/'))
+            r=app['release'];validate=(validate_release if app['id']=='everaoffice' else validate_carbo_release)
+            validate(r,ROOT/'publishing/apps'/app['id']/r['version'])
+            validate(r,ROOT/'site'/r['download_prefix'].lstrip('/'))
             for lang in ('en','vi','fr'):
                 text=(ROOT/'site'/lang/'apps'/app['id']/'index.html').read_text(encoding='utf-8')
                 p=Links();p.feed(text)
-                self.assertEqual(len(p.downloads),2)
-                self.assertIn('DOCX',text);self.assertIn('SHA-256',text)
+                self.assertEqual(len(p.downloads),2 if app['id']=='everaoffice' else 1)
+                self.assertIn('SHA-256',text)
+                if app['id']=='everaoffice':self.assertIn('DOCX',text)
                 self.assertIn('application/ld+json',text)
                 for link in p.links:
                     if link.startswith('/downloads/'):
@@ -39,10 +41,11 @@ class Apps(unittest.TestCase):
     def test_reject_false_status_and_unsafe_paths(self):
         for app in load_catalog(ROOT/'publishing/app-catalog.json')['apps']:
             if not app.get('release'):continue
+            validate=(validate_release if app['id']=='everaoffice' else validate_carbo_release)
             r=copy.deepcopy(app['release']);r['android']['physical_device_tested']=True
-            with self.assertRaises(AssertionError):validate_release(r)
+            with self.assertRaises(AssertionError):validate(r)
             r=copy.deepcopy(app['release']);r['files'][0]['name']='../../private.txt'
-            with self.assertRaises(AssertionError):validate_release(r)
+            with self.assertRaises(AssertionError):validate(r)
     def test_navigation_preserves_body_and_is_idempotent(self):
         text='<header><nav></nav></header><main>Approved content</main>'
         result=add_navigation(text,'vi')
@@ -82,3 +85,4 @@ class Apps(unittest.TestCase):
                 self.assertIn('<footer class="site">',footer)
 
 if __name__=='__main__':unittest.main()
+

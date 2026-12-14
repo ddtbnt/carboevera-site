@@ -72,8 +72,8 @@ def load_catalog(path):
         seen.add(app['id'])
         assert app['status'] in ('development', 'public-alpha'), 'Unverified release status'
         if app['status']=='public-alpha':
-            assert app['id']=='everaoffice'
-            validate_release(app['release'])
+            assert app['id'] in ('everaoffice','carboevera')
+            (validate_release if app['id']=='everaoffice' else validate_carbo_release)(app['release'])
         else:assert not app.get('release'), 'Development app cannot offer a release'
         assert not app.get('downloads') and not app.get('releases'), 'Unverified release links'
         assert app['name'] and all(app.get('summary_'+lang) for lang in COPY)
@@ -97,6 +97,53 @@ def validate_release(release, folder=None):
             assert path.is_file() and not path.is_symlink(), 'Missing or unsafe release file: '+item['name']
             data=path.read_bytes()
             assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256'], 'Release integrity failure: '+item['name']
+
+
+def validate_carbo_release(release, folder=None):
+    assert release['version']=='0.1.0' and release['channel']=='public-alpha'
+    assert release['owner_authorized'] is True
+    assert release['download_prefix']=='/downloads/apps/carboevera/0.1.0/'
+    assert release['android']=={'file':'carboevera-android.apk','arch':'universal','physical_device_tested':False}
+    assert len(release['files'])==1 and release['files'][0]['name']=='carboevera-android.apk'
+    item=release['files'][0]
+    assert re.fullmatch('[0-9a-f]{64}',item['sha256']) and 0 < item['bytes'] < 100_000_000
+    assert release.get('parts')==[f'carboevera-android.apk.part{i:02d}' for i in range(4)]
+    if folder is not None:
+        path=Path(folder)/item['name']
+        if path.is_file() and not path.is_symlink():
+            data=path.read_bytes()
+        else:  # source tree stores 4 parts (GitHub API blob size limit); join in memory
+            data=b''.join((Path(folder)/part).read_bytes() for part in release['parts'])
+        assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256'], 'Release integrity failure: '+item['name']
+
+def carbo_copy(lang):
+    return {
+      'vi':('Alpha · Android','Tải APK Android miễn phí','Android · APK','Nền tảng','Bản Android đầu tiên 0.1.0 (14/12/2026): đọc và nghe truyện Carbo, chơi Stardust Flap và Primeval Drop. Chương mới tự cập nhật, không cần cập nhật app.','Tải APK cho Android','Android có thể hỏi cho phép cài đặt từ trình duyệt — đây là bản cài trực tiếp từ CarboEvera, chưa có trên Google Play.','Cam kết của CarboEvera',['Đọc và nghe miễn phí','Không quảng cáo, không bắt buộc tài khoản','Chương mới tự cập nhật qua mạng'],'Cài đặt và kiểm chứng'),
+      'en':('Alpha · Android','Free Android APK download','Android · APK','Platform','First Android release 0.1.0 (2026-12-14): read and listen to Carbo\'s story, play Stardust Flap and Primeval Drop. New chapters arrive automatically, no app update needed.','Download the Android APK','Android may ask you to allow installs from your browser — this is a direct install from CarboEvera, not yet on Google Play.','The CarboEvera commitment',['Free reading and listening','No advertisements or mandatory account','New chapters update automatically online'],'Installation and verification'),
+      'fr':('Alpha · Android','Téléchargement APK Android gratuit','Android · APK','Plateforme','Première version Android 0.1.0 (14/12/2026) : lisez et écoutez l\'histoire de Carbo, jouez à Stardust Flap et Primeval Drop. Nouveaux chapitres automatiques, sans mise à jour de l\'application.','Télécharger l\'APK Android','Android peut demander d\'autoriser l\'installation depuis le navigateur — installation directe depuis CarboEvera, pas encore sur Google Play.','Les engagements de CarboEvera',['Lecture et écoute gratuites','Sans publicité ni compte obligatoire','Nouveaux chapitres mis à jour automatiquement en ligne'],'Installation et vérification'),
+    }[lang]
+
+def carbo_page(lang, app, base, preview):
+    r=app['release']; c=carbo_copy(lang); prefix=r['download_prefix']; f=r['files'][0]
+    baseline=dict(app,status='development');baseline.pop('release')
+    page=catalog_page(lang,{'apps':[baseline]},base,preview)
+    content=f'''<main id="main" class="apps-main"><p class="apps-breadcrumb"><a href="/{lang}/apps/">{COPY[lang]['title']}</a> / CarboEvera</p>
+<section class="apps-hero app-product-hero"><img src="/icon-512.png" alt="Carbo" style="width:160px;border-radius:36px"><div><p class="apps-eyebrow">{c[0]}</p><h1>CarboEvera</h1><p>{r['version']} · 2026-12-14 · Android</p><p>{E(c[4])}</p></div></section>
+<section aria-labelledby="download-heading"><h2 id="download-heading">{c[9]}</h2><div class="platform-grid"><article class="platform-card" id="android"><span class="app-status">Alpha · {E(r['version'])}</span><h3>Android</h3><p>{E(c[6])}</p><a class="app-project-link" download href="{prefix}{f['name']}">{c[5]} ↓</a><p>{(f"{f['bytes']/1048576:.1f} MiB").replace('.',',') if lang in ('vi','fr') else f"{f['bytes']/1048576:.1f} MiB"} · {f['bytes']:,} bytes</p><details><summary>SHA-256</summary><code class="release-hash">{f['sha256']}</code></details></article></div></section>
+<section class="apps-guide"><h2>{c[7]}</h2><ul>{''.join('<li>'+E(v)+'</li>' for v in c[8])}</ul><p><a class="app-project-link" href="/{lang}/adventure/games/stardust-flap/">Stardust Flap</a> · <a class="app-project-link" href="/{lang}/adventure/games/primeval-drop/">Primeval Drop</a></p></section></main>'''
+    page=re.sub(r'<main\b.*?</main>',lambda _:content,page,count=1,flags=re.S)
+    page=page.replace(f'<title>{COPY[lang]["title"]} |',f'<title>CarboEvera · {COPY[lang]["title"]} |')
+    def schema(match):
+        data=json.loads(match[1])
+        data['about']={'@type':'SoftwareApplication','name':'CarboEvera','description':app['summary_'+lang],'applicationCategory':'EntertainmentApplication','operatingSystem':'Android','softwareVersion':r['version'],'downloadUrl':base+prefix+f['name']}
+        return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+    page=re.sub(r'<script type="application/ld\+json">(.*?)</script>',schema,page,flags=re.S)
+    for locale in COPY:
+        page=page.replace(f'href="{base}/{locale}/apps/"',f'href="{base}/{locale}/apps/carboevera/"')
+    for other in COPY:
+        if other!=lang:
+            page=page.replace(f'href="/{other}/apps/" lang=',f'href="/{other}/apps/carboevera/" lang=')
+    return page.replace('aria-current="page"','aria-current="true"')
 
 def release_copy(lang):
     return {
@@ -136,7 +183,13 @@ def catalog_page(lang, catalog, base, preview):
     for idx,app in enumerate(catalog['apps']):
         d = dict(COPY[lang])
         featured = idx==0
-        if app.get('release'):
+        download_link=''
+        if app.get('release') and app['id']=='carboevera':
+            c=carbo_copy(lang); f=app['release']['files'][0]
+            d.update(status=c[0],availability=c[1],priority=c[2],platforms=c[3],gate=c[4],principles=c[7],values=c[8])
+            size=f"{f['bytes']/1048576:.1f} MiB"; size=size.replace('.',',') if lang in ('vi','fr') else size
+            download_link=f'<p><a class="app-project-link" download href="{app["release"]["download_prefix"]}{f["name"]}">{c[5]} ↓</a> · {size}</p>'
+        elif app.get('release'):
             c=release_copy(lang)
             d.update(status='Alpha',availability=c[0],gate=c[1],guide_note=c[8])
         cards.append(f'''<article class="app-card{' app-featured' if featured else ''}" id="{E(app['id'])}">
@@ -144,7 +197,7 @@ def catalog_page(lang, catalog, base, preview):
 <h2>{E(app['name'])}</h2><p>{E(app['summary_'+lang])}</p>{('<p><a class="app-project-link" href="/'+lang+'/adventure/games/stardust-flap/">Stardust Flap</a> · <a class="app-project-link" href="/'+lang+'/adventure/games/primeval-drop/">Primeval Drop</a></p>') if featured else ''}
 <p class="app-priority">{d['priority']}</p><h3>{d['platforms']}</h3>
 <ul class="app-platforms">{''.join('<li>'+E(p)+'</li>' for p in app['platforms'])}</ul>
-<p class="app-unavailable">{d['availability']}</p><a class="app-project-link" href="/{lang}/apps/{E(app['id'])}/">{d['details']} →</a>
+<p class="app-unavailable">{d['availability']}</p>{download_link}<a class="app-project-link" href="/{lang}/apps/{E(app['id'])}/">{d['details']} →</a>
 <details><summary>{d['details']}</summary><p>{d['gate']}</p><h3>{d['principles']}</h3><ul>{''.join('<li>'+v+'</li>' for v in d['values'])}</ul></details></article>''')
     canonical = base + '/' + lang + '/apps/'
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{E(base)}/{l}/apps/">' for l in COPY)
@@ -163,6 +216,7 @@ def catalog_page(lang, catalog, base, preview):
 <footer class="apps-footer">CarboEvera · {d['footer']}</footer></body></html>'''
 
 def app_page(lang, app, base, preview):
+    if app.get('release') and app['id']=='carboevera':return carbo_page(lang,app,base,preview)
     if app.get('release'):return alpha_page(lang,app,base,preview)
     d = COPY[lang]
     vi = lang == 'vi'
@@ -287,12 +341,16 @@ def integrate(root, out, base='https://carboevera.com', preview=False, catalog_p
         if not app.get('release'):continue
         release=app['release']
         source=root/'publishing/apps'/app['id']/release['version']
-        validate_release(release,source)
+        (validate_release if app['id']=='everaoffice' else validate_carbo_release)(release,source)
         target=out/release['download_prefix'].lstrip('/')
         target.mkdir(parents=True,exist_ok=True)
         assert not any(p.is_symlink() for p in [source,target,*target.parents])
-        for item in release['files']:shutil.copyfile(source/item['name'],target/item['name'])
-        validate_release(release,target)
+        if app['id']=='carboevera':
+            with open(target/release['files'][0]['name'],'wb') as fh:
+                for part in release['parts']:fh.write((source/part).read_bytes())
+        else:
+            for item in release['files']:shutil.copyfile(source/item['name'],target/item['name'])
+        (validate_release if app['id']=='everaoffice' else validate_carbo_release)(release,target)
     for lang in COPY:
         shell = (out/lang/'about/index.html').read_text(encoding='utf-8')
         page = out/lang/'apps/index.html'
@@ -334,3 +392,4 @@ if __name__ == '__main__':
     args = parser.parse_args()
     integrate(root, args.site, catalog_path=root/'publishing/app-catalog.json', css_path=root/'publishing/app-directory.css')
     print('Generated app directory/navigation and verified configured release artifacts')
+
