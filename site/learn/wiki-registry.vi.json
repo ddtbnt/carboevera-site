@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "vi",
- "count": 20,
+ "count": 21,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -227,6 +227,11 @@
      "type": "depends_on",
      "target": "good",
      "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "related_to",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
     }
    ],
    "backlinks": [
@@ -291,6 +296,11 @@
      "type": "contrasts_with",
      "target": "bad",
      "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
     }
    ],
    "backlinks": [
@@ -368,6 +378,11 @@
      "type": "broader_than",
      "target": "bad-luck",
      "target_id": "CE-CON-000002"
+    },
+    {
+     "type": "related_to",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
     }
    ],
    "resource_links": [
@@ -382,6 +397,73 @@
     }
    ],
    "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed)."
+  },
+  {
+   "id": "CE-CON-000005",
+   "slug": "relative",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "physics",
+    "mathematics",
+    "psychology",
+    "sociology",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Tương đối",
+   "short_definition": "Tương đối mô tả tính chất của một sự vật mà độ lớn, giá trị, ý nghĩa hay tầm quan trọng của nó chỉ có thể hiểu đúng trong quan hệ với một chủ thể, một đối tượng khác, một điểm tham chiếu hoặc một tập điều kiện xác định.",
+   "synonyms": [
+    "tương đối",
+    "tính tương đối",
+    "quan hệ"
+   ],
+   "article_url": "/vi/wiki/relative/",
+   "relations": [
+    {
+     "type": "foundation_for",
+     "target": "good",
+     "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": "/vi/wiki/"
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": "/vi/learn/physics/"
+    }
+   ]
   },
   {
    "id": "CE-MAT-000001",
@@ -1274,6 +1356,11 @@
      "type": "depends_on",
      "target": "bad",
      "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
     }
    ],
    "backlinks": [

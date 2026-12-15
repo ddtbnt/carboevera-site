@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "count": 20,
+ "count": 21,
  "disciplines": [
   "mathematics",
   "physics",
@@ -33,7 +33,8 @@
   "depends_on",
   "contrasts_with",
   "derived_from",
-  "applied_in"
+  "applied_in",
+  "foundation_for"
  ],
  "concepts": [
   {
@@ -354,6 +355,11 @@
      "type": "depends_on",
      "target": "good",
      "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "related_to",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
     }
    ],
    "resource_links": [
@@ -449,6 +455,11 @@
      "type": "contrasts_with",
      "target": "bad",
      "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
     }
    ],
    "resource_links": [
@@ -531,6 +542,11 @@
      "type": "broader_than",
      "target": "bad-luck",
      "target_id": "CE-CON-000002"
+    },
+    {
+     "type": "related_to",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
     }
    ],
    "resource_links": [
@@ -541,6 +557,106 @@
       "en": "/en/wiki/",
       "vi": "/vi/wiki/",
       "fr": "/fr/wiki/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed)."
+  },
+  {
+   "id": "CE-CON-000005",
+   "slug": "relative",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "physics",
+    "mathematics",
+    "psychology",
+    "sociology",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Relative",
+    "vi": "Tương đối",
+    "fr": "Relatif"
+   },
+   "short_definition": {
+    "en": "Relative describes a property of something whose magnitude, value, meaning, or significance can only be properly understood in relation to a subject, another object, a reference point, or a defined set of conditions.",
+    "vi": "Tương đối mô tả tính chất của một sự vật mà độ lớn, giá trị, ý nghĩa hay tầm quan trọng của nó chỉ có thể hiểu đúng trong quan hệ với một chủ thể, một đối tượng khác, một điểm tham chiếu hoặc một tập điều kiện xác định.",
+    "fr": "Relatif décrit une propriété d'une chose dont la grandeur, la valeur, le sens ou l'importance ne peuvent être correctement compris qu'en relation avec un sujet, un autre objet, un point de référence ou un ensemble défini de conditions."
+   },
+   "synonyms": {
+    "en": [
+     "relative",
+     "relativity",
+     "relational"
+    ],
+    "vi": [
+     "tương đối",
+     "tính tương đối",
+     "quan hệ"
+    ],
+    "fr": [
+     "relatif",
+     "relativité",
+     "relationnel"
+    ]
+   },
+   "article_url": {
+    "en": "/en/wiki/relative/",
+    "vi": "/vi/wiki/relative/",
+    "fr": "/fr/wiki/relative/"
+   },
+   "relations": [
+    {
+     "type": "foundation_for",
+     "target": "good",
+     "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": {
+      "en": "/en/wiki/",
+      "vi": "/vi/wiki/",
+      "fr": "/fr/wiki/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": {
+      "en": "/en/learn/physics/",
+      "vi": "/vi/learn/physics/",
+      "fr": "/fr/learn/physics/"
      }
     }
    ],
@@ -1878,6 +1994,11 @@
      "type": "depends_on",
      "target": "bad",
      "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
     }
    ],
    "resource_links": [
