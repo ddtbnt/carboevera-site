@@ -18,7 +18,7 @@ L = {
      "Giải thích — khái niệm, cơ chế, điều kiện nào giúp lý giải?","Giới hạn — điều gì chưa được chứng minh?"),
    boundary_text="Câu chuyện này mở ra một câu hỏi; nó không tự chứng minh một quy luật phổ quát. Kết luận cần bằng chứng và bối cảnh rộng hơn một tình huống.",
    planned="khái niệm dự kiến, chưa có bài Wiki", minutes="phút đọc", review="bản ngắn đang phản biện",
-   fr_note="", domains="Sáu cửa sổ khám phá đời sống", eyebrow="Tản mạn CarboEvera", popular="Phổ biến:", search_h="Tìm kiếm & bộ lọc", f_domain="Lĩnh vực", f_theme="Chủ đề", f_concept="Khái niệm Wiki", f_type="Loại", f_status="Trạng thái", f_sort="Sắp xếp", reset="Xóa bộ lọc", sort_featured="Nổi bật trước", sort_recent="Mới cập nhật trước", sort_title="Tiêu đề A–Z", explore_lead="Duyệt theo lĩnh vực. Một truyện thuộc mọi lĩnh vực nó chạm tới, với một bản ghi chuẩn duy nhất.", discovery="Lộ trình khám phá", discovery_lead="Từ câu chuyện tới khái niệm Wiki rồi tới Learn — đi theo một chuỗi kết nối.", recent="Mới cập nhật", open="Đọc truyện", updated="Cập nhật", type_story="Truyện", status_published="Đã xuất bản", status_review="Bản ngắn đang phản biện", note="Câu chuyện mở ra câu hỏi, không chứng minh sẵn kết luận: Wiki định nghĩa khái niệm, Learn và phòng thí nghiệm kiểm chứng."),
+   fr_note="", domains="Sáu cửa sổ khám phá đời sống", eyebrow="Tản mạn CarboEvera", popular="Phổ biến:", search_h="Tìm kiếm & bộ lọc", f_domain="Lĩnh vực", f_theme="Chủ đề", f_concept="Khái niệm Wiki", f_type="Loại", f_status="Trạng thái", f_sort="Sắp xếp", reset="Xóa bộ lọc", sort_featured="Nổi bật trước", sort_recent="Mới cập nhật trước", sort_title="Tiêu đề A–Z", explore_lead="Duyệt theo lĩnh vực. Một truyện thuộc mọi lĩnh vực nó chạm tới, với một bản ghi chuẩn duy nhất.", discovery="Lộ trình khám phá", discovery_lead="Từ câu chuyện tới khái niệm Wiki rồi tới Learn — đi theo một chuỗi kết nối.", recent="Mới cập nhật", open="Đọc truyện", updated="Cập nhật", type_story="Truyện", status_published="Đã xuất bản", status_review="Bản ngắn đang phản biện", part1="Phần I · Câu chuyện", part2="Phần II · Giải thích & khám phá", end_story="— Hết truyện —", print_story="In / Tải PDF câu chuyện", print_note="Tản mạn CarboEvera", note="Câu chuyện mở ra câu hỏi, không chứng minh sẵn kết luận: Wiki định nghĩa khái niệm, Learn và phòng thí nghiệm kiểm chứng."),
  "en": dict(name="Observatory", hero="Everyday stories that open scientific & dialectical questions",
    lead="The Observatory connects everyday stories with scientific thinking — stories open questions; they do not prove conclusions in advance.",
    search="Search stories, questions, themes…", all="All", featured="Featured", newest="Newest", title="Title",
@@ -29,7 +29,7 @@ L = {
      "Explanation — which concepts, mechanisms and conditions help?","Boundary — what remains unproven?"),
    boundary_text="This story opens a question; it does not by itself prove a universal rule. Conclusions need evidence and a wider context than one situation.",
    planned="planned concept, no Wiki article yet", minutes="min read", review="short review edition",
-   fr_note="", domains="Six windows onto everyday life", eyebrow="CarboEvera Observatory", popular="Popular:", search_h="Search & filters", f_domain="Domain", f_theme="Theme", f_concept="Wiki concept", f_type="Type", f_status="Status", f_sort="Sort", reset="Reset filters", sort_featured="Featured first", sort_recent="Recently updated", sort_title="Title A–Z", explore_lead="Browse by domain. A story belongs to every domain it touches, with one canonical record.", discovery="Discovery pathways", discovery_lead="From a story to a Wiki concept to Learn — follow a chain of connections.", recent="Recently updated", open="Read story", updated="Updated", type_story="Story", status_published="Published", status_review="Short review edition", note="Stories open questions; they do not prove conclusions in advance: Wiki defines concepts, Learn and laboratories test them."),
+   fr_note="", domains="Six windows onto everyday life", eyebrow="CarboEvera Observatory", popular="Popular:", search_h="Search & filters", f_domain="Domain", f_theme="Theme", f_concept="Wiki concept", f_type="Type", f_status="Status", f_sort="Sort", reset="Reset filters", sort_featured="Featured first", sort_recent="Recently updated", sort_title="Title A–Z", explore_lead="Browse by domain. A story belongs to every domain it touches, with one canonical record.", discovery="Discovery pathways", discovery_lead="From a story to a Wiki concept to Learn — follow a chain of connections.", recent="Recently updated", open="Read story", updated="Updated", type_story="Story", status_published="Published", status_review="Short review edition", part1="Part I · The Story", part2="Part II · Explanation & Exploration", end_story="— End of story —", print_story="Print / Download story PDF", print_note="CarboEvera Observatory", note="Stories open questions; they do not prove conclusions in advance: Wiki defines concepts, Learn and laboratories test them."),
  "fr": dict(name="Observatoire", hero="Des histoires du quotidien qui ouvrent des questions scientifiques",
    lead="L'Observatoire relie les histoires du quotidien à la pensée scientifique — raconter pour ouvrir une question, non pour prouver une conclusion.",
    search="Rechercher une histoire, une question…", all="Tout", featured="À la une", newest="Récents", title="Titre",
@@ -40,7 +40,7 @@ L = {
      "Explication — quels concepts, mécanismes et conditions aident ?","Limite — qu'est-ce qui reste à prouver ?"),
    boundary_text="Cette histoire ouvre une question ; elle ne prouve pas à elle seule une règle universelle.",
    planned="concept prévu, pas encore d'article Wiki", minutes="min de lecture", review="édition courte en relecture",
-   fr_note="Les autres histoires sont en cours de traduction française.", domains="Six fenêtres sur la vie quotidienne", eyebrow="Observatoire CarboEvera", popular="Populaire :", search_h="Recherche et filtres", f_domain="Domaine", f_theme="Thème", f_concept="Concept Wiki", f_type="Type", f_status="Statut", f_sort="Tri", reset="Réinitialiser les filtres", sort_featured="À la une d'abord", sort_recent="Mises à jour récentes", sort_title="Titre A–Z", explore_lead="Parcourir par domaine. Une histoire appartient à chaque domaine qu'elle touche, avec un seul enregistrement canonique.", discovery="Parcours de découverte", discovery_lead="D'une histoire à un concept Wiki puis à Apprendre — suis une chaîne de liens.", recent="Mis à jour récemment", open="Lire l'histoire", updated="Mis à jour", type_story="Histoire", status_published="Publié", status_review="Édition courte en relecture", note="Les histoires ouvrent des questions ; elles ne prouvent pas les conclusions d'avance : le Wiki définit, Apprendre et les laboratoires vérifient."),
+   fr_note="Les autres histoires sont en cours de traduction française.", domains="Six fenêtres sur la vie quotidienne", eyebrow="Observatoire CarboEvera", popular="Populaire :", search_h="Recherche et filtres", f_domain="Domaine", f_theme="Thème", f_concept="Concept Wiki", f_type="Type", f_status="Statut", f_sort="Tri", reset="Réinitialiser les filtres", sort_featured="À la une d'abord", sort_recent="Mises à jour récentes", sort_title="Titre A–Z", explore_lead="Parcourir par domaine. Une histoire appartient à chaque domaine qu'elle touche, avec un seul enregistrement canonique.", discovery="Parcours de découverte", discovery_lead="D'une histoire à un concept Wiki puis à Apprendre — suis une chaîne de liens.", recent="Mis à jour récemment", open="Lire l'histoire", updated="Mis à jour", type_story="Histoire", status_published="Publié", status_review="Édition courte en relecture", part1="Partie I · L'histoire", part2="Partie II · Explication et exploration", end_story="— Fin de l'histoire —", print_story="Imprimer / Télécharger l'histoire en PDF", print_note="Observatoire CarboEvera", note="Les histoires ouvrent des questions ; elles ne prouvent pas les conclusions d'avance : le Wiki définit, Apprendre et les laboratoires vérifient."),
 }
 CSS = """
 .obs-wrap{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}
@@ -54,10 +54,26 @@ CSS = """
 .obs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
 .obs-card h3{margin:.4em 0}.obs-q{font-style:italic}.obs-meta{font-size:.75em;opacity:.8}
 .obs-pill{display:inline-block;border:1px solid var(--border,#8888);border-radius:999px;padding:.05em .7em;margin:.15em;font-size:.72em}
-.obs-article p{margin:0 0 1em}.obs-article a,.obs-article li{overflow-wrap:anywhere}.obs-layer{border-left:4px solid var(--gold2,#c9a227);padding:.4rem 1rem;margin:1rem 0}
+.obs-article p{margin:0 0 1em;overflow-wrap:anywhere}.obs-article a,.obs-article li{overflow-wrap:anywhere}.obs-layer{border-left:4px solid var(--gold2,#c9a227);padding:.4rem 1rem;margin:1rem 0}
 .obs-boundary{border:1px dashed var(--border,#8888);border-radius:16px;padding:1rem}
 .obs-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2rem 0}
 .obs-fontbtn{font:inherit;border:1px solid var(--border,#8888);background:transparent;color:inherit;border-radius:999px;padding:.2em .9em;cursor:pointer}
+.obs-part-label{display:inline-block;letter-spacing:.12em;text-transform:uppercase;font-size:.72em;font-weight:700;border:1px solid var(--gold2,#c9a227);color:var(--gold2,#c9a227);border-radius:999px;padding:.25em 1em;margin:1.2rem 0 .4rem}
+.obs-story-part{border:1px solid var(--border,#8884);border-radius:20px;padding:1.2rem 1.4rem;background:var(--surface,transparent)}
+.obs-end{text-align:center;letter-spacing:.2em;opacity:.75;margin:1.4rem 0 .2rem}
+.obs-divider{border:0;border-top:3px double var(--gold2,#c9a227);margin:2.6rem 0 0}
+.obs-print-head{display:none}
+@media print{
+ @page{margin:18mm 16mm}
+ body *{visibility:hidden}
+ .obs-story-part,.obs-story-part *{visibility:visible}
+ .obs-story-part{position:absolute;inset:0 auto auto 0;width:100%;border:0;border-radius:0;padding:0;background:#fff;color:#111;font-size:12pt;line-height:1.65}
+ .obs-story-part a{color:#111;text-decoration:none}
+ .obs-print-head{display:block;visibility:visible;margin-bottom:1.2rem}
+ .obs-print-head h1{font-size:20pt;margin:.2em 0}
+ .obs-print-head p{font-size:10pt;color:#444;margin:.2em 0}
+ .obs-no-print{display:none!important}
+}
 """
 
 def shell(out_site, lang):
@@ -308,9 +324,19 @@ def article_page(out_site, lang, rec, records, story_text):
 <h1>{E(x['title'])}</h1>
 <p><button class="obs-fontbtn" type="button" onclick="obsFont(-1)">A−</button>
 <button class="obs-fontbtn" type="button" onclick="obsFont(1)">A+</button></p>"""
+    print_head = (f'<div class="obs-print-head"><p>{E(t["print_note"])} · {rec["id"]}</p>'
+                  f'<h1>{E(x["title"])}</h1><p>{BASE}{x["url"]} · {rec["updated"]}</p></div>')
+    part1_open = (f'<p><span class="obs-part-label">{E(t["part1"])}</span> '
+                  f'<button class="obs-fontbtn obs-no-print" type="button" onclick="window.print()">'
+                  f'⎙ {E(t["print_story"])}</button></p><section class="obs-story-part">{print_head}')
+    divider = (f'<p class="obs-end">{E(t["end_story"])}</p></section>'
+               f'<hr class="obs-divider"><p><span class="obs-part-label">{E(t["part2"])}</span></p>'
+               f'<section class="obs-explain-part">')
     if rec.get("full"):
-        body = head_block + prose_html(story_text) + f"""
-<h3>{E(t['related'])}</h3><ul>{rel}</ul>
+        story_md, sep, expl_md = story_text.partition("\n## 02")
+        expl_html = prose_html("## 02" + expl_md) if sep else ""
+        body = head_block + part1_open + prose_html(story_md) + divider + expl_html + f"""
+</section><h3>{E(t['related'])}</h3><ul>{rel}</ul>
 <nav class="obs-nav">{nav}</nav></div></main>"""
         body += """<script>let obsScale=parseFloat(localStorage.getItem('ce-obs-scale')||'1');
 function obsFont(d){obsScale=Math.min(1.6,Math.max(.8,obsScale+d*.1));
@@ -318,14 +344,14 @@ localStorage.setItem('ce-obs-scale',obsScale);applyObs();}
 function applyObs(){document.getElementById('obsArticle').style.fontSize=
 'calc(var(--ce-body-size) * '+obsScale+')';}applyObs();</script>"""
         return head(prefix, lang, f"observatory/{rec['slug']}", x["title"], x["summary"], schema, langs=tuple(rec["i18n"])) + body + footer
-    body = head_block + f"""
-<h2>01 · {E(t['story'])}</h2>{prose_html(story_text)}
+    body = head_block + part1_open + f"""
+<h2>01 · {E(t['story'])}</h2>{prose_html(story_text)}""" + divider + f"""
 <h2>02 · {E(t['question'])}</h2><p class="obs-q">“{E(x['question'])}”</p>
 <h2>03 · {E(t['deeper'])}</h2>{layers}
 <h2>04 · {E(t['ideas'])}</h2><p>{concepts}</p>{planned}
 <h2>05 · {E(t['boundary'])}</h2><div class="obs-boundary"><p>{E(t['boundary_text'])}</p></div>
 <h2>06 · {E(t['explore'])}</h2><p>{concepts} · <a href="/{lang}/learn/">Learn</a> · <a href="/{lang}/wiki/">Wiki</a></p>
-<h3>{E(t['related'])}</h3><ul>{rel}</ul>
+</section><h3>{E(t['related'])}</h3><ul>{rel}</ul>
 <nav class="obs-nav">{nav}</nav></div></main>
 <script>let obsScale=parseFloat(localStorage.getItem('ce-obs-scale')||'1');
 function obsFont(d){{obsScale=Math.min(1.6,Math.max(.8,obsScale+d*.1));
