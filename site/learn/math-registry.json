@@ -1,0 +1,3636 @@
+{
+ "version": "2.5",
+ "subject": "math",
+ "language": "vi+en+fr",
+ "chapter_count": 13,
+ "topic_count": 143,
+ "published_count": 12,
+ "chapters": [
+  {
+   "code": "00",
+   "slug": "lich-su-va-ban-chat-cua-toan-hoc",
+   "title": {
+    "vi": "LỊCH SỬ VÀ BẢN CHẤT CỦA TOÁN HỌC",
+    "en": "HISTORY AND NATURE OF MATHEMATICS",
+    "fr": "HISTOIRE ET NATURE DES MATHÉMATIQUES"
+   },
+   "topic_count": 7,
+   "related_subjects": [
+    "physics"
+   ]
+  },
+  {
+   "code": "01",
+   "slug": "tu-duy-va-nen-tang-toan-hoc",
+   "title": {
+    "vi": "TƯ DUY VÀ NỀN TẢNG TOÁN HỌC",
+    "en": "MATHEMATICAL THINKING AND FOUNDATIONS",
+    "fr": "PENSÉE MATHÉMATIQUE ET FONDEMENTS"
+   },
+   "topic_count": 10,
+   "related_subjects": [
+    "physics"
+   ]
+  },
+  {
+   "code": "02",
+   "slug": "so-hoc-va-he-thong-so",
+   "title": {
+    "vi": "SỐ HỌC VÀ HỆ THỐNG SỐ",
+    "en": "ARITHMETIC AND NUMBER SYSTEMS",
+    "fr": "ARITHMÉTIQUE ET SYSTÈMES DE NOMBRES"
+   },
+   "topic_count": 13,
+   "related_subjects": []
+  },
+  {
+   "code": "03",
+   "slug": "cac-phep-toan-va-quan-he",
+   "title": {
+    "vi": "CÁC PHÉP TOÁN VÀ QUAN HỆ",
+    "en": "OPERATIONS AND RELATIONS",
+    "fr": "OPÉRATIONS ET RELATIONS"
+   },
+   "topic_count": 11,
+   "related_subjects": []
+  },
+  {
+   "code": "04",
+   "slug": "dai-so-va-cau-truc",
+   "title": {
+    "vi": "ĐẠI SỐ VÀ CẤU TRÚC",
+    "en": "ALGEBRA AND STRUCTURES",
+    "fr": "ALGÈBRE ET STRUCTURES"
+   },
+   "topic_count": 12,
+   "related_subjects": [
+    "physics"
+   ]
+  },
+  {
+   "code": "05",
+   "slug": "hinh-hoc-va-khong-gian",
+   "title": {
+    "vi": "HÌNH HỌC VÀ KHÔNG GIAN",
+    "en": "GEOMETRY AND SPACE",
+    "fr": "GÉOMÉTRIE ET ESPACE"
+   },
+   "topic_count": 15,
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ]
+  },
+  {
+   "code": "06",
+   "slug": "do-luong-va-dinh-luong",
+   "title": {
+    "vi": "ĐO LƯỜNG VÀ ĐỊNH LƯỢNG",
+    "en": "MEASUREMENT AND QUANTIFICATION",
+    "fr": "MESURE ET QUANTIFICATION"
+   },
+   "topic_count": 10,
+   "related_subjects": [
+    "physics",
+    "geography"
+   ]
+  },
+  {
+   "code": "07",
+   "slug": "giai-tich-va-toan-hoc-bien-thien",
+   "title": {
+    "vi": "GIẢI TÍCH VÀ TOÁN HỌC BIẾN THIÊN",
+    "en": "CALCULUS AND THE MATHEMATICS OF CHANGE",
+    "fr": "ANALYSE ET MATHÉMATIQUES DU CHANGEMENT"
+   },
+   "topic_count": 10,
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ]
+  },
+  {
+   "code": "08",
+   "slug": "xac-suat-thong-ke-va-du-lieu",
+   "title": {
+    "vi": "XÁC SUẤT, THỐNG KÊ VÀ DỮ LIỆU",
+    "en": "PROBABILITY, STATISTICS AND DATA",
+    "fr": "PROBABILITÉS, STATISTIQUES ET DONNÉES"
+   },
+   "topic_count": 12,
+   "related_subjects": [
+    "biology",
+    "geography"
+   ]
+  },
+  {
+   "code": "09",
+   "slug": "toan-roi-rac-va-khoa-hoc-tinh-toan",
+   "title": {
+    "vi": "TOÁN RỜI RẠC VÀ KHOA HỌC TÍNH TOÁN",
+    "en": "DISCRETE MATHEMATICS AND COMPUTER SCIENCE",
+    "fr": "MATHÉMATIQUES DISCRÈTES ET INFORMATIQUE"
+   },
+   "topic_count": 10,
+   "related_subjects": [
+    "physics"
+   ]
+  },
+  {
+   "code": "10",
+   "slug": "toan-hoc-chuyen-sau",
+   "title": {
+    "vi": "TOÁN HỌC CHUYÊN SÂU",
+    "en": "ADVANCED MATHEMATICS",
+    "fr": "MATHÉMATIQUES APPROFONDIES"
+   },
+   "topic_count": 12,
+   "related_subjects": [
+    "physics"
+   ]
+  },
+  {
+   "code": "11",
+   "slug": "toan-hoc-trong-the-gioi-thuc",
+   "title": {
+    "vi": "TOÁN HỌC TRONG THẾ GIỚI THỰC",
+    "en": "MATHEMATICS IN THE REAL WORLD",
+    "fr": "LES MATHÉMATIQUES DANS LE MONDE RÉEL"
+   },
+   "topic_count": 11,
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ]
+  },
+  {
+   "code": "12",
+   "slug": "bien-gioi-toan-hoc-nhung-dieu-chua-biet",
+   "title": {
+    "vi": "BIÊN GIỚI TOÁN HỌC — NHỮNG ĐIỀU CHƯA BIẾT",
+    "en": "THE FRONTIERS OF MATHEMATICS — THE UNKNOWN",
+    "fr": "LES FRONTIÈRES DES MATHÉMATIQUES — L'INCONNU"
+   },
+   "topic_count": 10,
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "CE-MATH-000001",
+   "code": "00.01",
+   "chapter": "00",
+   "slug": "toan-hoc-ra-doi-tu-nhu-cau-nao",
+   "title": {
+    "vi": "Toán học ra đời từ nhu cầu nào?",
+    "en": "What Needs Gave Rise to Mathematics?",
+    "fr": "De quels besoins les mathématiques sont-elles nées ?"
+   },
+   "status": "framework",
+   "featured": true,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Toán học ra đời từ nhu cầu nào?"
+   ]
+  },
+  {
+   "id": "CE-MATH-000002",
+   "code": "00.02",
+   "chapter": "00",
+   "slug": "lich-su-dem-va-bieu-dien-so",
+   "title": {
+    "vi": "Lịch sử đếm và biểu diễn số",
+    "en": "History of Counting and Representing Numbers",
+    "fr": "Histoire du comptage et de la représentation des nombres"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Lịch sử đếm và biểu diễn số"
+   ]
+  },
+  {
+   "id": "CE-MATH-000003",
+   "code": "00.03",
+   "chapter": "00",
+   "slug": "cac-nen-van-minh-va-su-phat-trien-toan-hoc",
+   "title": {
+    "vi": "Các nền văn minh và sự phát triển toán học",
+    "en": "Civilizations and the Development of Mathematics",
+    "fr": "Les civilisations et le développement des mathématiques"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Các nền văn minh và sự phát triển toán học"
+   ]
+  },
+  {
+   "id": "CE-MATH-000004",
+   "code": "00.04",
+   "chapter": "00",
+   "slug": "tu-kinh-nghiem-den-khai-niem-truu-tuong",
+   "title": {
+    "vi": "Từ kinh nghiệm đến khái niệm trừu tượng",
+    "en": "From Experience to Abstract Concepts",
+    "fr": "De l'expérience aux concepts abstraits"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Từ kinh nghiệm đến khái niệm trừu tượng"
+   ]
+  },
+  {
+   "id": "CE-MATH-000005",
+   "code": "00.05",
+   "chapter": "00",
+   "slug": "tu-truc-giac-den-dinh-nghia-va-tien-de",
+   "title": {
+    "vi": "Từ trực giác đến định nghĩa và tiên đề",
+    "en": "From Intuition to Definitions and Axioms",
+    "fr": "De l'intuition aux définitions et aux axiomes"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Từ trực giác đến định nghĩa và tiên đề"
+   ]
+  },
+  {
+   "id": "CE-MATH-000006",
+   "code": "00.06",
+   "chapter": "00",
+   "slug": "tu-phong-doan-den-chung-minh",
+   "title": {
+    "vi": "Từ phỏng đoán đến chứng minh",
+    "en": "From Conjecture to Proof",
+    "fr": "De la conjecture à la démonstration"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Từ phỏng đoán đến chứng minh"
+   ]
+  },
+  {
+   "id": "CE-MATH-000007",
+   "code": "00.07",
+   "chapter": "00",
+   "slug": "toan-hoc-thuan-tuy-va-toan-hoc-ung-dung",
+   "title": {
+    "vi": "Toán học thuần túy và toán học ứng dụng",
+    "en": "Pure and Applied Mathematics",
+    "fr": "Mathématiques pures et mathématiques appliquées"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Toán học thuần túy và toán học ứng dụng"
+   ]
+  },
+  {
+   "id": "CE-MATH-000008",
+   "code": "01.01",
+   "chapter": "01",
+   "slug": "quan-sat-va-nhan-dien-mau-hinh",
+   "title": {
+    "vi": "Quan sát và nhận diện mẫu hình",
+    "en": "Observing and Recognizing Patterns",
+    "fr": "Observer et reconnaître des motifs"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Quan sát và nhận diện mẫu hình"
+   ]
+  },
+  {
+   "id": "CE-MATH-000009",
+   "code": "01.02",
+   "chapter": "01",
+   "slug": "phan-loai-va-sap-xep",
+   "title": {
+    "vi": "Phân loại và sắp xếp",
+    "en": "Classification and Ordering",
+    "fr": "Classer et ordonner"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Phân loại và sắp xếp"
+   ]
+  },
+  {
+   "id": "CE-MATH-000010",
+   "code": "01.03",
+   "chapter": "01",
+   "slug": "quy-luat-va-quan-he",
+   "title": {
+    "vi": "Quy luật và quan hệ",
+    "en": "Regularities and Relationships",
+    "fr": "Régularités et relations"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Quy luật và quan hệ"
+   ]
+  },
+  {
+   "id": "CE-MATH-000011",
+   "code": "01.04",
+   "chapter": "01",
+   "slug": "tu-duy-logic",
+   "title": {
+    "vi": "Tư duy logic",
+    "en": "Logical Thinking",
+    "fr": "Pensée logique"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "wiki",
+     "url": {
+      "vi": "/vi/wiki/relative/",
+      "en": "/en/wiki/relative/",
+      "fr": "/fr/wiki/relative/"
+     }
+    },
+    {
+     "kind": "wiki",
+     "url": {
+      "vi": "/vi/wiki/absolute/",
+      "en": "/en/wiki/absolute/",
+      "fr": "/fr/wiki/absolute/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Tư duy logic"
+   ]
+  },
+  {
+   "id": "CE-MATH-000012",
+   "code": "01.05",
+   "chapter": "01",
+   "slug": "suy-luan-quy-nap",
+   "title": {
+    "vi": "Suy luận quy nạp",
+    "en": "Inductive Reasoning",
+    "fr": "Raisonnement inductif"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Suy luận quy nạp"
+   ]
+  },
+  {
+   "id": "CE-MATH-000013",
+   "code": "01.06",
+   "chapter": "01",
+   "slug": "suy-luan-dien-dich",
+   "title": {
+    "vi": "Suy luận diễn dịch",
+    "en": "Deductive Reasoning",
+    "fr": "Raisonnement déductif"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Suy luận diễn dịch"
+   ]
+  },
+  {
+   "id": "CE-MATH-000014",
+   "code": "01.07",
+   "chapter": "01",
+   "slug": "chung-minh-va-phan-vi-du",
+   "title": {
+    "vi": "Chứng minh và phản ví dụ",
+    "en": "Proof and Counterexamples",
+    "fr": "Démonstration et contre-exemples"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "wiki",
+     "url": {
+      "vi": "/vi/wiki/relative/",
+      "en": "/en/wiki/relative/",
+      "fr": "/fr/wiki/relative/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Chứng minh và phản ví dụ"
+   ]
+  },
+  {
+   "id": "CE-MATH-000015",
+   "code": "01.08",
+   "chapter": "01",
+   "slug": "uoc-luong-va-kiem-tra",
+   "title": {
+    "vi": "Ước lượng và kiểm tra",
+    "en": "Estimation and Checking",
+    "fr": "Estimer et vérifier"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Ước lượng và kiểm tra"
+   ]
+  },
+  {
+   "id": "CE-MATH-000016",
+   "code": "01.09",
+   "chapter": "01",
+   "slug": "tu-duy-truu-tuong",
+   "title": {
+    "vi": "Tư duy trừu tượng",
+    "en": "Abstract Thinking",
+    "fr": "Pensée abstraite"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Tư duy trừu tượng"
+   ]
+  },
+  {
+   "id": "CE-MATH-000017",
+   "code": "01.10",
+   "chapter": "01",
+   "slug": "mo-hinh-hoa-toan-hoc",
+   "title": {
+    "vi": "Mô hình hóa toán học",
+    "en": "Mathematical Modeling",
+    "fr": "Modélisation mathématique"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Mô hình hóa toán học"
+   ]
+  },
+  {
+   "id": "CE-MATH-000018",
+   "code": "02.01",
+   "chapter": "02",
+   "slug": "dem-va-so-luong",
+   "title": {
+    "vi": "Đếm và số lượng",
+    "en": "Counting and Quantity",
+    "fr": "Compter et quantités"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Đếm và số lượng"
+   ]
+  },
+  {
+   "id": "CE-MATH-000019",
+   "code": "02.02",
+   "chapter": "02",
+   "slug": "so-tu-nhien-va-so-0",
+   "title": {
+    "vi": "Số tự nhiên và số 0",
+    "en": "Natural Numbers and Zero",
+    "fr": "Les nombres naturels et le zéro"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Số tự nhiên và số 0"
+   ]
+  },
+  {
+   "id": "CE-MATH-000020",
+   "code": "02.03",
+   "chapter": "02",
+   "slug": "he-ghi-so-va-he-co-so",
+   "title": {
+    "vi": "Hệ ghi số và hệ cơ số",
+    "en": "Numeral Systems and Bases",
+    "fr": "Systèmes de numération et bases"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Hệ ghi số và hệ cơ số"
+   ]
+  },
+  {
+   "id": "CE-MATH-000021",
+   "code": "02.04",
+   "chapter": "02",
+   "slug": "gia-tri-hang-va-vi-tri",
+   "title": {
+    "vi": "Giá trị hàng và vị trí",
+    "en": "Place Value",
+    "fr": "Valeur de position"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Giá trị hàng và vị trí"
+   ]
+  },
+  {
+   "id": "CE-MATH-000022",
+   "code": "02.05",
+   "chapter": "02",
+   "slug": "so-nguyen",
+   "title": {
+    "vi": "Số nguyên",
+    "en": "Integers",
+    "fr": "Les nombres entiers relatifs"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Số nguyên"
+   ]
+  },
+  {
+   "id": "CE-MATH-000023",
+   "code": "02.06",
+   "chapter": "02",
+   "slug": "numbers-fractions-decimals",
+   "title": {
+    "vi": "Phân số",
+    "en": "Fractions",
+    "fr": "Les fractions"
+   },
+   "status": "published",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": {
+    "vi": "/vi/learn/math/numbers-fractions-decimals/",
+    "en": "/en/learn/math/numbers-fractions-decimals/",
+    "fr": "/fr/learn/math/numbers-fractions-decimals/"
+   },
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Phân số"
+   ]
+  },
+  {
+   "id": "CE-MATH-000024",
+   "code": "02.07",
+   "chapter": "02",
+   "slug": "so-thap-phan",
+   "title": {
+    "vi": "Số thập phân",
+    "en": "Decimal Numbers",
+    "fr": "Les nombres décimaux"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Số thập phân"
+   ]
+  },
+  {
+   "id": "CE-MATH-000025",
+   "code": "02.08",
+   "chapter": "02",
+   "slug": "ratios-percentages",
+   "title": {
+    "vi": "Tỷ số, tỷ lệ và phần trăm",
+    "en": "Ratios, Proportions and Percentages",
+    "fr": "Rapports, proportions et pourcentages"
+   },
+   "status": "published",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": {
+    "vi": "/vi/learn/math/ratios-percentages/",
+    "en": "/en/learn/math/ratios-percentages/",
+    "fr": "/fr/learn/math/ratios-percentages/"
+   },
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Tỷ số, tỷ lệ và phần trăm"
+   ]
+  },
+  {
+   "id": "CE-MATH-000026",
+   "code": "02.09",
+   "chapter": "02",
+   "slug": "so-huu-ty",
+   "title": {
+    "vi": "Số hữu tỷ",
+    "en": "Rational Numbers",
+    "fr": "Les nombres rationnels"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Số hữu tỷ"
+   ]
+  },
+  {
+   "id": "CE-MATH-000027",
+   "code": "02.10",
+   "chapter": "02",
+   "slug": "so-vo-ty",
+   "title": {
+    "vi": "Số vô tỷ",
+    "en": "Irrational Numbers",
+    "fr": "Les nombres irrationnels"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Số vô tỷ"
+   ]
+  },
+  {
+   "id": "CE-MATH-000028",
+   "code": "02.11",
+   "chapter": "02",
+   "slug": "so-thuc",
+   "title": {
+    "vi": "Số thực",
+    "en": "Real Numbers",
+    "fr": "Les nombres réels"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Số thực"
+   ]
+  },
+  {
+   "id": "CE-MATH-000029",
+   "code": "02.12",
+   "chapter": "02",
+   "slug": "so-phuc",
+   "title": {
+    "vi": "Số phức",
+    "en": "Complex Numbers",
+    "fr": "Les nombres complexes"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Số phức"
+   ]
+  },
+  {
+   "id": "CE-MATH-000030",
+   "code": "02.13",
+   "chapter": "02",
+   "slug": "so-nguyen-to-va-phan-tich-thua-so",
+   "title": {
+    "vi": "Số nguyên tố và phân tích thừa số",
+    "en": "Prime Numbers and Factorization",
+    "fr": "Nombres premiers et factorisation"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Số nguyên tố và phân tích thừa số"
+   ]
+  },
+  {
+   "id": "CE-MATH-000031",
+   "code": "03.01",
+   "chapter": "03",
+   "slug": "phep-cong-va-phep-tru",
+   "title": {
+    "vi": "Phép cộng và phép trừ",
+    "en": "Addition and Subtraction",
+    "fr": "Addition et soustraction"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Phép cộng và phép trừ"
+   ]
+  },
+  {
+   "id": "CE-MATH-000032",
+   "code": "03.02",
+   "chapter": "03",
+   "slug": "phep-nhan-va-phep-chia",
+   "title": {
+    "vi": "Phép nhân và phép chia",
+    "en": "Multiplication and Division",
+    "fr": "Multiplication et division"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Phép nhân và phép chia"
+   ]
+  },
+  {
+   "id": "CE-MATH-000033",
+   "code": "03.03",
+   "chapter": "03",
+   "slug": "luy-thua-va-can",
+   "title": {
+    "vi": "Lũy thừa và căn",
+    "en": "Powers and Roots",
+    "fr": "Puissances et racines"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Lũy thừa và căn"
+   ]
+  },
+  {
+   "id": "CE-MATH-000034",
+   "code": "03.04",
+   "chapter": "03",
+   "slug": "thu-tu-thuc-hien-phep-toan",
+   "title": {
+    "vi": "Thứ tự thực hiện phép toán",
+    "en": "Order of Operations",
+    "fr": "Ordre des opérations"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Thứ tự thực hiện phép toán"
+   ]
+  },
+  {
+   "id": "CE-MATH-000035",
+   "code": "03.05",
+   "chapter": "03",
+   "slug": "tinh-chat-giao-hoan",
+   "title": {
+    "vi": "Tính chất giao hoán",
+    "en": "Commutative Property",
+    "fr": "Propriété commutative"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Tính chất giao hoán"
+   ]
+  },
+  {
+   "id": "CE-MATH-000036",
+   "code": "03.06",
+   "chapter": "03",
+   "slug": "tinh-chat-ket-hop",
+   "title": {
+    "vi": "Tính chất kết hợp",
+    "en": "Associative Property",
+    "fr": "Propriété associative"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Tính chất kết hợp"
+   ]
+  },
+  {
+   "id": "CE-MATH-000037",
+   "code": "03.07",
+   "chapter": "03",
+   "slug": "tinh-chat-phan-phoi",
+   "title": {
+    "vi": "Tính chất phân phối",
+    "en": "Distributive Property",
+    "fr": "Propriété distributive"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Tính chất phân phối"
+   ]
+  },
+  {
+   "id": "CE-MATH-000038",
+   "code": "03.08",
+   "chapter": "03",
+   "slug": "uoc-va-boi",
+   "title": {
+    "vi": "Ước và bội",
+    "en": "Divisors and Multiples",
+    "fr": "Diviseurs et multiples"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Ước và bội"
+   ]
+  },
+  {
+   "id": "CE-MATH-000039",
+   "code": "03.09",
+   "chapter": "03",
+   "slug": "uoc-chung-va-boi-chung",
+   "title": {
+    "vi": "Ước chung và bội chung",
+    "en": "Common Divisors and Common Multiples",
+    "fr": "Diviseurs communs et multiples communs"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Ước chung và bội chung"
+   ]
+  },
+  {
+   "id": "CE-MATH-000040",
+   "code": "03.10",
+   "chapter": "03",
+   "slug": "ty-le-thuan-va-ty-le-nghich",
+   "title": {
+    "vi": "Tỷ lệ thuận và tỷ lệ nghịch",
+    "en": "Direct and Inverse Proportion",
+    "fr": "Proportionnalité directe et inverse"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Tỷ lệ thuận và tỷ lệ nghịch"
+   ]
+  },
+  {
+   "id": "CE-MATH-000041",
+   "code": "03.11",
+   "chapter": "03",
+   "slug": "cac-phep-toan-tong-quat",
+   "title": {
+    "vi": "Các phép toán tổng quát",
+    "en": "General Operations",
+    "fr": "Opérations générales"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L1",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [],
+   "keywords": [
+    "Các phép toán tổng quát"
+   ]
+  },
+  {
+   "id": "CE-MATH-000042",
+   "code": "04.01",
+   "chapter": "04",
+   "slug": "bien-va-bieu-thuc",
+   "title": {
+    "vi": "Biến và biểu thức",
+    "en": "Variables and Expressions",
+    "fr": "Variables et expressions"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Biến và biểu thức"
+   ]
+  },
+  {
+   "id": "CE-MATH-000043",
+   "code": "04.02",
+   "chapter": "04",
+   "slug": "hang-so-va-tham-so",
+   "title": {
+    "vi": "Hằng số và tham số",
+    "en": "Constants and Parameters",
+    "fr": "Constantes et paramètres"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Hằng số và tham số"
+   ]
+  },
+  {
+   "id": "CE-MATH-000044",
+   "code": "04.03",
+   "chapter": "04",
+   "slug": "linear-equations",
+   "title": {
+    "vi": "Phương trình",
+    "en": "Equations",
+    "fr": "Équations"
+   },
+   "status": "published",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": {
+    "vi": "/vi/learn/math/linear-equations/",
+    "en": "/en/learn/math/linear-equations/",
+    "fr": "/fr/learn/math/linear-equations/"
+   },
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Phương trình"
+   ]
+  },
+  {
+   "id": "CE-MATH-000045",
+   "code": "04.04",
+   "chapter": "04",
+   "slug": "bat-phuong-trinh",
+   "title": {
+    "vi": "Bất phương trình",
+    "en": "Inequalities",
+    "fr": "Inéquations"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Bất phương trình"
+   ]
+  },
+  {
+   "id": "CE-MATH-000046",
+   "code": "04.05",
+   "chapter": "04",
+   "slug": "he-phuong-trinh",
+   "title": {
+    "vi": "Hệ phương trình",
+    "en": "Systems of Equations",
+    "fr": "Systèmes d'équations"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Hệ phương trình"
+   ]
+  },
+  {
+   "id": "CE-MATH-000047",
+   "code": "04.06",
+   "chapter": "04",
+   "slug": "da-thuc-va-phan-thuc",
+   "title": {
+    "vi": "Đa thức và phân thức",
+    "en": "Polynomials and Rational Expressions",
+    "fr": "Polynômes et fractions rationnelles"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Đa thức và phân thức"
+   ]
+  },
+  {
+   "id": "CE-MATH-000048",
+   "code": "04.07",
+   "chapter": "04",
+   "slug": "functions-graphs",
+   "title": {
+    "vi": "Hàm số và đồ thị",
+    "en": "Functions and Graphs",
+    "fr": "Fonctions et graphiques"
+   },
+   "status": "published",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": {
+    "vi": "/vi/learn/math/functions-graphs/",
+    "en": "/en/learn/math/functions-graphs/",
+    "fr": "/fr/learn/math/functions-graphs/"
+   },
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Hàm số và đồ thị"
+   ]
+  },
+  {
+   "id": "CE-MATH-000049",
+   "code": "04.08",
+   "chapter": "04",
+   "slug": "day-so-va-chuoi",
+   "title": {
+    "vi": "Dãy số và chuỗi",
+    "en": "Sequences and Series",
+    "fr": "Suites et séries"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Dãy số và chuỗi"
+   ]
+  },
+  {
+   "id": "CE-MATH-000050",
+   "code": "04.09",
+   "chapter": "04",
+   "slug": "dai-so-tuyen-tinh",
+   "title": {
+    "vi": "Đại số tuyến tính",
+    "en": "Linear Algebra",
+    "fr": "Algèbre linéaire"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Đại số tuyến tính"
+   ]
+  },
+  {
+   "id": "CE-MATH-000051",
+   "code": "04.10",
+   "chapter": "04",
+   "slug": "ma-tran-va-dinh-thuc",
+   "title": {
+    "vi": "Ma trận và định thức",
+    "en": "Matrices and Determinants",
+    "fr": "Matrices et déterminants"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Ma trận và định thức"
+   ]
+  },
+  {
+   "id": "CE-MATH-000052",
+   "code": "04.11",
+   "chapter": "04",
+   "slug": "nhom-vanh-va-truong",
+   "title": {
+    "vi": "Nhóm, vành và trường",
+    "en": "Groups, Rings and Fields",
+    "fr": "Groupes, anneaux et corps"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Nhóm, vành và trường"
+   ]
+  },
+  {
+   "id": "CE-MATH-000053",
+   "code": "04.12",
+   "chapter": "04",
+   "slug": "cau-truc-dai-so-truu-tuong",
+   "title": {
+    "vi": "Cấu trúc đại số trừu tượng",
+    "en": "Abstract Algebraic Structures",
+    "fr": "Structures algébriques abstraites"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Cấu trúc đại số trừu tượng"
+   ]
+  },
+  {
+   "id": "CE-MATH-000054",
+   "code": "05.01",
+   "chapter": "05",
+   "slug": "diem-duong-thang-va-mat-phang",
+   "title": {
+    "vi": "Điểm, đường thẳng và mặt phẳng",
+    "en": "Points, Lines and Planes",
+    "fr": "Points, droites et plans"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Điểm, đường thẳng và mặt phẳng"
+   ]
+  },
+  {
+   "id": "CE-MATH-000055",
+   "code": "05.02",
+   "chapter": "05",
+   "slug": "goc-va-quan-he-song-song",
+   "title": {
+    "vi": "Góc và quan hệ song song",
+    "en": "Angles and Parallelism",
+    "fr": "Angles et parallélisme"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Góc và quan hệ song song"
+   ]
+  },
+  {
+   "id": "CE-MATH-000056",
+   "code": "05.03",
+   "chapter": "05",
+   "slug": "da-giac-va-hinh-phang",
+   "title": {
+    "vi": "Đa giác và hình phẳng",
+    "en": "Polygons and Plane Figures",
+    "fr": "Polygones et figures planes"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Đa giác và hình phẳng"
+   ]
+  },
+  {
+   "id": "CE-MATH-000057",
+   "code": "05.04",
+   "chapter": "05",
+   "slug": "circles-pi",
+   "title": {
+    "vi": "Đường tròn và đường cong",
+    "en": "Circles and Curves",
+    "fr": "Cercles et courbes"
+   },
+   "status": "published",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": {
+    "vi": "/vi/learn/math/circles-pi/",
+    "en": "/en/learn/math/circles-pi/",
+    "fr": "/fr/learn/math/circles-pi/"
+   },
+   "related": [
+    {
+     "kind": "lab",
+     "url": {
+      "vi": "/vi/learn/wiki/keplers-laws/#kepler-lab",
+      "en": "/en/learn/wiki/keplers-laws/#kepler-lab",
+      "fr": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+     }
+    }
+   ],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Đường tròn và đường cong"
+   ]
+  },
+  {
+   "id": "CE-MATH-000058",
+   "code": "05.05",
+   "chapter": "05",
+   "slug": "chu-vi-va-dien-tich",
+   "title": {
+    "vi": "Chu vi và diện tích",
+    "en": "Perimeter and Area",
+    "fr": "Périmètre et aire"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Chu vi và diện tích"
+   ]
+  },
+  {
+   "id": "CE-MATH-000059",
+   "code": "05.06",
+   "chapter": "05",
+   "slug": "hinh-khoi-va-the-tich",
+   "title": {
+    "vi": "Hình khối và thể tích",
+    "en": "Solids and Volume",
+    "fr": "Solides et volume"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Hình khối và thể tích"
+   ]
+  },
+  {
+   "id": "CE-MATH-000060",
+   "code": "05.07",
+   "chapter": "05",
+   "slug": "doi-xung-va-phep-bien-hinh",
+   "title": {
+    "vi": "Đối xứng và phép biến hình",
+    "en": "Symmetry and Transformations",
+    "fr": "Symétrie et transformations"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Đối xứng và phép biến hình"
+   ]
+  },
+  {
+   "id": "CE-MATH-000061",
+   "code": "05.08",
+   "chapter": "05",
+   "slug": "dong-dang-va-bang-nhau",
+   "title": {
+    "vi": "Đồng dạng và bằng nhau",
+    "en": "Similarity and Congruence",
+    "fr": "Similitude et congruence"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Đồng dạng và bằng nhau"
+   ]
+  },
+  {
+   "id": "CE-MATH-000062",
+   "code": "05.09",
+   "chapter": "05",
+   "slug": "triangles-pythagoras",
+   "title": {
+    "vi": "Định lý Pythagoras",
+    "en": "The Pythagorean Theorem",
+    "fr": "Le théorème de Pythagore"
+   },
+   "status": "published",
+   "featured": true,
+   "depth_hidden": "L2",
+   "article_url": {
+    "vi": "/vi/learn/math/triangles-pythagoras/",
+    "en": "/en/learn/math/triangles-pythagoras/",
+    "fr": "/fr/learn/math/triangles-pythagoras/"
+   },
+   "related": [
+    {
+     "kind": "lab",
+     "url": {
+      "vi": "/vi/learn/wiki/keplers-laws/#kepler-lab",
+      "en": "/en/learn/wiki/keplers-laws/#kepler-lab",
+      "fr": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+     }
+    }
+   ],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Định lý Pythagoras"
+   ]
+  },
+  {
+   "id": "CE-MATH-000063",
+   "code": "05.10",
+   "chapter": "05",
+   "slug": "luong-giac",
+   "title": {
+    "vi": "Lượng giác",
+    "en": "Trigonometry",
+    "fr": "Trigonométrie"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/astronomy/",
+      "en": "/en/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Lượng giác"
+   ]
+  },
+  {
+   "id": "CE-MATH-000064",
+   "code": "05.11",
+   "chapter": "05",
+   "slug": "he-toa-do-va-vector",
+   "title": {
+    "vi": "Hệ tọa độ và vector",
+    "en": "Coordinate Systems and Vectors",
+    "fr": "Systèmes de coordonnées et vecteurs"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Hệ tọa độ và vector"
+   ]
+  },
+  {
+   "id": "CE-MATH-000065",
+   "code": "05.12",
+   "chapter": "05",
+   "slug": "hinh-hoc-giai-tich",
+   "title": {
+    "vi": "Hình học giải tích",
+    "en": "Analytic Geometry",
+    "fr": "Géométrie analytique"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Hình học giải tích"
+   ]
+  },
+  {
+   "id": "CE-MATH-000066",
+   "code": "05.13",
+   "chapter": "05",
+   "slug": "hinh-hoc-vi-phan",
+   "title": {
+    "vi": "Hình học vi phân",
+    "en": "Differential Geometry",
+    "fr": "Géométrie différentielle"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Hình học vi phân"
+   ]
+  },
+  {
+   "id": "CE-MATH-000067",
+   "code": "05.14",
+   "chapter": "05",
+   "slug": "hinh-hoc-to-po",
+   "title": {
+    "vi": "Hình học tô pô",
+    "en": "Topology",
+    "fr": "Topologie"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Hình học tô pô"
+   ]
+  },
+  {
+   "id": "CE-MATH-000068",
+   "code": "05.15",
+   "chapter": "05",
+   "slug": "hinh-hoc-phi-euclid",
+   "title": {
+    "vi": "Hình học phi Euclid",
+    "en": "Non-Euclidean Geometry",
+    "fr": "Géométrie non euclidienne"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "astronomy",
+    "physics"
+   ],
+   "keywords": [
+    "Hình học phi Euclid"
+   ]
+  },
+  {
+   "id": "CE-MATH-000069",
+   "code": "06.01",
+   "chapter": "06",
+   "slug": "dai-luong-va-don-vi",
+   "title": {
+    "vi": "Đại lượng và đơn vị",
+    "en": "Quantities and Units",
+    "fr": "Grandeurs et unités"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/physics/01-03-units-and-the-si-system/",
+      "en": "/en/learn/physics/01-03-units-and-the-si-system/",
+      "fr": "/fr/learn/physics/01-03-units-and-the-si-system/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "keywords": [
+    "Đại lượng và đơn vị"
+   ]
+  },
+  {
+   "id": "CE-MATH-000070",
+   "code": "06.02",
+   "chapter": "06",
+   "slug": "measuring-size-distance",
+   "title": {
+    "vi": "Độ dài và khoảng cách",
+    "en": "Length and Distance",
+    "fr": "Longueur et distance"
+   },
+   "status": "published",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": {
+    "vi": "/vi/learn/math/measuring-size-distance/",
+    "en": "/en/learn/math/measuring-size-distance/",
+    "fr": "/fr/learn/math/measuring-size-distance/"
+   },
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "keywords": [
+    "Độ dài và khoảng cách"
+   ]
+  },
+  {
+   "id": "CE-MATH-000071",
+   "code": "06.03",
+   "chapter": "06",
+   "slug": "dien-tich-va-the-tich",
+   "title": {
+    "vi": "Diện tích và thể tích",
+    "en": "Area and Volume",
+    "fr": "Aire et volume"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "keywords": [
+    "Diện tích và thể tích"
+   ]
+  },
+  {
+   "id": "CE-MATH-000072",
+   "code": "06.04",
+   "chapter": "06",
+   "slug": "khoi-luong-va-mat-do",
+   "title": {
+    "vi": "Khối lượng và mật độ",
+    "en": "Mass and Density",
+    "fr": "Masse et densité"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "keywords": [
+    "Khối lượng và mật độ"
+   ]
+  },
+  {
+   "id": "CE-MATH-000073",
+   "code": "06.05",
+   "chapter": "06",
+   "slug": "thoi-gian-va-toc-do",
+   "title": {
+    "vi": "Thời gian và tốc độ",
+    "en": "Time and Speed",
+    "fr": "Temps et vitesse"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "keywords": [
+    "Thời gian và tốc độ"
+   ]
+  },
+  {
+   "id": "CE-MATH-000074",
+   "code": "06.06",
+   "chapter": "06",
+   "slug": "nhiet-do-va-nang-luong",
+   "title": {
+    "vi": "Nhiệt độ và năng lượng",
+    "en": "Temperature and Energy",
+    "fr": "Température et énergie"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "keywords": [
+    "Nhiệt độ và năng lượng"
+   ]
+  },
+  {
+   "id": "CE-MATH-000075",
+   "code": "06.07",
+   "chapter": "06",
+   "slug": "maps-and-scale",
+   "title": {
+    "vi": "Tỷ lệ và tỷ xích bản đồ",
+    "en": "Scales and Map Scales",
+    "fr": "Échelles et échelles de cartes"
+   },
+   "status": "published",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": {
+    "vi": "/vi/learn/math/maps-and-scale/",
+    "en": "/en/learn/math/maps-and-scale/",
+    "fr": "/fr/learn/math/maps-and-scale/"
+   },
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "keywords": [
+    "Tỷ lệ và tỷ xích bản đồ"
+   ]
+  },
+  {
+   "id": "CE-MATH-000076",
+   "code": "06.08",
+   "chapter": "06",
+   "slug": "units-measurement-error",
+   "title": {
+    "vi": "Sai số đo",
+    "en": "Measurement Error",
+    "fr": "Erreur de mesure"
+   },
+   "status": "published",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": {
+    "vi": "/vi/learn/math/units-measurement-error/",
+    "en": "/en/learn/math/units-measurement-error/",
+    "fr": "/fr/learn/math/units-measurement-error/"
+   },
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/physics/01-04-measurement-and-error/",
+      "en": "/en/learn/physics/01-04-measurement-and-error/",
+      "fr": "/fr/learn/physics/01-04-measurement-and-error/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "keywords": [
+    "Sai số đo"
+   ]
+  },
+  {
+   "id": "CE-MATH-000077",
+   "code": "06.09",
+   "chapter": "06",
+   "slug": "do-chinh-xac-va-do-phan-giai",
+   "title": {
+    "vi": "Độ chính xác và độ phân giải",
+    "en": "Accuracy and Resolution",
+    "fr": "Précision et résolution"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "keywords": [
+    "Độ chính xác và độ phân giải"
+   ]
+  },
+  {
+   "id": "CE-MATH-000078",
+   "code": "06.10",
+   "chapter": "06",
+   "slug": "phan-tich-thu-nguyen",
+   "title": {
+    "vi": "Phân tích thứ nguyên",
+    "en": "Dimensional Analysis",
+    "fr": "Analyse dimensionnelle"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/physics/01-10-dimensional-analysis/",
+      "en": "/en/learn/physics/01-10-dimensional-analysis/",
+      "fr": "/fr/learn/physics/01-10-dimensional-analysis/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "keywords": [
+    "Phân tích thứ nguyên"
+   ]
+  },
+  {
+   "id": "CE-MATH-000079",
+   "code": "07.01",
+   "chapter": "07",
+   "slug": "dai-luong-bien-thien",
+   "title": {
+    "vi": "Đại lượng biến thiên",
+    "en": "Changing Quantities",
+    "fr": "Grandeurs variables"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Đại lượng biến thiên"
+   ]
+  },
+  {
+   "id": "CE-MATH-000080",
+   "code": "07.02",
+   "chapter": "07",
+   "slug": "gioi-han",
+   "title": {
+    "vi": "Giới hạn",
+    "en": "Limits",
+    "fr": "Limites"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Giới hạn"
+   ]
+  },
+  {
+   "id": "CE-MATH-000081",
+   "code": "07.03",
+   "chapter": "07",
+   "slug": "lien-tuc",
+   "title": {
+    "vi": "Liên tục",
+    "en": "Continuity",
+    "fr": "Continuité"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Liên tục"
+   ]
+  },
+  {
+   "id": "CE-MATH-000082",
+   "code": "07.04",
+   "chapter": "07",
+   "slug": "dao-ham-va-toc-do-bien-doi",
+   "title": {
+    "vi": "Đạo hàm và tốc độ biến đổi",
+    "en": "Derivatives and Rates of Change",
+    "fr": "Dérivées et taux de variation"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/physics/",
+      "en": "/en/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Đạo hàm và tốc độ biến đổi"
+   ]
+  },
+  {
+   "id": "CE-MATH-000083",
+   "code": "07.05",
+   "chapter": "07",
+   "slug": "tich-phan-va-tich-luy",
+   "title": {
+    "vi": "Tích phân và tích lũy",
+    "en": "Integrals and Accumulation",
+    "fr": "Intégrales et accumulation"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Tích phân và tích lũy"
+   ]
+  },
+  {
+   "id": "CE-MATH-000084",
+   "code": "07.06",
+   "chapter": "07",
+   "slug": "tich-phan-nhieu-bien",
+   "title": {
+    "vi": "Tích phân nhiều biến",
+    "en": "Multiple Integrals",
+    "fr": "Intégrales multiples"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Tích phân nhiều biến"
+   ]
+  },
+  {
+   "id": "CE-MATH-000085",
+   "code": "07.07",
+   "chapter": "07",
+   "slug": "chuoi-va-khai-trien",
+   "title": {
+    "vi": "Chuỗi và khai triển",
+    "en": "Series and Expansions",
+    "fr": "Séries et développements"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Chuỗi và khai triển"
+   ]
+  },
+  {
+   "id": "CE-MATH-000086",
+   "code": "07.08",
+   "chapter": "07",
+   "slug": "phuong-trinh-vi-phan",
+   "title": {
+    "vi": "Phương trình vi phân",
+    "en": "Differential Equations",
+    "fr": "Équations différentielles"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Phương trình vi phân"
+   ]
+  },
+  {
+   "id": "CE-MATH-000087",
+   "code": "07.09",
+   "chapter": "07",
+   "slug": "toi-uu-hoa",
+   "title": {
+    "vi": "Tối ưu hóa",
+    "en": "Optimization",
+    "fr": "Optimisation"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Tối ưu hóa"
+   ]
+  },
+  {
+   "id": "CE-MATH-000088",
+   "code": "07.10",
+   "chapter": "07",
+   "slug": "he-dong-luc-va-hon-loan",
+   "title": {
+    "vi": "Hệ động lực và hỗn loạn",
+    "en": "Dynamical Systems and Chaos",
+    "fr": "Systèmes dynamiques et chaos"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Hệ động lực và hỗn loạn"
+   ]
+  },
+  {
+   "id": "CE-MATH-000089",
+   "code": "08.01",
+   "chapter": "08",
+   "slug": "thu-thap-va-phan-loai-du-lieu",
+   "title": {
+    "vi": "Thu thập và phân loại dữ liệu",
+    "en": "Collecting and Classifying Data",
+    "fr": "Collecte et classification des données"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Thu thập và phân loại dữ liệu"
+   ]
+  },
+  {
+   "id": "CE-MATH-000090",
+   "code": "08.02",
+   "chapter": "08",
+   "slug": "bieu-do-va-truc-quan-hoa",
+   "title": {
+    "vi": "Biểu đồ và trực quan hóa",
+    "en": "Charts and Visualization",
+    "fr": "Graphiques et visualisation"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Biểu đồ và trực quan hóa"
+   ]
+  },
+  {
+   "id": "CE-MATH-000091",
+   "code": "08.03",
+   "chapter": "08",
+   "slug": "mean-spread-charts",
+   "title": {
+    "vi": "Trung bình, trung vị và mốt",
+    "en": "Mean, Median and Mode",
+    "fr": "Moyenne, médiane et mode"
+   },
+   "status": "published",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": {
+    "vi": "/vi/learn/math/mean-spread-charts/",
+    "en": "/en/learn/math/mean-spread-charts/",
+    "fr": "/fr/learn/math/mean-spread-charts/"
+   },
+   "related": [],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Trung bình, trung vị và mốt"
+   ]
+  },
+  {
+   "id": "CE-MATH-000092",
+   "code": "08.04",
+   "chapter": "08",
+   "slug": "phan-tan-va-phan-bo",
+   "title": {
+    "vi": "Phân tán và phân bố",
+    "en": "Dispersion and Distribution",
+    "fr": "Dispersion et distribution"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Phân tán và phân bố"
+   ]
+  },
+  {
+   "id": "CE-MATH-000093",
+   "code": "08.05",
+   "chapter": "08",
+   "slug": "to-hop-va-dem",
+   "title": {
+    "vi": "Tổ hợp và đếm",
+    "en": "Combinatorics and Counting",
+    "fr": "Combinatoire et dénombrement"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Tổ hợp và đếm"
+   ]
+  },
+  {
+   "id": "CE-MATH-000094",
+   "code": "08.06",
+   "chapter": "08",
+   "slug": "basic-probability",
+   "title": {
+    "vi": "Xác suất",
+    "en": "Probability",
+    "fr": "Probabilités"
+   },
+   "status": "published",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": {
+    "vi": "/vi/learn/math/basic-probability/",
+    "en": "/en/learn/math/basic-probability/",
+    "fr": "/fr/learn/math/basic-probability/"
+   },
+   "related": [
+    {
+     "kind": "wiki",
+     "url": {
+      "vi": "/vi/wiki/good-luck/",
+      "en": "/en/wiki/good-luck/",
+      "fr": "/fr/wiki/good-luck/"
+     }
+    },
+    {
+     "kind": "wiki",
+     "url": {
+      "vi": "/vi/wiki/bad-luck/",
+      "en": "/en/wiki/bad-luck/",
+      "fr": "/fr/wiki/bad-luck/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Xác suất"
+   ]
+  },
+  {
+   "id": "CE-MATH-000095",
+   "code": "08.07",
+   "chapter": "08",
+   "slug": "bien-ngau-nhien",
+   "title": {
+    "vi": "Biến ngẫu nhiên",
+    "en": "Random Variables",
+    "fr": "Variables aléatoires"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Biến ngẫu nhiên"
+   ]
+  },
+  {
+   "id": "CE-MATH-000096",
+   "code": "08.08",
+   "chapter": "08",
+   "slug": "thong-ke-suy-luan",
+   "title": {
+    "vi": "Thống kê suy luận",
+    "en": "Inferential Statistics",
+    "fr": "Statistique inférentielle"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Thống kê suy luận"
+   ]
+  },
+  {
+   "id": "CE-MATH-000097",
+   "code": "08.09",
+   "chapter": "08",
+   "slug": "judging-evidence-numbers",
+   "title": {
+    "vi": "Tương quan và nhân quả",
+    "en": "Correlation and Causation",
+    "fr": "Corrélation et causalité"
+   },
+   "status": "published",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": {
+    "vi": "/vi/learn/math/judging-evidence-numbers/",
+    "en": "/en/learn/math/judging-evidence-numbers/",
+    "fr": "/fr/learn/math/judging-evidence-numbers/"
+   },
+   "related": [
+    {
+     "kind": "wiki",
+     "url": {
+      "vi": "/vi/wiki/good/",
+      "en": "/en/wiki/good/",
+      "fr": "/fr/wiki/good/"
+     }
+    },
+    {
+     "kind": "wiki",
+     "url": {
+      "vi": "/vi/wiki/bad/",
+      "en": "/en/wiki/bad/",
+      "fr": "/fr/wiki/bad/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Tương quan và nhân quả"
+   ]
+  },
+  {
+   "id": "CE-MATH-000098",
+   "code": "08.10",
+   "chapter": "08",
+   "slug": "uoc-luong-va-khoang-tin-cay",
+   "title": {
+    "vi": "Ước lượng và khoảng tin cậy",
+    "en": "Estimation and Confidence Intervals",
+    "fr": "Estimation et intervalles de confiance"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Ước lượng và khoảng tin cậy"
+   ]
+  },
+  {
+   "id": "CE-MATH-000099",
+   "code": "08.11",
+   "chapter": "08",
+   "slug": "kiem-dinh-gia-thuyet",
+   "title": {
+    "vi": "Kiểm định giả thuyết",
+    "en": "Hypothesis Testing",
+    "fr": "Tests d'hypothèses"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Kiểm định giả thuyết"
+   ]
+  },
+  {
+   "id": "CE-MATH-000100",
+   "code": "08.12",
+   "chapter": "08",
+   "slug": "mo-hinh-rui-ro",
+   "title": {
+    "vi": "Mô hình rủi ro",
+    "en": "Risk Models",
+    "fr": "Modèles de risque"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "biology",
+    "geography"
+   ],
+   "keywords": [
+    "Mô hình rủi ro"
+   ]
+  },
+  {
+   "id": "CE-MATH-000101",
+   "code": "09.01",
+   "chapter": "09",
+   "slug": "logic-toan-hoc",
+   "title": {
+    "vi": "Logic toán học",
+    "en": "Mathematical Logic",
+    "fr": "Logique mathématique"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Logic toán học"
+   ]
+  },
+  {
+   "id": "CE-MATH-000102",
+   "code": "09.02",
+   "chapter": "09",
+   "slug": "tap-hop-va-quan-he",
+   "title": {
+    "vi": "Tập hợp và quan hệ",
+    "en": "Sets and Relations",
+    "fr": "Ensembles et relations"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Tập hợp và quan hệ"
+   ]
+  },
+  {
+   "id": "CE-MATH-000103",
+   "code": "09.03",
+   "chapter": "09",
+   "slug": "to-hop",
+   "title": {
+    "vi": "Tổ hợp",
+    "en": "Combinatorics",
+    "fr": "Combinatoire"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Tổ hợp"
+   ]
+  },
+  {
+   "id": "CE-MATH-000104",
+   "code": "09.04",
+   "chapter": "09",
+   "slug": "ly-thuyet-do-thi",
+   "title": {
+    "vi": "Lý thuyết đồ thị",
+    "en": "Graph Theory",
+    "fr": "Théorie des graphes"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Lý thuyết đồ thị"
+   ]
+  },
+  {
+   "id": "CE-MATH-000105",
+   "code": "09.05",
+   "chapter": "09",
+   "slug": "cay-va-mang",
+   "title": {
+    "vi": "Cây và mạng",
+    "en": "Trees and Networks",
+    "fr": "Arbres et réseaux"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Cây và mạng"
+   ]
+  },
+  {
+   "id": "CE-MATH-000106",
+   "code": "09.06",
+   "chapter": "09",
+   "slug": "thuat-toan",
+   "title": {
+    "vi": "Thuật toán",
+    "en": "Algorithms",
+    "fr": "Algorithmes"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Thuật toán"
+   ]
+  },
+  {
+   "id": "CE-MATH-000107",
+   "code": "09.07",
+   "chapter": "09",
+   "slug": "do-phuc-tap-tinh-toan",
+   "title": {
+    "vi": "Độ phức tạp tính toán",
+    "en": "Computational Complexity",
+    "fr": "Complexité computationnelle"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Độ phức tạp tính toán"
+   ]
+  },
+  {
+   "id": "CE-MATH-000108",
+   "code": "09.08",
+   "chapter": "09",
+   "slug": "ly-thuyet-ma-hoa",
+   "title": {
+    "vi": "Lý thuyết mã hóa",
+    "en": "Coding Theory",
+    "fr": "Théorie des codes"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Lý thuyết mã hóa"
+   ]
+  },
+  {
+   "id": "CE-MATH-000109",
+   "code": "09.09",
+   "chapter": "09",
+   "slug": "ly-thuyet-thong-tin",
+   "title": {
+    "vi": "Lý thuyết thông tin",
+    "en": "Information Theory",
+    "fr": "Théorie de l'information"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Lý thuyết thông tin"
+   ]
+  },
+  {
+   "id": "CE-MATH-000110",
+   "code": "09.10",
+   "chapter": "09",
+   "slug": "toi-uu-to-hop",
+   "title": {
+    "vi": "Tối ưu tổ hợp",
+    "en": "Combinatorial Optimization",
+    "fr": "Optimisation combinatoire"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Tối ưu tổ hợp"
+   ]
+  },
+  {
+   "id": "CE-MATH-000111",
+   "code": "10.01",
+   "chapter": "10",
+   "slug": "ly-thuyet-so",
+   "title": {
+    "vi": "Lý thuyết số",
+    "en": "Number Theory",
+    "fr": "Théorie des nombres"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Lý thuyết số"
+   ]
+  },
+  {
+   "id": "CE-MATH-000112",
+   "code": "10.02",
+   "chapter": "10",
+   "slug": "toan-hoc-roi-rac-nang-cao",
+   "title": {
+    "vi": "Toán học rời rạc nâng cao",
+    "en": "Advanced Discrete Mathematics",
+    "fr": "Mathématiques discrètes avancées"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Toán học rời rạc nâng cao"
+   ]
+  },
+  {
+   "id": "CE-MATH-000113",
+   "code": "10.03",
+   "chapter": "10",
+   "slug": "giai-tich-thuc-va-phuc",
+   "title": {
+    "vi": "Giải tích thực và phức",
+    "en": "Real and Complex Analysis",
+    "fr": "Analyse réelle et complexe"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Giải tích thực và phức"
+   ]
+  },
+  {
+   "id": "CE-MATH-000114",
+   "code": "10.04",
+   "chapter": "10",
+   "slug": "dai-so-truu-tuong",
+   "title": {
+    "vi": "Đại số trừu tượng",
+    "en": "Abstract Algebra",
+    "fr": "Algèbre abstraite"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Đại số trừu tượng"
+   ]
+  },
+  {
+   "id": "CE-MATH-000115",
+   "code": "10.05",
+   "chapter": "10",
+   "slug": "to-po-hoc",
+   "title": {
+    "vi": "Tô pô học",
+    "en": "Topology",
+    "fr": "Topologie"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Tô pô học"
+   ]
+  },
+  {
+   "id": "CE-MATH-000116",
+   "code": "10.06",
+   "chapter": "10",
+   "slug": "hinh-hoc-dai-so",
+   "title": {
+    "vi": "Hình học đại số",
+    "en": "Algebraic Geometry",
+    "fr": "Géométrie algébrique"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Hình học đại số"
+   ]
+  },
+  {
+   "id": "CE-MATH-000117",
+   "code": "10.07",
+   "chapter": "10",
+   "slug": "ly-thuyet-bieu-dien",
+   "title": {
+    "vi": "Lý thuyết biểu diễn",
+    "en": "Representation Theory",
+    "fr": "Théorie des représentations"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Lý thuyết biểu diễn"
+   ]
+  },
+  {
+   "id": "CE-MATH-000118",
+   "code": "10.08",
+   "chapter": "10",
+   "slug": "ly-thuyet-xac-suat-hien-dai",
+   "title": {
+    "vi": "Lý thuyết xác suất hiện đại",
+    "en": "Modern Probability Theory",
+    "fr": "Théorie moderne des probabilités"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Lý thuyết xác suất hiện đại"
+   ]
+  },
+  {
+   "id": "CE-MATH-000119",
+   "code": "10.09",
+   "chapter": "10",
+   "slug": "toan-toi-uu",
+   "title": {
+    "vi": "Toán tối ưu",
+    "en": "Mathematical Optimization",
+    "fr": "Optimisation mathématique"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Toán tối ưu"
+   ]
+  },
+  {
+   "id": "CE-MATH-000120",
+   "code": "10.10",
+   "chapter": "10",
+   "slug": "toan-hoc-tinh-toan",
+   "title": {
+    "vi": "Toán học tính toán",
+    "en": "Computational Mathematics",
+    "fr": "Mathématiques computationnelles"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Toán học tính toán"
+   ]
+  },
+  {
+   "id": "CE-MATH-000121",
+   "code": "10.11",
+   "chapter": "10",
+   "slug": "ly-thuyet-tro-choi",
+   "title": {
+    "vi": "Lý thuyết trò chơi",
+    "en": "Game Theory",
+    "fr": "Théorie des jeux"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Lý thuyết trò chơi"
+   ]
+  },
+  {
+   "id": "CE-MATH-000122",
+   "code": "10.12",
+   "chapter": "10",
+   "slug": "nen-tang-va-logic-toan-hoc",
+   "title": {
+    "vi": "Nền tảng và logic toán học",
+    "en": "Foundations and Mathematical Logic",
+    "fr": "Fondements et logique mathématique"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L4",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics"
+   ],
+   "keywords": [
+    "Nền tảng và logic toán học"
+   ]
+  },
+  {
+   "id": "CE-MATH-000123",
+   "code": "11.01",
+   "chapter": "11",
+   "slug": "toan-hoc-trong-vat-ly",
+   "title": {
+    "vi": "Toán học trong vật lý",
+    "en": "Mathematics in Physics",
+    "fr": "Les mathématiques en physique"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/physics/",
+      "en": "/en/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ],
+   "keywords": [
+    "Toán học trong vật lý"
+   ]
+  },
+  {
+   "id": "CE-MATH-000124",
+   "code": "11.02",
+   "chapter": "11",
+   "slug": "toan-hoc-trong-hoa-hoc",
+   "title": {
+    "vi": "Toán học trong hóa học",
+    "en": "Mathematics in Chemistry",
+    "fr": "Les mathématiques en chimie"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/chemistry/",
+      "en": "/en/learn/chemistry/",
+      "fr": "/fr/learn/chemistry/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ],
+   "keywords": [
+    "Toán học trong hóa học"
+   ]
+  },
+  {
+   "id": "CE-MATH-000125",
+   "code": "11.03",
+   "chapter": "11",
+   "slug": "toan-hoc-trong-sinh-hoc",
+   "title": {
+    "vi": "Toán học trong sinh học",
+    "en": "Mathematics in Biology",
+    "fr": "Les mathématiques en biologie"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/biology/",
+      "en": "/en/learn/biology/",
+      "fr": "/fr/learn/biology/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ],
+   "keywords": [
+    "Toán học trong sinh học"
+   ]
+  },
+  {
+   "id": "CE-MATH-000126",
+   "code": "11.04",
+   "chapter": "11",
+   "slug": "toan-hoc-trong-dia-chat",
+   "title": {
+    "vi": "Toán học trong địa chất",
+    "en": "Mathematics in Geology",
+    "fr": "Les mathématiques en géologie"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/geography/",
+      "en": "/en/learn/geography/",
+      "fr": "/fr/learn/geography/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ],
+   "keywords": [
+    "Toán học trong địa chất"
+   ]
+  },
+  {
+   "id": "CE-MATH-000127",
+   "code": "11.05",
+   "chapter": "11",
+   "slug": "toan-hoc-trong-khi-hau",
+   "title": {
+    "vi": "Toán học trong khí hậu",
+    "en": "Mathematics in Climate Science",
+    "fr": "Les mathématiques du climat"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/geography/",
+      "en": "/en/learn/geography/",
+      "fr": "/fr/learn/geography/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ],
+   "keywords": [
+    "Toán học trong khí hậu"
+   ]
+  },
+  {
+   "id": "CE-MATH-000128",
+   "code": "11.06",
+   "chapter": "11",
+   "slug": "toan-hoc-trong-thien-van",
+   "title": {
+    "vi": "Toán học trong thiên văn",
+    "en": "Mathematics in Astronomy",
+    "fr": "Les mathématiques en astronomie"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/astronomy/",
+      "en": "/en/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    },
+    {
+     "kind": "lab",
+     "url": {
+      "vi": "/vi/learn/wiki/keplers-laws/#kepler-lab",
+      "en": "/en/learn/wiki/keplers-laws/#kepler-lab",
+      "fr": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ],
+   "keywords": [
+    "Toán học trong thiên văn"
+   ]
+  },
+  {
+   "id": "CE-MATH-000129",
+   "code": "11.07",
+   "chapter": "11",
+   "slug": "toan-hoc-trong-dia-ly-va-ban-do",
+   "title": {
+    "vi": "Toán học trong địa lý và bản đồ",
+    "en": "Mathematics in Geography and Mapping",
+    "fr": "Les mathématiques en géographie et cartographie"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/geography/",
+      "en": "/en/learn/geography/",
+      "fr": "/fr/learn/geography/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ],
+   "keywords": [
+    "Toán học trong địa lý và bản đồ"
+   ]
+  },
+  {
+   "id": "CE-MATH-000130",
+   "code": "11.08",
+   "chapter": "11",
+   "slug": "toan-hoc-trong-ky-thuat",
+   "title": {
+    "vi": "Toán học trong kỹ thuật",
+    "en": "Mathematics in Engineering",
+    "fr": "Les mathématiques en ingénierie"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ],
+   "keywords": [
+    "Toán học trong kỹ thuật"
+   ]
+  },
+  {
+   "id": "CE-MATH-000131",
+   "code": "11.09",
+   "chapter": "11",
+   "slug": "toan-hoc-trong-may-tinh-va-ai",
+   "title": {
+    "vi": "Toán học trong máy tính và AI",
+    "en": "Mathematics in Computing and AI",
+    "fr": "Les mathématiques en informatique et en IA"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [
+    {
+     "kind": "subject",
+     "url": {
+      "vi": "/vi/learn/physics/",
+      "en": "/en/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    }
+   ],
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ],
+   "keywords": [
+    "Toán học trong máy tính và AI"
+   ]
+  },
+  {
+   "id": "CE-MATH-000132",
+   "code": "11.10",
+   "chapter": "11",
+   "slug": "toan-hoc-trong-kinh-te-va-xa-hoi",
+   "title": {
+    "vi": "Toán học trong kinh tế và xã hội",
+    "en": "Mathematics in Economics and Society",
+    "fr": "Les mathématiques en économie et dans la société"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ],
+   "keywords": [
+    "Toán học trong kinh tế và xã hội"
+   ]
+  },
+  {
+   "id": "CE-MATH-000133",
+   "code": "11.11",
+   "chapter": "11",
+   "slug": "toan-hoc-trong-doi-song",
+   "title": {
+    "vi": "Toán học trong đời sống",
+    "en": "Mathematics in Everyday Life",
+    "fr": "Les mathématiques dans la vie quotidienne"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L2",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "astronomy"
+   ],
+   "keywords": [
+    "Toán học trong đời sống"
+   ]
+  },
+  {
+   "id": "CE-MATH-000134",
+   "code": "12.01",
+   "chapter": "12",
+   "slug": "bai-toan-mo-danh-cho-nguoi-moi-kham-pha",
+   "title": {
+    "vi": "Bài toán mở dành cho người mới khám phá",
+    "en": "Open Problems for New Explorers",
+    "fr": "Problèmes ouverts pour les nouveaux explorateurs"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Bài toán mở dành cho người mới khám phá"
+   ]
+  },
+  {
+   "id": "CE-MATH-000135",
+   "code": "12.02",
+   "chapter": "12",
+   "slug": "cac-phong-doan-noi-tieng",
+   "title": {
+    "vi": "Các phỏng đoán nổi tiếng",
+    "en": "Famous Conjectures",
+    "fr": "Conjectures célèbres"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Các phỏng đoán nổi tiếng"
+   ]
+  },
+  {
+   "id": "CE-MATH-000136",
+   "code": "12.03",
+   "chapter": "12",
+   "slug": "nhung-bai-toan-ton-tai-hang-the-ky",
+   "title": {
+    "vi": "Những bài toán tồn tại hàng thế kỷ",
+    "en": "Problems That Have Endured for Centuries",
+    "fr": "Des problèmes vieux de plusieurs siècles"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Những bài toán tồn tại hàng thế kỷ"
+   ]
+  },
+  {
+   "id": "CE-MATH-000137",
+   "code": "12.04",
+   "chapter": "12",
+   "slug": "23-bai-toan-cua-hilbert",
+   "title": {
+    "vi": "23 bài toán của Hilbert",
+    "en": "Hilbert's 23 Problems",
+    "fr": "Les 23 problèmes de Hilbert"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "23 bài toán của Hilbert"
+   ]
+  },
+  {
+   "id": "CE-MATH-000138",
+   "code": "12.05",
+   "chapter": "12",
+   "slug": "18-bai-toan-cua-smale",
+   "title": {
+    "vi": "18 bài toán của Smale",
+    "en": "Smale's 18 Problems",
+    "fr": "Les 18 problèmes de Smale"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "18 bài toán của Smale"
+   ]
+  },
+  {
+   "id": "CE-MATH-000139",
+   "code": "12.06",
+   "chapter": "12",
+   "slug": "millennium-prize-problems",
+   "title": {
+    "vi": "Millennium Prize Problems",
+    "en": "Millennium Prize Problems",
+    "fr": "Millennium Prize Problems"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Millennium Prize Problems"
+   ]
+  },
+  {
+   "id": "CE-MATH-000140",
+   "code": "12.07",
+   "chapter": "12",
+   "slug": "cac-bai-toan-mo-cua-the-ky-xxi",
+   "title": {
+    "vi": "Các bài toán mở của thế kỷ XXI",
+    "en": "Open Problems of the 21st Century",
+    "fr": "Problèmes ouverts du XXIe siècle"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Các bài toán mở của thế kỷ XXI"
+   ]
+  },
+  {
+   "id": "CE-MATH-000141",
+   "code": "12.08",
+   "chapter": "12",
+   "slug": "nhung-bai-toan-moi-xuat-hien-tu-ai-va-khoa-hoc-du-lieu",
+   "title": {
+    "vi": "Những bài toán mới xuất hiện từ AI và khoa học dữ liệu",
+    "en": "New Problems from AI and Data Science",
+    "fr": "Nouveaux problèmes issus de l'IA et de la science des données"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Những bài toán mới xuất hiện từ AI và khoa học dữ liệu"
+   ]
+  },
+  {
+   "id": "CE-MATH-000142",
+   "code": "12.09",
+   "chapter": "12",
+   "slug": "bai-toan-da-giai-hanh-trinh-va-nguoi-giai",
+   "title": {
+    "vi": "Bài toán đã giải: hành trình và người giải",
+    "en": "Solved Problems: The Journey and the Solvers",
+    "fr": "Problèmes résolus : le parcours et ceux qui les ont résolus"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Bài toán đã giải: hành trình và người giải"
+   ]
+  },
+  {
+   "id": "CE-MATH-000143",
+   "code": "12.10",
+   "chapter": "12",
+   "slug": "thu-thach-nghien-cuu-danh-cho-hoc-sinh",
+   "title": {
+    "vi": "Thử thách nghiên cứu dành cho học sinh",
+    "en": "Research Challenges for Students",
+    "fr": "Défis de recherche pour les élèves"
+   },
+   "status": "framework",
+   "featured": false,
+   "depth_hidden": "L3",
+   "article_url": null,
+   "related": [],
+   "related_subjects": [
+    "physics",
+    "astronomy"
+   ],
+   "keywords": [
+    "Thử thách nghiên cứu dành cho học sinh"
+   ]
+  }
+ ]
+}
