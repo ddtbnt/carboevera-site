@@ -73,6 +73,32 @@ QUESTIONS = {  # central question vi/en (+fr where translated)
  "story-019":("Điều ước cho ngày mai thay đổi hôm nay ra sao?","How does a wish for tomorrow change today?"),
  "story-020":("Ngày tồi tệ nhất có thể là ngày tuyệt vời theo tiêu chí nào?","By what criterion can the worst day be the best?"),
 }
+EXTRA_STORIES = [  # full Observatory articles added after the 20 migrated stories
+ {"id":"OBS-000021","slug":"the-strange-shadow-in-the-garden","primary_domain":"PERCEPTION",
+  "related_domains":["RELATIONSHIPS","VALUES"],
+  "themes":["perspective","evidence","shadow"],
+  "wiki_concepts":["CE-CON-000005","CE-CON-000006","CE-CON-000003","CE-CON-000004",
+                   "CE-CON-000001","CE-CON-000002"],
+  "planned_concepts":["OBJECTIVITY","SUBJECTIVITY","PERCEPTION","PAREIDOLIA",
+                      "SAMPLING_BIAS","INDUCTIVE_REASONING"],
+  "content_type":"story","status":"published","published":"2026-12-15","updated":"2026-12-15",
+  "featured":True,"reading_minutes":9,"full":True,
+  "i18n":{
+   "vi":{"title":"Chiếc bóng kỳ lạ trong khu vườn",
+     "summary":"Một chiếc bóng trên tường thành quái vật, chim khổng lồ và rồng trong mắt mỗi người — cho tới khi cả nhóm lần theo ánh sáng và tìm thấy cành cây khô.",
+     "question":"Cùng một chiếc bóng, vì sao mỗi người thấy một sinh vật khác nhau — và làm sao biết cách nhìn nào gần sự thật hơn?",
+     "keywords":["perspective","evidence","shadow","perception"],
+     "url":"/vi/observatory/the-strange-shadow-in-the-garden/"},
+   "en":{"title":"The Strange Shadow in the Garden",
+     "summary":"One shadow on a wall becomes a monster, a giant bird and a dragon in different eyes — until the group traces the light and finds a dry branch.",
+     "question":"Why does the same shadow look like a different creature to each viewer — and how can we tell which reading is closer to the truth?",
+     "keywords":["perspective","evidence","shadow","perception"],
+     "url":"/en/observatory/the-strange-shadow-in-the-garden/"},
+   "fr":{"title":"L'ombre étrange dans le jardin",
+     "summary":"Une ombre sur un mur devient monstre, oiseau géant et dragon selon les yeux qui la regardent — jusqu'à ce que le groupe suive la lumière et trouve une branche sèche.",
+     "question":"Pourquoi la même ombre ressemble-t-elle à une créature différente pour chaque observateur — et comment savoir quelle lecture est la plus proche de la vérité ?",
+     "keywords":["perspective","evidence","shadow","perception"],
+     "url":"/fr/observatory/the-strange-shadow-in-the-garden/"}}}]
 CONCEPT_SLUG = {"CE-CON-000001":"good-luck","CE-CON-000002":"bad-luck","CE-CON-000003":"good",
  "CE-CON-000004":"bad","CE-CON-000005":"relative","CE-CON-000006":"absolute"}
 CONCEPT_LABEL = {"CE-CON-000001":("May mắn","Good Luck","La chance"),"CE-CON-000002":("Xui xẻo","Bad Luck","La malchance"),
@@ -111,6 +137,8 @@ def build_records(kr_stories, published_meta):
                 "keywords": themes + [primary.lower()],
                 "url": f"/{lang}/observatory/{slug}/"}
         records.append(rec)
+    import copy
+    records.extend(copy.deepcopy(EXTRA_STORIES))
     return records
 
 def validate(records):

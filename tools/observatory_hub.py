@@ -54,7 +54,7 @@ CSS = """
 .obs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
 .obs-card h3{margin:.4em 0}.obs-q{font-style:italic}.obs-meta{font-size:.75em;opacity:.8}
 .obs-pill{display:inline-block;border:1px solid var(--border,#8888);border-radius:999px;padding:.05em .7em;margin:.15em;font-size:.72em}
-.obs-article p{margin:0 0 1em}.obs-layer{border-left:4px solid var(--gold2,#c9a227);padding:.4rem 1rem;margin:1rem 0}
+.obs-article p{margin:0 0 1em}.obs-article a,.obs-article li{overflow-wrap:anywhere}.obs-layer{border-left:4px solid var(--gold2,#c9a227);padding:.4rem 1rem;margin:1rem 0}
 .obs-boundary{border:1px dashed var(--border,#8888);border-radius:16px;padding:1rem}
 .obs-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2rem 0}
 .obs-fontbtn{font:inherit;border:1px solid var(--border,#8888);background:transparent;color:inherit;border-radius:999px;padding:.2em .9em;cursor:pointer}
@@ -90,13 +90,26 @@ def head(prefix, lang, route, title, desc, schema=None, langs=("vi","en","fr")):
             p = p.replace(f'href="/{l}/preface/" data-ce-lang=', f'href="/{l}/observatory/" data-ce-lang=')
     return p
 
+def _inline(s):
+    s = E(s)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
+    return s
+
 def prose_html(text):
     out = []
     for para in re.split(r"\n\s*\n", text.strip()):
-        para = E(para.strip())
-        para = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", para)
-        para = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", para)
-        out.append(f"<p>{para}</p>")
+        para = para.strip()
+        if para.startswith("### "):
+            out.append(f"<h3>{_inline(para[4:])}</h3>")
+        elif para.startswith("## "):
+            out.append(f"<h2>{_inline(para[3:])}</h2>")
+        elif all(line.startswith("- ") for line in para.splitlines()):
+            items = "".join(f"<li>{_inline(line[2:])}</li>" for line in para.splitlines())
+            out.append(f"<ul>{items}</ul>")
+        else:
+            out.append(f"<p>{_inline(para)}</p>")
     return "\n".join(out)
 
 def _hub_card(lang, r):
@@ -288,13 +301,24 @@ def article_page(out_site, lang, rec, records, story_text):
     schema = {"@context":"https://schema.org","@type":"Article","headline":x["title"],
       "description":x["summary"],"inLanguage":lang,"url":BASE+x["url"],
       "isPartOf":{"@type":"CollectionPage","url":f"{BASE}/{lang}/observatory/"}}
-    body = f"""<main id="main"><div class="obs-wrap obs-article" id="obsArticle">
+    head_block = f"""<main id="main"><div class="obs-wrap obs-article" id="obsArticle">
 <p class="obs-meta"><a href="/{lang}/observatory/">{E(t['name'])}</a> · {rec['id']} ·
 {E(DOMAINS[rec['primary_domain']][lang][0])} · {rec['reading_minutes']} {E(t['minutes'])}
 {(' · '+E(t['review'])) if rec['status']=='review' else ''}</p>
 <h1>{E(x['title'])}</h1>
 <p><button class="obs-fontbtn" type="button" onclick="obsFont(-1)">A−</button>
-<button class="obs-fontbtn" type="button" onclick="obsFont(1)">A+</button></p>
+<button class="obs-fontbtn" type="button" onclick="obsFont(1)">A+</button></p>"""
+    if rec.get("full"):
+        body = head_block + prose_html(story_text) + f"""
+<h3>{E(t['related'])}</h3><ul>{rel}</ul>
+<nav class="obs-nav">{nav}</nav></div></main>"""
+        body += """<script>let obsScale=parseFloat(localStorage.getItem('ce-obs-scale')||'1');
+function obsFont(d){obsScale=Math.min(1.6,Math.max(.8,obsScale+d*.1));
+localStorage.setItem('ce-obs-scale',obsScale);applyObs();}
+function applyObs(){document.getElementById('obsArticle').style.fontSize=
+'calc(var(--ce-body-size) * '+obsScale+')';}applyObs();</script>"""
+        return head(prefix, lang, f"observatory/{rec['slug']}", x["title"], x["summary"], schema, langs=tuple(rec["i18n"])) + body + footer
+    body = head_block + f"""
 <h2>01 · {E(t['story'])}</h2>{prose_html(story_text)}
 <h2>02 · {E(t['question'])}</h2><p class="obs-q">“{E(x['question'])}”</p>
 <h2>03 · {E(t['deeper'])}</h2>{layers}
