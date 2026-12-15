@@ -297,7 +297,7 @@ body{overflow-x:hidden}
 .drawer .saga{padding-left:18px;font-size:.9rem;color:var(--text-muted)}
 .scrim{position:fixed;inset:0;background:rgba(5,8,20,.55);z-index:70;display:none}
 .scrim.open{display:block}
-@media(max-width:900px){.nav nav .desk{display:none}.burger{display:block}.nav nav{margin-left:auto}}
+header.site .wrap{width:min(1440px,95vw)}.nav{flex-wrap:nowrap}.nav nav{flex-wrap:nowrap;gap:14px}@media(max-width:1320px){.nav{gap:10px}.nav nav{gap:10px}.nav nav a{font-size:.88rem}.theme-btn .tlabel{display:none}}@media(max-width:1024px){.nav nav .desk{display:none}.burger{display:block}.nav nav{margin-left:auto}}
 /* Icon-first responsive: phones show icons and essentials, desktop shows full descriptions */
 @media(max-width:760px){
 .desc,.game-card p,.char-card small,#artHint,.card .desc{display:none!important}
@@ -460,3 +460,4 @@ main .eyebrow,main .pill,main .hub-badge,main .subj-kicker,main .chap-code,
 main .topic-code,main .chap-meta,main .meta,main .crumbs{font-size:.82em}
 main table{display:block;overflow-x:auto}
 @media(max-width:640px){.bento{grid-template-columns:1fr}}
+

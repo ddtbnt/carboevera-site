@@ -263,6 +263,14 @@ def app_page(lang, app, base, preview):
             page = page.replace(original, translated)
     return page.replace('aria-current="page"', 'aria-current="true"')
 
+# Canonical site header (Tho, 2026-12-15): every page, every section, same
+# main menu in the same order: Library, Read, Learn, Play & Discover, Apps,
+# Encyclopedia, Observatory, Theme, Language. This is the final navigation
+# step in the Pages workflow, so it also fixes Wiki/Observatory pages that
+# earlier steps skip, and pages copied last from publishing/.
+ENCYCLOPEDIA_LABEL = {'en':'Encyclopedia','vi':'Bách khoa tri thức','fr':'Encyclopédie'}
+OBSERVATORY_LABEL = {'en':'Observatory','vi':'Tản mạn','fr':'Observatoire'}
+
 FEEDBACK_LABEL = {
     'en': 'Reader feedback', 'vi': 'Góp ý độc giả',
     'fr': 'Avis des lecteurs', 'ja': '読者のフィードバック',
@@ -315,17 +323,58 @@ def add_navigation(text, lang):
                     return m.group()
                 return ''
             content = re.sub(r'<a\b[^>]*\bdata-ce-apps-nav\b[^>]*>.*?</a>', dedupe, content, flags=re.S)
-            return content
-        content, kept = re.subn(r'<a\b[^>]*\bdata-ce-apps-nav\b[^>]*>.*?</a>', link, content, count=1, flags=re.S)
-        if kept:
-            return content
-        return content.replace('</nav>', link+'</nav>', 1)
+        else:
+            content, kept = re.subn(r'<a\b[^>]*\bdata-ce-apps-nav\b[^>]*>.*?</a>', link, content, count=1, flags=re.S)
+            if not kept:
+                if '<span class="theme-wrap">' in content:
+                    content = content.replace('<span class="theme-wrap">', link+'<span class="theme-wrap">', 1)
+                else:
+                    content = content.replace('</nav>', link+'</nav>', 1)
+        if lang in ENCYCLOPEDIA_LABEL:
+            # Canonical Encyclopedia + Observatory right after Apps, on every
+            # page including Wiki/Observatory themselves; drop any earlier
+            # injected copies first so order and labels never drift.
+            for section in ('wiki', 'observatory'):
+                content = re.sub(
+                    rf'<a\b(?=[^>]*\bclass=["\'][^"\']*\bdesk\b)(?=[^>]*\bhref=["\']/{lang}/{section}/["\'])[^>]*>.*?</a>',
+                    '', content, flags=re.S | re.I)
+            pair = (f'<a data-knowledge-review class="desk" href="/{lang}/wiki/">{ENCYCLOPEDIA_LABEL[lang]}</a>'
+                    f'<a class="desk" href="/{lang}/observatory/">{OBSERVATORY_LABEL[lang]}</a>')
+            content = content.replace(link, link+pair, 1)
+        # Active state from the canonical URL section.
+        canon = re.search(r'rel="canonical" href="https://carboevera\.com(/[^"]*)"', text)
+        section = ''
+        if canon:
+            parts = [x for x in canon.group(1).split('/') if x]
+            if len(parts) > 1:
+                section = parts[1]
+        targets = {'read': f'/{lang}/read/', 'learn': f'/{lang}/learn/',
+                   'apps': href, 'wiki': f'/{lang}/wiki/',
+                   'observatory': f'/{lang}/observatory/'}
+        if section == 'adventure':
+            targets = {'adventure': '/adventure/' if lang == 'en' else f'/{lang}/adventure/'}
+        want = targets.get(section)
+        if want:
+            def mark(m):
+                tag = m.group()
+                tag = re.sub(r'\saria-current="[^"]*"', '', tag)
+                if f'href="{want}"' in tag and 'data-ce-lang' not in tag:
+                    tag = tag.replace('>', ' aria-current="page">', 1)
+                return tag
+            content = re.sub(r'<a\b[^>]*\bclass="[^"]*\bdesk\b[^"]*"[^>]*>', mark, content)
+        return content
 
     def drawer(match):
         content = strip_about(match.group())
-        link = f'<a data-ce-apps-drawer href="{href}"{active}>{label}</a>'
+        trio = f'<a data-ce-apps-drawer href="{href}"{active}>{label}</a>'
+        if lang in ENCYCLOPEDIA_LABEL:
+            trio += (f'<a href="/{lang}/wiki/">{ENCYCLOPEDIA_LABEL[lang]}</a>'
+                     f'<a href="/{lang}/observatory/">{OBSERVATORY_LABEL[lang]}</a>')
+            for section in ('wiki', 'observatory'):
+                content = re.sub(rf'<a\b(?=[^>]*\bhref=["\']/{lang}/{section}/["\'])[^>]*>.*?</a>',
+                                 '', content, flags=re.S | re.I)
         content = re.sub(r'<a\b[^>]*\bdata-ce-apps-drawer\b[^>]*>.*?</a>', '', content, flags=re.S)
-        return content.replace('</h3>', '</h3>'+link, 1)
+        return content.replace('</h3>', '</h3>'+trio, 1)
 
     text = re.sub(r'<header\b[^>]*>.*?</header>', header, text, count=1, flags=re.S)
     text = re.sub(r'<aside\b[^>]*\bid="drawer"[^>]*>.*?</aside>', drawer, text, count=1, flags=re.S)
@@ -426,5 +475,6 @@ if __name__ == '__main__':
     args = parser.parse_args()
     integrate(root, args.site, catalog_path=root/'publishing/app-catalog.json', css_path=root/'publishing/app-directory.css')
     print('Generated app directory/navigation and verified configured release artifacts')
+
 
 

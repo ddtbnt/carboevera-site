@@ -97,6 +97,29 @@ class Apps(unittest.TestCase):
                 self.assertIn(f'href="/{lang}/about/"',footer)
                 self.assertIn('<footer class="site">',footer)
 
+    def test_canonical_header_every_section(self):
+        # Wiki/Observatory pages themselves must keep the full main menu:
+        # Library, Read, Learn, Play, Apps, Encyclopedia, Observatory.
+        labels={'en':('Apps','Encyclopedia','Observatory'),
+                'vi':('Ứng dụng','Bách khoa tri thức','Tản mạn'),
+                'fr':('Applications','Encyclopédie','Observatoire')}
+        for lang,(apps,enc,obs) in labels.items():
+            text=(f'<link rel="canonical" href="https://carboevera.com/{lang}/wiki/">'
+                  f'<header class="site"><nav><a class="desk" href="/{lang}/read/">Read</a>'
+                  f'<a class="desk" href="/{lang}/feedback/">Feedback</a>'
+                  f'<span class="theme-wrap"></span></nav></header>'
+                  '<aside id="drawer"><h3>CarboEvera</h3></aside>'
+                  '<main>x</main><footer>CarboEvera</footer></body>')
+            result=add_navigation(text,lang)
+            header=result.split('</header>')[0]
+            order=[header.index(f'>{x}</a>') for x in (apps,enc,obs)]
+            self.assertEqual(order,sorted(order))
+            self.assertIn(f'href="/{lang}/wiki/" aria-current="page">{enc}</a>',header)
+            drawer=result.split('id="drawer"')[1].split('</aside>')[0]
+            for x in (apps,enc,obs): self.assertIn(f'>{x}</a>',drawer)
+            self.assertEqual(result,add_navigation(result,lang))
+
 if __name__=='__main__':unittest.main()
+
 
 
