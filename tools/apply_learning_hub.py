@@ -224,7 +224,7 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         f'<p class="lh-small">{E(T["continue_note"])} <a href="{st.href(lang, "dashboard/")}">{E(T["continue_journey"])}</a> · '
         f'<button type="button" class="lh-link" id="lhForget">{E(T["continue_clear"])}</button></p></section>')
     steps = "".join(f'<li><span aria-hidden="true">{STEP_ICONS[s]}</span><b>{E(T["step_names"][s])}</b></li>' for s in cfg["steps"])
-    # 1. The climb: five stages down one line that fills as you scroll.
+    # 1. The climb: six age-appropriate stages down one line that fills as you scroll.
     rungs = []
     for k, j in enumerate(J):
         t = T["journey"][j["id"]]
@@ -691,7 +691,7 @@ def load_config(path: Path) -> dict:
     assert cfg["schema_version"] == 1
     ids = [j["id"] for j in cfg["journeys"]] + [f["id"] for f in cfg["foundations"]]
     assert len(ids) == len(set(ids)), "duplicate journey or foundation id"
-    assert len(cfg["journeys"]) == 5 and len(cfg["foundations"]) == 5
+    assert len(cfg["journeys"]) == 6 and len(cfg["foundations"]) == 5
     for j in cfg["journeys"]:
         assert set(j["levels"]) <= set(cfg["levels"]), j["id"]
     for lang in LANGS:
@@ -748,3 +748,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

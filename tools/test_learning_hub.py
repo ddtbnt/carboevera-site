@@ -5,7 +5,7 @@
 - every subject card, laboratory card, resource, filter control and source
   link that existed before is still there;
 - every internal link in <main> resolves to a file under site/;
-- one h1, unique ids, and EN/VI/FR all carry the five journeys;
+- one h1, unique ids, and EN/VI/FR all carry the six age-appropriate journeys;
 - the landing stays short: no ladders, worlds or pathways, no collapsed lists;
 - the roadmap page carries the five foundations and three full ladders, the
   explore page the 8 worlds and 6 pathways, the Mathematics page its ladder,
@@ -127,3 +127,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
