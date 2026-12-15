@@ -195,8 +195,9 @@
    "status": "proposed",
    "disciplines": [
     "philosophy",
-    "psychology",
     "mathematics",
+    "psychology",
+    "sociology",
     "culture"
    ],
    "featured": true,
@@ -237,7 +238,9 @@
      "slug": "astronomy",
      "url": "/vi/wiki/astronomy/"
     }
-   ]
+   ],
+   "version": "3.0",
+   "updated": "2026-12-15"
   },
   {
    "id": "CE-MAT-000001",

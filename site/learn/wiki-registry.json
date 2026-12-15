@@ -300,8 +300,9 @@
    "status": "proposed",
    "disciplines": [
     "philosophy",
-    "psychology",
     "mathematics",
+    "psychology",
+    "sociology",
     "culture"
    ],
    "featured": true,
@@ -373,7 +374,9 @@
    "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
    "backlinks": [
     "bad-luck"
-   ]
+   ],
+   "version": "3.0",
+   "updated": "2026-12-15"
   },
   {
    "id": "CE-MAT-000001",

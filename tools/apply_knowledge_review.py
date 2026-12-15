@@ -208,3 +208,18 @@ for _loc in ("en", "vi", "fr"):
         _dst.parent.mkdir(parents=True, exist_ok=True)
         _shutil.copyfile(_src, _dst)
         print(f"Wiki knowledge-system home published for {_loc}")
+
+# Good Luck V3.0 FR page (canonical CE-CON-000001): published last so the
+# EN/VI workflow above never overwrites it.
+_src = Path("publishing/wiki-good-luck/fr.html")
+if _src.is_file():
+    _dst = ROOT / "fr" / "wiki" / "good-luck" / "index.html"
+    _dst.parent.mkdir(parents=True, exist_ok=True)
+    _shutil.copyfile(_src, _dst)
+    print("Good Luck V3.0 FR page published")
+_src = Path("publishing/wiki-good-luck/fr-bad-luck.html")
+if _src.is_file():
+    _dst = ROOT / "fr" / "wiki" / "bad-luck" / "index.html"
+    _dst.parent.mkdir(parents=True, exist_ok=True)
+    _shutil.copyfile(_src, _dst)
+    print("Bad Luck FR page published")
