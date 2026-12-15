@@ -42,6 +42,8 @@ The group looked at one another.
 
 They began to trace the direction of the light. After a while, Byte discovered a dry branch with a very strange shape lying between the lamp and the wall.
 
+[[OBS-IMAGE]]
+
 Carbo picked the branch up.
 
 The shadow vanished at once!

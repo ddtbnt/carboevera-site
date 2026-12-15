@@ -8,6 +8,10 @@ PDF button + print stylesheet (Part I only). A story missing any of
 these is not up to standard and must not publish. Pre-publish check:
 boundary visible desktop/mobile/3 themes, explanation length measured,
 links intact, test print/PDF story-only with correct diacritics.
+Illustration rule (Tho, 2026-12-15): a story image sits INSIDE Part I
+at the climax/turning point it depicts (marker [[OBS-IMAGE]] on its own
+line in the story markdown), not only at the opening; the same image is
+the hub card cover / og:image, and prints in place in the story PDF.
 Reuses the site preface shell (header/mega menu/themes) like publish_stories.
 """
 import html, json, re
@@ -16,6 +20,7 @@ from observatory_registry import DOMAINS, CONCEPT_SLUG, CONCEPT_LABEL, shard_rec
 
 E = lambda s: html.escape(str(s), quote=True)
 BASE = "https://carboevera.com"
+IMAGE_MARKER = "[[OBS-IMAGE]]"  # own line in story md: illustration anchor
 L = {
  "vi": dict(name="Tản mạn", hero="Những câu chuyện đời thường mở ra câu hỏi khoa học & biện chứng",
    lead="Tản mạn kết nối câu chuyện đời thường với tư duy khoa học — kể chuyện để mở câu hỏi, không để chứng minh sẵn một kết luận.",
@@ -71,7 +76,7 @@ CSS = """
 .obs-story-part{border:1px solid var(--border,#8884);border-radius:20px;padding:1.2rem 1.4rem;background:var(--surface,transparent)}
 .obs-end{text-align:center;letter-spacing:.2em;opacity:.75;margin:1.4rem 0 .2rem}
 .obs-divider{border:0;border-top:3px double var(--gold2,#c9a227);margin:2.6rem 0 0}
-.obs-cover{margin:0 0 1.2rem}.obs-cover img{width:100%;height:auto;display:block;border-radius:16px}
+.obs-cover{margin:1.2rem 0}.obs-cover img{width:100%;height:auto;display:block;border-radius:16px}
 .obs-cover figcaption{font-size:.8em;opacity:.8;margin-top:.45rem;text-align:center}
 .cehub-thumb{display:block}.cehub-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
 .obs-print-head{display:none}
@@ -353,11 +358,23 @@ def article_page(out_site, lang, rec, records, story_text):
         img = rec["image"]
         og_image = img.get("og") or img["src"]
         schema["image"] = BASE + og_image
-        cover = (f'<figure class="obs-cover"><img src="{img["src"]}" '
-                 f'srcset="{img["thumb"]} 640w, {img["src"]} {img["width"]}w" '
-                 f'sizes="(max-width:700px) 92vw, 1088px" alt="{E(img["alt"][lang])}" '
-                 f'width="{img["width"]}" height="{img["height"]}" fetchpriority="high">'
-                 f'<figcaption>{E(img["caption"][lang])}</figcaption></figure>')
+        def _figure(priority):
+            load = 'fetchpriority="high"' if priority else 'loading="lazy" decoding="async"'
+            return (f'<figure class="obs-cover"><img src="{img["src"]}" '
+                    f'srcset="{img["thumb"]} 640w, {img["src"]} {img["width"]}w" '
+                    f'sizes="(max-width:700px) 92vw, 1088px" alt="{E(img["alt"][lang])}" '
+                    f'width="{img["width"]}" height="{img["height"]}" {load}>'
+                    f'<figcaption>{E(img["caption"][lang])}</figcaption></figure>')
+        cover = _figure(True)
+
+    def story_html(text):
+        """Render Part I; [[OBS-IMAGE]] anchors the illustration mid-story
+        at the turning point it depicts. No marker -> opening of Part I."""
+        if IMAGE_MARKER in text:
+            before, _, after = text.partition(IMAGE_MARKER)
+            fig = _figure(False) if rec.get("image") else ""
+            return prose_html(before) + fig + prose_html(after)
+        return cover + prose_html(text)
     head_block = f"""<main id="main"><div class="obs-wrap obs-article" id="obsArticle">
 <p class="obs-meta"><a href="/{lang}/observatory/">{E(t['name'])}</a> · {rec['id']} ·
 {E(DOMAINS[rec['primary_domain']][lang][0])} · {rec['reading_minutes']} {E(t['minutes'])}
@@ -369,14 +386,14 @@ def article_page(out_site, lang, rec, records, story_text):
                   f'<h1>{E(x["title"])}</h1><p>{BASE}{x["url"]} · {rec["updated"]}</p></div>')
     part1_open = (f'<p><span class="obs-part-label">{E(t["part1"])}</span> '
                   f'<button class="obs-fontbtn obs-no-print" type="button" onclick="window.print()">'
-                  f'⎙ {E(t["print_story"])}</button></p><section class="obs-story-part">{print_head}{cover}')
+                  f'⎙ {E(t["print_story"])}</button></p><section class="obs-story-part">{print_head}')
     divider = (f'<p class="obs-end">{E(t["end_story"])}</p></section>'
                f'<hr class="obs-divider"><p><span class="obs-part-label">{E(t["part2"])}</span></p>'
                f'<section class="obs-explain-part">')
     if rec.get("full"):
         story_md, sep, expl_md = story_text.partition("\n## 02")
         expl_html = prose_html("## 02" + expl_md) if sep else ""
-        body = head_block + part1_open + prose_html(story_md) + divider + expl_html + f"""
+        body = head_block + part1_open + story_html(story_md) + divider + expl_html + f"""
 </section><h3>{E(t['related'])}</h3><ul>{rel}</ul>
 <nav class="obs-nav">{nav}</nav></div></main>"""
         body += """<script>let obsScale=parseFloat(localStorage.getItem('ce-obs-scale')||'1');
@@ -386,7 +403,7 @@ function applyObs(){document.getElementById('obsArticle').style.fontSize=
 'calc(var(--ce-body-size) * '+obsScale+')';}applyObs();</script>"""
         return head(prefix, lang, f"observatory/{rec['slug']}", x["title"], x["summary"], schema, langs=tuple(rec["i18n"]), og_image=og_image) + body + footer
     body = head_block + part1_open + f"""
-<h2>01 · {E(t['story'])}</h2>{prose_html(story_text)}""" + divider + f"""
+<h2>01 · {E(t['story'])}</h2>{story_html(story_text)}""" + divider + f"""
 <h2>02 · {E(t['question'])}</h2><p class="obs-q">“{E(x['question'])}”</p>
 <h2>03 · {E(t['deeper'])}</h2>{layers}
 <h2>04 · {E(t['ideas'])}</h2><p>{concepts}</p>{planned}

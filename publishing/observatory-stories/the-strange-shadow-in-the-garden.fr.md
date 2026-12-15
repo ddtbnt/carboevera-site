@@ -42,6 +42,8 @@ Le groupe se regarda.
 
 Ils commencèrent à suivre la direction de la lumière. Après un moment, Byte découvrit une branche sèche, de forme très étrange, posée entre la lampe et le mur.
 
+[[OBS-IMAGE]]
+
 Carbo souleva la branche.
 
 L'ombre disparut aussitôt !

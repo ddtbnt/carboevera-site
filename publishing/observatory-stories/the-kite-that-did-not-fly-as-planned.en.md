@@ -60,6 +60,8 @@ Byte told her the whole plan and the disappointing result.
 
 Mother Hydra looked at the kites and asked gently:
 
+[[OBS-IMAGE]]
+
 — What did you do to prepare for today's kite flying?
 
 Carbo answered:

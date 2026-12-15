@@ -60,6 +60,8 @@ Byte lui raconta tout le plan et le résultat décevant.
 
 Maman Hydra regarda les cerfs-volants et demanda doucement :
 
+[[OBS-IMAGE]]
+
 — Qu'avez-vous fait pour préparer le vol d'aujourd'hui ?
 
 Carbo répondit :

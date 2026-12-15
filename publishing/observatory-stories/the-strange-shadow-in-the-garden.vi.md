@@ -42,6 +42,8 @@ Cả nhóm nhìn nhau.
 
 Cả nhóm bắt đầu lần theo hướng ánh sáng. Sau một hồi tìm kiếm, Byte phát hiện một cành cây khô có hình dạng rất kỳ lạ đang nằm giữa ngọn đèn và bức tường.
 
+[[OBS-IMAGE]]
+
 Carbo thử nhấc cành cây lên.
 
 Chiếc bóng lập tức biến mất!

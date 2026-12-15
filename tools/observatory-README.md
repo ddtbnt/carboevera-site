@@ -97,8 +97,12 @@ A story may carry a cover image via the registry `image` field:
 files under `/observatory/assets/` (source in
 `publishing/observatory/assets/`, applied last by the workflow).
 Optimized WebP (~1024px wide) + 640px thumb + JPG for og:image.
-The generator places it at the opening of Part I with caption,
-as hub/featured card thumbnail, og:image/twitter card, Article
-schema image, and inside the story-only print/PDF. Alt text and
+Placement rule (Tho, 2026-12-15): the illustration sits INSIDE Part I
+at the climax/turning point it depicts — put `[[OBS-IMAGE]]` on its
+own line in the story markdown at that paragraph (generator renders
+the figure with caption there, lazy-loaded; no marker = opening of
+Part I as fallback). The same image is the hub/featured card cover
+thumbnail, og:image/twitter card and Article schema image, and it
+prints in place inside the story-only print/PDF. Alt text and
 caption are required in every language the story has (validate
 enforces this).

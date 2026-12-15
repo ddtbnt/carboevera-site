@@ -60,6 +60,8 @@ Byte kể lại toàn bộ kế hoạch và kết quả không như mong đợi.
 
 Mẹ Hydra nhìn những chiếc diều rồi nhẹ nhàng hỏi:
 
+[[OBS-IMAGE]]
+
 — Các con đã làm những gì để chuẩn bị cho buổi thả diều hôm nay?
 
 Carbo trả lời:
