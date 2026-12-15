@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "count": 18,
+ "count": 19,
  "disciplines": [
   "mathematics",
   "physics",
@@ -349,6 +349,11 @@
      "type": "contrasts_with",
      "target": "bad-luck",
      "target_id": "CE-CON-000002"
+    },
+    {
+     "type": "depends_on",
+     "target": "good",
+     "target_id": "CE-CON-000003"
     }
    ],
    "resource_links": [
@@ -373,10 +378,90 @@
    ],
    "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
    "backlinks": [
-    "bad-luck"
+    "bad-luck",
+    "good"
+   ]
+  },
+  {
+   "id": "CE-CON-000003",
+   "slug": "good",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "psychology",
+    "sociology",
+    "culture"
    ],
-   "version": "3.0",
-   "updated": "2026-12-15"
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Good",
+    "vi": "Tốt",
+    "fr": "Le bien"
+   },
+   "short_definition": {
+    "en": "Good is a positive evaluative quality attributed to a person, thing, action, condition, or outcome when it contributes to, supports, or fulfills a defined value, need, purpose, or standard within a particular context.",
+    "vi": "Tốt là phẩm chất đánh giá tích cực được gán cho một con người, sự vật, hành động, trạng thái hoặc kết quả khi nó đóng góp vào, hỗ trợ hoặc đáp ứng một giá trị, nhu cầu, mục đích hay tiêu chuẩn đã xác định trong một bối cảnh cụ thể.",
+    "fr": "Le bien est une qualité évaluative positive attribuée à une personne, une chose, une action, un état ou un résultat lorsqu'il contribue à une valeur, un besoin, un but ou une norme définis, les soutient ou les accomplit dans un contexte particulier."
+   },
+   "synonyms": {
+    "en": [
+     "good",
+     "goodness"
+    ],
+    "vi": [
+     "tốt",
+     "cái tốt",
+     "điều tốt"
+    ],
+    "fr": [
+     "bien",
+     "bon"
+    ]
+   },
+   "article_url": {
+    "en": "/en/wiki/good/",
+    "vi": "/vi/wiki/good/",
+    "fr": "/fr/wiki/good/"
+   },
+   "relations": [
+    {
+     "type": "broader_than",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "broader_than",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": {
+      "en": "/en/wiki/",
+      "vi": "/vi/wiki/",
+      "fr": "/fr/wiki/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
+   "backlinks": [
+    "bad-luck",
+    "good-luck"
+   ]
   },
   {
    "id": "CE-MAT-000001",
@@ -1700,6 +1785,11 @@
      "type": "contrasts_with",
      "target": "good-luck",
      "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "depends_on",
+     "target": "good",
+     "target_id": "CE-CON-000003"
     }
    ],
    "resource_links": [
@@ -1724,10 +1814,9 @@
    ],
    "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
    "backlinks": [
+    "good",
     "good-luck"
-   ],
-   "version": "1.0",
-   "updated": "2026-12-15"
+   ]
   },
   {
    "id": "CE-PHY-000002",

@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "en",
- "count": 18,
+ "count": 19,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -223,10 +223,16 @@
      "type": "contrasts_with",
      "target": "bad-luck",
      "target_id": "CE-CON-000002"
+    },
+    {
+     "type": "depends_on",
+     "target": "good",
+     "target_id": "CE-CON-000003"
     }
    ],
    "backlinks": [
-    "bad-luck"
+    "bad-luck",
+    "good"
    ],
    "resource_links": [
     {
@@ -239,9 +245,60 @@
      "slug": "astronomy",
      "url": "/en/wiki/astronomy/"
     }
+   ]
+  },
+  {
+   "id": "CE-CON-000003",
+   "slug": "good",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "psychology",
+    "sociology",
+    "culture"
    ],
-   "version": "3.0",
-   "updated": "2026-12-15"
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Good",
+   "short_definition": "Good is a positive evaluative quality attributed to a person, thing, action, condition, or outcome when it contributes to, supports, or fulfills a defined value, need, purpose, or standard within a particular context.",
+   "synonyms": [
+    "good",
+    "goodness"
+   ],
+   "article_url": "/en/wiki/good/",
+   "relations": [
+    {
+     "type": "broader_than",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "broader_than",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "backlinks": [
+    "bad-luck",
+    "good-luck"
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": "/en/wiki/"
+    }
+   ]
   },
   {
    "id": "CE-MAT-000001",
@@ -1119,9 +1176,15 @@
      "type": "contrasts_with",
      "target": "good-luck",
      "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "depends_on",
+     "target": "good",
+     "target_id": "CE-CON-000003"
     }
    ],
    "backlinks": [
+    "good",
     "good-luck"
    ],
    "resource_links": [
@@ -1135,9 +1198,7 @@
      "slug": "astronomy",
      "url": "/en/wiki/astronomy/"
     }
-   ],
-   "version": "1.0",
-   "updated": "2026-12-15"
+   ]
   },
   {
    "id": "CE-PHY-000002",

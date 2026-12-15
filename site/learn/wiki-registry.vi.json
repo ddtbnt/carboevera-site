@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "vi",
- "count": 18,
+ "count": 19,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -222,10 +222,16 @@
      "type": "contrasts_with",
      "target": "bad-luck",
      "target_id": "CE-CON-000002"
+    },
+    {
+     "type": "depends_on",
+     "target": "good",
+     "target_id": "CE-CON-000003"
     }
    ],
    "backlinks": [
-    "bad-luck"
+    "bad-luck",
+    "good"
    ],
    "resource_links": [
     {
@@ -238,9 +244,61 @@
      "slug": "astronomy",
      "url": "/vi/wiki/astronomy/"
     }
+   ]
+  },
+  {
+   "id": "CE-CON-000003",
+   "slug": "good",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "psychology",
+    "sociology",
+    "culture"
    ],
-   "version": "3.0",
-   "updated": "2026-12-15"
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Tốt",
+   "short_definition": "Tốt là phẩm chất đánh giá tích cực được gán cho một con người, sự vật, hành động, trạng thái hoặc kết quả khi nó đóng góp vào, hỗ trợ hoặc đáp ứng một giá trị, nhu cầu, mục đích hay tiêu chuẩn đã xác định trong một bối cảnh cụ thể.",
+   "synonyms": [
+    "tốt",
+    "cái tốt",
+    "điều tốt"
+   ],
+   "article_url": "/vi/wiki/good/",
+   "relations": [
+    {
+     "type": "broader_than",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "broader_than",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "backlinks": [
+    "bad-luck",
+    "good-luck"
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": "/vi/wiki/"
+    }
+   ]
   },
   {
    "id": "CE-MAT-000001",
@@ -1123,9 +1181,15 @@
      "type": "contrasts_with",
      "target": "good-luck",
      "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "depends_on",
+     "target": "good",
+     "target_id": "CE-CON-000003"
     }
    ],
    "backlinks": [
+    "good",
     "good-luck"
    ],
    "resource_links": [
@@ -1139,9 +1203,7 @@
      "slug": "astronomy",
      "url": "/vi/wiki/astronomy/"
     }
-   ],
-   "version": "1.0",
-   "updated": "2026-12-15"
+   ]
   },
   {
    "id": "CE-PHY-000002",
