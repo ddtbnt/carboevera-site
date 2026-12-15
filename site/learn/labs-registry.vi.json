@@ -1,0 +1,337 @@
+{
+ "schema_version": 1,
+ "lang": "vi",
+ "count": 11,
+ "labs": [
+  {
+   "id": "lab-keplers-laws",
+   "slug": "keplers-laws",
+   "type": "laboratory",
+   "status": "published",
+   "title": "Phòng thí nghiệm Kepler — hình dạng, tốc độ, chu kỳ",
+   "description": "Ba mô hình trong một phòng thí nghiệm: hình học elip, diện tích quét bằng nhau trong thời gian bằng nhau và T² ∝ a³ theo khối lượng trung tâm.",
+   "keywords": "định luật Kepler elip quỹ đạo chu kỳ diện tích phòng thí nghiệm",
+   "primary_subject": "astronomy",
+   "related_subjects": [
+    "physics",
+    "math"
+   ],
+   "level": "intermediate",
+   "depth": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "tags": [
+    "kepler",
+    "ellipse",
+    "orbit",
+    "period",
+    "area law",
+    "two-body"
+   ],
+   "featured": true,
+   "added_date": "2026-12-15",
+   "article_url": "/vi/learn/wiki/keplers-laws/#kepler-lab",
+   "simulation_url": "/learn/simulations/kepler-laboratory.html?lang=vi"
+  },
+  {
+   "id": "lab-earth-sun-orbit",
+   "slug": "earth-sun-orbit",
+   "type": "laboratory",
+   "status": "published",
+   "title": "Trái Đất quanh Mặt Trời (1 AU)",
+   "description": "Bốn mùa do trục nghiêng 23.44°, không phải do khoảng cách!",
+   "keywords": "earth heliocentric orbit & axial obliquity earth sun seasons axial tilt au",
+   "primary_subject": "astronomy",
+   "related_subjects": [
+    "physics",
+    "geography",
+    "math"
+   ],
+   "level": "beginner",
+   "depth": [
+    "L0",
+    "L1",
+    "L2"
+   ],
+   "tags": [
+    "earth",
+    "sun",
+    "seasons",
+    "axial tilt",
+    "au"
+   ],
+   "featured": false,
+   "added_date": "2026-12-14",
+   "article_url": "/vi/learn/astronomy/earth-sun-orbit/",
+   "simulation_url": "/learn/simulations/orbital-lab.html?embed=1&lang=vi#earth_sun"
+  },
+  {
+   "id": "lab-earth-moon-orbit",
+   "slug": "earth-moon-orbit",
+   "type": "laboratory",
+   "status": "published",
+   "title": "Hệ Trái Đất – Mặt Trăng (i = 5.14°)",
+   "description": "Góc nghiêng 5.14° giải thích vì sao không có nhật thực mỗi tháng!",
+   "keywords": "earth–moon system & lunar orbital inclination moon eclipse inclination tides",
+   "primary_subject": "astronomy",
+   "related_subjects": [
+    "physics"
+   ],
+   "level": "beginner",
+   "depth": [
+    "L0",
+    "L1",
+    "L2"
+   ],
+   "tags": [
+    "moon",
+    "eclipse",
+    "inclination",
+    "tides"
+   ],
+   "featured": false,
+   "added_date": "2026-12-14",
+   "article_url": "/vi/learn/astronomy/earth-moon-orbit/",
+   "simulation_url": "/learn/simulations/orbital-lab.html?embed=1&lang=vi#earth_moon"
+  },
+  {
+   "id": "lab-eight-planets-kepler",
+   "slug": "eight-planets-kepler",
+   "type": "laboratory",
+   "status": "published",
+   "title": "Toàn cảnh 8 Hành tinh Hệ Mặt Trời",
+   "description": "Hành tinh càng xa Mặt Trời chuyển động càng chậm: T² = a³",
+   "keywords": "solar system planetary architecture & kepler's third law planets kepler period solar system",
+   "primary_subject": "astronomy",
+   "related_subjects": [
+    "physics",
+    "math"
+   ],
+   "level": "intermediate",
+   "depth": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "tags": [
+    "planets",
+    "kepler",
+    "period",
+    "solar system"
+   ],
+   "featured": false,
+   "added_date": "2026-12-14",
+   "article_url": "/vi/learn/astronomy/eight-planets-kepler/",
+   "simulation_url": "/learn/simulations/orbital-lab.html?embed=1&lang=vi#solar_system_8"
+  },
+  {
+   "id": "lab-geostationary-orbit",
+   "slug": "geostationary-orbit",
+   "type": "laboratory",
+   "status": "published",
+   "title": "Vệ tinh Địa tĩnh (GEO — 35,786 km)",
+   "description": "Quay đồng nhịp với Trái Đất: Đứng yên trên bầu trời tại một kinh độ!",
+   "keywords": "geostationary earth orbit (geo) geo satellite geostationary longitude",
+   "primary_subject": "astronomy",
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "level": "beginner",
+   "depth": [
+    "L1",
+    "L2"
+   ],
+   "tags": [
+    "geo",
+    "satellite",
+    "geostationary",
+    "longitude"
+   ],
+   "featured": false,
+   "added_date": "2026-12-14",
+   "article_url": "/vi/learn/astronomy/geostationary-orbit/",
+   "simulation_url": "/learn/simulations/orbital-lab.html?embed=1&lang=vi#geo_satellite"
+  },
+  {
+   "id": "lab-leo-iss-orbit",
+   "slug": "leo-iss-orbit",
+   "type": "laboratory",
+   "status": "published",
+   "title": "Quỹ đạo Tầm thấp LEO & Trạm ISS (~408 km)",
+   "description": "Bay 15.5 vòng mỗi ngày với tốc độ 27,600 km/h (gấp 22 lần tốc độ âm thanh)!",
+   "keywords": "low earth orbit (leo) & international space station leo iss satellite low earth orbit",
+   "primary_subject": "astronomy",
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "level": "beginner",
+   "depth": [
+    "L1",
+    "L2"
+   ],
+   "tags": [
+    "leo",
+    "iss",
+    "satellite",
+    "low earth orbit"
+   ],
+   "featured": false,
+   "added_date": "2026-12-14",
+   "article_url": "/vi/learn/astronomy/leo-iss-orbit/",
+   "simulation_url": "/learn/simulations/orbital-lab.html?embed=1&lang=vi#leo_iss"
+  },
+  {
+   "id": "lab-sun-synchronous-orbit",
+   "slug": "sun-synchronous-orbit",
+   "type": "laboratory",
+   "status": "published",
+   "title": "Quỹ đạo Đồng bộ Mặt Trời (SSO · i ≈ 98°)",
+   "description": "Lợi dụng chỗ phình xích đạo của Trái Đất (J2) để mặt phẳng quỹ đạo xoay 360°/năm!",
+   "keywords": "sun-synchronous orbit (sso) sso sun-synchronous j2 earth observation",
+   "primary_subject": "astronomy",
+   "related_subjects": [
+    "physics",
+    "geography"
+   ],
+   "level": "intermediate",
+   "depth": [
+    "L2",
+    "L3"
+   ],
+   "tags": [
+    "sso",
+    "sun-synchronous",
+    "j2",
+    "earth observation"
+   ],
+   "featured": false,
+   "added_date": "2026-12-14",
+   "article_url": "/vi/learn/astronomy/sun-synchronous-orbit/",
+   "simulation_url": "/learn/simulations/orbital-lab.html?embed=1&lang=vi#sso_orbit"
+  },
+  {
+   "id": "lab-hohmann-transfer-mars",
+   "slug": "hohmann-transfer-mars",
+   "type": "laboratory",
+   "status": "published",
+   "title": "Quỹ đạo Chuyển tiếp Hohmann (Trái Đất → Hỏa)",
+   "description": "Không bay đường thẳng! Tàu bay theo nửa hình elip tiếp tuyến với cả hai quỹ đạo.",
+   "keywords": "hohmann transfer orbit (earth to mars) hohmann mars transfer mission",
+   "primary_subject": "astronomy",
+   "related_subjects": [
+    "physics",
+    "math"
+   ],
+   "level": "advanced",
+   "depth": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "tags": [
+    "hohmann",
+    "mars",
+    "transfer",
+    "mission"
+   ],
+   "featured": false,
+   "added_date": "2026-12-14",
+   "article_url": "/vi/learn/astronomy/hohmann-transfer-mars/",
+   "simulation_url": "/learn/simulations/orbital-lab.html?embed=1&lang=vi#hohmann_mars"
+  },
+  {
+   "id": "lab-galilean-moons-resonance",
+   "slug": "galilean-moons-resonance",
+   "type": "laboratory",
+   "status": "published",
+   "title": "Hệ Vệ tinh Galileo (Cộng hưởng Laplace 1:2:4)",
+   "description": "Cứ Io quay 4 vòng thì Europa quay 2 vòng và Ganymede quay đúng 1 vòng!",
+   "keywords": "galilean moons & laplace orbital resonance jupiter galilean moons resonance laplace",
+   "primary_subject": "astronomy",
+   "related_subjects": [
+    "physics",
+    "math"
+   ],
+   "level": "intermediate",
+   "depth": [
+    "L2",
+    "L3"
+   ],
+   "tags": [
+    "jupiter",
+    "galilean moons",
+    "resonance",
+    "laplace"
+   ],
+   "featured": false,
+   "added_date": "2026-12-14",
+   "article_url": "/vi/learn/astronomy/galilean-moons-resonance/",
+   "simulation_url": "/learn/simulations/orbital-lab.html?embed=1&lang=vi#galileo_moons"
+  },
+  {
+   "id": "lab-halley-comet-orbit",
+   "slug": "halley-comet-orbit",
+   "type": "laboratory",
+   "status": "published",
+   "title": "Sao chổi Halley (e = 0.967, Nghịch hành 162°)",
+   "description": "Bay cực nhanh ở Cận nhật (54.6 km/s) và cực chậm ở Viễn nhật (0.91 km/s)!",
+   "keywords": "1p/halley retrograde highly eccentric orbit halley comet eccentricity retrograde",
+   "primary_subject": "astronomy",
+   "related_subjects": [
+    "physics",
+    "math"
+   ],
+   "level": "intermediate",
+   "depth": [
+    "L1",
+    "L2",
+    "L3"
+   ],
+   "tags": [
+    "halley",
+    "comet",
+    "eccentricity",
+    "retrograde"
+   ],
+   "featured": false,
+   "added_date": "2026-12-14",
+   "article_url": "/vi/learn/astronomy/halley-comet-orbit/",
+   "simulation_url": "/learn/simulations/orbital-lab.html?embed=1&lang=vi#halley_comet"
+  },
+  {
+   "id": "lab-lagrange-l1-l2-halo",
+   "slug": "lagrange-l1-l2-halo",
+   "type": "laboratory",
+   "status": "published",
+   "title": "Điểm Lagrange L1 & L2 (Quỹ đạo Halo JWST)",
+   "description": "Lực hấp dẫn Mặt Trời + Trái Đất cân bằng lực ly tâm: Vệ tinh đồng hành cùng Trái Đất!",
+   "keywords": "sun–earth lagrange points (l1, l2) & halo orbits lagrange jwst halo orbit three-body",
+   "primary_subject": "astronomy",
+   "related_subjects": [
+    "physics",
+    "math"
+   ],
+   "level": "advanced",
+   "depth": [
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "tags": [
+    "lagrange",
+    "jwst",
+    "halo orbit",
+    "three-body"
+   ],
+   "featured": false,
+   "added_date": "2026-12-14",
+   "article_url": "/vi/learn/astronomy/lagrange-l1-l2-halo/",
+   "simulation_url": "/learn/simulations/orbital-lab.html?embed=1&lang=vi#lagrange_l1_l2"
+  }
+ ]
+}
