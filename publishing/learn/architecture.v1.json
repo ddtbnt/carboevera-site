@@ -1,0 +1,1242 @@
+{
+ "schema": "ce.learn.architecture.v1",
+ "_note": "Phase 1 content model of the Interdisciplinary Learning Architecture. Every ref must resolve to content that exists today (checked by tools/learn_graph.py). A pathway step with no refs is a declared gap, never a placeholder page. Existing IDs are kept as they are.",
+ "vocab": {
+  "levels": [
+   {
+    "id": "L0",
+    "name": {
+     "en": "Exposure",
+     "vi": "Tiếp xúc",
+     "fr": "Exposition"
+    },
+    "ability": {
+     "en": "Encounter and observe",
+     "vi": "Tiếp xúc, quan sát",
+     "fr": "Rencontrer et observer"
+    }
+   },
+   {
+    "id": "L1",
+    "name": {
+     "en": "Recognition",
+     "vi": "Nhận biết",
+     "fr": "Reconnaissance"
+    },
+    "ability": {
+     "en": "Identify, name and tell apart",
+     "vi": "Nhận biết, gọi tên, phân biệt",
+     "fr": "Identifier, nommer et distinguer"
+    }
+   },
+   {
+    "id": "L2",
+    "name": {
+     "en": "Comprehension",
+     "vi": "Thông hiểu",
+     "fr": "Compréhension"
+    },
+    "ability": {
+     "en": "Explain properties and relationships",
+     "vi": "Giải thích tính chất và quan hệ",
+     "fr": "Expliquer propriétés et relations"
+    }
+   },
+   {
+    "id": "L3",
+    "name": {
+     "en": "Application",
+     "vi": "Vận dụng",
+     "fr": "Application"
+    },
+    "ability": {
+     "en": "Use knowledge in familiar situations",
+     "vi": "Vận dụng trong tình huống quen thuộc",
+     "fr": "Utiliser ses connaissances en situation familière"
+    }
+   },
+   {
+    "id": "L4",
+    "name": {
+     "en": "Analysis",
+     "vi": "Phân tích",
+     "fr": "Analyse"
+    },
+    "ability": {
+     "en": "Compare, investigate and reason",
+     "vi": "Phân tích, so sánh và lập luận",
+     "fr": "Comparer, enquêter et raisonner"
+    }
+   },
+   {
+    "id": "L5",
+    "name": {
+     "en": "Synthesis",
+     "vi": "Tổng hợp",
+     "fr": "Synthèse"
+    },
+    "ability": {
+     "en": "Connect concepts and build models",
+     "vi": "Tổng hợp và xây dựng mô hình",
+     "fr": "Relier les concepts et bâtir des modèles"
+    }
+   },
+   {
+    "id": "L6",
+    "name": {
+     "en": "Evaluation",
+     "vi": "Đánh giá",
+     "fr": "Évaluation"
+    },
+    "ability": {
+     "en": "Judge evidence and limits",
+     "vi": "Đánh giá bằng chứng và giới hạn",
+     "fr": "Juger les preuves et les limites"
+    }
+   },
+   {
+    "id": "L7",
+    "name": {
+     "en": "Inquiry",
+     "vi": "Tìm tòi",
+     "fr": "Investigation"
+    },
+    "ability": {
+     "en": "Build, test and extend questions",
+     "vi": "Xây dựng, kiểm tra và mở rộng câu hỏi",
+     "fr": "Construire, tester et prolonger des questions"
+    }
+   }
+  ],
+  "level_axes": {
+   "depth_level": "how deeply a concept is understood (L0–L7)",
+   "difficulty": "how hard an activity is (1–5)",
+   "support_level": "how much help is given (guided, scaffolded, independent)"
+  },
+  "knowledge_status": [
+   {
+    "id": "ESTABLISHED_KNOWLEDGE",
+    "alias": [
+     "ESTABLISHED_FACT",
+     "established"
+    ],
+    "name": {
+     "en": "Established knowledge",
+     "vi": "Tri thức đã xác lập",
+     "fr": "Savoir établi"
+    }
+   },
+   {
+    "id": "SCIENTIFIC_MODEL",
+    "alias": [],
+    "name": {
+     "en": "Scientific model",
+     "vi": "Mô hình khoa học",
+     "fr": "Modèle scientifique"
+    }
+   },
+   {
+    "id": "SCIENTIFIC_HYPOTHESIS",
+    "alias": [
+     "HYPOTHESIS",
+     "proposed"
+    ],
+    "name": {
+     "en": "Scientific hypothesis",
+     "vi": "Giả thuyết khoa học",
+     "fr": "Hypothèse scientifique"
+    }
+   },
+   {
+    "id": "OPEN_QUESTION",
+    "alias": [],
+    "name": {
+     "en": "Open question",
+     "vi": "Câu hỏi mở",
+     "fr": "Question ouverte"
+    }
+   },
+   {
+    "id": "HISTORICAL_INTERPRETATION",
+    "alias": [],
+    "name": {
+     "en": "Historical interpretation",
+     "vi": "Diễn giải lịch sử",
+     "fr": "Interprétation historique"
+    }
+   },
+   {
+    "id": "FICTION",
+    "alias": [
+     "FICTIONAL_REPRESENTATION"
+    ],
+    "name": {
+     "en": "Fiction",
+     "vi": "Hư cấu",
+     "fr": "Fiction"
+    }
+   }
+  ],
+  "steps": [
+   {
+    "id": "DISCOVER",
+    "question": {
+     "en": "What is happening?",
+     "vi": "Điều gì đang diễn ra?",
+     "fr": "Que se passe-t-il ?"
+    },
+    "output": {
+     "en": "Observations, questions",
+     "vi": "Quan sát, câu hỏi",
+     "fr": "Observations, questions"
+    }
+   },
+   {
+    "id": "RECOGNIZE",
+    "question": {
+     "en": "What is this?",
+     "vi": "Đây là gì?",
+     "fr": "Qu’est-ce que c’est ?"
+    },
+    "output": {
+     "en": "Identification, classification",
+     "vi": "Nhận diện, phân loại",
+     "fr": "Identification, classement"
+    }
+   },
+   {
+    "id": "UNDERSTAND",
+    "question": {
+     "en": "Why and how?",
+     "vi": "Vì sao và như thế nào?",
+     "fr": "Pourquoi et comment ?"
+    },
+    "output": {
+     "en": "Explanation, model",
+     "vi": "Giải thích, mô hình",
+     "fr": "Explication, modèle"
+    }
+   },
+   {
+    "id": "CONNECT",
+    "question": {
+     "en": "What is it related to?",
+     "vi": "Nó liên quan đến điều gì?",
+     "fr": "À quoi est-ce relié ?"
+    },
+    "output": {
+     "en": "Concept relations",
+     "vi": "Quan hệ khái niệm",
+     "fr": "Relations entre concepts"
+    }
+   },
+   {
+    "id": "EXPLORE",
+    "question": {
+     "en": "How can we test it?",
+     "vi": "Làm thế nào kiểm tra?",
+     "fr": "Comment le vérifier ?"
+    },
+    "output": {
+     "en": "Data, results",
+     "vi": "Dữ liệu, kết quả",
+     "fr": "Données, résultats"
+    }
+   },
+   {
+    "id": "APPLY",
+    "question": {
+     "en": "Where can we use it?",
+     "vi": "Có thể sử dụng ở đâu?",
+     "fr": "Où peut-on l’utiliser ?"
+    },
+    "output": {
+     "en": "Solutions, predictions",
+     "vi": "Giải pháp, dự đoán",
+     "fr": "Solutions, prédictions"
+    }
+   },
+   {
+    "id": "REFLECT",
+    "question": {
+     "en": "Did we understand it right?",
+     "vi": "Ta đã hiểu đúng chưa?",
+     "fr": "Avons-nous bien compris ?"
+    },
+    "output": {
+     "en": "Review and correction",
+     "vi": "Nhận xét và điều chỉnh",
+     "fr": "Bilan et correction"
+    }
+   },
+   {
+    "id": "ADVANCE",
+    "question": {
+     "en": "Can we go deeper?",
+     "vi": "Có thể khám phá sâu hơn không?",
+     "fr": "Peut-on aller plus loin ?"
+    },
+    "output": {
+     "en": "A new question or model",
+     "vi": "Câu hỏi hoặc mô hình mới",
+     "fr": "Une nouvelle question ou un nouveau modèle"
+    }
+   }
+  ],
+  "evidence_kinds": [
+   "RECALL",
+   "REASONING",
+   "PERFORMANCE",
+   "EXPERIMENTAL",
+   "DATA_ANALYSIS",
+   "RESEARCH"
+  ],
+  "activity_types": [
+   "OBSERVE",
+   "IDENTIFY",
+   "CLASSIFY",
+   "COMPARE",
+   "MEASURE",
+   "PREDICT",
+   "EXPERIMENT",
+   "SIMULATE",
+   "CALCULATE",
+   "PROVE",
+   "ANALYZE",
+   "MODEL",
+   "INVESTIGATE",
+   "REFLECT",
+   "CREATE"
+  ],
+  "relation_types": {
+   "stored": [
+    "related_to",
+    "depends_on",
+    "contrasts_with",
+    "foundation_for",
+    "broader_than",
+    "narrower_than",
+    "part_of",
+    "causes",
+    "influences",
+    "applied_in",
+    "derived_from"
+   ],
+   "graph": [
+    "HAS_CONCEPT",
+    "CONTAINS",
+    "EXPLAINED_BY",
+    "PREREQUISITE_OF",
+    "RELATED_TO",
+    "PART_OF",
+    "APPLIED_IN",
+    "MODELED_BY",
+    "TESTED_BY",
+    "TEACHES",
+    "USES",
+    "REQUIRES",
+    "SERVES_STEP",
+    "TARGETS_DEPTH",
+    "PRODUCES",
+    "USES_CONCEPT"
+   ],
+   "map": {
+    "depends_on": "PREREQUISITE_OF (reversed)",
+    "foundation_for": "PREREQUISITE_OF",
+    "part_of": "PART_OF",
+    "applied_in": "APPLIED_IN",
+    "related_to": "RELATED_TO"
+   }
+  },
+  "id_namespaces": {
+   "CE-AST": "astronomy concepts (wiki)",
+   "CE-PHY": "physics concepts (wiki)",
+   "CE-MAT": "mathematics concept in the wiki (kept; alias namespace of CE-MATH)",
+   "CE-MATH": "mathematics registry topics",
+   "CE-CON": "CarboEvera original definitions (philosophy wiki)",
+   "CE-CHEM": "reserved",
+   "CE-BIO": "reserved",
+   "CE-GEO": "reserved",
+   "CE-CS": "reserved"
+  }
+ },
+ "subjects": [
+  {
+   "id": "math",
+   "icon": "📐",
+   "status": "active",
+   "route": "learn/math/"
+  },
+  {
+   "id": "physics",
+   "icon": "⚛️",
+   "status": "active",
+   "route": "learn/physics/"
+  },
+  {
+   "id": "chemistry",
+   "icon": "🧪",
+   "status": "active",
+   "route": "learn/chemistry/"
+  },
+  {
+   "id": "astronomy",
+   "icon": "🔭",
+   "status": "active",
+   "route": "learn/astronomy/"
+  },
+  {
+   "id": "biology",
+   "icon": "🌿",
+   "status": "active",
+   "route": "learn/biology/"
+  },
+  {
+   "id": "geography",
+   "icon": "🌍",
+   "status": "active",
+   "route": "learn/geography/"
+  },
+  {
+   "id": "computer-science",
+   "icon": "💻",
+   "status": "planned",
+   "route": null,
+   "note": "No empty subject tree (spec §6). Its ladder lives in progressions.v1.json and reuses CE-MATH chapter 09 by ID."
+  }
+ ],
+ "domains": [
+  {
+   "id": "WORLD_AROUND_US",
+   "icon": "🌏",
+   "title": {
+    "en": "The world around us",
+    "vi": "Thế giới quanh ta",
+    "fr": "Le monde autour de nous"
+   },
+   "question": {
+    "en": "What is around us?",
+    "vi": "Quanh ta có những gì?",
+    "fr": "Qu’y a-t-il autour de nous ?"
+   },
+   "subjects": [
+    "math",
+    "physics",
+    "chemistry",
+    "biology",
+    "astronomy",
+    "geography"
+   ],
+   "refs": [
+    "lesson:day-night",
+    "lesson:shadow-sun",
+    "lesson:why-fall",
+    "lesson:measure-classroom",
+    "lesson:water-journey",
+    "foundation:FOUNDATION.WORLD_AROUND_US",
+    "chapter:astronomy/02"
+   ]
+  },
+  {
+   "id": "MATTER_AND_ENERGY",
+   "icon": "⚡",
+   "title": {
+    "en": "Matter and energy",
+    "vi": "Vật chất và năng lượng",
+    "fr": "Matière et énergie"
+   },
+   "question": {
+    "en": "What is everything made of, and what makes it change?",
+    "vi": "Mọi thứ được tạo nên từ gì và điều gì làm nó biến đổi?",
+    "fr": "De quoi tout est-il fait, et qu’est-ce qui le fait changer ?"
+   },
+   "subjects": [
+    "physics",
+    "chemistry",
+    "math",
+    "biology"
+   ],
+   "refs": [
+    "chapter:physics/02",
+    "chapter:physics/04",
+    "chapter:physics/08",
+    "chapter:physics/09",
+    "topic:chemistry/periodic-table-carbon",
+    "topic:chemistry/ionic-covalent-bonds",
+    "topic:chemistry/the-mole",
+    "chapter:biology/02",
+    "lesson:periodic-carbon",
+    "concept:CE-PHY-000001"
+   ]
+  },
+  {
+   "id": "LIFE_AND_LIVING_SYSTEMS",
+   "icon": "🧬",
+   "title": {
+    "en": "Life and living systems",
+    "vi": "Sự sống và hệ sống",
+    "fr": "La vie et les systèmes vivants"
+   },
+   "question": {
+    "en": "What makes something alive?",
+    "vi": "Điều gì làm nên sự sống?",
+    "fr": "Qu’est-ce qui rend une chose vivante ?"
+   },
+   "subjects": [
+    "biology",
+    "chemistry",
+    "astronomy",
+    "geography"
+   ],
+   "refs": [
+    "chapter:biology/03",
+    "chapter:biology/04",
+    "chapter:biology/11",
+    "chapter:biology/12",
+    "chapter:biology/17",
+    "chapter:astronomy/15",
+    "topic:chemistry/how-a-cell-works",
+    "topic:chemistry/organic-compounds",
+    "lesson:cell-works"
+   ]
+  },
+  {
+   "id": "EARTH_SYSTEM",
+   "icon": "🌋",
+   "title": {
+    "en": "The Earth system",
+    "vi": "Hệ Trái Đất",
+    "fr": "Le système Terre"
+   },
+   "question": {
+    "en": "How do air, water, rock and life work together?",
+    "vi": "Không khí, nước, đá và sự sống phối hợp ra sao?",
+    "fr": "Comment l’air, l’eau, la roche et la vie agissent-ils ensemble ?"
+   },
+   "subjects": [
+    "geography",
+    "physics",
+    "chemistry",
+    "biology"
+   ],
+   "refs": [
+    "chapter:geography/02",
+    "chapter:geography/03",
+    "chapter:geography/04",
+    "chapter:geography/05",
+    "chapter:geography/06",
+    "chapter:geography/16",
+    "chapter:physics/03",
+    "topic:chemistry/water-earth-system",
+    "lesson:water-journey",
+    "lesson:continents-move",
+    "lesson:mountains-quakes",
+    "lesson:pangaea",
+    "lesson:read-map-evidence"
+   ]
+  },
+  {
+   "id": "SOLAR_SYSTEM",
+   "icon": "🪐",
+   "title": {
+    "en": "The Solar System",
+    "vi": "Hệ Mặt Trời",
+    "fr": "Le Système solaire"
+   },
+   "question": {
+    "en": "Why do planets keep moving around the Sun?",
+    "vi": "Vì sao các hành tinh cứ quay quanh Mặt Trời?",
+    "fr": "Pourquoi les planètes tournent-elles sans fin autour du Soleil ?"
+   },
+   "subjects": [
+    "astronomy",
+    "physics",
+    "math",
+    "geography"
+   ],
+   "refs": [
+    "chapter:astronomy/03",
+    "chapter:astronomy/04",
+    "chapter:astronomy/05",
+    "chapter:astronomy/06",
+    "lab:lab-eight-planets-kepler",
+    "lab:lab-earth-sun-orbit",
+    "lab:lab-earth-moon-orbit",
+    "concept:CE-AST-000001",
+    "concept:CE-AST-000002",
+    "lesson:day-night"
+   ]
+  },
+  {
+   "id": "STARS_AND_GALAXIES",
+   "icon": "✨",
+   "title": {
+    "en": "Stars and galaxies",
+    "vi": "Sao và thiên hà",
+    "fr": "Étoiles et galaxies"
+   },
+   "question": {
+    "en": "Where do stars and the elements come from?",
+    "vi": "Sao và các nguyên tố đến từ đâu?",
+    "fr": "D’où viennent les étoiles et les éléments ?"
+   },
+   "subjects": [
+    "astronomy",
+    "physics",
+    "chemistry"
+   ],
+   "refs": [
+    "chapter:astronomy/07",
+    "chapter:astronomy/08",
+    "chapter:astronomy/10",
+    "chapter:astronomy/11",
+    "topic:chemistry/stars-make-elements",
+    "lesson:star-elements",
+    "chapter:physics/11"
+   ]
+  },
+  {
+   "id": "UNIVERSE",
+   "icon": "🌌",
+   "title": {
+    "en": "The Universe",
+    "vi": "Vũ trụ",
+    "fr": "L’Univers"
+   },
+   "question": {
+    "en": "How big is the Universe and how did it begin?",
+    "vi": "Vũ trụ lớn chừng nào và bắt đầu ra sao?",
+    "fr": "Quelle est la taille de l’Univers et comment a-t-il commencé ?"
+   },
+   "subjects": [
+    "astronomy",
+    "physics",
+    "math"
+   ],
+   "refs": [
+    "chapter:astronomy/12",
+    "chapter:astronomy/13",
+    "chapter:astronomy/17",
+    "chapter:physics/13"
+   ]
+  },
+  {
+   "id": "HUMANITY_AND_TECHNOLOGY",
+   "icon": "🛰️",
+   "title": {
+    "en": "Humanity and technology",
+    "vi": "Con người và công nghệ",
+    "fr": "L’humanité et la technique"
+   },
+   "question": {
+    "en": "How do people measure, build and explore?",
+    "vi": "Con người đo đạc, chế tạo và khám phá thế nào?",
+    "fr": "Comment les humains mesurent-ils, construisent-ils et explorent-ils ?"
+   },
+   "subjects": [
+    "physics",
+    "astronomy",
+    "geography",
+    "math",
+    "biology"
+   ],
+   "refs": [
+    "chapter:physics/12",
+    "chapter:astronomy/14",
+    "chapter:astronomy/16",
+    "chapter:geography/15",
+    "chapter:geography/18",
+    "math:11.09",
+    "math:12.08",
+    "chapter:biology/14",
+    "lab:lab-geostationary-orbit",
+    "lab:lab-hohmann-transfer-mars"
+   ]
+  }
+ ],
+ "pathways": [
+  {
+   "id": "EXP_SKY_TO_EARTH",
+   "icon": "🔭",
+   "title": {
+    "en": "From the sky to the Earth",
+    "vi": "Từ bầu trời đến Trái Đất",
+    "fr": "Du ciel à la Terre"
+   },
+   "question": {
+    "en": "Where is Earth in the Universe, and what makes it special?",
+    "vi": "Trái Đất nằm ở đâu trong vũ trụ và điều gì làm nó đặc biệt?",
+    "fr": "Où est la Terre dans l’Univers et qu’a-t-elle de particulier ?"
+   },
+   "domains": [
+    "WORLD_AROUND_US",
+    "SOLAR_SYSTEM",
+    "EARTH_SYSTEM"
+   ],
+   "steps": [
+    {
+     "title": {
+      "en": "Watch the sky",
+      "vi": "Quan sát bầu trời",
+      "fr": "Observer le ciel"
+     },
+     "refs": [
+      "lesson:day-night",
+      "topic:astronomy/01-01-the-sky-and-the-celestial-sphere"
+     ]
+    },
+    {
+     "title": {
+      "en": "Sun, Moon and planets",
+      "vi": "Mặt Trời, Mặt Trăng và các hành tinh",
+      "fr": "Soleil, Lune et planètes"
+     },
+     "refs": [
+      "chapter:astronomy/02",
+      "chapter:astronomy/04"
+     ]
+    },
+    {
+     "title": {
+      "en": "The Solar System",
+      "vi": "Hệ Mặt Trời",
+      "fr": "Le Système solaire"
+     },
+     "refs": [
+      "chapter:astronomy/03",
+      "lab:lab-eight-planets-kepler"
+     ]
+    },
+    {
+     "title": {
+      "en": "Orbit and gravity",
+      "vi": "Quỹ đạo và trọng lực",
+      "fr": "Orbite et gravité"
+     },
+     "refs": [
+      "lesson:why-fall",
+      "concept:CE-PHY-000001",
+      "concept:CE-AST-000001",
+      "topic:physics/02-08-gravity-and-universal-gravitation"
+     ]
+    },
+    {
+     "title": {
+      "en": "How planets form",
+      "vi": "Hành tinh hình thành thế nào",
+      "fr": "Comment naissent les planètes"
+     },
+     "refs": [
+      "topic:astronomy/03-01-origin-and-formation-of-the-solar-system"
+     ]
+    },
+    {
+     "title": {
+      "en": "Inside the Earth",
+      "vi": "Bên trong Trái Đất",
+      "fr": "L’intérieur de la Terre"
+     },
+     "refs": [
+      "topic:geography/02-02-internal-structure-of-earth",
+      "lesson:continents-move"
+     ]
+    },
+    {
+     "title": {
+      "en": "What keeps life going",
+      "vi": "Điều gì duy trì sự sống",
+      "fr": "Ce qui entretient la vie"
+     },
+     "refs": [
+      "topic:astronomy/09-15-the-habitable-zone",
+      "chapter:biology/17"
+     ]
+    },
+    {
+     "title": {
+      "en": "Other worlds",
+      "vi": "Những thế giới khác",
+      "fr": "D’autres mondes"
+     },
+     "refs": [
+      "chapter:astronomy/09"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EXP_HOW_EARTH_WORKS",
+   "icon": "🌍",
+   "title": {
+    "en": "How Earth works",
+    "vi": "Trái Đất vận hành thế nào",
+    "fr": "Comment fonctionne la Terre"
+   },
+   "question": {
+    "en": "How do the parts of Earth act on each other?",
+    "vi": "Các thành phần của Trái Đất tác động lẫn nhau ra sao?",
+    "fr": "Comment les parties de la Terre agissent-elles les unes sur les autres ?"
+   },
+   "domains": [
+    "EARTH_SYSTEM",
+    "LIFE_AND_LIVING_SYSTEMS"
+   ],
+   "steps": [
+    {
+     "title": {
+      "en": "Energy from the Sun",
+      "vi": "Năng lượng Mặt Trời",
+      "fr": "L’énergie du Soleil"
+     },
+     "refs": [
+      "topic:geography/04-02-solar-radiation",
+      "lesson:shadow-sun"
+     ]
+    },
+    {
+     "title": {
+      "en": "Atmosphere",
+      "vi": "Khí quyển",
+      "fr": "Atmosphère"
+     },
+     "refs": [
+      "topic:geography/04-01-composition-of-the-atmosphere"
+     ]
+    },
+    {
+     "title": {
+      "en": "Water",
+      "vi": "Thủy quyển",
+      "fr": "Hydrosphère"
+     },
+     "refs": [
+      "topic:geography/05-01-the-water-cycle",
+      "lesson:water-journey",
+      "topic:chemistry/water-earth-system"
+     ]
+    },
+    {
+     "title": {
+      "en": "Rock and plates",
+      "vi": "Thạch quyển và mảng",
+      "fr": "Lithosphère et plaques"
+     },
+     "refs": [
+      "topic:geography/02-05-plate-tectonics",
+      "lesson:mountains-quakes"
+     ]
+    },
+    {
+     "title": {
+      "en": "Carbon cycle",
+      "vi": "Chu trình carbon",
+      "fr": "Cycle du carbone"
+     },
+     "refs": [
+      "topic:biology/12-11-the-carbon-cycle"
+     ]
+    },
+    {
+     "title": {
+      "en": "Climate and oceans",
+      "vi": "Khí hậu và đại dương",
+      "fr": "Climat et océans"
+     },
+     "refs": [
+      "topic:geography/04-08-global-climate-system",
+      "chapter:geography/06"
+     ]
+    },
+    {
+     "title": {
+      "en": "Ecosystems",
+      "vi": "Hệ sinh thái",
+      "fr": "Écosystèmes"
+     },
+     "refs": [
+      "topic:biology/12-04-ecosystems"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EXP_ORIGIN_OF_LIFE",
+   "icon": "🧬",
+   "title": {
+    "en": "Origin of life",
+    "vi": "Nguồn gốc sự sống",
+    "fr": "L’origine de la vie"
+   },
+   "question": {
+    "en": "How could chemistry become life?",
+    "vi": "Hóa học có thể trở thành sự sống như thế nào?",
+    "fr": "Comment la chimie a-t-elle pu devenir vivante ?"
+   },
+   "domains": [
+    "LIFE_AND_LIVING_SYSTEMS",
+    "STARS_AND_GALAXIES"
+   ],
+   "steps": [
+    {
+     "title": {
+      "en": "Chemical elements",
+      "vi": "Nguyên tố hóa học",
+      "fr": "Éléments chimiques"
+     },
+     "refs": [
+      "topic:astronomy/15-01-origin-of-the-chemical-elements",
+      "lesson:periodic-carbon"
+     ]
+    },
+    {
+     "title": {
+      "en": "Molecules",
+      "vi": "Phân tử",
+      "fr": "Molécules"
+     },
+     "refs": [
+      "topic:chemistry/organic-compounds",
+      "topic:biology/02-14-structure-of-biological-molecules"
+     ]
+    },
+    {
+     "title": {
+      "en": "Prebiotic chemistry",
+      "vi": "Hóa học tiền sinh học",
+      "fr": "Chimie prébiotique"
+     },
+     "refs": [
+      "topic:astronomy/15-02-prebiotic-chemistry"
+     ]
+    },
+    {
+     "title": {
+      "en": "Early Earth and first life",
+      "vi": "Trái Đất sơ khai và sự sống đầu tiên",
+      "fr": "La Terre primitive et la première vie"
+     },
+     "refs": [
+      "topic:astronomy/15-05-origin-of-life-on-earth",
+      "chapter:biology/17"
+     ]
+    },
+    {
+     "title": {
+      "en": "The cell",
+      "vi": "Tế bào",
+      "fr": "La cellule"
+     },
+     "refs": [
+      "lesson:cell-works",
+      "topic:biology/03-02-cell-theory"
+     ]
+    },
+    {
+     "title": {
+      "en": "Heredity",
+      "vi": "Di truyền",
+      "fr": "Hérédité"
+     },
+     "refs": [
+      "topic:biology/04-09-the-genetic-code"
+     ]
+    },
+    {
+     "title": {
+      "en": "Evolution and the tree of life",
+      "vi": "Tiến hóa và cây sự sống",
+      "fr": "L’évolution et l’arbre du vivant"
+     },
+     "refs": [
+      "topic:biology/11-09-natural-selection",
+      "topic:biology/11-21-phylogenetics"
+     ]
+    },
+    {
+     "title": {
+      "en": "Life beyond Earth?",
+      "vi": "Sự sống ngoài Trái Đất?",
+      "fr": "La vie ailleurs ?"
+     },
+     "refs": [
+      "topic:astronomy/17-13-is-there-life-beyond-earth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EXP_ATOMS_TO_STARS",
+   "icon": "⚛️",
+   "title": {
+    "en": "From atoms to stars",
+    "vi": "Từ nguyên tử đến các ngôi sao",
+    "fr": "Des atomes aux étoiles"
+   },
+   "question": {
+    "en": "How do stars make the atoms we are made of?",
+    "vi": "Sao tạo ra các nguyên tử làm nên chúng ta như thế nào?",
+    "fr": "Comment les étoiles fabriquent-elles nos atomes ?"
+   },
+   "domains": [
+    "MATTER_AND_ENERGY",
+    "STARS_AND_GALAXIES"
+   ],
+   "steps": [
+    {
+     "title": {
+      "en": "The atom",
+      "vi": "Nguyên tử",
+      "fr": "L’atome"
+     },
+     "refs": [
+      "topic:physics/08-01-atomic-structure",
+      "topic:chemistry/isotopes-atomic-mass"
+     ]
+    },
+    {
+     "title": {
+      "en": "The nucleus",
+      "vi": "Hạt nhân",
+      "fr": "Le noyau"
+     },
+     "refs": [
+      "topic:physics/09-03-the-atomic-nucleus"
+     ]
+    },
+    {
+     "title": {
+      "en": "Fusion",
+      "vi": "Tổng hợp hạt nhân",
+      "fr": "La fusion"
+     },
+     "refs": [
+      "topic:physics/09-08-fission-and-fusion",
+      "topic:astronomy/12-06-big-bang-nucleosynthesis"
+     ]
+    },
+    {
+     "title": {
+      "en": "Star birth",
+      "vi": "Sao ra đời",
+      "fr": "La naissance des étoiles"
+     },
+     "refs": [
+      "topic:astronomy/07-01-star-formation-from-molecular-clouds"
+     ]
+    },
+    {
+     "title": {
+      "en": "Star lives and deaths",
+      "vi": "Đời sống và cái chết của sao",
+      "fr": "Vie et mort des étoiles"
+     },
+     "refs": [
+      "topic:astronomy/07-18-life-cycles-and-deaths-of-stars",
+      "lesson:star-elements",
+      "topic:chemistry/stars-make-elements"
+     ]
+    },
+    {
+     "title": {
+      "en": "Matter between stars",
+      "vi": "Vật chất giữa các sao",
+      "fr": "La matière entre les étoiles"
+     },
+     "refs": [
+      "topic:astronomy/10-13-the-galactic-matter-recycling-cycle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EXP_SCALE_OF_UNIVERSE",
+   "icon": "📏",
+   "title": {
+    "en": "The scale of the Universe",
+    "vi": "Quy mô của vũ trụ",
+    "fr": "L’échelle de l’Univers"
+   },
+   "question": {
+    "en": "How far is far?",
+    "vi": "Xa là xa đến mức nào?",
+    "fr": "Loin, c’est loin comment ?"
+   },
+   "domains": [
+    "SOLAR_SYSTEM",
+    "STARS_AND_GALAXIES",
+    "UNIVERSE"
+   ],
+   "steps": [
+    {
+     "title": {
+      "en": "Measuring here",
+      "vi": "Đo quanh ta",
+      "fr": "Mesurer ici"
+     },
+     "refs": [
+      "lesson:measure-classroom",
+      "math:06.02"
+     ]
+    },
+    {
+     "title": {
+      "en": "Size of Earth",
+      "vi": "Kích thước Trái Đất",
+      "fr": "La taille de la Terre"
+     },
+     "refs": [
+      "chapter:geography/02"
+     ]
+    },
+    {
+     "title": {
+      "en": "Astronomical unit",
+      "vi": "Đơn vị thiên văn",
+      "fr": "L’unité astronomique"
+     },
+     "refs": [
+      "concept:CE-AST-000007",
+      "topic:astronomy/01-06-the-astronomical-unit-au"
+     ]
+    },
+    {
+     "title": {
+      "en": "Light-year and parsec",
+      "vi": "Năm ánh sáng và parsec",
+      "fr": "Année-lumière et parsec"
+     },
+     "refs": [
+      "topic:astronomy/01-07-the-light-year-and-the-parsec",
+      "topic:astronomy/01-09-distance-and-the-parallax-method"
+     ]
+    },
+    {
+     "title": {
+      "en": "Our galaxy",
+      "vi": "Thiên hà của chúng ta",
+      "fr": "Notre galaxie"
+     },
+     "refs": [
+      "topic:astronomy/11-06-the-milky-way"
+     ]
+    },
+    {
+     "title": {
+      "en": "Clusters and large-scale structure",
+      "vi": "Cụm thiên hà và cấu trúc lớn",
+      "fr": "Amas et grandes structures"
+     },
+     "refs": [
+      "topic:astronomy/11-10-galaxy-clusters",
+      "topic:astronomy/13-04-large-scale-structure-and-dark-matter"
+     ]
+    },
+    {
+     "title": {
+      "en": "The observable Universe",
+      "vi": "Vũ trụ quan sát được",
+      "fr": "L’Univers observable"
+     },
+     "refs": [
+      "topic:astronomy/12-01-the-observable-universe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EXP_CHANGING_PLANET",
+   "icon": "🦕",
+   "title": {
+    "en": "Life on a changing planet",
+    "vi": "Sự sống trên hành tinh luôn biến đổi",
+    "fr": "La vie sur une planète qui change"
+   },
+   "question": {
+    "en": "How has life changed with the Earth?",
+    "vi": "Sự sống đã thay đổi cùng Trái Đất ra sao?",
+    "fr": "Comment la vie a-t-elle changé avec la Terre ?"
+   },
+   "domains": [
+    "EARTH_SYSTEM",
+    "LIFE_AND_LIVING_SYSTEMS",
+    "HUMANITY_AND_TECHNOLOGY"
+   ],
+   "steps": [
+    {
+     "title": {
+      "en": "Moving continents",
+      "vi": "Lục địa trôi dạt",
+      "fr": "Les continents bougent"
+     },
+     "refs": [
+      "lesson:pangaea",
+      "lesson:continents-move",
+      "chapter:geography/17"
+     ]
+    },
+    {
+     "title": {
+      "en": "Climate",
+      "vi": "Khí hậu",
+      "fr": "Le climat"
+     },
+     "refs": [
+      "chapter:geography/04"
+     ]
+    },
+    {
+     "title": {
+      "en": "Evolution",
+      "vi": "Tiến hóa",
+      "fr": "L’évolution"
+     },
+     "refs": [
+      "chapter:biology/11"
+     ]
+    },
+    {
+     "title": {
+      "en": "Ecology",
+      "vi": "Sinh thái",
+      "fr": "L’écologie"
+     },
+     "refs": [
+      "chapter:biology/12"
+     ]
+    },
+    {
+     "title": {
+      "en": "Extinction",
+      "vi": "Tuyệt chủng",
+      "fr": "Les extinctions"
+     },
+     "refs": [
+      "topic:biology/11-16-extinction-and-adaptive-radiation",
+      "chapter:biology/16"
+     ]
+    },
+    {
+     "title": {
+      "en": "Biodiversity",
+      "vi": "Đa dạng sinh học",
+      "fr": "La biodiversité"
+     },
+     "refs": [
+      "topic:biology/12-20-extinction-and-biodiversity-loss"
+     ]
+    },
+    {
+     "title": {
+      "en": "Human impact",
+      "vi": "Tác động của con người",
+      "fr": "L’impact humain"
+     },
+     "refs": [
+      "topic:geography/15-04-biodiversity-loss",
+      "chapter:geography/15"
+     ]
+    }
+   ]
+  }
+ ]
+}

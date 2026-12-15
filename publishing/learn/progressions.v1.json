@@ -1,0 +1,1336 @@
+{
+ "schema": "ce.learn.progressions.v1",
+ "_note": "Learning ladders from L0 to L7. Item titles are learning goals, not published lessons. status comes only from refs that resolve to existing content; an item without refs is a gap to be written. source: spec:§ = taken from the Interdisciplinary Learning Architecture; proposal = editorial proposal awaiting author review.",
+ "tracks": [
+  {
+   "id": "mathematics",
+   "foundation": "FOUNDATION.MATHEMATICAL_THINKING",
+   "icon": "🔢",
+   "title": {
+    "en": "Mathematics: from more and fewer to research",
+    "vi": "Toán học: từ nhiều – ít tới nghiên cứu",
+    "fr": "Mathématiques : du plus et moins à la recherche"
+   },
+   "stages": [
+    {
+     "id": "S1",
+     "journey": "DISCOVER_WORLD",
+     "levels": [
+      "L0",
+      "L1"
+     ],
+     "items": [
+      {
+       "id": "PROG.MATH.01",
+       "level": "L0",
+       "source": "spec:5.2+proposal",
+       "refs": [
+        "lesson:measure-classroom"
+       ],
+       "title": {
+        "en": "One, two, many: seeing small groups at a glance",
+        "vi": "Một, hai, nhiều: nhìn nhóm nhỏ là biết ngay",
+        "fr": "Un, deux, beaucoup : voir les petits groupes d’un coup d’œil"
+       }
+      },
+      {
+       "id": "PROG.MATH.02",
+       "level": "L0",
+       "source": "spec:5.2",
+       "refs": [],
+       "title": {
+        "en": "More, fewer, the same",
+        "vi": "Nhiều hơn, ít hơn, bằng nhau",
+        "fr": "Plus, moins, autant"
+       }
+      },
+      {
+       "id": "PROG.MATH.03",
+       "level": "L0",
+       "source": "spec:5.2",
+       "refs": [
+        "lesson:measure-classroom"
+       ],
+       "title": {
+        "en": "Big and small, long and short, heavy and light",
+        "vi": "To và nhỏ, dài và ngắn, nặng và nhẹ",
+        "fr": "Grand et petit, long et court, lourd et léger"
+       }
+      },
+      {
+       "id": "PROG.MATH.04",
+       "level": "L0",
+       "source": "spec:5.2",
+       "refs": [],
+       "title": {
+        "en": "Matching pairs one to one",
+        "vi": "Ghép cặp một – một",
+        "fr": "Associer par paires, un à un"
+       }
+      },
+      {
+       "id": "PROG.MATH.05",
+       "level": "L0",
+       "source": "spec:5.2",
+       "refs": [],
+       "title": {
+        "en": "Shapes in things around us: round, square, triangle",
+        "vi": "Hình dạng quanh ta: tròn, vuông, tam giác",
+        "fr": "Les formes autour de nous : rond, carré, triangle"
+       }
+      },
+      {
+       "id": "PROG.MATH.06",
+       "level": "L0",
+       "source": "spec:5.2",
+       "refs": [
+        "lesson:shadow-sun"
+       ],
+       "title": {
+        "en": "Where is it? In, on, under, beside, in front, behind",
+        "vi": "Ở đâu? Trong, trên, dưới, cạnh, trước, sau",
+        "fr": "Où est-ce ? Dans, sur, sous, à côté, devant, derrière"
+       }
+      },
+      {
+       "id": "PROG.MATH.07",
+       "level": "L0",
+       "source": "proposal",
+       "refs": [
+        "lesson:day-night"
+       ],
+       "title": {
+        "en": "First, next, last: order in time",
+        "vi": "Trước, tiếp theo, cuối cùng: thứ tự thời gian",
+        "fr": "D’abord, ensuite, enfin : l’ordre dans le temps"
+       }
+      },
+      {
+       "id": "PROG.MATH.08",
+       "level": "L0",
+       "source": "proposal",
+       "refs": [],
+       "title": {
+        "en": "Whole and part, full and empty",
+        "vi": "Cả và phần, đầy và rỗng",
+        "fr": "Le tout et la partie, plein et vide"
+       }
+      },
+      {
+       "id": "PROG.MATH.09",
+       "level": "L1",
+       "source": "spec:5.2",
+       "refs": [
+        "math:02.01"
+       ],
+       "title": {
+        "en": "Counting objects one by one up to ten",
+        "vi": "Đếm từng đồ vật tới mười",
+        "fr": "Compter les objets un par un jusqu’à dix"
+       }
+      },
+      {
+       "id": "PROG.MATH.10",
+       "level": "L1",
+       "source": "spec:5.2",
+       "refs": [
+        "math:05.03"
+       ],
+       "title": {
+        "en": "Naming and comparing flat shapes",
+        "vi": "Gọi tên và so sánh các hình phẳng",
+        "fr": "Nommer et comparer les figures planes"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S2",
+     "journey": "BUILD_THINKING",
+     "levels": [
+      "L1",
+      "L2"
+     ],
+     "items": [
+      {
+       "id": "PROG.MATH.11",
+       "level": "L1",
+       "source": "spec:5.2",
+       "refs": [
+        "math:01.02"
+       ],
+       "title": {
+        "en": "Sorting by one property, then by two",
+        "vi": "Phân loại theo một thuộc tính, rồi hai thuộc tính",
+        "fr": "Trier selon une propriété, puis deux"
+       }
+      },
+      {
+       "id": "PROG.MATH.12",
+       "level": "L1",
+       "source": "spec:5.2",
+       "refs": [
+        "math:01.01"
+       ],
+       "title": {
+        "en": "Spotting and continuing patterns",
+        "vi": "Nhận ra và nối tiếp quy luật",
+        "fr": "Repérer et prolonger des motifs"
+       }
+      },
+      {
+       "id": "PROG.MATH.13",
+       "level": "L2",
+       "source": "spec:5.2",
+       "refs": [
+        "math:01.03"
+       ],
+       "title": {
+        "en": "Relations: bigger than, between, depends on",
+        "vi": "Quan hệ: lớn hơn, ở giữa, phụ thuộc vào",
+        "fr": "Relations : plus grand que, entre, dépend de"
+       }
+      },
+      {
+       "id": "PROG.MATH.14",
+       "level": "L2",
+       "source": "spec:5.2",
+       "refs": [
+        "math:02.02",
+        "math:02.04"
+       ],
+       "title": {
+        "en": "Numbers, zero and place value",
+        "vi": "Số, số không và giá trị theo vị trí",
+        "fr": "Les nombres, le zéro et la valeur de position"
+       }
+      },
+      {
+       "id": "PROG.MATH.15",
+       "level": "L2",
+       "source": "spec:5.2",
+       "refs": [
+        "math:02.03",
+        "math:08.02"
+       ],
+       "title": {
+        "en": "Showing quantities with marks, numerals and pictures",
+        "vi": "Biểu diễn số lượng bằng vạch, chữ số và hình",
+        "fr": "Représenter des quantités par traits, chiffres et images"
+       }
+      },
+      {
+       "id": "PROG.MATH.16",
+       "level": "L2",
+       "source": "spec:5.2",
+       "refs": [
+        "math:01.04",
+        "foundation:FOUNDATION.LOGIC_REASONING"
+       ],
+       "title": {
+        "en": "Visual logic: if this, then that",
+        "vi": "Logic trực quan: nếu thế này thì thế kia",
+        "fr": "Logique visuelle : si ceci, alors cela"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S3",
+     "journey": "LEARN_FUNDAMENTALS",
+     "levels": [
+      "L2",
+      "L3"
+     ],
+     "items": [
+      {
+       "id": "PROG.MATH.17",
+       "level": "L2",
+       "source": "spec:5.2",
+       "refs": [
+        "math:03.01",
+        "math:03.02"
+       ],
+       "title": {
+        "en": "The four operations",
+        "vi": "Bốn phép tính",
+        "fr": "Les quatre opérations"
+       }
+      },
+      {
+       "id": "PROG.MATH.18",
+       "level": "L2",
+       "source": "spec:5.2",
+       "refs": [
+        "math:02.06"
+       ],
+       "title": {
+        "en": "Fractions and decimals",
+        "vi": "Phân số và số thập phân",
+        "fr": "Fractions et nombres décimaux"
+       }
+      },
+      {
+       "id": "PROG.MATH.19",
+       "level": "L3",
+       "source": "spec:5.2",
+       "refs": [
+        "math:02.08"
+       ],
+       "title": {
+        "en": "Ratios and percentages",
+        "vi": "Tỉ số và phần trăm",
+        "fr": "Rapports et pourcentages"
+       }
+      },
+      {
+       "id": "PROG.MATH.20",
+       "level": "L3",
+       "source": "spec:5.2",
+       "refs": [
+        "math:06.01",
+        "math:06.02",
+        "math:06.08",
+        "lesson:measure-classroom"
+       ],
+       "title": {
+        "en": "Quantities, units and measurement error",
+        "vi": "Đại lượng, đơn vị và sai số đo",
+        "fr": "Grandeurs, unités et erreur de mesure"
+       }
+      },
+      {
+       "id": "PROG.MATH.21",
+       "level": "L3",
+       "source": "spec:5.2",
+       "refs": [
+        "math:05.04",
+        "math:05.05",
+        "math:05.09"
+       ],
+       "title": {
+        "en": "Geometry: area, circles, Pythagoras",
+        "vi": "Hình học: diện tích, đường tròn, Pythagoras",
+        "fr": "Géométrie : aires, cercles, Pythagore"
+       }
+      },
+      {
+       "id": "PROG.MATH.22",
+       "level": "L3",
+       "source": "spec:5.2",
+       "refs": [
+        "math:04.01",
+        "math:04.03"
+       ],
+       "title": {
+        "en": "Expressions and simple equations",
+        "vi": "Biểu thức và phương trình đơn giản",
+        "fr": "Expressions et équations simples"
+       }
+      },
+      {
+       "id": "PROG.MATH.23",
+       "level": "L3",
+       "source": "spec:5.2",
+       "refs": [
+        "math:08.02",
+        "math:08.03",
+        "math:06.07"
+       ],
+       "title": {
+        "en": "Charts, averages and map scale",
+        "vi": "Biểu đồ, trung bình và tỉ lệ bản đồ",
+        "fr": "Graphiques, moyennes et échelle des cartes"
+       }
+      },
+      {
+       "id": "PROG.MATH.24",
+       "level": "L3",
+       "source": "spec:5.2",
+       "refs": [
+        "math:08.06",
+        "math:08.09"
+       ],
+       "title": {
+        "en": "Basic probability and judging numbers as evidence",
+        "vi": "Xác suất cơ bản và đánh giá con số làm bằng chứng",
+        "fr": "Probabilités de base et juger les nombres comme preuves"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S4",
+     "journey": "EXPLORE_SCIENCES",
+     "levels": [
+      "L3",
+      "L5"
+     ],
+     "items": [
+      {
+       "id": "PROG.MATH.25",
+       "level": "L4",
+       "source": "spec:5.2",
+       "refs": [
+        "math:04.07",
+        "math:05.12"
+       ],
+       "title": {
+        "en": "Algebra, functions and analytic geometry",
+        "vi": "Đại số, hàm số và hình học giải tích",
+        "fr": "Algèbre, fonctions et géométrie analytique"
+       }
+      },
+      {
+       "id": "PROG.MATH.26",
+       "level": "L4",
+       "source": "spec:5.2",
+       "refs": [
+        "math:05.10",
+        "math:05.11",
+        "lab:lab-keplers-laws"
+       ],
+       "title": {
+        "en": "Trigonometry and vectors",
+        "vi": "Lượng giác và vector",
+        "fr": "Trigonométrie et vecteurs"
+       }
+      },
+      {
+       "id": "PROG.MATH.27",
+       "level": "L4",
+       "source": "spec:5.2",
+       "refs": [
+        "math:07.04",
+        "math:07.05",
+        "math:07.08"
+       ],
+       "title": {
+        "en": "Calculus and differential equations",
+        "vi": "Giải tích và phương trình vi phân",
+        "fr": "Analyse et équations différentielles"
+       }
+      },
+      {
+       "id": "PROG.MATH.28",
+       "level": "L4",
+       "source": "spec:5.2",
+       "refs": [
+        "math:08.04",
+        "math:08.08"
+       ],
+       "title": {
+        "en": "Statistics and probability",
+        "vi": "Thống kê và xác suất",
+        "fr": "Statistiques et probabilités"
+       }
+      },
+      {
+       "id": "PROG.MATH.29",
+       "level": "L5",
+       "source": "spec:5.2",
+       "refs": [
+        "math:04.09",
+        "math:04.10"
+       ],
+       "title": {
+        "en": "Linear algebra",
+        "vi": "Đại số tuyến tính",
+        "fr": "Algèbre linéaire"
+       }
+      },
+      {
+       "id": "PROG.MATH.30",
+       "level": "L5",
+       "source": "spec:5.2",
+       "refs": [
+        "math:09.01",
+        "math:09.04",
+        "math:09.06"
+       ],
+       "title": {
+        "en": "Discrete mathematics: logic, graphs, algorithms",
+        "vi": "Toán rời rạc: logic, đồ thị, thuật toán",
+        "fr": "Mathématiques discrètes : logique, graphes, algorithmes"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S5",
+     "journey": "RESEARCH_CREATE",
+     "levels": [
+      "L5",
+      "L7"
+     ],
+     "items": [
+      {
+       "id": "PROG.MATH.31",
+       "level": "L5",
+       "source": "spec:5.2",
+       "refs": [
+        "math:01.10",
+        "math:11.01",
+        "math:11.06"
+       ],
+       "title": {
+        "en": "Mathematical models of real systems",
+        "vi": "Mô hình toán học của hệ thực",
+        "fr": "Modèles mathématiques de systèmes réels"
+       }
+      },
+      {
+       "id": "PROG.MATH.32",
+       "level": "L6",
+       "source": "spec:5.2",
+       "refs": [
+        "math:07.09",
+        "math:10.09"
+       ],
+       "title": {
+        "en": "Optimisation",
+        "vi": "Tối ưu hóa",
+        "fr": "Optimisation"
+       }
+      },
+      {
+       "id": "PROG.MATH.33",
+       "level": "L6",
+       "source": "spec:5.2",
+       "refs": [
+        "math:06.09",
+        "math:08.10"
+       ],
+       "title": {
+        "en": "Error analysis and uncertainty",
+        "vi": "Phân tích sai số và độ bất định",
+        "fr": "Analyse d’erreur et incertitude"
+       }
+      },
+      {
+       "id": "PROG.MATH.34",
+       "level": "L6",
+       "source": "spec:5.2",
+       "refs": [
+        "math:07.10",
+        "math:10.10",
+        "lab:lab-lagrange-l1-l2-halo"
+       ],
+       "title": {
+        "en": "Dynamical systems and numerical methods",
+        "vi": "Hệ động lực và phương pháp số",
+        "fr": "Systèmes dynamiques et méthodes numériques"
+       }
+      },
+      {
+       "id": "PROG.MATH.35",
+       "level": "L7",
+       "source": "spec:5.2",
+       "refs": [
+        "math:12.01",
+        "math:12.10"
+       ],
+       "title": {
+        "en": "Open problems and student research",
+        "vi": "Bài toán mở và nghiên cứu của học sinh",
+        "fr": "Problèmes ouverts et recherche des élèves"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "language",
+   "foundation": "FOUNDATION.LANGUAGE_CONCEPTS",
+   "icon": "🗣️",
+   "title": {
+    "en": "Language and concepts: from naming to scientific writing",
+    "vi": "Ngôn ngữ và khái niệm: từ gọi tên tới viết khoa học",
+    "fr": "Langage et concepts : de nommer à écrire la science"
+   },
+   "stages": [
+    {
+     "id": "S1",
+     "journey": "DISCOVER_WORLD",
+     "levels": [
+      "L0",
+      "L1"
+     ],
+     "items": [
+      {
+       "id": "PROG.LANG.01",
+       "level": "L0",
+       "source": "proposal",
+       "refs": [
+        "foundation:FOUNDATION.LANGUAGE_CONCEPTS"
+       ],
+       "title": {
+        "en": "Listen, look and point to the thing named",
+        "vi": "Nghe, nhìn và chỉ vào vật được gọi tên",
+        "fr": "Écouter, regarder et montrer la chose nommée"
+       }
+      },
+      {
+       "id": "PROG.LANG.02",
+       "level": "L0",
+       "source": "spec:4.2",
+       "refs": [
+        "lesson:day-night"
+       ],
+       "title": {
+        "en": "Naming what I see: sun, moon, water, tree",
+        "vi": "Gọi tên điều mình thấy: Mặt Trời, Mặt Trăng, nước, cây",
+        "fr": "Nommer ce que je vois : Soleil, Lune, eau, arbre"
+       }
+      },
+      {
+       "id": "PROG.LANG.03",
+       "level": "L0",
+       "source": "spec:4.2",
+       "refs": [],
+       "title": {
+        "en": "Words for colour, shape and size",
+        "vi": "Từ chỉ màu sắc, hình dạng, kích thước",
+        "fr": "Les mots de la couleur, de la forme et de la taille"
+       }
+      },
+      {
+       "id": "PROG.LANG.04",
+       "level": "L0",
+       "source": "proposal",
+       "refs": [
+        "lesson:why-fall"
+       ],
+       "title": {
+        "en": "Action words: fall, roll, float, grow, melt",
+        "vi": "Từ chỉ hành động: rơi, lăn, nổi, lớn lên, tan",
+        "fr": "Les mots d’action : tomber, rouler, flotter, grandir, fondre"
+       }
+      },
+      {
+       "id": "PROG.LANG.05",
+       "level": "L0",
+       "source": "proposal",
+       "refs": [
+        "lesson:shadow-sun"
+       ],
+       "title": {
+        "en": "Words for where and when",
+        "vi": "Từ chỉ nơi chốn và thời gian",
+        "fr": "Les mots du où et du quand"
+       }
+      },
+      {
+       "id": "PROG.LANG.06",
+       "level": "L1",
+       "source": "spec:4.2",
+       "refs": [],
+       "title": {
+        "en": "Describing an object in a short sentence",
+        "vi": "Mô tả một vật bằng câu ngắn",
+        "fr": "Décrire un objet en une phrase courte"
+       }
+      },
+      {
+       "id": "PROG.LANG.07",
+       "level": "L1",
+       "source": "spec:4.2",
+       "refs": [],
+       "title": {
+        "en": "Asking first questions: what, where, why",
+        "vi": "Đặt câu hỏi đầu tiên: cái gì, ở đâu, vì sao",
+        "fr": "Poser les premières questions : quoi, où, pourquoi"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S2",
+     "journey": "BUILD_THINKING",
+     "levels": [
+      "L1",
+      "L2"
+     ],
+     "items": [
+      {
+       "id": "PROG.LANG.08",
+       "level": "L1",
+       "source": "spec:4.3",
+       "refs": [],
+       "title": {
+        "en": "Properties: it is hard, it is wet, it is alive",
+        "vi": "Thuộc tính: nó cứng, nó ướt, nó sống",
+        "fr": "Les propriétés : c’est dur, c’est mouillé, c’est vivant"
+       }
+      },
+      {
+       "id": "PROG.LANG.09",
+       "level": "L2",
+       "source": "spec:4.3",
+       "refs": [],
+       "title": {
+        "en": "Same and different",
+        "vi": "Giống nhau và khác nhau",
+        "fr": "Pareil et différent"
+       }
+      },
+      {
+       "id": "PROG.LANG.10",
+       "level": "L2",
+       "source": "spec:4.3",
+       "refs": [
+        "math:01.02"
+       ],
+       "title": {
+        "en": "Group words: animals, plants, materials, planets",
+        "vi": "Từ chỉ nhóm: động vật, thực vật, vật liệu, hành tinh",
+        "fr": "Les mots de groupe : animaux, plantes, matériaux, planètes"
+       }
+      },
+      {
+       "id": "PROG.LANG.11",
+       "level": "L2",
+       "source": "spec:4.3",
+       "refs": [
+        "lesson:water-journey"
+       ],
+       "title": {
+        "en": "Telling a sequence: first, then, finally",
+        "vi": "Kể theo trình tự: đầu tiên, sau đó, cuối cùng",
+        "fr": "Raconter une suite : d’abord, puis, enfin"
+       }
+      },
+      {
+       "id": "PROG.LANG.12",
+       "level": "L2",
+       "source": "spec:4.3",
+       "refs": [
+        "foundation:FOUNDATION.LOGIC_REASONING"
+       ],
+       "title": {
+        "en": "Because and so: cause and effect",
+        "vi": "Vì và nên: nguyên nhân và kết quả",
+        "fr": "Parce que et donc : cause et effet"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S3",
+     "journey": "LEARN_FUNDAMENTALS",
+     "levels": [
+      "L2",
+      "L3"
+     ],
+     "items": [
+      {
+       "id": "PROG.LANG.13",
+       "level": "L2",
+       "source": "proposal",
+       "refs": [
+        "concept:CE-PHY-000001"
+       ],
+       "title": {
+        "en": "Everyday word and scientific term",
+        "vi": "Từ thường ngày và thuật ngữ khoa học",
+        "fr": "Mot de tous les jours et terme scientifique"
+       }
+      },
+      {
+       "id": "PROG.LANG.14",
+       "level": "L3",
+       "source": "proposal",
+       "refs": [
+        "concept:CE-AST-000001"
+       ],
+       "title": {
+        "en": "Defining a concept: group plus what makes it special",
+        "vi": "Định nghĩa khái niệm: thuộc nhóm nào và khác ở đâu",
+        "fr": "Définir un concept : son groupe et ce qui le distingue"
+       }
+      },
+      {
+       "id": "PROG.LANG.15",
+       "level": "L3",
+       "source": "proposal",
+       "refs": [
+        "lesson:read-map-evidence"
+       ],
+       "title": {
+        "en": "Reading labels, keys and diagrams",
+        "vi": "Đọc nhãn, chú giải và sơ đồ",
+        "fr": "Lire étiquettes, légendes et schémas"
+       }
+      },
+      {
+       "id": "PROG.LANG.16",
+       "level": "L3",
+       "source": "spec:2.3",
+       "refs": [
+        "lesson:read-map-evidence"
+       ],
+       "title": {
+        "en": "Claim, evidence, reason",
+        "vi": "Nhận định, bằng chứng, lý lẽ",
+        "fr": "Affirmation, preuve, raisonnement"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S4",
+     "journey": "EXPLORE_SCIENCES",
+     "levels": [
+      "L3",
+      "L5"
+     ],
+     "items": [
+      {
+       "id": "PROG.LANG.17",
+       "level": "L4",
+       "source": "spec:2.4",
+       "refs": [
+        "concept:CE-AST-000002"
+       ],
+       "title": {
+        "en": "Saying how sure we are: fact, model, hypothesis, open question",
+        "vi": "Nói rõ mức chắc chắn: sự thật, mô hình, giả thuyết, câu hỏi mở",
+        "fr": "Dire notre degré de certitude : fait, modèle, hypothèse, question ouverte"
+       }
+      },
+      {
+       "id": "PROG.LANG.18",
+       "level": "L4",
+       "source": "proposal",
+       "refs": [
+        "concept:CE-CON-000005",
+        "concept:CE-CON-000006"
+       ],
+       "title": {
+        "en": "Words that need care: relative and absolute",
+        "vi": "Những từ cần cẩn trọng: tương đối và tuyệt đối",
+        "fr": "Des mots à manier avec soin : relatif et absolu"
+       }
+      },
+      {
+       "id": "PROG.LANG.19",
+       "level": "L5",
+       "source": "proposal",
+       "refs": [],
+       "title": {
+        "en": "Citing a source and saying its limits",
+        "vi": "Trích nguồn và nêu giới hạn của nguồn",
+        "fr": "Citer une source et dire ses limites"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S5",
+     "journey": "RESEARCH_CREATE",
+     "levels": [
+      "L5",
+      "L7"
+     ],
+     "items": [
+      {
+       "id": "PROG.LANG.20",
+       "level": "L6",
+       "source": "proposal",
+       "refs": [
+        "lab:lab-keplers-laws"
+       ],
+       "title": {
+        "en": "Writing a lab report",
+        "vi": "Viết báo cáo thí nghiệm",
+        "fr": "Rédiger un compte rendu d’expérience"
+       }
+      },
+      {
+       "id": "PROG.LANG.21",
+       "level": "L7",
+       "source": "proposal",
+       "refs": [],
+       "title": {
+        "en": "Writing a research question that can be tested",
+        "vi": "Viết câu hỏi nghiên cứu có thể kiểm chứng",
+        "fr": "Écrire une question de recherche testable"
+       }
+      },
+      {
+       "id": "PROG.LANG.22",
+       "level": "L7",
+       "source": "proposal",
+       "refs": [],
+       "title": {
+        "en": "Carrying one concept across English, Vietnamese and French",
+        "vi": "Giữ nguyên một khái niệm qua tiếng Anh, Việt và Pháp",
+        "fr": "Garder un même concept en anglais, vietnamien et français"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "computer-science",
+   "foundation": "FOUNDATION.DATA_INFORMATION",
+   "icon": "💻",
+   "title": {
+    "en": "Computer Science: from first button to AI, machine learning and robots",
+    "vi": "Tin học: từ nút bấm đầu tiên tới AI, học máy và robot",
+    "fr": "Informatique : du premier bouton à l’IA, l’apprentissage automatique et les robots"
+   },
+   "stages": [
+    {
+     "id": "S1",
+     "journey": "DISCOVER_WORLD",
+     "levels": [
+      "L0",
+      "L1"
+     ],
+     "items": [
+      {
+       "id": "PROG.CS.01",
+       "level": "L0",
+       "source": "proposal",
+       "refs": [],
+       "title": {
+        "en": "Machines around us that follow instructions",
+        "vi": "Những cỗ máy quanh ta làm theo chỉ dẫn",
+        "fr": "Les machines autour de nous qui suivent des instructions"
+       }
+      },
+      {
+       "id": "PROG.CS.02",
+       "level": "L0",
+       "source": "spec:6.2",
+       "refs": [],
+       "title": {
+        "en": "Press, and something happens: action and result",
+        "vi": "Bấm thì có điều xảy ra: hành động và kết quả",
+        "fr": "On appuie, il se passe quelque chose : action et résultat"
+       }
+      },
+      {
+       "id": "PROG.CS.03",
+       "level": "L0",
+       "source": "spec:6.2",
+       "refs": [
+        "lesson:day-night"
+       ],
+       "title": {
+        "en": "Putting pictures in the right order",
+        "vi": "Xếp tranh theo đúng thứ tự",
+        "fr": "Remettre des images dans le bon ordre"
+       }
+      },
+      {
+       "id": "PROG.CS.04",
+       "level": "L1",
+       "source": "spec:6.2",
+       "refs": [
+        "math:01.02"
+       ],
+       "title": {
+        "en": "Sorting things into boxes",
+        "vi": "Phân loại đồ vật vào từng hộp",
+        "fr": "Ranger les objets dans des boîtes"
+       }
+      },
+      {
+       "id": "PROG.CS.05",
+       "level": "L1",
+       "source": "spec:6.2",
+       "refs": [],
+       "title": {
+        "en": "Following a rule step by step, without a computer",
+        "vi": "Làm theo quy tắc từng bước, không cần máy tính",
+        "fr": "Suivre une règle pas à pas, sans ordinateur"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S2",
+     "journey": "BUILD_THINKING",
+     "levels": [
+      "L1",
+      "L2"
+     ],
+     "items": [
+      {
+       "id": "PROG.CS.06",
+       "level": "L1",
+       "source": "spec:6.2",
+       "refs": [],
+       "title": {
+        "en": "A chain of commands moves a character",
+        "vi": "Chuỗi lệnh điều khiển nhân vật di chuyển",
+        "fr": "Une suite de commandes fait avancer un personnage"
+       }
+      },
+      {
+       "id": "PROG.CS.07",
+       "level": "L2",
+       "source": "proposal",
+       "refs": [],
+       "title": {
+        "en": "Repeat: doing the same steps again",
+        "vi": "Lặp lại: làm lại cùng các bước",
+        "fr": "Répéter : refaire les mêmes étapes"
+       }
+      },
+      {
+       "id": "PROG.CS.08",
+       "level": "L2",
+       "source": "spec:6.2",
+       "refs": [
+        "math:01.04"
+       ],
+       "title": {
+        "en": "If and else: choosing a path",
+        "vi": "Nếu và nếu không: chọn đường đi",
+        "fr": "Si et sinon : choisir un chemin"
+       }
+      },
+      {
+       "id": "PROG.CS.09",
+       "level": "L2",
+       "source": "proposal",
+       "refs": [],
+       "title": {
+        "en": "Finding and fixing the mistake",
+        "vi": "Tìm và sửa chỗ sai",
+        "fr": "Trouver et corriger l’erreur"
+       }
+      },
+      {
+       "id": "PROG.CS.10",
+       "level": "L2",
+       "source": "spec:6.2",
+       "refs": [
+        "foundation:FOUNDATION.LOGIC_REASONING"
+       ],
+       "title": {
+        "en": "Breaking a problem into small steps",
+        "vi": "Chia vấn đề thành các bước nhỏ",
+        "fr": "Découper un problème en petites étapes"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S3",
+     "journey": "LEARN_FUNDAMENTALS",
+     "levels": [
+      "L2",
+      "L3"
+     ],
+     "items": [
+      {
+       "id": "PROG.CS.11",
+       "level": "L2",
+       "source": "spec:6.2",
+       "refs": [
+        "math:02.03"
+       ],
+       "title": {
+        "en": "Information as symbols: 0 and 1",
+        "vi": "Thông tin là ký hiệu: 0 và 1",
+        "fr": "L’information en symboles : 0 et 1"
+       }
+      },
+      {
+       "id": "PROG.CS.12",
+       "level": "L3",
+       "source": "spec:6.2",
+       "refs": [
+        "math:08.01",
+        "foundation:FOUNDATION.DATA_INFORMATION"
+       ],
+       "title": {
+        "en": "Collecting data in a table",
+        "vi": "Thu thập dữ liệu vào bảng",
+        "fr": "Recueillir des données dans un tableau"
+       }
+      },
+      {
+       "id": "PROG.CS.13",
+       "level": "L3",
+       "source": "spec:6.2",
+       "refs": [
+        "math:09.06"
+       ],
+       "title": {
+        "en": "Simple algorithms: search and sort",
+        "vi": "Thuật toán đơn giản: tìm kiếm và sắp xếp",
+        "fr": "Algorithmes simples : chercher et trier"
+       }
+      },
+      {
+       "id": "PROG.CS.14",
+       "level": "L3",
+       "source": "spec:6.2",
+       "refs": [],
+       "title": {
+        "en": "Visual programming with blocks",
+        "vi": "Lập trình trực quan bằng khối lệnh",
+        "fr": "Programmation visuelle par blocs"
+       }
+      },
+      {
+       "id": "PROG.CS.15",
+       "level": "L3",
+       "source": "spec:6.2",
+       "refs": [
+        "math:01.10"
+       ],
+       "title": {
+        "en": "Computational thinking: pattern, abstraction, algorithm",
+        "vi": "Tư duy tính toán: quy luật, trừu tượng, thuật toán",
+        "fr": "Pensée informatique : motif, abstraction, algorithme"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S4",
+     "journey": "EXPLORE_SCIENCES",
+     "levels": [
+      "L3",
+      "L5"
+     ],
+     "items": [
+      {
+       "id": "PROG.CS.16",
+       "level": "L3",
+       "source": "spec:6.2",
+       "refs": [],
+       "title": {
+        "en": "Programming in a text language",
+        "vi": "Lập trình bằng ngôn ngữ văn bản",
+        "fr": "Programmer dans un langage textuel"
+       }
+      },
+      {
+       "id": "PROG.CS.17",
+       "level": "L4",
+       "source": "spec:6.2",
+       "refs": [
+        "math:09.02",
+        "math:09.05"
+       ],
+       "title": {
+        "en": "Data structures: lists, trees, graphs",
+        "vi": "Cấu trúc dữ liệu: danh sách, cây, đồ thị",
+        "fr": "Structures de données : listes, arbres, graphes"
+       }
+      },
+      {
+       "id": "PROG.CS.18",
+       "level": "L4",
+       "source": "spec:6.2",
+       "refs": [
+        "math:09.06",
+        "math:09.07"
+       ],
+       "title": {
+        "en": "Algorithms and complexity",
+        "vi": "Thuật toán và độ phức tạp",
+        "fr": "Algorithmes et complexité"
+       }
+      },
+      {
+       "id": "PROG.CS.19",
+       "level": "L4",
+       "source": "spec:6.2",
+       "refs": [
+        "math:09.08",
+        "math:09.09"
+       ],
+       "title": {
+        "en": "Computer architecture, operating systems and networks",
+        "vi": "Kiến trúc máy tính, hệ điều hành và mạng",
+        "fr": "Architecture des ordinateurs, systèmes et réseaux"
+       }
+      },
+      {
+       "id": "PROG.CS.20",
+       "level": "L4",
+       "source": "spec:6.2",
+       "refs": [
+        "math:08.01"
+       ],
+       "title": {
+        "en": "Databases",
+        "vi": "Cơ sở dữ liệu",
+        "fr": "Bases de données"
+       }
+      },
+      {
+       "id": "PROG.CS.21",
+       "level": "L5",
+       "source": "spec:6.2",
+       "refs": [
+        "math:08.08",
+        "math:08.10"
+       ],
+       "title": {
+        "en": "Data science",
+        "vi": "Khoa học dữ liệu",
+        "fr": "Science des données"
+       }
+      },
+      {
+       "id": "PROG.CS.22",
+       "level": "L5",
+       "source": "spec:6.2",
+       "refs": [
+        "math:04.09",
+        "math:07.09",
+        "math:11.09"
+       ],
+       "title": {
+        "en": "Machine learning",
+        "vi": "Học máy",
+        "fr": "Apprentissage automatique"
+       }
+      },
+      {
+       "id": "PROG.CS.23",
+       "level": "L5",
+       "source": "spec:6.2",
+       "refs": [
+        "math:11.09"
+       ],
+       "title": {
+        "en": "Artificial intelligence",
+        "vi": "Trí tuệ nhân tạo",
+        "fr": "Intelligence artificielle"
+       }
+      },
+      {
+       "id": "PROG.CS.24",
+       "level": "L5",
+       "source": "proposal",
+       "refs": [
+        "topic:physics/12-01-mechanics-and-robotics"
+       ],
+       "title": {
+        "en": "Robotics: sensors, motors and control",
+        "vi": "Robot: cảm biến, động cơ và điều khiển",
+        "fr": "Robotique : capteurs, moteurs et commande"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S5",
+     "journey": "RESEARCH_CREATE",
+     "levels": [
+      "L5",
+      "L7"
+     ],
+     "items": [
+      {
+       "id": "PROG.CS.25",
+       "level": "L6",
+       "source": "spec:6.2",
+       "refs": [
+        "math:10.10",
+        "lab:lab-hohmann-transfer-mars"
+       ],
+       "title": {
+        "en": "Scientific computing and numerical simulation",
+        "vi": "Tính toán khoa học và mô phỏng số",
+        "fr": "Calcul scientifique et simulation numérique"
+       }
+      },
+      {
+       "id": "PROG.CS.26",
+       "level": "L6",
+       "source": "spec:6.2",
+       "refs": [
+        "chapter:physics/02",
+        "lab:lab-earth-sun-orbit"
+       ],
+       "title": {
+        "en": "Computational physics",
+        "vi": "Vật lý tính toán",
+        "fr": "Physique numérique"
+       }
+      },
+      {
+       "id": "PROG.CS.27",
+       "level": "L6",
+       "source": "spec:6.2",
+       "refs": [
+        "chapter:biology/04"
+       ],
+       "title": {
+        "en": "Computational biology",
+        "vi": "Sinh học tính toán",
+        "fr": "Biologie computationnelle"
+       }
+      },
+      {
+       "id": "PROG.CS.28",
+       "level": "L6",
+       "source": "spec:6.2",
+       "refs": [
+        "topic:chemistry/the-mole"
+       ],
+       "title": {
+        "en": "Computational chemistry",
+        "vi": "Hóa học tính toán",
+        "fr": "Chimie numérique"
+       }
+      },
+      {
+       "id": "PROG.CS.29",
+       "level": "L6",
+       "source": "spec:6.2",
+       "refs": [
+        "chapter:geography/18"
+       ],
+       "title": {
+        "en": "Geographic information systems",
+        "vi": "Hệ thống thông tin địa lý",
+        "fr": "Systèmes d’information géographique"
+       }
+      },
+      {
+       "id": "PROG.CS.30",
+       "level": "L7",
+       "source": "spec:6.2",
+       "refs": [
+        "math:12.08"
+       ],
+       "title": {
+        "en": "Scientific machine learning",
+        "vi": "Học máy khoa học",
+        "fr": "Apprentissage automatique scientifique"
+       }
+      },
+      {
+       "id": "PROG.CS.31",
+       "level": "L7",
+       "source": "proposal",
+       "refs": [
+        "chapter:astronomy/16",
+        "chapter:astronomy/14"
+       ],
+       "title": {
+        "en": "Robots and AI for exploring space",
+        "vi": "Robot và AI khám phá vũ trụ",
+        "fr": "Robots et IA pour explorer l’espace"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
