@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kepler Laboratory — Phòng thí nghiệm tương tác Định luật Kepler</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME (Hỗ trợ giao diện khoa học vũ trụ hiện đại)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #070b14;
+      --bg-surface: #0f172a;
+      --bg-surface-elevated: #162038;
+      --bg-surface-subtle: #1e293b;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #38bdf8;
+      --accent-primary-dim: rgba(56, 189, 248, 0.15);
+      --accent-amber: #fbbf24;
+      --accent-amber-dim: rgba(251, 191, 36, 0.16);
+      --accent-emerald: #34d399;
+      --accent-emerald-dim: rgba(52, 211, 153, 0.16);
+      --accent-rose: #fb7185;
+      --accent-violet: #a78bfa;
+      --sun-core: #fde047;
+      --sun-glow: #f59e0b;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Background subtle starfield */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.35), transparent),
+        radial-gradient(1px 1px at 34% 72%, rgba(255, 255, 255, 0.25), transparent),
+        radial-gradient(1.5px 1.5px at 68% 24%, rgba(56, 189, 248, 0.35), transparent),
+        radial-gradient(1px 1px at 85% 64%, rgba(255, 255, 255, 0.3), transparent),
+        radial-gradient(1.5px 1.5px at 48% 45%, rgba(251, 191, 36, 0.25), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        padding: 24px 32px 48px;
+      }
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION TABS
+       ========================================================================== */
+    .lab-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .lab-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(251, 191, 36, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-primary-dim);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .brand-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .scope-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      max-width: 440px;
+    }
+
+    .scope-note strong {
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+
+    /* Tab Bar */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      background: var(--bg-surface);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .tab-nav {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .tab-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-surface-subtle);
+      color: var(--accent-primary);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .tab-btn.active .tab-num {
+      background: var(--accent-primary);
+      color: #06101f;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       TAB PANELS & GRID LAYOUT
+       ========================================================================== */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Guiding Question Banner */
+    .guiding-banner {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guiding-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-primary);
+    }
+
+    .guiding-question {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Workspace 2-Column Responsive Grid */
+    .lab-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .lab-workspace {
+        grid-template-columns: minmax(0, 1.35fr) minmax(360px, 0.95fr);
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       SVG VIEWPORT & BADGES
+       ========================================================================== */
+    .svg-stage-wrapper {
+      position: relative;
+      width: 100%;
+      background: radial-gradient(circle at 50% 50%, #0d162c 0%, #060a13 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .sim-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .exaggerated-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(245, 158, 11, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fde68a;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .exaggerated-badge.visible {
+      display: flex;
+    }
+
+    .svg-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       CONTROLS, SLIDERS, BUTTONS, CHECKBOXES
+       ========================================================================== */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .control-group {
+      margin-bottom: 14px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+    }
+
+    .control-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent-primary);
+      background: var(--accent-primary-dim);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--bg-surface-subtle);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 3px solid var(--bg-surface);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.4);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    select.sci-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select.sci-select:focus {
+      border-color: var(--accent-primary);
+    }
+
+    /* Preset Pills */
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-pill {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-elevated);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--accent-primary);
+      color: var(--text-primary);
+    }
+
+    .btn-pill.active {
+      background: var(--accent-primary-dim);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    /* Playback Buttons */
+    .playback-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn-action {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      border-color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .btn-action.primary {
+      background: var(--accent-primary);
+      color: #051124;
+      border-color: var(--accent-primary);
+    }
+
+    .btn-action.primary:hover {
+      background: #7dd3fc;
+    }
+
+    /* Checkbox Toggles */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       MEASUREMENTS & FORMULA BOX
+       ========================================================================== */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .metrics-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .metric-box {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .metric-value.accent { color: var(--accent-primary); }
+    .metric-value.amber { color: var(--accent-amber); }
+    .metric-value.emerald { color: var(--accent-emerald); }
+
+    /* Comparison Table (Tab 2 & Tab 3) */
+    .sci-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin-top: 10px;
+    }
+
+    .sci-table th, .sci-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sci-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .sci-table td.mono {
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    /* Formula & Show Calculation */
+    .formula-bar {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .calc-drawer {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #090f1d;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+
+    .calc-drawer.open {
+      display: block;
+    }
+
+    .calc-step {
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .calc-step:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       PREDICT & TEST MODULE (Chu trình kiểm nghiệm khoa học)
+       ========================================================================== */
+    .predict-card {
+      margin-top: 20px;
+      background: linear-gradient(180deg, var(--bg-surface) 0%, #0c1426 100%);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+    }
+
+    .predict-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(167, 139, 250, 0.16);
+      color: var(--accent-violet);
+    }
+
+    .predict-prompt {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .predict-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .predict-options {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--accent-violet);
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--accent-violet);
+      width: 16px;
+      height: 16px;
+    }
+
+    .predict-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      line-height: 1.55;
+    }
+
+    .feedback-box.correct {
+      display: block;
+      background: var(--accent-emerald-dim);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+    }
+
+    .feedback-box.incorrect {
+      display: block;
+      background: rgba(251, 113, 133, 0.15);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #ffe4e6;
+    }
+
+    /* Unit Switcher */
+    .unit-switch {
+      display: inline-flex;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+    }
+
+    .unit-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .unit-btn.active {
+      background: var(--accent-primary);
+      color: #06101f;
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+<style>
+html[data-ce-theme="white"]{--bg-canvas:#F8FAFC;--bg-surface:#FFFFFF;--bg-surface-elevated:#F1F5F9;--bg-surface-subtle:#E2E8F0;--border-subtle:#CBD5E1;--border-strong:#94A3B8;--text-primary:#0F172A;--text-secondary:#334155;--text-muted:#64748B}
+html[data-ce-theme="dark"]{--bg-canvas:#111827;--bg-surface:#1E293B;--bg-surface-elevated:#273549;--bg-surface-subtle:#1E293B;--border-subtle:#334155;--border-strong:#475569;--text-primary:#F3F4F6;--text-secondary:#E2E8F0;--text-muted:#94A3B8}
+html[data-ce-theme="white"] body{background:#F8FAFC}
+html[data-ce-theme="white"] .starfield{display:none}
+@media(max-width:640px){.app-shell{padding:10px}.tab-nav{flex-wrap:wrap}}
+</style></head>
+<body>
+  <div class="app-shell">
+    <!-- ======================================================================
+         HEADER CHUNG CỦA KEPLER LABORATORY
+         ====================================================================== -->
+    <header class="lab-header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <ellipse cx="14" cy="14" rx="11" ry="7" transform="rotate(-22 14 14)" stroke="#38bdf8" stroke-width="1.8" />
+            <circle cx="9.5" cy="15.8" r="3" fill="#fbbf24" />
+            <circle cx="23.5" cy="10.2" r="2" fill="#34d399" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">
+            Kepler Laboratory
+            <span class="brand-badge">Mô hình hai vật thể cô lập</span>
+          </h1>
+          <p class="brand-subtitle">Phòng thí nghiệm tương tác kiểm nghiệm ba định luật chuyển động hành tinh</p>
+        </div>
+      </div>
+      <div class="scope-note">
+        <strong>Phạm vi mô hình:</strong> Xét hệ hai vật thể cô lập chịu lực hấp dẫn Newton (khi <em>m &ll; M</em>, vật thể trung tâm nằm tại một tiêu điểm của quỹ đạo elip).
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         3 TAB ĐIỀU HƯỚNG
+         ====================================================================== -->
+    <nav class="tab-nav" role="tablist" aria-label="Chọn định luật Kepler">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1" data-tab="1">
+        <span class="tab-num">1</span>
+        <span>Shape — Hình dạng elip &amp; tiêu điểm</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" data-tab="2">
+        <span class="tab-num">2</span>
+        <span>Speed — Diện tích quét &amp; Vận tốc</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3" data-tab="3">
+        <span class="tab-num">3</span>
+        <span>Period — Chu kỳ &amp; Bán trục lớn</span>
+      </button>
+    </nav>
+
+    <!-- ======================================================================
+         TAB 1: MÔ HÌNH 1 — SHAPE (HÌNH DẠNG ELIP & TIÊU ĐIỂM)
+         ====================================================================== -->
+    <section class="tab-panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+      <div class="guiding-banner">
+        <span class="guiding-label">Câu hỏi định hướng — Định luật I Kepler</span>
+        <p class="guiding-question">Khi độ lệch tâm thay đổi, hình dạng quỹ đạo và khoảng cách gần/xa thay đổi thế nào?</p>
+      </div>
+
+      <div class="lab-workspace">
+        <!-- Cột trái: Đồ họa SVG hình học chính xác -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Hình học quỹ đạo Elip &amp; Vị trí Tiêu điểm</h2>
+            <span style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);">Tỷ lệ khung: 12 × 10 AU</span>
+          </div>
+
+          <div class="svg-stage-wrapper">
+            <div id="m1-exaggerated-badge" class="exaggerated-badge" role="status">
+              <span>⚠️</span>
+              <span><strong>Exaggerated view:</strong> Độ lệch tâm lớn để dễ quan sát hình học — quỹ đạo thực của các hành tinh Hệ Mặt Trời gần tròn hơn nhiều (Trái Đất e ≈ 0,017).</span>
+            </div>
+
+            <svg id="svg-model-1" class="sim-svg" viewBox="-6 -5 12 10" preserveAspectRatio="xMidYMid meet" aria-label="Mô hình hình học quỹ đạo elip">
+              <defs>
+                <radialGradient id="sunGrad1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fffbeb" />
+                  <stop offset="45%" stop-color="#fde047" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Lưới tọa độ -->
+              <g id="m1-grid"></g>
+              <!-- Trục đối xứng chính & phụ -->
+              <line x1="-5.8" y1="0" x2="5.8" y2="0" stroke="rgba(148,163,184,0.25)" stroke-width="0.025" stroke-dasharray="0.1,0.1" />
+              <line x1="0" y1="-4.8" x2="0" y2="4.8" stroke="rgba(148,163,184,0.25)" stroke-width="0.025" stroke-dasharray="0.1,0.1" />
+
+              <!-- Đường quỹ đạo elip -->
+              <ellipse id="m1-ellipse" cx="0" cy="0" rx="2" ry="1.8" fill="rgba(56, 189, 248, 0.05)" stroke="#38bdf8" stroke-width="0.055" />
+
+              <!-- Nhóm đoạn thẳng trục a và b -->
+              <g id="m1-axes-group">
+                <!-- Bán trục lớn a (từ tâm O đến đỉnh phải) -->
+                <line id="m1-line-a" x1="0" y1="0" x2="2" y2="0" stroke="#38bdf8" stroke-width="0.055" />
+                <text id="m1-text-a" x="1" y="-0.18" fill="#38bdf8" font-size="0.32" font-family="JetBrains Mono, monospace" text-anchor="middle">a</text>
+                <!-- Bán trục nhỏ b (từ tâm O lên đỉnh trên) -->
+                <line id="m1-line-b" x1="0" y1="0" x2="0" y2="-1.8" stroke="#a78bfa" stroke-width="0.055" />
+                <text id="m1-text-b" x="0.22" y="-0.9" fill="#a78bfa" font-size="0.32" font-family="JetBrains Mono, monospace">b</text>
+              </g>
+
+              <!-- Nhóm khoảng cách Cận nhật r_min và Viễn nhật r_max -->
+              <g id="m1-apsis-group">
+                <!-- r_min: từ F1 (-c, 0) đến Cận nhật (-a, 0) -->
+                <line id="m1-line-rmin" x1="-0.8" y1="0.22" x2="-2" y2="0.22" stroke="#34d399" stroke-width="0.055" />
+                <line id="m1-tick-rmin-1" x1="-0.8" y1="0.1" x2="-0.8" y2="0.34" stroke="#34d399" stroke-width="0.035" />
+                <line id="m1-tick-rmin-2" x1="-2" y1="0.1" x2="-2" y2="0.34" stroke="#34d399" stroke-width="0.035" />
+                <text id="m1-text-rmin" x="-1.4" y="0.62" fill="#34d399" font-size="0.28" font-family="JetBrains Mono, monospace" text-anchor="middle">r_min</text>
+
+                <!-- r_max: từ F1 (-c, 0) đến Viễn nhật (+a, 0) -->
+                <line id="m1-line-rmax" x1="-0.8" y1="0.85" x2="2" y2="0.85" stroke="#fb7185" stroke-width="0.055" />
+                <line id="m1-tick-rmax-1" x1="-0.8" y1="0.73" x2="-0.8" y2="0.97" stroke="#fb7185" stroke-width="0.035" />
+                <line id="m1-tick-rmax-2" x1="2" y1="0.73" x2="2" y2="0.97" stroke="#fb7185" stroke-width="0.035" />
+                <text id="m1-text-rmax" x="0.6" y="1.25" fill="#fb7185" font-size="0.28" font-family="JetBrains Mono, monospace" text-anchor="middle">r_max</text>
+
+                <!-- Điểm Cận nhật & Viễn nhật -->
+                <circle id="m1-pt-peri" cx="-2" cy="0" r="0.1" fill="#34d399" />
+                <text id="m1-lbl-peri" x="-2.15" y="-0.22" fill="#34d399" font-size="0.26" font-weight="600" text-anchor="end">Cận nhật</text>
+
+                <circle id="m1-pt-ap" cx="2" cy="0" r="0.1" fill="#fb7185" />
+                <text id="m1-lbl-ap" x="2.15" y="-0.22" fill="#fb7185" font-size="0.26" font-weight="600" text-anchor="start">Viễn nhật</text>
+              </g>
+
+              <!-- Nhóm Tâm O và Hai Tiêu điểm F1, F2 -->
+              <g id="m1-foci-group">
+                <!-- Tiêu cự c -->
+                <line id="m1-line-c" x1="0" y1="-0.22" x2="-0.8" y2="-0.22" stroke="#fbbf24" stroke-width="0.045" />
+                <text id="m1-text-c" x="-0.4" y="-0.36" fill="#fbbf24" font-size="0.26" font-family="JetBrains Mono, monospace" text-anchor="middle">c</text>
+
+                <!-- Tâm O(0,0) -->
+                <g id="m1-center-o">
+                  <line x1="-0.1" y1="-0.1" x2="0.1" y2="0.1" stroke="#f1f5f9" stroke-width="0.04" />
+                  <line x1="-0.1" y1="0.1" x2="0.1" y2="-0.1" stroke="#f1f5f9" stroke-width="0.04" />
+                  <text x="0" y="0.4" fill="#cbd5e1" font-size="0.25" text-anchor="middle">Tâm O</text>
+                </g>
+
+                <!-- Tiêu điểm trống F2 (+c, 0) -->
+                <g id="m1-focus-f2" transform="translate(0.8, 0)">
+                  <circle cx="0" cy="0" r="0.09" fill="none" stroke="#94a3b8" stroke-width="0.04" stroke-dasharray="0.05,0.04" />
+                  <text x="0" y="-0.22" fill="#94a3b8" font-size="0.25" text-anchor="middle">F₂ (trống)</text>
+                </g>
+              </g>
+
+              <!-- Mặt Trời tại Tiêu điểm F1 (-c, 0) -->
+              <g id="m1-sun" transform="translate(-0.8, 0)">
+                <circle cx="0" cy="0" r="0.45" fill="url(#sunGrad1)" />
+                <circle cx="0" cy="0" r="0.18" fill="#fde047" stroke="#f59e0b" stroke-width="0.03" />
+                <text x="0" y="-0.32" fill="#fde047" font-size="0.26" font-weight="700" text-anchor="middle">Mặt Trời (F₁)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="svg-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#fde047;"></span>Mặt Trời tại tiêu điểm F₁</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#94a3b8; border:1px dashed #fff;"></span>Tiêu điểm trống F₂</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#34d399;"></span>Cận nhật (r_min)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#fb7185;"></span>Viễn nhật (r_max)</div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Điều khiển & Số đo trực tiếp -->
+        <div class="controls-stack">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Điều khiển tham số hình học</h3>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="m1-slider-a">Bán trục lớn (a)</label>
+                <span class="control-val" id="m1-val-a">2.50 AU</span>
+              </div>
+              <input type="range" id="m1-slider-a" min="0.3" max="5.0" step="0.1" value="2.5" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="m1-slider-e">Độ lệch tâm (e)</label>
+                <span class="control-val" id="m1-val-e">0.40</span>
+              </div>
+              <input type="range" id="m1-slider-e" min="0.00" max="0.85" step="0.01" value="0.40" />
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" style="display:block; margin-bottom:6px;">Mẫu quỹ đạo nhanh (Presets):</span>
+              <div class="preset-grid" id="m1-presets">
+                <button type="button" class="btn-pill" data-a="2.5" data-e="0.00">Đường tròn (e = 0)</button>
+                <button type="button" class="btn-pill" data-a="1.0" data-e="0.017">Trái Đất (e = 0.017)</button>
+                <button type="button" class="btn-pill" data-a="1.5" data-e="0.093">Sao Hỏa (e = 0.093)</button>
+                <button type="button" class="btn-pill" data-a="0.4" data-e="0.206">Sao Thủy (e = 0.206)</button>
+                <button type="button" class="btn-pill" data-a="3.0" data-e="0.65">Elip phóng đại (e = 0.65)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" style="display:block; margin-bottom:4px;">Hiển thị lớp hình học:</span>
+              <div class="toggle-grid">
+                <label class="toggle-item"><input type="checkbox" id="m1-tog-foci" checked /> Tâm &amp; Tiêu điểm</label>
+                <label class="toggle-item"><input type="checkbox" id="m1-tog-axes" checked /> Trục a &amp; b</label>
+                <label class="toggle-item"><input type="checkbox" id="m1-tog-apsis" checked /> Khoảng cách Cận/Viễn nhật</label>
+                <label class="toggle-item"><input type="checkbox" id="m1-tog-grid" checked /> Lưới tọa độ (AU)</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bảng số đo trực tiếp -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Số đo trực tiếp (Measurements)</h3>
+              <button type="button" class="btn-pill" id="m1-btn-calc">Show calculation</button>
+            </div>
+
+            <div class="metrics-grid cols-3">
+              <div class="metric-box">
+                <div class="metric-label">Bán trục lớn (a)</div>
+                <div class="metric-value accent" id="m1-out-a">2.50 AU</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Độ lệch tâm (e)</div>
+                <div class="metric-value accent" id="m1-out-e">0.400</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Bán trục nhỏ (b)</div>
+                <div class="metric-value" id="m1-out-b">2.29 AU</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Tiêu cự (c = ae)</div>
+                <div class="metric-value amber" id="m1-out-c">1.00 AU</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Cận nhật (r_min)</div>
+                <div class="metric-value emerald" id="m1-out-rmin">1.50 AU</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Viễn nhật (r_max)</div>
+                <div class="metric-value" style="color:var(--accent-rose);" id="m1-out-rmax">3.50 AU</div>
+              </div>
+            </div>
+
+            <div class="formula-bar">
+              <span>Tỷ số r_max / r_min = <strong id="m1-out-ratio" style="color:var(--text-primary);">2.33 lần</strong></span>
+              <span>c = ae &nbsp;|&nbsp; b = a√(1−e²)</span>
+            </div>
+
+            <div id="m1-calc-drawer" class="calc-drawer" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chu trình Dự đoán & Kiểm nghiệm Tab 1 -->
+      <div class="card predict-card">
+        <div class="card-header">
+          <h3 class="card-title">Dự đoán &amp; Kiểm nghiệm</h3>
+          <span class="predict-badge">Thí nghiệm tư duy #1</span>
+        </div>
+        <p class="predict-prompt">
+          <strong>Câu hỏi dự đoán:</strong> Giữ bán trục lớn <em>a = 2,0 AU</em>. Nếu tăng độ lệch tâm từ <em>e = 0</em> (đường tròn) lên <em>e = 0,6</em>, khoảng cách viễn nhật (<em>r_max</em>) sẽ gấp mấy lần khoảng cách cận nhật (<em>r_min</em>)?
+        </p>
+        <div class="predict-options" id="m1-quiz-options">
+          <label class="option-label"><input type="radio" name="q1" value="1.6" /> Gấp 1,6 lần (vì 1 + 0,6 = 1,6)</label>
+          <label class="option-label"><input type="radio" name="q1" value="2.0" /> Gấp 2,0 lần</label>
+          <label class="option-label"><input type="radio" name="q1" value="4.0" /> Gấp 4,0 lần (r_max = 3,2 AU và r_min = 0,8 AU)</label>
+          <label class="option-label"><input type="radio" name="q1" value="equal" /> Không đổi vì bán trục lớn a không đổi</label>
+        </div>
+        <div class="predict-actions">
+          <button type="button" class="btn-action primary" id="m1-check-quiz">Kiểm tra dự đoán</button>
+          <button type="button" class="btn-action" id="m1-apply-quiz">Áp dụng a = 2.0 AU, e = 0.60 lên mô hình</button>
+        </div>
+        <div id="m1-quiz-feedback" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: MÔ HÌNH 2 — SPEED (DIỆN TÍCH QUÉT & VẬN TỐC)
+         ====================================================================== -->
+    <section class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
+      <div class="guiding-banner">
+        <span class="guiding-label">Câu hỏi định hướng — Định luật II Kepler</span>
+        <p class="guiding-question">Vì sao vật thể chuyển động nhanh khi gần Mặt Trời nhưng chậm khi ở xa, trong khi diện tích quét trong các khoảng thời gian bằng nhau vẫn bằng nhau?</p>
+      </div>
+
+      <div class="lab-workspace">
+        <!-- Cột trái: Hoạt ảnh giải phương trình Kepler chính xác -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Quỹ đạo thời gian thực &amp; Vùng diện tích quét (Δt bằng nhau)</h2>
+            <span id="m2-time-badge" style="font-size: 0.78rem; color: var(--accent-primary); font-family: var(--font-mono);">t = 0.000 T</span>
+          </div>
+
+          <div class="svg-stage-wrapper">
+            <svg id="svg-model-2" class="sim-svg" viewBox="-4.2 -3.1 8.4 6.2" preserveAspectRatio="xMidYMid meet" aria-label="Mô hình định luật 2 Kepler diện tích quét bằng nhau">
+              <defs>
+                <radialGradient id="sunGrad2" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fffbeb" />
+                  <stop offset="45%" stop-color="#fde047" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </radialGradient>
+                <marker id="arrow-vel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#34d399" />
+                </marker>
+              </defs>
+
+              <!-- Trục tham chiếu mờ -->
+              <line x1="-4" y1="0" x2="4" y2="0" stroke="rgba(148,163,184,0.18)" stroke-width="0.02" stroke-dasharray="0.08,0.08" />
+
+              <!-- Đường quỹ đạo elip (Mặt Trời đặt tại gốc tọa độ (0,0)) -->
+              <ellipse id="m2-ellipse" cx="-1" cy="0" rx="2.5" ry="2.29" fill="none" stroke="rgba(148,163,184,0.45)" stroke-width="0.035" />
+
+              <!-- Vùng so sánh 1: Quanh Cận nhật (Perihelion) - màu xanh ngọc -->
+              <path id="m2-sector-peri" d="" fill="rgba(52, 211, 153, 0.28)" stroke="#34d399" stroke-width="0.03" />
+              <!-- Vùng so sánh 2: Quanh Viễn nhật (Aphelion) - màu hổ phách -->
+              <path id="m2-sector-ap" d="" fill="rgba(251, 191, 36, 0.28)" stroke="#fbbf24" stroke-width="0.03" />
+
+              <!-- Vùng quét động bám theo hành tinh -->
+              <path id="m2-sector-live" d="" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="0.03" />
+
+              <!-- Nhãn Cận nhật / Viễn nhật -->
+              <text id="m2-lbl-peri" x="-3.5" y="-0.15" fill="#34d399" font-size="0.21" font-weight="600" text-anchor="end">Cận nhật</text>
+              <text id="m2-lbl-ap" x="1.5" y="-0.15" fill="#fbbf24" font-size="0.21" font-weight="600" text-anchor="start">Viễn nhật</text>
+
+              <!-- Mặt Trời tại gốc (0, 0) -->
+              <g id="m2-sun">
+                <circle cx="0" cy="0" r="0.38" fill="url(#sunGrad2)" />
+                <circle cx="0" cy="0" r="0.15" fill="#fde047" stroke="#f59e0b" stroke-width="0.025" />
+                <text x="0" y="0.34" fill="#fde047" font-size="0.2" font-weight="700" text-anchor="middle">Mặt Trời</text>
+              </g>
+
+              <!-- Vectơ bán kính (từ Mặt Trời (0,0) tới hành tinh) -->
+              <line id="m2-radius-vec" x1="0" y1="0" x2="-1.5" y2="0" stroke="#38bdf8" stroke-width="0.04" />
+
+              <!-- Vectơ vận tốc (tiếp tuyến quỹ đạo) -->
+              <line id="m2-vel-vec" x1="-1.5" y1="0" x2="-1.5" y2="-0.8" stroke="#34d399" stroke-width="0.045" marker-end="url(#arrow-vel)" />
+
+              <!-- Hành tinh -->
+              <circle id="m2-planet" cx="-1.5" cy="0" r="0.11" fill="#38bdf8" stroke="#ffffff" stroke-width="0.025" />
+            </svg>
+          </div>
+
+          <div class="svg-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#34d399;"></span>Vùng Δt gần Cận nhật (cung dài, r ngắn)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#fbbf24;"></span>Vùng Δt gần Viễn nhật (cung ngắn, r dài)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#38bdf8;"></span>Vectơ bán kính &amp; Vùng quét động</div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Điều khiển mô phỏng & Bảng đối chiếu diện tích -->
+        <div class="controls-stack">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Điều khiển mô phỏng Kepler</h3>
+            </div>
+
+            <div class="playback-bar">
+              <button type="button" class="btn-action primary" id="m2-btn-play">⏸ Tạm dừng</button>
+              <button type="button" class="btn-action" id="m2-btn-step">⏭ Bước (+Δt)</button>
+              <button type="button" class="btn-action" id="m2-btn-reset">↺ Đặt lại</button>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="m2-slider-e">Độ lệch tâm quỹ đạo (e) — với a = 2,50 AU</label>
+                <span class="control-val" id="m2-val-e">0.50</span>
+              </div>
+              <input type="range" id="m2-slider-e" min="0.00" max="0.75" step="0.01" value="0.50" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="m2-slider-dt">Khoảng thời gian so sánh (Δt)</label>
+                <span class="control-val" id="m2-val-dt">0.10 T</span>
+              </div>
+              <input type="range" id="m2-slider-dt" min="0.05" max="0.20" step="0.01" value="0.10" />
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" style="display:block; margin-bottom:4px;">Lớp hiển thị trực quan:</span>
+              <div class="toggle-grid">
+                <label class="toggle-item"><input type="checkbox" id="m2-tog-compare" checked /> Vùng so sánh Cận/Viễn nhật</label>
+                <label class="toggle-item"><input type="checkbox" id="m2-tog-live" checked /> Vùng quét động</label>
+                <label class="toggle-item"><input type="checkbox" id="m2-tog-rvec" checked /> Vectơ bán kính</label>
+                <label class="toggle-item"><input type="checkbox" id="m2-tog-vvec" checked /> Vectơ vận tốc</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bảng số đo tức thời & So sánh hai vùng Δt -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Số đo tức thời &amp; Kiểm nghiệm ΔA</h3>
+              <button type="button" class="btn-pill" id="m2-btn-calc">Show calculation</button>
+            </div>
+
+            <div class="metrics-grid cols-3">
+              <div class="metric-box">
+                <div class="metric-label">Khoảng cách r</div>
+                <div class="metric-value accent" id="m2-out-r">1.25 AU</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Tốc độ tức thời v</div>
+                <div class="metric-value emerald" id="m2-out-v">32.66 km/s</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Tốc độ góc dθ/dt</div>
+                <div class="metric-value amber" id="m2-out-omega">1.89 rad/năm</div>
+              </div>
+            </div>
+
+            <table class="sci-table" aria-label="So sánh diện tích quét tại Cận nhật và Viễn nhật">
+              <thead>
+                <tr>
+                  <th>Đại lượng (trong cùng Δt)</th>
+                  <th style="color:#34d399;">Vùng 1 (Cận nhật)</th>
+                  <th style="color:#fbbf24;">Vùng 2 (Viễn nhật)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Diện tích quét ΔA (AU²)</td>
+                  <td class="mono" id="m2-cmp-a1">1.700968</td>
+                  <td class="mono" id="m2-cmp-a2">1.700968</td>
+                </tr>
+                <tr>
+                  <td>Độ dài cung quét Δs (AU)</td>
+                  <td class="mono" id="m2-cmp-s1">2.48 AU</td>
+                  <td class="mono" id="m2-cmp-s2">0.94 AU</td>
+                </tr>
+                <tr>
+                  <td>Tốc độ trung bình v_tb</td>
+                  <td class="mono" id="m2-cmp-v1">29.74 km/s</td>
+                  <td class="mono" id="m2-cmp-v2">11.27 km/s</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="formula-bar">
+              <span>Sai số tương đối |ΔA₁ − ΔA₂| / ΔA₁ = <strong id="m2-cmp-err" style="color:#34d399;">0.000000%</strong></span>
+              <span>M = E − e·sin(E)</span>
+            </div>
+
+            <div id="m2-calc-drawer" class="calc-drawer" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chu trình Dự đoán & Kiểm nghiệm Tab 2 -->
+      <div class="card predict-card">
+        <div class="card-header">
+          <h3 class="card-title">Dự đoán &amp; Kiểm nghiệm</h3>
+          <span class="predict-badge">Thí nghiệm tư duy #2</span>
+        </div>
+        <p class="predict-prompt">
+          <strong>Câu hỏi dự đoán:</strong> Trong cùng một khoảng thời gian <em>Δt = 0,10 T</em>, so sánh vùng quét quanh Cận nhật (Vùng 1) và quanh Viễn nhật (Vùng 2) của một quỹ đạo elip (<em>e = 0,5</em>), nhận định nào sau đây là chính xác?
+        </p>
+        <div class="predict-options" id="m2-quiz-options">
+          <label class="option-label"><input type="radio" name="q2" value="area-bigger" /> Diện tích Vùng 1 lớn hơn Vùng 2 vì hành tinh đi nhanh hơn ở cận nhật</label>
+          <label class="option-label"><input type="radio" name="q2" value="arc-equal" /> Độ dài cung đi được ở hai vùng bằng nhau để diện tích bằng nhau</label>
+          <label class="option-label"><input type="radio" name="q2" value="area-equal" /> Diện tích ΔA₁ = ΔA₂, nhưng độ dài cung Δs₁ lớn hơn nhiều so với Δs₂</label>
+          <label class="option-label"><input type="radio" name="q2" value="omega-const" /> Tốc độ góc dθ/dt của hành tinh không đổi suốt quỹ đạo</label>
+        </div>
+        <div class="predict-actions">
+          <button type="button" class="btn-action primary" id="m2-check-quiz">Kiểm tra dự đoán</button>
+        </div>
+        <div id="m2-quiz-feedback" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: MÔ HÌNH 3 — PERIOD (CHU KỲ & BÁN TRỤC LỚN)
+         ====================================================================== -->
+    <section class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
+      <div class="guiding-banner">
+        <span class="guiding-label">Câu hỏi định hướng — Định luật III Kepler</span>
+        <p class="guiding-question">Nếu bán trục lớn tăng lên, chu kỳ quỹ đạo tăng theo quy luật nào — và hằng số tỷ lệ phụ thuộc vào yếu tố gì?</p>
+      </div>
+
+      <div class="lab-workspace">
+        <!-- Cột trái: Mô phỏng 2 quỹ đạo song hành + Biểu đồ đường cong T(a) -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">So sánh hai quỹ đạo đồng tâm &amp; Đường cong chu kỳ T(a)</h2>
+            <div class="unit-switch" role="group" aria-label="Chọn hệ đơn vị">
+              <button type="button" class="unit-btn active" data-unit="au-yr">AU &amp; Năm</button>
+              <button type="button" class="unit-btn" data-unit="km-day">triệu km &amp; Ngày</button>
+            </div>
+          </div>
+
+          <div class="svg-stage-wrapper">
+            <svg id="svg-model-3" class="sim-svg" viewBox="0 0 840 460" preserveAspectRatio="xMidYMid meet" aria-label="Mô hình định luật 3 Kepler so sánh hai quỹ đạo và đồ thị T theo a">
+              <defs>
+                <radialGradient id="starGrad3" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fffbeb" />
+                  <stop offset="50%" stop-color="#fde047" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- NỬA TRÁI: VÙNG MÔ PHỎNG HAI QUỸ ĐẠO (Tâm tại 230, 230) -->
+              <g id="m3-orbit-stage">
+                <text x="230" y="26" fill="#94a3b8" font-size="12" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">MÔ PHỎNG CHUYỂN ĐỘNG SONG HÀNH</text>
+
+                <!-- Vòng tham chiếu mờ -->
+                <circle cx="230" cy="230" r="185" fill="none" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4,4" />
+                <circle cx="230" cy="230" r="92.5" fill="none" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4,4" />
+
+                <!-- Quỹ đạo A (Tham chiếu: a_A = 1.00 AU) -->
+                <circle id="m3-orbit-a" cx="230" cy="230" r="35" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5,3" />
+                <!-- Quỹ đạo B (Thí nghiệm: a_B thay đổi) -->
+                <circle id="m3-orbit-b" cx="230" cy="230" r="90" fill="none" stroke="#38bdf8" stroke-width="2.4" />
+
+                <!-- Vật thể trung tâm M -->
+                <circle id="m3-star-halo" cx="230" cy="230" r="22" fill="url(#starGrad3)" />
+                <circle id="m3-star-core" cx="230" cy="230" r="9" fill="#fde047" stroke="#f59e0b" stroke-width="1.5" />
+                <text id="m3-star-label" x="230" y="256" fill="#fde047" font-size="11" font-weight="700" text-anchor="middle">M = 1.0 M☉</text>
+
+                <!-- Hành tinh A -->
+                <g id="m3-planet-a" transform="translate(265, 230)">
+                  <circle cx="0" cy="0" r="5.5" fill="#34d399" stroke="#06101f" stroke-width="1.2" />
+                  <text x="9" y="4" fill="#34d399" font-size="11" font-weight="700">A</text>
+                </g>
+
+                <!-- Hành tinh B -->
+                <g id="m3-planet-b" transform="translate(320, 230)">
+                  <circle id="m3-planet-b-dot" cx="0" cy="0" r="7.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" />
+                  <text x="11" y="4" fill="#38bdf8" font-size="12" font-weight="700">B</text>
+                </g>
+
+                <!-- Thời gian trôi qua -->
+                <text id="m3-elapsed-label" x="230" y="440" fill="#cbd5e1" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">Thời gian mô phỏng: 0.00 năm</text>
+              </g>
+
+              <!-- Đường phân cách dọc -->
+              <line x1="455" y1="20" x2="455" y2="440" stroke="rgba(148,163,184,0.2)" stroke-width="1" />
+
+              <!-- NỬA PHẢI: ĐỒ THỊ T(a) TRỰC QUAN -->
+              <g id="m3-chart-stage" transform="translate(475, 20)">
+                <text x="175" y="10" fill="#94a3b8" font-size="12" font-family="Inter, sans-serif" font-weight="600" text-anchor="middle">ĐỒ THỊ QUAN HỆ CHU KỲ T THEO BÁN TRỤC LỚN a</text>
+
+                <!-- Lưới & Trục đồ thị (x: 45 -> 335, y: 365 -> 45) -->
+                <line x1="45" y1="365" x2="340" y2="365" stroke="#64748b" stroke-width="1.5" />
+                <line x1="45" y1="365" x2="45" y2="40" stroke="#64748b" stroke-width="1.5" />
+
+                <!-- Nhãn trục -->
+                <text id="m3-chart-xlabel" x="192" y="405" fill="#cbd5e1" font-size="11" text-anchor="middle">Bán trục lớn a (AU)</text>
+                <text id="m3-chart-ylabel" x="14" y="200" fill="#cbd5e1" font-size="11" text-anchor="middle" transform="rotate(-90 14 200)">Chu kỳ T (năm)</text>
+
+                <!-- Đường cong T ~ a^(3/2) -->
+                <path id="m3-curve-path" d="" fill="none" stroke="#a78bfa" stroke-width="2.5" />
+
+                <!-- Đường gióng & Điểm A trên đồ thị -->
+                <line id="m3-pt-a-vx" x1="74" y1="365" x2="74" y2="355" stroke="#34d399" stroke-dasharray="3,3" stroke-width="1" />
+                <line id="m3-pt-a-hy" x1="45" y1="355" x2="74" y2="355" stroke="#34d399" stroke-dasharray="3,3" stroke-width="1" />
+                <circle id="m3-pt-a" cx="74" cy="355" r="5" fill="#34d399" />
+                <text id="m3-pt-a-lbl" x="80" y="350" fill="#34d399" font-size="10" font-weight="700">A</text>
+
+                <!-- Đường gióng & Điểm B trên đồ thị -->
+                <line id="m3-pt-b-vx" x1="150" y1="365" x2="150" y2="280" stroke="#38bdf8" stroke-dasharray="3,3" stroke-width="1.2" />
+                <line id="m3-pt-b-hy" x1="45" y1="280" x2="150" y2="280" stroke="#38bdf8" stroke-dasharray="3,3" stroke-width="1.2" />
+                <circle id="m3-pt-b" cx="150" cy="280" r="6.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" />
+                <text id="m3-pt-b-lbl" x="158" y="274" fill="#38bdf8" font-size="11" font-weight="700">B</text>
+
+                <!-- Nhãn chia trục -->
+                <g id="m3-chart-ticks" fill="#94a3b8" font-size="10" font-family="JetBrains Mono, monospace"></g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="svg-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#34d399;"></span>Quỹ đạo A (Tham chiếu: a_A = 1.00 AU)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#38bdf8;"></span>Quỹ đạo B (Thí nghiệm: a_B điều chỉnh)</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#a78bfa;"></span>Đường cong phi tuyến T ∝ a^(3/2)</div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Điều khiển khối lượng, bán trục lớn & Bảng số đo -->
+        <div class="controls-stack">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Tham số hệ hai vật thể</h3>
+              <button type="button" class="btn-pill" id="m3-btn-play">⏸ Tạm dừng</button>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="m3-select-M" style="display:block; margin-bottom:6px;">Khối lượng vật thể trung tâm (M):</label>
+              <select id="m3-select-M" class="sci-select">
+                <option value="1.0" data-type="star">1.0 M☉ — Mặt Trời (Chuẩn Hệ Mặt Trời)</option>
+                <option value="0.5" data-type="star">0.5 M☉ — Sao lùn đỏ (Khối lượng bằng nửa Mặt Trời)</option>
+                <option value="2.0" data-type="star">2.0 M☉ — Sao khối lượng lớn (Gấp đôi Mặt Trời)</option>
+                <option value="3.003e-6" data-type="earth">1.0 M⊕ — Trái Đất (Hệ Trái Đất – Vệ tinh)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="m3-slider-ab">Bán trục lớn Quỹ đạo B (a_B)</label>
+                <span class="control-val" id="m3-val-ab">2.50 AU</span>
+              </div>
+              <input type="range" id="m3-slider-ab" min="0.3" max="10.0" step="0.02" value="2.50" />
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" style="display:block; margin-bottom:6px;">Preset hành tinh Hệ Mặt Trời (cho Quỹ đạo B):</span>
+              <div class="preset-grid" id="m3-presets">
+                <button type="button" class="btn-pill" data-a="1.00">Trái Đất (1.00 AU)</button>
+                <button type="button" class="btn-pill" data-a="1.52">Sao Hỏa (1.52 AU)</button>
+                <button type="button" class="btn-pill" data-a="5.20">Sao Mộc (5.20 AU)</button>
+                <button type="button" class="btn-pill" data-a="9.58">Sao Thổ (9.58 AU)</button>
+              </div>
+            </div>
+
+            <!-- Tùy chọn mô hình 2 vật thể đầy đủ -->
+            <div class="control-group" style="padding-top:10px; border-top:1px solid var(--border-subtle);">
+              <label class="toggle-item" style="margin-bottom:8px;">
+                <input type="checkbox" id="m3-tog-twobody" />
+                <span>Bật mô hình 2 vật thể đầy đủ (xét khối lượng m đáng kể)</span>
+              </label>
+
+              <div id="m3-mass-m-box" style="display:none;">
+                <div class="control-label-row">
+                  <label class="control-label" for="m3-slider-m">Khối lượng vật thể quay quanh (m)</label>
+                  <span class="control-val" id="m3-val-m">0.20 M☉</span>
+                </div>
+                <input type="range" id="m3-slider-m" min="0.00" max="0.50" step="0.01" value="0.20" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Bảng số đo & Tỷ số K = T^2 / a^3 -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Số đo chu kỳ &amp; Hằng số Kepler K</h3>
+              <button type="button" class="btn-pill" id="m3-btn-calc">Show calculation</button>
+            </div>
+
+            <div class="metrics-grid cols-3">
+              <div class="metric-box">
+                <div class="metric-label">Bán trục lớn (a_B)</div>
+                <div class="metric-value accent" id="m3-out-a">2.50 AU</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Chu kỳ quỹ đạo (T_B)</div>
+                <div class="metric-value emerald" id="m3-out-t">3.95 năm</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Tỷ số K = T² / a³</div>
+                <div class="metric-value amber" id="m3-out-k">1.0000</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Giá trị a_B³</div>
+                <div class="metric-value" id="m3-out-a3">15.63 AU³</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Giá trị T_B²</div>
+                <div class="metric-value" id="m3-out-t2">15.63 năm²</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">So sánh T_B / T_A</div>
+                <div class="metric-value" style="color:var(--accent-violet);" id="m3-out-ratio">3.95×</div>
+              </div>
+            </div>
+
+            <div class="formula-bar" style="flex-direction:column; align-items:flex-start;">
+              <div id="m3-k-note" style="color:#fde68a; font-family:var(--font-sans); font-size:0.81rem;">
+                💡 Lưu ý: <strong>T² = a³</strong> (K = 1 năm²/AU³) chỉ đúng khi <em>M = 1 M☉</em> và <em>m &ll; M</em>. Khi thay đổi M hoặc m, K thay đổi theo <em>1 / (M + m)</em>.
+              </div>
+            </div>
+
+            <div id="m3-calc-drawer" class="calc-drawer" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chu trình Dự đoán & Kiểm nghiệm Tab 3 -->
+      <div class="card predict-card">
+        <div class="card-header">
+          <h3 class="card-title">Dự đoán &amp; Kiểm nghiệm</h3>
+          <span class="predict-badge">Thí nghiệm tư duy #3</span>
+        </div>
+        <p class="predict-prompt">
+          <strong>Câu hỏi dự đoán:</strong> Nếu giữ nguyên khối lượng ngôi sao trung tâm (<em>M = 1,0 M☉</em>) và tăng bán trục lớn của hành tinh lên gấp đôi (từ <em>a = 1,0 AU</em> lên <em>a = 2,0 AU</em>), chu kỳ quỹ đạo <em>T</em> sẽ tăng gấp mấy lần?
+        </p>
+        <div class="predict-options" id="m3-quiz-options">
+          <label class="option-label"><input type="radio" name="q3" value="2" /> Gấp 2,00 lần (tỷ lệ thuận với a)</label>
+          <label class="option-label"><input type="radio" name="q3" value="2.83" /> Gấp 2^(3/2) ≈ 2,83 lần (vì T² ∝ a³)</label>
+          <label class="option-label"><input type="radio" name="q3" value="4" /> Gấp 4,00 lần (tỷ lệ với a²)</label>
+          <label class="option-label"><input type="radio" name="q3" value="8" /> Gấp 8,00 lần (tỷ lệ với a³)</label>
+        </div>
+        <div class="predict-actions">
+          <button type="button" class="btn-action primary" id="m3-check-quiz">Kiểm tra dự đoán</button>
+          <button type="button" class="btn-action" id="m3-apply-quiz">Thử nghiệm với a_B = 2.00 AU</button>
+        </div>
+        <div id="m3-quiz-feedback" class="feedback-box"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT ENGINE: KEPLER SOLVER, GEOMETRY & INTERACTIVE LABS
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ======================================================================
+      // HẰNG SỐ VẬT LÝ & CHUYỂN ĐỔI ĐƠN VỊ CHUẨN
+      // ======================================================================
+      const TWO_PI = 2 * Math.PI;
+      const AU_TO_MKM = 149.5978707;      // 1 AU = 149.5978707 triệu km
+      const YEAR_TO_DAYS = 365.25636;     // 1 năm thiên văn (sidereal year)
+      const V_EARTH_KMS = 29.78469;       // Tốc độ quỹ đạo chuẩn ở 1 AU quanh 1 M_sun (km/s)
+      const GM_SUN_AU_YR = 4 * Math.PI * Math.PI; // GM_sun = 4*pi^2 AU^3 / yr^2
+
+      // Kiểm tra tùy chọn giảm chuyển động của hệ điều hành
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // ======================================================================
+      // QUẢN LÝ CHUYỂN TAB (TABS NAVIGATION)
+      // ======================================================================
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      let activeTabId = '1';
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          activeTabId = target;
+
+          tabButtons.forEach((b) => {
+            const isSelected = b.dataset.tab === target;
+            b.classList.toggle('active', isSelected);
+            b.setAttribute('aria-selected', String(isSelected));
+          });
+
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle('active', panel.id === `panel-${target}`);
+          });
+        });
+      });
+
+      // ======================================================================
+      // GIẢI THUẬT TOÁN HỌC CỐT LÕI: PHƯƠNG TRÌNH KEPLER & DIỆN TÍCH QUÉT
+      // ======================================================================
+      /**
+       * Giải phương trình Kepler: M = E - e * sin(E)
+       * Sử dụng phương pháp lặp Newton-Raphson với độ chính xác < 1e-12.
+       */
+      function solveKeplerEquation(M, e) {
+        // Chuẩn hóa M về khoảng [-PI, PI] để hội tụ nhanh và ổn định nhất
+        let M_norm = M % TWO_PI;
+        if (M_norm > Math.PI) M_norm -= TWO_PI;
+        if (M_norm < -Math.PI) M_norm += TWO_PI;
+
+        if (e === 0) return M_norm;
+
+        // Giá trị khởi tạo tốt cho mọi e < 1
+        let E = e < 0.8 ? M_norm : Math.PI * Math.sign(M_norm || 1);
+
+        const maxIter = 50;
+        const tol = 1e-12;
+        for (let i = 0; i < maxIter; i++) {
+          const f = E - e * Math.sin(E) - M_norm;
+          const fPrime = 1 - e * Math.cos(E);
+          const delta = f / fPrime;
+          E -= delta;
+          if (Math.abs(delta) < tol) break;
+        }
+        return E;
+      }
+
+      /**
+       * Tính tọa độ (x, y) trong mặt phẳng quỹ đạo với Mặt Trời tại gốc (0, 0)
+       * Cận nhật nằm ở phía âm trục x: (-a*(1-e), 0)
+       * Viễn nhật nằm ở phía dương trục x: (+a*(1+e), 0)
+       */
+      function getOrbitalPosition(a, e, E) {
+        const b = a * Math.sqrt(1 - e * e);
+        const x = a * (Math.cos(E) - e);
+        const y = b * Math.sin(E);
+        const r = a * (1 - e * Math.cos(E));
+        return { x, y, r };
+      }
+
+      /**
+       * Tính diện tích quét giải tích chính xác từ E1 đến E2:
+       * ΔA = (a * b / 2) * [(E2 - E1) - e * (sin(E2) - sin(E1))]
+       */
+      function computeSweptArea(a, e, E1, E2) {
+        const b = a * Math.sqrt(1 - e * e);
+        return 0.5 * a * b * ((E2 - E1) - e * (Math.sin(E2) - Math.sin(E1)));
+      }
+
+      /**
+       * Tính độ dài cung quỹ đạo bằng tích phân số Simpson từ E1 đến E2
+       * ds/dE = a * sqrt(1 - e^2 * cos^2(E))
+       */
+      function computeArcLength(a, e, E1, E2, steps = 64) {
+        const h = (E2 - E1) / steps;
+        let sum = 0;
+        for (let i = 0; i <= steps; i++) {
+          const E = E1 + i * h;
+          const cosE = Math.cos(E);
+          const integrand = a * Math.sqrt(1 - e * e * cosE * cosE);
+          const weight = (i === 0 || i === steps) ? 1 : (i % 2 === 1 ? 4 : 2);
+          sum += weight * integrand;
+        }
+        return (h / 3) * sum;
+      }
+
+      // ======================================================================
+      // MÔ HÌNH 1 — SHAPE (HÌNH DẠNG ELIP & TIÊU ĐIỂM)
+      // ======================================================================
+      const Model1 = (() => {
+        const state = { a: 2.5, e: 0.40 };
+
+        const sliderA = document.getElementById('m1-slider-a');
+        const sliderE = document.getElementById('m1-slider-e');
+        const valA = document.getElementById('m1-val-a');
+        const valE = document.getElementById('m1-val-e');
+        const badgeExag = document.getElementById('m1-exaggerated-badge');
+
+        const svgEllipse = document.getElementById('m1-ellipse');
+        const sunGroup = document.getElementById('m1-sun');
+        const focusF2 = document.getElementById('m1-focus-f2');
+        const lineC = document.getElementById('m1-line-c');
+        const textC = document.getElementById('m1-text-c');
+
+        const lineA = document.getElementById('m1-line-a');
+        const textA = document.getElementById('m1-text-a');
+        const lineB = document.getElementById('m1-line-b');
+        const textB = document.getElementById('m1-text-b');
+
+        const lineRmin = document.getElementById('m1-line-rmin');
+        const tickRmin1 = document.getElementById('m1-tick-rmin-1');
+        const tickRmin2 = document.getElementById('m1-tick-rmin-2');
+        const textRmin = document.getElementById('m1-text-rmin');
+
+        const lineRmax = document.getElementById('m1-line-rmax');
+        const tickRmax1 = document.getElementById('m1-tick-rmax-1');
+        const tickRmax2 = document.getElementById('m1-tick-rmax-2');
+        const textRmax = document.getElementById('m1-text-rmax');
+
+        const ptPeri = document.getElementById('m1-pt-peri');
+        const lblPeri = document.getElementById('m1-lbl-peri');
+        const ptAp = document.getElementById('m1-pt-ap');
+        const lblAp = document.getElementById('m1-lbl-ap');
+
+        const calcDrawer = document.getElementById('m1-calc-drawer');
+
+        // Dựng lưới tọa độ 1 AU
+        function buildGrid() {
+          const gridG = document.getElementById('m1-grid');
+          let html = '';
+          for (let x = -5; x <= 5; x++) {
+            if (x === 0) continue;
+            html += `<line x1="${x}" y1="-4.8" x2="${x}" y2="4.8" stroke="rgba(148,163,184,0.08)" stroke-width="0.02" />`;
+          }
+          for (let y = -4; y <= 4; y++) {
+            if (y === 0) continue;
+            html += `<line x1="-5.8" y1="${y}" x2="5.8" y2="${y}" stroke="rgba(148,163,184,0.08)" stroke-width="0.02" />`;
+          }
+          gridG.innerHTML = html;
+        }
+
+        function update() {
+          const { a, e } = state;
+          const b = a * Math.sqrt(1 - e * e);
+          const c = a * e;
+          const rMin = a * (1 - e);
+          const rMax = a * (1 + e);
+          const ratio = rMax / rMin;
+
+          // Cập nhật nhãn thanh trượt
+          valA.textContent = `${a.toFixed(2)} AU`;
+          valE.textContent = e.toFixed(3);
+
+          // Cảnh báo Exaggerated view khi e > 0.30
+          badgeExag.classList.toggle('visible', e > 0.30);
+
+          // Cập nhật hình học elip (Tâm O tại (0,0))
+          svgEllipse.setAttribute('rx', a);
+          svgEllipse.setAttribute('ry', b);
+
+          // Vị trí Mặt Trời tại F1(-c, 0) và Tiêu điểm trống F2(+c, 0)
+          sunGroup.setAttribute('transform', `translate(${-c}, 0)`);
+          focusF2.setAttribute('transform', `translate(${c}, 0)`);
+          focusF2.style.opacity = e < 0.02 ? '0' : '1';
+
+          // Đoạn tiêu cự c
+          lineC.setAttribute('x2', -c);
+          textC.setAttribute('x', -c / 2);
+          lineC.style.opacity = e < 0.04 ? '0' : '1';
+          textC.style.opacity = e < 0.04 ? '0' : '1';
+
+          // Đoạn bán trục lớn a & bán trục nhỏ b
+          lineA.setAttribute('x2', a);
+          textA.setAttribute('x', a / 2);
+          lineB.setAttribute('y2', -b);
+          textB.setAttribute('y', -b / 2);
+
+          // Điểm Cận nhật (-a, 0) & Viễn nhật (+a, 0)
+          ptPeri.setAttribute('cx', -a);
+          lblPeri.setAttribute('x', -a - 0.12);
+          ptAp.setAttribute('cx', a);
+          lblAp.setAttribute('x', a + 0.12);
+
+          // Thanh đo r_min (từ -c đến -a)
+          const yRmin = Math.min(0.28, b * 0.35 + 0.12);
+          lineRmin.setAttribute('x1', -c);
+          lineRmin.setAttribute('x2', -a);
+          lineRmin.setAttribute('y1', yRmin);
+          lineRmin.setAttribute('y2', yRmin);
+          tickRmin1.setAttribute('x1', -c); tickRmin1.setAttribute('x2', -c);
+          tickRmin1.setAttribute('y1', yRmin - 0.1); tickRmin1.setAttribute('y2', yRmin + 0.1);
+          tickRmin2.setAttribute('x1', -a); tickRmin2.setAttribute('x2', -a);
+          tickRmin2.setAttribute('y1', yRmin - 0.1); tickRmin2.setAttribute('y2', yRmin + 0.1);
+          textRmin.setAttribute('x', (-c - a) / 2);
+          textRmin.setAttribute('y', yRmin + 0.36);
+
+          // Thanh đo r_max (từ -c đến +a)
+          const yRmax = yRmin + 0.58;
+          lineRmax.setAttribute('x1', -c);
+          lineRmax.setAttribute('x2', a);
+          lineRmax.setAttribute('y1', yRmax);
+          lineRmax.setAttribute('y2', yRmax);
+          tickRmax1.setAttribute('x1', -c); tickRmax1.setAttribute('x2', -c);
+          tickRmax1.setAttribute('y1', yRmax - 0.1); tickRmax1.setAttribute('y2', yRmax + 0.1);
+          tickRmax2.setAttribute('x1', a); tickRmax2.setAttribute('x2', a);
+          tickRmax2.setAttribute('y1', yRmax - 0.1); tickRmax2.setAttribute('y2', yRmax + 0.1);
+          textRmax.setAttribute('x', (-c + a) / 2);
+          textRmax.setAttribute('y', yRmax + 0.36);
+
+          // Cập nhật bảng số đo
+          document.getElementById('m1-out-a').textContent = `${a.toFixed(2)} AU`;
+          document.getElementById('m1-out-e').textContent = e.toFixed(3);
+          document.getElementById('m1-out-b').textContent = `${b.toFixed(3)} AU`;
+          document.getElementById('m1-out-c').textContent = `${c.toFixed(3)} AU`;
+          document.getElementById('m1-out-rmin').textContent = `${rMin.toFixed(3)} AU`;
+          document.getElementById('m1-out-rmax').textContent = `${rMax.toFixed(3)} AU`;
+          document.getElementById('m1-out-ratio').textContent = `${ratio.toFixed(2)} lần`;
+
+          // Cập nhật ngăn Show Calculation
+          calcDrawer.innerHTML = `
+            <div class="calc-step"><strong>1. Tiêu cự (khoảng cách từ tâm O đến Mặt Trời F₁):</strong><br>
+            c = a · e = ${a.toFixed(2)} × ${e.toFixed(3)} = <strong>${c.toFixed(4)} AU</strong></div>
+            <div class="calc-step"><strong>2. Bán trục nhỏ (b):</strong><br>
+            b = a · √(1 − e²) = ${a.toFixed(2)} × √(1 − ${e.toFixed(3)}²) = <strong>${b.toFixed(4)} AU</strong></div>
+            <div class="calc-step"><strong>3. Khoảng cách Cận nhật (r_min) &amp; Viễn nhật (r_max):</strong><br>
+            r_min = a(1 − e) = ${a.toFixed(2)} × (1 − ${e.toFixed(3)}) = <strong>${rMin.toFixed(4)} AU</strong><br>
+            r_max = a(1 + e) = ${a.toFixed(2)} × (1 + ${e.toFixed(3)}) = <strong>${rMax.toFixed(4)} AU</strong></div>
+          `;
+        }
+
+        // Gắn sự kiện điều khiển
+        sliderA.addEventListener('input', () => {
+          state.a = parseFloat(sliderA.value);
+          clearActivePresets();
+          update();
+        });
+
+        sliderE.addEventListener('input', () => {
+          state.e = parseFloat(sliderE.value);
+          clearActivePresets();
+          update();
+        });
+
+        const presetBtns = document.querySelectorAll('#m1-presets .btn-pill');
+        function clearActivePresets() {
+          presetBtns.forEach((b) => b.classList.remove('active'));
+        }
+
+        presetBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            clearActivePresets();
+            btn.classList.add('active');
+            const targetA = parseFloat(btn.dataset.overrideA || btn.dataset.a);
+            const targetE = parseFloat(btn.dataset.e);
+            state.a = targetA;
+            state.e = targetE;
+            sliderA.value = targetA;
+            sliderE.value = targetE;
+            update();
+          });
+        });
+
+        // Toggles lớp hiển thị
+        document.getElementById('m1-tog-foci').addEventListener('change', (ev) => {
+          document.getElementById('m1-foci-group').style.display = ev.target.checked ? 'inline' : 'none';
+        });
+        document.getElementById('m1-tog-axes').addEventListener('change', (ev) => {
+          document.getElementById('m1-axes-group').style.display = ev.target.checked ? 'inline' : 'none';
+        });
+        document.getElementById('m1-tog-apsis').addEventListener('change', (ev) => {
+          document.getElementById('m1-apsis-group').style.display = ev.target.checked ? 'inline' : 'none';
+        });
+        document.getElementById('m1-tog-grid').addEventListener('change', (ev) => {
+          document.getElementById('m1-grid').style.display = ev.target.checked ? 'inline' : 'none';
+        });
+
+        // Nút Show calculation
+        document.getElementById('m1-btn-calc').addEventListener('click', (ev) => {
+          const isOpen = calcDrawer.classList.toggle('open');
+          ev.target.textContent = isOpen ? 'Hide calculation' : 'Show calculation';
+        });
+
+        // Quiz Tab 1
+        document.getElementById('m1-check-quiz').addEventListener('click', () => {
+          const selected = document.querySelector('input[name="q1"]:checked');
+          const fb = document.getElementById('m1-quiz-feedback');
+          if (!selected) {
+            fb.className = 'feedback-box incorrect';
+            fb.textContent = 'Vui lòng chọn một phương án dự đoán trước khi kiểm tra.';
+            return;
+          }
+          if (selected.value === '4.0') {
+            fb.className = 'feedback-box correct';
+            fb.innerHTML = '<strong>Chính xác!</strong> Với a = 2,0 AU và e = 0,6: r_min = 2,0 × (1 − 0,6) = 0,8 AU; r_max = 2,0 × (1 + 0,6) = 3,2 AU. Tỷ số r_max / r_min = (1 + e)/(1 − e) = 1,6 / 0,4 = <strong>4,0 lần</strong>.';
+          } else {
+            fb.className = 'feedback-box incorrect';
+            fb.innerHTML = '<strong>Chưa chính xác.</strong> Hãy tính cả hai khoảng cách từ tiêu điểm F₁: r_min = a(1 − e) = 0,8 AU và r_max = a(1 + e) = 3,2 AU. Lấy 3,2 / 0,8 ta được <strong>gấp 4,0 lần</strong>.';
+          }
+        });
+
+        document.getElementById('m1-apply-quiz').addEventListener('click', () => {
+          state.a = 2.0;
+          state.e = 0.60;
+          sliderA.value = 2.0;
+          sliderE.value = 0.60;
+          clearActivePresets();
+          update();
+        });
+
+        buildGrid();
+        update();
+      })();
+
+      // ======================================================================
+      // MÔ HÌNH 2 — SPEED (DIỆN TÍCH BẰNG NHAU TRONG THỜI GIAN BẰNG NHAU)
+      // ======================================================================
+      const Model2 = (() => {
+        const a = 2.50; // Bán trục lớn cố định để tỷ lệ khung hình tối ưu
+        const state = {
+          e: 0.50,
+          dtFraction: 0.10, // Khoảng thời gian Δt tính theo chu kỳ T
+          phase: 0.0,       // Pha dị thường trung bình M / (2*pi) trong [0, 1)
+          playing: !prefersReducedMotion
+        };
+
+        const sliderE = document.getElementById('m2-slider-e');
+        const sliderDt = document.getElementById('m2-slider-dt');
+        const valE = document.getElementById('m2-val-e');
+        const valDt = document.getElementById('m2-val-dt');
+        const btnPlay = document.getElementById('m2-btn-play');
+        const timeBadge = document.getElementById('m2-time-badge');
+
+        const svgEllipse = document.getElementById('m2-ellipse');
+        const sectorPeri = document.getElementById('m2-sector-peri');
+        const sectorAp = document.getElementById('m2-sector-ap');
+        const sectorLive = document.getElementById('m2-sector-live');
+        const lblPeri = document.getElementById('m2-lbl-peri');
+        const lblAp = document.getElementById('m2-lbl-ap');
+        const radiusVec = document.getElementById('m2-radius-vec');
+        const velVec = document.getElementById('m2-vel-vec');
+        const planetDot = document.getElementById('m2-planet');
+        const calcDrawer = document.getElementById('m2-calc-drawer');
+
+        if (!state.playing) {
+          btnPlay.textContent = '▶ Tiếp tục';
+        }
+
+        /**
+         * Tạo chuỗi SVG Path cho hình quạt quỹ đạo từ dị thường lệch tâm E1 đến E2
+         * Đỉnh xuất phát tại Mặt Trời (0, 0)
+         */
+        function buildSectorPath(aVal, eVal, E1, E2, segments = 32) {
+          const pStart = getOrbitalPosition(aVal, eVal, E1);
+          let d = `M 0 0 L ${pStart.x.toFixed(4)} ${(-pStart.y).toFixed(4)} `;
+          for (let i = 1; i <= segments; i++) {
+            const E = E1 + ((E2 - E1) * i) / segments;
+            const pt = getOrbitalPosition(aVal, eVal, E);
+            // Đảo dấu y vì trục y SVG hướng xuống dưới
+            d += `L ${pt.x.toFixed(4)} ${(-pt.y).toFixed(4)} `;
+          }
+          d += 'Z';
+          return d;
+        }
+
+        /**
+         * Cập nhật hình học tĩnh & hai vùng so sánh Cận nhật vs Viễn nhật
+         */
+        function updateStaticAndComparison() {
+          const { e, dtFraction } = state;
+          const b = a * Math.sqrt(1 - e * e);
+          const c = a * e;
+
+          valE.textContent = e.toFixed(2);
+          valDt.textContent = `${dtFraction.toFixed(2)} T`;
+
+          // Elip có tâm tại (-c, 0) để tiêu điểm F1 nằm đúng gốc (0, 0)
+          svgEllipse.setAttribute('cx', -c);
+          svgEllipse.setAttribute('rx', a);
+          svgEllipse.setAttribute('ry', b);
+
+          lblPeri.setAttribute('x', a * (1 - e) + 0.12);
+          lblAp.setAttribute('x', -a * (1 + e) - 0.12);
+
+          const dM = TWO_PI * dtFraction;
+
+          // Vùng 1: Đối xứng qua Cận nhật (M từ -dM/2 đến +dM/2)
+          const E1_peri = solveKeplerEquation(-dM / 2, e);
+          const E2_peri = solveKeplerEquation(dM / 2, e);
+          sectorPeri.setAttribute('d', buildSectorPath(a, e, E1_peri, E2_peri));
+
+          // Vùng 2: Đối xứng qua Viễn nhật (M từ PI - dM/2 đến PI + dM/2)
+          const E1_ap = solveKeplerEquation(Math.PI - dM / 2, e);
+          let E2_ap = solveKeplerEquation(Math.PI + dM / 2, e);
+          if (E2_ap < E1_ap) E2_ap += TWO_PI; // unwrap: solver normalizes to [-PI,PI]
+          sectorAp.setAttribute('d', buildSectorPath(a, e, E1_ap, E2_ap));
+
+          // Tính toán số liệu đối chiếu chính xác
+          const area1 = computeSweptArea(a, e, E1_peri, E2_peri);
+          const area2 = computeSweptArea(a, e, E1_ap, E2_ap);
+          const relError = Math.abs(area1 - area2) / area1;
+
+          const arc1 = computeArcLength(a, e, E1_peri, E2_peri);
+          const arc2 = computeArcLength(a, e, E1_ap, E2_ap);
+
+          // Chu kỳ quỹ đạo T = a^(3/2) năm (quanh 1 M_sun)
+          const T_years = Math.pow(a, 1.5);
+          const dt_years = dtFraction * T_years;
+          // Tốc độ trung bình v_tb (AU/năm -> km/s): 1 AU/năm = V_EARTH_KMS / (2*pi)
+          const auPerYrToKms = V_EARTH_KMS / TWO_PI;
+          const v1_kms = (arc1 / dt_years) * auPerYrToKms;
+          const v2_kms = (arc2 / dt_years) * auPerYrToKms;
+
+          document.getElementById('m2-cmp-a1').textContent = area1.toFixed(6);
+          document.getElementById('m2-cmp-a2').textContent = area2.toFixed(6);
+          document.getElementById('m2-cmp-s1').textContent = `${arc1.toFixed(3)} AU`;
+          document.getElementById('m2-cmp-s2').textContent = `${arc2.toFixed(3)} AU`;
+          document.getElementById('m2-cmp-v1').textContent = `${v1_kms.toFixed(2)} km/s`;
+          document.getElementById('m2-cmp-v2').textContent = `${v2_kms.toFixed(2)} km/s`;
+          document.getElementById('m2-cmp-err').textContent = `${(relError * 100).toFixed(6)}%`;
+
+          // Cập nhật ngăn Show Calculation
+          const totalArea = Math.PI * a * b;
+          const theoreticalArea = totalArea * dtFraction;
+          calcDrawer.innerHTML = `
+            <div class="calc-step"><strong>1. Diện tích toàn phần elip &amp; Diện tích lý thuyết trong Δt = ${dtFraction.toFixed(2)} T:</strong><br>
+            A_toàn_phần = π · a · b = π × ${a.toFixed(2)} × ${b.toFixed(3)} = ${totalArea.toFixed(5)} AU²<br>
+            ΔA_lý_thuyết = Δt/T × A_toàn_phần = ${dtFraction.toFixed(2)} × ${totalArea.toFixed(5)} = <strong>${theoreticalArea.toFixed(6)} AU²</strong></div>
+            <div class="calc-step"><strong>2. Tích phân phương trình Kepler ΔA = (ab/2)[ΔE − e·Δ(sin E)]:</strong><br>
+            Vùng 1 (Cận nhật): ΔA₁ = <strong>${area1.toFixed(6)} AU²</strong> (cung Δs₁ = ${arc1.toFixed(3)} AU)<br>
+            Vùng 2 (Viễn nhật): ΔA₂ = <strong>${area2.toFixed(6)} AU²</strong> (cung Δs₂ = ${arc2.toFixed(3)} AU)</div>
+            <div class="calc-step"><strong>3. Phương trình Vis-Viva cho tốc độ tức thời:</strong><br>
+            v = √[GM · (2/r − 1/a)] → Khi r nhỏ (cận nhật), v đạt cực đại; khi r lớn (viễn nhật), v đạt cực tiểu.</div>
+          `;
+        }
+
+        /**
+         * Cập nhật khung hình động theo pha hiện tại
+         */
+        function renderFrame() {
+          const { e, dtFraction, phase } = state;
+          const M_now = TWO_PI * phase;
+          const E_now = solveKeplerEquation(M_now, e);
+          const pos = getOrbitalPosition(a, e, E_now);
+
+          const svgX = pos.x;
+          const svgY = -pos.y; // Đảo trục y cho SVG
+
+          timeBadge.textContent = `t = ${phase.toFixed(3)} T`;
+
+          // Cập nhật hành tinh & vectơ bán kính
+          planetDot.setAttribute('cx', svgX);
+          planetDot.setAttribute('cy', svgY);
+          radiusVec.setAttribute('x2', svgX);
+          radiusVec.setAttribute('y2', svgY);
+
+          // Vùng quét động từ (M_now - dM) đến M_now
+          const dM = TWO_PI * dtFraction;
+          const E_prev = solveKeplerEquation(M_now - dM, e);
+          // Đảm bảo E_prev < E_now để vẽ cung liên tục
+          let E1 = E_prev;
+          let E2 = E_now;
+          if (E2 < E1) E2 += TWO_PI;
+          sectorLive.setAttribute('d', buildSectorPath(a, e, E1, E2, 24));
+
+          // Tính vận tốc tức thời theo phương trình vis-viva (km/s)
+          // v = V_EARTH * sqrt(2/r - 1/a)
+          const v_kms = V_EARTH_KMS * Math.sqrt(Math.max(0, 2 / pos.r - 1 / a));
+
+          // Hướng tiếp tuyến quỹ đạo: dx/dE = -a*sin(E), dy/dE = b*cos(E)
+          const b = a * Math.sqrt(1 - e * e);
+          const tx = -a * Math.sin(E_now);
+          const ty = -b * Math.cos(E_now); // Đảo dấu y cho SVG
+          const tLen = Math.hypot(tx, ty) || 1;
+          // Độ dài vectơ vận tốc tỉ lệ trực quan với v_kms
+          const vecScale = (v_kms / V_EARTH_KMS) * 0.72;
+          velVec.setAttribute('x1', svgX);
+          velVec.setAttribute('y1', svgY);
+          velVec.setAttribute('x2', svgX + (tx / tLen) * vecScale);
+          velVec.setAttribute('y2', svgY + (ty / tLen) * vecScale);
+
+          // Tốc độ góc tức thời dθ/dt = h / r^2 (rad/năm)
+          // h = sqrt(GM * a * (1 - e^2)) với GM = 4*pi^2 AU^3/yr^2
+          const h = Math.sqrt(GM_SUN_AU_YR * a * (1 - e * e));
+          const omega = h / (pos.r * pos.r);
+
+          document.getElementById('m2-out-r').textContent = `${pos.r.toFixed(3)} AU`;
+          document.getElementById('m2-out-v').textContent = `${v_kms.toFixed(2)} km/s`;
+          document.getElementById('m2-out-omega').textContent = `${omega.toFixed(2)} rad/năm`;
+        }
+
+        // Sự kiện điều khiển Tab 2
+        btnPlay.addEventListener('click', () => {
+          state.playing = !state.playing;
+          btnPlay.textContent = state.playing ? '⏸ Tạm dừng' : '▶ Tiếp tục';
+        });
+
+        document.getElementById('m2-btn-step').addEventListener('click', () => {
+          state.playing = false;
+          btnPlay.textContent = '▶ Tiếp tục';
+          state.phase = (state.phase + state.dtFraction) % 1.0;
+          renderFrame();
+        });
+
+        document.getElementById('m2-btn-reset').addEventListener('click', () => {
+          state.phase = 0.0;
+          renderFrame();
+        });
+
+        sliderE.addEventListener('input', () => {
+          state.e = parseFloat(sliderE.value);
+          updateStaticAndComparison();
+          renderFrame();
+        });
+
+        sliderDt.addEventListener('input', () => {
+          state.dtFraction = parseFloat(sliderDt.value);
+          updateStaticAndComparison();
+          renderFrame();
+        });
+
+        // Toggles lớp hiển thị Tab 2
+        document.getElementById('m2-tog-compare').addEventListener('change', (ev) => {
+          const disp = ev.target.checked ? 'inline' : 'none';
+          sectorPeri.style.display = disp;
+          sectorAp.style.display = disp;
+        });
+        document.getElementById('m2-tog-live').addEventListener('change', (ev) => {
+          sectorLive.style.display = ev.target.checked ? 'inline' : 'none';
+        });
+        document.getElementById('m2-tog-rvec').addEventListener('change', (ev) => {
+          radiusVec.style.display = ev.target.checked ? 'inline' : 'none';
+        });
+        document.getElementById('m2-tog-vvec').addEventListener('change', (ev) => {
+          velVec.style.display = ev.target.checked ? 'inline' : 'none';
+        });
+
+        document.getElementById('m2-btn-calc').addEventListener('click', (ev) => {
+          const isOpen = calcDrawer.classList.toggle('open');
+          ev.target.textContent = isOpen ? 'Hide calculation' : 'Show calculation';
+        });
+
+        // Quiz Tab 2
+        document.getElementById('m2-check-quiz').addEventListener('click', () => {
+          const selected = document.querySelector('input[name="q2"]:checked');
+          const fb = document.getElementById('m2-quiz-feedback');
+          if (!selected) {
+            fb.className = 'feedback-box incorrect';
+            fb.textContent = 'Vui lòng chọn một phương án dự đoán trước khi kiểm tra.';
+            return;
+          }
+          if (selected.value === 'area-equal') {
+            fb.className = 'feedback-box correct';
+            fb.innerHTML = '<strong>Chính xác!</strong> Do bảo toàn mômen động lượng (<em>dA/dt = h/2 = hằng số</em>), trong các khoảng thời gian bằng nhau Δt, diện tích quét luôn bằng nhau (ΔA₁ = ΔA₂). Vì bán kính <em>r</em> ở cận nhật nhỏ hơn nhiều so với ở viễn nhật, hành tinh phải quét một cung <em>Δs₁</em> dài hơn (tức là đi nhanh hơn) để bù đắp diện tích hình quạt.';
+          } else {
+            fb.className = 'feedback-box incorrect';
+            fb.innerHTML = '<strong>Chưa chính xác.</strong> Hãy quan sát hai vùng màu xanh ngọc và hổ phách trên đồ thị: diện tích ΔA₁ và ΔA₂ bằng nhau tuyệt đối, nhưng hình quạt gần Mặt Trời ngắn bán kính nên đáy cung Δs₁ phải dài hơn (tốc độ v lớn hơn).';
+          }
+        });
+
+        updateStaticAndComparison();
+        renderFrame();
+
+        return {
+          tick(dtSeconds) {
+            if (!state.playing) return;
+            // 1 chu kỳ quỹ đạo chạy hết trong 10 giây thực tế
+            const periodRealSec = 10.0;
+            state.phase = (state.phase + dtSeconds / periodRealSec) % 1.0;
+            renderFrame();
+          }
+        };
+      })();
+
+      // ======================================================================
+      // MÔ HÌNH 3 — PERIOD (KÍCH THƯỚC QUỸ ĐẠO QUYẾT ĐỊNH CHU KỲ)
+      // ======================================================================
+      const Model3 = (() => {
+        const state = {
+          M: 1.0,           // Khối lượng trung tâm (tính theo M_sun)
+          aA: 1.0,          // Bán trục lớn Quỹ đạo A tham chiếu (AU)
+          aB: 2.50,         // Bán trục lớn Quỹ đạo B thí nghiệm (AU)
+          twoBody: false,   // Bật/tắt khối lượng m đáng kể
+          m: 0.0,           // Khối lượng vật thể B (tính theo M_sun)
+          unit: 'au-yr',    // 'au-yr' hoặc 'km-day'
+          elapsedYears: 0,
+          playing: !prefersReducedMotion
+        };
+
+        const selectM = document.getElementById('m3-select-M');
+        const sliderAb = document.getElementById('m3-slider-ab');
+        const valAb = document.getElementById('m3-val-ab');
+        const togTwoBody = document.getElementById('m3-tog-twobody');
+        const boxMassM = document.getElementById('m3-mass-m-box');
+        const sliderM = document.getElementById('m3-slider-m');
+        const valM = document.getElementById('m3-val-m');
+        const btnPlay = document.getElementById('m3-btn-play');
+        const calcDrawer = document.getElementById('m3-calc-drawer');
+
+        const svgOrbitA = document.getElementById('m3-orbit-a');
+        const svgOrbitB = document.getElementById('m3-orbit-b');
+        const svgStarLabel = document.getElementById('m3-star-label');
+        const svgPlanetA = document.getElementById('m3-planet-a');
+        const svgPlanetB = document.getElementById('m3-planet-b');
+        const svgPlanetBDot = document.getElementById('m3-planet-b-dot');
+        const svgElapsedLabel = document.getElementById('m3-elapsed-label');
+
+        if (!state.playing) {
+          btnPlay.textContent = '▶ Tiếp tục';
+        }
+
+        /**
+         * Tính chu kỳ T (năm) theo Định luật III Kepler dạng tổng quát:
+         * T = sqrt(a^3 / (M + m)) [khi a tính bằng AU, M và m tính bằng M_sun, T tính bằng năm]
+         */
+        function computePeriodYears(aAU, M_sun, m_sun = 0) {
+          return Math.sqrt(Math.pow(aAU, 3) / (M_sun + m_sun));
+        }
+
+        function formatDistance(aAU) {
+          if (state.unit === 'au-yr') {
+            return `${aAU.toFixed(2)} AU`;
+          }
+          return `${(aAU * AU_TO_MKM).toFixed(1)} triệu km`;
+        }
+
+        function formatTime(tYears) {
+          if (state.unit === 'au-yr') {
+            if (tYears < 0.05) return `${(tYears * YEAR_TO_DAYS).toFixed(2)} ngày`;
+            return `${tYears.toFixed(2)} năm`;
+          }
+          return `${(tYears * YEAR_TO_DAYS).toFixed(1)} ngày`;
+        }
+
+        /**
+         * Cập nhật đồ thị SVG đường cong T(a) và thông số tính toán
+         */
+        function update() {
+          const { M, aA, aB, twoBody, m, unit } = state;
+          const mEff = twoBody ? m : 0;
+
+          valAb.textContent = formatDistance(aB);
+          valM.textContent = `${m.toFixed(2)} M☉`;
+
+          // Nhãn vật thể trung tâm
+          if (M < 0.001) {
+            svgStarLabel.textContent = 'M = 1.0 M⊕';
+          } else {
+            svgStarLabel.textContent = `M = ${M.toFixed(1)} M☉`;
+          }
+
+          // Kích thước bán kính hạt B tỉ lệ trực quan nếu bật mô hình 2 vật thể
+          svgPlanetBDot.setAttribute('r', twoBody && m > 0 ? Math.min(13, 7.5 + m * 11) : 7.5);
+
+          // Quy đổi bán kính hiển thị SVG cho quỹ đạo (tối đa 10 AU -> 185 px)
+          const maxOrbitPx = 185;
+          const maxAU = 10.0;
+          const rPxA = Math.max(18, (aA / maxAU) * maxOrbitPx);
+          const rPxB = Math.max(18, (aB / maxAU) * maxOrbitPx);
+          svgOrbitA.setAttribute('r', rPxA);
+          svgOrbitB.setAttribute('r', rPxB);
+
+          // Tính chu kỳ & các đại lượng
+          const TA_yr = computePeriodYears(aA, M, 0);
+          const TB_yr = computePeriodYears(aB, M, mEff);
+          const TB_approx_yr = computePeriodYears(aB, M, 0);
+
+          // Chuyển đổi đơn vị hiển thị
+          const isAU = unit === 'au-yr';
+          const aDisp = isAU ? aB : aB * AU_TO_MKM;
+          const tDisp = isAU ? TB_yr : TB_yr * YEAR_TO_DAYS;
+          const aUnit = isAU ? 'AU' : 'triệu km';
+          const tUnit = isAU ? 'năm' : 'ngày';
+
+          const a3 = Math.pow(aDisp, 3);
+          const t2 = Math.pow(tDisp, 2);
+          const K = t2 / a3;
+
+          document.getElementById('m3-out-a').textContent = `${aDisp.toFixed(isAU ? 2 : 1)} ${aUnit}`;
+          document.getElementById('m3-out-t').textContent = `${tDisp.toFixed(isAU ? 2 : 1)} ${tUnit}`;
+          document.getElementById('m3-out-k').textContent = K.toExponential(3);
+          if (isAU && M >= 0.001) {
+            document.getElementById('m3-out-k').textContent = K.toFixed(4);
+          }
+
+          document.getElementById('m3-out-a3').textContent = `${a3.toFixed(isAU ? 2 : 0)} ${aUnit}³`;
+          document.getElementById('m3-out-t2').textContent = `${t2.toFixed(isAU ? 2 : 0)} ${tUnit}²`;
+          document.getElementById('m3-out-ratio').textContent = `${(TB_yr / TA_yr).toFixed(2)}×`;
+
+          // Vẽ đường cong T(a) trên biểu đồ phải (a từ 0.2 đến 10 AU)
+          const chartW = 290; // x: 45 -> 335
+          const chartH = 315; // y: 365 -> 50
+          const maxChartT = computePeriodYears(10.0, M, mEff);
+
+          const toChartX = (valA) => 45 + (valA / 10.0) * chartW;
+          const toChartY = (valT) => 365 - (valT / maxChartT) * chartH;
+
+          let pathD = '';
+          for (let i = 1; i <= 60; i++) {
+            const sampleA = (10.0 * i) / 60;
+            const sampleT = computePeriodYears(sampleA, M, mEff);
+            const px = toChartX(sampleA);
+            const py = toChartY(sampleT);
+            pathD += (i === 1 ? `M ${px.toFixed(1)} ${py.toFixed(1)}` : ` L ${px.toFixed(1)} ${py.toFixed(1)}`);
+          }
+          document.getElementById('m3-curve-path').setAttribute('d', pathD);
+
+          // Cập nhật điểm A & B trên biểu đồ
+          const ax = toChartX(aA);
+          const ay = toChartY(TA_yr);
+          document.getElementById('m3-pt-a').setAttribute('cx', ax);
+          document.getElementById('m3-pt-a').setAttribute('cy', ay);
+          document.getElementById('m3-pt-a-vx').setAttribute('x1', ax);
+          document.getElementById('m3-pt-a-vx').setAttribute('x2', ax);
+          document.getElementById('m3-pt-a-vx').setAttribute('y2', ay);
+          document.getElementById('m3-pt-a-hy').setAttribute('y1', ay);
+          document.getElementById('m3-pt-a-hy').setAttribute('y2', ay);
+          document.getElementById('m3-pt-a-hy').setAttribute('x2', ax);
+          document.getElementById('m3-pt-a-lbl').setAttribute('x', ax + 6);
+          document.getElementById('m3-pt-a-lbl').setAttribute('y', ay - 6);
+
+          const bx = toChartX(aB);
+          const by = toChartY(TB_yr);
+          document.getElementById('m3-pt-b').setAttribute('cx', bx);
+          document.getElementById('m3-pt-b').setAttribute('cy', by);
+          document.getElementById('m3-pt-b-vx').setAttribute('x1', bx);
+          document.getElementById('m3-pt-b-vx').setAttribute('x2', bx);
+          document.getElementById('m3-pt-b-vx').setAttribute('y2', by);
+          document.getElementById('m3-pt-b-hy').setAttribute('y1', by);
+          document.getElementById('m3-pt-b-hy').setAttribute('y2', by);
+          document.getElementById('m3-pt-b-hy').setAttribute('x2', bx);
+          document.getElementById('m3-pt-b-lbl').setAttribute('x', Math.min(315, bx + 8));
+          document.getElementById('m3-pt-b-lbl').setAttribute('y', Math.max(55, by - 8));
+
+          // Nhãn trục biểu đồ
+          document.getElementById('m3-chart-xlabel').textContent = isAU ? 'Bán trục lớn a (AU)' : 'Bán trục lớn a (triệu km)';
+          document.getElementById('m3-chart-ylabel').textContent = isAU ? 'Chu kỳ T (năm)' : 'Chu kỳ T (ngày)';
+          const ticksG = document.getElementById('m3-chart-ticks');
+          const maxADisp = isAU ? '10 AU' : '1496';
+          const maxTDisp = isAU ? `${maxChartT.toFixed(1)}` : `${(maxChartT * YEAR_TO_DAYS).toFixed(0)}`;
+          ticksG.innerHTML = `
+            <text x="45" y="380" text-anchor="middle">0</text>
+            <text x="335" y="380" text-anchor="middle">${maxADisp}</text>
+            <text x="38" y="54" text-anchor="end">${maxTDisp}</text>
+          `;
+
+          // Ngăn Show Calculation
+          calcDrawer.innerHTML = `
+            <div class="calc-step"><strong>1. Công thức Định luật III Kepler tổng quát (hệ đơn vị AU, năm, M☉):</strong><br>
+            T = √[ a³ / (M + m) ] &nbsp;⇔&nbsp; T² / a³ = 1 / (M + m)</div>
+            <div class="calc-step"><strong>2. Thế số cho Quỹ đạo B:</strong><br>
+            a_B = ${aB.toFixed(2)} AU; &nbsp; M = ${M < 0.001 ? '3.003×10⁻⁶ M☉ (1 M⊕)' : M.toFixed(2) + ' M☉'}; &nbsp; m = ${mEff.toFixed(2)} M☉<br>
+            T_B = √[ ${aB.toFixed(2)}³ / (${(M + mEff).toPrecision(4)}) ] = <strong>${TB_yr.toFixed(4)} năm</strong> (${(TB_yr * YEAR_TO_DAYS).toFixed(1)} ngày)</div>
+            ${twoBody && mEff > 0 ? `<div class="calc-step" style="color:#fde68a;"><strong>3. So sánh với phép gần đúng bỏ qua m (m &ll; M):</strong><br>
+            Nếu bỏ qua m: T_gần_đúng = ${TB_approx_yr.toFixed(4)} năm → Sai lệch <strong>${(((TB_approx_yr - TB_yr) / TB_yr) * 100).toFixed(2)}%</strong> do tổng khối lượng (M + m) lớn hơn M!</div>` : ''}
+          `;
+        }
+
+        function renderOrbits() {
+          const { M, aA, aB, twoBody, m, elapsedYears } = state;
+          const mEff = twoBody ? m : 0;
+
+          const TA_yr = computePeriodYears(aA, M, 0);
+          const TB_yr = computePeriodYears(aB, M, mEff);
+
+          const maxOrbitPx = 185;
+          const rPxA = Math.max(18, (aA / 10.0) * maxOrbitPx);
+          const rPxB = Math.max(18, (aB / 10.0) * maxOrbitPx);
+
+          const angleA = (TWO_PI * elapsedYears) / TA_yr;
+          const angleB = (TWO_PI * elapsedYears) / TB_yr;
+
+          const xA = 230 + rPxA * Math.cos(angleA);
+          const yA = 230 - rPxA * Math.sin(angleA);
+          svgPlanetA.setAttribute('transform', `translate(${xA.toFixed(2)}, ${yA.toFixed(2)})`);
+
+          const xB = 230 + rPxB * Math.cos(angleB);
+          const yB = 230 - rPxB * Math.sin(angleB);
+          svgPlanetB.setAttribute('transform', `translate(${xB.toFixed(2)}, ${yB.toFixed(2)})`);
+
+          svgElapsedLabel.textContent = `Thời gian mô phỏng: ${formatTime(elapsedYears)}`;
+        }
+
+        // Sự kiện điều khiển Tab 3
+        btnPlay.addEventListener('click', () => {
+          state.playing = !state.playing;
+          btnPlay.textContent = state.playing ? '⏸ Tạm dừng' : '▶ Tiếp tục';
+        });
+
+        selectM.addEventListener('change', () => {
+          state.M = parseFloat(selectM.value);
+          state.elapsedYears = 0;
+          update();
+          renderOrbits();
+        });
+
+        sliderAb.addEventListener('input', () => {
+          state.aB = parseFloat(sliderAb.value);
+          clearPresets();
+          update();
+          renderOrbits();
+        });
+
+        const presetBtns = document.querySelectorAll('#m3-presets .btn-pill');
+        function clearPresets() {
+          presetBtns.forEach((b) => b.classList.remove('active'));
+        }
+
+        presetBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            clearPresets();
+            btn.classList.add('active');
+            const val = parseFloat(btn.dataset.a);
+            state.aB = val;
+            sliderAb.value = val;
+            update();
+            renderOrbits();
+          });
+        });
+
+        togTwoBody.addEventListener('change', (ev) => {
+          state.twoBody = ev.target.checked;
+          boxMassM.style.display = state.twoBody ? 'block' : 'none';
+          if (state.twoBody && state.m === 0) {
+            state.m = 0.20;
+            sliderM.value = 0.20;
+          }
+          update();
+          renderOrbits();
+        });
+
+        sliderM.addEventListener('input', () => {
+          state.m = parseFloat(sliderM.value);
+          update();
+          renderOrbits();
+        });
+
+        // Chuyển đổi đơn vị AU/Năm <-> triệu km/Ngày
+        const unitBtns = document.querySelectorAll('.unit-btn');
+        unitBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            unitBtns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.unit = btn.dataset.unit;
+            update();
+            renderOrbits();
+          });
+        });
+
+        document.getElementById('m3-btn-calc').addEventListener('click', (ev) => {
+          const isOpen = calcDrawer.classList.toggle('open');
+          ev.target.textContent = isOpen ? 'Hide calculation' : 'Show calculation';
+        });
+
+        // Quiz Tab 3
+        document.getElementById('m3-check-quiz').addEventListener('click', () => {
+          const selected = document.querySelector('input[name="q3"]:checked');
+          const fb = document.getElementById('m3-quiz-feedback');
+          if (!selected) {
+            fb.className = 'feedback-box incorrect';
+            fb.textContent = 'Vui lòng chọn một phương án dự đoán trước khi kiểm tra.';
+            return;
+          }
+          if (selected.value === '2.83') {
+            fb.className = 'feedback-box correct';
+            fb.innerHTML = '<strong>Chính xác!</strong> Theo Định luật III Kepler (<em>T² ∝ a³</em>), khi <em>a</em> tăng gấp 2 lần thì <em>T²</em> tăng 2³ = 8 lần, suy ra chu kỳ <em>T</em> tăng √8 = 2^(3/2) ≈ <strong>2,83 lần</strong> (từ 1,00 năm lên 2,83 năm).';
+          } else {
+            fb.className = 'feedback-box incorrect';
+            fb.innerHTML = '<strong>Chưa chính xác.</strong> Lưu ý phương trình là <em>T² = a³</em> chứ không phải <em>T = a</em> hay <em>T = a³</em>. Khi <em>a = 2</em>, ta có <em>T² = 2³ = 8</em>, nên <em>T = √8 ≈ <strong>2,83 lần</strong></em>.';
+          }
+        });
+
+        document.getElementById('m3-apply-quiz').addEventListener('click', () => {
+          selectM.value = '1.0';
+          state.M = 1.0;
+          state.aB = 2.00;
+          sliderAb.value = 2.00;
+          clearPresets();
+          update();
+          renderOrbits();
+        });
+
+        update();
+        renderOrbits();
+
+        return {
+          tick(dtSeconds) {
+            if (!state.playing) return;
+            // Tốc độ mô phỏng tỷ lệ với chu kỳ quỹ đạo A để dễ quan sát cả hệ Mặt Trời lẫn hệ Trái Đất
+            const TA_yr = computePeriodYears(state.aA, state.M, 0);
+            const yearsPerRealSec = TA_yr / 4.0; // Quỹ đạo A hoàn thành 1 vòng mỗi 4 giây
+            state.elapsedYears += dtSeconds * yearsPerRealSec;
+            renderOrbits();
+          }
+        };
+      })();
+
+      // ======================================================================
+      // VÒNG LẶP THỜI GIAN CỐ ĐỊNH ỔN ĐỊNH (FIXED TIMESTEP ACCUMULATOR)
+      // ======================================================================
+      window.addEventListener('load', () => {
+        let lastTime = performance.now();
+        const FIXED_DT = 1 / 60; // Bước thời gian vật lý cố định 60Hz
+        let accumulator = 0;
+
+        function mainLoop(now) {
+          // Giới hạn frame delta tối đa 0.1s để tránh nhảy bước khi chuyển tab trình duyệt
+          const frameDt = Math.min(0.1, (now - lastTime) / 1000);
+          lastTime = now;
+          accumulator += frameDt;
+
+          while (accumulator >= FIXED_DT) {
+            if (activeTabId === '2') {
+              Model2.tick(FIXED_DT);
+            } else if (activeTabId === '3') {
+              Model3.tick(FIXED_DT);
+            }
+            accumulator -= FIXED_DT;
+          }
+
+          requestAnimationFrame(mainLoop);
+        }
+
+        requestAnimationFrame(mainLoop);
+      });
+    })();
+  </script>
+<script>
+(function(){
+var q=new URLSearchParams(location.search);
+var LANG=(q.get('lang')||'vi').toLowerCase();
+document.documentElement.lang=LANG;
+function theme(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;
+ if(['blue','white','dark'].indexOf(t)<0)t='blue';document.documentElement.dataset.ceTheme=t;}catch(e){document.documentElement.dataset.ceTheme='blue';}}
+theme();setInterval(theme,1500);
+var D={"en": [["Dự đoán & Kiểm nghiệm", "Predict & test"], ["Hình dạng elip & tiêu điểm", "Ellipse shape & focus"], ["Diện tích quét & Vận tốc", "Swept area & speed"], ["Chu kỳ & Bán trục lớn", "Period & semi-major axis"], ["Hình học quỹ đạo Elip & Vị trí Tiêu điểm", "Ellipse orbit geometry & focus position"], ["Tâm & Tiêu điểm", "Centre & foci"], ["Trục a & b", "Axes a & b"], ["{ const state = { M: 1.0, // Khối lượng trung tâm (tính theo M_sun) aA: 1.0, // Bán trục lớn Quỹ đạo A tham chiếu (AU) aB: 2.50, // Bán trục lớn Quỹ đạo B thí nghiệm (AU) twoBody: false, // Bật/tắt khối lượng m đáng kể m: 0.0, // Khối lượng vật thể B (tính theo M_sun) unit: 'au-yr', // 'au-yr' hoặc 'km-day' elapsedYears: 0, playing: !prefersReducedMotion }; const selectM = document.getElementById('m3-select-M'); const sliderAb = document.getElementById('m3-slider-ab'); const valAb = document.getElementById('m3-val-ab'); const togTwoBody = document.getElementById('m3-tog-twobody'); const boxMassM = document.getElementById('m3-mass-m-box'); const sliderM = document.getElementById('m3-slider-m'); const valM = document.getElementById('m3-val-m'); const btnPlay = document.getElementById('m3-btn-play'); const calcDrawer = document.getElementById('m3-calc-drawer'); const svgOrbitA = document.getElementById('m3-orbit-a'); const svgOrbitB = document.getElementById('m3-orbit-b'); const svgStarLabel = document.getElementById('m3-star-label'); const svgPlanetA = document.getElementById('m3-planet-a'); const svgPlanetB = document.getElementById('m3-planet-b'); const svgPlanetBDot = document.getElementById('m3-planet-b-dot'); const svgElapsedLabel = document.getElementById('m3-elapsed-label'); if (!state.playing) { btnPlay.textContent = '▶ Tiếp tục'; } /** * Tính chu kỳ T (năm) theo Định luật III Kepler dạng tổng quát: * T = sqrt(a^3 / (M + m)) [khi a tính bằng AU, M và m tính bằng M_sun, T tính bằng năm] */ function computePeriodYears(aAU, M_sun, m_sun = 0) { return Math.sqrt(Math.pow(aAU, 3) / (M_sun + m_sun)); } function formatDistance(aAU) { if (state.unit === 'au-yr') { return `${aAU.toFixed(2)} AU`; } return `${(aAU * AU_TO_MKM).toFixed(1)} triệu km`; } function formatTime(tYears) { if (state.unit === 'au-yr') { if (tYears", "{ const state = { M: 1.0, // Central mass (in M_sun) aA: 1.0, // Semi-major axis of reference Orbit A (AU) aB: 2.50, // Semi-major axis of experimental Orbit B (AU) twoBody: false, // Toggle a non-negligible mass m m: 0.0, // Mass of body B (in M_sun) unit: 'au-yr', // 'au-yr' or 'km-day' elapsedYears: 0, playing: !prefersReducedMotion }; const selectM = document.getElementById('m3-select-M'); const sliderAb = document.getElementById('m3-slider-ab'); const valAb = document.getElementById('m3-val-ab'); const togTwoBody = document.getElementById('m3-tog-twobody'); const boxMassM = document.getElementById('m3-mass-m-box'); const sliderM = document.getElementById('m3-slider-m'); const valM = document.getElementById('m3-val-m'); const btnPlay = document.getElementById('m3-btn-play'); const calcDrawer = document.getElementById('m3-calc-drawer'); const svgOrbitA = document.getElementById('m3-orbit-a'); const svgOrbitB = document.getElementById('m3-orbit-b'); const svgStarLabel = document.getElementById('m3-star-label'); const svgPlanetA = document.getElementById('m3-planet-a'); const svgPlanetB = document.getElementById('m3-planet-b'); const svgPlanetBDot = document.getElementById('m3-planet-b-dot'); const svgElapsedLabel = document.getElementById('m3-elapsed-label'); if (!state.playing) { btnPlay.textContent = '▶ Resume'; } /** * Compute the period T (years) from the general form of Kepler's third law: * T = sqrt(a^3 / (M + m)) [with a in AU, M and m in M_sun, T in years] */ function computePeriodYears(aAU, M_sun, m_sun = 0) { return Math.sqrt(Math.pow(aAU, 3) / (M_sun + m_sun)); } function formatDistance(aAU) { if (state.unit === 'au-yr') { return `${aAU.toFixed(2)} AU`; } return `${(aAU * AU_TO_MKM).toFixed(1)} million km`; } function formatTime(tYears) { if (state.unit === 'au-yr') { if (tYears"], ["{ const state = { a: 2.5, e: 0.40 }; const sliderA = document.getElementById('m1-slider-a'); const sliderE = document.getElementById('m1-slider-e'); const valA = document.getElementById('m1-val-a'); const valE = document.getElementById('m1-val-e'); const badgeExag = document.getElementById('m1-exaggerated-badge'); const svgEllipse = document.getElementById('m1-ellipse'); const sunGroup = document.getElementById('m1-sun'); const focusF2 = document.getElementById('m1-focus-f2'); const lineC = document.getElementById('m1-line-c'); const textC = document.getElementById('m1-text-c'); const lineA = document.getElementById('m1-line-a'); const textA = document.getElementById('m1-text-a'); const lineB = document.getElementById('m1-line-b'); const textB = document.getElementById('m1-text-b'); const lineRmin = document.getElementById('m1-line-rmin'); const tickRmin1 = document.getElementById('m1-tick-rmin-1'); const tickRmin2 = document.getElementById('m1-tick-rmin-2'); const textRmin = document.getElementById('m1-text-rmin'); const lineRmax = document.getElementById('m1-line-rmax'); const tickRmax1 = document.getElementById('m1-tick-rmax-1'); const tickRmax2 = document.getElementById('m1-tick-rmax-2'); const textRmax = document.getElementById('m1-text-rmax'); const ptPeri = document.getElementById('m1-pt-peri'); const lblPeri = document.getElementById('m1-lbl-peri'); const ptAp = document.getElementById('m1-pt-ap'); const lblAp = document.getElementById('m1-lbl-ap'); const calcDrawer = document.getElementById('m1-calc-drawer'); // Dựng lưới tọa độ 1 AU function buildGrid() { const gridG = document.getElementById('m1-grid'); let html = ''; for (let x = -5; x", "{ const state = { a: 2.5, e: 0.40 }; const sliderA = document.getElementById('m1-slider-a'); const sliderE = document.getElementById('m1-slider-e'); const valA = document.getElementById('m1-val-a'); const valE = document.getElementById('m1-val-e'); const badgeExag = document.getElementById('m1-exaggerated-badge'); const svgEllipse = document.getElementById('m1-ellipse'); const sunGroup = document.getElementById('m1-sun'); const focusF2 = document.getElementById('m1-focus-f2'); const lineC = document.getElementById('m1-line-c'); const textC = document.getElementById('m1-text-c'); const lineA = document.getElementById('m1-line-a'); const textA = document.getElementById('m1-text-a'); const lineB = document.getElementById('m1-line-b'); const textB = document.getElementById('m1-text-b'); const lineRmin = document.getElementById('m1-line-rmin'); const tickRmin1 = document.getElementById('m1-tick-rmin-1'); const tickRmin2 = document.getElementById('m1-tick-rmin-2'); const textRmin = document.getElementById('m1-text-rmin'); const lineRmax = document.getElementById('m1-line-rmax'); const tickRmax1 = document.getElementById('m1-tick-rmax-1'); const tickRmax2 = document.getElementById('m1-tick-rmax-2'); const textRmax = document.getElementById('m1-text-rmax'); const ptPeri = document.getElementById('m1-pt-peri'); const lblPeri = document.getElementById('m1-lbl-peri'); const ptAp = document.getElementById('m1-pt-ap'); const lblAp = document.getElementById('m1-lbl-ap'); const calcDrawer = document.getElementById('m1-calc-drawer'); // Build the 1 AU coordinate grid function buildGrid() { const gridG = document.getElementById('m1-grid'); let html = ''; for (let x = -5; x"], ["{ const a = 2.50; // Bán trục lớn cố định để tỷ lệ khung hình tối ưu const state = { e: 0.50, dtFraction: 0.10, // Khoảng thời gian Δt tính theo chu kỳ T phase: 0.0, // Pha dị thường trung bình M / (2*pi) trong [0, 1) playing: !prefersReducedMotion }; const sliderE = document.getElementById('m2-slider-e'); const sliderDt = document.getElementById('m2-slider-dt'); const valE = document.getElementById('m2-val-e'); const valDt = document.getElementById('m2-val-dt'); const btnPlay = document.getElementById('m2-btn-play'); const timeBadge = document.getElementById('m2-time-badge'); const svgEllipse = document.getElementById('m2-ellipse'); const sectorPeri = document.getElementById('m2-sector-peri'); const sectorAp = document.getElementById('m2-sector-ap'); const sectorLive = document.getElementById('m2-sector-live'); const lblPeri = document.getElementById('m2-lbl-peri'); const lblAp = document.getElementById('m2-lbl-ap'); const radiusVec = document.getElementById('m2-radius-vec'); const velVec = document.getElementById('m2-vel-vec'); const planetDot = document.getElementById('m2-planet'); const calcDrawer = document.getElementById('m2-calc-drawer'); if (!state.playing) { btnPlay.textContent = '▶ Tiếp tục'; } /** * Tạo chuỗi SVG Path cho hình quạt quỹ đạo từ dị thường lệch tâm E1 đến E2 * Đỉnh xuất phát tại Mặt Trời (0, 0) */ function buildSectorPath(aVal, eVal, E1, E2, segments = 32) { const pStart = getOrbitalPosition(aVal, eVal, E1); let d = `M 0 0 L ${pStart.x.toFixed(4)} ${(-pStart.y).toFixed(4)} `; for (let i = 1; i", "{ const a = 2.50; // Fixed semi-major axis for an optimal frame scale const state = { e: 0.50, dtFraction: 0.10, // Time interval Δt as a fraction of the period T phase: 0.0, // Mean-anomaly phase M / (2*pi) in [0, 1) playing: !prefersReducedMotion }; const sliderE = document.getElementById('m2-slider-e'); const sliderDt = document.getElementById('m2-slider-dt'); const valE = document.getElementById('m2-val-e'); const valDt = document.getElementById('m2-val-dt'); const btnPlay = document.getElementById('m2-btn-play'); const timeBadge = document.getElementById('m2-time-badge'); const svgEllipse = document.getElementById('m2-ellipse'); const sectorPeri = document.getElementById('m2-sector-peri'); const sectorAp = document.getElementById('m2-sector-ap'); const sectorLive = document.getElementById('m2-sector-live'); const lblPeri = document.getElementById('m2-lbl-peri'); const lblAp = document.getElementById('m2-lbl-ap'); const radiusVec = document.getElementById('m2-radius-vec'); const velVec = document.getElementById('m2-vel-vec'); const planetDot = document.getElementById('m2-planet'); const calcDrawer = document.getElementById('m2-calc-drawer'); if (!state.playing) { btnPlay.textContent = '▶ Resume'; } /** * Build an SVG path string for the orbital sector from eccentric anomaly E1 to E2 * The vertex starts at the Sun (0, 0) */ function buildSectorPath(aVal, eVal, E1, E2, segments = 32) { const pStart = getOrbitalPosition(aVal, eVal, E1); let d = `M 0 0 L ${pStart.x.toFixed(4)} ${(-pStart.y).toFixed(4)} `; for (let i = 1; i"], ["km/s): 1 AU/năm = V_EARTH_KMS / (2*pi) const auPerYrToKms = V_EARTH_KMS / TWO_PI; const v1_kms = (arc1 / dt_years) * auPerYrToKms; const v2_kms = (arc2 / dt_years) * auPerYrToKms; document.getElementById('m2-cmp-a1').textContent = area1.toFixed(6); document.getElementById('m2-cmp-a2').textContent = area2.toFixed(6); document.getElementById('m2-cmp-s1').textContent = `${arc1.toFixed(3)} AU`; document.getElementById('m2-cmp-s2').textContent = `${arc2.toFixed(3)} AU`; document.getElementById('m2-cmp-v1').textContent = `${v1_kms.toFixed(2)} km/s`; document.getElementById('m2-cmp-v2').textContent = `${v2_kms.toFixed(2)} km/s`; document.getElementById('m2-cmp-err').textContent = `${(relError * 100).toFixed(6)}%`; // Cập nhật ngăn Show Calculation const totalArea = Math.PI * a * b; const theoreticalArea = totalArea * dtFraction; calcDrawer.innerHTML = `", "km/s): 1 AU/year = V_EARTH_KMS / (2*pi) const auPerYrToKms = V_EARTH_KMS / TWO_PI; const v1_kms = (arc1 / dt_years) * auPerYrToKms; const v2_kms = (arc2 / dt_years) * auPerYrToKms; document.getElementById('m2-cmp-a1').textContent = area1.toFixed(6); document.getElementById('m2-cmp-a2').textContent = area2.toFixed(6); document.getElementById('m2-cmp-s1').textContent = `${arc1.toFixed(3)} AU`; document.getElementById('m2-cmp-s2').textContent = `${arc2.toFixed(3)} AU`; document.getElementById('m2-cmp-v1').textContent = `${v1_kms.toFixed(2)} km/s`; document.getElementById('m2-cmp-v2').textContent = `${v2_kms.toFixed(2)} km/s`; document.getElementById('m2-cmp-err').textContent = `${(relError * 100).toFixed(6)}%`; // Update the show-calculation panel const totalArea = Math.PI * a * b; const theoreticalArea = totalArea * dtFraction; calcDrawer.innerHTML = `"], ["`; } /** * Cập nhật khung hình động theo pha hiện tại */ function renderFrame() { const { e, dtFraction, phase } = state; const M_now = TWO_PI * phase; const E_now = solveKeplerEquation(M_now, e); const pos = getOrbitalPosition(a, e, E_now); const svgX = pos.x; const svgY = -pos.y; // Đảo trục y cho SVG timeBadge.textContent = `t = ${phase.toFixed(3)} T`; // Cập nhật hành tinh & vectơ bán kính planetDot.setAttribute('cx', svgX); planetDot.setAttribute('cy', svgY); radiusVec.setAttribute('x2', svgX); radiusVec.setAttribute('y2', svgY); // Vùng quét động từ (M_now - dM) đến M_now const dM = TWO_PI * dtFraction; const E_prev = solveKeplerEquation(M_now - dM, e); // Đảm bảo E_prev", "`; } /** * Update the animation frame for the current phase */ function renderFrame() { const { e, dtFraction, phase } = state; const M_now = TWO_PI * phase; const E_now = solveKeplerEquation(M_now, e); const pos = getOrbitalPosition(a, e, E_now); const svgX = pos.x; const svgY = -pos.y; // Flip the y axis for SVG timeBadge.textContent = `t = ${phase.toFixed(3)} T`; // Update the planet & radius vector planetDot.setAttribute('cx', svgX); planetDot.setAttribute('cy', svgY); radiusVec.setAttribute('x2', svgX); radiusVec.setAttribute('y2', svgY); // Live swept region from (M_now - dM) to M_now const dM = TWO_PI * dtFraction; const E_prev = solveKeplerEquation(M_now - dM, e); // Ensure E_prev"], ["{ panel.classList.toggle('active', panel.id === `panel-${target}`); }); }); }); // ====================================================================== // GIẢI THUẬT TOÁN HỌC CỐT LÕI: PHƯƠNG TRÌNH KEPLER & DIỆN TÍCH QUÉT // ====================================================================== /** * Giải phương trình Kepler: M = E - e * sin(E) * Sử dụng phương pháp lặp Newton-Raphson với độ chính xác", "{ panel.classList.toggle('active', panel.id === `panel-${target}`); }); }); }); // ====================================================================== // CORE MATH: KEPLER'S EQUATION & SWEPT AREA // ====================================================================== /** * Solve Kepler's equation: M = E - e * sin(E) * Using Newton–Raphson iteration with an accuracy of"], ["{ const selected = document.querySelector('input[name=\"q2\"]:checked'); const fb = document.getElementById('m2-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Vui lòng chọn một phương án dự đoán trước khi kiểm tra.'; return; } if (selected.value === 'area-equal') { fb.className = 'feedback-box correct'; fb.innerHTML = '", "{ const selected = document.querySelector('input[name=\"q2\"]:checked'); const fb = document.getElementById('m2-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Please choose a prediction before checking.'; return; } if (selected.value === 'area-equal') { fb.className = 'feedback-box correct'; fb.innerHTML = '"], ["{ const selected = document.querySelector('input[name=\"q3\"]:checked'); const fb = document.getElementById('m3-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Vui lòng chọn một phương án dự đoán trước khi kiểm tra.'; return; } if (selected.value === '2.83') { fb.className = 'feedback-box correct'; fb.innerHTML = '", "{ const selected = document.querySelector('input[name=\"q3\"]:checked'); const fb = document.getElementById('m3-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Please choose a prediction before checking.'; return; } if (selected.value === '2.83') { fb.className = 'feedback-box correct'; fb.innerHTML = '"], ["{ const selected = document.querySelector('input[name=\"q1\"]:checked'); const fb = document.getElementById('m1-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Vui lòng chọn một phương án dự đoán trước khi kiểm tra.'; return; } if (selected.value === '4.0') { fb.className = 'feedback-box correct'; fb.innerHTML = '", "{ const selected = document.querySelector('input[name=\"q1\"]:checked'); const fb = document.getElementById('m1-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Please choose a prediction before checking.'; return; } if (selected.value === '4.0') { fb.className = 'feedback-box correct'; fb.innerHTML = '"], ["<strong>Chính xác!</strong> Do bảo toàn mômen động lượng (<em>dA/dt = h/2 = hằng số</em>), trong các khoảng thời gian bằng nhau Δt, diện tích quét luôn bằng nhau (ΔA₁ = ΔA₂). Vì bán kính <em>r</em> ở cận nhật nhỏ hơn nhiều so với ở viễn nhật, hành tinh phải quét một cung <em>Δs₁</em> dài hơn (tức là đi nhanh hơn) để bù đắp diện tích hình quạt.", "<strong>Correct!</strong> By conservation of angular momentum (<em>dA/dt = h/2 = constant</em>), in equal time intervals Δt the swept areas are always equal (ΔA₁ = ΔA₂). Because the radius <em>r</em> at perihelion is much smaller than at aphelion, the planet must sweep a longer arc <em>Δs₁</em> (i.e. move faster) to make up the sector area."], ["0.30); // Cập nhật hình học elip (Tâm O tại (0,0)) svgEllipse.setAttribute('rx', a); svgEllipse.setAttribute('ry', b); // Vị trí Mặt Trời tại F1(-c, 0) và Tiêu điểm trống F2(+c, 0) sunGroup.setAttribute('transform', `translate(${-c}, 0)`); focusF2.setAttribute('transform', `translate(${c}, 0)`); focusF2.style.opacity = e", "0.30); // Update the ellipse geometry (center O at (0,0)) svgEllipse.setAttribute(’rx’, a); svgEllipse.setAttribute(’ry’, b); // Sun at F1(-c, 0) and empty focus F2(+c, 0) sunGroup.setAttribute(’transform’, `translate(${-c}, 0)`); focusF2.setAttribute(’transform’, `translate(${c}, 0)`); focusF2.style.opacity = e"], ["<strong>Chính xác!</strong> Theo Định luật III Kepler (<em>T² ∝ a³</em>), khi <em>a</em> tăng gấp 2 lần thì <em>T²</em> tăng 2³ = 8 lần, suy ra chu kỳ <em>T</em> tăng √8 = 2^(3/2) ≈ <strong>2,83 lần</strong> (từ 1,00 năm lên 2,83 năm).", "<strong>Correct!</strong> By Kepler’s third law (<em>T² ∝ a³</em>), when <em>a</em> doubles, <em>T²</em> increases by a factor of 2³ = 8, so the period <em>T</em> increases by √8 = 2^(3/2) ≈ <strong>2.83×</strong> (from 1.00 years to 2.83 years)."], ["<strong>Chưa chính xác.</strong> Hãy quan sát hai vùng màu xanh ngọc và hổ phách trên đồ thị: diện tích ΔA₁ và ΔA₂ bằng nhau tuyệt đối, nhưng hình quạt gần Mặt Trời ngắn bán kính nên đáy cung Δs₁ phải dài hơn (tốc độ v lớn hơn).", "<strong>Not quite.</strong> Look at the teal and amber regions in the diagram: the areas ΔA₁ and ΔA₂ are exactly equal, but the sector near the Sun has a short radius, so its arc Δs₁ must be longer (the speed v is greater)."], ["<strong>Chưa chính xác.</strong> Lưu ý phương trình là <em>T² = a³</em> chứ không phải <em>T = a</em> hay <em>T = a³</em>. Khi <em>a = 2</em>, ta có <em>T² = 2³ = 8</em>, nên <em>T = √8 ≈ <strong>2,83 lần</strong></em>.", "<strong>Not quite.</strong> Note that the equation is <em>T² = a³</em>, not <em>T = a</em> or <em>T = a³</em>. When <em>a = 2</em>, we get <em>T² = 2³ = 8</em>, so <em>T = √8 ≈ <strong>2.83×</strong></em>."], ["<strong>Chính xác!</strong> Với a = 2,0 AU và e = 0,6: r_min = 2,0 × (1 − 0,6) = 0,8 AU; r_max = 2,0 × (1 + 0,6) = 3,2 AU. Tỷ số r_max / r_min = (1 + e)/(1 − e) = 1,6 / 0,4 = <strong>4,0 lần</strong>.", "<strong>Correct!</strong> With a = 2.0 AU and e = 0.6: r_min = 2.0 × (1 − 0.6) = 0.8 AU; r_max = 2.0 × (1 + 0.6) = 3.2 AU. The ratio r_max / r_min = (1 + e)/(1 − e) = 1.6 / 0.4 = <strong>4.0×</strong>."], ["<strong>Chưa chính xác.</strong> Hãy tính cả hai khoảng cách từ tiêu điểm F₁: r_min = a(1 − e) = 0,8 AU và r_max = a(1 + e) = 3,2 AU. Lấy 3,2 / 0,8 ta được <strong>gấp 4,0 lần</strong>.", "<strong>Not quite.</strong> Compute both distances from focus F₁: r_min = a(1 − e) = 0.8 AU and r_max = a(1 + e) = 3.2 AU. Dividing 3.2 by 0.8 gives <strong>a factor of 4.0</strong>."], ["Vì sao vật thể chuyển động nhanh khi gần Mặt Trời nhưng chậm khi ở xa, trong khi diện tích quét trong các khoảng thời gian bằng nhau vẫn bằng nhau?", "Why does a body move fast near the Sun but slowly far away, while the areas swept in equal times remain equal?"], ["Với a = 2,0 AU và e = 0,6: r_min = 2,0 × (1 − 0,6) = 0,8 AU; r_max = 2,0 × (1 + 0,6) = 3,2 AU. Tỷ số r_max / r_min = (1 + e)/(1 − e) = 1,6 / 0,4 =", "With a = 2.0 AU and e = 0.6: r_min = 2.0 × (1 − 0.6) = 0.8 AU; r_max = 2.0 × (1 + 0.6) = 3.2 AU. The ratio r_max / r_min = (1 + e)/(1 − e) = 1.6 / 0.4 ="], ["dài hơn (tức là đi nhanh hơn) để bù đắp diện tích hình quạt.'; } else { fb.className = 'feedback-box incorrect'; fb.innerHTML = '", "longer (i.e. move faster) to make up the sector area.'; } else { fb.className = 'feedback-box incorrect'; fb.innerHTML = '"], ["Độ lệch tâm lớn để dễ quan sát hình học — quỹ đạo thực của các hành tinh Hệ Mặt Trời gần tròn hơn nhiều (Trái Đất e ≈ 0,017).", "A large eccentricity makes the geometry easier to see — real Solar System planet orbits are much closer to circular (Earth e ≈ 0.017)."], ["Hãy tính cả hai khoảng cách từ tiêu điểm F₁: r_min = a(1 − e) = 0,8 AU và r_max = a(1 + e) = 3,2 AU. Lấy 3,2 / 0,8 ta được", "Compute both distances from focus F₁: r_min = a(1 − e) = 0.8 AU and r_max = a(1 + e) = 3.2 AU. Dividing 3.2 by 0.8 gives"], ["Nếu bán trục lớn tăng lên, chu kỳ quỹ đạo tăng theo quy luật nào — và hằng số tỷ lệ phụ thuộc vào yếu tố gì?", "If the semi-major axis increases, how does the orbital period grow — and what does the proportionality constant depend on?"], ["v = √[GM · (2/r − 1/a)] → Khi r nhỏ (cận nhật), v đạt cực đại; khi r lớn (viễn nhật), v đạt cực tiểu.", "v = √[GM · (2/r − 1/a)] → When r is small (perihelion), v is maximal; when r is large (aphelion), v is minimal."], ["), trong các khoảng thời gian bằng nhau Δt, diện tích quét luôn bằng nhau (ΔA₁ = ΔA₂). Vì bán kính", "), in equal time intervals Δt, the swept areas are always equal (ΔA₁ = ΔA₂). Because the radius"], ["(từ 1,00 năm lên 2,83 năm).'; } else { fb.className = 'feedback-box incorrect'; fb.innerHTML = '", "(from 1.00 years to 2.83 years).'; } else { fb.className = 'feedback-box incorrect'; fb.innerHTML = '"], ["{ state.m = parseFloat(sliderM.value); update(); renderOrbits(); }); // Chuyển đổi đơn vị AU/Năm", "{ state.m = parseFloat(sliderM.value); update(); renderOrbits(); }); // Switch units AU/years"], [", so sánh vùng quét quanh Cận nhật (Vùng 1) và quanh Viễn nhật (Vùng 2) của một quỹ đạo elip (", ", comparing the swept region around perihelion (Region 1) with that around aphelion (Region 2) for an elliptical orbit ("], ["A_toàn_phần = π · a · b = π × ${a.toFixed(2)} × ${b.toFixed(3)} = ${totalArea.toFixed(5)} AU²", "A_total = π · a · b = π × ${a.toFixed(2)} × ${b.toFixed(3)} = ${totalArea.toFixed(5)} AU²"], ["1. Diện tích toàn phần elip &amp; Diện tích lý thuyết trong Δt = ${dtFraction.toFixed(2)} T:", "1. Total area of the ellipse &amp; theoretical area in Δt = ${dtFraction.toFixed(2)} T:"], ["ΔA_lý_thuyết = Δt/T × A_toàn_phần = ${dtFraction.toFixed(2)} × ${totalArea.toFixed(5)} =", "ΔA_theoretical = Δt/T × A_total = ${dtFraction.toFixed(2)} × ${totalArea.toFixed(5)} ="], ["Khi độ lệch tâm thay đổi, hình dạng quỹ đạo và khoảng cách gần/xa thay đổi thế nào?", "How do the orbit’s shape and its nearest/farthest distances change as the eccentricity varies?"], ["Phòng thí nghiệm tương tác kiểm nghiệm ba định luật chuyển động hành tinh", "An interactive laboratory for testing the three laws of planetary motion"], ["ở cận nhật nhỏ hơn nhiều so với ở viễn nhật, hành tinh phải quét một cung", "at perihelion is much smaller than at aphelion, the planet must sweep an arc"], ["1. Công thức Định luật III Kepler tổng quát (hệ đơn vị AU, năm, M☉):", "1. General form of Kepler’s third law (units: AU, years, M☉):"], ["Diện tích Vùng 1 lớn hơn Vùng 2 vì hành tinh đi nhanh hơn ở cận nhật", "The area of Region 1 is larger than that of Region 2 because the planet moves faster at perihelion"], ["Nếu bỏ qua m: T_gần_đúng = ${TB_approx_yr.toFixed(4)} năm → Sai lệch", "Neglecting m: T_approx = ${TB_approx_yr.toFixed(4)} years → Deviation"], ["Diện tích ΔA₁ = ΔA₂, nhưng độ dài cung Δs₁ lớn hơn nhiều so với Δs₂", "The areas are equal, ΔA₁ = ΔA₂, but arc Δs₁ is much longer than Δs₂"], ["Mô hình định luật 3 Kepler so sánh hai quỹ đạo và đồ thị T theo a", "Model of Kepler’s third law comparing two orbits and the graph of T against a"], ["Kepler Laboratory — Phòng thí nghiệm tương tác Định luật Kepler", "Kepler Laboratory — Interactive Kepler’s Laws Laboratory"], ["Quỹ đạo thời gian thực &amp; Vùng diện tích quét (Δt bằng nhau)", "Real-time orbit &amp; swept-area regions (equal Δt)"], ["b = a · √(1 − e²) = ${a.toFixed(2)} × √(1 − ${e.toFixed(3)}²) =", "b = a · √(1 − e²) = ${a.toFixed(2)} × √(1 − ${e.toFixed(3)}²) ="], ["Độ dài cung đi được ở hai vùng bằng nhau để diện tích bằng nhau", "The arc lengths traveled in the two regions are equal, so that the areas are equal"], ["2. Tích phân phương trình Kepler ΔA = (ab/2)[ΔE − e·Δ(sin E)]:", "2. Integrating Kepler’s equation, ΔA = (ab/2)[ΔE − e·Δ(sin E)]:"], [", vật thể trung tâm nằm tại một tiêu điểm của quỹ đạo elip).", ", the central body lies at one focus of the elliptical orbit)."], ["r_max = a(1 + e) = ${a.toFixed(2)} × (1 + ${e.toFixed(3)}) =", "r_max = a(1 + e) = ${a.toFixed(2)} × (1 + ${e.toFixed(3)}) ="], ["r_min = a(1 − e) = ${a.toFixed(2)} × (1 − ${e.toFixed(3)}) =", "r_min = a(1 − e) = ${a.toFixed(2)} × (1 − ${e.toFixed(3)}) ="], ["So sánh hai quỹ đạo đồng tâm &amp; Đường cong chu kỳ T(a)", "Comparing two concentric orbits &amp; the period curve T(a)"], ["3. Khoảng cách Cận nhật (r_min) &amp; Viễn nhật (r_max):", "3. Perihelion distance (r_min) &amp; aphelion distance (r_max):"], ["Bật mô hình 2 vật thể đầy đủ (xét khối lượng m đáng kể)", "Enable the full two-body model (account for a non-negligible mass m)"], ["Vui lòng chọn một phương án dự đoán trước khi kiểm tra.", "Please choose a prediction before checking."], ["Xét hệ hai vật thể cô lập chịu lực hấp dẫn Newton (khi", "Consider an isolated two-body system under Newtonian gravity (when"], ["Tốc độ góc dθ/dt của hành tinh không đổi suốt quỹ đạo", "The planet’s angular speed dθ/dt stays constant throughout the orbit"], [") và tăng bán trục lớn của hành tinh lên gấp đôi (từ", ") and the planet’s semi-major axis is doubled (from"], ["`; // Ngăn Show Calculation calcDrawer.innerHTML = `", "`; // Show-calculation panel calcDrawer.innerHTML = `"], ["Mô hình định luật 2 Kepler diện tích quét bằng nhau", "Model of Kepler’s second law: equal swept areas"], ["0.5 M☉ — Sao lùn đỏ (Khối lượng bằng nửa Mặt Trời)", "0.5 M☉ — Red dwarf (half the Sun’s mass)"], ["1. Tiêu cự (khoảng cách từ tâm O đến Mặt Trời F₁):", "1. Focal distance (from center O to the Sun at F₁):"], ["3. So sánh với phép gần đúng bỏ qua m (m &ll; M):", "3. Comparison with the approximation that neglects m (m &ll; M):"], ["So sánh diện tích quét tại Cận nhật và Viễn nhật", "Comparison of swept areas at perihelion and aphelion"], ["Thời gian mô phỏng: ${formatTime(elapsedYears)}", "Simulation time: ${formatTime(elapsedYears)}"], ["c = a · e = ${a.toFixed(2)} × ${e.toFixed(3)} =", "c = a · e = ${a.toFixed(2)} × ${e.toFixed(3)} ="], ["2.0 M☉ — Sao khối lượng lớn (Gấp đôi Mặt Trời)", "2.0 M☉ — Massive star (twice the Sun’s mass)"], ["Gấp 4,0 lần (r_max = 3,2 AU và r_min = 0,8 AU)", "4.0× (r_max = 3.2 AU and r_min = 0.8 AU)"], ["Nếu giữ nguyên khối lượng ngôi sao trung tâm (", "If the central star’s mass is kept fixed ("], ["3. Phương trình Vis-Viva cho tốc độ tức thời:", "3. Vis-viva equation for the instantaneous speed:"], ["Preset hành tinh Hệ Mặt Trời (cho Quỹ đạo B):", "Solar System planet presets (for Orbit B):"], ["Hình học quỹ đạo Elip &amp; Vị trí Tiêu điểm", "Elliptical orbit geometry &amp; focus positions"], ["(${(TB_yr * YEAR_TO_DAYS).toFixed(1)} ngày)", "(${(TB_yr * YEAR_TO_DAYS).toFixed(1)} days)"], ["ĐỒ THỊ QUAN HỆ CHU KỲ T THEO BÁN TRỤC LỚN a", "GRAPH OF PERIOD T VERSUS SEMI-MAJOR AXIS a"], ["1.0 M⊕ — Trái Đất (Hệ Trái Đất – Vệ tinh)", "1.0 M⊕ — Earth (Earth–satellite system)"], ["Câu hỏi định hướng — Định luật III Kepler", "Guiding question — Kepler’s third law"], ["Độ lệch tâm quỹ đạo (e) — với a = 2,50 AU", "Orbital eccentricity (e) — with a = 2.50 AU"], [". Khi thay đổi M hoặc m, K thay đổi theo", ". When M or m changes, K varies as"], ["Câu hỏi định hướng — Định luật II Kepler", "Guiding question — Kepler’s second law"], ["Vùng Δt gần Viễn nhật (cung ngắn, r dài)", "Δt region near aphelion (short arc, long r)"], ["Áp dụng a = 2.0 AU, e = 0.60 lên mô hình", "Apply a = 2.0 AU, e = 0.60 to the model"], [") sẽ gấp mấy lần khoảng cách cận nhật (", ") will be how many times the perihelion distance ("], ["Câu hỏi định hướng — Định luật I Kepler", "Guiding question — Kepler’s first law"], ["Vùng Δt gần Cận nhật (cung dài, r ngắn)", "Δt region near perihelion (long arc, short r)"], ["), nhận định nào sau đây là chính xác?", "), which of the following statements is correct?"], ["Quỹ đạo B (Thí nghiệm: a_B điều chỉnh)", "Orbit B (experiment: adjustable a_B)"], ["Shape — Hình dạng elip &amp; tiêu điểm", "Shape — Ellipse shape &amp; foci"], ["1.0 M☉ — Mặt Trời (Chuẩn Hệ Mặt Trời)", "1.0 M☉ — Sun (Solar System standard)"], ["Không đổi vì bán trục lớn a không đổi", "Unchanged, because the semi-major axis a is unchanged"], ["Quỹ đạo A (Tham chiếu: a_A = 1.00 AU)", "Orbit A (reference: a_A = 1.00 AU)"], ["do tổng khối lượng (M + m) lớn hơn M!", "because the total mass (M + m) is greater than M!"], ["Sai số tương đối |ΔA₁ − ΔA₂| / ΔA₁ =", "Relative error |ΔA₁ − ΔA₂| / ΔA₁ ="], ["Speed — Diện tích quét &amp; Vận tốc", "Speed — Swept area &amp; velocity"], ["Gấp 2^(3/2) ≈ 2,83 lần (vì T² ∝ a³)", "2^(3/2) ≈ 2.83× (since T² ∝ a³)"], ["Số đo chu kỳ &amp; Hằng số Kepler K", "Period measurements &amp; Kepler constant K"], ["Số đo tức thời &amp; Kiểm nghiệm ΔA", "Instantaneous measurements &amp; ΔA check"], ["Vectơ bán kính &amp; Vùng quét động", "Radius vector &amp; live swept region"], ["(cung Δs₁ = ${arc1.toFixed(3)} AU)", "(arc Δs₁ = ${arc1.toFixed(3)} AU)"], ["(cung Δs₂ = ${arc2.toFixed(3)} AU)", "(arc Δs₂ = ${arc2.toFixed(3)} AU)"], ["Period — Chu kỳ &amp; Bán trục lớn", "Period — Orbital period &amp; semi-major axis"], ["Khối lượng vật thể quay quanh (m)", "Mass of the orbiting body (m)"], ["Khối lượng vật thể trung tâm (M):", "Mass of the central body (M):"], ["Gấp 2,00 lần (tỷ lệ thuận với a)", "2.00× (proportional to a)"], ["Đường cong phi tuyến T ∝ a^(3/2)", "Nonlinear curve T ∝ a^(3/2)"], ["Trong cùng một khoảng thời gian", "Over the same time interval"], ["${(TB_yr / TA_yr).toFixed(2)}×", "${(TB_yr / TA_yr).toFixed(2)}×"], ["Do bảo toàn mômen động lượng (", "By conservation of angular momentum ("], ["Gấp 1,6 lần (vì 1 + 0,6 = 1,6)", "1.6× (since 1 + 0.6 = 1.6)"], ["MÔ PHỎNG CHUYỂN ĐỘNG SONG HÀNH", "PARALLEL MOTION SIMULATION"], ["Số đo trực tiếp (Measurements)", "Direct measurements"], ["tăng 2³ = 8 lần, suy ra chu kỳ", "increases by a factor of 2³ = 8, so the period"], ["(K = 1 năm²/AU³) chỉ đúng khi", "(K = 1 year²/AU³) holds only when"], ["Khoảng thời gian so sánh (Δt)", "Comparison time interval (Δt)"], ["Mô hình hình học quỹ đạo elip", "Geometric model of an elliptical orbit"], ["Bán trục lớn Quỹ đạo B (a_B)", "Semi-major axis of Orbit B (a_B)"], ["Mẫu quỹ đạo nhanh (Presets):", "Orbit presets:"], ["Thời gian mô phỏng: 0.00 năm", "Simulation time: 0.00 years"], ["Thử nghiệm với a_B = 2.00 AU", "Try it with a_B = 2.00 AU"], ["${omega.toFixed(2)} rad/năm", "${omega.toFixed(2)} rad/year"], ["Gấp 4,00 lần (tỷ lệ với a²)", "4.00× (proportional to a²)"], ["Gấp 8,00 lần (tỷ lệ với a³)", "8.00× (proportional to a³)"], ["Theo Định luật III Kepler (", "By Kepler’s third law ("], ["Điều khiển tham số hình học", "Geometry parameter controls"], ["Mô hình hai vật thể cô lập", "Isolated two-body model"], ["Vùng so sánh Cận/Viễn nhật", "Perihelion/aphelion comparison regions"], ["Điều khiển mô phỏng Kepler", "Kepler simulation controls"], [", khoảng cách viễn nhật (", ", the aphelion distance ("], [". Nếu tăng độ lệch tâm từ", ". If the eccentricity is increased from"], ["Bán trục lớn a (triệu km)", "Semi-major axis a (million km)"], ["Dự đoán &amp; Kiểm nghiệm", "Predict &amp; test"], ["Elip phóng đại (e = 0.65)", "Exaggerated ellipse (e = 0.65)"], ["Khoảng cách Cận/Viễn nhật", "Perihelion/aphelion distances"], ["Mặt Trời tại tiêu điểm F₁", "Sun at focus F₁"], ["Vùng 2 (Viễn nhật): ΔA₂ =", "Region 2 (aphelion): ΔA₂ ="], ["Đại lượng (trong cùng Δt)", "Quantity (over the same Δt)"], ["2. Thế số cho Quỹ đạo B:", "2. Substituting the values for Orbit B:"], ["Vùng 1 (Cận nhật): ΔA₁ =", "Region 1 (perihelion): ΔA₁ ="], ["Độ dài cung quét Δs (AU)", "Swept arc length Δs (AU)"], ["${TB_yr.toFixed(4)} năm", "${TB_yr.toFixed(4)} years"], ["${ratio.toFixed(2)} lần", "${ratio.toFixed(2)}×"], ["Diện tích quét ΔA (AU²)", "Swept area ΔA (AU²)"], ["Lớp hiển thị trực quan:", "Visual layers:"], ["Tỷ lệ khung: 12 × 10 AU", "Frame scale: 12 × 10 AU"], ["Hiển thị lớp hình học:", "Show geometry layers:"], ["Tham số hệ hai vật thể", "Two-body system parameters"], ["Tốc độ trung bình v_tb", "Mean speed v_tb"], ["Chọn định luật Kepler", "Choose a Kepler law"], ["Lưu ý phương trình là", "Note that the equation is"], ["Tỷ số r_max / r_min =", "Ratio r_max / r_min ="], ["dA/dt = h/2 = hằng số", "dA/dt = h/2 = constant"], ["2. Bán trục nhỏ (b):", "2. Semi-minor axis (b):"], ["Chu kỳ quỹ đạo (T_B)", "Orbital period (T_B)"], ["Sao Thủy (e = 0.206)", "Mercury (e = 0.206)"], ["Thí nghiệm tư duy #1", "Thought experiment #1"], ["Thí nghiệm tư duy #2", "Thought experiment #2"], ["Thí nghiệm tư duy #3", "Thought experiment #3"], ["Trái Đất (e = 0.017)", "Earth (e = 0.017)"], ["sẽ tăng gấp mấy lần?", "increase?"], ["Bán trục lớn a (AU)", "Semi-major axis a (AU)"], ["Sao Hỏa (e = 0.093)", "Mars (e = 0.093)"], ["Tâm &amp; Tiêu điểm", "Center &amp; foci"], ["triệu km &amp; Ngày", "million km &amp; days"], ["tăng √8 = 2^(3/2) ≈", "increases by √8 = 2^(3/2) ≈"], ["Bán trục lớn (a_B)", "Semi-major axis (a_B)"], ["Tiêu điểm trống F₂", "Empty focus F₂"], ["Trái Đất (1.00 AU)", "Earth (1.00 AU)"], ["Vùng 2 (Viễn nhật)", "Region 2 (aphelion)"], ["tăng gấp 2 lần thì", "doubles,"], ["Đường tròn (e = 0)", "Circle (e = 0)"], ["), chu kỳ quỹ đạo", "), by what factor will the orbital period"], ["Exaggerated view:", "Exaggerated view:"], ["Sao Hỏa (1.52 AU)", "Mars (1.52 AU)"], ["Sao Mộc (5.20 AU)", "Jupiter (5.20 AU)"], ["Sao Thổ (9.58 AU)", "Saturn (9.58 AU)"], ["So sánh T_B / T_A", "Ratio T_B / T_A"], ["Tốc độ tức thời v", "Instantaneous speed v"], ["Tỷ số K = T² / a³", "Ratio K = T² / a³"], ["Viễn nhật (r_max)", "Aphelion (r_max)"], ["Vùng 1 (Cận nhật)", "Region 1 (perihelion)"], ["(đường tròn) lên", "(circle) to"], ["Bán trục lớn (a)", "Semi-major axis (a)"], ["Bán trục nhỏ (b)", "Semi-minor axis (b)"], ["Câu hỏi dự đoán:", "Prediction question:"], ["Cận nhật (r_min)", "Perihelion (r_min)"], ["Giữ bán trục lớn", "Keep the semi-major axis fixed at"], ["Hide calculation", "Hide calculation"], ["Kiểm tra dự đoán", "Check prediction"], ["Lưới tọa độ (AU)", "Coordinate grid (AU)"], ["Phạm vi mô hình:", "Model scope:"], ["Show calculation", "Show calculation"], ["Tiêu cự (c = ae)", "Focal distance (c = ae)"], ["Tốc độ góc dθ/dt", "Angular speed dθ/dt"], ["Chu kỳ T (ngày)", "Period T (days)"], ["Chưa chính xác.", "Not quite."], ["Độ lệch tâm (e)", "Eccentricity (e)"], ["Chu kỳ T (năm)", "Period T (years)"], ["Chọn hệ đơn vị", "Choose the unit system"], ["Trục a &amp; b", "Axes a &amp; b"], ["Vectơ bán kính", "Radius vector"], ["Vùng quét động", "Live swept region"], ["chứ không phải", "not"], ["Khoảng cách r", "Distance r"], ["Mặt Trời (F₁)", "Sun (F₁)"], ["Vectơ vận tốc", "Velocity vector"], [" AU</strong>", " AU</strong>"], ["1.89 rad/năm", "1.89 rad/year"], ["AU &amp; Năm", "AU &amp; years"], ["Giá trị T_B²", "Value of T_B²"], ["Giá trị a_B³", "Value of a_B³"], ["ΔA_lý_thuyết", "ΔA_theoretical"], ["⏭ Bước (+Δt)", "⏭ Step (+Δt)"], ["A_toàn_phần", "A_total"], ["Gấp 2,0 lần", "2.0×"], ["gấp 4,0 lần", "a factor of 4.0"], ["Δt = 0,10 T", "Δt = 0.10 T"], ["15.63 năm²", "15.63 years²"], ["3.003×10⁻⁶", "3.003×10⁻⁶"], ["Chính xác!", "Correct!"], ["F₂ (trống)", "F₂ (empty)"], ["M = 1,0 M☉", "M = 1.0 M☉"], ["T_gần_đúng", "T_approx"], ["a = 1,0 AU", "a = 1.0 AU"], ["a = 2,0 AU", "a = 2.0 AU"], ["⏸ Tạm dừng", "⏸ Pause"], ["▶ Tiếp tục", "▶ Resume"], ["0.000000%", "0.000000%"], ["15.63 AU³", "15.63 AU³"], ["Quỹ đạo A", "Orbit A"], ["Quỹ đạo B", "Orbit B"], ["Viễn nhật", "Aphelion"], ["hành tinh", "planet"], ["viễn nhật", "aphelion"], ["↺ Đặt lại", "↺ Reset"], ["2,83 lần", "2.83×"], ["2.33 lần", "2.33×"], ["3.95 năm", "3.95 years"], ["Cận nhật", "Perihelion"], ["Mặt Trời", "Sun"], ["Sai lệch", "Deviation"], ["cận nhật", "perihelion"], ["triệu km", "million km"], ["💡 Lưu ý:", "💡 Note:"], [", ta có", ", we get"], ["0.20 M☉", "0.20 M☉"], ["0.94 AU", "0.94 AU"], ["1.00 AU", "1.00 AU"], ["1.25 AU", "1.25 AU"], ["1.50 AU", "1.50 AU"], ["2.29 AU", "2.29 AU"], ["2.48 AU", "2.48 AU"], ["2.50 AU", "2.50 AU"], ["3.50 AU", "3.50 AU"], ["4,0 lần", "4.0×"], ["e = 0,5", "e = 0.5"], ["e = 0,6", "e = 0.6"], ["rad/năm", "rad/year"], ["AU/năm", "AU/year"], ["Vùng 1", "Region 1"], ["Vùng 2", "Region 2"], [", nên", ", so"], ["3.95×", "3.95×"], ["Tâm O", "Center O"], ["} AU;", "} AU;"], ["} AU`", "} AU`"], [" lần", " times"], [" và ", " and "], ["'AU'", "'AU'"], ["Ngày", "Days"], ["ngày", "days"], ["năm²", "years²"], ["AU²", "AU²"], ["AU³", "AU³"], ["lên", "to"], ["năm", "years"], ["Δs₁", "Δs₁"]], "fr": [["Dự đoán & Kiểm nghiệm", "Prédire & tester"], ["Hình dạng elip & tiêu điểm", "Forme de l’ellipse & foyer"], ["Diện tích quét & Vận tốc", "Aire balayée & vitesse"], ["Chu kỳ & Bán trục lớn", "Période & demi-grand axe"], ["Hình học quỹ đạo Elip & Vị trí Tiêu điểm", "Géométrie de l’ellipse & position du foyer"], ["Tâm & Tiêu điểm", "Centre & foyers"], ["Trục a & b", "Axes a & b"], [" AU", " UA"], ["{ const state = { M: 1.0, // Khối lượng trung tâm (tính theo M_sun) aA: 1.0, // Bán trục lớn Quỹ đạo A tham chiếu (AU) aB: 2.50, // Bán trục lớn Quỹ đạo B thí nghiệm (AU) twoBody: false, // Bật/tắt khối lượng m đáng kể m: 0.0, // Khối lượng vật thể B (tính theo M_sun) unit: 'au-yr', // 'au-yr' hoặc 'km-day' elapsedYears: 0, playing: !prefersReducedMotion }; const selectM = document.getElementById('m3-select-M'); const sliderAb = document.getElementById('m3-slider-ab'); const valAb = document.getElementById('m3-val-ab'); const togTwoBody = document.getElementById('m3-tog-twobody'); const boxMassM = document.getElementById('m3-mass-m-box'); const sliderM = document.getElementById('m3-slider-m'); const valM = document.getElementById('m3-val-m'); const btnPlay = document.getElementById('m3-btn-play'); const calcDrawer = document.getElementById('m3-calc-drawer'); const svgOrbitA = document.getElementById('m3-orbit-a'); const svgOrbitB = document.getElementById('m3-orbit-b'); const svgStarLabel = document.getElementById('m3-star-label'); const svgPlanetA = document.getElementById('m3-planet-a'); const svgPlanetB = document.getElementById('m3-planet-b'); const svgPlanetBDot = document.getElementById('m3-planet-b-dot'); const svgElapsedLabel = document.getElementById('m3-elapsed-label'); if (!state.playing) { btnPlay.textContent = '▶ Tiếp tục'; } /** * Tính chu kỳ T (năm) theo Định luật III Kepler dạng tổng quát: * T = sqrt(a^3 / (M + m)) [khi a tính bằng AU, M và m tính bằng M_sun, T tính bằng năm] */ function computePeriodYears(aAU, M_sun, m_sun = 0) { return Math.sqrt(Math.pow(aAU, 3) / (M_sun + m_sun)); } function formatDistance(aAU) { if (state.unit === 'au-yr') { return `${aAU.toFixed(2)} AU`; } return `${(aAU * AU_TO_MKM).toFixed(1)} triệu km`; } function formatTime(tYears) { if (state.unit === 'au-yr') { if (tYears", "{ const state = { M: 1.0, // Masse centrale (en M_sun) aA: 1.0, // Demi-grand axe de l'orbite A de référence (UA) aB: 2.50, // Demi-grand axe de l'orbite B expérimentale (UA) twoBody: false, // Activer/désactiver une masse m non négligeable m: 0.0, // Masse du corps B (en M_sun) unit: 'au-yr', // 'au-yr' ou 'km-day' elapsedYears: 0, playing: !prefersReducedMotion }; const selectM = document.getElementById('m3-select-M'); const sliderAb = document.getElementById('m3-slider-ab'); const valAb = document.getElementById('m3-val-ab'); const togTwoBody = document.getElementById('m3-tog-twobody'); const boxMassM = document.getElementById('m3-mass-m-box'); const sliderM = document.getElementById('m3-slider-m'); const valM = document.getElementById('m3-val-m'); const btnPlay = document.getElementById('m3-btn-play'); const calcDrawer = document.getElementById('m3-calc-drawer'); const svgOrbitA = document.getElementById('m3-orbit-a'); const svgOrbitB = document.getElementById('m3-orbit-b'); const svgStarLabel = document.getElementById('m3-star-label'); const svgPlanetA = document.getElementById('m3-planet-a'); const svgPlanetB = document.getElementById('m3-planet-b'); const svgPlanetBDot = document.getElementById('m3-planet-b-dot'); const svgElapsedLabel = document.getElementById('m3-elapsed-label'); if (!state.playing) { btnPlay.textContent = '▶ Reprendre'; } /** * Calculer la période T (ans) d'après la forme générale de la troisième loi de Kepler : * T = sqrt(a^3 / (M + m)) [avec a en UA, M et m en M_sun, T en ans] */ function computePeriodYears(aAU, M_sun, m_sun = 0) { return Math.sqrt(Math.pow(aAU, 3) / (M_sun + m_sun)); } function formatDistance(aAU) { if (state.unit === 'au-yr') { return `${aAU.toFixed(2)} UA`; } return `${(aAU * AU_TO_MKM).toFixed(1)} millions de km`; } function formatTime(tYears) { if (state.unit === 'au-yr') { if (tYears"], ["{ const state = { a: 2.5, e: 0.40 }; const sliderA = document.getElementById('m1-slider-a'); const sliderE = document.getElementById('m1-slider-e'); const valA = document.getElementById('m1-val-a'); const valE = document.getElementById('m1-val-e'); const badgeExag = document.getElementById('m1-exaggerated-badge'); const svgEllipse = document.getElementById('m1-ellipse'); const sunGroup = document.getElementById('m1-sun'); const focusF2 = document.getElementById('m1-focus-f2'); const lineC = document.getElementById('m1-line-c'); const textC = document.getElementById('m1-text-c'); const lineA = document.getElementById('m1-line-a'); const textA = document.getElementById('m1-text-a'); const lineB = document.getElementById('m1-line-b'); const textB = document.getElementById('m1-text-b'); const lineRmin = document.getElementById('m1-line-rmin'); const tickRmin1 = document.getElementById('m1-tick-rmin-1'); const tickRmin2 = document.getElementById('m1-tick-rmin-2'); const textRmin = document.getElementById('m1-text-rmin'); const lineRmax = document.getElementById('m1-line-rmax'); const tickRmax1 = document.getElementById('m1-tick-rmax-1'); const tickRmax2 = document.getElementById('m1-tick-rmax-2'); const textRmax = document.getElementById('m1-text-rmax'); const ptPeri = document.getElementById('m1-pt-peri'); const lblPeri = document.getElementById('m1-lbl-peri'); const ptAp = document.getElementById('m1-pt-ap'); const lblAp = document.getElementById('m1-lbl-ap'); const calcDrawer = document.getElementById('m1-calc-drawer'); // Dựng lưới tọa độ 1 AU function buildGrid() { const gridG = document.getElementById('m1-grid'); let html = ''; for (let x = -5; x", "{ const state = { a: 2.5, e: 0.40 }; const sliderA = document.getElementById('m1-slider-a'); const sliderE = document.getElementById('m1-slider-e'); const valA = document.getElementById('m1-val-a'); const valE = document.getElementById('m1-val-e'); const badgeExag = document.getElementById('m1-exaggerated-badge'); const svgEllipse = document.getElementById('m1-ellipse'); const sunGroup = document.getElementById('m1-sun'); const focusF2 = document.getElementById('m1-focus-f2'); const lineC = document.getElementById('m1-line-c'); const textC = document.getElementById('m1-text-c'); const lineA = document.getElementById('m1-line-a'); const textA = document.getElementById('m1-text-a'); const lineB = document.getElementById('m1-line-b'); const textB = document.getElementById('m1-text-b'); const lineRmin = document.getElementById('m1-line-rmin'); const tickRmin1 = document.getElementById('m1-tick-rmin-1'); const tickRmin2 = document.getElementById('m1-tick-rmin-2'); const textRmin = document.getElementById('m1-text-rmin'); const lineRmax = document.getElementById('m1-line-rmax'); const tickRmax1 = document.getElementById('m1-tick-rmax-1'); const tickRmax2 = document.getElementById('m1-tick-rmax-2'); const textRmax = document.getElementById('m1-text-rmax'); const ptPeri = document.getElementById('m1-pt-peri'); const lblPeri = document.getElementById('m1-lbl-peri'); const ptAp = document.getElementById('m1-pt-ap'); const lblAp = document.getElementById('m1-lbl-ap'); const calcDrawer = document.getElementById('m1-calc-drawer'); // Construire la grille de coordonnées de 1 UA function buildGrid() { const gridG = document.getElementById('m1-grid'); let html = ''; for (let x = -5; x"], ["{ const a = 2.50; // Bán trục lớn cố định để tỷ lệ khung hình tối ưu const state = { e: 0.50, dtFraction: 0.10, // Khoảng thời gian Δt tính theo chu kỳ T phase: 0.0, // Pha dị thường trung bình M / (2*pi) trong [0, 1) playing: !prefersReducedMotion }; const sliderE = document.getElementById('m2-slider-e'); const sliderDt = document.getElementById('m2-slider-dt'); const valE = document.getElementById('m2-val-e'); const valDt = document.getElementById('m2-val-dt'); const btnPlay = document.getElementById('m2-btn-play'); const timeBadge = document.getElementById('m2-time-badge'); const svgEllipse = document.getElementById('m2-ellipse'); const sectorPeri = document.getElementById('m2-sector-peri'); const sectorAp = document.getElementById('m2-sector-ap'); const sectorLive = document.getElementById('m2-sector-live'); const lblPeri = document.getElementById('m2-lbl-peri'); const lblAp = document.getElementById('m2-lbl-ap'); const radiusVec = document.getElementById('m2-radius-vec'); const velVec = document.getElementById('m2-vel-vec'); const planetDot = document.getElementById('m2-planet'); const calcDrawer = document.getElementById('m2-calc-drawer'); if (!state.playing) { btnPlay.textContent = '▶ Tiếp tục'; } /** * Tạo chuỗi SVG Path cho hình quạt quỹ đạo từ dị thường lệch tâm E1 đến E2 * Đỉnh xuất phát tại Mặt Trời (0, 0) */ function buildSectorPath(aVal, eVal, E1, E2, segments = 32) { const pStart = getOrbitalPosition(aVal, eVal, E1); let d = `M 0 0 L ${pStart.x.toFixed(4)} ${(-pStart.y).toFixed(4)} `; for (let i = 1; i", "{ const a = 2.50; // Demi-grand axe fixe pour une échelle de cadre optimale const state = { e: 0.50, dtFraction: 0.10, // Intervalle de temps Δt en fraction de la période T phase: 0.0, // Phase d'anomalie moyenne M / (2*pi) dans [0, 1) playing: !prefersReducedMotion }; const sliderE = document.getElementById('m2-slider-e'); const sliderDt = document.getElementById('m2-slider-dt'); const valE = document.getElementById('m2-val-e'); const valDt = document.getElementById('m2-val-dt'); const btnPlay = document.getElementById('m2-btn-play'); const timeBadge = document.getElementById('m2-time-badge'); const svgEllipse = document.getElementById('m2-ellipse'); const sectorPeri = document.getElementById('m2-sector-peri'); const sectorAp = document.getElementById('m2-sector-ap'); const sectorLive = document.getElementById('m2-sector-live'); const lblPeri = document.getElementById('m2-lbl-peri'); const lblAp = document.getElementById('m2-lbl-ap'); const radiusVec = document.getElementById('m2-radius-vec'); const velVec = document.getElementById('m2-vel-vec'); const planetDot = document.getElementById('m2-planet'); const calcDrawer = document.getElementById('m2-calc-drawer'); if (!state.playing) { btnPlay.textContent = '▶ Reprendre'; } /** * Construire le chemin SVG du secteur orbital de l'anomalie excentrique E1 à E2 * Le sommet part du Soleil (0, 0) */ function buildSectorPath(aVal, eVal, E1, E2, segments = 32) { const pStart = getOrbitalPosition(aVal, eVal, E1); let d = `M 0 0 L ${pStart.x.toFixed(4)} ${(-pStart.y).toFixed(4)} `; for (let i = 1; i"], ["km/s): 1 AU/năm = V_EARTH_KMS / (2*pi) const auPerYrToKms = V_EARTH_KMS / TWO_PI; const v1_kms = (arc1 / dt_years) * auPerYrToKms; const v2_kms = (arc2 / dt_years) * auPerYrToKms; document.getElementById('m2-cmp-a1').textContent = area1.toFixed(6); document.getElementById('m2-cmp-a2').textContent = area2.toFixed(6); document.getElementById('m2-cmp-s1').textContent = `${arc1.toFixed(3)} AU`; document.getElementById('m2-cmp-s2').textContent = `${arc2.toFixed(3)} AU`; document.getElementById('m2-cmp-v1').textContent = `${v1_kms.toFixed(2)} km/s`; document.getElementById('m2-cmp-v2').textContent = `${v2_kms.toFixed(2)} km/s`; document.getElementById('m2-cmp-err').textContent = `${(relError * 100).toFixed(6)}%`; // Cập nhật ngăn Show Calculation const totalArea = Math.PI * a * b; const theoreticalArea = totalArea * dtFraction; calcDrawer.innerHTML = `", "km/s): 1 UA/an = V_EARTH_KMS / (2*pi) const auPerYrToKms = V_EARTH_KMS / TWO_PI; const v1_kms = (arc1 / dt_years) * auPerYrToKms; const v2_kms = (arc2 / dt_years) * auPerYrToKms; document.getElementById('m2-cmp-a1').textContent = area1.toFixed(6); document.getElementById('m2-cmp-a2').textContent = area2.toFixed(6); document.getElementById('m2-cmp-s1').textContent = `${arc1.toFixed(3)} UA`; document.getElementById('m2-cmp-s2').textContent = `${arc2.toFixed(3)} UA`; document.getElementById('m2-cmp-v1').textContent = `${v1_kms.toFixed(2)} km/s`; document.getElementById('m2-cmp-v2').textContent = `${v2_kms.toFixed(2)} km/s`; document.getElementById('m2-cmp-err').textContent = `${(relError * 100).toFixed(6)}%`; // Mettre à jour le panneau « Afficher le calcul » const totalArea = Math.PI * a * b; const theoreticalArea = totalArea * dtFraction; calcDrawer.innerHTML = `"], ["`; } /** * Cập nhật khung hình động theo pha hiện tại */ function renderFrame() { const { e, dtFraction, phase } = state; const M_now = TWO_PI * phase; const E_now = solveKeplerEquation(M_now, e); const pos = getOrbitalPosition(a, e, E_now); const svgX = pos.x; const svgY = -pos.y; // Đảo trục y cho SVG timeBadge.textContent = `t = ${phase.toFixed(3)} T`; // Cập nhật hành tinh & vectơ bán kính planetDot.setAttribute('cx', svgX); planetDot.setAttribute('cy', svgY); radiusVec.setAttribute('x2', svgX); radiusVec.setAttribute('y2', svgY); // Vùng quét động từ (M_now - dM) đến M_now const dM = TWO_PI * dtFraction; const E_prev = solveKeplerEquation(M_now - dM, e); // Đảm bảo E_prev", "`; } /** * Mettre à jour l'image d'animation pour la phase actuelle */ function renderFrame() { const { e, dtFraction, phase } = state; const M_now = TWO_PI * phase; const E_now = solveKeplerEquation(M_now, e); const pos = getOrbitalPosition(a, e, E_now); const svgX = pos.x; const svgY = -pos.y; // Inverser l'axe y pour SVG timeBadge.textContent = `t = ${phase.toFixed(3)} T`; // Mettre à jour la planète & le vecteur rayon planetDot.setAttribute('cx', svgX); planetDot.setAttribute('cy', svgY); radiusVec.setAttribute('x2', svgX); radiusVec.setAttribute('y2', svgY); // Zone balayée en direct de (M_now - dM) à M_now const dM = TWO_PI * dtFraction; const E_prev = solveKeplerEquation(M_now - dM, e); // S'assurer que E_prev"], ["{ panel.classList.toggle('active', panel.id === `panel-${target}`); }); }); }); // ====================================================================== // GIẢI THUẬT TOÁN HỌC CỐT LÕI: PHƯƠNG TRÌNH KEPLER & DIỆN TÍCH QUÉT // ====================================================================== /** * Giải phương trình Kepler: M = E - e * sin(E) * Sử dụng phương pháp lặp Newton-Raphson với độ chính xác", "{ panel.classList.toggle('active', panel.id === `panel-${target}`); }); }); }); // ====================================================================== // MATHÉMATIQUES DE BASE : ÉQUATION DE KEPLER & AIRE BALAYÉE // ====================================================================== /** * Résoudre l'équation de Kepler : M = E - e * sin(E) * Par itération de Newton–Raphson avec une précision de"], ["{ const selected = document.querySelector('input[name=\"q2\"]:checked'); const fb = document.getElementById('m2-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Vui lòng chọn một phương án dự đoán trước khi kiểm tra.'; return; } if (selected.value === 'area-equal') { fb.className = 'feedback-box correct'; fb.innerHTML = '", "{ const selected = document.querySelector('input[name=\"q2\"]:checked'); const fb = document.getElementById('m2-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Veuillez choisir une prédiction avant de vérifier.'; return; } if (selected.value === 'area-equal') { fb.className = 'feedback-box correct'; fb.innerHTML = '"], ["{ const selected = document.querySelector('input[name=\"q3\"]:checked'); const fb = document.getElementById('m3-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Vui lòng chọn một phương án dự đoán trước khi kiểm tra.'; return; } if (selected.value === '2.83') { fb.className = 'feedback-box correct'; fb.innerHTML = '", "{ const selected = document.querySelector('input[name=\"q3\"]:checked'); const fb = document.getElementById('m3-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Veuillez choisir une prédiction avant de vérifier.'; return; } if (selected.value === '2.83') { fb.className = 'feedback-box correct'; fb.innerHTML = '"], ["{ const selected = document.querySelector('input[name=\"q1\"]:checked'); const fb = document.getElementById('m1-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Vui lòng chọn một phương án dự đoán trước khi kiểm tra.'; return; } if (selected.value === '4.0') { fb.className = 'feedback-box correct'; fb.innerHTML = '", "{ const selected = document.querySelector('input[name=\"q1\"]:checked'); const fb = document.getElementById('m1-quiz-feedback'); if (!selected) { fb.className = 'feedback-box incorrect'; fb.textContent = 'Veuillez choisir une prédiction avant de vérifier.'; return; } if (selected.value === '4.0') { fb.className = 'feedback-box correct'; fb.innerHTML = '"], ["<strong>Chính xác!</strong> Do bảo toàn mômen động lượng (<em>dA/dt = h/2 = hằng số</em>), trong các khoảng thời gian bằng nhau Δt, diện tích quét luôn bằng nhau (ΔA₁ = ΔA₂). Vì bán kính <em>r</em> ở cận nhật nhỏ hơn nhiều so với ở viễn nhật, hành tinh phải quét một cung <em>Δs₁</em> dài hơn (tức là đi nhanh hơn) để bù đắp diện tích hình quạt.", "<strong>Exact !</strong> Par conservation du moment cinétique (<em>dA/dt = h/2 = constante</em>), pendant des intervalles de temps égaux Δt, les aires balayées sont toujours égales (ΔA₁ = ΔA₂). Comme le rayon <em>r</em> au périhélie est beaucoup plus petit qu’à l’aphélie, la planète doit parcourir un arc <em>Δs₁</em> plus long (donc aller plus vite) pour compenser l’aire du secteur."], ["0.30); // Cập nhật hình học elip (Tâm O tại (0,0)) svgEllipse.setAttribute('rx', a); svgEllipse.setAttribute('ry', b); // Vị trí Mặt Trời tại F1(-c, 0) và Tiêu điểm trống F2(+c, 0) sunGroup.setAttribute('transform', `translate(${-c}, 0)`); focusF2.setAttribute('transform', `translate(${c}, 0)`); focusF2.style.opacity = e", "0.30); // Mettre à jour la géométrie de l’ellipse (centre O en (0,0)) svgEllipse.setAttribute(’rx’, a); svgEllipse.setAttribute(’ry’, b); // Soleil en F1(-c, 0) et foyer vide F2(+c, 0) sunGroup.setAttribute(’transform’, `translate(${-c}, 0)`); focusF2.setAttribute(’transform’, `translate(${c}, 0)`); focusF2.style.opacity = e"], ["<strong>Chính xác!</strong> Theo Định luật III Kepler (<em>T² ∝ a³</em>), khi <em>a</em> tăng gấp 2 lần thì <em>T²</em> tăng 2³ = 8 lần, suy ra chu kỳ <em>T</em> tăng √8 = 2^(3/2) ≈ <strong>2,83 lần</strong> (từ 1,00 năm lên 2,83 năm).", "<strong>Exact !</strong> D’après la troisième loi de Kepler (<em>T² ∝ a³</em>), lorsque <em>a</em> double, <em>T²</em> est multiplié par 2³ = 8, donc la période <em>T</em> est multipliée par √8 = 2^(3/2) ≈ <strong>2,83</strong> (de 1,00 an à 2,83 ans)."], ["<strong>Chưa chính xác.</strong> Hãy quan sát hai vùng màu xanh ngọc và hổ phách trên đồ thị: diện tích ΔA₁ và ΔA₂ bằng nhau tuyệt đối, nhưng hình quạt gần Mặt Trời ngắn bán kính nên đáy cung Δs₁ phải dài hơn (tốc độ v lớn hơn).", "<strong>Pas tout à fait.</strong> Observez les zones turquoise et ambre sur le schéma : les aires ΔA₁ et ΔA₂ sont rigoureusement égales, mais le secteur proche du Soleil a un rayon court, donc son arc Δs₁ doit être plus long (la vitesse v y est plus grande)."], ["<strong>Chưa chính xác.</strong> Lưu ý phương trình là <em>T² = a³</em> chứ không phải <em>T = a</em> hay <em>T = a³</em>. Khi <em>a = 2</em>, ta có <em>T² = 2³ = 8</em>, nên <em>T = √8 ≈ <strong>2,83 lần</strong></em>.", "<strong>Pas tout à fait.</strong> Attention : l’équation est <em>T² = a³</em>, et non <em>T = a</em> ou <em>T = a³</em>. Pour <em>a = 2</em>, on obtient <em>T² = 2³ = 8</em>, donc <em>T = √8 ≈ <strong>2,83</strong></em>."], ["<strong>Chính xác!</strong> Với a = 2,0 AU và e = 0,6: r_min = 2,0 × (1 − 0,6) = 0,8 AU; r_max = 2,0 × (1 + 0,6) = 3,2 AU. Tỷ số r_max / r_min = (1 + e)/(1 − e) = 1,6 / 0,4 = <strong>4,0 lần</strong>.", "<strong>Exact !</strong> Avec a = 2,0 UA et e = 0,6 : r_min = 2,0 × (1 − 0,6) = 0,8 UA ; r_max = 2,0 × (1 + 0,6) = 3,2 UA. Le rapport r_max / r_min = (1 + e)/(1 − e) = 1,6 / 0,4 = <strong>4,0</strong>."], ["<strong>Chưa chính xác.</strong> Hãy tính cả hai khoảng cách từ tiêu điểm F₁: r_min = a(1 − e) = 0,8 AU và r_max = a(1 + e) = 3,2 AU. Lấy 3,2 / 0,8 ta được <strong>gấp 4,0 lần</strong>.", "<strong>Pas tout à fait.</strong> Calculez les deux distances depuis le foyer F₁ : r_min = a(1 − e) = 0,8 UA et r_max = a(1 + e) = 3,2 UA. Le rapport 3,2 / 0,8 donne <strong>un facteur 4,0</strong>."], ["Vì sao vật thể chuyển động nhanh khi gần Mặt Trời nhưng chậm khi ở xa, trong khi diện tích quét trong các khoảng thời gian bằng nhau vẫn bằng nhau?", "Pourquoi un corps se déplace-t-il vite près du Soleil et lentement loin de lui, alors que les aires balayées en des temps égaux restent égales ?"], ["Với a = 2,0 AU và e = 0,6: r_min = 2,0 × (1 − 0,6) = 0,8 AU; r_max = 2,0 × (1 + 0,6) = 3,2 AU. Tỷ số r_max / r_min = (1 + e)/(1 − e) = 1,6 / 0,4 =", "Avec a = 2,0 UA et e = 0,6 : r_min = 2,0 × (1 − 0,6) = 0,8 UA ; r_max = 2,0 × (1 + 0,6) = 3,2 UA. Le rapport r_max / r_min = (1 + e)/(1 − e) = 1,6 / 0,4 ="], ["dài hơn (tức là đi nhanh hơn) để bù đắp diện tích hình quạt.'; } else { fb.className = 'feedback-box incorrect'; fb.innerHTML = '", "plus long (donc aller plus vite) pour compenser l’aire du secteur.'; } else { fb.className = 'feedback-box incorrect'; fb.innerHTML = '"], ["Độ lệch tâm lớn để dễ quan sát hình học — quỹ đạo thực của các hành tinh Hệ Mặt Trời gần tròn hơn nhiều (Trái Đất e ≈ 0,017).", "Une excentricité élevée rend la géométrie plus facile à observer — les orbites réelles des planètes du Système solaire sont beaucoup plus proches du cercle (Terre : e ≈ 0,017)."], ["Hãy tính cả hai khoảng cách từ tiêu điểm F₁: r_min = a(1 − e) = 0,8 AU và r_max = a(1 + e) = 3,2 AU. Lấy 3,2 / 0,8 ta được", "Calculez les deux distances depuis le foyer F₁ : r_min = a(1 − e) = 0,8 UA et r_max = a(1 + e) = 3,2 UA. Le rapport 3,2 / 0,8 donne"], ["Nếu bán trục lớn tăng lên, chu kỳ quỹ đạo tăng theo quy luật nào — và hằng số tỷ lệ phụ thuộc vào yếu tố gì?", "Si le demi-grand axe augmente, selon quelle loi la période orbitale croît-elle — et de quoi dépend la constante de proportionnalité ?"], ["v = √[GM · (2/r − 1/a)] → Khi r nhỏ (cận nhật), v đạt cực đại; khi r lớn (viễn nhật), v đạt cực tiểu.", "v = √[GM · (2/r − 1/a)] → Lorsque r est petit (périhélie), v est maximale ; lorsque r est grand (aphélie), v est minimale."], ["), trong các khoảng thời gian bằng nhau Δt, diện tích quét luôn bằng nhau (ΔA₁ = ΔA₂). Vì bán kính", "), pendant des intervalles de temps égaux Δt, les aires balayées sont toujours égales (ΔA₁ = ΔA₂). Comme le rayon"], ["(từ 1,00 năm lên 2,83 năm).'; } else { fb.className = 'feedback-box incorrect'; fb.innerHTML = '", "(de 1,00 an à 2,83 ans).'; } else { fb.className = 'feedback-box incorrect'; fb.innerHTML = '"], ["{ state.m = parseFloat(sliderM.value); update(); renderOrbits(); }); // Chuyển đổi đơn vị AU/Năm", "{ state.m = parseFloat(sliderM.value); update(); renderOrbits(); }); // Changer d'unités UA/ans"], [", so sánh vùng quét quanh Cận nhật (Vùng 1) và quanh Viễn nhật (Vùng 2) của một quỹ đạo elip (", ", en comparant la zone balayée autour du périhélie (Zone 1) et autour de l’aphélie (Zone 2) d’une orbite elliptique ("], ["A_toàn_phần = π · a · b = π × ${a.toFixed(2)} × ${b.toFixed(3)} = ${totalArea.toFixed(5)} AU²", "A_totale = π · a · b = π × ${a.toFixed(2)} × ${b.toFixed(3)} = ${totalArea.toFixed(5)} UA²"], ["1. Diện tích toàn phần elip &amp; Diện tích lý thuyết trong Δt = ${dtFraction.toFixed(2)} T:", "1. Aire totale de l’ellipse &amp; aire théorique pendant Δt = ${dtFraction.toFixed(2)} T :"], ["ΔA_lý_thuyết = Δt/T × A_toàn_phần = ${dtFraction.toFixed(2)} × ${totalArea.toFixed(5)} =", "ΔA_théorique = Δt/T × A_totale = ${dtFraction.toFixed(2)} × ${totalArea.toFixed(5)} ="], ["Khi độ lệch tâm thay đổi, hình dạng quỹ đạo và khoảng cách gần/xa thay đổi thế nào?", "Comment la forme de l’orbite et ses distances minimale et maximale changent-elles lorsque l’excentricité varie ?"], ["Phòng thí nghiệm tương tác kiểm nghiệm ba định luật chuyển động hành tinh", "Laboratoire interactif pour vérifier les trois lois du mouvement planétaire"], ["ở cận nhật nhỏ hơn nhiều so với ở viễn nhật, hành tinh phải quét một cung", "au périhélie est beaucoup plus petit qu’à l’aphélie, la planète doit parcourir un arc"], ["1. Công thức Định luật III Kepler tổng quát (hệ đơn vị AU, năm, M☉):", "1. Forme générale de la troisième loi de Kepler (unités : UA, ans, M☉) :"], ["Diện tích Vùng 1 lớn hơn Vùng 2 vì hành tinh đi nhanh hơn ở cận nhật", "L’aire de la Zone 1 est plus grande que celle de la Zone 2 car la planète va plus vite au périhélie"], ["Nếu bỏ qua m: T_gần_đúng = ${TB_approx_yr.toFixed(4)} năm → Sai lệch", "En négligeant m : T_approx = ${TB_approx_yr.toFixed(4)} ans → Écart"], ["Diện tích ΔA₁ = ΔA₂, nhưng độ dài cung Δs₁ lớn hơn nhiều so với Δs₂", "Les aires sont égales, ΔA₁ = ΔA₂, mais l’arc Δs₁ est beaucoup plus long que Δs₂"], ["Mô hình định luật 3 Kepler so sánh hai quỹ đạo và đồ thị T theo a", "Modèle de la troisième loi de Kepler comparant deux orbites et le graphique de T en fonction de a"], ["Kepler Laboratory — Phòng thí nghiệm tương tác Định luật Kepler", "Laboratoire Kepler — Laboratoire interactif des lois de Kepler"], ["Quỹ đạo thời gian thực &amp; Vùng diện tích quét (Δt bằng nhau)", "Orbite en temps réel &amp; zones d’aires balayées (Δt égaux)"], ["b = a · √(1 − e²) = ${a.toFixed(2)} × √(1 − ${e.toFixed(3)}²) =", "b = a · √(1 − e²) = ${a.toFixed(2)} × √(1 − ${e.toFixed(3)}²) ="], ["Độ dài cung đi được ở hai vùng bằng nhau để diện tích bằng nhau", "Les longueurs d’arc parcourues dans les deux zones sont égales, de sorte que les aires sont égales"], ["2. Tích phân phương trình Kepler ΔA = (ab/2)[ΔE − e·Δ(sin E)]:", "2. Intégration de l’équation de Kepler, ΔA = (ab/2)[ΔE − e·Δ(sin E)] :"], [", vật thể trung tâm nằm tại một tiêu điểm của quỹ đạo elip).", ", le corps central se trouve à l’un des foyers de l’orbite elliptique)."], ["r_max = a(1 + e) = ${a.toFixed(2)} × (1 + ${e.toFixed(3)}) =", "r_max = a(1 + e) = ${a.toFixed(2)} × (1 + ${e.toFixed(3)}) ="], ["r_min = a(1 − e) = ${a.toFixed(2)} × (1 − ${e.toFixed(3)}) =", "r_min = a(1 − e) = ${a.toFixed(2)} × (1 − ${e.toFixed(3)}) ="], ["So sánh hai quỹ đạo đồng tâm &amp; Đường cong chu kỳ T(a)", "Comparaison de deux orbites concentriques &amp; courbe de la période T(a)"], ["3. Khoảng cách Cận nhật (r_min) &amp; Viễn nhật (r_max):", "3. Distances du périhélie (r_min) &amp; de l’aphélie (r_max) :"], ["Bật mô hình 2 vật thể đầy đủ (xét khối lượng m đáng kể)", "Activer le modèle complet à deux corps (tenir compte d’une masse m non négligeable)"], ["Vui lòng chọn một phương án dự đoán trước khi kiểm tra.", "Veuillez choisir une prédiction avant de vérifier."], ["Xét hệ hai vật thể cô lập chịu lực hấp dẫn Newton (khi", "On considère un système isolé de deux corps soumis à la gravitation newtonienne (lorsque"], ["Tốc độ góc dθ/dt của hành tinh không đổi suốt quỹ đạo", "La vitesse angulaire dθ/dt de la planète reste constante sur toute l’orbite"], [") và tăng bán trục lớn của hành tinh lên gấp đôi (từ", ") et que l’on double le demi-grand axe de la planète (de"], ["`; // Ngăn Show Calculation calcDrawer.innerHTML = `", "`; // Panneau « Afficher le calcul » calcDrawer.innerHTML = `"], ["Mô hình định luật 2 Kepler diện tích quét bằng nhau", "Modèle de la deuxième loi de Kepler : aires balayées égales"], ["0.5 M☉ — Sao lùn đỏ (Khối lượng bằng nửa Mặt Trời)", "0,5 M☉ — Naine rouge (masse égale à la moitié de celle du Soleil)"], ["1. Tiêu cự (khoảng cách từ tâm O đến Mặt Trời F₁):", "1. Distance focale (du centre O au Soleil en F₁) :"], ["3. So sánh với phép gần đúng bỏ qua m (m &ll; M):", "3. Comparaison avec l’approximation négligeant m (m &ll; M) :"], ["So sánh diện tích quét tại Cận nhật và Viễn nhật", "Comparaison des aires balayées au périhélie et à l’aphélie"], ["Thời gian mô phỏng: ${formatTime(elapsedYears)}", "Temps de simulation : ${formatTime(elapsedYears)}"], ["c = a · e = ${a.toFixed(2)} × ${e.toFixed(3)} =", "c = a · e = ${a.toFixed(2)} × ${e.toFixed(3)} ="], ["2.0 M☉ — Sao khối lượng lớn (Gấp đôi Mặt Trời)", "2,0 M☉ — Étoile massive (deux fois la masse du Soleil)"], ["Gấp 4,0 lần (r_max = 3,2 AU và r_min = 0,8 AU)", "4,0 fois (r_max = 3,2 UA et r_min = 0,8 UA)"], ["Nếu giữ nguyên khối lượng ngôi sao trung tâm (", "Si la masse de l’étoile centrale reste inchangée ("], ["3. Phương trình Vis-Viva cho tốc độ tức thời:", "3. Équation de la force vive (vis-viva) pour la vitesse instantanée :"], ["Preset hành tinh Hệ Mặt Trời (cho Quỹ đạo B):", "Planètes du Système solaire prédéfinies (pour l’orbite B) :"], ["Hình học quỹ đạo Elip &amp; Vị trí Tiêu điểm", "Géométrie de l’orbite elliptique &amp; position des foyers"], ["(${(TB_yr * YEAR_TO_DAYS).toFixed(1)} ngày)", "(${(TB_yr * YEAR_TO_DAYS).toFixed(1)} jours)"], ["ĐỒ THỊ QUAN HỆ CHU KỲ T THEO BÁN TRỤC LỚN a", "GRAPHIQUE DE LA PÉRIODE T EN FONCTION DU DEMI-GRAND AXE a"], ["1.0 M⊕ — Trái Đất (Hệ Trái Đất – Vệ tinh)", "1,0 M⊕ — Terre (système Terre–satellite)"], ["Câu hỏi định hướng — Định luật III Kepler", "Question directrice — Troisième loi de Kepler"], ["Độ lệch tâm quỹ đạo (e) — với a = 2,50 AU", "Excentricité de l’orbite (e) — avec a = 2,50 UA"], [". Khi thay đổi M hoặc m, K thay đổi theo", ". Lorsque M ou m change, K varie comme"], ["Câu hỏi định hướng — Định luật II Kepler", "Question directrice — Deuxième loi de Kepler"], ["Vùng Δt gần Viễn nhật (cung ngắn, r dài)", "Zone Δt près de l’aphélie (arc court, r long)"], ["Áp dụng a = 2.0 AU, e = 0.60 lên mô hình", "Appliquer a = 2,0 UA, e = 0,60 au modèle"], [") sẽ gấp mấy lần khoảng cách cận nhật (", ") vaudra combien de fois la distance du périhélie ("], ["Câu hỏi định hướng — Định luật I Kepler", "Question directrice — Première loi de Kepler"], ["Vùng Δt gần Cận nhật (cung dài, r ngắn)", "Zone Δt près du périhélie (arc long, r court)"], ["), nhận định nào sau đây là chính xác?", "), laquelle des affirmations suivantes est exacte ?"], ["Quỹ đạo B (Thí nghiệm: a_B điều chỉnh)", "Orbite B (expérience : a_B réglable)"], ["Shape — Hình dạng elip &amp; tiêu điểm", "Forme — Forme de l’ellipse &amp; foyers"], ["1.0 M☉ — Mặt Trời (Chuẩn Hệ Mặt Trời)", "1,0 M☉ — Soleil (référence du Système solaire)"], ["Không đổi vì bán trục lớn a không đổi", "Inchangée, car le demi-grand axe a ne change pas"], ["Quỹ đạo A (Tham chiếu: a_A = 1.00 AU)", "Orbite A (référence : a_A = 1,00 UA)"], ["do tổng khối lượng (M + m) lớn hơn M!", "car la masse totale (M + m) est supérieure à M !"], ["Sai số tương đối |ΔA₁ − ΔA₂| / ΔA₁ =", "Erreur relative |ΔA₁ − ΔA₂| / ΔA₁ ="], ["Speed — Diện tích quét &amp; Vận tốc", "Vitesse — Aire balayée &amp; vitesse"], ["Gấp 2^(3/2) ≈ 2,83 lần (vì T² ∝ a³)", "2^(3/2) ≈ 2,83 fois (car T² ∝ a³)"], ["Số đo chu kỳ &amp; Hằng số Kepler K", "Mesures de la période &amp; constante de Kepler K"], ["Số đo tức thời &amp; Kiểm nghiệm ΔA", "Mesures instantanées &amp; vérification de ΔA"], ["Vectơ bán kính &amp; Vùng quét động", "Vecteur rayon &amp; zone balayée en direct"], ["(cung Δs₁ = ${arc1.toFixed(3)} AU)", "(arc Δs₁ = ${arc1.toFixed(3)} UA)"], ["(cung Δs₂ = ${arc2.toFixed(3)} AU)", "(arc Δs₂ = ${arc2.toFixed(3)} UA)"], ["Period — Chu kỳ &amp; Bán trục lớn", "Période — Période orbitale &amp; demi-grand axe"], ["Khối lượng vật thể quay quanh (m)", "Masse du corps en orbite (m)"], ["Khối lượng vật thể trung tâm (M):", "Masse du corps central (M) :"], ["Gấp 2,00 lần (tỷ lệ thuận với a)", "2,00 fois (proportionnelle à a)"], ["Đường cong phi tuyến T ∝ a^(3/2)", "Courbe non linéaire T ∝ a^(3/2)"], ["Trong cùng một khoảng thời gian", "Pendant le même intervalle de temps"], ["${(TB_yr / TA_yr).toFixed(2)}×", "${(TB_yr / TA_yr).toFixed(2)}×"], ["Do bảo toàn mômen động lượng (", "Par conservation du moment cinétique ("], ["Gấp 1,6 lần (vì 1 + 0,6 = 1,6)", "1,6 fois (car 1 + 0,6 = 1,6)"], ["MÔ PHỎNG CHUYỂN ĐỘNG SONG HÀNH", "SIMULATION DES MOUVEMENTS EN PARALLÈLE"], ["Số đo trực tiếp (Measurements)", "Mesures directes"], ["tăng 2³ = 8 lần, suy ra chu kỳ", "est multiplié par 2³ = 8, donc la période"], ["(K = 1 năm²/AU³) chỉ đúng khi", "(K = 1 an²/UA³) n’est valable que si"], ["Khoảng thời gian so sánh (Δt)", "Intervalle de temps de comparaison (Δt)"], ["Mô hình hình học quỹ đạo elip", "Modèle géométrique d’une orbite elliptique"], ["Bán trục lớn Quỹ đạo B (a_B)", "Demi-grand axe de l’orbite B (a_B)"], ["Mẫu quỹ đạo nhanh (Presets):", "Orbites prédéfinies :"], ["Thời gian mô phỏng: 0.00 năm", "Temps de simulation : 0,00 an"], ["Thử nghiệm với a_B = 2.00 AU", "Essayer avec a_B = 2,00 UA"], ["${omega.toFixed(2)} rad/năm", "${omega.toFixed(2)} rad/an"], ["Gấp 4,00 lần (tỷ lệ với a²)", "4,00 fois (proportionnelle à a²)"], ["Gấp 8,00 lần (tỷ lệ với a³)", "8,00 fois (proportionnelle à a³)"], ["Theo Định luật III Kepler (", "D’après la troisième loi de Kepler ("], ["Điều khiển tham số hình học", "Commandes des paramètres géométriques"], ["Mô hình hai vật thể cô lập", "Modèle isolé à deux corps"], ["Vùng so sánh Cận/Viễn nhật", "Zones de comparaison périhélie/aphélie"], ["Điều khiển mô phỏng Kepler", "Commandes de la simulation de Kepler"], [", khoảng cách viễn nhật (", ", la distance de l’aphélie ("], [". Nếu tăng độ lệch tâm từ", ". Si l’on augmente l’excentricité de"], ["Bán trục lớn a (triệu km)", "Demi-grand axe a (millions de km)"], ["Dự đoán &amp; Kiểm nghiệm", "Prédire &amp; vérifier"], ["Elip phóng đại (e = 0.65)", "Ellipse exagérée (e = 0,65)"], ["Khoảng cách Cận/Viễn nhật", "Distances périhélie/aphélie"], ["Mặt Trời tại tiêu điểm F₁", "Soleil au foyer F₁"], ["Vùng 2 (Viễn nhật): ΔA₂ =", "Zone 2 (aphélie) : ΔA₂ ="], ["Đại lượng (trong cùng Δt)", "Grandeur (pendant le même Δt)"], ["2. Thế số cho Quỹ đạo B:", "2. Application numérique pour l’orbite B :"], ["Vùng 1 (Cận nhật): ΔA₁ =", "Zone 1 (périhélie) : ΔA₁ ="], ["Độ dài cung quét Δs (AU)", "Longueur d’arc balayée Δs (UA)"], ["${TB_yr.toFixed(4)} năm", "${TB_yr.toFixed(4)} ans"], ["${ratio.toFixed(2)} lần", "${ratio.toFixed(2)} fois"], ["Diện tích quét ΔA (AU²)", "Aire balayée ΔA (UA²)"], ["Lớp hiển thị trực quan:", "Couches d’affichage :"], ["Tỷ lệ khung: 12 × 10 AU", "Échelle du cadre : 12 × 10 UA"], ["Hiển thị lớp hình học:", "Afficher les couches géométriques :"], ["Tham số hệ hai vật thể", "Paramètres du système à deux corps"], ["Tốc độ trung bình v_tb", "Vitesse moyenne v_tb"], ["Chọn định luật Kepler", "Choisir une loi de Kepler"], ["Lưu ý phương trình là", "Attention : l’équation est"], ["Tỷ số r_max / r_min =", "Rapport r_max / r_min ="], ["dA/dt = h/2 = hằng số", "dA/dt = h/2 = constante"], ["2. Bán trục nhỏ (b):", "2. Demi-petit axe (b) :"], ["Chu kỳ quỹ đạo (T_B)", "Période orbitale (T_B)"], ["Sao Thủy (e = 0.206)", "Mercure (e = 0,206)"], ["Thí nghiệm tư duy #1", "Expérience de pensée n°1"], ["Thí nghiệm tư duy #2", "Expérience de pensée n°2"], ["Thí nghiệm tư duy #3", "Expérience de pensée n°3"], ["Trái Đất (e = 0.017)", "Terre (e = 0,017)"], ["sẽ tăng gấp mấy lần?", "va-t-elle augmenter ?"], ["Bán trục lớn a (AU)", "Demi-grand axe a (UA)"], ["Sao Hỏa (e = 0.093)", "Mars (e = 0,093)"], ["Tâm &amp; Tiêu điểm", "Centre &amp; foyers"], ["triệu km &amp; Ngày", "millions de km &amp; jours"], ["tăng √8 = 2^(3/2) ≈", "est multipliée par √8 = 2^(3/2) ≈"], ["Bán trục lớn (a_B)", "Demi-grand axe (a_B)"], ["Tiêu điểm trống F₂", "Foyer vide F₂"], ["Trái Đất (1.00 AU)", "Terre (1,00 UA)"], ["Vùng 2 (Viễn nhật)", "Zone 2 (aphélie)"], ["tăng gấp 2 lần thì", "double,"], ["Đường tròn (e = 0)", "Cercle (e = 0)"], ["), chu kỳ quỹ đạo", "), de quel facteur la période orbitale"], ["Exaggerated view:", "Vue exagérée :"], ["Sao Hỏa (1.52 AU)", "Mars (1,52 UA)"], ["Sao Mộc (5.20 AU)", "Jupiter (5,20 UA)"], ["Sao Thổ (9.58 AU)", "Saturne (9,58 UA)"], ["So sánh T_B / T_A", "Rapport T_B / T_A"], ["Tốc độ tức thời v", "Vitesse instantanée v"], ["Tỷ số K = T² / a³", "Rapport K = T² / a³"], ["Viễn nhật (r_max)", "Aphélie (r_max)"], ["Vùng 1 (Cận nhật)", "Zone 1 (périhélie)"], ["(đường tròn) lên", "(cercle) à"], ["Bán trục lớn (a)", "Demi-grand axe (a)"], ["Bán trục nhỏ (b)", "Demi-petit axe (b)"], ["Câu hỏi dự đoán:", "Question de prédiction :"], ["Cận nhật (r_min)", "Périhélie (r_min)"], ["Giữ bán trục lớn", "On garde le demi-grand axe"], ["Hide calculation", "Masquer le calcul"], ["Kiểm tra dự đoán", "Vérifier la prédiction"], ["Lưới tọa độ (AU)", "Grille de coordonnées (UA)"], ["Phạm vi mô hình:", "Portée du modèle :"], ["Show calculation", "Afficher le calcul"], ["Tiêu cự (c = ae)", "Distance focale (c = ae)"], ["Tốc độ góc dθ/dt", "Vitesse angulaire dθ/dt"], ["Chu kỳ T (ngày)", "Période T (jours)"], ["Chưa chính xác.", "Pas tout à fait."], ["Độ lệch tâm (e)", "Excentricité (e)"], ["Chu kỳ T (năm)", "Période T (ans)"], ["Chọn hệ đơn vị", "Choisir le système d’unités"], ["Trục a &amp; b", "Axes a &amp; b"], ["Vectơ bán kính", "Vecteur rayon"], ["Vùng quét động", "Zone balayée en direct"], ["chứ không phải", "et non"], ["Khoảng cách r", "Distance r"], ["Mặt Trời (F₁)", "Soleil (F₁)"], ["Vectơ vận tốc", "Vecteur vitesse"], [" AU</strong>", " UA</strong>"], ["1.89 rad/năm", "1,89 rad/an"], ["AU &amp; Năm", "UA &amp; ans"], ["Giá trị T_B²", "Valeur de T_B²"], ["Giá trị a_B³", "Valeur de a_B³"], ["ΔA_lý_thuyết", "ΔA_théorique"], ["⏭ Bước (+Δt)", "⏭ Pas (+Δt)"], ["A_toàn_phần", "A_totale"], ["Gấp 2,0 lần", "2,0 fois"], ["gấp 4,0 lần", "un facteur 4,0"], ["Δt = 0,10 T", "Δt = 0,10 T"], ["15.63 năm²", "15,63 ans²"], ["3.003×10⁻⁶", "3,003×10⁻⁶"], ["Chính xác!", "Exact !"], ["F₂ (trống)", "F₂ (vide)"], ["M = 1,0 M☉", "M = 1,0 M☉"], ["T_gần_đúng", "T_approx"], ["a = 1,0 AU", "a = 1,0 UA"], ["a = 2,0 AU", "a = 2,0 UA"], ["⏸ Tạm dừng", "⏸ Pause"], ["▶ Tiếp tục", "▶ Reprendre"], ["0.000000%", "0,000000%"], ["15.63 AU³", "15,63 UA³"], ["Quỹ đạo A", "Orbite A"], ["Quỹ đạo B", "Orbite B"], ["Viễn nhật", "Aphélie"], ["hành tinh", "planète"], ["viễn nhật", "aphélie"], ["↺ Đặt lại", "↺ Réinitialiser"], ["2,83 lần", "2,83 fois"], ["2.33 lần", "2,33 fois"], ["3.95 năm", "3,95 ans"], ["Cận nhật", "Périhélie"], ["Mặt Trời", "Soleil"], ["Sai lệch", "Écart"], ["cận nhật", "périhélie"], ["triệu km", "millions de km"], ["💡 Lưu ý:", "💡 Remarque :"], [", ta có", ", on obtient"], ["0.20 M☉", "0,20 M☉"], ["0.94 AU", "0,94 UA"], ["1.00 AU", "1,00 UA"], ["1.25 AU", "1,25 UA"], ["1.50 AU", "1,50 UA"], ["2.29 AU", "2,29 UA"], ["2.48 AU", "2,48 UA"], ["2.50 AU", "2,50 UA"], ["3.50 AU", "3,50 UA"], ["4,0 lần", "4,0 fois"], ["e = 0,5", "e = 0,5"], ["e = 0,6", "e = 0,6"], ["rad/năm", "rad/an"], ["AU/năm", "UA/an"], ["Vùng 1", "Zone 1"], ["Vùng 2", "Zone 2"], [", nên", ", donc"], ["3.95×", "3,95×"], ["Tâm O", "Centre O"], ["} AU;", "} UA;"], ["} AU`", "} UA`"], [" lần", " fois"], [" và ", " et "], ["'AU'", "'UA'"], ["Ngày", "Jours"], ["ngày", "jours"], ["năm²", "ans²"], ["AU²", "UA²"], ["AU³", "UA³"], ["lên", "à"], ["năm", "ans"], ["Δs₁", "Δs₁"]]};
+function tr(t){if(!t||LANG==='vi'||!D[LANG])return t;var o=t;
+ D[LANG].forEach(function(p){if(o.indexOf(p[0])>-1)o=o.split(p[0]).join(p[1]);});
+ if(LANG==='fr')o=o.replace(/(\d)\.(\d)/g,'$1,$2');
+ return o;}
+function dec(t){if(LANG==='en')return t;return t.replace(/(\d)\.(\d)/g,'$1,$2');}
+function walk(root){var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);var n;
+ while(n=w.nextNode()){if(n.parentNode&&(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'))continue;
+  var v=LANG==='vi'?dec(n.nodeValue):tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}
+ document.querySelectorAll('[aria-label],[title]').forEach(function(e){
+  ['aria-label','title'].forEach(function(a){var v=e.getAttribute(a);if(v){var nv=LANG==='vi'?v:tr(v);if(nv!==v)e.setAttribute(a,nv);}});});}
+function run(){walk(document.body);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.addEventListener('load',function(){run();setTimeout(run,300);
+ var mo=new MutationObserver(function(muts){mo.disconnect();run();mo.observe(document.body,{childList:true,subtree:true,characterData:true});});
+ mo.observe(document.body,{childList:true,subtree:true,characterData:true});});
+})();
+</script></body>
+</html>

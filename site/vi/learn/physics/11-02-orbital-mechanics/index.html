@@ -55,7 +55,24 @@
 <div class="subj-title">Cơ học quỹ đạo</div><p class="subj-desc">Chủ đề “Cơ học <a href="/vi/learn/wiki/orbit/">quỹ đạo</a>” thuộc chương Vật lý thiên văn và vũ trụ học nảy sinh từ nhu cầu quan sát, đo lường định lượng và tìm quy luật nhất quán của tự nhiên.</p></div>
 <div class="subj-stats"><div class="subj-stat"><strong>11</strong><span>chương</span></div><div class="subj-stat"><strong>11.02</strong><span>chủ đề</span></div></div></div>
 
-
+<h2>Khám phá các định luật — Phòng thí nghiệm Kepler</h2><p>Một phòng thí nghiệm dùng chung, ba mô hình: đổi hình dạng elip, xem diện tích quét bằng nhau trong thời gian bằng nhau, rồi kiểm tra kích thước quỹ đạo và khối lượng trung tâm quyết định chu kỳ thế nào. Hãy dự đoán trước, đổi một biến, đối chiếu với phương trình — cùng phòng thí nghiệm này được Vật lý, Thiên văn và Toán dùng lại, nên điều bạn học ở đây đi theo bạn.</p><div class="kep-lab" id="kepler-lab">
+<div class="kep-lab-bar"><strong>Khám phá các định luật — Phòng thí nghiệm Kepler</strong><span>
+<button type="button" class="kep-btn" data-kep-full>⛶ Toàn màn hình</button>
+<button type="button" class="kep-btn" data-kep-dl>⬇ Tải ảnh</button>
+<a class="kep-btn" href="#kepArticle">Đọc bài viết đầy đủ ↓</a></span></div>
+<iframe class="kep-frame" title="Khám phá các định luật — Phòng thí nghiệm Kepler" src="/learn/simulations/kepler-laboratory.html?embed=1&lang=vi" loading="lazy"></iframe>
+<p class="note">Mô phỏng nguyên bản của chuyên gia, giữ nguyên cơ chế. Bấm Toàn màn hình để xem rõ nhất; Tải ảnh lưu mô hình hiện tại dạng PNG.</p></div>
+<script>(function(){var box=document.currentScript.previousElementSibling;if(!box||!box.classList.contains('kep-lab'))box=document.getElementById('kepler-lab');
+var fr=box.querySelector('iframe'),fb=box.querySelector('[data-kep-full]'),db=box.querySelector('[data-kep-dl]');
+fb.addEventListener('click',function(){if(document.fullscreenElement)document.exitFullscreen();else if(box.requestFullscreen)box.requestFullscreen();});
+document.addEventListener('fullscreenchange',function(){fb.textContent=document.fullscreenElement?'Thoát toàn màn hình (Esc)':'⛶ Toàn màn hình';});
+db.addEventListener('click',function(){try{var d=fr.contentDocument,svg=d.querySelector('.tab-panel.active svg')||d.querySelector('svg');
+var xml=new XMLSerializer().serializeToString(svg);var img=new Image();
+img.onload=function(){var cv=document.createElement('canvas');cv.width=1600;cv.height=Math.round(1600*svg.viewBox.baseVal.height/svg.viewBox.baseVal.width);
+var x=cv.getContext('2d');x.fillStyle=getComputedStyle(d.body).backgroundColor;x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);
+var a=document.createElement('a');a.download='kepler-laboratory.png';a.href=cv.toDataURL('image/png');a.click();};
+img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);}catch(e){}});
+})();</script><p><a href="/vi/learn/wiki/keplers-laws/#kepArticle">Đọc bài Định luật Kepler đầy đủ →</a></p><span id="kepArticle"></span>
 <p style="margin-top:18px;color:var(--text-muted)">Phân biệt dữ kiện, mô hình, giả thuyết và giả tưởng. Số liệu thật theo nguồn uy tín bên dưới. Số liệu trong trang này theo <a href="https://science.nasa.gov/" rel="noopener" target="_blank">NASA</a>, <a href="https://www.iau.org/" rel="noopener" target="_blank">IAU — International Astronomical Union</a> &amp; <a href="https://phet.colorado.edu/" rel="noopener" target="_blank">PhET Interactive Simulations</a>, bạn có thể kiểm chứng ngay tại nguồn.</p>
 <p style="margin-top:24px"><a href="/vi/learn/physics/11-01-gravity-and-celestial-motion/">← Chủ đề trước: Trọng lực và chuyển động thiên thể</a> <a href="/vi/learn/physics/11-03-stellar-radiation-and-spectra/">Chủ đề tiếp: Bức xạ và phổ sao →</a></p>
 <p><a href="/vi/learn/physics/">← Vật lý</a></p>

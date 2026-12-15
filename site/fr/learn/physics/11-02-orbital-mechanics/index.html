@@ -55,7 +55,24 @@
 <div class="subj-title">Mécanique orbitale</div><p class="subj-desc">« Mécanique orbitale » appartient à Astrophysique et cosmologie. Le sujet est né de l’observation de la nature, de sa mesure quantitative et de la recherche de lois qui résistent aux tests.</p></div>
 <div class="subj-stats"><div class="subj-stat"><strong>11</strong><span>chapitres</span></div><div class="subj-stat"><strong>11.02</strong><span>sujets</span></div></div></div>
 
-
+<h2>Explorez les lois — Laboratoire de Kepler</h2><p>Un seul laboratoire partagé, trois modèles : changez la forme de l’ellipse, observez des aires égales balayées en des temps égaux, puis testez comment la taille de l’orbite et la masse centrale fixent la période. Prédisez d’abord, changez une variable, comparez à l’équation — le même laboratoire est réutilisé en physique, en astronomie et en mathématiques.</p><div class="kep-lab" id="kepler-lab">
+<div class="kep-lab-bar"><strong>Explorez les lois — Laboratoire de Kepler</strong><span>
+<button type="button" class="kep-btn" data-kep-full>⛶ Plein écran</button>
+<button type="button" class="kep-btn" data-kep-dl>⬇ Télécharger l’image</button>
+<a class="kep-btn" href="#kepArticle">Lire l’article complet ↓</a></span></div>
+<iframe class="kep-frame" title="Explorez les lois — Laboratoire de Kepler" src="/learn/simulations/kepler-laboratory.html?embed=1&lang=fr" loading="lazy"></iframe>
+<p class="note">Simulation originale de l’expert, mécanisme inchangé. Plein écran pour la vue la plus claire ; Télécharger l’image enregistre le modèle actuel en PNG.</p></div>
+<script>(function(){var box=document.currentScript.previousElementSibling;if(!box||!box.classList.contains('kep-lab'))box=document.getElementById('kepler-lab');
+var fr=box.querySelector('iframe'),fb=box.querySelector('[data-kep-full]'),db=box.querySelector('[data-kep-dl]');
+fb.addEventListener('click',function(){if(document.fullscreenElement)document.exitFullscreen();else if(box.requestFullscreen)box.requestFullscreen();});
+document.addEventListener('fullscreenchange',function(){fb.textContent=document.fullscreenElement?'Quitter le plein écran (Échap)':'⛶ Plein écran';});
+db.addEventListener('click',function(){try{var d=fr.contentDocument,svg=d.querySelector('.tab-panel.active svg')||d.querySelector('svg');
+var xml=new XMLSerializer().serializeToString(svg);var img=new Image();
+img.onload=function(){var cv=document.createElement('canvas');cv.width=1600;cv.height=Math.round(1600*svg.viewBox.baseVal.height/svg.viewBox.baseVal.width);
+var x=cv.getContext('2d');x.fillStyle=getComputedStyle(d.body).backgroundColor;x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);
+var a=document.createElement('a');a.download='kepler-laboratory.png';a.href=cv.toDataURL('image/png');a.click();};
+img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);}catch(e){}});
+})();</script><p><a href="/fr/learn/wiki/keplers-laws/#kepArticle">Lire l’article complet sur les lois de Kepler →</a></p><span id="kepArticle"></span>
 <p style="margin-top:18px;color:var(--text-muted)">Nous distinguons fait, modèle, hypothèse et fiction. Données réelles dans les sources ci-dessous. Les chiffres de cette page suivent <a href="https://science.nasa.gov/" rel="noopener" target="_blank">NASA</a>, <a href="https://www.iau.org/" rel="noopener" target="_blank">IAU — International Astronomical Union</a> &amp; <a href="https://phet.colorado.edu/" rel="noopener" target="_blank">PhET Interactive Simulations</a>, vérifiables à la source.</p>
 <p style="margin-top:24px"><a href="/fr/learn/physics/11-01-gravity-and-celestial-motion/">← Sujet précédent: Gravitation et mouvement des astres</a> <a href="/fr/learn/physics/11-03-stellar-radiation-and-spectra/">Sujet suivant: Rayonnement et spectres stellaires →</a></p>
 <p><a href="/fr/learn/physics/">← Physique</a></p>
