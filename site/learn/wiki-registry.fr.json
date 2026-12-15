@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "fr",
- "count": 21,
+ "count": 22,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -233,6 +233,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "backlinks": [
@@ -301,6 +306,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "backlinks": [
@@ -383,6 +393,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "resource_links": [
@@ -423,7 +438,7 @@
     "L5"
    ],
    "title": "Relatif",
-   "short_definition": "Relatif décrit une propriété d'une chose dont la grandeur, la valeur, le sens ou l'importance ne peuvent être correctement compris qu'en relation avec un sujet, un autre objet, un point de référence ou un ensemble défini de conditions.",
+   "short_definition": "Relatif est la propriété qui exprime le degré, la valeur ou le sens d'une chose, d'un événement ou d'un résultat lorsqu'ils sont considérés en relation avec un sujet, un objet de référence ou un ensemble défini de conditions. La relativité naît de la dépendance à l'égard de relations, de conditions et de facteurs d'influence que le sujet ne peut ni identifier, ni contrôler, ni délimiter entièrement.",
    "synonyms": [
     "relatif",
     "relativité",
@@ -450,6 +465,11 @@
      "type": "foundation_for",
      "target": "bad-luck",
      "target_id": "CE-CON-000002"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "resource_links": [
@@ -463,7 +483,8 @@
      "slug": "physics",
      "url": "/fr/learn/physics/"
     }
-   ]
+   ],
+   "version": "1.1"
   },
   {
    "id": "CE-MAT-000001",
@@ -1354,6 +1375,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "backlinks": [
@@ -1432,6 +1458,77 @@
      "url": "/fr/learn/astronomy/"
     }
    ]
+  },
+  {
+   "id": "CE-CON-000006",
+   "slug": "absolute",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "mathematics",
+    "physics",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Absolu",
+   "short_definition": "Absolu est la propriété de stabilité, de détermination ou d'invariance d'une chose, d'un état, d'une valeur ou d'un résultat dans un domaine délimité par des conditions, des relations et des facteurs d'influence pleinement identifiés. Le caractère absolu dans ce domaine est établi lorsque le sujet peut identifier, contrôler ou exclure les facteurs capables de modifier l'objet considéré.",
+   "synonyms": [
+    "absolu",
+    "caractère absolu",
+    "invariant"
+   ],
+   "article_url": "/fr/wiki/absolute/",
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good",
+     "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": "/fr/wiki/"
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": "/fr/learn/physics/"
+    }
+   ],
+   "version": "1.0"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "count": 21,
+ "count": 22,
  "disciplines": [
   "mathematics",
   "physics",
@@ -360,6 +360,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "resource_links": [
@@ -460,6 +465,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "resource_links": [
@@ -547,6 +557,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "resource_links": [
@@ -592,9 +607,9 @@
     "fr": "Relatif"
    },
    "short_definition": {
-    "en": "Relative describes a property of something whose magnitude, value, meaning, or significance can only be properly understood in relation to a subject, another object, a reference point, or a defined set of conditions.",
-    "vi": "Tương đối mô tả tính chất của một sự vật mà độ lớn, giá trị, ý nghĩa hay tầm quan trọng của nó chỉ có thể hiểu đúng trong quan hệ với một chủ thể, một đối tượng khác, một điểm tham chiếu hoặc một tập điều kiện xác định.",
-    "fr": "Relatif décrit une propriété d'une chose dont la grandeur, la valeur, le sens ou l'importance ne peuvent être correctement compris qu'en relation avec un sujet, un autre objet, un point de référence ou un ensemble défini de conditions."
+    "en": "Relative is the property that expresses the degree, value, or meaning of a thing, event, or outcome when considered in relation to a subject, a reference object, or a defined set of conditions. Relativity arises from dependence on relationships, conditions, and influencing factors that the subject cannot fully identify, control, or bound.",
+    "vi": "Tương đối là tính chất thể hiện mức độ, giá trị hoặc ý nghĩa của một sự vật, sự kiện hay kết quả khi được xem xét trong mối quan hệ với một chủ thể, một đối tượng tham chiếu hoặc một tập hợp điều kiện xác định. Tính tương đối hình thành từ sự phụ thuộc vào các mối quan hệ, điều kiện và yếu tố tác động mà chủ thể không thể xác định, kiểm soát hoặc giới hạn một cách đầy đủ.",
+    "fr": "Relatif est la propriété qui exprime le degré, la valeur ou le sens d'une chose, d'un événement ou d'un résultat lorsqu'ils sont considérés en relation avec un sujet, un objet de référence ou un ensemble défini de conditions. La relativité naît de la dépendance à l'égard de relations, de conditions et de facteurs d'influence que le sujet ne peut ni identifier, ni contrôler, ni délimiter entièrement."
    },
    "synonyms": {
     "en": [
@@ -638,6 +653,11 @@
      "type": "foundation_for",
      "target": "bad-luck",
      "target_id": "CE-CON-000002"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "resource_links": [
@@ -660,7 +680,8 @@
      }
     }
    ],
-   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed)."
+   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
+   "version": "1.1"
   },
   {
    "id": "CE-MAT-000001",
@@ -1999,6 +2020,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "resource_links": [
@@ -2119,6 +2145,110 @@
    "backlinks": [
     "gravity"
    ]
+  },
+  {
+   "id": "CE-CON-000006",
+   "slug": "absolute",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "mathematics",
+    "physics",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Absolute",
+    "vi": "Tuyệt đối",
+    "fr": "Absolu"
+   },
+   "short_definition": {
+    "en": "Absolute is the property of stability, determinacy, or invariance of a thing, state, value, or outcome within a scope bounded by conditions, relationships, and influencing factors that have been fully identified. Absoluteness within this scope is established when the subject can identify, control, or exclude the factors capable of changing the object under consideration.",
+    "vi": "Tuyệt đối là tính chất thể hiện sự ổn định, xác định hoặc không thay đổi của một sự vật, trạng thái, giá trị hay kết quả trong một phạm vi được giới hạn bởi các điều kiện, mối quan hệ và yếu tố tác động đã được xác định đầy đủ. Tính tuyệt đối trong phạm vi này được thiết lập khi chủ thể có thể nhận diện, kiểm soát hoặc loại trừ những yếu tố có khả năng làm thay đổi đối tượng đang xem xét.",
+    "fr": "Absolu est la propriété de stabilité, de détermination ou d'invariance d'une chose, d'un état, d'une valeur ou d'un résultat dans un domaine délimité par des conditions, des relations et des facteurs d'influence pleinement identifiés. Le caractère absolu dans ce domaine est établi lorsque le sujet peut identifier, contrôler ou exclure les facteurs capables de modifier l'objet considéré."
+   },
+   "synonyms": {
+    "en": [
+     "absolute",
+     "absoluteness",
+     "invariant"
+    ],
+    "vi": [
+     "tuyệt đối",
+     "tính tuyệt đối",
+     "bất biến"
+    ],
+    "fr": [
+     "absolu",
+     "caractère absolu",
+     "invariant"
+    ]
+   },
+   "article_url": {
+    "en": "/en/wiki/absolute/",
+    "vi": "/vi/wiki/absolute/",
+    "fr": "/fr/wiki/absolute/"
+   },
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good",
+     "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "version": "1.0",
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": {
+      "en": "/en/wiki/",
+      "vi": "/vi/wiki/",
+      "fr": "/fr/wiki/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": {
+      "en": "/en/learn/physics/",
+      "vi": "/vi/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed)."
   }
  ]
 }

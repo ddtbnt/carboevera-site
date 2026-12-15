@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "en",
- "count": 21,
+ "count": 22,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -233,6 +233,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "backlinks": [
@@ -301,6 +306,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "backlinks": [
@@ -383,6 +393,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "resource_links": [
@@ -423,7 +438,7 @@
     "L5"
    ],
    "title": "Relative",
-   "short_definition": "Relative describes a property of something whose magnitude, value, meaning, or significance can only be properly understood in relation to a subject, another object, a reference point, or a defined set of conditions.",
+   "short_definition": "Relative is the property that expresses the degree, value, or meaning of a thing, event, or outcome when considered in relation to a subject, a reference object, or a defined set of conditions. Relativity arises from dependence on relationships, conditions, and influencing factors that the subject cannot fully identify, control, or bound.",
    "synonyms": [
     "relative",
     "relativity",
@@ -450,6 +465,11 @@
      "type": "foundation_for",
      "target": "bad-luck",
      "target_id": "CE-CON-000002"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "resource_links": [
@@ -463,7 +483,8 @@
      "slug": "physics",
      "url": "/en/learn/physics/"
     }
-   ]
+   ],
+   "version": "1.1"
   },
   {
    "id": "CE-MAT-000001",
@@ -1356,6 +1377,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "backlinks": [
@@ -1434,6 +1460,77 @@
      "url": "/en/learn/astronomy/"
     }
    ]
+  },
+  {
+   "id": "CE-CON-000006",
+   "slug": "absolute",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "mathematics",
+    "physics",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Absolute",
+   "short_definition": "Absolute is the property of stability, determinacy, or invariance of a thing, state, value, or outcome within a scope bounded by conditions, relationships, and influencing factors that have been fully identified. Absoluteness within this scope is established when the subject can identify, control, or exclude the factors capable of changing the object under consideration.",
+   "synonyms": [
+    "absolute",
+    "absoluteness",
+    "invariant"
+   ],
+   "article_url": "/en/wiki/absolute/",
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good",
+     "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": "/en/wiki/"
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": "/en/learn/physics/"
+    }
+   ],
+   "version": "1.0"
   }
  ]
 }

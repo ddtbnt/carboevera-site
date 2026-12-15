@@ -588,6 +588,7 @@ def entry(lang, concept_id, story_links=None):
         f'<a data-ce-concept-id="CE-CON-000001" href="/{lang}/wiki/good-luck/">{escape(t["good_luck"])}</a> · '
         f'<a data-ce-concept-id="CE-CON-000002" href="/{lang}/wiki/bad-luck/">{escape(t["bad_luck"])}</a> · '
         f'<a data-ce-concept-id="CE-CON-000005" href="/{lang}/wiki/relative/">{escape({"en": "Relative", "vi": "Tương đối", "fr": "Relatif"}[lang])}</a> · '
+        f'<a data-ce-concept-id="CE-CON-000006" href="/{lang}/wiki/absolute/">{escape({"en": "Absolute", "vi": "Tuyệt đối", "fr": "Absolu"}[lang])}</a> · '
         f'<a href="/{lang}/wiki/">{escape(t["wiki_hub"])}</a> · '
         f'<a href="/{lang}/learn/math/">{escape(t["learn_math"])}</a></p>',
         f"<p>{escape(t['related_core'])}</p>",
@@ -607,4 +608,5 @@ def entry(lang, concept_id, story_links=None):
         f"<p>{_inline(t['principle'])}</p>",
     ])
     return "".join(result)
+
 

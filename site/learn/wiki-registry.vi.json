@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "vi",
- "count": 21,
+ "count": 22,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -232,6 +232,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "backlinks": [
@@ -301,6 +306,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "backlinks": [
@@ -383,6 +393,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "resource_links": [
@@ -423,7 +438,7 @@
     "L5"
    ],
    "title": "Tương đối",
-   "short_definition": "Tương đối mô tả tính chất của một sự vật mà độ lớn, giá trị, ý nghĩa hay tầm quan trọng của nó chỉ có thể hiểu đúng trong quan hệ với một chủ thể, một đối tượng khác, một điểm tham chiếu hoặc một tập điều kiện xác định.",
+   "short_definition": "Tương đối là tính chất thể hiện mức độ, giá trị hoặc ý nghĩa của một sự vật, sự kiện hay kết quả khi được xem xét trong mối quan hệ với một chủ thể, một đối tượng tham chiếu hoặc một tập hợp điều kiện xác định. Tính tương đối hình thành từ sự phụ thuộc vào các mối quan hệ, điều kiện và yếu tố tác động mà chủ thể không thể xác định, kiểm soát hoặc giới hạn một cách đầy đủ.",
    "synonyms": [
     "tương đối",
     "tính tương đối",
@@ -450,6 +465,11 @@
      "type": "foundation_for",
      "target": "bad-luck",
      "target_id": "CE-CON-000002"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "resource_links": [
@@ -463,7 +483,8 @@
      "slug": "physics",
      "url": "/vi/learn/physics/"
     }
-   ]
+   ],
+   "version": "1.1"
   },
   {
    "id": "CE-MAT-000001",
@@ -1361,6 +1382,11 @@
      "type": "related_to",
      "target": "relative",
      "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
     }
    ],
    "backlinks": [
@@ -1439,6 +1465,77 @@
      "url": "/vi/learn/astronomy/"
     }
    ]
+  },
+  {
+   "id": "CE-CON-000006",
+   "slug": "absolute",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "mathematics",
+    "physics",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Tuyệt đối",
+   "short_definition": "Tuyệt đối là tính chất thể hiện sự ổn định, xác định hoặc không thay đổi của một sự vật, trạng thái, giá trị hay kết quả trong một phạm vi được giới hạn bởi các điều kiện, mối quan hệ và yếu tố tác động đã được xác định đầy đủ. Tính tuyệt đối trong phạm vi này được thiết lập khi chủ thể có thể nhận diện, kiểm soát hoặc loại trừ những yếu tố có khả năng làm thay đổi đối tượng đang xem xét.",
+   "synonyms": [
+    "tuyệt đối",
+    "tính tuyệt đối",
+    "bất biến"
+   ],
+   "article_url": "/vi/wiki/absolute/",
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good",
+     "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": "/vi/wiki/"
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": "/vi/learn/physics/"
+    }
+   ],
+   "version": "1.0"
   }
  ]
 }
