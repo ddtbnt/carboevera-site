@@ -1,0 +1,1091 @@
+{
+ "schema_version": 1,
+ "lang": "fr",
+ "count": 16,
+ "concepts": [
+  {
+   "id": "CE-AST-000001",
+   "slug": "orbit",
+   "type": "concept",
+   "category": "phenomenon",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Orbite",
+   "short_definition": "La trajectoire courbe qu'un corps suit autour d'un autre sous l'effet de la gravité. Une orbite est une chute continue qui manque toujours le sol.",
+   "synonyms": [
+    "orbite",
+    "orbital"
+   ],
+   "article_url": "/fr/learn/wiki/orbit/",
+   "relations": [
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    },
+    {
+     "type": "broader_than",
+     "target": "geostationary-orbit",
+     "target_id": "CE-AST-000009"
+    },
+    {
+     "type": "broader_than",
+     "target": "low-earth-orbit",
+     "target_id": "CE-AST-000010"
+    },
+    {
+     "type": "related_to",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    },
+    {
+     "type": "related_to",
+     "target": "eccentricity",
+     "target_id": "CE-MAT-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "inclination",
+     "target_id": "CE-AST-000006"
+    }
+   ],
+   "backlinks": [
+    "aphelion",
+    "astronomical-unit",
+    "eccentricity",
+    "ecliptic",
+    "geostationary-orbit",
+    "gravity",
+    "hohmann-transfer",
+    "inclination",
+    "keplers-laws",
+    "lagrange-point",
+    "low-earth-orbit",
+    "orbital-resonance",
+    "perihelion",
+    "retrograde",
+    "tidal-locking"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "earth-sun-orbit",
+     "url": "/fr/learn/astronomy/earth-sun-orbit/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": "/fr/learn/physics/"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000002",
+   "slug": "keplers-laws",
+   "type": "concept",
+   "category": "law",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "mathematics"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Lois de Kepler",
+   "short_definition": "Les trois lois de Kepler expliquées : orbites elliptiques avec le Soleil à un foyer, aires égales en temps égaux, T² ∝ a³ — avec schéma, curseur de mesure, limites du modèle à deux corps et forme de Newton.",
+   "synonyms": [
+    "Kepler"
+   ],
+   "article_url": "/fr/learn/wiki/keplers-laws/",
+   "relations": [
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "eccentricity",
+     "target_id": "CE-MAT-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "perihelion",
+     "target_id": "CE-AST-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "aphelion",
+     "target_id": "CE-AST-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "astronomical-unit",
+     "target_id": "CE-AST-000007"
+    }
+   ],
+   "backlinks": [
+    "aphelion",
+    "astronomical-unit",
+    "eccentricity",
+    "gravity",
+    "hohmann-transfer",
+    "orbit",
+    "perihelion"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "keplers-laws",
+     "url": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": "/fr/learn/physics/"
+    },
+    {
+     "kind": "learn",
+     "slug": "math",
+     "url": "/fr/learn/math/"
+    }
+   ]
+  },
+  {
+   "id": "CE-MAT-000001",
+   "slug": "eccentricity",
+   "type": "concept",
+   "category": "geometry",
+   "status": "established",
+   "disciplines": [
+    "mathematics",
+    "astronomy",
+    "physics"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Excentricité",
+   "short_definition": "Un nombre qui dit combien une ellipse est allongée : 0 est un cercle, près de 1 est très allongé.",
+   "synonyms": [
+    "excentricité"
+   ],
+   "article_url": "/fr/learn/wiki/eccentricity/",
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    },
+    {
+     "type": "related_to",
+     "target": "perihelion",
+     "target_id": "CE-AST-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "aphelion",
+     "target_id": "CE-AST-000005"
+    }
+   ],
+   "backlinks": [
+    "aphelion",
+    "keplers-laws",
+    "orbit",
+    "perihelion"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "keplers-laws",
+     "url": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+    },
+    {
+     "kind": "lab",
+     "slug": "halley-comet-orbit",
+     "url": "/fr/learn/astronomy/halley-comet-orbit/"
+    },
+    {
+     "kind": "learn",
+     "slug": "math",
+     "url": "/fr/learn/math/"
+    }
+   ]
+  },
+  {
+   "id": "CE-PHY-000001",
+   "slug": "gravity",
+   "type": "concept",
+   "category": "phenomenon",
+   "status": "established",
+   "disciplines": [
+    "physics",
+    "astronomy"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Gravité",
+   "short_definition": "L'attraction entre les masses. Près de la Terre elle tire les objets vers le bas ; dans l'espace elle courbe les trajectoires en orbites.",
+   "synonyms": [
+    "gravité",
+    "gravitation"
+   ],
+   "article_url": "/fr/learn/wiki/gravity/",
+   "relations": [
+    {
+     "type": "causes",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "influences",
+     "target": "tidal-locking",
+     "target_id": "CE-AST-000008"
+    },
+    {
+     "type": "related_to",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    },
+    {
+     "type": "related_to",
+     "target": "lagrange-point",
+     "target_id": "CE-PHY-000002"
+    }
+   ],
+   "backlinks": [
+    "geostationary-orbit",
+    "hohmann-transfer",
+    "keplers-laws",
+    "lagrange-point",
+    "low-earth-orbit",
+    "orbit",
+    "orbital-resonance",
+    "tidal-locking"
+   ],
+   "resource_links": [
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": "/fr/learn/physics/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    },
+    {
+     "kind": "lab",
+     "slug": "keplers-laws",
+     "url": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000003",
+   "slug": "ecliptic",
+   "type": "concept",
+   "category": "reference-plane",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "geography"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Écliptique",
+   "short_definition": "Le plan de l'orbite de la Terre autour du Soleil, plan de référence du Système solaire.",
+   "synonyms": [
+    "écliptique"
+   ],
+   "article_url": "/fr/learn/wiki/ecliptic/",
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "inclination",
+     "target_id": "CE-AST-000006"
+    }
+   ],
+   "backlinks": [
+    "inclination"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "earth-sun-orbit",
+     "url": "/fr/learn/astronomy/earth-sun-orbit/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000004",
+   "slug": "perihelion",
+   "type": "concept",
+   "category": "orbital-point",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Périhélie",
+   "short_definition": "Le point d'une orbite le plus proche du Soleil, où le corps va le plus vite.",
+   "synonyms": [
+    "périhélie"
+   ],
+   "article_url": "/fr/learn/wiki/perihelion/",
+   "relations": [
+    {
+     "type": "part_of",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "aphelion",
+     "target_id": "CE-AST-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "eccentricity",
+     "target_id": "CE-MAT-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    }
+   ],
+   "backlinks": [
+    "aphelion",
+    "eccentricity",
+    "keplers-laws"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "keplers-laws",
+     "url": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+    },
+    {
+     "kind": "lab",
+     "slug": "halley-comet-orbit",
+     "url": "/fr/learn/astronomy/halley-comet-orbit/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000005",
+   "slug": "aphelion",
+   "type": "concept",
+   "category": "orbital-point",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Aphélie",
+   "short_definition": "Le point d'une orbite le plus éloigné du Soleil, où le corps va le plus lentement.",
+   "synonyms": [
+    "aphélie"
+   ],
+   "article_url": "/fr/learn/wiki/aphelion/",
+   "relations": [
+    {
+     "type": "part_of",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "perihelion",
+     "target_id": "CE-AST-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "eccentricity",
+     "target_id": "CE-MAT-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    }
+   ],
+   "backlinks": [
+    "eccentricity",
+    "keplers-laws",
+    "perihelion"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "keplers-laws",
+     "url": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+    },
+    {
+     "kind": "lab",
+     "slug": "halley-comet-orbit",
+     "url": "/fr/learn/astronomy/halley-comet-orbit/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000006",
+   "slug": "inclination",
+   "type": "concept",
+   "category": "orbital-element",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Inclinaison orbitale",
+   "short_definition": "L'inclinaison du plan d'une orbite par rapport à un plan de référence comme l'écliptique ou l'équateur.",
+   "synonyms": [
+    "inclinaison"
+   ],
+   "article_url": "/fr/learn/wiki/inclination/",
+   "relations": [
+    {
+     "type": "part_of",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "ecliptic",
+     "target_id": "CE-AST-000003"
+    },
+    {
+     "type": "related_to",
+     "target": "retrograde",
+     "target_id": "CE-AST-000013"
+    }
+   ],
+   "backlinks": [
+    "ecliptic",
+    "orbit",
+    "retrograde"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "earth-moon-orbit",
+     "url": "/fr/learn/astronomy/earth-moon-orbit/"
+    },
+    {
+     "kind": "lab",
+     "slug": "sun-synchronous-orbit",
+     "url": "/fr/learn/astronomy/sun-synchronous-orbit/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000007",
+   "slug": "astronomical-unit",
+   "type": "concept",
+   "category": "unit",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "mathematics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Unité astronomique (UA)",
+   "short_definition": "La distance moyenne Terre–Soleil, définie exactement à 149 597 870 700 mètres. La règle du Système solaire.",
+   "synonyms": [
+    "unité astronomique",
+    "UA"
+   ],
+   "article_url": "/fr/learn/wiki/astronomical-unit/",
+   "relations": [
+    {
+     "type": "applied_in",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    },
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    }
+   ],
+   "backlinks": [
+    "keplers-laws"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "earth-sun-orbit",
+     "url": "/fr/learn/astronomy/earth-sun-orbit/"
+    },
+    {
+     "kind": "lab",
+     "slug": "eight-planets-kepler",
+     "url": "/fr/learn/astronomy/eight-planets-kepler/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000008",
+   "slug": "tidal-locking",
+   "type": "concept",
+   "category": "phenomenon",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Rotation synchrone",
+   "short_definition": "Quand la période de rotation égale la période orbitale, le corps montre toujours la même face à son partenaire — comme la Lune à la Terre.",
+   "synonyms": [
+    "rotation synchrone",
+    "verrouillage"
+   ],
+   "article_url": "/fr/learn/wiki/tidal-locking/",
+   "relations": [
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "orbital-resonance",
+     "target_id": "CE-AST-000012"
+    }
+   ],
+   "backlinks": [
+    "gravity",
+    "orbital-resonance"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "earth-moon-orbit",
+     "url": "/fr/learn/astronomy/earth-moon-orbit/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": "/fr/learn/physics/"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000009",
+   "slug": "geostationary-orbit",
+   "type": "concept",
+   "category": "orbit-type",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "geography"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Orbite géostationnaire",
+   "short_definition": "Une orbite circulaire équatoriale à 35 786 km dont la période suit la rotation de la Terre : le satellite reste au-dessus d'une longitude.",
+   "synonyms": [
+    "géostationnaire"
+   ],
+   "article_url": "/fr/learn/wiki/geostationary-orbit/",
+   "relations": [
+    {
+     "type": "narrower_than",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "low-earth-orbit",
+     "target_id": "CE-AST-000010"
+    },
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    }
+   ],
+   "backlinks": [
+    "low-earth-orbit",
+    "orbit"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "geostationary-orbit",
+     "url": "/fr/learn/astronomy/geostationary-orbit/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000010",
+   "slug": "low-earth-orbit",
+   "type": "concept",
+   "category": "orbit-type",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "geography"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Orbite terrestre basse (LEO)",
+   "short_definition": "Orbites entre environ 160 et 2 000 km d'altitude. L'ISS y vole, faisant le tour de la planète en environ 93 minutes.",
+   "synonyms": [
+    "orbite terrestre basse",
+    "LEO",
+    "ISS"
+   ],
+   "article_url": "/fr/learn/wiki/low-earth-orbit/",
+   "relations": [
+    {
+     "type": "narrower_than",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "geostationary-orbit",
+     "target_id": "CE-AST-000009"
+    },
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    }
+   ],
+   "backlinks": [
+    "geostationary-orbit",
+    "orbit"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "leo-iss-orbit",
+     "url": "/fr/learn/astronomy/leo-iss-orbit/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000011",
+   "slug": "hohmann-transfer",
+   "type": "concept",
+   "category": "manoeuvre",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "mathematics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Transfert de Hohmann",
+   "short_definition": "La demi-ellipse économe en carburant qui relie deux orbites circulaires, tangente aux deux, proposée par Walter Hohmann en 1925.",
+   "synonyms": [
+    "Hohmann"
+   ],
+   "article_url": "/fr/learn/wiki/hohmann-transfer/",
+   "relations": [
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "derived_from",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    }
+   ],
+   "backlinks": [],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "hohmann-transfer-mars",
+     "url": "/fr/learn/astronomy/hohmann-transfer-mars/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": "/fr/learn/physics/"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000012",
+   "slug": "orbital-resonance",
+   "type": "concept",
+   "category": "phenomenon",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "mathematics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Résonance orbitale",
+   "short_definition": "Quand deux périodes orbitales forment un rapport simple, les tractions gravitationnelles répétées s'additionnent en rythme — comme Io, Europe et Ganymède en 1:2:4.",
+   "synonyms": [
+    "résonance"
+   ],
+   "article_url": "/fr/learn/wiki/orbital-resonance/",
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "tidal-locking",
+     "target_id": "CE-AST-000008"
+    },
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    }
+   ],
+   "backlinks": [
+    "tidal-locking"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "galilean-moons-resonance",
+     "url": "/fr/learn/astronomy/galilean-moons-resonance/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    }
+   ]
+  },
+  {
+   "id": "CE-AST-000013",
+   "slug": "retrograde",
+   "type": "concept",
+   "category": "motion",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Mouvement rétrograde",
+   "short_definition": "Se déplacer à l'opposé du sens habituel des orbites du Système solaire, comme la comète de Halley.",
+   "synonyms": [
+    "rétrograde"
+   ],
+   "article_url": "/fr/learn/wiki/retrograde/",
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "inclination",
+     "target_id": "CE-AST-000006"
+    }
+   ],
+   "backlinks": [
+    "inclination"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "halley-comet-orbit",
+     "url": "/fr/learn/astronomy/halley-comet-orbit/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    }
+   ]
+  },
+  {
+   "id": "CE-PHY-000002",
+   "slug": "lagrange-point",
+   "type": "concept",
+   "category": "orbital-point",
+   "status": "established",
+   "disciplines": [
+    "physics",
+    "astronomy",
+    "mathematics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Point de Lagrange",
+   "short_definition": "L'un des cinq points d'équilibre où la gravité de deux grands corps et le mouvement orbital permettent à un petit engin de les accompagner.",
+   "synonyms": [
+    "Lagrange"
+   ],
+   "article_url": "/fr/learn/wiki/lagrange-point/",
+   "relations": [
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    }
+   ],
+   "backlinks": [
+    "gravity"
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "lagrange-l1-l2-halo",
+     "url": "/fr/learn/astronomy/lagrange-l1-l2-halo/"
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": "/fr/learn/physics/"
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": "/fr/learn/astronomy/"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1654 @@
+{
+ "schema_version": 1,
+ "count": 16,
+ "disciplines": [
+  "mathematics",
+  "physics",
+  "chemistry",
+  "biology",
+  "astronomy",
+  "geography",
+  "philosophy",
+  "psychology",
+  "sociology",
+  "economics",
+  "history",
+  "culture"
+ ],
+ "statuses": [
+  "established",
+  "well-supported",
+  "proposed",
+  "debated",
+  "hypothesis",
+  "unresolved"
+ ],
+ "relation_types": [
+  "broader_than",
+  "narrower_than",
+  "related_to",
+  "part_of",
+  "causes",
+  "influences",
+  "depends_on",
+  "contrasts_with",
+  "derived_from",
+  "applied_in"
+ ],
+ "concepts": [
+  {
+   "id": "CE-AST-000001",
+   "slug": "orbit",
+   "type": "concept",
+   "category": "phenomenon",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Orbit",
+    "vi": "Quỹ đạo",
+    "fr": "Orbite"
+   },
+   "short_definition": {
+    "en": "The curved path a body follows around another body under gravity. An orbit is a continual fall that keeps missing the ground.",
+    "vi": "Đường cong một vật đi quanh một vật khác dưới tác dụng của hấp dẫn. Quỹ đạo là một cú rơi liên tục nhưng luôn trượt khỏi mặt đất.",
+    "fr": "La trajectoire courbe qu'un corps suit autour d'un autre sous l'effet de la gravité. Une orbite est une chute continue qui manque toujours le sol."
+   },
+   "synonyms": {
+    "en": [
+     "orbit",
+     "orbital"
+    ],
+    "vi": [
+     "quỹ đạo"
+    ],
+    "fr": [
+     "orbite",
+     "orbital"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/orbit/",
+    "vi": "/vi/learn/wiki/orbit/",
+    "fr": "/fr/learn/wiki/orbit/"
+   },
+   "relations": [
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    },
+    {
+     "type": "broader_than",
+     "target": "geostationary-orbit",
+     "target_id": "CE-AST-000009"
+    },
+    {
+     "type": "broader_than",
+     "target": "low-earth-orbit",
+     "target_id": "CE-AST-000010"
+    },
+    {
+     "type": "related_to",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    },
+    {
+     "type": "related_to",
+     "target": "eccentricity",
+     "target_id": "CE-MAT-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "inclination",
+     "target_id": "CE-AST-000006"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "earth-sun-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/earth-sun-orbit/",
+      "vi": "/vi/learn/astronomy/earth-sun-orbit/",
+      "fr": "/fr/learn/astronomy/earth-sun-orbit/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": {
+      "en": "/en/learn/physics/",
+      "vi": "/vi/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "aphelion",
+    "astronomical-unit",
+    "eccentricity",
+    "ecliptic",
+    "geostationary-orbit",
+    "gravity",
+    "hohmann-transfer",
+    "inclination",
+    "keplers-laws",
+    "lagrange-point",
+    "low-earth-orbit",
+    "orbital-resonance",
+    "perihelion",
+    "retrograde",
+    "tidal-locking"
+   ]
+  },
+  {
+   "id": "CE-AST-000002",
+   "slug": "keplers-laws",
+   "type": "concept",
+   "category": "law",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "mathematics"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Kepler's laws",
+    "vi": "Định luật Kepler",
+    "fr": "Lois de Kepler"
+   },
+   "short_definition": {
+    "en": "Kepler's three laws explained: elliptical orbits with the Sun at a focus, equal areas in equal times, and T² ∝ a³ — with a diagram, a measuring slider, limits of the two-body model, and Newton's form.",
+    "vi": "Ba định luật Kepler giải thích rõ: quỹ đạo elip với Mặt Trời tại tiêu điểm, diện tích quét bằng nhau trong thời gian bằng nhau, T² ∝ a³ — kèm sơ đồ, thanh trượt đo thử, giới hạn mô hình hai vật và dạng Newton.",
+    "fr": "Les trois lois de Kepler expliquées : orbites elliptiques avec le Soleil à un foyer, aires égales en temps égaux, T² ∝ a³ — avec schéma, curseur de mesure, limites du modèle à deux corps et forme de Newton."
+   },
+   "synonyms": {
+    "en": [
+     "Kepler"
+    ],
+    "vi": [
+     "Kepler"
+    ],
+    "fr": [
+     "Kepler"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/keplers-laws/",
+    "vi": "/vi/learn/wiki/keplers-laws/",
+    "fr": "/fr/learn/wiki/keplers-laws/"
+   },
+   "relations": [
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "eccentricity",
+     "target_id": "CE-MAT-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "perihelion",
+     "target_id": "CE-AST-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "aphelion",
+     "target_id": "CE-AST-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "astronomical-unit",
+     "target_id": "CE-AST-000007"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "keplers-laws",
+     "url": {
+      "en": "/en/learn/wiki/keplers-laws/#kepler-lab",
+      "vi": "/vi/learn/wiki/keplers-laws/#kepler-lab",
+      "fr": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": {
+      "en": "/en/learn/physics/",
+      "vi": "/vi/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "math",
+     "url": {
+      "en": "/en/learn/math/",
+      "vi": "/vi/learn/math/",
+      "fr": "/fr/learn/math/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "aphelion",
+    "astronomical-unit",
+    "eccentricity",
+    "gravity",
+    "hohmann-transfer",
+    "orbit",
+    "perihelion"
+   ]
+  },
+  {
+   "id": "CE-MAT-000001",
+   "slug": "eccentricity",
+   "type": "concept",
+   "category": "geometry",
+   "status": "established",
+   "disciplines": [
+    "mathematics",
+    "astronomy",
+    "physics"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Eccentricity",
+    "vi": "Độ lệch tâm",
+    "fr": "Excentricité"
+   },
+   "short_definition": {
+    "en": "A number saying how stretched an ellipse is: 0 is a circle, values near 1 are very elongated.",
+    "vi": "Con số cho biết elip bị kéo dài bao nhiêu: 0 là hình tròn, gần 1 là rất dẹt.",
+    "fr": "Un nombre qui dit combien une ellipse est allongée : 0 est un cercle, près de 1 est très allongé."
+   },
+   "synonyms": {
+    "en": [
+     "eccentricity"
+    ],
+    "vi": [
+     "lệch tâm"
+    ],
+    "fr": [
+     "excentricité"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/eccentricity/",
+    "vi": "/vi/learn/wiki/eccentricity/",
+    "fr": "/fr/learn/wiki/eccentricity/"
+   },
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    },
+    {
+     "type": "related_to",
+     "target": "perihelion",
+     "target_id": "CE-AST-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "aphelion",
+     "target_id": "CE-AST-000005"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "keplers-laws",
+     "url": {
+      "en": "/en/learn/wiki/keplers-laws/#kepler-lab",
+      "vi": "/vi/learn/wiki/keplers-laws/#kepler-lab",
+      "fr": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+     }
+    },
+    {
+     "kind": "lab",
+     "slug": "halley-comet-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/halley-comet-orbit/",
+      "vi": "/vi/learn/astronomy/halley-comet-orbit/",
+      "fr": "/fr/learn/astronomy/halley-comet-orbit/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "math",
+     "url": {
+      "en": "/en/learn/math/",
+      "vi": "/vi/learn/math/",
+      "fr": "/fr/learn/math/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "aphelion",
+    "keplers-laws",
+    "orbit",
+    "perihelion"
+   ]
+  },
+  {
+   "id": "CE-PHY-000001",
+   "slug": "gravity",
+   "type": "concept",
+   "category": "phenomenon",
+   "status": "established",
+   "disciplines": [
+    "physics",
+    "astronomy"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Gravity",
+    "vi": "Hấp dẫn",
+    "fr": "Gravité"
+   },
+   "short_definition": {
+    "en": "The attraction between masses. Near Earth it pulls objects down; in space it bends straight paths into orbits.",
+    "vi": "Lực hút giữa các khối lượng. Gần Trái Đất nó kéo vật xuống; trong không gian nó bẻ đường thẳng thành quỹ đạo.",
+    "fr": "L'attraction entre les masses. Près de la Terre elle tire les objets vers le bas ; dans l'espace elle courbe les trajectoires en orbites."
+   },
+   "synonyms": {
+    "en": [
+     "gravity",
+     "gravitational"
+    ],
+    "vi": [
+     "hấp dẫn",
+     "trọng lực"
+    ],
+    "fr": [
+     "gravité",
+     "gravitation"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/gravity/",
+    "vi": "/vi/learn/wiki/gravity/",
+    "fr": "/fr/learn/wiki/gravity/"
+   },
+   "relations": [
+    {
+     "type": "causes",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "influences",
+     "target": "tidal-locking",
+     "target_id": "CE-AST-000008"
+    },
+    {
+     "type": "related_to",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    },
+    {
+     "type": "related_to",
+     "target": "lagrange-point",
+     "target_id": "CE-PHY-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": {
+      "en": "/en/learn/physics/",
+      "vi": "/vi/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    },
+    {
+     "kind": "lab",
+     "slug": "keplers-laws",
+     "url": {
+      "en": "/en/learn/wiki/keplers-laws/#kepler-lab",
+      "vi": "/vi/learn/wiki/keplers-laws/#kepler-lab",
+      "fr": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "geostationary-orbit",
+    "hohmann-transfer",
+    "keplers-laws",
+    "lagrange-point",
+    "low-earth-orbit",
+    "orbit",
+    "orbital-resonance",
+    "tidal-locking"
+   ]
+  },
+  {
+   "id": "CE-AST-000003",
+   "slug": "ecliptic",
+   "type": "concept",
+   "category": "reference-plane",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "geography"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Ecliptic",
+    "vi": "Hoàng đạo",
+    "fr": "Écliptique"
+   },
+   "short_definition": {
+    "en": "The plane of Earth's orbit around the Sun, used as the reference plane for the Solar System.",
+    "vi": "Mặt phẳng quỹ đạo của Trái Đất quanh Mặt Trời, được dùng làm mặt phẳng chuẩn của Hệ Mặt Trời.",
+    "fr": "Le plan de l'orbite de la Terre autour du Soleil, plan de référence du Système solaire."
+   },
+   "synonyms": {
+    "en": [
+     "ecliptic"
+    ],
+    "vi": [
+     "hoàng đạo",
+     "Hoàng đạo"
+    ],
+    "fr": [
+     "écliptique"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/ecliptic/",
+    "vi": "/vi/learn/wiki/ecliptic/",
+    "fr": "/fr/learn/wiki/ecliptic/"
+   },
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "inclination",
+     "target_id": "CE-AST-000006"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "earth-sun-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/earth-sun-orbit/",
+      "vi": "/vi/learn/astronomy/earth-sun-orbit/",
+      "fr": "/fr/learn/astronomy/earth-sun-orbit/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "inclination"
+   ]
+  },
+  {
+   "id": "CE-AST-000004",
+   "slug": "perihelion",
+   "type": "concept",
+   "category": "orbital-point",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Perihelion",
+    "vi": "Điểm cận nhật",
+    "fr": "Périhélie"
+   },
+   "short_definition": {
+    "en": "The point in an orbit closest to the Sun, where the body moves fastest.",
+    "vi": "Điểm trên quỹ đạo gần Mặt Trời nhất, nơi vật chuyển động nhanh nhất.",
+    "fr": "Le point d'une orbite le plus proche du Soleil, où le corps va le plus vite."
+   },
+   "synonyms": {
+    "en": [
+     "perihelion"
+    ],
+    "vi": [
+     "cận nhật",
+     "Cận nhật"
+    ],
+    "fr": [
+     "périhélie"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/perihelion/",
+    "vi": "/vi/learn/wiki/perihelion/",
+    "fr": "/fr/learn/wiki/perihelion/"
+   },
+   "relations": [
+    {
+     "type": "part_of",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "aphelion",
+     "target_id": "CE-AST-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "eccentricity",
+     "target_id": "CE-MAT-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "keplers-laws",
+     "url": {
+      "en": "/en/learn/wiki/keplers-laws/#kepler-lab",
+      "vi": "/vi/learn/wiki/keplers-laws/#kepler-lab",
+      "fr": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+     }
+    },
+    {
+     "kind": "lab",
+     "slug": "halley-comet-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/halley-comet-orbit/",
+      "vi": "/vi/learn/astronomy/halley-comet-orbit/",
+      "fr": "/fr/learn/astronomy/halley-comet-orbit/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "aphelion",
+    "eccentricity",
+    "keplers-laws"
+   ]
+  },
+  {
+   "id": "CE-AST-000005",
+   "slug": "aphelion",
+   "type": "concept",
+   "category": "orbital-point",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Aphelion",
+    "vi": "Điểm viễn nhật",
+    "fr": "Aphélie"
+   },
+   "short_definition": {
+    "en": "The point in an orbit farthest from the Sun, where the body moves slowest.",
+    "vi": "Điểm trên quỹ đạo xa Mặt Trời nhất, nơi vật chuyển động chậm nhất.",
+    "fr": "Le point d'une orbite le plus éloigné du Soleil, où le corps va le plus lentement."
+   },
+   "synonyms": {
+    "en": [
+     "aphelion"
+    ],
+    "vi": [
+     "viễn nhật",
+     "Viễn nhật"
+    ],
+    "fr": [
+     "aphélie"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/aphelion/",
+    "vi": "/vi/learn/wiki/aphelion/",
+    "fr": "/fr/learn/wiki/aphelion/"
+   },
+   "relations": [
+    {
+     "type": "part_of",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "perihelion",
+     "target_id": "CE-AST-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "eccentricity",
+     "target_id": "CE-MAT-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "keplers-laws",
+     "url": {
+      "en": "/en/learn/wiki/keplers-laws/#kepler-lab",
+      "vi": "/vi/learn/wiki/keplers-laws/#kepler-lab",
+      "fr": "/fr/learn/wiki/keplers-laws/#kepler-lab"
+     }
+    },
+    {
+     "kind": "lab",
+     "slug": "halley-comet-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/halley-comet-orbit/",
+      "vi": "/vi/learn/astronomy/halley-comet-orbit/",
+      "fr": "/fr/learn/astronomy/halley-comet-orbit/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "eccentricity",
+    "keplers-laws",
+    "perihelion"
+   ]
+  },
+  {
+   "id": "CE-AST-000006",
+   "slug": "inclination",
+   "type": "concept",
+   "category": "orbital-element",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Orbital inclination",
+    "vi": "Độ nghiêng quỹ đạo",
+    "fr": "Inclinaison orbitale"
+   },
+   "short_definition": {
+    "en": "The tilt of an orbit's plane compared with a reference plane such as the ecliptic or the equator.",
+    "vi": "Góc nghiêng của mặt phẳng quỹ đạo so với mặt phẳng chuẩn như hoàng đạo hay xích đạo.",
+    "fr": "L'inclinaison du plan d'une orbite par rapport à un plan de référence comme l'écliptique ou l'équateur."
+   },
+   "synonyms": {
+    "en": [
+     "inclination",
+     "tilt"
+    ],
+    "vi": [
+     "độ nghiêng",
+     "nghiêng trục",
+     "trục nghiêng"
+    ],
+    "fr": [
+     "inclinaison"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/inclination/",
+    "vi": "/vi/learn/wiki/inclination/",
+    "fr": "/fr/learn/wiki/inclination/"
+   },
+   "relations": [
+    {
+     "type": "part_of",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "ecliptic",
+     "target_id": "CE-AST-000003"
+    },
+    {
+     "type": "related_to",
+     "target": "retrograde",
+     "target_id": "CE-AST-000013"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "earth-moon-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/earth-moon-orbit/",
+      "vi": "/vi/learn/astronomy/earth-moon-orbit/",
+      "fr": "/fr/learn/astronomy/earth-moon-orbit/"
+     }
+    },
+    {
+     "kind": "lab",
+     "slug": "sun-synchronous-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/sun-synchronous-orbit/",
+      "vi": "/vi/learn/astronomy/sun-synchronous-orbit/",
+      "fr": "/fr/learn/astronomy/sun-synchronous-orbit/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "ecliptic",
+    "orbit",
+    "retrograde"
+   ]
+  },
+  {
+   "id": "CE-AST-000007",
+   "slug": "astronomical-unit",
+   "type": "concept",
+   "category": "unit",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "mathematics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Astronomical unit (AU)",
+    "vi": "Đơn vị thiên văn (AU)",
+    "fr": "Unité astronomique (UA)"
+   },
+   "short_definition": {
+    "en": "The mean Earth–Sun distance, defined as exactly 149,597,870,700 metres. The ruler of the Solar System.",
+    "vi": "Khoảng cách trung bình Trái Đất–Mặt Trời, định nghĩa đúng bằng 149.597.870.700 mét. Thước đo của Hệ Mặt Trời.",
+    "fr": "La distance moyenne Terre–Soleil, définie exactement à 149 597 870 700 mètres. La règle du Système solaire."
+   },
+   "synonyms": {
+    "en": [
+     "astronomical unit",
+     "AU"
+    ],
+    "vi": [
+     "đơn vị thiên văn",
+     "AU"
+    ],
+    "fr": [
+     "unité astronomique",
+     "UA"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/astronomical-unit/",
+    "vi": "/vi/learn/wiki/astronomical-unit/",
+    "fr": "/fr/learn/wiki/astronomical-unit/"
+   },
+   "relations": [
+    {
+     "type": "applied_in",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    },
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "earth-sun-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/earth-sun-orbit/",
+      "vi": "/vi/learn/astronomy/earth-sun-orbit/",
+      "fr": "/fr/learn/astronomy/earth-sun-orbit/"
+     }
+    },
+    {
+     "kind": "lab",
+     "slug": "eight-planets-kepler",
+     "url": {
+      "en": "/en/learn/astronomy/eight-planets-kepler/",
+      "vi": "/vi/learn/astronomy/eight-planets-kepler/",
+      "fr": "/fr/learn/astronomy/eight-planets-kepler/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "keplers-laws"
+   ]
+  },
+  {
+   "id": "CE-AST-000008",
+   "slug": "tidal-locking",
+   "type": "concept",
+   "category": "phenomenon",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Tidal locking",
+    "vi": "Khóa thủy triều",
+    "fr": "Rotation synchrone"
+   },
+   "short_definition": {
+    "en": "When a body's rotation period equals its orbital period, so it always shows the same face to its partner — as the Moon does to Earth.",
+    "vi": "Khi chu kỳ tự quay bằng đúng chu kỳ quỹ đạo, vật luôn hướng một mặt về phía bạn đồng hành — như Mặt Trăng với Trái Đất.",
+    "fr": "Quand la période de rotation égale la période orbitale, le corps montre toujours la même face à son partenaire — comme la Lune à la Terre."
+   },
+   "synonyms": {
+    "en": [
+     "tidal locking",
+     "tidally locked"
+    ],
+    "vi": [
+     "khóa thủy triều",
+     "khoá thủy triều"
+    ],
+    "fr": [
+     "rotation synchrone",
+     "verrouillage"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/tidal-locking/",
+    "vi": "/vi/learn/wiki/tidal-locking/",
+    "fr": "/fr/learn/wiki/tidal-locking/"
+   },
+   "relations": [
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "orbital-resonance",
+     "target_id": "CE-AST-000012"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "earth-moon-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/earth-moon-orbit/",
+      "vi": "/vi/learn/astronomy/earth-moon-orbit/",
+      "fr": "/fr/learn/astronomy/earth-moon-orbit/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": {
+      "en": "/en/learn/physics/",
+      "vi": "/vi/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "gravity",
+    "orbital-resonance"
+   ]
+  },
+  {
+   "id": "CE-AST-000009",
+   "slug": "geostationary-orbit",
+   "type": "concept",
+   "category": "orbit-type",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "geography"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Geostationary orbit",
+    "vi": "Quỹ đạo địa tĩnh",
+    "fr": "Orbite géostationnaire"
+   },
+   "short_definition": {
+    "en": "A circular equatorial orbit 35,786 km up whose period matches Earth's rotation, so a satellite stays over one longitude.",
+    "vi": "Quỹ đạo tròn trên xích đạo ở độ cao 35.786 km, chu kỳ khớp với vòng tự quay của Trái Đất nên vệ tinh đứng yên trên một kinh độ.",
+    "fr": "Une orbite circulaire équatoriale à 35 786 km dont la période suit la rotation de la Terre : le satellite reste au-dessus d'une longitude."
+   },
+   "synonyms": {
+    "en": [
+     "geostationary"
+    ],
+    "vi": [
+     "địa tĩnh",
+     "Địa tĩnh"
+    ],
+    "fr": [
+     "géostationnaire"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/geostationary-orbit/",
+    "vi": "/vi/learn/wiki/geostationary-orbit/",
+    "fr": "/fr/learn/wiki/geostationary-orbit/"
+   },
+   "relations": [
+    {
+     "type": "narrower_than",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "low-earth-orbit",
+     "target_id": "CE-AST-000010"
+    },
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "geostationary-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/geostationary-orbit/",
+      "vi": "/vi/learn/astronomy/geostationary-orbit/",
+      "fr": "/fr/learn/astronomy/geostationary-orbit/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "low-earth-orbit",
+    "orbit"
+   ]
+  },
+  {
+   "id": "CE-AST-000010",
+   "slug": "low-earth-orbit",
+   "type": "concept",
+   "category": "orbit-type",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "geography"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Low Earth orbit (LEO)",
+    "vi": "Quỹ đạo tầm thấp (LEO)",
+    "fr": "Orbite terrestre basse (LEO)"
+   },
+   "short_definition": {
+    "en": "Orbits roughly 160–2,000 km above Earth. The ISS flies here, circling the planet in about 93 minutes.",
+    "vi": "Quỹ đạo khoảng 160–2.000 km trên Trái Đất. Trạm ISS bay ở đây, vòng quanh hành tinh trong khoảng 93 phút.",
+    "fr": "Orbites entre environ 160 et 2 000 km d'altitude. L'ISS y vole, faisant le tour de la planète en environ 93 minutes."
+   },
+   "synonyms": {
+    "en": [
+     "low Earth orbit",
+     "LEO",
+     "ISS"
+    ],
+    "vi": [
+     "quỹ đạo tầm thấp",
+     "LEO",
+     "ISS"
+    ],
+    "fr": [
+     "orbite terrestre basse",
+     "LEO",
+     "ISS"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/low-earth-orbit/",
+    "vi": "/vi/learn/wiki/low-earth-orbit/",
+    "fr": "/fr/learn/wiki/low-earth-orbit/"
+   },
+   "relations": [
+    {
+     "type": "narrower_than",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "geostationary-orbit",
+     "target_id": "CE-AST-000009"
+    },
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "leo-iss-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/leo-iss-orbit/",
+      "vi": "/vi/learn/astronomy/leo-iss-orbit/",
+      "fr": "/fr/learn/astronomy/leo-iss-orbit/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "geostationary-orbit",
+    "orbit"
+   ]
+  },
+  {
+   "id": "CE-AST-000011",
+   "slug": "hohmann-transfer",
+   "type": "concept",
+   "category": "manoeuvre",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "mathematics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Hohmann transfer",
+    "vi": "Chuyển tiếp Hohmann",
+    "fr": "Transfert de Hohmann"
+   },
+   "short_definition": {
+    "en": "The fuel-saving half-ellipse that connects two circular orbits, tangent to both, proposed by Walter Hohmann in 1925.",
+    "vi": "Nửa hình elip tiết kiệm nhiên liệu nối hai quỹ đạo tròn, tiếp tuyến với cả hai, do Walter Hohmann đề xuất năm 1925.",
+    "fr": "La demi-ellipse économe en carburant qui relie deux orbites circulaires, tangente aux deux, proposée par Walter Hohmann en 1925."
+   },
+   "synonyms": {
+    "en": [
+     "Hohmann"
+    ],
+    "vi": [
+     "Hohmann"
+    ],
+    "fr": [
+     "Hohmann"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/hohmann-transfer/",
+    "vi": "/vi/learn/wiki/hohmann-transfer/",
+    "fr": "/fr/learn/wiki/hohmann-transfer/"
+   },
+   "relations": [
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "derived_from",
+     "target": "keplers-laws",
+     "target_id": "CE-AST-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "hohmann-transfer-mars",
+     "url": {
+      "en": "/en/learn/astronomy/hohmann-transfer-mars/",
+      "vi": "/vi/learn/astronomy/hohmann-transfer-mars/",
+      "fr": "/fr/learn/astronomy/hohmann-transfer-mars/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": {
+      "en": "/en/learn/physics/",
+      "vi": "/vi/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": []
+  },
+  {
+   "id": "CE-AST-000012",
+   "slug": "orbital-resonance",
+   "type": "concept",
+   "category": "phenomenon",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "mathematics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Orbital resonance",
+    "vi": "Cộng hưởng quỹ đạo",
+    "fr": "Résonance orbitale"
+   },
+   "short_definition": {
+    "en": "When two orbital periods form a simple ratio, repeated gravitational tugs add up in rhythm — like Io, Europa and Ganymede at 1:2:4.",
+    "vi": "Khi hai chu kỳ quỹ đạo tạo tỉ lệ đơn giản, các cú kéo hấp dẫn lặp lại cộng dồn theo nhịp — như Io, Europa và Ganymede theo 1:2:4.",
+    "fr": "Quand deux périodes orbitales forment un rapport simple, les tractions gravitationnelles répétées s'additionnent en rythme — comme Io, Europe et Ganymède en 1:2:4."
+   },
+   "synonyms": {
+    "en": [
+     "resonance"
+    ],
+    "vi": [
+     "cộng hưởng"
+    ],
+    "fr": [
+     "résonance"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/orbital-resonance/",
+    "vi": "/vi/learn/wiki/orbital-resonance/",
+    "fr": "/fr/learn/wiki/orbital-resonance/"
+   },
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "tidal-locking",
+     "target_id": "CE-AST-000008"
+    },
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "galilean-moons-resonance",
+     "url": {
+      "en": "/en/learn/astronomy/galilean-moons-resonance/",
+      "vi": "/vi/learn/astronomy/galilean-moons-resonance/",
+      "fr": "/fr/learn/astronomy/galilean-moons-resonance/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "tidal-locking"
+   ]
+  },
+  {
+   "id": "CE-AST-000013",
+   "slug": "retrograde",
+   "type": "concept",
+   "category": "motion",
+   "status": "established",
+   "disciplines": [
+    "astronomy",
+    "physics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Retrograde motion",
+    "vi": "Chuyển động nghịch hành",
+    "fr": "Mouvement rétrograde"
+   },
+   "short_definition": {
+    "en": "Moving opposite to the usual direction of orbits in the Solar System, as Halley's comet does.",
+    "vi": "Chuyển động ngược chiều thông thường của các quỹ đạo trong Hệ Mặt Trời, như sao chổi Halley.",
+    "fr": "Se déplacer à l'opposé du sens habituel des orbites du Système solaire, comme la comète de Halley."
+   },
+   "synonyms": {
+    "en": [
+     "retrograde"
+    ],
+    "vi": [
+     "nghịch hành"
+    ],
+    "fr": [
+     "rétrograde"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/retrograde/",
+    "vi": "/vi/learn/wiki/retrograde/",
+    "fr": "/fr/learn/wiki/retrograde/"
+   },
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "inclination",
+     "target_id": "CE-AST-000006"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "halley-comet-orbit",
+     "url": {
+      "en": "/en/learn/astronomy/halley-comet-orbit/",
+      "vi": "/vi/learn/astronomy/halley-comet-orbit/",
+      "fr": "/fr/learn/astronomy/halley-comet-orbit/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "inclination"
+   ]
+  },
+  {
+   "id": "CE-PHY-000002",
+   "slug": "lagrange-point",
+   "type": "concept",
+   "category": "orbital-point",
+   "status": "established",
+   "disciplines": [
+    "physics",
+    "astronomy",
+    "mathematics"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-14",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Lagrange point",
+    "vi": "Điểm Lagrange",
+    "fr": "Point de Lagrange"
+   },
+   "short_definition": {
+    "en": "One of five balance points where the gravity of two large bodies and orbital motion let a small craft accompany them.",
+    "vi": "Một trong năm điểm cân bằng nơi hấp dẫn của hai thiên thể lớn và chuyển động quỹ đạo cho phép một tàu nhỏ đồng hành cùng chúng.",
+    "fr": "L'un des cinq points d'équilibre où la gravité de deux grands corps et le mouvement orbital permettent à un petit engin de les accompagner."
+   },
+   "synonyms": {
+    "en": [
+     "Lagrange"
+    ],
+    "vi": [
+     "Lagrange"
+    ],
+    "fr": [
+     "Lagrange"
+    ]
+   },
+   "article_url": {
+    "en": "/en/learn/wiki/lagrange-point/",
+    "vi": "/vi/learn/wiki/lagrange-point/",
+    "fr": "/fr/learn/wiki/lagrange-point/"
+   },
+   "relations": [
+    {
+     "type": "depends_on",
+     "target": "gravity",
+     "target_id": "CE-PHY-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "orbit",
+     "target_id": "CE-AST-000001"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "lab",
+     "slug": "lagrange-l1-l2-halo",
+     "url": {
+      "en": "/en/learn/astronomy/lagrange-l1-l2-halo/",
+      "vi": "/vi/learn/astronomy/lagrange-l1-l2-halo/",
+      "fr": "/fr/learn/astronomy/lagrange-l1-l2-halo/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": {
+      "en": "/en/learn/physics/",
+      "vi": "/vi/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/learn/astronomy/",
+      "vi": "/vi/learn/astronomy/",
+      "fr": "/fr/learn/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
+   "backlinks": [
+    "gravity"
+   ]
+  }
+ ]
+}
