@@ -25,6 +25,7 @@
        "level": "L0",
        "source": "spec:5.2+proposal",
        "refs": [
+        "play:count",
         "lesson:measure-classroom"
        ],
        "title": {
@@ -37,7 +38,9 @@
        "id": "PROG.MATH.02",
        "level": "L0",
        "source": "spec:5.2",
-       "refs": [],
+       "refs": [
+        "play:more"
+       ],
        "title": {
         "en": "More, fewer, the same",
         "vi": "Nhiều hơn, ít hơn, bằng nhau",
@@ -49,6 +52,7 @@
        "level": "L0",
        "source": "spec:5.2",
        "refs": [
+        "play:bigsmall",
         "lesson:measure-classroom"
        ],
        "title": {
@@ -72,7 +76,9 @@
        "id": "PROG.MATH.05",
        "level": "L0",
        "source": "spec:5.2",
-       "refs": [],
+       "refs": [
+        "play:shapes"
+       ],
        "title": {
         "en": "Shapes in things around us: round, square, triangle",
         "vi": "Hình dạng quanh ta: tròn, vuông, tam giác",
@@ -84,6 +90,7 @@
        "level": "L0",
        "source": "spec:5.2",
        "refs": [
+        "play:where",
         "lesson:shadow-sun"
        ],
        "title": {
@@ -97,6 +104,7 @@
        "level": "L0",
        "source": "proposal",
        "refs": [
+        "play:order",
         "lesson:day-night"
        ],
        "title": {
@@ -121,6 +129,7 @@
        "level": "L1",
        "source": "spec:5.2",
        "refs": [
+        "play:count",
         "math:02.01"
        ],
        "title": {
@@ -134,6 +143,7 @@
        "level": "L1",
        "source": "spec:5.2",
        "refs": [
+        "play:shapes",
         "math:05.03"
        ],
        "title": {
@@ -170,6 +180,7 @@
        "level": "L1",
        "source": "spec:5.2",
        "refs": [
+        "play:pattern",
         "math:01.01"
        ],
        "title": {
@@ -563,6 +574,7 @@
        "level": "L0",
        "source": "proposal",
        "refs": [
+        "play:animals",
         "foundation:FOUNDATION.LANGUAGE_CONCEPTS"
        ],
        "title": {
@@ -576,6 +588,8 @@
        "level": "L0",
        "source": "spec:4.2",
        "refs": [
+        "play:animals",
+        "play:body",
         "lesson:day-night"
        ],
        "title": {
@@ -588,7 +602,10 @@
        "id": "PROG.LANG.03",
        "level": "L0",
        "source": "spec:4.2",
-       "refs": [],
+       "refs": [
+        "play:colours",
+        "play:shapes"
+       ],
        "title": {
         "en": "Words for colour, shape and size",
         "vi": "Từ chỉ màu sắc, hình dạng, kích thước",
@@ -613,6 +630,8 @@
        "level": "L0",
        "source": "proposal",
        "refs": [
+        "play:where",
+        "play:order",
         "lesson:shadow-sun"
        ],
        "title": {
@@ -918,6 +937,7 @@
        "level": "L0",
        "source": "spec:6.2",
        "refs": [
+        "play:order",
         "lesson:day-night"
        ],
        "title": {

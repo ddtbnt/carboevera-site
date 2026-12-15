@@ -428,6 +428,9 @@
     "geography"
    ],
    "refs": [
+    "play:animals",
+    "play:body",
+    "play:colours",
     "lesson:day-night",
     "lesson:shadow-sun",
     "lesson:why-fall",

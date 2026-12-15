@@ -37,7 +37,7 @@ Math topics are registry entries; only published ones have a page. Physics and a
 
 ## Laboratories
 
-Primary subject: {'astronomy': 11}. Tagged (primary or related): {'math': 7, 'astronomy': 11, 'physics': 11, 'geography': 4}.
+Primary subject: {'astronomy': 11}. Tagged (primary or related): {'astronomy': 11, 'physics': 11, 'math': 7, 'geography': 4}.
 
 ## Starter lessons
 

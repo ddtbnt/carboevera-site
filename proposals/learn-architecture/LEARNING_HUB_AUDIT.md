@@ -33,6 +33,6 @@ Blocker means a published link or record points at nothing. Major means the arch
 
 | Lang | Pages | Internal links | Broken |
 |---|---|---|---|
-| en | 1077 | 134320 | 0 |
-| vi | 1077 | 134323 | 0 |
-| fr | 1077 | 134254 | 0 |
+| en | 1078 | 134454 | 0 |
+| vi | 1078 | 134460 | 0 |
+| fr | 1078 | 134388 | 0 |

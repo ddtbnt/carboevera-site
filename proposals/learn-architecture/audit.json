@@ -69,9 +69,9 @@
   }
  },
  "lab_count_by_subject": {
-  "math": 7,
   "astronomy": 11,
   "physics": 11,
+  "math": 7,
   "geography": 4
  },
  "lab_primary": {
@@ -299,8 +299,8 @@
    "biology": 1
   },
   "id_prefixes": {
-   "CE-AST": 13,
    "CE-CON": 6,
+   "CE-AST": 13,
    "CE-PHY": 2,
    "CE-MAT": 1,
    "CE-MATH": 143
@@ -926,18 +926,18 @@
  },
  "links": {
   "en": {
-   "pages": 1077,
-   "internal_links": 134320,
+   "pages": 1078,
+   "internal_links": 134454,
    "broken": 0
   },
   "vi": {
-   "pages": 1077,
-   "internal_links": 134323,
+   "pages": 1078,
+   "internal_links": 134460,
    "broken": 0
   },
   "fr": {
-   "pages": 1077,
-   "internal_links": 134254,
+   "pages": 1078,
+   "internal_links": 134388,
    "broken": 0
   }
  },
