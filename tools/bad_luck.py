@@ -33,6 +33,7 @@ SOURCES = {
     "nist": ("NIST/SEMATECH e-Handbook of Statistical Methods — Binomial Distribution", "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm"),
     "psu": ("Pennsylvania State University — Law of Large Numbers", "https://online.stat.psu.edu/stat100/Lesson07"),
     "tk1974": ("Tversky & Kahneman (1974), Judgment under Uncertainty: Heuristics and Biases, Science", "https://doi.org/10.1126/science.185.4157.1124"),
+    "kr1998": ("Kahneman & Riepe (1998), Aspects of Investor Psychology, The Journal of Portfolio Management", "https://doi.org/10.3905/jpm.1998.409643"),
 }
 EN = {
  "domains": "Knowledge domains: Philosophy · Probability and Statistics · Psychology · Ethics · Sociology · Physics · Risk Science",
@@ -63,7 +64,7 @@ EN = {
     ("h3", "4.2. Causality and complex systems"),
     ("p", "A storm's damage emerges from meteorology, geography, infrastructure, warning systems, and human settlement. Unpredictable in detail does not mean causeless."),
     ("h3", "4.3. Psychology"),
-    ("p", "Negativity bias, hindsight bias, confirmation bias, and attribution errors shape how misfortune is perceived and remembered — the heuristics-and-biases research program begins with [Tversky & Kahneman (1974)](https://doi.org/10.1126/science.185.4157.1124). Recognizing bias does not deny real misfortune; it disciplines its interpretation."),
+    ("p", "Negativity bias, hindsight bias, confirmation bias, and attribution errors shape how misfortune is perceived and remembered — the heuristics-and-biases research program begins with [Tversky & Kahneman (1974)](https://doi.org/10.1126/science.185.4157.1124); [Kahneman & Riepe (1998)](https://doi.org/10.3905/jpm.1998.409643) applies related psychology to investor judgment. Recognizing bias does not deny real misfortune; it disciplines its interpretation."),
     ("h3", "4.4. Risk and vulnerability"),
     ("p", "The same flood harms differently depending on drainage, housing quality, income, and emergency capacity. Much apparent bad luck is preventable vulnerability: risk can often be reduced even when the triggering event cannot be prevented."),
     ("h3", "4.5. Moral responsibility"),
@@ -199,7 +200,7 @@ VI = {
     ("h3", "4.2. Nhân quả và hệ phức tạp"),
     ("p", "Thiệt hại của một cơn bão nảy sinh từ khí tượng, địa lý, hạ tầng, hệ cảnh báo và định cư con người. Khó đoán chi tiết không có nghĩa vô nguyên nhân."),
     ("h3", "4.3. Tâm lý học"),
-    ("p", "Thiên kiến tiêu cực, thiên kiến nhận thức muộn, thiên kiến xác nhận và lỗi quy kết định hình cách bất hạnh được nhận thức và ghi nhớ — chương trình nghiên cứu heuristics và biases bắt đầu với [Tversky & Kahneman (1974)](https://doi.org/10.1126/science.185.4157.1124). Nhận ra thiên kiến không phủ nhận bất hạnh thật; nó kỷ luật cách diễn giải."),
+    ("p", "Thiên kiến tiêu cực, thiên kiến nhận thức muộn, thiên kiến xác nhận và lỗi quy kết định hình cách bất hạnh được nhận thức và ghi nhớ — chương trình nghiên cứu heuristics và biases bắt đầu với [Tversky & Kahneman (1974)](https://doi.org/10.1126/science.185.4157.1124); [Kahneman & Riepe (1998)](https://doi.org/10.3905/jpm.1998.409643) áp dụng tâm lý học liên quan vào phán đoán của nhà đầu tư. Nhận ra thiên kiến không phủ nhận bất hạnh thật; nó kỷ luật cách diễn giải."),
     ("h3", "4.4. Rủi ro và tính dễ tổn thương"),
     ("p", "Cùng một trận lụt gây hại khác nhau tùy thoát nước, chất lượng nhà ở, thu nhập và năng lực ứng cứu. Nhiều điều tưởng xui xẻo là tính dễ tổn thương phòng ngừa được: rủi ro thường giảm được ngay cả khi sự việc kích hoạt không ngăn được."),
     ("h3", "4.5. Trách nhiệm đạo đức"),
@@ -324,7 +325,7 @@ FR = {
   ("4. Perspective scientifique", [
     ("h3", "4.1. Probabilité"), ("p", "Pour un dé équilibré, P(6) = 1/6, et les lancers indépendants n'ont pas de mémoire — voir le [manuel NIST/SEMATECH](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm). La probabilité quantifie l'incertitude sous des hypothèses ; elle ne nomme pas une force du malheur."),
     ("h3", "4.2. Causalité et systèmes complexes"), ("p", "Les dommages d'une tempête naissent de la météorologie, de la géographie, des infrastructures, des alertes et de l'habitat. Imprévisible dans le détail ne signifie pas sans cause."),
-    ("h3", "4.3. Psychologie"), ("p", "Biais de négativité, biais rétrospectif, biais de confirmation et erreurs d'attribution façonnent la perception du malheur — le programme des heuristiques et biais commence avec [Tversky & Kahneman (1974)](https://doi.org/10.1126/science.185.4157.1124). Reconnaître les biais ne nie pas le malheur réel ; cela discipline son interprétation."),
+    ("h3", "4.3. Psychologie"), ("p", "Biais de négativité, biais rétrospectif, biais de confirmation et erreurs d'attribution façonnent la perception du malheur — le programme des heuristiques et biais commence avec [Tversky & Kahneman (1974)](https://doi.org/10.1126/science.185.4157.1124) ; [Kahneman & Riepe (1998)](https://doi.org/10.3905/jpm.1998.409643) applique une psychologie voisine au jugement des investisseurs. Reconnaître les biais ne nie pas le malheur réel ; cela discipline son interprétation."),
     ("h3", "4.4. Risque et vulnérabilité"), ("p", "La même inondation nuit différemment selon drainage, qualité du logement, revenu et capacité d'urgence. Beaucoup de malchance apparente est une vulnérabilité évitable : le risque se réduit souvent même quand l'événement déclencheur ne peut être empêché."),
     ("h3", "4.5. Responsabilité morale"), ("p", "Résultats, intentions, décisions et responsabilité doivent être séparés ; le malheur seul ne prouve ni faute ni mérite — voir [chance morale](https://plato.stanford.edu/entries/moral-luck/) et [justice et malchance](https://plato.stanford.edu/entries/justice-bad-luck/)."),
   ]),
