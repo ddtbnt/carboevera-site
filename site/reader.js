@@ -120,13 +120,4 @@
   if(scrim)scrim.addEventListener('click',function(){setDrawer(false);});
   var closeD=document.getElementById('drawerClose'); if(closeD)closeD.addEventListener('click',function(){setDrawer(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){setDrawer(false);if(mega){mega.classList.remove('open');}if(flagMenu){flagMenu.classList.remove('open');}}});
-  /* Wiki knowledge system nav (2026-12-15): ensure Wiki link after Learn */
-  try{var _lang=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_lang)<0)_lang='en';
-  if(!document.querySelector('header.site a[href="/'+_lang+'/wiki/"]')){
-    var _learn=document.querySelector('header.site a[href="/'+_lang+'/learn/"]');
-    if(_learn){var _w=document.createElement('a');_w.className='desk';_w.href='/'+_lang+'/wiki/';_w.textContent='Wiki';_learn.after(_w);}}
-  if(drawer&&!drawer.querySelector('a[href="/'+_lang+'/wiki/"]')){
-    var _dl=drawer.querySelector('a[href="/'+_lang+'/learn/"]');
-    var _dw=document.createElement('a');_dw.href='/'+_lang+'/wiki/';_dw.textContent='Wiki';
-    if(_dl)_dl.after(_dw); else drawer.appendChild(_dw);}}catch(e){}
 })();

@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "fr",
- "count": 16,
+ "count": 18,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -185,6 +185,58 @@
      "kind": "learn",
      "slug": "math",
      "url": "/fr/learn/math/"
+    }
+   ]
+  },
+  {
+   "id": "CE-CON-000001",
+   "slug": "good-luck",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "psychology",
+    "mathematics",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "La chance",
+   "short_definition": "Un résultat favorable né d'interactions et de conditions qui ne sont pas entièrement sous le contrôle du sujet, évalué selon ses besoins, ses intérêts et ses circonstances à un moment donné. Définition originale CarboEvera, ouverte à la critique.",
+   "synonyms": [
+    "chance",
+    "bonne chance"
+   ],
+   "article_url": "/fr/wiki/good-luck/",
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "backlinks": [
+    "bad-luck"
+   ],
+   "resource_links": [
+    {
+     "kind": "observatory",
+     "slug": "",
+     "url": "/fr/observatory/"
+    },
+    {
+     "kind": "wiki",
+     "slug": "astronomy",
+     "url": "/en/wiki/astronomy/"
     }
    ]
   },
@@ -1024,6 +1076,57 @@
      "kind": "learn",
      "slug": "astronomy",
      "url": "/fr/learn/astronomy/"
+    }
+   ]
+  },
+  {
+   "id": "CE-CON-000002",
+   "slug": "bad-luck",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "psychology",
+    "mathematics",
+    "culture"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "La malchance",
+   "short_definition": "Un résultat défavorable né du hasard, d'interactions et de conditions qui ne sont pas entièrement sous le contrôle du sujet, évalué selon ses besoins, ses buts et ses circonstances. Définition originale CarboEvera, ouverte à la critique.",
+   "synonyms": [
+    "malchance"
+   ],
+   "article_url": "/fr/wiki/bad-luck/",
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    }
+   ],
+   "backlinks": [
+    "good-luck"
+   ],
+   "resource_links": [
+    {
+     "kind": "observatory",
+     "slug": "",
+     "url": "/fr/observatory/"
+    },
+    {
+     "kind": "wiki",
+     "slug": "astronomy",
+     "url": "/en/wiki/astronomy/"
     }
    ]
   },

@@ -193,3 +193,18 @@ for _game, _publish in (
 ):
     _publish(_repo, _game_catalog)
     print(f"Published catalog-backed encounters for {_game}")
+
+
+
+# CarboEvera Wiki knowledge system (2026-12-15): the canonical Wiki home
+# (registry-driven search/filter/graph, VI/EN/FR) is the final hub page.
+# It links the good-luck/bad-luck review articles, Astronomy Library and
+# Observatory generated above; those pages themselves are untouched.
+import shutil as _shutil
+for _loc in ("en", "vi", "fr"):
+    _src = Path("publishing/wiki-home") / f"{_loc}.html"
+    if _src.is_file():
+        _dst = ROOT / _loc / "wiki" / "index.html"
+        _dst.parent.mkdir(parents=True, exist_ok=True)
+        _shutil.copyfile(_src, _dst)
+        print(f"Wiki knowledge-system home published for {_loc}")

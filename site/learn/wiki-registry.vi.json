@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "vi",
- "count": 16,
+ "count": 18,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -184,6 +184,58 @@
      "kind": "learn",
      "slug": "math",
      "url": "/vi/learn/math/"
+    }
+   ]
+  },
+  {
+   "id": "CE-CON-000001",
+   "slug": "good-luck",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "psychology",
+    "mathematics",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "May mắn",
+   "short_definition": "Kết quả thuận lợi hình thành từ những mối quan hệ, tương tác và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, lợi ích và hoàn cảnh tại một thời điểm nhất định. Định nghĩa gốc CarboEvera, mở cho phản biện.",
+   "synonyms": [
+    "may mắn",
+    "may"
+   ],
+   "article_url": "/vi/wiki/good-luck/",
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "backlinks": [
+    "bad-luck"
+   ],
+   "resource_links": [
+    {
+     "kind": "observatory",
+     "slug": "",
+     "url": "/vi/observatory/"
+    },
+    {
+     "kind": "wiki",
+     "slug": "astronomy",
+     "url": "/vi/wiki/astronomy/"
     }
    ]
   },
@@ -1029,6 +1081,58 @@
      "kind": "learn",
      "slug": "astronomy",
      "url": "/vi/learn/astronomy/"
+    }
+   ]
+  },
+  {
+   "id": "CE-CON-000002",
+   "slug": "bad-luck",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "psychology",
+    "mathematics",
+    "culture"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Xui xẻo",
+   "short_definition": "Kết quả ngẫu nhiên gây bất lợi, hình thành từ các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh tại thời điểm xảy ra. Định nghĩa gốc CarboEvera, mở cho phản biện.",
+   "synonyms": [
+    "xui xẻo",
+    "xui"
+   ],
+   "article_url": "/vi/wiki/bad-luck/",
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    }
+   ],
+   "backlinks": [
+    "good-luck"
+   ],
+   "resource_links": [
+    {
+     "kind": "observatory",
+     "slug": "",
+     "url": "/vi/observatory/"
+    },
+    {
+     "kind": "wiki",
+     "slug": "astronomy",
+     "url": "/vi/wiki/astronomy/"
     }
    ]
   },

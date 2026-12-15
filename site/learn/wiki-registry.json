@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "count": 16,
+ "count": 18,
  "disciplines": [
   "mathematics",
   "physics",
@@ -290,6 +290,89 @@
     "hohmann-transfer",
     "orbit",
     "perihelion"
+   ]
+  },
+  {
+   "id": "CE-CON-000001",
+   "slug": "good-luck",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "psychology",
+    "mathematics",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Good luck",
+    "vi": "May mắn",
+    "fr": "La chance"
+   },
+   "short_definition": {
+    "en": "A favorable outcome arising from interactions and conditions not entirely within a subject's control, evaluated against their needs, interests and circumstances at a particular time. CarboEvera original definition, open to criticism.",
+    "vi": "Kết quả thuận lợi hình thành từ những mối quan hệ, tương tác và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, lợi ích và hoàn cảnh tại một thời điểm nhất định. Định nghĩa gốc CarboEvera, mở cho phản biện.",
+    "fr": "Un résultat favorable né d'interactions et de conditions qui ne sont pas entièrement sous le contrôle du sujet, évalué selon ses besoins, ses intérêts et ses circonstances à un moment donné. Définition originale CarboEvera, ouverte à la critique."
+   },
+   "synonyms": {
+    "en": [
+     "luck",
+     "good fortune"
+    ],
+    "vi": [
+     "may mắn",
+     "may"
+    ],
+    "fr": [
+     "chance",
+     "bonne chance"
+    ]
+   },
+   "article_url": {
+    "en": "/en/wiki/good-luck/",
+    "vi": "/vi/wiki/good-luck/",
+    "fr": "/fr/wiki/good-luck/"
+   },
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "observatory",
+     "slug": "",
+     "url": {
+      "en": "/en/observatory/",
+      "vi": "/vi/observatory/",
+      "fr": "/fr/observatory/"
+     }
+    },
+    {
+     "kind": "wiki",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/wiki/astronomy/",
+      "vi": "/vi/wiki/astronomy/",
+      "fr": "/en/wiki/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
+   "backlinks": [
+    "bad-luck"
    ]
   },
   {
@@ -1555,6 +1638,88 @@
    "revision_note": "2026-12-15: canonical registry record; article content inherited unchanged.",
    "backlinks": [
     "inclination"
+   ]
+  },
+  {
+   "id": "CE-CON-000002",
+   "slug": "bad-luck",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "psychology",
+    "mathematics",
+    "culture"
+   ],
+   "featured": false,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Bad luck",
+    "vi": "Xui xẻo",
+    "fr": "La malchance"
+   },
+   "short_definition": {
+    "en": "An unfavorable chance outcome arising from interactions and conditions not entirely within a subject's control, evaluated against their needs, goals and circumstances at the time. CarboEvera original definition, open to criticism.",
+    "vi": "Kết quả ngẫu nhiên gây bất lợi, hình thành từ các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh tại thời điểm xảy ra. Định nghĩa gốc CarboEvera, mở cho phản biện.",
+    "fr": "Un résultat défavorable né du hasard, d'interactions et de conditions qui ne sont pas entièrement sous le contrôle du sujet, évalué selon ses besoins, ses buts et ses circonstances. Définition originale CarboEvera, ouverte à la critique."
+   },
+   "synonyms": {
+    "en": [
+     "bad luck",
+     "misfortune"
+    ],
+    "vi": [
+     "xui xẻo",
+     "xui"
+    ],
+    "fr": [
+     "malchance"
+    ]
+   },
+   "article_url": {
+    "en": "/en/wiki/bad-luck/",
+    "vi": "/vi/wiki/bad-luck/",
+    "fr": "/fr/wiki/bad-luck/"
+   },
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "observatory",
+     "slug": "",
+     "url": {
+      "en": "/en/observatory/",
+      "vi": "/vi/observatory/",
+      "fr": "/fr/observatory/"
+     }
+    },
+    {
+     "kind": "wiki",
+     "slug": "astronomy",
+     "url": {
+      "en": "/en/wiki/astronomy/",
+      "vi": "/vi/wiki/astronomy/",
+      "fr": "/en/wiki/astronomy/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
+   "backlinks": [
+    "good-luck"
    ]
   },
   {
