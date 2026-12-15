@@ -298,3 +298,24 @@ if _src.is_file():
     _dst.parent.mkdir(parents=True, exist_ok=True)
     _shutil.copyfile(_src, _dst)
     print("Absolute V1.1 FR page published")
+
+
+# Observatory / Tan man registry hub (2026-12-15): generated pages applied
+# last so earlier workflow steps never overwrite the registry-driven hub.
+import shutil as _sh
+_obs_src = Path("publishing/observatory")
+if _obs_src.is_dir():
+    for _loc in ("vi", "en", "fr"):
+        _s = _obs_src / _loc
+        if _s.is_dir():
+            _d = ROOT / _loc / "observatory"
+            if _d.exists():
+                _sh.rmtree(_d)
+            _sh.copytree(_s, _d)
+    _s = _obs_src / "registry"
+    if _s.is_dir():
+        _d = ROOT / "observatory" / "registry"
+        if _d.exists():
+            _sh.rmtree(_d)
+        _sh.copytree(_s, _d)
+    print("Observatory registry hub published")

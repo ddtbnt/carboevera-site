@@ -1,0 +1,163 @@
+"""CarboEvera Observatory / Tan man registry: one record per story.
+
+Adding a story = 1 record here + its article text; hub, counts, filters,
+search shards and related links are generated from these records.
+Scale rule: <=500 records one shard per language; >500 split by domain;
+>5000 chunk domain shards at 1000 records. Hub loads manifest first and
+only the shards a filter needs, never the whole catalogue at once.
+"""
+import json, re, unicodedata
+
+DOMAINS = {
+ "PERCEPTION": {"vi":("Nhận thức","Chúng ta nhìn, biết, tin và hiểu thế giới như thế nào?"),
+  "en":("Perception","How do we see, know, believe and understand the world?"),
+  "fr":("Perception","Comment voyons-nous, savons-nous et comprenons-nous le monde ?")},
+ "RELATIONSHIPS": {"vi":("Quan hệ","Sự vật và con người tác động, phụ thuộc lẫn nhau ra sao?"),
+  "en":("Relationships","How do things and people affect and depend on one another?"),
+  "fr":("Relations","Comment les êtres et les choses s'influencent-ils ?")},
+ "CHANGE": {"vi":("Thời gian & biến đổi","Vì sao sự vật vận động, phát triển, suy thoái hoặc ổn định?"),
+  "en":("Time & Change","Why do things move, grow, decline or stay stable?"),
+  "fr":("Temps & changement","Pourquoi les choses évoluent-elles ou restent-elles stables ?")},
+ "VALUES": {"vi":("Giá trị & đánh giá","Dựa trên tiêu chí nào ta gọi điều gì là tốt, xấu, đúng, sai hay công bằng?"),
+  "en":("Values & Judgement","By what criteria do we call something good, bad, right, wrong or fair?"),
+  "fr":("Valeurs & jugement","Selon quels critères jugeons-nous le bien, le mal, le juste ?")},
+ "SYSTEMS": {"vi":("Hệ thống & môi trường","Điều kiện, cấu trúc và môi trường định hình kết quả như thế nào?"),
+  "en":("Systems & Environment","How do conditions, structures and environments shape outcomes?"),
+  "fr":("Systèmes & environnement","Comment conditions et structures façonnent-elles les résultats ?")},
+ "ACTION": {"vi":("Quyết định & hành động","Con người lựa chọn, hành động và chịu trách nhiệm trong những giới hạn nào?"),
+  "en":("Decision & Action","How do people choose, act and take responsibility within limits?"),
+  "fr":("Décision & action","Comment choisir et agir dans des limites données ?")},
+}
+# slug -> (primary, related, themes, wiki concept ids, planned concepts)
+CLASSIFY = {
+ "story-001":("SYSTEMS",["RELATIONSHIPS","ACTION"],["cause-chain","domino"],["CE-CON-000002","CE-CON-000005"],[]),
+ "story-002":("PERCEPTION",["CHANGE","RELATIONSHIPS"],["detour","discovery"],["CE-CON-000001","CE-CON-000002","CE-CON-000005"],[]),
+ "story-003":("RELATIONSHIPS",["VALUES","SYSTEMS"],["rain","perspective"],["CE-CON-000005","CE-CON-000001","CE-CON-000002"],[]),
+ "story-004":("VALUES",["PERCEPTION"],["expectation","reward"],["CE-CON-000001","CE-CON-000003"],[]),
+ "story-005":("PERCEPTION",["RELATIONSHIPS"],["idiom","language"],["CE-CON-000001"],[]),
+ "story-006":("PERCEPTION",["SYSTEMS"],["coin","independence"],["CE-CON-000005"],["PROBABILITY"]),
+ "story-007":("VALUES",["PERCEPTION"],["lucky-object","belief"],["CE-CON-000001"],[]),
+ "story-008":("ACTION",["SYSTEMS"],["plan","uncertainty"],["CE-CON-000002","CE-CON-000006"],[]),
+ "story-009":("ACTION",["CHANGE"],["persistence","trials"],["CE-CON-000001"],["PROBABILITY"]),
+ "story-010":("VALUES",["PERCEPTION"],["ritual","socks"],["CE-CON-000001"],[]),
+ "story-011":("VALUES",["RELATIONSHIPS"],["kindness","receipt"],["CE-CON-000003","CE-CON-000001"],[]),
+ "story-012":("PERCEPTION",["VALUES"],["silver-lining","reframing"],["CE-CON-000002","CE-CON-000003"],[]),
+ "story-013":("ACTION",["CHANGE"],["missed-bus","timing"],["CE-CON-000002"],[]),
+ "story-014":("SYSTEMS",["PERCEPTION"],["algorithm","data"],["CE-CON-000001"],["SAMPLING_BIAS"]),
+ "story-015":("ACTION",["VALUES"],["preparation","fortune"],["CE-CON-000001"],[]),
+ "story-016":("RELATIONSHIPS",["VALUES"],["sharing","umbrella"],["CE-CON-000001","CE-CON-000003"],[]),
+ "story-017":("SYSTEMS",["CHANGE"],["cascade","failure"],["CE-CON-000002"],[]),
+ "story-018":("SYSTEMS",["VALUES","PERCEPTION"],["likes","attention"],["CE-CON-000002","CE-CON-000003"],[]),
+ "story-019":("CHANGE",["ACTION"],["wish","tomorrow"],["CE-CON-000001"],[]),
+ "story-020":("VALUES",["PERCEPTION","CHANGE"],["worst-day","reframing"],["CE-CON-000002","CE-CON-000003","CE-CON-000004"],[]),
+}
+QUESTIONS = {  # central question vi/en (+fr where translated)
+ "story-001":("Một ngày hỏng liên tiếp là xui xẻo, hay một chuỗi nguyên nhân nối nhau?","Is a run of mishaps bad luck, or a chain of causes?","Une série d'ennuis est-elle de la malchance, ou une chaîne de causes ?"),
+ "story-002":("Đi lạc khỏi kế hoạch có thể mở ra điều gì mà kế hoạch không thấy?","What can a detour reveal that the plan could not?","Que peut révéler un détour que le plan ne voyait pas ?"),
+ "story-003":("Cùng một cơn mưa, vì sao ba người thấy ba kết quả khác nhau?","Why does the same rain mean three different outcomes?"),
+ "story-004":("Vũ trụ có nợ ta phần thưởng vì ta đã cố gắng?","Does the universe owe us a prize for trying?"),
+ "story-005":("Một thành ngữ chúc may mắn hoạt động bằng ngôn ngữ hay bằng phép màu?","Does a lucky idiom work through language or magic?"),
+ "story-006":("Đồng xu có nhớ những lần tung trước không?","Does a coin remember its past tosses?"),
+ "story-007":("Hòn đá mang lại may mắn, hay mang lại sự tự tin?","Does the stone bring luck, or confidence?"),
+ "story-008":("Kế hoạch hoàn hảo hỏng ở đâu: ở kế hoạch hay ở điều kiện?","Where does a perfect plan fail: in the plan or in the conditions?"),
+ "story-009":("Thử một triệu lần thì may mắn còn là may mắn không?","After a million tries, is luck still luck?"),
+ "story-010":("Đôi tất đỏ thay đổi kết quả, hay thay đổi người mang?","Do red socks change the outcome, or the wearer?"),
+ "story-011":("Lòng tốt có cần hóa đơn để được ghi nhận?","Does kindness need a receipt to count?"),
+ "story-012":("Viền bạc của đám mây là sự thật hay cách nhìn?","Is a silver lining a fact or a way of seeing?"),
+ "story-013":("Lỡ một chuyến xe là mất mát, hay chỉ là một nhánh khác của ngày?","Is a missed bus a loss, or another branch of the day?"),
+ "story-014":("Thuật toán có thể học được may mắn không?","Can an algorithm learn luck?"),
+ "story-015":("Chuẩn bị tốt biến may mắn thành điều gì?","What does preparation turn luck into?"),
+ "story-016":("Hai người cùng thắng dưới một chiếc ô bằng cách nào?","How can two people both win under one umbrella?"),
+ "story-017":("Mọi chuyện cùng hỏng là ngẫu nhiên, hay hệ thống đã yếu sẵn?","When everything breaks at once, is it chance or a fragile system?"),
+ "story-018":("Một triệu lượt thích đo giá trị gì?","What does a million likes actually measure?"),
+ "story-019":("Điều ước cho ngày mai thay đổi hôm nay ra sao?","How does a wish for tomorrow change today?"),
+ "story-020":("Ngày tồi tệ nhất có thể là ngày tuyệt vời theo tiêu chí nào?","By what criterion can the worst day be the best?"),
+}
+CONCEPT_SLUG = {"CE-CON-000001":"good-luck","CE-CON-000002":"bad-luck","CE-CON-000003":"good",
+ "CE-CON-000004":"bad","CE-CON-000005":"relative","CE-CON-000006":"absolute"}
+CONCEPT_LABEL = {"CE-CON-000001":("May mắn","Good Luck","La chance"),"CE-CON-000002":("Xui xẻo","Bad Luck","La malchance"),
+ "CE-CON-000003":("Tốt","Good","Le bien"),"CE-CON-000004":("Xấu","Bad","Le mal"),
+ "CE-CON-000005":("Tương đối","Relative","Relatif"),"CE-CON-000006":("Tuyệt đối","Absolute","Absolu")}
+
+def norm(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn").replace("đ","d")
+
+def build_records(kr_stories, published_meta):
+    """kr_stories: knowledge-review stories list; published_meta: slug->{lang:[title,desc]}"""
+    records = []
+    for i, s in enumerate(kr_stories, 1):
+        slug = f"story-{i:03d}"
+        primary, related, themes, concepts, planned = CLASSIFY[slug]
+        full = slug in published_meta
+        rec = {"id": f"OBS-{i:06d}", "slug": slug, "primary_domain": primary,
+               "related_domains": related, "themes": themes, "wiki_concepts": concepts,
+               "planned_concepts": planned, "content_type": "story",
+               "status": "published" if full else "review",
+               "published": "2026-12-15", "updated": "2026-12-15",
+               "featured": slug in ("story-001","story-002","story-003"),
+               "reading_minutes": 6 if full else 2, "i18n": {}}
+        q = QUESTIONS[slug]
+        for li, lang in enumerate(("vi","en","fr")):
+            if lang == "fr" and not full:
+                continue
+            if full:
+                title, summary = published_meta[slug][lang]
+            else:
+                title = s[1] if lang == "vi" else s[0]
+                text = s[4] if lang == "vi" else s[3]
+                summary = text.split(". ")[0].strip() + "."
+            rec["i18n"][lang] = {"title": title, "summary": summary,
+                "question": q[li] if li < len(q) else q[1],
+                "keywords": themes + [primary.lower()],
+                "url": f"/{lang}/observatory/{slug}/"}
+        records.append(rec)
+    return records
+
+def validate(records):
+    ids, slugs = set(), set()
+    for r in records:
+        assert re.fullmatch(r"OBS-\d{6}", r["id"]) and r["id"] not in ids, r["id"]
+        assert r["slug"] not in slugs, r["slug"]
+        ids.add(r["id"]); slugs.add(r["slug"])
+        assert r["primary_domain"] in DOMAINS
+        assert all(d in DOMAINS and d != r["primary_domain"] for d in r["related_domains"])
+        assert all(c in CONCEPT_SLUG for c in r["wiki_concepts"]), r
+        assert r["i18n"], r["slug"]
+    return True
+
+def shard_records(records, lang):
+    """Return {shard_name: [public records]} for one language, scale-aware."""
+    pub = []
+    for r in records:
+        if lang not in r["i18n"]:
+            continue
+        x = {k: r[k] for k in ("id","slug","primary_domain","related_domains","themes",
+             "wiki_concepts","planned_concepts","content_type","status","published",
+             "updated","featured","reading_minutes")}
+        x.update(r["i18n"][lang])
+        x["search"] = norm(" ".join([x["title"], x["summary"], x["question"]] + x["themes"]))
+        pub.append(x)
+    n = len(pub)
+    if n <= 500:
+        return {f"observatory.{lang}.json": pub}
+    shards = {}
+    for x in pub:
+        shards.setdefault(x["primary_domain"], []).append(x)
+    out = {}
+    for domain, items in shards.items():
+        if n <= 5000:
+            out[f"observatory.{lang}.{domain.lower()}.json"] = items
+        else:
+            for j in range(0, len(items), 1000):
+                out[f"observatory.{lang}.{domain.lower()}.{j//1000}.json"] = items[j:j+1000]
+    return out
+
+def manifest(records):
+    m = {"version": 1, "count": len(records), "domains": list(DOMAINS),
+         "shard_rule": "<=500 one shard/lang; >500 by domain; >5000 domain chunks of 1000",
+         "languages": {}}
+    for lang in ("vi","en","fr"):
+        shards = shard_records(records, lang)
+        m["languages"][lang] = {"count": sum(len(v) for v in shards.values()),
+            "shards": [{"url": f"/observatory/registry/{k}", "count": len(v)} for k, v in shards.items()]}
+    return m

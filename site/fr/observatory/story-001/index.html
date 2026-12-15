@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="preface";window.CE_CONTENT_ID="preface";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
+<title>Nitro et le jour où l’univers s’est fâché | CarboEvera</title><meta name="description" content="La grande démonstration de Nitro tourne court. Avec Carbo, Byte et une rangée de dominos, il remonte le fil de ses mésaventures."><link rel="canonical" href="https://carboevera.com/fr/observatory/story-001/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/observatory/story-001/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/observatory/story-001/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/observatory/story-001/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/observatory/story-001/"><style>
+.obs-wrap{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}
+.obs-hero{padding:2.2rem 0 1rem}.obs-hero h1{font-size:2em;line-height:1.2;margin:.3em 0}
+.obs-kicker{letter-spacing:.12em;text-transform:uppercase;font-size:.72em;opacity:.75}
+.obs-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0}
+.obs-domain,.obs-card{border:1px solid var(--border,#8884);border-radius:16px;padding:1.1rem;background:var(--surface,transparent)}
+.obs-domain button{all:unset;cursor:pointer;display:block;width:100%}
+.obs-count{font-size:.8em;opacity:.75}.obs-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.obs-toolbar input,.obs-toolbar select{font:inherit;font-size:.85em;padding:.5em .8em;border-radius:999px;border:1px solid var(--border,#8888);background:transparent;color:inherit}
+.obs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.obs-card h3{margin:.4em 0}.obs-q{font-style:italic}.obs-meta{font-size:.75em;opacity:.8}
+.obs-pill{display:inline-block;border:1px solid var(--border,#8888);border-radius:999px;padding:.05em .7em;margin:.15em;font-size:.72em}
+.obs-article p{margin:0 0 1em}.obs-layer{border-left:4px solid var(--gold2,#c9a227);padding:.4rem 1rem;margin:1rem 0}
+.obs-boundary{border:1px dashed var(--border,#8888);border-radius:16px;padding:1rem}
+.obs-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2rem 0}
+.obs-fontbtn{font:inherit;border:1px solid var(--border,#8888);background:transparent;color:inherit;border-radius:999px;padding:.2em .9em;cursor:pointer}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Nitro et le jour où l’univers s’est fâché", "description": "La grande démonstration de Nitro tourne court. Avec Carbo, Byte et une rangée de dominos, il remonte le fil de ses mésaventures.", "inLanguage": "fr", "url": "https://carboevera.com/fr/observatory/story-001/", "isPartOf": {"@type": "CollectionPage", "url": "https://carboevera.com/fr/observatory/"}}</script></head>
+<body data-era="brand">
+<a class="skip-link" href="#main">Aller au contenu principal</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/fr/">Carbo<span>Evera</span></a>
+<nav aria-label="Navigation principale">
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Bibliothèque ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Bibliothèque"><div class="mega-head"><span class="t">📚 Bibliothèque</span><span class="s">10 livres · 30 sagas · 4,54 milliards d’années</span><button class="x" id="megaClose" aria-label="Fermer le menu de la bibliothèque">✕</button></div><div class="mega-grid"><a class="mega-preface" href="/fr/preface/">📖 Préface — à lire d’abord</a><div class="mega-vol" style="--era:#7C5CFF"><a href="/fr/ages/vol-000/"><img class="vic" data-icon="vol-000" alt="" width="76" height="76"><span><span class="vn">Livre 1 · Avant la Terre</span><span class="vw">Il y a 4,6 milliards d’années</span></span></a><ul><li><a href="/fr/sagas/saga-001/"><b>1</b>L’étoile qui nous a faits</a></li><li><a href="/fr/sagas/saga-002/"><b>2</b>La poussière qui se rassemble</a></li><li><a href="/fr/sagas/saga-003/"><b>3</b>Un jeune Soleil doré</a></li></ul></div><div class="mega-vol" style="--era:#E4572E"><a href="/fr/ages/vol-001/"><img class="vic" data-icon="vol-001" alt="" width="76" height="76"><span><span class="vn">Livre 2 · Hadéen</span><span class="vw">Il y a 4,54 à 4,0 milliards d’années</span></span></a><ul><li><a href="/fr/sagas/saga-004/"><b>4</b>Le monde en fusion</a></li><li><a href="/fr/sagas/saga-005/"><b>5</b>Quand les océans sont tombés</a></li><li><a href="/fr/sagas/saga-006/"><b>6</b>Le premier rivage tranquille</a></li></ul></div><div class="mega-vol" style="--era:#2EA6C9"><a href="/fr/ages/vol-002/"><img class="vic" data-icon="vol-002" alt="" width="76" height="76"><span><span class="vn">Livre 3 · Archéen</span><span class="vw">Il y a 4,0 à 2,5 milliards d’années</span></span></a><ul><li><a href="/fr/sagas/saga-007/"><b>7</b>La mer chaude et peu profonde</a></li><li><a href="/fr/sagas/saga-008/"><b>8</b>La première copie</a></li><li><a href="/fr/sagas/saga-009/"><b>9</b>Les tapis verts</a></li></ul></div><div class="mega-vol" style="--era:#5B8DEF"><a href="/fr/ages/vol-003/"><img class="vic" data-icon="vol-003" alt="" width="76" height="76"><span><span class="vn">Livre 4 · Protérozoïque</span><span class="vw">Il y a 2,5 milliards à 541 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-010/"><b>10</b>Le grand souffle</a></li><li><a href="/fr/sagas/saga-011/"><b>11</b>Des cellules dans les cellules</a></li><li><a href="/fr/sagas/saga-012/"><b>12</b>Le monde gelé</a></li></ul></div><div class="mega-vol" style="--era:#4CAF7D"><a href="/fr/ages/vol-004/"><img class="vic" data-icon="vol-004" alt="" width="76" height="76"><span><span class="vn">Livre 5 · Paléozoïque</span><span class="vw">Il y a 541 à 252 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-013/"><b>13</b>Coquilles et yeux</a></li><li><a href="/fr/sagas/saga-014/"><b>14</b>Les premières forêts</a></li><li><a href="/fr/sagas/saga-015/"><b>15</b>Des pieds sur le rivage</a></li></ul></div><div class="mega-vol" style="--era:#D9A441"><a href="/fr/ages/vol-005/"><img class="vic" data-icon="vol-005" alt="" width="76" height="76"><span><span class="vn">Livre 6 · Mésozoïque</span><span class="vw">Il y a 252 à 66 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-016/"><b>16</b>L’âge des géants</a></li><li><a href="/fr/sagas/saga-017/"><b>17</b>Des ailes</a></li><li><a href="/fr/sagas/saga-018/"><b>18</b>Le jour où le ciel est tombé</a></li></ul></div><div class="mega-vol" style="--era:#E07B39"><a href="/fr/ages/vol-006/"><img class="vic" data-icon="vol-006" alt="" width="76" height="76"><span><span class="vn">Livre 7 · Paléogène</span><span class="vw">Il y a 66 à 23 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-019/"><b>19</b>Petits et chauds</a></li><li><a href="/fr/sagas/saga-020/"><b>20</b>Le retour des forêts</a></li><li><a href="/fr/sagas/saga-021/"><b>21</b>Les premiers primates</a></li></ul></div><div class="mega-vol" style="--era:#B59A5B"><a href="/fr/ages/vol-007/"><img class="vic" data-icon="vol-007" alt="" width="76" height="76"><span><span class="vn">Livre 8 · Néogène</span><span class="vw">Il y a 23 à 2,6 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-022/"><b>22</b>L’herbe qui s’étend</a></li><li><a href="/fr/sagas/saga-023/"><b>23</b>Se tenir debout</a></li><li><a href="/fr/sagas/saga-024/"><b>24</b>Le singe curieux</a></li></ul></div><div class="mega-vol" style="--era:#4E9BD8"><a href="/fr/ages/vol-008/"><img class="vic" data-icon="vol-008" alt="" width="76" height="76"><span><span class="vn">Livre 9 · Quaternaire</span><span class="vw">Il y a 2,6 millions d’années à aujourd’hui</span></span></a><ul><li><a href="/fr/sagas/saga-025/"><b>25</b>Le feu et la glace</a></li><li><a href="/fr/sagas/saga-026/"><b>26</b>Les conteurs</a></li><li><a href="/fr/sagas/saga-027/"><b>27</b>L’Enfant des étoiles</a></li></ul></div><div class="mega-vol" style="--era:#6C7BFF"><a href="/fr/ages/vol-009/"><img class="vic" data-icon="vol-009" alt="" width="76" height="76"><span><span class="vn">Livre 10 · L’humanité et au-delà</span><span class="vw">Aujourd’hui – demain</span></span></a><ul><li><a href="/fr/sagas/saga-028/"><b>28</b>Le monde tissé</a></li><li><a href="/fr/sagas/saga-029/"><b>29</b>Les gardiens</a></li><li><a href="/fr/sagas/saga-030/"><b>30</b>Plus loin</a></li></ul></div></div></div></span>
+<a class="desk" href="/fr/read/">Lire</a><a class="desk" href="/fr/learn/">Apprendre</a><a class="desk" href="/fr/adventure/">Jouer et découvrir</a><a class="desk" href="/fr/feedback/">Avis</a><a class="desk" href="/fr/about/">À propos</a>
+<a data-knowledge-review class="desk" href="/fr/wiki/">Encyclopédie</a><a class="desk" href="/fr/observatory/">Observatoire</a><span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choisir le thème">🎨 <span class="tlabel">Thème</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Choisir le thème">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Bleu classique<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>Blanc<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Sombre<span class="check" aria-hidden="true"></span></button>
+</span></span>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Langue"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> FR <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Choisir la langue">
+<a href="/en/observatory/story-001/" data-ce-lang="en"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/observatory/story-001/" data-ce-lang="vi"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/observatory/story-001/" data-ce-lang="fr" aria-current="true"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<hr class="lang-div">
+<div class="lang-soon-label">Bientôt disponible</div>
+<span class="lang-soon">🇨🇳 简体中文</span>
+<span class="lang-soon">🇯🇵 日本語</span>
+<a class="lang-vote" href="/fr/feedback/">Votez pour la prochaine langue →</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+</nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Fermer le menu">✕</button>
+<h3 style="margin-top:0">CarboEvera</h3>
+<a href="/fr/">Accueil de la bibliothèque</a><a href="/fr/preface/">📖 Préface — à lire d’abord</a><a href="/fr/read/">Salle de lecture</a><a href="/fr/adventure/">Jouer et découvrir</a><a href="/fr/dashboard/">🌱 Mon voyage</a><a href="/fr/about/">À propos</a><h3><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Livre 1 — Avant la Terre</h3><a href="/fr/ages/vol-000/">Page du livre</a><a class="saga" href="/fr/sagas/saga-001/">1. L’étoile qui nous a faits</a><a class="saga" href="/fr/sagas/saga-002/">2. La poussière qui se rassemble</a><a class="saga" href="/fr/sagas/saga-003/">3. Un jeune Soleil doré</a><h3><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Livre 2 — Hadéen</h3><a href="/fr/ages/vol-001/">Page du livre</a><a class="saga" href="/fr/sagas/saga-004/">4. Le monde en fusion</a><a class="saga" href="/fr/sagas/saga-005/">5. Quand les océans sont tombés</a><a class="saga" href="/fr/sagas/saga-006/">6. Le premier rivage tranquille</a><h3><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Livre 3 — Archéen</h3><a href="/fr/ages/vol-002/">Page du livre</a><a class="saga" href="/fr/sagas/saga-007/">7. La mer chaude et peu profonde</a><a class="saga" href="/fr/sagas/saga-008/">8. La première copie</a><a class="saga" href="/fr/sagas/saga-009/">9. Les tapis verts</a><h3><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Livre 4 — Protérozoïque</h3><a href="/fr/ages/vol-003/">Page du livre</a><a class="saga" href="/fr/sagas/saga-010/">10. Le grand souffle</a><a class="saga" href="/fr/sagas/saga-011/">11. Des cellules dans les cellules</a><a class="saga" href="/fr/sagas/saga-012/">12. Le monde gelé</a><h3><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Livre 5 — Paléozoïque</h3><a href="/fr/ages/vol-004/">Page du livre</a><a class="saga" href="/fr/sagas/saga-013/">13. Coquilles et yeux</a><a class="saga" href="/fr/sagas/saga-014/">14. Les premières forêts</a><a class="saga" href="/fr/sagas/saga-015/">15. Des pieds sur le rivage</a><h3><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Livre 6 — Mésozoïque</h3><a href="/fr/ages/vol-005/">Page du livre</a><a class="saga" href="/fr/sagas/saga-016/">16. L’âge des géants</a><a class="saga" href="/fr/sagas/saga-017/">17. Des ailes</a><a class="saga" href="/fr/sagas/saga-018/">18. Le jour où le ciel est tombé</a><h3><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Livre 7 — Paléogène</h3><a href="/fr/ages/vol-006/">Page du livre</a><a class="saga" href="/fr/sagas/saga-019/">19. Petits et chauds</a><a class="saga" href="/fr/sagas/saga-020/">20. Le retour des forêts</a><a class="saga" href="/fr/sagas/saga-021/">21. Les premiers primates</a><h3><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Livre 8 — Néogène</h3><a href="/fr/ages/vol-007/">Page du livre</a><a class="saga" href="/fr/sagas/saga-022/">22. L’herbe qui s’étend</a><a class="saga" href="/fr/sagas/saga-023/">23. Se tenir debout</a><a class="saga" href="/fr/sagas/saga-024/">24. Le singe curieux</a><h3><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Livre 9 — Quaternaire</h3><a href="/fr/ages/vol-008/">Page du livre</a><a class="saga" href="/fr/sagas/saga-025/">25. Le feu et la glace</a><a class="saga" href="/fr/sagas/saga-026/">26. Les conteurs</a><a class="saga" href="/fr/sagas/saga-027/">27. L’Enfant des étoiles</a><h3><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Livre 10 — L’humanité et au-delà</h3><a href="/fr/ages/vol-009/">Page du livre</a><a class="saga" href="/fr/sagas/saga-028/">28. Le monde tissé</a><a class="saga" href="/fr/sagas/saga-029/">29. Les gardiens</a><a class="saga" href="/fr/sagas/saga-030/">30. Plus loin</a>
+</aside>
+
+<main id="main"><div class="obs-wrap obs-article" id="obsArticle">
+<p class="obs-meta"><a href="/fr/observatory/">Observatoire</a> · OBS-000001 ·
+Systèmes &amp; environnement · 6 min de lecture
+</p>
+<h1>Nitro et le jour où l’univers s’est fâché</h1>
+<p><button class="obs-fontbtn" type="button" onclick="obsFont(-1)">A−</button>
+<button class="obs-fontbtn" type="button" onclick="obsFont(1)">A+</button></p>
+<h2>01 · L&#x27;histoire</h2><p><em>Le jour où tout est tombé en panne, sauf une amitié.</em></p>
+<p>En se réveillant, Nitro en était certain : aujourd’hui serait le plus beau jour de toute l’histoire de l’univers.</p>
+<p>Cela faisait trois semaines qu’il construisait un petit vaisseau d’exploration. Il l’avait équipé d’un moteur tout neuf, d’un système de navigation intelligent et d’un siège qui s’adaptait tout seul à l’humeur du pilote.</p>
+<p>C’était du moins ce qu’il avait mis dans sa brochure.</p>
+<p>Carbo avait essayé le siège une fois.</p>
+<p>Il l’avait envoyé par terre.</p>
+<p>D’après Nitro, le siège apprenait encore à reconnaître les humeurs.</p>
+<p>D’après Carbo, il avait surtout la sienne.</p>
+<p>Aujourd’hui, Nitro allait présenter son invention à tout le monde. Il avait même préparé un discours pour le jour où il recevrait son prix, alors que personne n’avait organisé de concours.</p>
+<p>Il sortit de sa chambre, le menton haut.</p>
+<p>— Univers, prépare-toi à voir un génie à l’œuvre !</p>
+<p>À cet instant précis, la porte automatique se referma sur un pan de sa chemise.</p>
+<p>Nitro regarda la porte.</p>
+<p>— Je passerai sur ce manque de respect.</p>
+<p>Ce fut le premier pépin de la journée.</p>
+<p>Le deuxième eut lieu dans la salle de commande. Nitro posa un verre de jus de fruits près du tableau de bord du vaisseau. En se penchant pour vérifier le moteur, il accrocha le verre du coude.</p>
+<p>Le jus se répandit sur la table. Quelques gouttes se glissèrent dans une fente d’aération du boîtier de commande.</p>
+<p>L’écran clignota.</p>
+<p>Puis il s’éteignit d’un coup.</p>
+<p>— Pas de panique ! Un génie a toujours un plan B.</p>
+<p>Nitro passa au boîtier de secours, relança le système et ignora l’alerte qui lui demandait de vérifier le branchement des capteurs.</p>
+<p>Le vaisseau décolla lentement. Nitro sourit.</p>
+<p>Le vaisseau pencha à gauche. Nitro cessa de sourire.</p>
+<p>Le vaisseau percuta l’étagère à outils. Le choc arrêta le moteur. Une boîte tomba aussi de l’étagère et coupa le câble de la station de recharge. Le vaisseau se posa dans un bruit que Nitro n’avait aucune envie de faire entendre dans sa brochure.</p>
+<p>Carbo entra sur ces entrefaites.</p>
+<p>— Tu fais un essai d’atterrissage ?</p>
+<p>— Oui.</p>
+<p>— Et ça a marché ?</p>
+<p>Nitro regarda le vaisseau.</p>
+<p>— J’ai réussi à trouver une façon de ne surtout pas atterrir.</p>
+<p>Byte s’approcha et commença son rapport.</p>
+<p>— Trois appareils touchés.</p>
+<p>— Quatre ! fit Nitro en se montrant la poitrine. Mon amour-propre aussi !</p>
+<p>Byte ajouta : <em>Quatrième appareil : impossible de localiser les pièces.</em></p>
+<p>À midi, Nitro avait déjà une belle liste : chemise coincée, jus renversé, boîtier en panne, collision, station de recharge hors service, démonstration reportée.</p>
+<p>Il s’assit au milieu de la salle, les bras croisés.</p>
+<p>— J’ai compris. Aujourd’hui, l’univers me déteste.</p>
+<p>Carbo leva les yeux vers le plafond.</p>
+<p>— Il sait qui tu es, l’univers ?</p>
+<p>— Évidemment !</p>
+<p>— Rien ne permet de le confirmer, dit Byte.</p>
+<p>— Tu pourrais être de mon côté, pour une fois ?</p>
+<p>— Je suis debout à ta gauche.</p>
+<p>— Ce n’est pas ce que je voulais dire !</p>
+<p>Gravix entra, jeta un coup d’œil au désordre et tira une chaise.</p>
+<p>— Que s’est-il passé ?</p>
+<p>Nitro lui raconta tout, de la voix d’un grand inventeur à qui toutes les lois de la nature venaient de jouer un sale tour.</p>
+<p>— Est-ce la porte qui a renversé le verre ? demanda Gravix.</p>
+<p>— Non.</p>
+<p>— Le jus a-t-il pu abîmer le boîtier ?</p>
+<p>— Peut-être.</p>
+<p>— Et la panne du boîtier a-t-elle pu envoyer le vaisseau dans l’étagère ?</p>
+<p>Nitro se tut.</p>
+<p>— Et le choc, est-ce qu’il aurait un rapport avec la panne de la station de recharge ?</p>
+<p>Nitro regarda la pièce d’un autre œil.</p>
+<p>— Ça y est, j’ai compris ! s’écria Carbo. Il y a des pépins qui sont copains !</p>
+<p>Gravix leva un sourcil.</p>
+<p>— On peut dire ça comme ça. Certains pépins sont liés.</p>
+<p>Byte rectifia son rapport. Pour la première fois de la journée, Nitro se demanda combien de fois il avait compté les suites d’un même accident.</p>
+<p>Carbo trouva une boîte de dominos et les mit en rang sur la table.</p>
+<p>— Regarde, Nitro.</p>
+<p>Il poussa le premier domino.</p>
+<p>Tac. Tac. Tac.</p>
+<p>Toute la rangée tomba.</p>
+<p>— Douze catastrophes ! annonça Carbo.</p>
+<p>— Une seule poussée, rectifia Byte. Et douze dominos qui tombent à la suite.</p>
+<p>Carbo remit les dominos debout en laissant un espace au milieu. Il poussa le premier. Six tombèrent. Les six autres restèrent debout.</p>
+<p>Nitro regarda le vide dans la rangée, puis son vaisseau.</p>
+<p>— Si j’avais vérifié les capteurs…</p>
+<p>— La série se serait peut-être arrêtée plus tôt, dit Gravix.</p>
+<p>— Et si j’avais posé mon verre ailleurs…</p>
+<p>— Elle n’aurait peut-être jamais commencé.</p>
+<p>Carbo contemplait les six dominos encore debout.</p>
+<p>— Alors, cet espace, c’est de la chance ?</p>
+<p>— Cette fois, répondit Gravix, c’est de la prévoyance.</p>
+<p>Byte prit note. Nitro aussi, en beaucoup plus gros.</p>
+<p>Pourtant, Nitro n’était pas tout à fait convaincu.</p>
+<p>— La porte n’a rien à voir avec le verre. Et quand on a deux coups de malchance d’affilée, alors ?</p>
+<p>Byte prit une pièce dans la boîte de jeux de Carbo.</p>
+<p>— Imaginons qu’on ait autant de chances de faire pile que face, et qu’un lancer ne change rien au suivant.</p>
+<p>Il lança la pièce. Face.</p>
+<p>Une deuxième fois. Face.</p>
+<p>Une troisième. Encore face.</p>
+<p>Carbo ouvrit de grands yeux.</p>
+<p>— Elle préfère face !</p>
+<p>Au quatrième lancer, la pièce tomba sur pile.</p>
+<p>— Elle a changé d’avis.</p>
+<p>— Les pièces n’ont pas d’avis, dit Byte.</p>
+<p>Nitro ramassa la pièce.</p>
+<p>— Alors, même après trois faces, on n’a pas plus de chances de faire pile au lancer suivant ?</p>
+<p>— Exact, avec les conditions qu’on a posées au départ.</p>
+<p>— Donc, après une journée pleine de pépins, demain n’ira pas forcément mieux ?</p>
+<p>— Aucune règle ne l’exige.</p>
+<p>Carbo soupira.</p>
+<p>— Moi qui comptais laisser tomber trois biscuits pour être sûr que le quatrième tomberait dans ma bouche…</p>
+<p>— Je te conseille de te servir de tes mains, dit Gravix.</p>
+<p>L’après-midi, tout le monde aida Nitro à réparer le vaisseau. Byte vérifia le logiciel. Gravix consolida l’étagère. Carbo essuya la table de commande et posa un petit écriteau : <strong>JUS DE FRUITS INTERDIT. MÊME AUX GÉNIES.</strong></p>
+<p>Nitro voulut retirer l’écriteau. Tout compte fait, il le laissa.</p>
+<p>Le vaisseau ne volerait pas ce jour-là. Il fallait changer une pièce et reporter la démonstration à la semaine suivante. Nitro était encore triste. Quelques mots gentils ne lui rendraient pas ses trois semaines de travail.</p>
+<p>Carbo s’assit près de lui.</p>
+<p>— Tu crois toujours que l’univers te déteste ?</p>
+<p>Nitro regarda ses amis ranger la salle.</p>
+<p>— Je ne sais pas. Mais au moins, je sais qu’il y en a quelques-uns qui ne me détestent pas.</p>
+<p>Carbo sourit.</p>
+<p>— Moi, il y a quand même une chose que je déteste.</p>
+<p>— Quoi ?</p>
+<p>— Ton siège qui s’adapte à l’humeur du pilote.</p>
+<p>Nitro éclata de rire.</p>
+<p>— D’accord. Je le répare la semaine prochaine.</p>
+<p>Byte releva la tête.</p>
+<p>— Je recommande de réparer le siège avant tout nouvel essai sur un être vivant.</p>
+<p>— Pour la première fois aujourd’hui, fit Gravix, je suis entièrement d’accord avec Byte.</p>
+<p>Le soir, Nitro rouvrit le discours qu’il avait préparé le matin. Il commençait par : <em>Je dois ma réussite à mon intelligence supérieure.</em></p>
+<p>Il relut la phrase un moment, puis l’effaça.</p>
+<p><em>J’ai terminé ce vaisseau grâce à beaucoup d’essais, à quelques erreurs dont je ne suis pas fier et à l’aide de mes amis.</em></p>
+<p>À la relecture, cela manquait un peu de grandeur. Il ajouta une ligne :</p>
+<p><em>L’inventeur en chef, bien entendu, c’est toujours moi.</em></p>
+<p>Satisfait, il éteignit l’écran.</p>
+<p>Dans la pièce voisine, Carbo dessinait un vaisseau avec ses dominos. Il prit soin de laisser quelques espaces.</p>
+<p>Il n’avait pas peur de la malchance. Il savait simplement, à présent, qu’il suffit parfois d’un espace bien placé pour qu’un pépin s’arrête là.</p>
+<h2>02 · Question centrale</h2><p class="obs-q">“Une série d&#x27;ennuis est-elle de la malchance, ou une chaîne de causes ?”</p>
+<h2>03 · Regarder de plus près</h2><div class="obs-layer"><strong>Observation — que s&#x27;est-il passé ?</strong></div><div class="obs-layer"><strong>Interprétation — comment les personnages le lisent-ils ?</strong></div><div class="obs-layer"><strong>Explication — quels concepts, mécanismes et conditions aident ?</strong></div><div class="obs-layer"><strong>Limite — qu&#x27;est-ce qui reste à prouver ?</strong></div>
+<h2>04 · Idées &amp; preuves</h2><p><a href="/fr/wiki/bad-luck/">La malchance</a> · <a href="/fr/wiki/relative/">Relatif</a></p>
+<h2>05 · La limite</h2><div class="obs-boundary"><p>Cette histoire ouvre une question ; elle ne prouve pas à elle seule une règle universelle.</p></div>
+<h2>06 · Explorer plus loin</h2><p><a href="/fr/wiki/bad-luck/">La malchance</a> · <a href="/fr/wiki/relative/">Relatif</a> · <a href="/fr/learn/">Learn</a> · <a href="/fr/wiki/">Wiki</a></p>
+<h3>Histoires liées</h3><ul><li><a href="/fr/observatory/story-002/">Carbo et le vaisseau qui s’est égaré</a></li></ul>
+<nav class="obs-nav"><a href="/fr/observatory/story-002/">Histoire suivante: Carbo et le vaisseau qui s’est égaré →</a></nav></div></main>
+<script>let obsScale=parseFloat(localStorage.getItem('ce-obs-scale')||'1');
+function obsFont(d){obsScale=Math.min(1.6,Math.max(.8,obsScale+d*.1));
+localStorage.setItem('ce-obs-scale',obsScale);applyObs();}
+function applyObs(){document.getElementById('obsArticle').style.fontSize=
+'calc(var(--ce-body-size) * '+obsScale+')';}applyObs();</script><footer class="site"><div class="wrap foot">
+<div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · L’Enfant des étoiles · Lecture gratuite · Tous droits réservés.</div>
+<div><a href="/fr/dashboard/">Mon voyage</a> · <a href="/fr/stats/">📊 Statistiques du site</a> · <a href="/fr/about/">À propos et confidentialité</a> · <a href="/fr/adventure/">Jouer et découvrir</a> · <a href="/fr/feedback/">Avis des lecteurs</a></div>
+</div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
+<script src="/icons-data.js" defer></script>
+<script src="/reader.js" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
+</body></html>
