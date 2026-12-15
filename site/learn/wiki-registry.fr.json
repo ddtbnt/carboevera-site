@@ -1090,8 +1090,10 @@
    "status": "proposed",
    "disciplines": [
     "philosophy",
-    "psychology",
     "mathematics",
+    "psychology",
+    "sociology",
+    "physics",
     "culture"
    ],
    "featured": false,
@@ -1131,7 +1133,9 @@
      "slug": "astronomy",
      "url": "/en/wiki/astronomy/"
     }
-   ]
+   ],
+   "version": "1.0",
+   "updated": "2026-12-15"
   },
   {
    "id": "CE-PHY-000002",

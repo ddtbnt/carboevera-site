@@ -3,6 +3,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 from good_luck import DEFINITION, VERSION, entry
+from bad_luck import DEFINITION as BAD_DEFINITION, VERSION as BAD_VERSION, entry as bad_entry
 from publish_stories import load_stories, main as publish_stories
 
 ROOT=Path("site")
@@ -47,6 +48,9 @@ for lang in defs:
   if s=="good-luck":
    story_links=[link(f"observatory/{slug}",story[lang][0]) for slug,story in PUBLISHED.items() if s in story["concepts"]]
    body=entry(lang,cid,story_links)
+  if s=="bad-luck":
+   story_links=[link(f"observatory/{slug}",story[lang][0]) for slug,story in PUBLISHED.items() if s in story["concepts"]]
+   body=bad_entry(lang,cid,story_links)
   page("wiki/"+s,title,body,definition)
  page("observatory",obs,"<ol>"+''.join("<li>"+storylink(i,s)+"</li>" for i,s in enumerate(D["stories"],1))+"</ol>",obs)
  for i,s in enumerate(D["stories"],1):
@@ -111,7 +115,7 @@ for lang in defs:
     prefix=prefix.replace(f'href="/{locale}/preface/" data-ce-lang=',f'href="/{locale}/{route}/" data-ce-lang=')
   nav=f'<p><a href="/{lang}/wiki/">Encyclopedia</a> · <a href="/{lang}/observatory/">Observatory</a> · <a href="/{other}/{url.strip("/").split("/",1)[1]}/">'+("English" if vi else "Tiếng Việt")+'</a></p>'
   good_luck=url==f"/{lang}/wiki/good-luck/"
-  version=VERSION if good_luck else "0.1"
+  version=VERSION if good_luck else (BAD_VERSION if url==f"/{lang}/wiki/bad-luck/" else "0.1")
   heading=f'<main id="main"><section class="block"><div class="wrap" style="max-width:1060px">{nav}<p class="eyebrow">'+("Bản phản biện · " if vi else "Public review · ")+version+f'</p><h1 class="sec">{E(title)}</h1>'
   footer=shell[shell.index("<footer",review_end):]
   if is_hub:
@@ -136,7 +140,7 @@ for lang in defs:
    # Use original in-page review, including selected passage and shared limit.
    body=re.sub(r'<section><h2>.*?</form></section>','',body,flags=re.S)
    body=body.replace("<article>","").replace("</article>","")
-   if good_luck:
+   if good_luck or url==f"/{lang}/wiki/bad-luck/":
     body=re.sub(r'<h2( class="wiki-interactive")?>(.*?)</h2>',
                 lambda m: f'<p role="heading" aria-level="2" class="preface-sec{" wiki-interactive" if m[1] else ""}"><strong>{m[2]}</strong></p>',body)
    else:
@@ -150,7 +154,7 @@ for lang in defs:
    rv=re.sub(r'<input class="rv-input rv-name"[^>]*>','<input class="rv-input rv-name" id="rvName" type="hidden">',rv,count=1)
    rv=re.sub(r'<label class="rv-label" for="rvName">.*?</label>','',rv,count=1)
    rv=rv.replace('<form class="rv-form" novalidate>','<form class="rv-form" novalidate><p>'+("Không gửi thông tin cá nhân." if vi else "Do not share personal information.")+'</p>')
-   if good_luck:
+   if good_luck or url==f"/{lang}/wiki/bad-luck/":
     rv=rv.replace('<div class="rv-wrap"', '<div class="rv-wrap" id="wiki-discussion"',1)
    exports='<div class="controls"><button type="button" onclick="window.print()">'+("In / Lưu PDF" if vi else "Print / Save PDF")+'</button></div>'
    result=prefix+heading+shell[controls:start]+f'<article class="reader" id="scrollReader">{body}</article>'+exports+rv+"</div></section></main>"+reader_script+footer
