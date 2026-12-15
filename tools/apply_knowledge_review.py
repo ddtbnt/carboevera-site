@@ -291,10 +291,10 @@ if _src.is_file():
 
 
 
-# Absolute V1.0 FR page (canonical CE-CON-000006): published last.
+# Absolute V1.1 FR page (canonical CE-CON-000006): published last.
 _src = Path("publishing/wiki-absolute/fr.html")
 if _src.is_file():
     _dst = ROOT / "fr" / "wiki" / "absolute" / "index.html"
     _dst.parent.mkdir(parents=True, exist_ok=True)
     _shutil.copyfile(_src, _dst)
-    print("Absolute V1.0 FR page published")
+    print("Absolute V1.1 FR page published")
