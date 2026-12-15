@@ -16,7 +16,7 @@ defs={
 "en":["Good luck","Bad luck","Good luck is a chance outcome that a subject perceives as beneficial to themselves, arising from interactions and conditions not entirely within their control, in relation to their needs, goals and circumstances at the time of the event.","Bad luck is a chance outcome that a subject perceives as unfavorable to themselves, arising from interactions and conditions not entirely within their control, in relation to their needs, goals and circumstances at the time of the event."],
 "vi":["May mắn","Xui xẻo","May mắn là kết quả ngẫu nhiên mà chủ thể thấy có lợi ích cho chính mình, hình thành từ các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh của chủ thể tại thời điểm xảy ra sự việc.","Xui xẻo là kết quả ngẫu nhiên mà chủ thể thấy gây bất lợi cho chính mình, hình thành từ các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh của chủ thể tại thời điểm xảy ra sự việc."]}
 for locale in DEFINITION:
- defs[locale][2]=DEFINITION[locale]
+ if locale in defs: defs[locale][2]=DEFINITION[locale]
 routes=[]
 for lang in defs:
  vi=lang=="vi"
