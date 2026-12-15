@@ -307,6 +307,8 @@ STYLE = """<style>
 .lh-pair{font-weight:700;color:var(--heading)}
 .lh-code{font-variant-numeric:tabular-nums;color:var(--text-muted);font-size:.85rem}
 .lh-hero a:focus-visible,.lh-sec a:focus-visible,.lh-links a:focus-visible,.lh-continue a:focus-visible,.lh-link:focus-visible,.lh-levels summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+html[data-theme="white"] .lh-btn-main{background:#0369A1}
+html[data-theme="white"] .lh-eyebrow,html[data-theme="white"] .lh-start,html[data-theme="white"] .lh-status,html[data-theme="white"] .lh-steps li::before{color:#8A5A12}
 @media(max-width:900px){.lh-chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.lh-chips,.lh-journeys,.lh-questions{grid-template-columns:1fr}.lh-chip{flex-direction:row;align-items:center;gap:10px}.lh-chip-s{margin-left:auto}}
 </style>
