@@ -50,7 +50,7 @@ def check_lang(site: Path, before: str, after: str, lang: str) -> None:
     ids = re.findall(r'\sid="([^"]+)"', after)
     dup = {i for i in ids if ids.count(i) > 1}
     assert not dup, f"{lang}: duplicate ids {dup}"
-    assert len(re.findall(r'class="lh-journey"', m)) == 5, lang
+    assert len(re.findall(r'class="lh-journey"', m)) == 6, lang
     assert "<details" not in m, f"{lang}: collapsed content on the landing page"
     assert not re.search(r"<li[^>]*>\s*</li>", m), f"{lang}: empty list item"
     for gone in ('class="lh-track"', 'class="lh-dom"', 'class="lh-pw"', 'class="lh-found"', 'data-prog='):
