@@ -164,7 +164,7 @@ The kite on the grass does not prove the group did wrong, nor that effort is use
 - [Absolute](/en/wiki/absolute/) — invariance within a defined scope.
 - [Good Luck](/en/wiki/good-luck/) and [Bad Luck](/en/wiki/bad-luck/) — outcomes partly beyond control, judged by the subject.
 - [Good](/en/wiki/good/) and [Bad](/en/wiki/bad/) — the layer of evaluation over the same outcome.
-- The five-proverb series on Relative – Absolute: story 01 [The Strange Shadow in the Garden](/en/observatory/the-strange-shadow-in-the-garden/) (The Blind Men and the Elephant); story 03 "In a gourd, round; in a tube, long", story 04 "Water wears away stone", story 05 "No family rich for three generations, none poor for three lifetimes" — planned, not yet published.
+- The five-proverb series on Relative – Absolute: story 01 [The Strange Shadow in the Garden](/en/observatory/the-strange-shadow-in-the-garden/) (The Blind Men and the Elephant); story 03 [Two Beans and Two Gardens](/en/observatory/two-beans-and-two-gardens/) (In a gourd, round; in a tube, long); story 04 "Water wears away stone", story 05 "No family rich for three generations, none poor for three lifetimes" — planned, not yet published.
 
 ## References
 

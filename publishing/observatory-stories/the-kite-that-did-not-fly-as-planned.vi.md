@@ -164,7 +164,7 @@ Cánh diều nằm trên cỏ không chứng minh cả nhóm làm sai, cũng kh�
 - [Tuyệt đối](/vi/wiki/absolute/) — bất biến trong phạm vi xác định.
 - [May mắn](/vi/wiki/good-luck/) và [Xui xẻo](/vi/wiki/bad-luck/) — kết quả ngoài kiểm soát một phần, xét theo chủ thể.
 - [Tốt](/vi/wiki/good/) và [Xấu](/vi/wiki/bad/) — lớp đánh giá trên cùng một kết quả.
-- Loạt năm bài thành ngữ về Tương đối – Tuyệt đối: bài 01 [Chiếc bóng kỳ lạ trong khu vườn](/vi/observatory/the-strange-shadow-in-the-garden/) (Thầy bói xem voi); bài 03 "Ở bầu thì tròn, ở ống thì dài", bài 04 "Nước chảy đá mòn", bài 05 "Không ai giàu ba họ, không ai khó ba đời" — dự kiến, chưa xuất bản.
+- Loạt năm bài thành ngữ về Tương đối – Tuyệt đối: bài 01 [Chiếc bóng kỳ lạ trong khu vườn](/vi/observatory/the-strange-shadow-in-the-garden/) (Thầy bói xem voi); bài 03 [Hai hạt đậu và hai khu vườn](/vi/observatory/two-beans-and-two-gardens/) (Ở bầu thì tròn, ở ống thì dài); bài 04 "Nước chảy đá mòn", bài 05 "Không ai giàu ba họ, không ai khó ba đời" — dự kiến, chưa xuất bản.
 
 ## Nguồn tham khảo
 
