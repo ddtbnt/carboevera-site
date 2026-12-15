@@ -71,6 +71,9 @@ CSS = """
 .obs-story-part{border:1px solid var(--border,#8884);border-radius:20px;padding:1.2rem 1.4rem;background:var(--surface,transparent)}
 .obs-end{text-align:center;letter-spacing:.2em;opacity:.75;margin:1.4rem 0 .2rem}
 .obs-divider{border:0;border-top:3px double var(--gold2,#c9a227);margin:2.6rem 0 0}
+.obs-cover{margin:0 0 1.2rem}.obs-cover img{width:100%;height:auto;display:block;border-radius:16px}
+.obs-cover figcaption{font-size:.8em;opacity:.8;margin-top:.45rem;text-align:center}
+.cehub-thumb{display:block}.cehub-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
 .obs-print-head{display:none}
 @media print{
  @page{margin:18mm 16mm}
@@ -81,6 +84,8 @@ CSS = """
  .obs-print-head{display:block;visibility:visible;margin-bottom:1.2rem}
  .obs-print-head h1{font-size:20pt;margin:.2em 0}
  .obs-print-head p{font-size:10pt;color:#444;margin:.2em 0}
+ .obs-cover img{max-height:82mm;object-fit:cover;border-radius:0}
+ .obs-cover figcaption{font-size:9pt;color:#444}
  .obs-no-print{display:none!important}
 }
 """
@@ -94,11 +99,19 @@ def shell(out_site, lang):
     prefix = re.sub(r'<script type="application/ld\+json">.*?</script>', "", prefix, flags=re.S)
     return prefix, s[footer:]
 
-def head(prefix, lang, route, title, desc, schema=None, langs=("vi","en","fr")):
+def head(prefix, lang, route, title, desc, schema=None, langs=("vi","en","fr"), og_image=None):
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}/{l}/{route}/">' for l in langs)
+    og = ""
+    if og_image:
+        og = (f'<meta property="og:type" content="article"><meta property="og:title" content="{E(title)}">'
+              f'<meta property="og:description" content="{E(desc)}">'
+              f'<meta property="og:url" content="{BASE}/{lang}/{route}/">'
+              f'<meta property="og:image" content="{BASE}{og_image}">'
+              f'<meta name="twitter:card" content="summary_large_image">'
+              f'<meta name="twitter:image" content="{BASE}{og_image}">')
     meta = (f"<title>{E(title)} | CarboEvera</title><meta name=\"description\" content=\"{E(desc)}\">"
             f'<link rel="canonical" href="{BASE}/{lang}/{route}/">{alt}'
-            f'<link rel="alternate" hreflang="x-default" href="{BASE}/en/{route}/">'
+            f'<link rel="alternate" hreflang="x-default" href="{BASE}/en/{route}/">{og}'
             f"<style>{CSS}</style>")
     if schema:
         meta += f'<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>'
@@ -145,7 +158,13 @@ def _hub_card(lang, r):
     badges += "".join(f'<span class="cehub-badge">{E(DOMAINS[d][lang][0])}</span>'
                       for d in r["related_domains"])
     badges += f'<span class="cehub-badge">{E(t["status_"+r["status"]])}</span>'
-    return (f'<article class="cehub-card"><div class="cehub-badges">{badges}</div>'
+    thumb = ""
+    if r.get("image"):
+        img = r["image"]
+        thumb = (f'<a class="cehub-thumb" href="{x["url"]}" aria-hidden="true" tabindex="-1">'
+                 f'<img src="{img["thumb"]}" alt="{E(img["alt"][lang])}" '
+                 f'width="{img["width"]}" height="{img["height"]}" loading="lazy"></a>')
+    return (f'<article class="cehub-card">{thumb}<div class="cehub-badges">{badges}</div>'
             f'<h3>{E(x["title"])}</h3><p><em>“{E(x["question"])}”</em></p>'
             f'<p>{E(x["summary"])}</p>'
             f'<p class="cehub-badge" style="align-self:flex-start">{r["id"]} · '
@@ -199,6 +218,7 @@ def hub_page(out_site, lang, records):
     status_labels = {s: t["status_"+s] for s in statuses}
     body = f"""<style>{HUB_CSS}
 .obs-wrap{{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}}
+.cehub-thumb{{display:block}}.cehub-thumb img{{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}}
 </style>
 <main id="main" data-ce-kind="observatory-home"><section class="block"><div class="wrap obs-wrap">
 <p class="eyebrow" style="color:var(--gold2)">{E(t['eyebrow'])}</p>
@@ -243,7 +263,8 @@ function card(x){{
     +'<span class="cehub-badge">'+esc(DOMAIN_LABEL[x.primary_domain])+'</span>'
     +x.related_domains.map(function(d){{return '<span class="cehub-badge">'+esc(DOMAIN_LABEL[d])+'</span>';}}).join('')
     +'<span class="cehub-badge">'+esc(STATUS_LABEL[x.status]||x.status)+'</span>';
-  return '<article class="cehub-card"><div class="cehub-badges">'+badges+'</div>'
+  var thumb=x.image?'<a class="cehub-thumb" href="'+x.url+'" aria-hidden="true" tabindex="-1"><img src="'+x.image.thumb+'" alt="'+esc(x.image.alt)+'" width="'+x.image.width+'" height="'+x.image.height+'" loading="lazy"></a>':'';
+  return '<article class="cehub-card">'+thumb+'<div class="cehub-badges">'+badges+'</div>'
     +'<h3>'+esc(x.title)+'</h3><p><em>“'+esc(x.question)+'”</em></p><p>'+esc(x.summary)+'</p>'
     +'<p class="cehub-badge" style="align-self:flex-start">'+x.id+' · '+x.reading_minutes+' '+{json.dumps(t['minutes'],ensure_ascii=False)}+' · '+{json.dumps(t['updated'],ensure_ascii=False)}+' '+x.updated+'</p>'
     +'<a class="go" href="'+x.url+'">'+{json.dumps(t['open'],ensure_ascii=False)}+' →</a></article>';
@@ -326,6 +347,17 @@ def article_page(out_site, lang, rec, records, story_text):
     schema = {"@context":"https://schema.org","@type":"Article","headline":x["title"],
       "description":x["summary"],"inLanguage":lang,"url":BASE+x["url"],
       "isPartOf":{"@type":"CollectionPage","url":f"{BASE}/{lang}/observatory/"}}
+    cover = ""
+    og_image = None
+    if rec.get("image"):
+        img = rec["image"]
+        og_image = img.get("og") or img["src"]
+        schema["image"] = BASE + og_image
+        cover = (f'<figure class="obs-cover"><img src="{img["src"]}" '
+                 f'srcset="{img["thumb"]} 640w, {img["src"]} {img["width"]}w" '
+                 f'sizes="(max-width:700px) 92vw, 1088px" alt="{E(img["alt"][lang])}" '
+                 f'width="{img["width"]}" height="{img["height"]}" fetchpriority="high">'
+                 f'<figcaption>{E(img["caption"][lang])}</figcaption></figure>')
     head_block = f"""<main id="main"><div class="obs-wrap obs-article" id="obsArticle">
 <p class="obs-meta"><a href="/{lang}/observatory/">{E(t['name'])}</a> · {rec['id']} ·
 {E(DOMAINS[rec['primary_domain']][lang][0])} · {rec['reading_minutes']} {E(t['minutes'])}
@@ -337,7 +369,7 @@ def article_page(out_site, lang, rec, records, story_text):
                   f'<h1>{E(x["title"])}</h1><p>{BASE}{x["url"]} · {rec["updated"]}</p></div>')
     part1_open = (f'<p><span class="obs-part-label">{E(t["part1"])}</span> '
                   f'<button class="obs-fontbtn obs-no-print" type="button" onclick="window.print()">'
-                  f'⎙ {E(t["print_story"])}</button></p><section class="obs-story-part">{print_head}')
+                  f'⎙ {E(t["print_story"])}</button></p><section class="obs-story-part">{print_head}{cover}')
     divider = (f'<p class="obs-end">{E(t["end_story"])}</p></section>'
                f'<hr class="obs-divider"><p><span class="obs-part-label">{E(t["part2"])}</span></p>'
                f'<section class="obs-explain-part">')
@@ -352,7 +384,7 @@ function obsFont(d){obsScale=Math.min(1.6,Math.max(.8,obsScale+d*.1));
 localStorage.setItem('ce-obs-scale',obsScale);applyObs();}
 function applyObs(){document.getElementById('obsArticle').style.fontSize=
 'calc(var(--ce-body-size) * '+obsScale+')';}applyObs();</script>"""
-        return head(prefix, lang, f"observatory/{rec['slug']}", x["title"], x["summary"], schema, langs=tuple(rec["i18n"])) + body + footer
+        return head(prefix, lang, f"observatory/{rec['slug']}", x["title"], x["summary"], schema, langs=tuple(rec["i18n"]), og_image=og_image) + body + footer
     body = head_block + part1_open + f"""
 <h2>01 · {E(t['story'])}</h2>{prose_html(story_text)}""" + divider + f"""
 <h2>02 · {E(t['question'])}</h2><p class="obs-q">“{E(x['question'])}”</p>
@@ -367,7 +399,7 @@ function obsFont(d){{obsScale=Math.min(1.6,Math.max(.8,obsScale+d*.1));
 localStorage.setItem('ce-obs-scale',obsScale);applyObs();}}
 function applyObs(){{document.getElementById('obsArticle').style.fontSize=
 'calc(var(--ce-body-size) * '+obsScale+')';}}applyObs();</script>"""
-    return head(prefix, lang, f"observatory/{rec['slug']}", x["title"], x["summary"], schema, langs=tuple(rec["i18n"])) + body + footer
+    return head(prefix, lang, f"observatory/{rec['slug']}", x["title"], x["summary"], schema, langs=tuple(rec["i18n"]), og_image=og_image) + body + footer
 
 def generate(out_site, stage_site, records, story_texts):
     """story_texts: {(slug,lang): markdown text}"""

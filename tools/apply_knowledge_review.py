@@ -318,4 +318,11 @@ if _obs_src.is_dir():
         if _d.exists():
             _sh.rmtree(_d)
         _sh.copytree(_s, _d)
+    _s = _obs_src / "assets"  # story cover images (registry image field)
+    if _s.is_dir():
+        _d = ROOT / "observatory" / "assets"
+        if _d.exists():
+            _sh.rmtree(_d)
+        _sh.copytree(_s, _d)
     print("Observatory registry hub published")
+

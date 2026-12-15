@@ -90,3 +90,15 @@ Pre-publish checklist (all required): boundary visible on
 desktop/mobile/3 themes; explanation length measured within limit,
 Wiki/source links intact, 0 broken; test print/PDF contains story +
 title + CarboEvera source/URL/date only, no overflow, diacritics OK.
+
+## Cover image standard (2026-12-15)
+A story may carry a cover image via the registry `image` field:
+`{src, thumb, og, width, height, alt{vi,en,fr}, caption{vi,en,fr}}`,
+files under `/observatory/assets/` (source in
+`publishing/observatory/assets/`, applied last by the workflow).
+Optimized WebP (~1024px wide) + 640px thumb + JPG for og:image.
+The generator places it at the opening of Part I with caption,
+as hub/featured card thumbnail, og:image/twitter card, Article
+schema image, and inside the story-only print/PDF. Alt text and
+caption are required in every language the story has (validate
+enforces this).

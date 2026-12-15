@@ -83,6 +83,16 @@ EXTRA_STORIES = [  # full Observatory articles added after the 20 migrated stori
                       "SAMPLING_BIAS","INDUCTIVE_REASONING"],
   "content_type":"story","status":"published","published":"2026-12-15","updated":"2026-12-15",
   "featured":True,"reading_minutes":9,"full":True,
+  "image":{"src":"/observatory/assets/the-strange-shadow-in-the-garden.webp",
+   "thumb":"/observatory/assets/the-strange-shadow-in-the-garden-thumb.webp",
+   "og":"/observatory/assets/the-strange-shadow-in-the-garden.jpg",
+   "width":1024,"height":768,
+   "alt":{"vi":"Tranh đen trắng: chiếc bóng hình rồng khổng lồ trên tường vườn, Mẹ Hydra chỉ vào cành cây khô dưới đất cạnh chiếc đèn, nhóm trẻ nhìn theo ngạc nhiên.",
+          "en":"Black-and-white illustration: a giant dragon-shaped shadow on a garden wall, Mother Hydra pointing at the dry branch on the ground beside the lamp while the children look on in amazement.",
+          "fr":"Illustration en noir et blanc : une ombre géante en forme de dragon sur le mur du jardin, Mère Hydra montrant la branche sèche au sol près de la lampe, les enfants regardant avec étonnement."},
+   "caption":{"vi":"Chiếc bóng hình rồng trên tường — và cành cây khô cạnh chiếc đèn là nguyên nhân thật.",
+              "en":"The dragon-shaped shadow on the wall — and the dry branch beside the lamp that really cast it.",
+              "fr":"L'ombre en forme de dragon sur le mur — et la branche sèche près de la lampe, sa vraie cause."}},
   "i18n":{
    "vi":{"title":"Chiếc bóng kỳ lạ trong khu vườn",
      "summary":"Một chiếc bóng trên tường thành quái vật, chim khổng lồ và rồng trong mắt mỗi người — cho tới khi cả nhóm lần theo ánh sáng và tìm thấy cành cây khô.",
@@ -175,6 +185,13 @@ def validate(records):
         assert all(d in DOMAINS and d != r["primary_domain"] for d in r["related_domains"])
         assert all(c in CONCEPT_SLUG for c in r["wiki_concepts"]), r
         assert r["i18n"], r["slug"]
+        img = r.get("image")
+        if img:  # cover image standard: assets path + alt/caption per language
+            assert img["src"].startswith("/observatory/assets/"), r["slug"]
+            assert img["thumb"].startswith("/observatory/assets/"), r["slug"]
+            assert img["width"] > 0 and img["height"] > 0, r["slug"]
+            for lang in r["i18n"]:
+                assert img["alt"].get(lang) and img["caption"].get(lang), (r["slug"], lang)
     return True
 
 def shard_records(records, lang):
@@ -187,6 +204,11 @@ def shard_records(records, lang):
              "wiki_concepts","planned_concepts","content_type","status","published",
              "updated","featured","reading_minutes")}
         x.update(r["i18n"][lang])
+        if r.get("image"):
+            img = r["image"]
+            x["image"] = {"src": img["src"], "thumb": img["thumb"],
+                          "width": img["width"], "height": img["height"],
+                          "alt": img["alt"][lang], "caption": img["caption"][lang]}
         x["search"] = norm(" ".join([x["title"], x["summary"], x["question"]] + x["themes"]))
         pub.append(x)
     n = len(pub)
