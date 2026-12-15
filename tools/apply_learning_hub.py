@@ -124,6 +124,8 @@ def level_bar(cfg: dict, levels: list[str]) -> str:
 UI_NEW = {
     "en": {"entry_little": "For little ones", "d_little": "Little ones", "little_title": "For little ones, with a parent",
            "little_lead": "Start here before anything else: tap, listen and play. No reading needed.", "little_open": "Open Little Explorers",
+           "go_roadmap": "Learning roadmaps L0 → L7", "go_roadmap_s": "Mathematics, Language and Computer Science, step by step", "go_explore_s": "8 worlds and 6 pathways across subjects",
+           "explore_title": "Explore across subjects", "explore_lead": "Big worlds and big questions, each made of real pages from several subjects.", "back": "← Learning Hub",
            "entry_world": "Explore the world", "entry_subject": "Choose a subject", "entry_question": "Start from a question",
            "d_domains": "Worlds", "d_ladders": "Ladders", "d_paths": "Pathways", "d_questions": "Questions",
            "domains_title": "Eight worlds to explore", "pathways_title": "Exploration pathways", "pathways_lead": "Big questions, one step at a time, across subjects.",
@@ -131,6 +133,8 @@ UI_NEW = {
            "avail": "Has a page", "plan": "Outline", "what": "What you will do", "gap": "coming"},
     "vi": {"entry_little": "Cho bé bắt đầu", "d_little": "Cho bé", "little_title": "Cho bé bắt đầu, bố mẹ chơi cùng",
            "little_lead": "Bắt đầu từ đây: chạm, nghe và chơi. Bé chưa cần biết chữ.", "little_open": "Mở Bé khám phá",
+           "go_roadmap": "Lộ trình học L0 → L7", "go_roadmap_s": "Toán, Ngôn ngữ và Tin học, đi từng bước", "go_explore_s": "8 thế giới và 6 lộ trình qua nhiều môn",
+           "explore_title": "Khám phá liên môn", "explore_lead": "Những thế giới lớn và câu hỏi lớn, mỗi cái ghép từ các trang thật của nhiều môn.", "back": "← Học tập",
            "entry_world": "Khám phá thế giới", "entry_subject": "Chọn môn học", "entry_question": "Bắt đầu từ câu hỏi",
            "d_domains": "Thế giới", "d_ladders": "Bậc thang", "d_paths": "Lộ trình", "d_questions": "Câu hỏi",
            "domains_title": "Tám thế giới để khám phá", "pathways_title": "Lộ trình khám phá", "pathways_lead": "Câu hỏi lớn, đi từng bước, qua nhiều môn.",
@@ -138,6 +142,8 @@ UI_NEW = {
            "avail": "Có trang để học", "plan": "Mới có khung", "what": "Bạn sẽ làm gì", "gap": "sắp có"},
     "fr": {"entry_little": "Pour les petits", "d_little": "Petits", "little_title": "Pour les petits, avec un parent",
            "little_lead": "Commencez ici : toucher, écouter, jouer. Pas besoin de savoir lire.", "little_open": "Ouvrir Petits explorateurs",
+           "go_roadmap": "Parcours d’apprentissage L0 → L7", "go_roadmap_s": "Mathématiques, langage et informatique, pas à pas", "go_explore_s": "8 mondes et 6 parcours à travers les matières",
+           "explore_title": "Explorer entre les matières", "explore_lead": "De grands mondes et de grandes questions, faits de vraies pages de plusieurs matières.", "back": "← Apprendre",
            "entry_world": "Explorer le monde", "entry_subject": "Choisir une matière", "entry_question": "Partir d’une question",
            "d_domains": "Mondes", "d_ladders": "Échelles", "d_paths": "Parcours", "d_questions": "Questions",
            "domains_title": "Huit mondes à explorer", "pathways_title": "Parcours d’exploration", "pathways_lead": "De grandes questions, pas à pas, à travers les matières.",
@@ -187,9 +193,8 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
     orbit = "".join(
         f'<a class="lh-planet p{i}" href="{st.href(lang, "learn/" + s + "/")}" aria-label="{E(N[s])}" title="{E(N[s])}"><span>{SUBJECT_ICONS[s]}</span></a>'
         for i, s in enumerate(SUBJECTS))
-    dock_items = [("little", "🧸", U["d_little"]), ("journeys", "🛤️", U["d_journeys"]), ("subjects", "📚", U["d_subjects"]), ("foundations", "🪜", U["d_found"]),
-                  ("domains", "🌐", U["d_domains"]), ("questions", "❓", U["d_questions"]), ("connections", "🕸️", U["d_map"]),
-                  ("pathways", "🗺️", U["d_paths"]), ("labs", "🧪", U["d_labs"]), ("integrity", "✅", U["d_int"])]
+    dock_items = [("little", "🧸", U["d_little"]), ("journeys", "🛤️", U["d_journeys"]), ("subjects", "📚", U["d_subjects"]),
+                  ("questions", "❓", U["d_questions"]), ("connections", "🕸️", U["d_map"]), ("labs", "🧪", U["d_labs"]), ("integrity", "✅", U["d_int"])]
     dock = "".join(f'<li><a href="#{a}" data-lh-dock="{a}"><span aria-hidden="true">{ic}</span><b>{E(t)}</b></a></li>' for a, ic, t in dock_items)
     hero = (
         f'<nav class="lh-dock" aria-label="{E(U["dock"])}"><ul>{dock}</ul></nav>'
@@ -197,7 +202,7 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         f'<h1 class="lh-h1">{E(T["headline"])}</h1><p class="lh-lead">{E(T["lead"])}</p>'
         f'<p class="lh-k">{E(T["question"])}</p><div class="lh-ctas">'
         f'<a class="lh-btn lh-btn-main" href="#little">🧸 {E(U["entry_little"])}</a>'
-        f'<a class="lh-btn" href="#domains">🌏 {E(U["entry_world"])}</a>'
+        f'<a class="lh-btn" href="{st.href(lang, "learn/explore/")}">🌏 {E(U["entry_world"])}</a>'
         f'<a class="lh-btn" href="#subjects">📚 {E(U["entry_subject"])}</a>'
         f'<a class="lh-btn" href="#questions">❓ {E(U["entry_question"])}</a></div></div>'
         f'<div class="lh-orbit" role="group" aria-label="{E(U["orbit"])}"><div class="lh-ring"></div><div class="lh-ring r2"></div>'
@@ -224,7 +229,6 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
     for k, j in enumerate(J):
         t = T["journey"][j["id"]]
         lv = "–".join(j["levels"])
-        obj = "".join(f"<li>{E(o)}</li>" for o in t["objectives"])
         more = "".join(f'<a class="lh-pill" href="{st.href(lang, r)}">{link_label(cfg, lessons, lang, r)}</a>' for r in j["more"])
         rungs.append(
             f'<li class="lh-rungrow"><article class="lh-journey" id="journey-{j["slug"]}" data-journey="{j["id"]}">'
@@ -232,8 +236,7 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
             f'<p class="lh-meta"><span class="lh-num">{k + 1}</span>{E(t["stage"])} · {lv} {level_bar(cfg, j["levels"])}</p>'
             f'<h3>{E(t["title"])}</h3>'
             f'<a class="lh-btn lh-btn-main lh-start" href="{st.href(lang, j["start"])}">▶ {link_label(cfg, lessons, lang, j["start"])}</a>'
-            f'<details class="lh-jmore"><summary>＋ {E(U["what"])}</summary><p>{E(t["desc"])}</p><ul class="lh-obj">{obj}</ul>'
-            f'<div class="lh-more"><span class="lh-k">{E(T["then_try"])}</span>{more}</div></details></div></article></li>')
+            f'<div class="lh-more lh-jnext"><span class="lh-k">{E(T["then_try"])}</span>{more}</div></div></article></li>')
     journeys = (
         f'<section class="lh-sec" id="journeys" aria-labelledby="lh-journeys-h"><h2 class="lh-h2" id="lh-journeys-h">🛤️ {E(T["journeys_title"])}</h2>'
         f'<ol class="lh-climb" id="lhClimb">{"".join(rungs)}</ol>'
@@ -242,26 +245,86 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
     return STYLE + hero + kids + cont + journeys
 
 
-def render_middle(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
-    """After the subject cards: foundations and ladders, worlds, questions."""
-    T, U, N = cfg["strings"][lang], UI[lang], SUBJECT_NAMES[lang]
-    g, arch, prog = graph(st.site)
-    J = cfg["journeys"]
-    # 2. Eight exploration domains, icons first; each opens onto real content only.
+def ladder_html(tr: dict, cfg: dict, st: Site, lang: str, heading: str = "h2") -> str:
+    """One L0→L7 ladder, every stage visible (no collapsed content)."""
+    T = cfg["strings"][lang]
+    g, _, _ = graph(st.site)
+    jicon = {j["id"]: j["icon"] for j in cfg["journeys"]}
+    cols = []
+    for sg in tr["stages"]:
+        items = []
+        for it in sg["items"]:
+            link = next((x for x in (ref_link(g, n, lang) for n in targets(g, it["id"])) if x), None)
+            name = E(it["title"][lang])
+            body = f'<a href="{E(link[0])}">{name}</a>' if link else f'<span>{name}</span>'
+            items.append(f'<li class="{"on" if link else "plan"}" data-prog="{it["id"]}"><span class="lh-lv">{it["level"]}</span>{body}</li>')
+        cols.append(f'<div class="lh-stagecol"><p class="lh-stagehead"><span aria-hidden="true">{jicon[sg["journey"]]}</span>'
+                    f'<b>{E(T["journey"][sg["journey"]]["title"])}</b><small>{"–".join(sg["levels"])}</small></p><ol class="lh-items">{"".join(items)}</ol></div>')
+    return (f'<section class="lh-sec lh-track" id="ladder-{tr["id"]}" aria-labelledby="lh-lad-{tr["id"]}"><{heading} class="lh-h2" id="lh-lad-{tr["id"]}">'
+            f'<span aria-hidden="true">{tr["icon"]}</span> {E(tr["title"][lang])}</{heading}><div class="lh-stages">{"".join(cols)}</div></section>')
+
+
+def legend(lang: str) -> str:
+    U = UI[lang]
+    return f'<p class="lh-legend"><span class="on">{E(U["avail"])}</span><span class="plan">{E(U["plan"])}</span></p>'
+
+
+def render_roadmap_main(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
+    T, U = cfg["strings"][lang], UI[lang]
+    _, _, prog = graph(st.site)
+    fcards = []
+    for f in cfg["foundations"]:
+        t = T["foundation"][f["id"]]
+        rel = "".join(f'<a class="lh-pill" href="{st.href(lang, r)}">{link_label(cfg, lessons, lang, r)}</a>' for r in f["related"])
+        fcards.append(f'<article class="lh-found" id="foundation-{f["slug"]}" data-foundation="{f["id"]}"><span class="lh-big" aria-hidden="true">{f["icon"]}</span>'
+                      f'<b>{E(t["title"])}</b><small>{E(t["audience"])}</small><div class="lh-more">{rel}</div></article>')
+    levels = "".join(f'<div><dt>{lv} · {E(T["level_names"][lv][0])}</dt><dd>{E(T["level_names"][lv][1])}</dd></div>' for lv in cfg["levels"])
+    tracks = "".join(ladder_html(tr, cfg, st, lang) for tr in prog["tracks"])
+    jump = "".join(f'<a class="lh-btn" href="#ladder-{tr["id"]}">{tr["icon"]} {E(tr["title"][lang].split(":")[0])}</a>' for tr in prog["tracks"])
+    return (f'<main data-ce-kind="roadmap" class="lh-page">{STYLE}<section class="block"><div class="wrap">'
+            f'<p><a href="{st.href(lang, "learn/")}">{E(U["back"])}</a></p>'
+            f'<h1 class="lh-h1">🪜 {E(U["ladders_title"])}</h1><p class="lh-lead">{E(U["ladders_lead"])}</p><div class="lh-ctas">{jump}</div>'
+            f'<section class="lh-sec" id="foundations" aria-labelledby="lh-found-h"><h2 class="lh-h2" id="lh-found-h">🧱 {E(T["foundations_title"])}</h2>'
+            f'<div class="lh-founds">{"".join(fcards)}</div></section>{legend(lang)}{tracks}'
+            f'<section class="lh-sec" id="levels" aria-labelledby="lh-lv-h"><h2 class="lh-h2" id="lh-lv-h">📶 {E(T["levels_summary"])}</h2>'
+            f'<p class="lh-small">{E(T["levels_note"])}</p><dl class="lh-evidence">{levels}</dl></section></div></section></main>')
+
+
+def render_explore_main(cfg: dict, st: Site, lang: str) -> str:
+    U, N = UI[lang], SUBJECT_NAMES[lang]
+    g, arch, _ = graph(st.site)
     doms = []
     for d in arch["domains"]:
         links = [x for x in (ref_link(g, n, lang) for n in targets(g, f'domain:{d["id"]}')) if x][:6]
         subj = "".join(f'<span title="{E(N[s])}" aria-label="{E(N[s])}">{SUBJECT_ICONS[s]}</span>' for s in d["subjects"])
         refs = "".join(f'<li><a href="{E(u)}"><span aria-hidden="true">{ic}</span>{E(lb)}</a></li>' for u, lb, ic in links)
         slug = d["id"].lower().replace("_", "-")
-        doms.append(
-            f'<details class="lh-dom" id="domain-{slug}" data-domain="{d["id"]}"><summary><span class="lh-big" aria-hidden="true">{d["icon"]}</span>'
-            f'<b>{E(d["title"][lang])}</b></summary><div class="lh-fbody"><p class="lh-dq">{E(d["question"][lang])}</p>'
-            f'<p class="lh-subj" role="list">{subj}</p><ul class="lh-reflist">{refs}</ul></div></details>')
-    domains = (
-        f'<section class="lh-sec" id="domains" aria-labelledby="lh-dom-h"><h2 class="lh-h2" id="lh-dom-h">🌐 {E(U["domains_title"])}</h2>'
-        f'<div class="lh-doms">{"".join(doms)}</div></section>')
-    # 3. First questions and the eight steps (unchanged content, fewer words).
+        doms.append(f'<article class="lh-dom" id="domain-{slug}" data-domain="{d["id"]}"><h3><span class="lh-big" aria-hidden="true">{d["icon"]}</span>{E(d["title"][lang])}</h3>'
+                    f'<p class="lh-dq">{E(d["question"][lang])}</p><p class="lh-subj">{subj}</p><ul class="lh-reflist">{refs}</ul></article>')
+    pws = []
+    for p in arch["pathways"]:
+        steps = []
+        for k, s in enumerate(p["steps"], 1):
+            link = next((x for x in (ref_link(g, n, lang) for n in targets(g, f'pathway:{p["id"]}.{k:02d}')) if x), None)
+            inner = f'<span class="lh-dot">{k}</span><b>{E(s["title"][lang])}</b>'
+            steps.append(f'<li><a href="{E(link[0])}" title="{E(link[1])}">{inner}</a></li>' if link else f'<li class="gap">{inner}<small>{E(U["gap"])}</small></li>')
+        slug = p["id"].lower().replace("_", "-")
+        pws.append(f'<article class="lh-pw" id="{slug}"><h3><span class="lh-big" aria-hidden="true">{p["icon"]}</span><span><b>{E(p["title"][lang])}</b>'
+                   f'<small>{E(p["question"][lang])}</small></span></h3><ol class="lh-rail">{"".join(steps)}</ol></article>')
+    return (f'<main data-ce-kind="explore" class="lh-page">{STYLE}<section class="block"><div class="wrap">'
+            f'<p><a href="{st.href(lang, "learn/")}">{E(U["back"])}</a></p>'
+            f'<h1 class="lh-h1">🌐 {E(U["explore_title"])}</h1><p class="lh-lead">{E(U["explore_lead"])}</p>'
+            f'<div class="lh-ctas"><a class="lh-btn" href="#domains">🌐 {E(U["domains_title"])}</a><a class="lh-btn" href="#pathways">🗺️ {E(U["pathways_title"])}</a></div>'
+            f'<section class="lh-sec" id="domains" aria-labelledby="lh-dom-h"><h2 class="lh-h2" id="lh-dom-h">🌐 {E(U["domains_title"])}</h2><div class="lh-doms">{"".join(doms)}</div></section>'
+            f'<section class="lh-sec" id="pathways" aria-labelledby="lh-pw-h"><h2 class="lh-h2" id="lh-pw-h">🗺️ {E(U["pathways_title"])}</h2>'
+            f'<p class="lh-small">{E(U["pathways_lead"])}</p><div class="lh-pws">{"".join(pws)}</div></section></div></section></main>')
+
+
+def render_middle(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
+    """After the subject cards: the two deeper pages, then first questions."""
+    T, U = cfg["strings"][lang], UI[lang]
+    go = (f'<div class="lh-go"><a href="{st.href(lang, "learn/roadmap/")}"><span aria-hidden="true">🪜</span><b>{E(U["go_roadmap"])}</b><small>{E(U["go_roadmap_s"])}</small></a>'
+          f'<a href="{st.href(lang, "learn/explore/")}"><span aria-hidden="true">🌐</span><b>{E(U["explore_title"])}</b><small>{E(U["go_explore_s"])}</small></a></div>')
     qs = "".join(
         f'<li><a href="{st.href(lang, m["route"])}"><span class="lh-qicon" aria-hidden="true">{m["icon"]}</span>'
         f'<span class="lh-qt">{m["title"]}</span><small>{m["subject"]}</small></a></li>' for m in (lessons[s] for s in cfg["lessons"]))
@@ -269,60 +332,15 @@ def render_middle(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         f'<section class="lh-sec" id="questions" aria-labelledby="lh-q-h"><div class="lh-qhead"><h2 class="lh-h2" id="lh-q-h">❓ {E(T["questions_title"])}</h2>'
         f'<div class="lh-arrows"><button type="button" data-lh-scroll="-1" aria-label="{E(U["prev"])}">←</button><button type="button" data-lh-scroll="1" aria-label="{E(U["next"])}">→</button></div></div>'
         f'<ul class="lh-questions" id="lhQuestions" tabindex="0" aria-labelledby="lh-q-h">{qs}</ul></section>')
-    # 4. Foundations (kept), then the ladders that grow out of them.
-    fcards = []
-    for f in cfg["foundations"]:
-        t = T["foundation"][f["id"]]
-        br = "".join(f"<li>{E(b)}</li>" for b in t["branches"])
-        rel = "".join(f'<a class="lh-pill" href="{st.href(lang, r)}">{link_label(cfg, lessons, lang, r)}</a>' for r in f["related"])
-        extra = f'<p class="lh-small">{E(T["formal_math"])}</p>' if f["id"] == "FOUNDATION.MATHEMATICAL_THINKING" else ""
-        fcards.append(
-            f'<details class="lh-found" id="foundation-{f["slug"]}" data-foundation="{f["id"]}"><summary>'
-            f'<span class="lh-big" aria-hidden="true">{f["icon"]}</span><b>{E(t["title"])}</b><small>{E(t["audience"])}</small></summary>'
-            f'<div class="lh-fbody"><p>{E(t["desc"])}</p><ul class="lh-branches">{br}</ul>{extra}'
-            f'<div class="lh-more"><span class="lh-k">{E(T["related"])}</span>{rel}</div></div></details>')
-    found = f'<div class="lh-founds">{"".join(fcards)}</div>'
-    jicon = {j["id"]: j["icon"] for j in J}
-    tracks = []
-    for tr in prog["tracks"]:
-        stages = []
-        for i, sg in enumerate(tr["stages"]):
-            items = []
-            for it in sg["items"]:
-                link = next((x for x in (ref_link(g, n, lang) for n in targets(g, it["id"])) if x), None)
-                name = E(it["title"][lang])
-                body = f'<a href="{E(link[0])}">{name}</a>' if link else f'<span>{name}</span>'
-                items.append(f'<li class="{"on" if link else "plan"}" data-prog="{it["id"]}"><span class="lh-lv">{it["level"]}</span>{body}</li>')
-            stages.append(
-                f'<details class="lh-rung"{" open" if i == 0 else ""}><summary><span aria-hidden="true">{jicon[sg["journey"]]}</span>'
-                f'<b>{E(T["journey"][sg["journey"]]["title"])}</b><small>{"–".join(sg["levels"])}</small></summary><ol class="lh-items">{"".join(items)}</ol></details>')
-        tracks.append(f'<div class="lh-track" id="ladder-{tr["id"]}"><h3 class="lh-h3"><span aria-hidden="true">{tr["icon"]}</span> {E(tr["title"][lang])}</h3>{"".join(stages)}</div>')
-    levels = "".join(f'<div><dt>{lv} · {E(T["level_names"][lv][0])}</dt><dd>{E(T["level_names"][lv][1])}</dd></div>' for lv in cfg["levels"])
-    ladders = (
-        f'<section class="lh-sec" id="foundations" aria-labelledby="lh-found-h"><h2 class="lh-h2" id="lh-found-h">🪜 {E(U["ladders_title"])}</h2>'
-        f'<p class="lh-small">{E(U["ladders_lead"])}</p>{found}<p class="lh-legend" id="ladders"><span class="on">{E(U["avail"])}</span><span class="plan">{E(U["plan"])}</span></p>'
-        f'<div class="lh-ladders">{"".join(tracks)}</div>'
-        f'<details class="lh-levels"><summary>📶 {E(T["levels_summary"])}</summary><p class="lh-small">{E(T["levels_note"])}</p><dl>{levels}</dl></details></section>')
-    return ladders + domains + questions
+    return go + questions
 
 
-def render_pathways(st: Site, lang: str) -> str:
-    g, arch, _ = graph(st.site)
+def math_ladder(cfg: dict, st: Site, lang: str) -> str:
+    _, _, prog = graph(st.site)
+    tr = next(t for t in prog["tracks"] if t["id"] == "mathematics")
     U = UI[lang]
-    cards = []
-    for i, p in enumerate(arch["pathways"]):
-        steps = []
-        for k, s in enumerate(p["steps"], 1):
-            link = next((x for x in (ref_link(g, n, lang) for n in targets(g, f'pathway:{p["id"]}.{k:02d}')) if x), None)
-            name = E(s["title"][lang])
-            inner = f'<span class="lh-dot">{k}</span><b>{name}</b>'
-            steps.append(f'<li><a href="{E(link[0])}" title="{E(link[1])}">{inner}</a></li>' if link else f'<li class="gap">{inner}<small>{E(U["gap"])}</small></li>')
-        slug = p["id"].lower().replace("_", "-")
-        cards.append(
-            f'<details class="lh-pw" id="{slug}"{" open" if i == 0 else ""}><summary><span class="lh-big" aria-hidden="true">{p["icon"]}</span>'
-            f'<span><b>{E(p["title"][lang])}</b><small>{E(p["question"][lang])}</small></span></summary><ol class="lh-rail">{"".join(steps)}</ol></details>')
-    return (f'<section class="lh-sec" id="pathways" aria-labelledby="lh-pw-h"><h2 class="lh-h2" id="lh-pw-h">🗺️ {E(U["pathways_title"])}</h2>'
-            f'<p class="lh-small">{E(U["pathways_lead"])}</p><div class="lh-pws">{"".join(cards)}</div></section>')
+    return (STYLE + legend(lang) + ladder_html(tr, cfg, st, lang)
+            + f'<p class="lh-small"><a href="{st.href(lang, "learn/roadmap/")}">🪜 {E(U["go_roadmap"])} →</a></p>\n')
 
 
 # Seven nodes on one circle (Computer Science, planned, next to Mathematics), so no link crosses a node.
@@ -347,7 +365,7 @@ def render_links(cfg: dict, st: Site, lang: str) -> str:
     for s, (x, y) in NODE_XY.items():
         planned = s == "computer-science"
         label = f'{N[s]} ({U["planned"]})' if planned else N[s]
-        href = "#ladder-computer-science" if planned else st.href(lang, f"learn/{s}/")
+        href = st.href(lang, "learn/roadmap/") + "#ladder-computer-science" if planned else st.href(lang, f"learn/{s}/")
         nodes.append(
             f'<a href="{href}" class="lh-node{" lh-planned" if planned else ""}" data-node="{s}" aria-label="{E(label)}">'
             f'<circle cx="{x}" cy="{y}" r="{38 if planned else 44}"/><text x="{x}" y="{y + 9}" class="lh-nico" text-anchor="middle">{SUBJECT_ICONS[s]}</text>'
@@ -357,7 +375,7 @@ def render_links(cfg: dict, st: Site, lang: str) -> str:
     return (
         f'<section class="lh-sec lh-links" id="connections" aria-labelledby="lh-links-h"><h2 class="lh-h2" id="lh-links-h">🕸️ {E(C["title"])}</h2>'
         f'<div class="lh-mapwrap"><div>{svg}<p class="lh-mapinfo" id="lhMapInfo" aria-live="polite">{E(U["map_hint"])}</p>'
-        f'<details class="lh-list"><summary>{E(U["list"])}</summary><p class="lh-small">{E(C["lead"])}</p><ul>{"".join(items)}</ul></details></div>'
+        f'<ul class="sr-only lh-srlist">{"".join(items)}</ul></div>'
         f'</div></section>')
 
 
@@ -389,7 +407,7 @@ def transform(page: str, cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         page = page.replace(m.group(0), "<!--lh:labsold--><!--/lh:labsold-->" + m.group(2), 1)
     else:
         labs_title = re.search(r'<h2 class="lh-h2" id="labs">([^<]*)</h2>', page).group(1)
-    page = region(page, "labs", render_middle(cfg, lessons, st, lang) + render_links(cfg, st, lang) + render_pathways(st, lang)
+    page = region(page, "labs", render_middle(cfg, lessons, st, lang) + render_links(cfg, st, lang)
                   + f'<h2 class="lh-h2" id="labs">{labs_title}</h2>\n',
                   re.escape(H3) + r'[^<]*</h3>\n(?=<form class="hub-filters")')
     # G. Resources: heading level, and buttons that say what they open.
@@ -521,6 +539,19 @@ STYLE = """<style>
 .lh-ltiles a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 6px;border-radius:22px;background:var(--surface);border:2px solid var(--border);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
 .lh-ltiles a:hover,.lh-ltiles a:focus-visible{transform:translateY(-4px) rotate(-2deg);border-color:var(--gold2)}
 .lh-ltiles span{font-size:2.6rem;line-height:1}.lh-ltiles b{font-size:.88rem;color:var(--heading)}
+.lh-page .lh-h1{margin-top:.4em}
+.lh-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0}
+.lh-go a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:16px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.lh-go a:hover,.lh-go a:focus-visible{transform:translateY(-3px);border-color:var(--gold2)}
+.lh-go span{grid-row:1/3;font-size:2.4rem}.lh-go b{color:var(--heading);font-size:1.1rem}.lh-go small{color:var(--text-muted)}
+.lh-stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;align-items:start}
+.lh-stagecol{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:12px 12px 4px;min-width:0}
+.lh-stagehead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:.92rem}.lh-stagehead b{color:var(--heading)}.lh-stagehead small{color:var(--text-muted)}
+article.lh-found{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px 10px}
+article.lh-found small{color:var(--text-muted);font-size:.8rem}article.lh-found b{color:var(--heading)}
+article.lh-dom{padding:14px 16px}article.lh-dom h3,article.lh-pw h3{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-family:var(--font-display);color:var(--heading);font-size:1.15rem}
+article.lh-pw h3{padding:14px 18px 0}article.lh-pw h3 b{display:block}article.lh-pw h3 small{display:block;font-family:inherit;font-weight:400;font-size:.88rem;color:var(--text-muted)}
+.lh-page .lh-doms{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
 .lh-climb{list-style:none;padding:0;margin:18px 0 6px;position:relative;--p:0}
 .lh-climb::before,.lh-climb::after{content:"";position:absolute;left:50%;top:0;width:6px;margin-left:-3px;border-radius:6px}
 .lh-climb::before{bottom:0;background:var(--border)}
@@ -533,6 +564,7 @@ STYLE = """<style>
 .lh-rungrow:nth-child(even) .lh-jbody{grid-column:1}
 .lh-jbody h3{margin:2px 0 12px;font-family:var(--font-display);color:var(--heading);font-size:1.3rem}
 .lh-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--action-bg);color:var(--action-text);font-size:.8rem;margin-right:6px}
+.lh-srlist{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.lh-jnext{margin-top:12px}
 .lh-jmore{margin-top:10px}.lh-jmore summary{cursor:pointer;color:var(--text-muted);font-weight:700;min-height:36px;display:flex;align-items:center}
 .lh-jmore p{margin:4px 0;color:var(--text-muted)}
 .lh-doms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;gap:12px;align-items:start}
@@ -580,7 +612,7 @@ STYLE = """<style>
 html[data-theme="white"] .lh-btn-main,html[data-theme="white"] .lh-dock a.is-on{background:#0369A1}
 html[data-theme="white"] .lh-eyebrow,html[data-theme="white"] .lh-status{color:#8A5A12}
 @media(max-width:1000px){.lh-founds{grid-template-columns:repeat(3,minmax(0,1fr))}.lh-doms{grid-template-columns:repeat(4,minmax(0,1fr))}.lh-ladders{grid-template-columns:1fr}.lh-mapwrap{grid-template-columns:1fr}.lh-steps ol{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.lh-steps ol::before{display:none}}
-@media(max-width:700px){.lh-ltiles{grid-template-columns:repeat(3,minmax(0,1fr))}.lh-hero{grid-template-columns:1fr}.lh-orbit{width:min(80%,300px);order:-1}.lh-ctas .lh-btn{flex:1 1 100%;justify-content:center}
+@media(max-width:700px){.lh-stages,.lh-go{grid-template-columns:1fr}.lh-ltiles{grid-template-columns:repeat(3,minmax(0,1fr))}.lh-hero{grid-template-columns:1fr}.lh-orbit{width:min(80%,300px);order:-1}.lh-ctas .lh-btn{flex:1 1 100%;justify-content:center}
  .lh-founds,.lh-doms{grid-template-columns:repeat(2,minmax(0,1fr))}
  .lh-climb::before,.lh-climb::after{left:34px}
  .lh-rungrow{grid-template-columns:68px 1fr;gap:10px}.lh-journey .lh-stone{grid-column:1;width:64px;height:64px;font-size:1.9rem;align-self:start}
@@ -676,8 +708,26 @@ def apply(site: Path, config: Path) -> list[Path]:
     cfg = load_config(config)
     st = Site(site)
     done = []
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import publish_little_explorers as lx
     for lang in LANGS:
         lessons = {s: lesson_meta(site, lang, s) for s in cfg["lessons"]}
+        U = UI[lang]
+        for slug, title, desc, main in (
+                ("roadmap", U["go_roadmap"], U["ladders_lead"], lambda: render_roadmap_main(cfg, lessons, st, lang)),
+                ("explore", U["explore_title"], U["explore_lead"], lambda: render_explore_main(cfg, st, lang))):
+            out = site / lang / "learn" / slug / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            html_ = lx.shell(site, lang, slug, title, desc, main())
+            if not out.exists() or out.read_text(encoding="utf-8") != html_:
+                out.write_text(html_, encoding="utf-8")
+            done.append(out)
+        mp = site / lang / "learn" / "math" / "index.html"
+        mpage = mp.read_text(encoding="utf-8")
+        mnew = region(mpage, "mathladder", math_ladder(cfg, st, lang), r'(?=<div class="cehub-filters math-filters")')
+        if mnew != mpage:
+            mp.write_text(mnew, encoding="utf-8")
         path = site / lang / "learn" / "index.html"
         page = path.read_text(encoding="utf-8")
         new = transform(page, cfg, lessons, st, lang)

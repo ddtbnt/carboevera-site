@@ -25,6 +25,8 @@ def main():
             for it in a.get("items", []):
                 assert E(it["name"][lang]) in main_, f"{lang}: {a['id']}/{it['id']} name not in static HTML"
         assert f'<link rel="canonical" href="https://carboevera.com/{lang}/learn/little/">' in page, f"{lang}: canonical"
+        for l2 in lx.LANGS:
+            assert f'href="/{l2}/learn/little/" data-ce-lang="{l2}"' in page, f"{lang}: language switch to {l2}"
         assert "day-night/\" data-ce-lang" not in page and "lessonCanvas" not in page, f"{lang}: template leftovers"
         for h in re.findall(r'\shref="(/[^"#?]*)', main_):
             t = SITE / h.lstrip("/")

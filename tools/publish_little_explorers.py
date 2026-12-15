@@ -241,6 +241,20 @@ def head_for(page: str, lang: str, title: str, desc: str) -> str:
     return head
 
 
+def shell(site: Path, lang: str, slug: str, title: str, desc: str, main_html: str) -> str:
+    """A full page at /{lang}/learn/<slug>/ around main_html, in the shell of a Learn page."""
+    tpl = (site / lang / TEMPLATE / "index.html").read_text(encoding="utf-8")
+    a, b = tpl.find("<main"), tpl.find("</main>")
+    body_open = re.sub(rf'href="/(en|vi|fr)/{TEMPLATE}/" data-ce-lang=', rf'href="/\1/learn/{slug}/" data-ce-lang=', tpl[tpl.find("<body"):a])
+    assert f"/{TEMPLATE}/" not in body_open, "template route left in header"
+    after = tpl[b + len("</main>"):]
+    # drop the template lesson's own inline script, keep site scripts and footer
+    after = re.sub(r"^\n<script>\n\(function\(\)\{var c=document\.getElementById\('lessonCanvas'\).*?</script>", "", after, count=1, flags=re.S)
+    assert "lessonCanvas" not in after, "template script not removed"
+    head = head_for(tpl, lang, title, desc).replace("/learn/little/", f"/learn/{slug}/")
+    return head + body_open + main_html + after
+
+
 def build(site: Path, cfg_path: Path) -> list[Path]:
     cfg = load(cfg_path)
     out = []
@@ -253,16 +267,8 @@ def build(site: Path, cfg_path: Path) -> list[Path]:
             src = (site / lang / r / "index.html").read_text(encoding="utf-8")
             t = re.search(r'<h2 class="sec">(.*?)</h2>', src, re.S).group(1).strip()
             cfg["_next_labels"][lang].append((r, re.sub(r"<[^>]+>", "", t)))
-        tpl = (site / lang / TEMPLATE / "index.html").read_text(encoding="utf-8")
         S = cfg["strings"][lang]
-        a, b = tpl.find("<main"), tpl.find("</main>")
-        body_open = re.sub(rf'href="/(en|vi|fr)/{TEMPLATE}/" data-ce-lang=', r'href="/\1/learn/little/" data-ce-lang=', tpl[tpl.find("<body"):a])
-        assert f"/{TEMPLATE}/" not in body_open, "template route left in header"
-        after = tpl[b + len("</main>"):]
-        # drop the template lesson's own inline script, keep site scripts and footer
-        after = re.sub(r"^\n<script>\n\(function\(\)\{var c=document\.getElementById\('lessonCanvas'\).*?</script>", "", after, count=1, flags=re.S)
-        assert "lessonCanvas" not in after, "template script not removed"
-        page = head_for(tpl, lang, S["title"], S["desc"]) + body_open + render_main(cfg, lang, href) + after
+        page = shell(site, lang, cfg["slug"], S["title"], S["desc"], render_main(cfg, lang, href))
         path = site / lang / "learn" / cfg["slug"] / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.exists() or path.read_text(encoding="utf-8") != page:

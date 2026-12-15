@@ -41,3 +41,9 @@ animal, body and position names) and makes no science claims.
 Every word is in the static HTML. JavaScript adds read-aloud through the browser's own speech in the page language
 (no audio files, and silent where the device has no voice) plus small tap games. Ladder items PROG.MATH.01–03, 05–07, 09, 10, 12,
 PROG.LANG.01–03, 05 and PROG.CS.03 now link to these activities (`play:<id>` refs).
+
+## Where the ladders live
+The landing page stays short: little ones, the five-stage journey, subjects, first questions, the subject map, labs.
+Full ladders are on `/{lang}/learn/roadmap/` (with the five foundations and the L0–L7 table). The Mathematics ladder is also
+shown at the top of the Mathematics page (region `lh:mathladder`). The 8 worlds and 6 pathways are on `/{lang}/learn/explore/`.
+Every item on those pages is visible: no collapsed lists.

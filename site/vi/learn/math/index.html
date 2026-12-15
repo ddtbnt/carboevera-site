@@ -114,7 +114,195 @@ a.topic-item:hover,button.topic-item:hover{border-color:var(--link);color:var(--
 <div class="subj-stats"><div class="subj-stat"><strong>13</strong><span>chương</span></div>
 <div class="subj-stat"><strong>143</strong><span>chủ đề</span></div>
 <div class="subj-stat"><strong>12</strong><span>Đã có bài</span></div></div></div>
-<div class="cehub-filters math-filters" role="search">
+<!--lh:mathladder--><style>
+.lh-dock{position:sticky;top:var(--lh-top,64px);z-index:40;margin:0 0 14px;background:color-mix(in srgb,var(--canvas,var(--surface)) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.lh-dock ul{list-style:none;margin:0 auto;padding:8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.lh-dock ul::-webkit-scrollbar{display:none}
+.lh-dock a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--border);color:var(--text);text-decoration:none;white-space:nowrap;font-size:.9rem;background:var(--surface)}
+.lh-dock a.is-on{background:var(--action-bg);color:var(--action-text);border-color:transparent}
+.lh-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,4vw,48px);align-items:center;padding:clamp(18px,4vw,48px) 0 8px}
+.lh-eyebrow{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;margin:0}
+.lh-h1{font-family:var(--font-display);color:var(--heading);font-size:clamp(2rem,5.4vw,3.6rem);line-height:1.05;margin:.2em 0 .3em;letter-spacing:-.01em}
+.lh-lead{color:var(--text-muted);font-size:clamp(1rem,1.6vw,1.2rem);max-width:46ch;margin:0 0 22px}
+.lh-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.lh-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-weight:700;background:var(--surface-raised);transition:transform .15s ease}
+.lh-btn:hover{transform:translateY(-2px)}
+.lh-btn-main{background:var(--action-bg);color:var(--action-text);border-color:transparent}
+.lh-orbit{position:relative;aspect-ratio:1;width:min(100%,420px);margin:0 auto}
+.lh-ring{position:absolute;inset:6%;border-radius:50%;border:1.5px dashed var(--border)}
+.lh-ring.r2{inset:26%;border-style:solid;opacity:.6}
+.lh-core{position:absolute;inset:34%;display:grid;place-items:center;font-size:clamp(3rem,9vw,5.5rem);border-radius:50%;background:radial-gradient(circle,var(--surface-raised),transparent 70%)}
+.lh-spin{position:absolute;inset:0;animation:lh-rot 60s linear infinite}
+.lh-orbit:hover .lh-spin,.lh-orbit:focus-within .lh-spin{animation-play-state:paused}
+.lh-planet{position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;margin:-9.5% 0 0 -9.5%;display:grid;place-items:center;border-radius:50%;background:var(--surface);border:1px solid var(--border);text-decoration:none;font-size:clamp(1.4rem,3.6vw,2.2rem);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.lh-planet span{display:block;animation:lh-rot 60s linear infinite reverse}
+.lh-orbit:hover .lh-planet span,.lh-orbit:focus-within .lh-planet span{animation-play-state:paused}
+.lh-planet:hover,.lh-planet:focus-visible{border-color:var(--gold2);transform:scale(1.12)}
+.p0{transform:rotate(0deg) translate(0,-210%) rotate(0deg)}
+.p1{transform:rotate(60deg) translate(0,-210%) rotate(-60deg)}
+.p2{transform:rotate(120deg) translate(0,-210%) rotate(-120deg)}
+.p3{transform:rotate(180deg) translate(0,-210%) rotate(-180deg)}
+.p4{transform:rotate(240deg) translate(0,-210%) rotate(-240deg)}
+.p5{transform:rotate(300deg) translate(0,-210%) rotate(-300deg)}
+@keyframes lh-rot{to{transform:rotate(360deg)}}
+.lh-big{font-size:2.6rem;line-height:1}
+.lh-found summary small{color:var(--text-muted);font-size:.8rem;border:1px solid var(--border);border-radius:999px;padding:1px 10px}
+.lh-note,.lh-small{font-size:.88rem;color:var(--text-muted);margin:8px 0}
+.lh-h2{font-family:var(--font-display);color:var(--heading);font-size:clamp(1.4rem,3vw,2rem);margin:40px 0 12px;scroll-margin-top:130px}
+.lh-h3{font-family:var(--font-display);color:var(--heading);font-size:1.15rem;margin:22px 0 8px}
+.lh-continue{border:1px dashed var(--border);border-radius:18px;padding:10px 18px;margin:16px 0 0}
+.lh-continue .lh-h2{margin:4px 0;font-size:1.1rem}
+.lh-recent{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:6px 0}
+.lh-recent a,.lh-pill{display:inline-flex;min-height:36px;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:.88rem;background:var(--surface-raised)}
+.lh-link{background:none;border:0;padding:0;color:var(--link,var(--gold2));font:inherit;text-decoration:underline;cursor:pointer}
+.lh-meta{font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lh-lvbar{display:inline-flex;gap:3px}.lh-lvbar i{width:14px;height:8px;border-radius:3px;background:var(--border)}.lh-lvbar i.on{background:var(--gold2)}
+.lh-obj{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.lh-obj li{background:var(--surface-raised);border-radius:14px;padding:10px 12px 10px 36px;position:relative;font-size:.92rem;color:var(--text)}
+.lh-obj li::before{content:"✓";position:absolute;left:12px;top:9px;color:var(--gold2);font-weight:800}
+.lh-jfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.lh-more{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lh-k{font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.lh-levels{margin:6px 0}.lh-levels summary,.lh-list summary{cursor:pointer;font-weight:700;color:var(--text);min-height:36px;display:flex;align-items:center}
+.lh-levels dl,.lh-evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0}
+.lh-levels dl div,.lh-evidence div{border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:var(--surface)}
+.lh-levels dt,.lh-evidence dt{font-weight:700;color:var(--heading)}.lh-levels dd,.lh-evidence dd{margin:2px 0 0;color:var(--text-muted);font-size:.85rem}
+.lh-eicon{font-size:1.5rem;margin-right:8px;vertical-align:-4px}
+.lh-qhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lh-arrows{display:flex;gap:6px}.lh-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.1rem;cursor:pointer}
+.lh-questions{list-style:none;padding:4px 2px 14px;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,230px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin}
+.lh-questions li{scroll-snap-align:start}
+.lh-questions a{display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box;padding:18px;border-radius:22px;background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.lh-questions a:hover,.lh-questions a:focus-visible{transform:translateY(-4px);border-color:var(--gold2)}
+.lh-qicon{font-size:2.8rem;line-height:1}.lh-qt{font-weight:700;color:var(--heading);line-height:1.3}.lh-questions small{color:var(--text-muted);margin-top:auto}
+.lh-steps ol{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;position:relative}
+.lh-steps ol::before{content:"";position:absolute;left:6%;right:6%;top:28px;height:3px;background:var(--border)}
+.lh-steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.82rem;color:var(--text)}
+.lh-steps li span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--surface);border:2px solid var(--border);font-size:1.6rem;transition:border-color .3s ease,transform .3s ease}
+.lh-steps li.is-lit span{border-color:var(--gold2);transform:scale(1.08)}
+.lh-founds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+.lh-found{background:var(--surface);border:1px solid var(--border);border-radius:22px;scroll-margin-top:130px}
+.lh-found summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:18px 10px;border-radius:22px}
+.lh-found summary::-webkit-details-marker{display:none}
+.lh-found summary b{color:var(--heading)}
+.lh-found[open]{grid-column:1/-1}
+.lh-found[open] summary{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding-bottom:4px}
+.lh-fbody{padding:0 18px 18px}
+.lh-branches{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0}
+.lh-branches li{font-size:.85rem;border-radius:999px;padding:4px 12px;background:var(--surface-raised);color:var(--text)}
+.lh-status{font-weight:700;color:var(--gold2);font-size:.88rem}
+.lh-mapwrap{max-width:640px;margin:0 auto}
+.lh-map{width:100%;height:auto;display:block}
+.lh-edges line{stroke:var(--text-muted);stroke-opacity:.35;stroke-linecap:round;transition:stroke .2s ease,opacity .2s ease}
+.lh-edges line.lh-planned{stroke-dasharray:6 8;stroke-width:3}
+.lh-map.is-focus .lh-edges line{opacity:.15}.lh-map.is-focus .lh-edges line.is-on{opacity:1;stroke:var(--gold2);stroke-opacity:1}
+.lh-node circle{fill:var(--surface);stroke:var(--border);stroke-width:2;transition:stroke .2s ease}
+.lh-node.lh-planned circle{stroke-dasharray:5 5}
+.lh-node:hover circle,.lh-node:focus-visible circle,.lh-node.is-on circle{stroke:var(--gold2);stroke-width:3}
+.lh-node:focus{outline:none}.lh-node:focus-visible circle{stroke-width:4}
+.lh-nico{font-size:34px}.lh-nlab{font-size:17px;font-weight:700;fill:var(--text)}
+.lh-mapinfo{min-height:1.5em;font-weight:700;color:var(--heading);text-align:center;margin:4px 0}
+.lh-list ul{margin:6px 0;padding-left:1.1em;font-size:.88rem}
+.lh-evidence div{text-align:left}
+.lh-js .lh-reveal{transform:translateY(18px);transition:transform .6s ease}
+.lh-js .lh-reveal.is-in{transform:none}
+.hub-lab p{font-size:.95rem;line-height:1.45}.hub-lab h3{font-size:1.05rem!important}.hub-lab{transition:transform .18s ease,border-color .18s ease}.hub-lab:hover{transform:translateY(-3px);border-color:var(--gold2)}
+.hub-subj{transition:transform .18s ease,border-color .18s ease}
+.hub-subj:hover{transform:translateY(-4px);border-color:var(--gold2)}
+.hub-subj>div[aria-hidden]{font-size:2.6rem!important}
+.hub-subj>p:not(.meta){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lh-hero-text .lh-k{display:block;margin:0 0 10px}
+.lh-sec{min-width:0;max-width:100%}.lh-questions,.lh-rail{max-width:100%;min-width:0}
+.lh-little{background:linear-gradient(135deg,color-mix(in srgb,var(--gold2) 14%,var(--surface)),var(--surface));border:1px solid var(--border);border-radius:28px;padding:clamp(14px,3vw,28px)}
+.lh-little .lh-h2{margin-top:0}
+.lh-ltiles{list-style:none;padding:0;margin:6px 0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.lh-ltiles a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 6px;border-radius:22px;background:var(--surface);border:2px solid var(--border);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.lh-ltiles a:hover,.lh-ltiles a:focus-visible{transform:translateY(-4px) rotate(-2deg);border-color:var(--gold2)}
+.lh-ltiles span{font-size:2.6rem;line-height:1}.lh-ltiles b{font-size:.88rem;color:var(--heading)}
+.lh-page .lh-h1{margin-top:.4em}
+.lh-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0}
+.lh-go a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:16px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.lh-go a:hover,.lh-go a:focus-visible{transform:translateY(-3px);border-color:var(--gold2)}
+.lh-go span{grid-row:1/3;font-size:2.4rem}.lh-go b{color:var(--heading);font-size:1.1rem}.lh-go small{color:var(--text-muted)}
+.lh-stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;align-items:start}
+.lh-stagecol{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:12px 12px 4px;min-width:0}
+.lh-stagehead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:.92rem}.lh-stagehead b{color:var(--heading)}.lh-stagehead small{color:var(--text-muted)}
+article.lh-found{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px 10px}
+article.lh-found small{color:var(--text-muted);font-size:.8rem}article.lh-found b{color:var(--heading)}
+article.lh-dom{padding:14px 16px}article.lh-dom h3,article.lh-pw h3{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-family:var(--font-display);color:var(--heading);font-size:1.15rem}
+article.lh-pw h3{padding:14px 18px 0}article.lh-pw h3 b{display:block}article.lh-pw h3 small{display:block;font-family:inherit;font-weight:400;font-size:.88rem;color:var(--text-muted)}
+.lh-page .lh-doms{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.lh-climb{list-style:none;padding:0;margin:18px 0 6px;position:relative;--p:0}
+.lh-climb::before,.lh-climb::after{content:"";position:absolute;left:50%;top:0;width:6px;margin-left:-3px;border-radius:6px}
+.lh-climb::before{bottom:0;background:var(--border)}
+.lh-climb::after{height:calc(var(--p) * 100%);background:linear-gradient(var(--gold2),#3DA5D9);transition:height .15s linear}
+.lh-rungrow{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;margin:0 0 clamp(26px,6vw,64px);position:relative;z-index:1}
+.lh-journey{display:contents}
+.lh-journey .lh-stone{grid-column:2;justify-self:center;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;font-size:2.6rem;background:var(--surface);border:3px solid var(--border);transition:transform .4s ease,border-color .4s ease,box-shadow .4s ease}
+.lh-rungrow.is-in .lh-stone{border-color:var(--gold2);transform:scale(1.08);box-shadow:0 0 0 8px color-mix(in srgb,var(--gold2) 20%,transparent)}
+.lh-jbody{grid-column:3;grid-row:1;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px 18px;scroll-margin-top:140px}
+.lh-rungrow:nth-child(even) .lh-jbody{grid-column:1}
+.lh-jbody h3{margin:2px 0 12px;font-family:var(--font-display);color:var(--heading);font-size:1.3rem}
+.lh-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--action-bg);color:var(--action-text);font-size:.8rem;margin-right:6px}
+.lh-srlist{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.lh-jnext{margin-top:12px}
+.lh-jmore{margin-top:10px}.lh-jmore summary{cursor:pointer;color:var(--text-muted);font-weight:700;min-height:36px;display:flex;align-items:center}
+.lh-jmore p{margin:4px 0;color:var(--text-muted)}
+.lh-doms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;gap:12px;align-items:start}
+.lh-dom,.lh-pw,.lh-track{background:var(--surface);border:1px solid var(--border);border-radius:22px}
+.lh-dom summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:20px 10px;border-radius:22px;transition:transform .18s ease}
+.lh-dom summary:hover{transform:translateY(-3px)}
+.lh-dom summary::-webkit-details-marker,.lh-pw summary::-webkit-details-marker,.lh-rung summary::-webkit-details-marker{display:none}
+.lh-dom summary b{color:var(--heading)}
+.lh-dom[open]{grid-column:1/-1}.lh-dom[open] summary{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding-bottom:4px}
+.lh-dq{font-weight:700;color:var(--heading)!important}
+.lh-subj{display:flex;flex-wrap:wrap;gap:8px;font-size:1.5rem;margin:8px 0}
+.lh-reflist{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:8px}
+.lh-reflist a{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 12px;border-radius:14px;background:var(--surface-raised);color:var(--text);text-decoration:none;font-size:.9rem}
+.lh-reflist a:hover{outline:1px solid var(--gold2)}
+.lh-ladders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.lh-track{padding:6px 14px 12px}.lh-track .lh-h3{margin:10px 0 6px}
+.lh-rung{border-top:1px solid var(--border)}
+.lh-rung summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:46px;font-size:.95rem}
+.lh-rung summary b{color:var(--heading);flex:1}.lh-rung summary small{color:var(--text-muted);font-variant-numeric:tabular-nums}
+.lh-items{list-style:none;margin:0 0 10px;padding:0 0 0 14px;border-left:3px solid var(--border)}
+.lh-items li{position:relative;display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:.9rem;color:var(--text)}
+.lh-items li::before{content:"";position:absolute;left:-21px;top:11px;width:11px;height:11px;border-radius:50%;background:var(--surface);border:2px dashed var(--border)}
+.lh-items li.on::before{background:var(--gold2);border:2px solid var(--gold2)}
+.lh-items li.plan{color:var(--text-muted)}
+.lh-items a{color:var(--text);font-weight:700}
+.lh-lv{flex:0 0 auto;font-size:.72rem;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--surface-raised);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.lh-legend{display:flex;gap:16px;font-size:.85rem;color:var(--text-muted)}
+.lh-legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px dashed var(--border)}
+.lh-legend .on::before{background:var(--gold2);border:2px solid var(--gold2)}
+.lh-pws{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.lh-pw,.lh-dom,.lh-track{min-width:0}
+.lh-pw summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 18px}
+.lh-pw summary b{display:block;color:var(--heading);font-size:1.1rem}.lh-pw summary small{display:block;color:var(--text-muted);font-size:.88rem}
+.lh-rail{list-style:none;margin:0;padding:6px 18px 18px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(120px,1fr);gap:8px;overflow-x:auto;position:relative}
+.lh-rail li{position:relative;text-align:center}
+.lh-rail li::before{content:"";position:absolute;top:22px;left:-50%;width:100%;height:3px;background:var(--border);z-index:0}
+.lh-rail li:first-child::before{display:none}
+.lh-rail a,.lh-rail li.gap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text);text-decoration:none;font-size:.86rem;padding:0 4px}
+.lh-dot{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);border:3px solid var(--gold2);font-weight:800;color:var(--heading);transition:transform .2s ease}
+.lh-rail a:hover .lh-dot{transform:scale(1.12)}
+.lh-rail li.gap .lh-dot{border-style:dashed;border-color:var(--border)}.lh-rail li.gap small{color:var(--text-muted)}
+.lh-js .lh-pw[open] .lh-rail li{animation:lh-pop .5s ease both}
+.lh-js .lh-pw[open] .lh-rail li:nth-child(2){animation-delay:.08s}.lh-js .lh-pw[open] .lh-rail li:nth-child(3){animation-delay:.16s}.lh-js .lh-pw[open] .lh-rail li:nth-child(4){animation-delay:.24s}.lh-js .lh-pw[open] .lh-rail li:nth-child(5){animation-delay:.32s}.lh-js .lh-pw[open] .lh-rail li:nth-child(6){animation-delay:.4s}.lh-js .lh-pw[open] .lh-rail li:nth-child(7){animation-delay:.48s}.lh-js .lh-pw[open] .lh-rail li:nth-child(8){animation-delay:.56s}
+@keyframes lh-pop{from{transform:translateY(10px) scale(.9)}to{transform:none}}
+.lh-hero a:focus-visible,.lh-sec a:focus-visible,.lh-dock a:focus-visible,.lh-continue a:focus-visible,.lh-link:focus-visible,.lh-sec summary:focus-visible,.lh-sec button:focus-visible,.lh-questions:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+html[data-theme="white"] .lh-btn-main,html[data-theme="white"] .lh-dock a.is-on{background:#0369A1}
+html[data-theme="white"] .lh-eyebrow,html[data-theme="white"] .lh-status{color:#8A5A12}
+@media(max-width:1000px){.lh-founds{grid-template-columns:repeat(3,minmax(0,1fr))}.lh-doms{grid-template-columns:repeat(4,minmax(0,1fr))}.lh-ladders{grid-template-columns:1fr}.lh-mapwrap{grid-template-columns:1fr}.lh-steps ol{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.lh-steps ol::before{display:none}}
+@media(max-width:700px){.lh-stages,.lh-go{grid-template-columns:1fr}.lh-ltiles{grid-template-columns:repeat(3,minmax(0,1fr))}.lh-hero{grid-template-columns:1fr}.lh-orbit{width:min(80%,300px);order:-1}.lh-ctas .lh-btn{flex:1 1 100%;justify-content:center}
+ .lh-founds,.lh-doms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lh-climb::before,.lh-climb::after{left:34px}
+ .lh-rungrow{grid-template-columns:68px 1fr;gap:10px}.lh-journey .lh-stone{grid-column:1;width:64px;height:64px;font-size:1.9rem;align-self:start}
+ .lh-jbody,.lh-rungrow:nth-child(even) .lh-jbody{grid-column:2}.lh-jbody .lh-btn{width:100%;justify-content:center}
+ .lh-nlab{font-size:24px}.lh-nico{font-size:40px}
+ .hub-subjects{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.hub-subj{padding:14px!important}.hub-subj>p:not(.meta){display:none}.hub-subj h3{font-size:1.05rem}.hub-subj .meta{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.lh-spin,.lh-planet span{animation:none}.lh-js .lh-reveal{transform:none;transition:none}.lh-btn,.lh-ltiles a,.lh-questions a,.hub-subj,.lh-stone,.lh-steps li span,.lh-dom summary,.lh-climb::after{transition:none}.lh-js .lh-pw[open] .lh-rail li{animation:none}.lh-questions{scroll-behavior:auto}}
+</style>
+<p class="lh-legend"><span class="on">Có trang để học</span><span class="plan">Mới có khung</span></p><section class="lh-sec lh-track" id="ladder-mathematics" aria-labelledby="lh-lad-mathematics"><h2 class="lh-h2" id="lh-lad-mathematics"><span aria-hidden="true">🔢</span> Toán học: từ nhiều – ít tới nghiên cứu</h2><div class="lh-stages"><div class="lh-stagecol"><p class="lh-stagehead"><span aria-hidden="true">🌱</span><b>Khám phá thế giới</b><small>L0–L1</small></p><ol class="lh-items"><li class="on" data-prog="PROG.MATH.01"><span class="lh-lv">L0</span><a href="/vi/learn/little/#count">Một, hai, nhiều: nhìn nhóm nhỏ là biết ngay</a></li><li class="on" data-prog="PROG.MATH.02"><span class="lh-lv">L0</span><a href="/vi/learn/little/#more">Nhiều hơn, ít hơn, bằng nhau</a></li><li class="on" data-prog="PROG.MATH.03"><span class="lh-lv">L0</span><a href="/vi/learn/little/#bigsmall">To và nhỏ, dài và ngắn, nặng và nhẹ</a></li><li class="plan" data-prog="PROG.MATH.04"><span class="lh-lv">L0</span><span>Ghép cặp một – một</span></li><li class="on" data-prog="PROG.MATH.05"><span class="lh-lv">L0</span><a href="/vi/learn/little/#shapes">Hình dạng quanh ta: tròn, vuông, tam giác</a></li><li class="on" data-prog="PROG.MATH.06"><span class="lh-lv">L0</span><a href="/vi/learn/little/#where">Ở đâu? Trong, trên, dưới, cạnh, trước, sau</a></li><li class="on" data-prog="PROG.MATH.07"><span class="lh-lv">L0</span><a href="/vi/learn/little/#order">Trước, tiếp theo, cuối cùng: thứ tự thời gian</a></li><li class="plan" data-prog="PROG.MATH.08"><span class="lh-lv">L0</span><span>Cả và phần, đầy và rỗng</span></li><li class="on" data-prog="PROG.MATH.09"><span class="lh-lv">L1</span><a href="/vi/learn/little/#count">Đếm từng đồ vật tới mười</a></li><li class="on" data-prog="PROG.MATH.10"><span class="lh-lv">L1</span><a href="/vi/learn/little/#shapes">Gọi tên và so sánh các hình phẳng</a></li></ol></div><div class="lh-stagecol"><p class="lh-stagehead"><span aria-hidden="true">🧩</span><b>Xây dựng tư duy</b><small>L1–L2</small></p><ol class="lh-items"><li class="plan" data-prog="PROG.MATH.11"><span class="lh-lv">L1</span><span>Phân loại theo một thuộc tính, rồi hai thuộc tính</span></li><li class="on" data-prog="PROG.MATH.12"><span class="lh-lv">L1</span><a href="/vi/learn/little/#pattern">Nhận ra và nối tiếp quy luật</a></li><li class="plan" data-prog="PROG.MATH.13"><span class="lh-lv">L2</span><span>Quan hệ: lớn hơn, ở giữa, phụ thuộc vào</span></li><li class="plan" data-prog="PROG.MATH.14"><span class="lh-lv">L2</span><span>Số, số không và giá trị theo vị trí</span></li><li class="plan" data-prog="PROG.MATH.15"><span class="lh-lv">L2</span><span>Biểu diễn số lượng bằng vạch, chữ số và hình</span></li><li class="on" data-prog="PROG.MATH.16"><span class="lh-lv">L2</span><a href="/vi/learn/#foundation-logic">Logic trực quan: nếu thế này thì thế kia</a></li></ol></div><div class="lh-stagecol"><p class="lh-stagehead"><span aria-hidden="true">📏</span><b>Học kiến thức nền tảng</b><small>L2–L3</small></p><ol class="lh-items"><li class="plan" data-prog="PROG.MATH.17"><span class="lh-lv">L2</span><span>Bốn phép tính</span></li><li class="on" data-prog="PROG.MATH.18"><span class="lh-lv">L2</span><a href="/vi/learn/math/numbers-fractions-decimals/">Phân số và số thập phân</a></li><li class="on" data-prog="PROG.MATH.19"><span class="lh-lv">L3</span><a href="/vi/learn/math/ratios-percentages/">Tỉ số và phần trăm</a></li><li class="on" data-prog="PROG.MATH.20"><span class="lh-lv">L3</span><a href="/vi/learn/math/measuring-size-distance/">Đại lượng, đơn vị và sai số đo</a></li><li class="on" data-prog="PROG.MATH.21"><span class="lh-lv">L3</span><a href="/vi/learn/math/circles-pi/">Hình học: diện tích, đường tròn, Pythagoras</a></li><li class="on" data-prog="PROG.MATH.22"><span class="lh-lv">L3</span><a href="/vi/learn/math/linear-equations/">Biểu thức và phương trình đơn giản</a></li><li class="on" data-prog="PROG.MATH.23"><span class="lh-lv">L3</span><a href="/vi/learn/math/mean-spread-charts/">Biểu đồ, trung bình và tỉ lệ bản đồ</a></li><li class="on" data-prog="PROG.MATH.24"><span class="lh-lv">L3</span><a href="/vi/learn/math/basic-probability/">Xác suất cơ bản và đánh giá con số làm bằng chứng</a></li></ol></div><div class="lh-stagecol"><p class="lh-stagehead"><span aria-hidden="true">🔬</span><b>Khám phá các ngành khoa học</b><small>L3–L5</small></p><ol class="lh-items"><li class="on" data-prog="PROG.MATH.25"><span class="lh-lv">L4</span><a href="/vi/learn/math/functions-graphs/">Đại số, hàm số và hình học giải tích</a></li><li class="on" data-prog="PROG.MATH.26"><span class="lh-lv">L4</span><a href="/vi/learn/wiki/keplers-laws/#kepler-lab">Lượng giác và vector</a></li><li class="plan" data-prog="PROG.MATH.27"><span class="lh-lv">L4</span><span>Giải tích và phương trình vi phân</span></li><li class="plan" data-prog="PROG.MATH.28"><span class="lh-lv">L4</span><span>Thống kê và xác suất</span></li><li class="plan" data-prog="PROG.MATH.29"><span class="lh-lv">L5</span><span>Đại số tuyến tính</span></li><li class="plan" data-prog="PROG.MATH.30"><span class="lh-lv">L5</span><span>Toán rời rạc: logic, đồ thị, thuật toán</span></li></ol></div><div class="lh-stagecol"><p class="lh-stagehead"><span aria-hidden="true">🔭</span><b>Nghiên cứu &amp; Sáng tạo</b><small>L5–L7</small></p><ol class="lh-items"><li class="plan" data-prog="PROG.MATH.31"><span class="lh-lv">L5</span><span>Mô hình toán học của hệ thực</span></li><li class="plan" data-prog="PROG.MATH.32"><span class="lh-lv">L6</span><span>Tối ưu hóa</span></li><li class="plan" data-prog="PROG.MATH.33"><span class="lh-lv">L6</span><span>Phân tích sai số và độ bất định</span></li><li class="on" data-prog="PROG.MATH.34"><span class="lh-lv">L6</span><a href="/vi/learn/astronomy/lagrange-l1-l2-halo/">Hệ động lực và phương pháp số</a></li><li class="plan" data-prog="PROG.MATH.35"><span class="lh-lv">L7</span><span>Bài toán mở và nghiên cứu của học sinh</span></li></ol></div></div></section><p class="lh-small"><a href="/vi/learn/roadmap/">🪜 Lộ trình học L0 → L7 →</a></p>
+<!--/lh:mathladder--><div class="cehub-filters math-filters" role="search">
 <label>Tìm chủ đề<input type="search" id="mathQ" placeholder="Ví dụ: Pythagoras, xác suất, 05.09…" list="mathSuggest"></label>
 <datalist id="mathSuggest"><option value="Toán học ra đời từ nhu cầu nào?"><option value="Lịch sử đếm và biểu diễn số"><option value="Các nền văn minh và sự phát triển toán học"><option value="Từ kinh nghiệm đến khái niệm trừu tượng"><option value="Từ trực giác đến định nghĩa và tiên đề"><option value="Từ phỏng đoán đến chứng minh"><option value="Toán học thuần túy và toán học ứng dụng"><option value="Quan sát và nhận diện mẫu hình"><option value="Phân loại và sắp xếp"><option value="Quy luật và quan hệ"><option value="Tư duy logic"><option value="Suy luận quy nạp"><option value="Suy luận diễn dịch"><option value="Chứng minh và phản ví dụ"><option value="Ước lượng và kiểm tra"><option value="Tư duy trừu tượng"><option value="Mô hình hóa toán học"><option value="Đếm và số lượng"><option value="Số tự nhiên và số 0"><option value="Hệ ghi số và hệ cơ số"><option value="Giá trị hàng và vị trí"><option value="Số nguyên"><option value="Phân số"><option value="Số thập phân"><option value="Tỷ số, tỷ lệ và phần trăm"><option value="Số hữu tỷ"><option value="Số vô tỷ"><option value="Số thực"><option value="Số phức"><option value="Số nguyên tố và phân tích thừa số"><option value="Phép cộng và phép trừ"><option value="Phép nhân và phép chia"><option value="Lũy thừa và căn"><option value="Thứ tự thực hiện phép toán"><option value="Tính chất giao hoán"><option value="Tính chất kết hợp"><option value="Tính chất phân phối"><option value="Ước và bội"><option value="Ước chung và bội chung"><option value="Tỷ lệ thuận và tỷ lệ nghịch"><option value="Các phép toán tổng quát"><option value="Biến và biểu thức"><option value="Hằng số và tham số"><option value="Phương trình"><option value="Bất phương trình"><option value="Hệ phương trình"><option value="Đa thức và phân thức"><option value="Hàm số và đồ thị"><option value="Dãy số và chuỗi"><option value="Đại số tuyến tính"><option value="Ma trận và định thức"><option value="Nhóm, vành và trường"><option value="Cấu trúc đại số trừu tượng"><option value="Điểm, đường thẳng và mặt phẳng"><option value="Góc và quan hệ song song"><option value="Đa giác và hình phẳng"><option value="Đường tròn và đường cong"><option value="Chu vi và diện tích"><option value="Hình khối và thể tích"><option value="Đối xứng và phép biến hình"><option value="Đồng dạng và bằng nhau"><option value="Định lý Pythagoras"><option value="Lượng giác"><option value="Hệ tọa độ và vector"><option value="Hình học giải tích"><option value="Hình học vi phân"><option value="Hình học tô pô"><option value="Hình học phi Euclid"><option value="Đại lượng và đơn vị"><option value="Độ dài và khoảng cách"><option value="Diện tích và thể tích"><option value="Khối lượng và mật độ"><option value="Thời gian và tốc độ"><option value="Nhiệt độ và năng lượng"><option value="Tỷ lệ và tỷ xích bản đồ"><option value="Sai số đo"><option value="Độ chính xác và độ phân giải"><option value="Phân tích thứ nguyên"><option value="Đại lượng biến thiên"><option value="Giới hạn"><option value="Liên tục"><option value="Đạo hàm và tốc độ biến đổi"><option value="Tích phân và tích lũy"><option value="Tích phân nhiều biến"><option value="Chuỗi và khai triển"><option value="Phương trình vi phân"><option value="Tối ưu hóa"><option value="Hệ động lực và hỗn loạn"><option value="Thu thập và phân loại dữ liệu"><option value="Biểu đồ và trực quan hóa"><option value="Trung bình, trung vị và mốt"><option value="Phân tán và phân bố"><option value="Tổ hợp và đếm"><option value="Xác suất"><option value="Biến ngẫu nhiên"><option value="Thống kê suy luận"><option value="Tương quan và nhân quả"><option value="Ước lượng và khoảng tin cậy"><option value="Kiểm định giả thuyết"><option value="Mô hình rủi ro"><option value="Logic toán học"><option value="Tập hợp và quan hệ"><option value="Tổ hợp"><option value="Lý thuyết đồ thị"><option value="Cây và mạng"><option value="Thuật toán"><option value="Độ phức tạp tính toán"><option value="Lý thuyết mã hóa"><option value="Lý thuyết thông tin"><option value="Tối ưu tổ hợp"><option value="Lý thuyết số"><option value="Toán học rời rạc nâng cao"><option value="Giải tích thực và phức"><option value="Đại số trừu tượng"><option value="Tô pô học"><option value="Hình học đại số"><option value="Lý thuyết biểu diễn"><option value="Lý thuyết xác suất hiện đại"><option value="Toán tối ưu"><option value="Toán học tính toán"><option value="Lý thuyết trò chơi"><option value="Nền tảng và logic toán học"><option value="Toán học trong vật lý"><option value="Toán học trong hóa học"><option value="Toán học trong sinh học"><option value="Toán học trong địa chất"><option value="Toán học trong khí hậu"><option value="Toán học trong thiên văn"><option value="Toán học trong địa lý và bản đồ"><option value="Toán học trong kỹ thuật"><option value="Toán học trong máy tính và AI"><option value="Toán học trong kinh tế và xã hội"><option value="Toán học trong đời sống"><option value="Bài toán mở dành cho người mới khám phá"><option value="Các phỏng đoán nổi tiếng"><option value="Những bài toán tồn tại hàng thế kỷ"><option value="23 bài toán của Hilbert"><option value="18 bài toán của Smale"><option value="Millennium Prize Problems"><option value="Các bài toán mở của thế kỷ XXI"><option value="Những bài toán mới xuất hiện từ AI và khoa học dữ liệu"><option value="Bài toán đã giải: hành trình và người giải"><option value="Thử thách nghiên cứu dành cho học sinh"></datalist>
 <label>Chương<select id="mathChapter"><option value="">Tất cả chương</option><option value="00">00 · Lịch sử và bản chất của toán học</option><option value="01">01 · Tư duy và nền tảng toán học</option><option value="02">02 · Số học và hệ thống số</option><option value="03">03 · Các phép toán và quan hệ</option><option value="04">04 · Đại số và cấu trúc</option><option value="05">05 · Hình học và không gian</option><option value="06">06 · Đo lường và định lượng</option><option value="07">07 · Giải tích và toán học biến thiên</option><option value="08">08 · Xác suất, thống kê và dữ liệu</option><option value="09">09 · Toán rời rạc và khoa học tính toán</option><option value="10">10 · Toán học chuyên sâu</option><option value="11">11 · Toán học trong thế giới thực</option><option value="12">12 · Biên giới toán học — những điều chưa biết</option></select></label>
