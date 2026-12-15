@@ -60,3 +60,10 @@ giải thích sẵn. Bốn lớp mọi bài: Quan sát → Diễn giải → Gi�
 20 truyện thật hiện có vào registry: story-001/002 bản đầy đủ VI/EN/FR
 (published), story-003–020 bản ngắn VI/EN (review), FR ghi rõ đang dịch.
 URL `/vi|en|fr/observatory/` và `story-001…020` giữ nguyên tương thích ngược.
+
+## Hub shell dùng chung với Wiki (2026-12-15)
+Hub theo đúng pattern Wiki: hero+popular → search & filters trên cùng
+(gợi ý, domain/theme/concept/type/status, sort, reset, count, URL
+state, `/` focus, không dấu) → grid card kiểu Wiki progressive 12 →
+explore 6 domains click-to-filter → pathways truyện→Wiki→Learn →
+recently updated. CSS/JS ở `hub_shell.py` dùng chung Wiki/Observatory.

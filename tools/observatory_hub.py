@@ -18,7 +18,7 @@ L = {
      "Giải thích — khái niệm, cơ chế, điều kiện nào giúp lý giải?","Giới hạn — điều gì chưa được chứng minh?"),
    boundary_text="Câu chuyện này mở ra một câu hỏi; nó không tự chứng minh một quy luật phổ quát. Kết luận cần bằng chứng và bối cảnh rộng hơn một tình huống.",
    planned="khái niệm dự kiến, chưa có bài Wiki", minutes="phút đọc", review="bản ngắn đang phản biện",
-   fr_note="", domains="Sáu cửa sổ khám phá đời sống"),
+   fr_note="", domains="Sáu cửa sổ khám phá đời sống", eyebrow="Tản mạn CarboEvera", popular="Phổ biến:", search_h="Tìm kiếm & bộ lọc", f_domain="Lĩnh vực", f_theme="Chủ đề", f_concept="Khái niệm Wiki", f_type="Loại", f_status="Trạng thái", f_sort="Sắp xếp", reset="Xóa bộ lọc", sort_featured="Nổi bật trước", sort_recent="Mới cập nhật trước", sort_title="Tiêu đề A–Z", explore_lead="Duyệt theo lĩnh vực. Một truyện thuộc mọi lĩnh vực nó chạm tới, với một bản ghi chuẩn duy nhất.", discovery="Lộ trình khám phá", discovery_lead="Từ câu chuyện tới khái niệm Wiki rồi tới Learn — đi theo một chuỗi kết nối.", recent="Mới cập nhật", open="Đọc truyện", updated="Cập nhật", type_story="Truyện", status_published="Đã xuất bản", status_review="Bản ngắn đang phản biện", note="Câu chuyện mở ra câu hỏi, không chứng minh sẵn kết luận: Wiki định nghĩa khái niệm, Learn và phòng thí nghiệm kiểm chứng."),
  "en": dict(name="Observatory", hero="Everyday stories that open scientific & dialectical questions",
    lead="The Observatory connects everyday stories with scientific thinking — stories open questions; they do not prove conclusions in advance.",
    search="Search stories, questions, themes…", all="All", featured="Featured", newest="Newest", title="Title",
@@ -29,7 +29,7 @@ L = {
      "Explanation — which concepts, mechanisms and conditions help?","Boundary — what remains unproven?"),
    boundary_text="This story opens a question; it does not by itself prove a universal rule. Conclusions need evidence and a wider context than one situation.",
    planned="planned concept, no Wiki article yet", minutes="min read", review="short review edition",
-   fr_note="", domains="Six windows onto everyday life"),
+   fr_note="", domains="Six windows onto everyday life", eyebrow="CarboEvera Observatory", popular="Popular:", search_h="Search & filters", f_domain="Domain", f_theme="Theme", f_concept="Wiki concept", f_type="Type", f_status="Status", f_sort="Sort", reset="Reset filters", sort_featured="Featured first", sort_recent="Recently updated", sort_title="Title A–Z", explore_lead="Browse by domain. A story belongs to every domain it touches, with one canonical record.", discovery="Discovery pathways", discovery_lead="From a story to a Wiki concept to Learn — follow a chain of connections.", recent="Recently updated", open="Read story", updated="Updated", type_story="Story", status_published="Published", status_review="Short review edition", note="Stories open questions; they do not prove conclusions in advance: Wiki defines concepts, Learn and laboratories test them."),
  "fr": dict(name="Observatoire", hero="Des histoires du quotidien qui ouvrent des questions scientifiques",
    lead="L'Observatoire relie les histoires du quotidien à la pensée scientifique — raconter pour ouvrir une question, non pour prouver une conclusion.",
    search="Rechercher une histoire, une question…", all="Tout", featured="À la une", newest="Récents", title="Titre",
@@ -40,7 +40,7 @@ L = {
      "Explication — quels concepts, mécanismes et conditions aident ?","Limite — qu'est-ce qui reste à prouver ?"),
    boundary_text="Cette histoire ouvre une question ; elle ne prouve pas à elle seule une règle universelle.",
    planned="concept prévu, pas encore d'article Wiki", minutes="min de lecture", review="édition courte en relecture",
-   fr_note="Les autres histoires sont en cours de traduction française.", domains="Six fenêtres sur la vie quotidienne"),
+   fr_note="Les autres histoires sont en cours de traduction française.", domains="Six fenêtres sur la vie quotidienne", eyebrow="Observatoire CarboEvera", popular="Populaire :", search_h="Recherche et filtres", f_domain="Domaine", f_theme="Thème", f_concept="Concept Wiki", f_type="Type", f_status="Statut", f_sort="Tri", reset="Réinitialiser les filtres", sort_featured="À la une d'abord", sort_recent="Mises à jour récentes", sort_title="Titre A–Z", explore_lead="Parcourir par domaine. Une histoire appartient à chaque domaine qu'elle touche, avec un seul enregistrement canonique.", discovery="Parcours de découverte", discovery_lead="D'une histoire à un concept Wiki puis à Apprendre — suis une chaîne de liens.", recent="Mis à jour récemment", open="Lire l'histoire", updated="Mis à jour", type_story="Histoire", status_published="Publié", status_review="Édition courte en relecture", note="Les histoires ouvrent des questions ; elles ne prouvent pas les conclusions d'avance : le Wiki définit, Apprendre et les laboratoires vérifient."),
 }
 CSS = """
 .obs-wrap{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}
@@ -99,71 +99,174 @@ def prose_html(text):
         out.append(f"<p>{para}</p>")
     return "\n".join(out)
 
+def _hub_card(lang, r):
+    """Server-rendered card, same markup/classes as the Wiki hub card."""
+    t = L[lang]; x = r["i18n"][lang]
+    badges = (f'<span class="cehub-badge feat">★</span>' if r["featured"] else "")
+    badges += f'<span class="cehub-badge">{E(DOMAINS[r["primary_domain"]][lang][0])}</span>'
+    badges += "".join(f'<span class="cehub-badge">{E(DOMAINS[d][lang][0])}</span>'
+                      for d in r["related_domains"])
+    badges += f'<span class="cehub-badge">{E(t["status_"+r["status"]])}</span>'
+    return (f'<article class="cehub-card"><div class="cehub-badges">{badges}</div>'
+            f'<h3>{E(x["title"])}</h3><p><em>“{E(x["question"])}”</em></p>'
+            f'<p>{E(x["summary"])}</p>'
+            f'<p class="cehub-badge" style="align-self:flex-start">{r["id"]} · '
+            f'{r["reading_minutes"]} {E(t["minutes"])} · {E(t["updated"])} {r["updated"]}</p>'
+            f'<a class="go" href="{x["url"]}">{E(t["open"])} →</a></article>')
+
 def hub_page(out_site, lang, records):
+    """Same shell/pattern as the Wiki hub (hub_shell.py): hero + popular ->
+    search & filters on top -> card grid (progressive 12) -> explore by
+    domain click-to-filter -> pathways -> recently updated. Cards render
+    client-side from registry shards so the hub scales to tens of thousands;
+    popular/suggestions/pathways/recent are server-rendered from records."""
+    from hub_shell import CSS as HUB_CSS, NORM_JS
     t = L[lang]; prefix, footer = shell(out_site, lang)
     mine = [r for r in records if lang in r["i18n"]]
+    li = ("vi","en","fr").index(lang)
     counts = {d: sum(1 for r in mine if r["primary_domain"]==d or d in r["related_domains"]) for d in DOMAINS}
-    domains = "".join(
-        f'<div class="obs-domain"><button type="button" data-domain="{d}">'
-        f"<strong>{E(DOMAINS[d][lang][0])}</strong><p>{E(DOMAINS[d][lang][1])}</p>"
-        f'<span class="obs-count">{counts[d]} {t["stories"]}</span></button></div>' for d in DOMAINS)
+    disc_cards = "".join(
+        f'<button type="button" data-disc-btn="{d}"><h3>{E(DOMAINS[d][lang][0])}</h3>'
+        f'<p>{E(DOMAINS[d][lang][1])}</p><span class="n">{counts[d]} {t["stories"]}</span></button>'
+        for d in DOMAINS)
     concepts = sorted({c for r in mine for c in r["wiki_concepts"]})
     themes = sorted({x for r in mine for x in r["themes"]})
-    li = ("vi","en","fr").index(lang)
-    opts_c = "".join(f'<option value="{c}">{E(CONCEPT_LABEL[c][li])}</option>' for c in concepts)
-    opts_t = "".join(f'<option value="{E(x)}">{E(x)}</option>' for x in themes)
+    types = sorted({r["content_type"] for r in mine})
+    statuses = sorted({r["status"] for r in mine})
+    opts = lambda vals, lab: "".join(f'<option value="{E(v)}">{E(lab(v))}</option>' for v in vals)
+    suggestions = "".join(f'<option value="{E(r["i18n"][lang]["title"])}">' for r in mine)
+    popular = " · ".join(f'<a href="{r["i18n"][lang]["url"]}">{E(r["i18n"][lang]["title"])}</a>'
+                          for r in mine if r["featured"])
     noscript = "".join(f'<li><a href="{r["i18n"][lang]["url"]}">{E(r["i18n"][lang]["title"])}</a></li>' for r in mine)
+    by_slug = {r["slug"]: r for r in mine}
+    path_defs = [("story-001", ["CE-CON-000002","CE-CON-000005"]),
+                 ("story-002", ["CE-CON-000001","CE-CON-000005"]),
+                 ("story-003", ["CE-CON-000005","CE-CON-000003"])]
+    path_html = ""
+    for slug, cids in path_defs:
+        if slug not in by_slug:
+            continue
+        r = by_slug[slug]
+        chain = [f'<a href="{r["i18n"][lang]["url"]}">{E(r["i18n"][lang]["title"])}</a>']
+        chain += [f'<a href="/{lang}/wiki/{CONCEPT_SLUG[c]}/">{E(CONCEPT_LABEL[c][li])}</a>'
+                  for c in cids if c in r["wiki_concepts"]]
+        chain.append(f'<a href="/{lang}/learn/">Learn</a>')
+        path_html += (f'<div class="cehub-path"><h3>{E(DOMAINS[r["primary_domain"]][lang][0])}</h3>'
+                      f'<p>{" → ".join(chain)}</p></div>')
+    recent = sorted(mine, key=lambda r: (r["updated"], r["id"]), reverse=True)[:4]
+    recent_html = "".join(_hub_card(lang, r) for r in recent)
     schema = {"@context":"https://schema.org","@type":"CollectionPage","name":t["name"],
               "url":f"{BASE}/{lang}/observatory/","inLanguage":lang}
-    body = f"""<main id="main"><div class="obs-wrap">
-<section class="obs-hero"><p class="obs-kicker">CarboEvera · {E(t['name'])}</p>
-<h1>{E(t['hero'])}</h1><p>{E(t['lead'])}</p>
-<p class="obs-count">{len(mine)} {t['stories']}</p>{('<p>'+E(t['fr_note'])+'</p>') if t['fr_note'] else ''}</section>
-<h2>{E(t['domains'])}</h2><div class="obs-domains">{domains}</div>
-<div class="obs-toolbar" role="search">
-<input id="obsQ" type="search" placeholder="{E(t['search'])}" aria-label="{E(t['search'])}">
-<select id="obsDomain"><option value="">{E(t['all'])}</option>{''.join(f'<option value="{d}">{E(DOMAINS[d][lang][0])}</option>' for d in DOMAINS)}</select>
-<select id="obsTheme"><option value="">{E(t['all'])}</option>{opts_t}</select>
-<select id="obsConcept"><option value="">{E(t['all'])}</option>{opts_c}</select>
-<select id="obsSort"><option value="featured">{E(t['featured'])}</option><option value="newest">{E(t['newest'])}</option><option value="title">{E(t['title'])}</option></select>
-</div><p id="obsCount" class="obs-count"></p>
-<div id="obsGrid" class="obs-grid"></div><p id="obsEmpty" hidden>{E(t['empty'])}</p>
-<button id="obsMore" class="obs-fontbtn" type="button">{E(t['more'])}</button>
-<noscript><ul>{noscript}</ul></noscript></div></main>
+    labels = {d: DOMAINS[d][lang][0] for d in DOMAINS}
+    status_labels = {s: t["status_"+s] for s in statuses}
+    body = f"""<style>{HUB_CSS}
+.obs-wrap{{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}}
+</style>
+<main id="main" data-ce-kind="observatory-home"><section class="block"><div class="wrap obs-wrap">
+<p class="eyebrow" style="color:var(--gold2)">{E(t['eyebrow'])}</p>
+<h1 class="sec">{E(t['hero'])}</h1><p class="sub">{E(t['lead'])}</p>
+<p>{E(t['popular'])} {popular}</p>
+{('<p>'+E(t['fr_note'])+'</p>') if t['fr_note'] else ''}
+<h2 class="sec" id="obsSearch">{E(t['search_h'])}</h2>
+<div class="cehub-filters" role="search">
+<label>{E(t['search_h'])}<input type="search" id="obsQ" list="obsSuggest" placeholder="{E(t['search'])}" autocomplete="off"></label>
+<datalist id="obsSuggest">{suggestions}</datalist>
+<label>{E(t['f_domain'])}<select id="obsDomain"><option value="">{E(t['all'])}</option>{opts(list(DOMAINS), lambda d: DOMAINS[d][lang][0]+f' ({counts[d]})')}</select></label>
+<label>{E(t['f_theme'])}<select id="obsTheme"><option value="">{E(t['all'])}</option>{opts(themes, lambda x: x)}</select></label>
+<label>{E(t['f_concept'])}<select id="obsConcept"><option value="">{E(t['all'])}</option>{opts(concepts, lambda c: CONCEPT_LABEL[c][li])}</select></label>
+<label>{E(t['f_type'])}<select id="obsType"><option value="">{E(t['all'])}</option>{opts(types, lambda x: t.get('type_'+x, x))}</select></label>
+<label>{E(t['f_status'])}<select id="obsStatus"><option value="">{E(t['all'])}</option>{opts(statuses, lambda s: t['status_'+s])}</select></label>
+<label>{E(t['f_sort'])}<select id="obsSort"><option value="featured">{E(t['sort_featured'])}</option><option value="recent">{E(t['sort_recent'])}</option><option value="title">{E(t['sort_title'])}</option></select></label>
+<button type="button" class="cehub-reset" id="obsReset">{E(t['reset'])}</button>
+<span class="cehub-count" id="obsCount" data-word="{E(t['stories'])}" role="status"></span>
+</div>
+<div class="cehub-grid" id="obsGrid"></div>
+<p id="obsEmpty" hidden>{E(t['empty'])}</p>
+<p><button type="button" class="cehub-more" id="obsMore" hidden>{E(t['more'])}</button></p>
+<noscript><ul>{noscript}</ul></noscript>
+<h2 class="sec">{E(t['domains'])}</h2><p class="sub">{E(t['explore_lead'])}</p>
+<div class="cehub-disc">{disc_cards}</div>
+<h2 class="sec">{E(t['discovery'])}</h2><p class="sub">{E(t['discovery_lead'])}</p>
+<div class="cehub-paths">{path_html}</div>
+<p><a href="/{lang}/wiki/">Wiki →</a> · <a href="/{lang}/learn/">Learn →</a></p>
+<h2 class="sec">{E(t['recent'])}</h2>
+<div class="cehub-grid">{recent_html}</div>
+<p style="color:var(--text-muted)">{E(t['note'])}</p>
+</div></section></main>
 <script>
-const LANG={json.dumps(lang)},PAGE=12;let ALL=[],shown=PAGE;
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d');
-const $=id=>document.getElementById(id);
-async function load(){{const m=await(await fetch('/observatory/registry/manifest.json')).json();
- const shards=m.languages[LANG].shards;
- const parts=await Promise.all(shards.map(s=>fetch(s.url).then(r=>r.json())));
- ALL=parts.flat();const p=new URLSearchParams(location.search);
- if(p.get('domain'))$('obsDomain').value=p.get('domain');if(p.get('q'))$('obsQ').value=p.get('q');
- if(p.get('theme'))$('obsTheme').value=p.get('theme');if(p.get('concept'))$('obsConcept').value=p.get('concept');
- render();}}
-function filtered(){{const q=norm($('obsQ').value),d=$('obsDomain').value,th=$('obsTheme').value,c=$('obsConcept').value;
- let r=ALL.filter(x=>(!q||x.search.includes(q))&&(!d||x.primary_domain===d||x.related_domains.includes(d))
-  &&(!th||x.themes.includes(th))&&(!c||x.wiki_concepts.includes(c)));
- const s=$('obsSort').value;
- r.sort((a,b)=>s==='title'?a.title.localeCompare(b.title):s==='newest'?b.published.localeCompare(a.published)||b.id.localeCompare(a.id)
-  :(b.featured-a.featured)||a.id.localeCompare(b.id));return r;}}
-function render(){{const r=filtered();
- $('obsCount').textContent=r.length+' / '+ALL.length;
- $('obsEmpty').hidden=r.length>0;$('obsMore').hidden=shown>=r.length;
- $('obsGrid').innerHTML=r.slice(0,shown).map(x=>`<article class="obs-card">
-  <p class="obs-meta">${{x.id}} · ${{x.primary_domain}} · ${{x.reading_minutes}} {t['minutes']}</p>
-  <h3><a href="${{x.url}}">${{x.title}}</a></h3><p class="obs-q">“${{x.question}}”</p><p>${{x.summary}}</p>
-  <p>${{x.themes.map(y=>`<span class="obs-pill">${{y}}</span>`).join('')}}</p></article>`).join('');
- const p=new URLSearchParams();const d=$('obsDomain').value,q=$('obsQ').value;
- if(d)p.set('domain',d);if(q)p.set('q',q);if($('obsTheme').value)p.set('theme',$('obsTheme').value);
- if($('obsConcept').value)p.set('concept',$('obsConcept').value);
- history.replaceState(null,'',p.toString()?'?'+p:location.pathname);}}
-for(const id of['obsQ','obsDomain','obsTheme','obsConcept','obsSort'])
- $(id).addEventListener('input',()=>{{shown=PAGE;render();}});
-document.querySelectorAll('[data-domain]').forEach(b=>b.onclick=()=>{{$('obsDomain').value=b.dataset.domain;shown=PAGE;render();}});
-$('obsMore').onclick=()=>{{shown+=PAGE;render();}};load();
+(function(){{
+{NORM_JS}
+var LANG={json.dumps(lang)},PAGE=12,ALL=[],limit=PAGE;
+var DOMAIN_LABEL={json.dumps(labels,ensure_ascii=False)},STATUS_LABEL={json.dumps(status_labels,ensure_ascii=False)};
+var $=function(id){{return document.getElementById(id);}};
+var esc=function(s){{return String(s).replace(/[&<>"']/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c];}});}};
+function card(x){{
+  var badges=(x.featured?'<span class="cehub-badge feat">★</span>':'')
+    +'<span class="cehub-badge">'+esc(DOMAIN_LABEL[x.primary_domain])+'</span>'
+    +x.related_domains.map(function(d){{return '<span class="cehub-badge">'+esc(DOMAIN_LABEL[d])+'</span>';}}).join('')
+    +'<span class="cehub-badge">'+esc(STATUS_LABEL[x.status]||x.status)+'</span>';
+  return '<article class="cehub-card"><div class="cehub-badges">'+badges+'</div>'
+    +'<h3>'+esc(x.title)+'</h3><p><em>“'+esc(x.question)+'”</em></p><p>'+esc(x.summary)+'</p>'
+    +'<p class="cehub-badge" style="align-self:flex-start">'+x.id+' · '+x.reading_minutes+' '+{json.dumps(t['minutes'],ensure_ascii=False)}+' · '+{json.dumps(t['updated'],ensure_ascii=False)}+' '+x.updated+'</p>'
+    +'<a class="go" href="'+x.url+'">'+{json.dumps(t['open'],ensure_ascii=False)}+' →</a></article>';
+}}
+function apply(push){{
+  var q=ceNorm($('obsQ').value.trim()),d=$('obsDomain').value,th=$('obsTheme').value,
+      c=$('obsConcept').value,ty=$('obsType').value,st=$('obsStatus').value;
+  var matched=ALL.filter(function(x){{
+    return (!q||x.search.indexOf(q)>-1)
+      &&(!d||x.primary_domain===d||x.related_domains.indexOf(d)>-1)
+      &&(!th||x.themes.indexOf(th)>-1)&&(!c||x.wiki_concepts.indexOf(c)>-1)
+      &&(!ty||x.content_type===ty)&&(!st||x.status===st);}});
+  var s=$('obsSort').value;
+  matched.sort(function(a,b){{
+    if(s==='recent')return b.updated.localeCompare(a.updated)||b.id.localeCompare(a.id);
+    if(s==='title')return a.title.localeCompare(b.title);
+    return (b.featured-a.featured)||a.id.localeCompare(b.id);}});
+  $('obsGrid').innerHTML=matched.slice(0,limit).map(card).join('');
+  $('obsCount').textContent=matched.length+' '+$('obsCount').getAttribute('data-word');
+  $('obsEmpty').hidden=matched.length>0;
+  $('obsMore').hidden=matched.length<=limit;
+  if(push){{
+    var p=new URLSearchParams();
+    if($('obsQ').value.trim())p.set('q',$('obsQ').value.trim());
+    if(d)p.set('domain',d); if(th)p.set('theme',th); if(c)p.set('concept',c);
+    if(ty)p.set('type',ty); if(st)p.set('status',st);
+    if(s!=='featured')p.set('sort',s);
+    history.replaceState(null,'',p.toString()?('?'+p.toString()):location.pathname);
+  }}
+}}
+['obsQ','obsDomain','obsTheme','obsConcept','obsType','obsStatus','obsSort'].forEach(function(id){{
+  $(id).addEventListener('input',function(){{limit=PAGE;apply(true);}});}});
+$('obsReset').addEventListener('click',function(){{
+  $('obsQ').value='';$('obsDomain').value='';$('obsTheme').value='';$('obsConcept').value='';
+  $('obsType').value='';$('obsStatus').value='';$('obsSort').value='featured';limit=PAGE;apply(true);}});
+$('obsMore').addEventListener('click',function(){{limit+=PAGE;apply(false);}});
+document.querySelectorAll('[data-disc-btn]').forEach(function(b){{
+  b.addEventListener('click',function(){{$('obsDomain').value=b.getAttribute('data-disc-btn');
+    limit=PAGE;apply(true);document.getElementById('obsSearch').scrollIntoView();}});}});
+document.addEventListener('keydown',function(e){{
+  if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){{
+    e.preventDefault();$('obsQ').focus();}}}});
+fetch('/observatory/registry/manifest.json').then(function(r){{return r.json();}})
+ .then(function(m){{return Promise.all(m.languages[LANG].shards.map(function(s){{
+   return fetch(s.url).then(function(r){{return r.json();}});}}));}})
+ .then(function(parts){{
+   ALL=[].concat.apply([],parts);
+   var p=new URLSearchParams(location.search);
+   if(p.get('q'))$('obsQ').value=p.get('q');
+   if(p.get('domain'))$('obsDomain').value=p.get('domain');
+   if(p.get('theme'))$('obsTheme').value=p.get('theme');
+   if(p.get('concept'))$('obsConcept').value=p.get('concept');
+   if(p.get('type'))$('obsType').value=p.get('type');
+   if(p.get('status'))$('obsStatus').value=p.get('status');
+   if(p.get('sort'))$('obsSort').value=p.get('sort');
+   apply(false);
+ }});
+}})();
 </script>"""
     return head(prefix, lang, "observatory", t["name"], t["lead"], schema) + body + footer
+
 
 def article_page(out_site, lang, rec, records, story_text):
     t = L[lang]; prefix, footer = shell(out_site, lang)
@@ -223,3 +326,4 @@ def generate(out_site, stage_site, records, story_texts):
     for lang in ("vi","en","fr"):
         for name, items in shard_records(records, lang).items():
             (reg/name).write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+
