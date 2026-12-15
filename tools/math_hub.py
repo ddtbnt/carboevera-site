@@ -11,7 +11,7 @@ origin/formula/example/quiz; Pythagoras keeps its interactive a/b lab.
 import html as _h
 import json as _json
 
-from hub_shell import CSS as _HUB_CSS, NORM_JS as _NORM_JS
+from hub_shell import CSS as _HUB_CSS, NORM_JS as _NORM_JS, CHAPTER_CSS as _CHAP_CSS, chapter_card_html as _chapter_card
 
 UI = {
  "vi": {"eyebrow": "Cây Tri Thức Toán Học · V2.5 — Liên ngành & Thực hành",
@@ -124,55 +124,69 @@ FEATURED = {
      "explain": "Pour un triangle rectangle : le carré de l'hypoténuse égale la somme des carrés des deux autres côtés."}]}},
 }
 
+# Chapter one-line descriptions, Physics-hub style (chap-meta).
+CHAPTER_META = {
+ "00": {"vi": "Từ nhu cầu đếm, đo tới khái niệm trừu tượng", "en": "From counting and measuring to abstract concepts", "fr": "Du comptage et de la mesure aux concepts abstraits"},
+ "01": {"vi": "Quan sát, logic, chứng minh và mô hình hóa", "en": "Observation, logic, proof and modelling", "fr": "Observation, logique, preuve et modélisation"},
+ "02": {"vi": "Đếm, phân số, số thực và số phức", "en": "Counting, fractions, real and complex numbers", "fr": "Comptage, fractions, nombres réels et complexes"},
+ "03": {"vi": "Cộng trừ nhân chia và các quan hệ", "en": "Arithmetic operations and relations", "fr": "Opérations arithmétiques et relations"},
+ "04": {"vi": "Biến, phương trình, hàm số và cấu trúc", "en": "Variables, equations, functions and structures", "fr": "Variables, équations, fonctions et structures"},
+ "05": {"vi": "Hình, góc, không gian và đối xứng", "en": "Shapes, angles, space and symmetry", "fr": "Formes, angles, espace et symétrie"},
+ "06": {"vi": "Đơn vị, sai số và định lượng", "en": "Units, error and quantification", "fr": "Unités, erreurs et quantification"},
+ "07": {"vi": "Giới hạn, đạo hàm, tích phân và biến thiên", "en": "Limits, derivatives, integrals and change", "fr": "Limites, dérivées, intégrales et variation"},
+ "08": {"vi": "Ngẫu nhiên, dữ liệu và bằng chứng", "en": "Chance, data and evidence", "fr": "Hasard, données et preuves"},
+ "09": {"vi": "Đồ thị, thuật toán và tính toán", "en": "Graphs, algorithms and computation", "fr": "Graphes, algorithmes et calcul"},
+ "10": {"vi": "Lý thuyết sâu và nền tảng toán học", "en": "Deep theories and mathematical foundations", "fr": "Théories profondes et fondements"},
+ "11": {"vi": "Toán trong khoa học, kỹ thuật và đời sống", "en": "Mathematics in science, engineering and life", "fr": "Les mathématiques dans les sciences et la vie"},
+ "12": {"vi": "Bài toán mở và điều chưa biết", "en": "Open problems and the unknown", "fr": "Problèmes ouverts et inconnues"},
+}
+
+def _sentence_case(title):
+    # Registry chapter titles are ALL-CAPS in the V2.5 source; the Physics
+    # hub uses sentence case. Display only — registry data unchanged.
+    t = title.strip()
+    return t[:1].upper() + t[1:].lower() if t.isupper() else t
+
 CSS = """
-.math-tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-items:start;margin:18px 0}
-.math-chap{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}
-.math-chap>button{width:100%;text-align:left;background:none;border:0;color:var(--text);font:inherit;cursor:pointer;padding:0}
-.math-chap h3{margin:6px 0 4px;color:var(--heading);font-family:var(--font-display)}
-.math-topics{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.math-topic{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--surface-raised);border:1px solid transparent;border-radius:11px;padding:8px 12px;color:var(--text);font:inherit;cursor:pointer}
-.math-topic:hover{border-color:var(--link)}
-.math-topic .code{font-size:.78em;font-weight:800;color:var(--link);flex:none}
-.math-topic .st{font-size:.72em;font-weight:700;color:var(--text-muted);flex:none;text-align:right}
-.math-topic .st.pub{color:var(--success)}
-.math-detail{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;margin:18px 0}
+.math-filters{margin:0 0 18px}
+.math-detail{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;margin:0 0 18px}
 .math-detail h2{margin-top:0;color:var(--heading);font-family:var(--font-display)}
 .math-quiz label{display:block;padding:8px 12px;border:1px solid var(--border);border-radius:11px;margin:6px 0;cursor:pointer;background:var(--surface-raised)}
-@media(max-width:640px){.math-tree{grid-template-columns:1fr}.cehub-filters label,.cehub-filters select,.cehub-filters input{max-width:100%;min-width:0}}
+.math-legend{margin:0 0 14px}
+@media(max-width:640px){.cehub-filters label,.cehub-filters select,.cehub-filters input{max-width:100%;min-width:0}}
 """
 
 def math_hub_body(lang, chapters, topics, subj_tabs_html, subject_names):
+    """Physics-standard subject hub: subj-hero -> slim search/filter ->
+    .bento grid of shared chapter cards. No collapsible panels, no status
+    text inside rows: published rows link the article (code ->), framework
+    rows are muted buttons opening the honest detail panel."""
     u = UI[lang]
     published = [t for t in topics if t["status"] == "published"]
     by_ch = {}
     for t in topics:
         by_ch.setdefault(t["chapter"], []).append(t)
-    popular = "".join(
-        f'<a class="cehub-badge feat" href="{t["article_url"][lang]}">{_h.escape(t["title"][lang])}</a>'
-        for t in topics if t["code"] in ("00.01", "05.09", "08.06") and t["article_url"])
-    popular += (f'<button class="cehub-badge" type="button" data-open-topic="00.01">'
-                f'{_h.escape(topics[0]["title"][lang])} · {u["featured"]}</button>')
     ch_options = "".join(
-        f'<option value="{c["code"]}">{c["code"]} · {_h.escape(c["title"][lang])}</option>'
+        f'<option value="{c["code"]}">{c["code"]} · {_h.escape(_sentence_case(c["title"][lang]))}</option>'
         for c in chapters)
-    panels = ""
+    cards = ""
     for c in chapters:
         rows = ""
         for t in by_ch[c["code"]]:
-            st = u["published"] if t["status"] == "published" else u["framework"]
-            if t["featured"]:
-                st += " · " + u["featured"]
-            rows += (f'<button type="button" class="math-topic" data-topic="{t["code"]}" '
-                     f'data-status="{t["status"]}" data-chapter="{c["code"]}" '
-                     f'data-search="{_h.escape(t["code"] + " " + t["title"][lang] + " " + c["title"][lang], quote=True)}">'
-                     f'<span><span class="code">{t["code"]}</span> {_h.escape(t["title"][lang])}</span>'
-                     f'<span class="st{" pub" if t["status"] == "published" else ""}">{st}</span></button>')
-        panels += (f'<div class="math-chap" data-chapter-panel="{c["code"]}">'
-                   f'<button type="button" data-toggle-chapter="{c["code"]}" aria-expanded="true">'
-                   f'<span class="cehub-badge">{c["code"]}</span> '
-                   f'<span class="cehub-count">{c["topic_count"]} {u["topics"]}</span>'
-                   f'<h3>{_h.escape(c["title"][lang])}</h3></button>'
-                   f'<div class="math-topics">{rows}</div></div>')
+            search = _h.escape(t["code"] + " " + t["title"][lang] + " " + c["title"][lang], quote=True)
+            attrs = (f'data-topic="{t["code"]}" data-status="{t["status"]}" '
+                     f'data-chapter="{c["code"]}" data-search="{search}"')
+            name = f'<span class="topic-name">{_h.escape(t["title"][lang])}</span>'
+            if t["status"] == "published" and t["article_url"]:
+                rows += (f'<a class="topic-item" href="{t["article_url"][lang]}" {attrs}>'
+                         f'{name}<span class="topic-code">{t["code"]} →</span></a>')
+            else:
+                rows += (f'<button type="button" class="topic-item is-framework" {attrs} '
+                         f'title="{_h.escape(u["framework"], quote=True)}">'
+                         f'{name}<span class="topic-code">{t["code"]}</span></button>')
+        cards += _chapter_card(c["code"], _sentence_case(c["title"][lang]),
+                               CHAPTER_META[c["code"]][lang], rows,
+                               f'data-chapter-panel="{c["code"]}"')
     paths = ""
     for code, subj in (("11.01", "physics"), ("11.06", "astronomy"),
                        ("11.03", "biology"), ("11.07", "geography")):
@@ -187,27 +201,27 @@ def math_hub_body(lang, chapters, topics, subj_tabs_html, subject_names):
                          "lesson": FEATURED.get(t["code"], {}).get(lang)}
             for t in topics}
     return f"""
-<style>{_HUB_CSS}{CSS}</style>
+<style>{_HUB_CSS}{_CHAP_CSS}{CSS}</style>
 <main><section class="block"><div class="wrap">
 <p><a href="/{lang}/learn/">← Learn</a></p>
 {subj_tabs_html}
-<p class="eyebrow" style="color:var(--gold2)">{u["eyebrow"]}</p>
-<h2 class="sec">📐 {u["h1"]}</h2><p class="sub">{u["lead"]}</p>
-<p><strong>{u["popular"]}:</strong> <span class="cehub-badges">{popular}</span></p>
-<div class="cehub-filters" role="search">
+<div class="subj-hero"><div><span class="subj-kicker">📐 {u["h1"]}</span>
+<div class="subj-title">{u["eyebrow"]}</div><p class="subj-desc">{u["lead"]}</p></div>
+<div class="subj-stats"><div class="subj-stat"><strong>{len(chapters)}</strong><span>{u["chapters"]}</span></div>
+<div class="subj-stat"><strong>{len(topics)}</strong><span>{u["topics"]}</span></div>
+<div class="subj-stat"><strong>{len(published)}</strong><span>{u["published"]}</span></div></div></div>
+<div class="cehub-filters math-filters" role="search">
 <label>{u["search"]}<input type="search" id="mathQ" placeholder="{u["ph"]}" list="mathSuggest"></label>
 <datalist id="mathSuggest">{''.join(f'<option value="{_h.escape(t["title"][lang], quote=True)}">' for t in topics)}</datalist>
 <label>{u["chapter"]}<select id="mathChapter"><option value="">{u["all_ch"]}</option>{ch_options}</select></label>
 <label>{u["status"]}<select id="mathStatus"><option value="">{u["all_st"]}</option>
 <option value="published">{u["published"]}</option><option value="framework">{u["framework"]}</option></select></label>
 <button type="button" class="cehub-reset" id="mathReset">{u["reset"]}</button>
-<button type="button" class="cehub-reset" id="mathExpand">{u["expand"]}</button>
-<button type="button" class="cehub-reset" id="mathCollapse">{u["collapse"]}</button>
 <span class="cehub-count" id="mathCount"></span>
 </div>
-<p class="cehub-count">{len(chapters)} {u["chapters"]} · {len(topics)} {u["topics"]} · {len(published)} {u["published"]}. {u["count_note"]}</p>
+<p class="cehub-count math-legend">{u["count_note"]}</p>
 <div class="math-detail" id="mathDetail" hidden></div>
-<div class="math-tree" id="mathTree">{panels}</div>
+<div class="bento" id="mathTree">{cards}</div>
 <p class="cehub-count" id="mathEmpty" hidden>{u["empty"]}</p>
 <h2 class="sec">{u["paths_h"]}</h2><div class="cehub-paths">{paths}</div>
 </div></section></main>
@@ -221,16 +235,14 @@ var q=document.getElementById('mathQ'),ch=document.getElementById('mathChapter')
     empty=document.getElementById('mathEmpty'),detail=document.getElementById('mathDetail');
 function apply(){{
   var query=ceNorm(q.value),shown=0;
-  document.querySelectorAll('.math-topic').forEach(function(el){{
+  document.querySelectorAll('[data-topic]').forEach(function(el){{
     var ok=(!query||ceNorm(el.dataset.search).indexOf(query)>-1)
       &&(!ch.value||el.dataset.chapter===ch.value)
       &&(!st.value||el.dataset.status===st.value);
     el.hidden=!ok; if(ok)shown++;
   }});
   document.querySelectorAll('[data-chapter-panel]').forEach(function(p){{
-    var any=p.querySelector('.math-topic:not([hidden])');
-    p.hidden=!any;
-    if(any&&(query||ch.value||st.value))p.querySelector('.math-topics').hidden=false;
+    p.hidden=!p.querySelector('[data-topic]:not([hidden])');
   }});
   count.textContent=shown+' / {len(topics)} '+U.topics;
   empty.hidden=shown>0;
@@ -241,16 +253,6 @@ function apply(){{
 }}
 [q,ch,st].forEach(function(el){{el.addEventListener('input',apply);el.addEventListener('change',apply);}});
 document.getElementById('mathReset').addEventListener('click',function(){{q.value='';ch.value='';st.value='';apply();}});
-document.getElementById('mathExpand').addEventListener('click',function(){{
-  document.querySelectorAll('.math-topics').forEach(function(x){{x.hidden=false;}});}});
-document.getElementById('mathCollapse').addEventListener('click',function(){{
-  document.querySelectorAll('.math-topics').forEach(function(x){{x.hidden=true;}});}});
-document.querySelectorAll('[data-toggle-chapter]').forEach(function(b){{
-  b.addEventListener('click',function(){{
-    var box=b.parentElement.querySelector('.math-topics');
-    box.hidden=!box.hidden; b.setAttribute('aria-expanded',String(!box.hidden));
-  }});
-}});
 var quizState={{}};
 function renderQuiz(code){{
   var lesson=DATA[code].lesson; if(!lesson)return '';
@@ -299,11 +301,8 @@ function openTopic(code){{
   }}
   detail.scrollIntoView({{behavior:'smooth',block:'start'}});
 }}
-document.querySelectorAll('[data-topic]').forEach(function(el){{
+document.querySelectorAll('button[data-topic]').forEach(function(el){{
   el.addEventListener('click',function(){{openTopic(el.dataset.topic);}});
-}});
-document.querySelectorAll('[data-open-topic]').forEach(function(el){{
-  el.addEventListener('click',function(){{openTopic(el.dataset.openTopic);}});
 }});
 detail.addEventListener('click',function(ev){{
   var check=ev.target.closest('[data-quiz-check]'),next=ev.target.closest('[data-quiz-next]');

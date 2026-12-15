@@ -55,3 +55,33 @@ CSS = """
 NORM_JS = ("var ceNorm=function(s){return (s||'').toLowerCase()"
            ".normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')"
            ".replace(/đ/g,'d');};")
+
+# --- Shared subject chapter-card component (Physics standard, 2026-12-15) ---
+# One layout for every subject knowledge tree: .bento grid (3 cols desktop,
+# 1 col mobile) of .chap-card; badge .chap-code, .chap-title, .chap-meta,
+# then .topic-list rows (.topic-item: name left, code -> right).
+# reader.css carries the same rules globally; this copy lets hub modules
+# render identically without depending on page order. Fix here once.
+CHAPTER_CSS = """
+.bento{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;align-items:start}
+.chap-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.chap-code{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--link);background:var(--surface-raised);border:1px solid var(--border);padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.chap-title{font-size:var(--ce-body-size);line-height:var(--ce-body-lh);font-weight:700;color:var(--heading)}
+.chap-meta{font-size:.82em;color:var(--text-muted);margin-top:4px}
+.topic-list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.topic-item{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;box-sizing:border-box;padding:8px 12px;border-radius:11px;background:var(--surface-raised);font-size:var(--ce-body-size);line-height:var(--ce-body-lh);color:var(--text);text-decoration:none;border:1px solid transparent;text-align:left;font-family:inherit;cursor:pointer}
+a.topic-item:hover,button.topic-item:hover{border-color:var(--link);color:var(--link)}
+.topic-item .topic-name{min-width:0;overflow-wrap:break-word}
+.topic-code{font-size:.82em;font-weight:700;color:var(--text-muted);flex-shrink:0;white-space:nowrap}
+.topic-item.is-framework .topic-name{color:var(--text-muted)}
+@media(max-width:640px){.bento{grid-template-columns:1fr}}
+"""
+
+def chapter_card_html(code, title, meta, rows_html, extra_attrs=""):
+    """Render one subject chapter card exactly like the Physics hub."""
+    import html as _h
+    return (f'<div class="chap-card" {extra_attrs}><div>'
+            f'<span class="chap-code">{_h.escape(code)}</span>'
+            f'<div class="chap-title">{_h.escape(title)}</div>'
+            f'<div class="chap-meta">{_h.escape(meta)}</div></div>'
+            f'<div class="topic-list">{rows_html}</div></div>')
