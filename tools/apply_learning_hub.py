@@ -42,8 +42,6 @@ LINK_COPY = {
            "cs_title": "L’informatique commence par les mathématiques", "cs_lead": "L’informatique est prévue. Son arbre des savoirs réutilisera ces sujets de mathématiques par leurs identifiants au lieu de les copier, afin que chaque future simulation renvoie à la même notion.",
            "published": "Publié", "framework": "Plan", "open_math": "Ouvrir l’arbre des Mathématiques"},
 }
-# Mathematics topics that Computer Science builds on (math-registry codes).
-CS_MATH_CODES = ("01.04", "02.03", "08.01", "08.05", "09.01", "09.02", "09.04", "09.05", "09.06", "09.07", "09.08", "09.09")
 
 
 def region(page: str, name: str, body: str, original: str | None = None) -> str:
@@ -104,12 +102,6 @@ def connections(site: Path, lang: str) -> list[tuple[str, str, int, int]]:
     return sorted(rows, key=lambda r: (-(r[2] + r[3]), SUBJECTS.index(r[0]), SUBJECTS.index(r[1])))
 
 
-def cs_math_topics(site: Path, lang: str) -> list[dict]:
-    reg = json.loads((site / "learn" / f"math-registry.{lang}.json").read_text(encoding="utf-8"))
-    by_code = {t["code"]: t for t in reg["topics"]}
-    return [by_code[c] for c in CS_MATH_CODES]
-
-
 SUBJECT_ICONS = {"math": "📐", "physics": "⚛️", "chemistry": "🧪", "astronomy": "🔭", "biology": "🌿", "geography": "🌍", "computer-science": "💻"}
 STEP_ICONS = {"DISCOVER": "👀", "RECOGNIZE": "🔎", "UNDERSTAND": "💡", "CONNECT": "🔗", "EXPLORE": "🧪", "APPLY": "🛠️", "REFLECT": "🪞", "ADVANCE": "🚀"}
 EVIDENCE_ICONS = {"ESTABLISHED_FACT": "✅", "SCIENTIFIC_MODEL": "🧩", "HYPOTHESIS": "❓", "OPEN_QUESTION": "🌌", "HISTORICAL_INTERPRETATION": "📜", "FICTIONAL_REPRESENTATION": "🎭"}
@@ -129,63 +121,137 @@ def level_bar(cfg: dict, levels: list[str]) -> str:
     return f'<span class="lh-lvbar" aria-hidden="true">{cells}</span>'
 
 
+UI_NEW = {
+    "en": {"entry_world": "Explore the world", "entry_subject": "Choose a subject", "entry_question": "Start from a question",
+           "d_domains": "Worlds", "d_ladders": "Ladders", "d_paths": "Pathways", "d_questions": "Questions",
+           "domains_title": "Eight worlds to explore", "pathways_title": "Exploration pathways", "pathways_lead": "Big questions, one step at a time, across subjects.",
+           "ladders_title": "Learning ladders: from L0 to expert", "ladders_lead": "Small steps from first words to research. A lit rung links to a page that already exists; a dashed one is an outline for now.",
+           "avail": "Has a page", "plan": "Outline", "what": "What you will do", "gap": "coming"},
+    "vi": {"entry_world": "Khám phá thế giới", "entry_subject": "Chọn môn học", "entry_question": "Bắt đầu từ câu hỏi",
+           "d_domains": "Thế giới", "d_ladders": "Bậc thang", "d_paths": "Lộ trình", "d_questions": "Câu hỏi",
+           "domains_title": "Tám thế giới để khám phá", "pathways_title": "Lộ trình khám phá", "pathways_lead": "Câu hỏi lớn, đi từng bước, qua nhiều môn.",
+           "ladders_title": "Bậc thang học tập: từ L0 tới chuyên gia", "ladders_lead": "Từng bước nhỏ từ những từ đầu tiên tới nghiên cứu. Bậc sáng dẫn tới một trang đã có; bậc nét đứt hiện mới là khung.",
+           "avail": "Có trang để học", "plan": "Mới có khung", "what": "Bạn sẽ làm gì", "gap": "sắp có"},
+    "fr": {"entry_world": "Explorer le monde", "entry_subject": "Choisir une matière", "entry_question": "Partir d’une question",
+           "d_domains": "Mondes", "d_ladders": "Échelles", "d_paths": "Parcours", "d_questions": "Questions",
+           "domains_title": "Huit mondes à explorer", "pathways_title": "Parcours d’exploration", "pathways_lead": "De grandes questions, pas à pas, à travers les matières.",
+           "ladders_title": "Échelles d’apprentissage : de L0 à l’expertise", "ladders_lead": "De petits pas, des premiers mots à la recherche. Un barreau allumé mène à une page qui existe déjà ; un barreau en pointillés n’est encore qu’un plan.",
+           "avail": "Page disponible", "plan": "Plan", "what": "Ce que tu vas faire", "gap": "bientôt"},
+}
+for _l in UI:
+    UI[_l].update(UI_NEW[_l])
+
+KIND_ICON = {"lesson": "▶", "lab": "🧪", "concept": "📖", "math_topic": "📐", "chapter": "📚", "topic": "📄", "foundation": "🧱"}
+_GRAPH = {}
+
+
+def graph(site: Path):
+    """The unified Learn graph (tools/learn_graph.py), built once per run."""
+    if "g" not in _GRAPH:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import learn_graph
+        learn_graph.SITE = site
+        g, arch, prog = learn_graph.build()
+        assert not g.errors, g.errors[:5]
+        _GRAPH.update(g=g, arch=arch, prog=prog)
+    return _GRAPH["g"], _GRAPH["arch"], _GRAPH["prog"]
+
+
+def ref_link(g, nid: str, lang: str):
+    """(href, label, icon) for a graph node that has a page in this language, else None."""
+    n = g.nodes[nid]
+    if n["kind"] == "math_topic" and n.get("status") != "published":
+        return None
+    url = (n.get("url") or {}).get(lang)
+    if not url:
+        return None
+    lab = (n.get("label") or {}).get(lang) or nid
+    return url, lab, KIND_ICON.get(n["kind"], "•")
+
+
+def targets(g, src: str) -> list[str]:
+    return [e["to"] for e in g.edges if e["from"] == src and e["rel"] in ("CONTAINS", "USES")]
+
+
 def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
     T, U, N = cfg["strings"][lang], UI[lang], SUBJECT_NAMES[lang]
+    g, arch, prog = graph(st.site)
     J = cfg["journeys"]
     orbit = "".join(
         f'<a class="lh-planet p{i}" href="{st.href(lang, "learn/" + s + "/")}" aria-label="{E(N[s])}" title="{E(N[s])}"><span>{SUBJECT_ICONS[s]}</span></a>'
         for i, s in enumerate(SUBJECTS))
-    dock_items = [("start", "🧭", U["d_start"]), ("journeys", "🛤️", U["d_journeys"]), ("foundations", "🧱", U["d_found"]), ("subjects", "📚", U["d_subjects"]),
-                  ("connections", "🕸️", U["d_map"]), ("labs", "🧪", U["d_labs"]), ("resources", "📖", U["d_res"]), ("integrity", "✅", U["d_int"])]
+    dock_items = [("journeys", "🛤️", U["d_journeys"]), ("subjects", "📚", U["d_subjects"]), ("foundations", "🪜", U["d_found"]),
+                  ("domains", "🌐", U["d_domains"]), ("questions", "❓", U["d_questions"]), ("connections", "🕸️", U["d_map"]),
+                  ("pathways", "🗺️", U["d_paths"]), ("labs", "🧪", U["d_labs"]), ("integrity", "✅", U["d_int"])]
     dock = "".join(f'<li><a href="#{a}" data-lh-dock="{a}"><span aria-hidden="true">{ic}</span><b>{E(t)}</b></a></li>' for a, ic, t in dock_items)
-    tiles = "".join(
-        f'<li><a class="lh-tile" href="#journey-{j["slug"]}" data-lh-pick="{j["slug"]}"><span class="lh-big" aria-hidden="true">{j["icon"]}</span>'
-        f'<b>{E(T["journey"][j["id"]]["title"])}</b><small>{E(T["journey"][j["id"]]["stage"])}</small></a></li>' for j in J)
     hero = (
         f'<nav class="lh-dock" aria-label="{E(U["dock"])}"><ul>{dock}</ul></nav>'
         f'<header class="lh-hero" id="start"><div class="lh-hero-text"><p class="eyebrow lh-eyebrow">{E(T["eyebrow"])}</p>'
         f'<h1 class="lh-h1">{E(T["headline"])}</h1><p class="lh-lead">{E(T["lead"])}</p>'
-        f'<div class="lh-ctas"><a class="lh-btn lh-btn-main" href="#journeys">🧭 {E(T["cta_path"])}</a>'
-        f'<a class="lh-btn" href="#subjects">📚 {E(T["cta_subjects"])}</a></div></div>'
+        f'<p class="lh-k">{E(T["question"])}</p><div class="lh-ctas">'
+        f'<a class="lh-btn lh-btn-main" href="#domains">🌏 {E(U["entry_world"])}</a>'
+        f'<a class="lh-btn" href="#subjects">📚 {E(U["entry_subject"])}</a>'
+        f'<a class="lh-btn" href="#questions">❓ {E(U["entry_question"])}</a></div></div>'
         f'<div class="lh-orbit" role="group" aria-label="{E(U["orbit"])}"><div class="lh-ring"></div><div class="lh-ring r2"></div>'
-        f'<div class="lh-core" aria-hidden="true">🌏</div><div class="lh-spin">{orbit}</div></div></header>'
-        f'<section class="lh-begin" aria-labelledby="lh-begin"><h2 class="lh-q" id="lh-begin">{E(T["question"])}</h2>'
-        f'<ul class="lh-tiles">{tiles}</ul><p class="lh-note">{E(T["age_note"])}</p></section>')
+        f'<div class="lh-core" aria-hidden="true">🌏</div><div class="lh-spin">{orbit}</div></div></header>')
     cont = (
         f'<section class="lh-continue" id="continue" hidden aria-labelledby="lh-continue-h">'
         f'<h2 class="lh-h2" id="lh-continue-h">⏯️ {E(T["continue_title"])}</h2><ul class="lh-recent" id="lhRecent"></ul>'
         f'<p class="lh-small">{E(T["continue_note"])} <a href="{st.href(lang, "dashboard/")}">{E(T["continue_journey"])}</a> · '
         f'<button type="button" class="lh-link" id="lhForget">{E(T["continue_clear"])}</button></p></section>')
-    stops, panels = [], []
+    steps = "".join(f'<li><span aria-hidden="true">{STEP_ICONS[s]}</span><b>{E(T["step_names"][s])}</b></li>' for s in cfg["steps"])
+    # 1. The climb: five stages down one line that fills as you scroll.
+    rungs = []
     for k, j in enumerate(J):
         t = T["journey"][j["id"]]
         lv = "–".join(j["levels"])
-        stops.append(
-            f'<li role="presentation"><button type="button" role="tab" id="lh-tab-{j["slug"]}" aria-controls="journey-{j["slug"]}" aria-selected="{"true" if k == 0 else "false"}" data-lh-tab="{j["slug"]}">'
-            f'<span class="lh-stone" aria-hidden="true">{j["icon"]}</span><b>{E(t["title"])}</b><small>{E(t["stage"])}</small></button></li>')
         obj = "".join(f"<li>{E(o)}</li>" for o in t["objectives"])
         more = "".join(f'<a class="lh-pill" href="{st.href(lang, r)}">{link_label(cfg, lessons, lang, r)}</a>' for r in j["more"])
-        panels.append(
-            f'<article class="lh-journey" id="journey-{j["slug"]}" role="tabpanel" aria-labelledby="lh-tab-{j["slug"]}" data-journey="{j["id"]}">'
-            f'<div class="lh-jhead"><span class="lh-huge" aria-hidden="true">{j["icon"]}</span><div><h3>{E(t["title"])}</h3>'
-            f'<p class="lh-meta">{E(t["stage"])} · {E(T["level"])} {lv} {level_bar(cfg, j["levels"])}</p><p>{E(t["desc"])}</p></div></div>'
-            f'<ul class="lh-obj">{obj}</ul>'
-            f'<div class="lh-jfoot"><a class="lh-btn lh-btn-main lh-start" href="{st.href(lang, j["start"])}">▶ {link_label(cfg, lessons, lang, j["start"])}</a>'
-            f'<div class="lh-more"><span class="lh-k">{E(T["then_try"])}</span>{more}</div></div></article>')
-    levels = "".join(f'<div><dt>{lv} · {E(T["level_names"][lv][0])}</dt><dd>{E(T["level_names"][lv][1])}</dd></div>' for lv in cfg["levels"])
+        rungs.append(
+            f'<li class="lh-rungrow"><article class="lh-journey" id="journey-{j["slug"]}" data-journey="{j["id"]}">'
+            f'<span class="lh-stone" aria-hidden="true">{j["icon"]}</span><div class="lh-jbody">'
+            f'<p class="lh-meta"><span class="lh-num">{k + 1}</span>{E(t["stage"])} · {lv} {level_bar(cfg, j["levels"])}</p>'
+            f'<h3>{E(t["title"])}</h3>'
+            f'<a class="lh-btn lh-btn-main lh-start" href="{st.href(lang, j["start"])}">▶ {link_label(cfg, lessons, lang, j["start"])}</a>'
+            f'<details class="lh-jmore"><summary>＋ {E(U["what"])}</summary><p>{E(t["desc"])}</p><ul class="lh-obj">{obj}</ul>'
+            f'<div class="lh-more"><span class="lh-k">{E(T["then_try"])}</span>{more}</div></details></div></article></li>')
+    journeys = (
+        f'<section class="lh-sec" id="journeys" aria-labelledby="lh-journeys-h"><h2 class="lh-h2" id="lh-journeys-h">🛤️ {E(T["journeys_title"])}</h2>'
+        f'<ol class="lh-climb" id="lhClimb">{"".join(rungs)}</ol>'
+        f'<div class="lh-steps"><h3 class="lh-h3">{E(T["steps_title"])}</h3><ol>{steps}</ol></div>'
+        f'<p class="lh-note">{E(T["age_note"])}</p></section>')
+    return STYLE + hero + cont + journeys
+
+
+def render_middle(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
+    """After the subject cards: foundations and ladders, worlds, questions."""
+    T, U, N = cfg["strings"][lang], UI[lang], SUBJECT_NAMES[lang]
+    g, arch, prog = graph(st.site)
+    J = cfg["journeys"]
+    # 2. Eight exploration domains, icons first; each opens onto real content only.
+    doms = []
+    for d in arch["domains"]:
+        links = [x for x in (ref_link(g, n, lang) for n in targets(g, f'domain:{d["id"]}')) if x][:6]
+        subj = "".join(f'<span title="{E(N[s])}" aria-label="{E(N[s])}">{SUBJECT_ICONS[s]}</span>' for s in d["subjects"])
+        refs = "".join(f'<li><a href="{E(u)}"><span aria-hidden="true">{ic}</span>{E(lb)}</a></li>' for u, lb, ic in links)
+        slug = d["id"].lower().replace("_", "-")
+        doms.append(
+            f'<details class="lh-dom" id="domain-{slug}" data-domain="{d["id"]}"><summary><span class="lh-big" aria-hidden="true">{d["icon"]}</span>'
+            f'<b>{E(d["title"][lang])}</b></summary><div class="lh-fbody"><p class="lh-dq">{E(d["question"][lang])}</p>'
+            f'<p class="lh-subj" role="list">{subj}</p><ul class="lh-reflist">{refs}</ul></div></details>')
+    domains = (
+        f'<section class="lh-sec" id="domains" aria-labelledby="lh-dom-h"><h2 class="lh-h2" id="lh-dom-h">🌐 {E(U["domains_title"])}</h2>'
+        f'<div class="lh-doms">{"".join(doms)}</div></section>')
+    # 3. First questions and the eight steps (unchanged content, fewer words).
     qs = "".join(
         f'<li><a href="{st.href(lang, m["route"])}"><span class="lh-qicon" aria-hidden="true">{m["icon"]}</span>'
         f'<span class="lh-qt">{m["title"]}</span><small>{m["subject"]}</small></a></li>' for m in (lessons[s] for s in cfg["lessons"]))
-    steps = "".join(f'<li><span aria-hidden="true">{STEP_ICONS[s]}</span><b>{E(T["step_names"][s])}</b></li>' for s in cfg["steps"])
-    journeys = (
-        f'<section class="lh-sec" id="journeys" aria-labelledby="lh-journeys-h"><h2 class="lh-h2" id="lh-journeys-h">🛤️ {E(T["journeys_title"])}</h2>'
-        f'<ol class="lh-path" role="tablist" aria-labelledby="lh-journeys-h">{"".join(stops)}</ol>'
-        f'<div class="lh-panels">{"".join(panels)}</div>'
-        f'<details class="lh-levels"><summary>📶 {E(T["levels_summary"])}</summary><p class="lh-small">{E(T["levels_note"])}</p><dl>{levels}</dl></details>'
-        f'<div class="lh-qhead"><h3 class="lh-h3" id="questions">❓ {E(T["questions_title"])}</h3>'
+    questions = (
+        f'<section class="lh-sec" id="questions" aria-labelledby="lh-q-h"><div class="lh-qhead"><h2 class="lh-h2" id="lh-q-h">❓ {E(T["questions_title"])}</h2>'
         f'<div class="lh-arrows"><button type="button" data-lh-scroll="-1" aria-label="{E(U["prev"])}">←</button><button type="button" data-lh-scroll="1" aria-label="{E(U["next"])}">→</button></div></div>'
-        f'<ul class="lh-questions" id="lhQuestions" tabindex="0" aria-labelledby="questions">{qs}</ul>'
-        f'<div class="lh-steps"><h3 class="lh-h3">{E(T["steps_title"])}</h3><p class="lh-small">{E(U["steps_short"])}</p><ol>{steps}</ol></div></section>')
+        f'<ul class="lh-questions" id="lhQuestions" tabindex="0" aria-labelledby="lh-q-h">{qs}</ul></section>')
+    # 4. Foundations (kept), then the ladders that grow out of them.
     fcards = []
     for f in cfg["foundations"]:
         t = T["foundation"][f["id"]]
@@ -196,11 +262,49 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
             f'<details class="lh-found" id="foundation-{f["slug"]}" data-foundation="{f["id"]}"><summary>'
             f'<span class="lh-big" aria-hidden="true">{f["icon"]}</span><b>{E(t["title"])}</b><small>{E(t["audience"])}</small></summary>'
             f'<div class="lh-fbody"><p>{E(t["desc"])}</p><ul class="lh-branches">{br}</ul>{extra}'
-            f'<p class="lh-status">🚧 {E(T["in_development"])}</p><div class="lh-more"><span class="lh-k">{E(T["related"])}</span>{rel}</div></div></details>')
-    found = (
-        f'<section class="lh-sec" id="foundations" aria-labelledby="lh-found-h"><h2 class="lh-h2" id="lh-found-h">🧱 {E(T["foundations_title"])}</h2>'
-        f'<p class="lh-small">{E(T["foundations_lead"])}</p><div class="lh-founds">{"".join(fcards)}</div></section>')
-    return STYLE + hero + cont + journeys + found
+            f'<div class="lh-more"><span class="lh-k">{E(T["related"])}</span>{rel}</div></div></details>')
+    found = f'<div class="lh-founds">{"".join(fcards)}</div>'
+    jicon = {j["id"]: j["icon"] for j in J}
+    tracks = []
+    for tr in prog["tracks"]:
+        stages = []
+        for i, sg in enumerate(tr["stages"]):
+            items = []
+            for it in sg["items"]:
+                link = next((x for x in (ref_link(g, n, lang) for n in targets(g, it["id"])) if x), None)
+                name = E(it["title"][lang])
+                body = f'<a href="{E(link[0])}">{name}</a>' if link else f'<span>{name}</span>'
+                items.append(f'<li class="{"on" if link else "plan"}" data-prog="{it["id"]}"><span class="lh-lv">{it["level"]}</span>{body}</li>')
+            stages.append(
+                f'<details class="lh-rung"{" open" if i == 0 else ""}><summary><span aria-hidden="true">{jicon[sg["journey"]]}</span>'
+                f'<b>{E(T["journey"][sg["journey"]]["title"])}</b><small>{"–".join(sg["levels"])}</small></summary><ol class="lh-items">{"".join(items)}</ol></details>')
+        tracks.append(f'<div class="lh-track" id="ladder-{tr["id"]}"><h3 class="lh-h3"><span aria-hidden="true">{tr["icon"]}</span> {E(tr["title"][lang])}</h3>{"".join(stages)}</div>')
+    levels = "".join(f'<div><dt>{lv} · {E(T["level_names"][lv][0])}</dt><dd>{E(T["level_names"][lv][1])}</dd></div>' for lv in cfg["levels"])
+    ladders = (
+        f'<section class="lh-sec" id="foundations" aria-labelledby="lh-found-h"><h2 class="lh-h2" id="lh-found-h">🪜 {E(U["ladders_title"])}</h2>'
+        f'<p class="lh-small">{E(U["ladders_lead"])}</p>{found}<p class="lh-legend" id="ladders"><span class="on">{E(U["avail"])}</span><span class="plan">{E(U["plan"])}</span></p>'
+        f'<div class="lh-ladders">{"".join(tracks)}</div>'
+        f'<details class="lh-levels"><summary>📶 {E(T["levels_summary"])}</summary><p class="lh-small">{E(T["levels_note"])}</p><dl>{levels}</dl></details></section>')
+    return ladders + domains + questions
+
+
+def render_pathways(st: Site, lang: str) -> str:
+    g, arch, _ = graph(st.site)
+    U = UI[lang]
+    cards = []
+    for i, p in enumerate(arch["pathways"]):
+        steps = []
+        for k, s in enumerate(p["steps"], 1):
+            link = next((x for x in (ref_link(g, n, lang) for n in targets(g, f'pathway:{p["id"]}.{k:02d}')) if x), None)
+            name = E(s["title"][lang])
+            inner = f'<span class="lh-dot">{k}</span><b>{name}</b>'
+            steps.append(f'<li><a href="{E(link[0])}" title="{E(link[1])}">{inner}</a></li>' if link else f'<li class="gap">{inner}<small>{E(U["gap"])}</small></li>')
+        slug = p["id"].lower().replace("_", "-")
+        cards.append(
+            f'<details class="lh-pw" id="{slug}"{" open" if i == 0 else ""}><summary><span class="lh-big" aria-hidden="true">{p["icon"]}</span>'
+            f'<span><b>{E(p["title"][lang])}</b><small>{E(p["question"][lang])}</small></span></summary><ol class="lh-rail">{"".join(steps)}</ol></details>')
+    return (f'<section class="lh-sec" id="pathways" aria-labelledby="lh-pw-h"><h2 class="lh-h2" id="lh-pw-h">🗺️ {E(U["pathways_title"])}</h2>'
+            f'<p class="lh-small">{E(U["pathways_lead"])}</p><div class="lh-pws">{"".join(cards)}</div></section>')
 
 
 # Seven nodes on one circle (Computer Science, planned, next to Mathematics), so no link crosses a node.
@@ -225,25 +329,18 @@ def render_links(cfg: dict, st: Site, lang: str) -> str:
     for s, (x, y) in NODE_XY.items():
         planned = s == "computer-science"
         label = f'{N[s]} ({U["planned"]})' if planned else N[s]
-        href = "#computer-science" if planned else st.href(lang, f"learn/{s}/")
+        href = "#ladder-computer-science" if planned else st.href(lang, f"learn/{s}/")
         nodes.append(
             f'<a href="{href}" class="lh-node{" lh-planned" if planned else ""}" data-node="{s}" aria-label="{E(label)}">'
             f'<circle cx="{x}" cy="{y}" r="{38 if planned else 44}"/><text x="{x}" y="{y + 9}" class="lh-nico" text-anchor="middle">{SUBJECT_ICONS[s]}</text>'
             f'<text x="{x}" y="{y + (62 if not planned else 56)}" class="lh-nlab" text-anchor="middle">{E(N[s])}</text></a>')
-    topics = "".join(
-        f'<li class="{"pub" if t["status"] == "published" else ""}"><span class="lh-code">{E(t["code"])}</span> '
-        + (f'<a href="{E(t["article_url"])}">{E(t["title"])}</a>' if t.get("article_url") else E(t["title"]))
-        + f' <small>{E(C["published"] if t["status"] == "published" else C["framework"])}</small></li>'
-        for t in cs_math_topics(st.site, lang))
     svg = (f'<svg class="lh-map" viewBox="0 0 600 520" role="group" aria-label="{E(C["title"])}">'
            f'<g class="lh-edges">{"".join(edges)}</g>{"".join(nodes)}</svg>')
     return (
-        f'<p class="lh-small">💻 {E(T["cs_note"])}</p>'
         f'<section class="lh-sec lh-links" id="connections" aria-labelledby="lh-links-h"><h2 class="lh-h2" id="lh-links-h">🕸️ {E(C["title"])}</h2>'
         f'<div class="lh-mapwrap"><div>{svg}<p class="lh-mapinfo" id="lhMapInfo" aria-live="polite">{E(U["map_hint"])}</p>'
         f'<details class="lh-list"><summary>{E(U["list"])}</summary><p class="lh-small">{E(C["lead"])}</p><ul>{"".join(items)}</ul></details></div>'
-        f'<div class="lh-cs" id="computer-science"><h3 class="lh-h3">💻 {E(C["cs_title"])}</h3><p class="lh-small">{E(C["cs_lead"])}</p>'
-        f'<ul class="lh-topics">{topics}</ul><a class="lh-btn" href="{st.href(lang, "learn/math/")}">📐 {E(C["open_math"])}</a></div></div></section>')
+        f'</div></section>')
 
 
 def render_integrity(cfg: dict, lang: str, sources: str) -> str:
@@ -257,11 +354,7 @@ def transform(page: str, cfg: dict, lessons: dict, st: Site, lang: str) -> str:
     T = cfg["strings"][lang]
     # A. Hero, B. Continue, C. Journeys, D. Foundations replace the old title block.
     # The old intro sentence about shared laboratories moves to the labs section.
-    old = re.search(r'<p class="eyebrow" style="color:var\(--gold2\)">[^<]*</p>\n<h2 class="sec">[^<]*</h2><p class="sub">(.*?)</p>\n', page, re.S)
-    if old:
-        labs_intro = old.group(1)
-    else:
-        labs_intro = re.search(r'<p class="(?:sub|lh-small)" data-lh-orig>(.*?)</p>', page, re.S).group(1)
+    # The old intro sentence repeated the labs subtitle; it is dropped as redundant.
     page = region(page, "top", render_top(cfg, lessons, st, lang),
                   r'<p class="eyebrow" style="color:var\(--gold2\)">[^<]*</p>\n<h2 class="sec">[^<]*</h2><p class="sub">.*?</p>\n')
     # E. Subjects: proper heading, a lead, no "0 laboratories" counters.
@@ -278,8 +371,8 @@ def transform(page: str, cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         page = page.replace(m.group(0), "<!--lh:labsold--><!--/lh:labsold-->" + m.group(2), 1)
     else:
         labs_title = re.search(r'<h2 class="lh-h2" id="labs">([^<]*)</h2>', page).group(1)
-    page = region(page, "labs", render_links(cfg, st, lang)
-                  + f'<h2 class="lh-h2" id="labs">{labs_title}</h2><p class="lh-small" data-lh-orig>{labs_intro}</p>\n',
+    page = region(page, "labs", render_middle(cfg, lessons, st, lang) + render_links(cfg, st, lang) + render_pathways(st, lang)
+                  + f'<h2 class="lh-h2" id="labs">{labs_title}</h2>\n',
                   re.escape(H3) + r'[^<]*</h3>\n(?=<form class="hub-filters")')
     # G. Resources: heading level, and buttons that say what they open.
     page = region(page, "resources", lambda_heading(page, "resources"),
@@ -336,14 +429,8 @@ STYLE = """<style>
 .p4{transform:rotate(240deg) translate(0,-210%) rotate(-240deg)}
 .p5{transform:rotate(300deg) translate(0,-210%) rotate(-300deg)}
 @keyframes lh-rot{to{transform:rotate(360deg)}}
-.lh-begin{margin:8px 0 6px}
-.lh-q{font-family:var(--font-display);color:var(--heading);font-size:clamp(1.2rem,2.4vw,1.6rem);margin:0 0 12px}
-.lh-tiles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.lh-tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;height:100%;box-sizing:border-box;padding:18px 10px;border-radius:22px;background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
-.lh-tile:hover,.lh-tile:focus-visible{transform:translateY(-4px);border-color:var(--gold2)}
 .lh-big{font-size:2.6rem;line-height:1}
-.lh-tile b{color:var(--heading);font-size:1rem}
-.lh-tile small,.lh-found summary small{color:var(--text-muted);font-size:.8rem;border:1px solid var(--border);border-radius:999px;padding:1px 10px}
+.lh-found summary small{color:var(--text-muted);font-size:.8rem;border:1px solid var(--border);border-radius:999px;padding:1px 10px}
 .lh-note,.lh-small{font-size:.88rem;color:var(--text-muted);margin:8px 0}
 .lh-h2{font-family:var(--font-display);color:var(--heading);font-size:clamp(1.4rem,3vw,2rem);margin:40px 0 12px;scroll-margin-top:130px}
 .lh-h3{font-family:var(--font-display);color:var(--heading);font-size:1.15rem;margin:22px 0 8px}
@@ -352,21 +439,6 @@ STYLE = """<style>
 .lh-recent{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:6px 0}
 .lh-recent a,.lh-pill{display:inline-flex;min-height:36px;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:.88rem;background:var(--surface-raised)}
 .lh-link{background:none;border:0;padding:0;color:var(--link,var(--gold2));font:inherit;text-decoration:underline;cursor:pointer}
-.lh-path{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative}
-.lh-path::before{content:"";position:absolute;left:10%;right:10%;top:38px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--border),var(--gold2),var(--border))}
-.lh-path button{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--text);font:inherit;cursor:pointer;padding:0 4px 8px;border-radius:16px}
-.lh-stone{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;font-size:2.2rem;background:var(--surface);border:2px solid var(--border);transition:transform .2s ease}
-.lh-path button b{font-size:.92rem;color:var(--heading);text-align:center}
-.lh-path button small{font-size:.78rem;color:var(--text-muted);text-align:center}
-.lh-path button[aria-selected=true] .lh-stone{border-color:var(--gold2);transform:scale(1.12);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold2) 22%,transparent)}
-.lh-path button:hover .lh-stone{transform:scale(1.08)}
-.lh-panels{margin:14px 0}
-.lh-journey{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:clamp(16px,3vw,28px);margin:0 0 12px;scroll-margin-top:130px}
-.lh-js .lh-journey[hidden]{display:none}
-.lh-jhead{display:flex;gap:18px;align-items:center}
-.lh-huge{font-size:clamp(3rem,7vw,4.5rem);line-height:1}
-.lh-journey h3{margin:0;font-family:var(--font-display);color:var(--heading);font-size:1.4rem}
-.lh-journey p,.lh-fbody p{margin:4px 0 0;color:var(--text-muted)}
 .lh-meta{font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .lh-lvbar{display:inline-flex;gap:3px}.lh-lvbar i{width:14px;height:8px;border-radius:3px;background:var(--border)}.lh-lvbar i.on{background:var(--gold2)}
 .lh-obj{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
@@ -403,7 +475,7 @@ STYLE = """<style>
 .lh-branches{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0}
 .lh-branches li{font-size:.85rem;border-radius:999px;padding:4px 12px;background:var(--surface-raised);color:var(--text)}
 .lh-status{font-weight:700;color:var(--gold2);font-size:.88rem}
-.lh-mapwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.lh-mapwrap{max-width:640px;margin:0 auto}
 .lh-map{width:100%;height:auto;display:block}
 .lh-edges line{stroke:var(--text-muted);stroke-opacity:.35;stroke-linecap:round;transition:stroke .2s ease,opacity .2s ease}
 .lh-edges line.lh-planned{stroke-dasharray:6 8;stroke-width:3}
@@ -415,13 +487,6 @@ STYLE = """<style>
 .lh-nico{font-size:34px}.lh-nlab{font-size:17px;font-weight:700;fill:var(--text)}
 .lh-mapinfo{min-height:1.5em;font-weight:700;color:var(--heading);text-align:center;margin:4px 0}
 .lh-list ul{margin:6px 0;padding-left:1.1em;font-size:.88rem}
-.lh-cs{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px}
-.lh-cs .lh-h3{margin-top:0}
-.lh-topics{list-style:none;padding:0;margin:10px 0 14px;display:flex;flex-wrap:wrap;gap:6px}
-.lh-topics li{font-size:.85rem;border:1px dashed var(--border);border-radius:12px;padding:6px 10px;color:var(--text)}
-.lh-topics li.pub{border-style:solid;border-color:var(--gold2)}
-.lh-topics small{color:var(--text-muted)}
-.lh-code{font-variant-numeric:tabular-nums;color:var(--text-muted);font-size:.78rem}
 .lh-evidence div{text-align:left}
 .lh-js .lh-reveal{transform:translateY(18px);transition:transform .6s ease}
 .lh-js .lh-reveal.is-in{transform:none}
@@ -430,18 +495,75 @@ STYLE = """<style>
 .hub-subj:hover{transform:translateY(-4px);border-color:var(--gold2)}
 .hub-subj>div[aria-hidden]{font-size:2.6rem!important}
 .hub-subj>p:not(.meta){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lh-hero a:focus-visible,.lh-sec a:focus-visible,.lh-dock a:focus-visible,.lh-begin a:focus-visible,.lh-continue a:focus-visible,.lh-link:focus-visible,.lh-sec summary:focus-visible,.lh-sec button:focus-visible,.lh-questions:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.lh-hero-text .lh-k{display:block;margin:0 0 10px}
+.lh-sec{min-width:0;max-width:100%}.lh-questions,.lh-rail{max-width:100%;min-width:0}
+.lh-climb{list-style:none;padding:0;margin:18px 0 6px;position:relative;--p:0}
+.lh-climb::before,.lh-climb::after{content:"";position:absolute;left:50%;top:0;width:6px;margin-left:-3px;border-radius:6px}
+.lh-climb::before{bottom:0;background:var(--border)}
+.lh-climb::after{height:calc(var(--p) * 100%);background:linear-gradient(var(--gold2),#3DA5D9);transition:height .15s linear}
+.lh-rungrow{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;margin:0 0 clamp(26px,6vw,64px);position:relative;z-index:1}
+.lh-journey{display:contents}
+.lh-journey .lh-stone{grid-column:2;justify-self:center;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;font-size:2.6rem;background:var(--surface);border:3px solid var(--border);transition:transform .4s ease,border-color .4s ease,box-shadow .4s ease}
+.lh-rungrow.is-in .lh-stone{border-color:var(--gold2);transform:scale(1.08);box-shadow:0 0 0 8px color-mix(in srgb,var(--gold2) 20%,transparent)}
+.lh-jbody{grid-column:3;grid-row:1;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px 18px;scroll-margin-top:140px}
+.lh-rungrow:nth-child(even) .lh-jbody{grid-column:1}
+.lh-jbody h3{margin:2px 0 12px;font-family:var(--font-display);color:var(--heading);font-size:1.3rem}
+.lh-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--action-bg);color:var(--action-text);font-size:.8rem;margin-right:6px}
+.lh-jmore{margin-top:10px}.lh-jmore summary{cursor:pointer;color:var(--text-muted);font-weight:700;min-height:36px;display:flex;align-items:center}
+.lh-jmore p{margin:4px 0;color:var(--text-muted)}
+.lh-doms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;gap:12px;align-items:start}
+.lh-dom,.lh-pw,.lh-track{background:var(--surface);border:1px solid var(--border);border-radius:22px}
+.lh-dom summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:20px 10px;border-radius:22px;transition:transform .18s ease}
+.lh-dom summary:hover{transform:translateY(-3px)}
+.lh-dom summary::-webkit-details-marker,.lh-pw summary::-webkit-details-marker,.lh-rung summary::-webkit-details-marker{display:none}
+.lh-dom summary b{color:var(--heading)}
+.lh-dom[open]{grid-column:1/-1}.lh-dom[open] summary{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding-bottom:4px}
+.lh-dq{font-weight:700;color:var(--heading)!important}
+.lh-subj{display:flex;flex-wrap:wrap;gap:8px;font-size:1.5rem;margin:8px 0}
+.lh-reflist{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:8px}
+.lh-reflist a{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 12px;border-radius:14px;background:var(--surface-raised);color:var(--text);text-decoration:none;font-size:.9rem}
+.lh-reflist a:hover{outline:1px solid var(--gold2)}
+.lh-ladders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.lh-track{padding:6px 14px 12px}.lh-track .lh-h3{margin:10px 0 6px}
+.lh-rung{border-top:1px solid var(--border)}
+.lh-rung summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:46px;font-size:.95rem}
+.lh-rung summary b{color:var(--heading);flex:1}.lh-rung summary small{color:var(--text-muted);font-variant-numeric:tabular-nums}
+.lh-items{list-style:none;margin:0 0 10px;padding:0 0 0 14px;border-left:3px solid var(--border)}
+.lh-items li{position:relative;display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:.9rem;color:var(--text)}
+.lh-items li::before{content:"";position:absolute;left:-21px;top:11px;width:11px;height:11px;border-radius:50%;background:var(--surface);border:2px dashed var(--border)}
+.lh-items li.on::before{background:var(--gold2);border:2px solid var(--gold2)}
+.lh-items li.plan{color:var(--text-muted)}
+.lh-items a{color:var(--text);font-weight:700}
+.lh-lv{flex:0 0 auto;font-size:.72rem;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--surface-raised);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.lh-legend{display:flex;gap:16px;font-size:.85rem;color:var(--text-muted)}
+.lh-legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px dashed var(--border)}
+.lh-legend .on::before{background:var(--gold2);border:2px solid var(--gold2)}
+.lh-pws{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.lh-pw,.lh-dom,.lh-track{min-width:0}
+.lh-pw summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 18px}
+.lh-pw summary b{display:block;color:var(--heading);font-size:1.1rem}.lh-pw summary small{display:block;color:var(--text-muted);font-size:.88rem}
+.lh-rail{list-style:none;margin:0;padding:6px 18px 18px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(120px,1fr);gap:8px;overflow-x:auto;position:relative}
+.lh-rail li{position:relative;text-align:center}
+.lh-rail li::before{content:"";position:absolute;top:22px;left:-50%;width:100%;height:3px;background:var(--border);z-index:0}
+.lh-rail li:first-child::before{display:none}
+.lh-rail a,.lh-rail li.gap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text);text-decoration:none;font-size:.86rem;padding:0 4px}
+.lh-dot{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);border:3px solid var(--gold2);font-weight:800;color:var(--heading);transition:transform .2s ease}
+.lh-rail a:hover .lh-dot{transform:scale(1.12)}
+.lh-rail li.gap .lh-dot{border-style:dashed;border-color:var(--border)}.lh-rail li.gap small{color:var(--text-muted)}
+.lh-js .lh-pw[open] .lh-rail li{animation:lh-pop .5s ease both}
+.lh-js .lh-pw[open] .lh-rail li:nth-child(2){animation-delay:.08s}.lh-js .lh-pw[open] .lh-rail li:nth-child(3){animation-delay:.16s}.lh-js .lh-pw[open] .lh-rail li:nth-child(4){animation-delay:.24s}.lh-js .lh-pw[open] .lh-rail li:nth-child(5){animation-delay:.32s}.lh-js .lh-pw[open] .lh-rail li:nth-child(6){animation-delay:.4s}.lh-js .lh-pw[open] .lh-rail li:nth-child(7){animation-delay:.48s}.lh-js .lh-pw[open] .lh-rail li:nth-child(8){animation-delay:.56s}
+@keyframes lh-pop{from{transform:translateY(10px) scale(.9)}to{transform:none}}
+.lh-hero a:focus-visible,.lh-sec a:focus-visible,.lh-dock a:focus-visible,.lh-continue a:focus-visible,.lh-link:focus-visible,.lh-sec summary:focus-visible,.lh-sec button:focus-visible,.lh-questions:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 html[data-theme="white"] .lh-btn-main,html[data-theme="white"] .lh-dock a.is-on{background:#0369A1}
 html[data-theme="white"] .lh-eyebrow,html[data-theme="white"] .lh-status{color:#8A5A12}
-@media(max-width:1000px){.lh-tiles,.lh-founds{grid-template-columns:repeat(3,minmax(0,1fr))}.lh-mapwrap{grid-template-columns:1fr}.lh-steps ol{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.lh-steps ol::before{display:none}}
-@media(max-width:700px){.lh-hero{grid-template-columns:1fr}.lh-orbit{width:min(80%,300px);order:-1}
- .lh-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.lh-founds{grid-template-columns:repeat(2,minmax(0,1fr))}
- .lh-path{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.lh-path li{flex:0 0 32%;scroll-snap-align:start}.lh-path::before{left:0;right:0}
- .lh-stone{width:64px;height:64px;font-size:1.9rem}.lh-path::before{top:32px}
+@media(max-width:1000px){.lh-founds{grid-template-columns:repeat(3,minmax(0,1fr))}.lh-doms{grid-template-columns:repeat(4,minmax(0,1fr))}.lh-ladders{grid-template-columns:1fr}.lh-mapwrap{grid-template-columns:1fr}.lh-steps ol{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.lh-steps ol::before{display:none}}
+@media(max-width:700px){.lh-hero{grid-template-columns:1fr}.lh-orbit{width:min(80%,300px);order:-1}.lh-ctas .lh-btn{flex:1 1 100%;justify-content:center}
+ .lh-founds,.lh-doms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lh-climb::before,.lh-climb::after{left:34px}
+ .lh-rungrow{grid-template-columns:68px 1fr;gap:10px}.lh-journey .lh-stone{grid-column:1;width:64px;height:64px;font-size:1.9rem;align-self:start}
+ .lh-jbody,.lh-rungrow:nth-child(even) .lh-jbody{grid-column:2}.lh-jbody .lh-btn{width:100%;justify-content:center}
  .lh-nlab{font-size:24px}.lh-nico{font-size:40px}
- .hub-subjects{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.hub-subj{padding:14px!important}.hub-subj>p:not(.meta){display:none}.hub-subj h3{font-size:1.05rem}.hub-subj .meta{font-size:.78rem}
- .lh-jhead{flex-direction:column;align-items:flex-start;gap:8px}.lh-jfoot .lh-btn{width:100%;justify-content:center}}
-@media(prefers-reduced-motion:reduce){.lh-spin,.lh-planet span{animation:none}.lh-js .lh-reveal{transform:none;transition:none}.lh-btn,.lh-tile,.lh-questions a,.hub-subj,.lh-stone,.lh-steps li span{transition:none}.lh-questions{scroll-behavior:auto}}
+ .hub-subjects{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.hub-subj{padding:14px!important}.hub-subj>p:not(.meta){display:none}.hub-subj h3{font-size:1.05rem}.hub-subj .meta{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.lh-spin,.lh-planet span{animation:none}.lh-js .lh-reveal{transform:none;transition:none}.lh-btn,.lh-questions a,.hub-subj,.lh-stone,.lh-steps li span,.lh-dom summary,.lh-climb::after{transition:none}.lh-js .lh-pw[open] .lh-rail li{animation:none}.lh-questions{scroll-behavior:auto}}
 </style>
 """
 
@@ -465,17 +587,17 @@ D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest(
   var rec=Array.isArray(v.recent)?v.recent.filter(function(x){return x&&x.href!==h;}):[];rec.unshift({href:h,title:t,ts:Date.now()});v.recent=rec.slice(0,MAX);save(v);},true);
 var f=D.getElementById('lhForget');if(f)f.addEventListener('click',function(){var v=load();if(v){delete v.recent;save(v);}render();});
 render();
-/* Journey path: tabs with one open panel */
-var tabs=[].slice.call(D.querySelectorAll('[data-lh-tab]'));
-function pick(slug,focus){var hit=false;tabs.forEach(function(b){var on=b.getAttribute('data-lh-tab')===slug;if(on)hit=true;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
-  var p=D.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=!on;if(on&&focus)b.focus();});return hit;}
-tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b.getAttribute('data-lh-tab'));});
-  b.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=(i+1)%tabs.length;if(k==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(k==='Home')n=0;if(k==='End')n=tabs.length-1;
-    if(n!==null){e.preventDefault();pick(tabs[n].getAttribute('data-lh-tab'),true);}});});
-function fromHash(){var m=/^#journey-([a-z-]+)$/.exec(location.hash);if(m&&pick(m[1])){var s=D.getElementById('journeys');if(s)s.scrollIntoView({behavior:reduce?'auto':'smooth'});}}
-if(tabs.length){if(!/^#journey-/.test(location.hash)||!fromHash())pick(tabs[0].getAttribute('data-lh-tab'));}
-D.querySelectorAll('[data-lh-pick]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var s=a.getAttribute('data-lh-pick');history.replaceState(null,'','#journey-'+s);fromHash();});});
-window.addEventListener('hashchange',fromHash);
+/* Deep links: #journey-x, #domain-x, #foundation-x and pathways open their card */
+function fromHash(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=D.getElementById(id);if(!el)return;
+  var d=el.tagName==='DETAILS'?el:el.querySelector('details');if(d)d.open=true;}
+fromHash();window.addEventListener('hashchange',fromHash);
+/* The climb: the line fills as you scroll and each stage lights up when reached */
+var climb=D.getElementById('lhClimb');
+if(climb){var rows=[].slice.call(climb.children),tick=false;
+  function paint(){tick=false;var r=climb.getBoundingClientRect(),vh=window.innerHeight||1,p=(vh*0.6-r.top)/Math.max(r.height,1);p=Math.max(0,Math.min(1,p));
+    climb.style.setProperty('--p',p.toFixed(3));rows.forEach(function(li){var b=li.getBoundingClientRect();li.classList.toggle('is-in',b.top+b.height/2<vh*0.6);});}
+  if(reduce){climb.style.setProperty('--p','1');rows.forEach(function(li){li.classList.add('is-in');});}
+  else{window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(paint);}},{passive:true});window.addEventListener('resize',paint);paint();}}
 /* Question carousel arrows */
 var q=D.getElementById('lhQuestions');
 D.querySelectorAll('[data-lh-scroll]').forEach(function(b){b.addEventListener('click',function(){if(q)q.scrollBy({left:(+b.getAttribute('data-lh-scroll'))*q.clientWidth*0.8,behavior:reduce?'auto':'smooth'});});});
@@ -497,7 +619,7 @@ if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id=en.target.id;dock.forEach(function(a){var on=a.getAttribute('data-lh-dock')===id;a.classList.toggle('is-on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}});},{rootMargin:'-40% 0px -55% 0px'});
   secs.forEach(function(s){io.observe(s);});
   /* Gentle reveal and the eight steps lighting up in order */
-  var rv=[].slice.call(D.querySelectorAll('.lh-begin,.lh-sec,.hub-subjects,.lh-steps'));
+  var rv=[].slice.call(D.querySelectorAll('.lh-sec,.hub-subjects,.lh-steps'));
   if(!reduce){rv.forEach(function(el){el.classList.add('lh-reveal');});}
   var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;en.target.classList.add('is-in');io2.unobserve(en.target);
     if(en.target.classList.contains('lh-steps')){[].slice.call(en.target.querySelectorAll('li')).forEach(function(li,i){setTimeout(function(){li.classList.add('is-lit');},reduce?0:i*180);});}});},{threshold:0.12});

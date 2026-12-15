@@ -1,0 +1,1001 @@
+{
+ "schema": "ce.learn.audit.v1",
+ "subjects": {
+  "math": {
+   "chapters": 13,
+   "topics": 143,
+   "topic_pages": 12,
+   "labs_tagged": 7,
+   "claims": {
+    "en": "13 chapters · 143 topics · 7 laboratories",
+    "vi": "13 chương · 143 chủ đề · 7 phòng thí nghiệm",
+    "fr": "13 chapitres · 143 sujets · 7 laboratoires"
+   }
+  },
+  "physics": {
+   "chapters": 14,
+   "topics": 178,
+   "topic_pages": 178,
+   "labs_tagged": 11,
+   "claims": {
+    "en": "14 chapters · 178 topics · 11 laboratories",
+    "vi": "14 chương · 178 chủ đề · 11 phòng thí nghiệm",
+    "fr": "14 chapitres · 178 sujets · 11 laboratoires"
+   }
+  },
+  "chemistry": {
+   "chapters": 4,
+   "topics": 12,
+   "topic_pages": 12,
+   "labs_tagged": 0,
+   "claims": {
+    "en": "4 chapters · 12 topics",
+    "vi": "4 chương · 12 chủ đề",
+    "fr": "4 chapitres · 12 sujets"
+   }
+  },
+  "astronomy": {
+   "chapters": 18,
+   "topics": 282,
+   "topic_pages": 282,
+   "labs_tagged": 11,
+   "claims": {
+    "en": "18 chapters · 282 topics · 11 laboratories",
+    "vi": "18 chương · 282 chủ đề · 11 phòng thí nghiệm",
+    "fr": "18 chapitres · 282 sujets · 11 laboratoires"
+   }
+  },
+  "biology": {
+   "chapters": 19,
+   "topics": 347,
+   "topic_pages": 347,
+   "labs_tagged": 0,
+   "claims": {
+    "en": "19 chapters · 347 topics",
+    "vi": "19 chương · 347 chủ đề",
+    "fr": "19 chapitres · 347 sujets"
+   }
+  },
+  "geography": {
+   "chapters": 20,
+   "topics": 189,
+   "topic_pages": 189,
+   "labs_tagged": 4,
+   "claims": {
+    "en": "20 chapters · 189 topics · 4 laboratories",
+    "vi": "20 chương · 189 chủ đề · 4 phòng thí nghiệm",
+    "fr": "20 chapitres · 189 sujets · 4 laboratoires"
+   }
+  }
+ },
+ "lab_count_by_subject": {
+  "math": 7,
+  "astronomy": 11,
+  "physics": 11,
+  "geography": 4
+ },
+ "lab_primary": {
+  "astronomy": 11
+ },
+ "math": {
+  "chapters": 13,
+  "topics": 143,
+  "depth": {
+   "L1": 41,
+   "L2": 60,
+   "L3": 30,
+   "L4": 12
+  },
+  "status": {
+   "framework": 131,
+   "published": 12
+  },
+  "depth_by_chapter": {
+   "00": [
+    "L1"
+   ],
+   "01": [
+    "L1"
+   ],
+   "02": [
+    "L1"
+   ],
+   "03": [
+    "L1"
+   ],
+   "04": [
+    "L2"
+   ],
+   "05": [
+    "L2"
+   ],
+   "06": [
+    "L2"
+   ],
+   "07": [
+    "L3"
+   ],
+   "08": [
+    "L2"
+   ],
+   "09": [
+    "L3"
+   ],
+   "10": [
+    "L4"
+   ],
+   "11": [
+    "L2"
+   ],
+   "12": [
+    "L3"
+   ]
+  }
+ },
+ "wiki": {
+  "concepts": 22,
+  "status": {
+   "established": 16,
+   "proposed": 6
+  },
+  "relations": {
+   "related_to": 39,
+   "depends_on": 11,
+   "contrasts_with": 10,
+   "foundation_for": 8,
+   "broader_than": 5,
+   "part_of": 3,
+   "narrower_than": 2,
+   "causes": 1,
+   "influences": 1,
+   "applied_in": 1,
+   "derived_from": 1
+  },
+  "relation_total": 82,
+  "dangling": [],
+  "missing_inverse": [
+   [
+    "CE-AST-000001",
+    "depends_on",
+    "CE-PHY-000001",
+    "foundation_for"
+   ],
+   [
+    "CE-AST-000002",
+    "depends_on",
+    "CE-PHY-000001",
+    "foundation_for"
+   ],
+   [
+    "CE-CON-000001",
+    "depends_on",
+    "CE-CON-000003",
+    "foundation_for"
+   ],
+   [
+    "CE-CON-000003",
+    "broader_than",
+    "CE-CON-000001",
+    "narrower_than"
+   ],
+   [
+    "CE-CON-000003",
+    "broader_than",
+    "CE-CON-000002",
+    "narrower_than"
+   ],
+   [
+    "CE-CON-000004",
+    "broader_than",
+    "CE-CON-000002",
+    "narrower_than"
+   ],
+   [
+    "CE-CON-000005",
+    "foundation_for",
+    "CE-CON-000003",
+    "depends_on"
+   ],
+   [
+    "CE-CON-000005",
+    "foundation_for",
+    "CE-CON-000004",
+    "depends_on"
+   ],
+   [
+    "CE-CON-000005",
+    "foundation_for",
+    "CE-CON-000001",
+    "depends_on"
+   ],
+   [
+    "CE-CON-000005",
+    "foundation_for",
+    "CE-CON-000002",
+    "depends_on"
+   ],
+   [
+    "CE-AST-000008",
+    "depends_on",
+    "CE-PHY-000001",
+    "foundation_for"
+   ],
+   [
+    "CE-AST-000009",
+    "depends_on",
+    "CE-PHY-000001",
+    "foundation_for"
+   ],
+   [
+    "CE-AST-000010",
+    "depends_on",
+    "CE-PHY-000001",
+    "foundation_for"
+   ],
+   [
+    "CE-AST-000011",
+    "depends_on",
+    "CE-PHY-000001",
+    "foundation_for"
+   ],
+   [
+    "CE-AST-000012",
+    "depends_on",
+    "CE-PHY-000001",
+    "foundation_for"
+   ],
+   [
+    "CE-CON-000002",
+    "depends_on",
+    "CE-CON-000003",
+    "foundation_for"
+   ],
+   [
+    "CE-CON-000002",
+    "depends_on",
+    "CE-CON-000004",
+    "foundation_for"
+   ],
+   [
+    "CE-PHY-000002",
+    "depends_on",
+    "CE-PHY-000001",
+    "foundation_for"
+   ],
+   [
+    "CE-CON-000006",
+    "foundation_for",
+    "CE-CON-000003",
+    "depends_on"
+   ],
+   [
+    "CE-CON-000006",
+    "foundation_for",
+    "CE-CON-000004",
+    "depends_on"
+   ],
+   [
+    "CE-CON-000006",
+    "foundation_for",
+    "CE-CON-000001",
+    "depends_on"
+   ],
+   [
+    "CE-CON-000006",
+    "foundation_for",
+    "CE-CON-000002",
+    "depends_on"
+   ]
+  ],
+  "disciplines": {
+   "physics": 17,
+   "astronomy": 16,
+   "mathematics": 10,
+   "philosophy": 6,
+   "culture": 6,
+   "psychology": 5,
+   "sociology": 5,
+   "geography": 3,
+   "biology": 1
+  },
+  "id_prefixes": {
+   "CE-AST": 13,
+   "CE-CON": 6,
+   "CE-PHY": 2,
+   "CE-MAT": 1,
+   "CE-MATH": 143
+  }
+ },
+ "lessons": [
+  {
+   "slug": "day-night",
+   "en": true,
+   "vi": true,
+   "fr": true
+  },
+  {
+   "slug": "shadow-sun",
+   "en": true,
+   "vi": true,
+   "fr": true
+  },
+  {
+   "slug": "why-fall",
+   "en": true,
+   "vi": true,
+   "fr": true
+  },
+  {
+   "slug": "water-journey",
+   "en": true,
+   "vi": true,
+   "fr": true
+  },
+  {
+   "slug": "measure-classroom",
+   "en": true,
+   "vi": true,
+   "fr": true
+  },
+  {
+   "slug": "read-map-evidence",
+   "en": true,
+   "vi": true,
+   "fr": true
+  },
+  {
+   "slug": "cell-works",
+   "en": true,
+   "vi": true,
+   "fr": true
+  },
+  {
+   "slug": "periodic-carbon",
+   "en": true,
+   "vi": true,
+   "fr": true
+  },
+  {
+   "slug": "star-elements",
+   "en": true,
+   "vi": true,
+   "fr": true
+  },
+  {
+   "slug": "continents-move",
+   "en": true,
+   "vi": true,
+   "fr": true
+  },
+  {
+   "slug": "mountains-quakes",
+   "en": true,
+   "vi": true,
+   "fr": true
+  },
+  {
+   "slug": "pangaea",
+   "en": true,
+   "vi": true,
+   "fr": true
+  }
+ ],
+ "concept_ids_on_pages": {
+  "CE-PHY-000001": [
+   "en/learn/astronomy/02-03-orbital-motion-around-the-sun",
+   "en/learn/astronomy/02-09-tides-and-gravitational-interaction",
+   "en/learn/astronomy/05-02-asteroid-groups-by-orbit",
+   "en/learn/astronomy/09-05-the-gravitational-microlensing-method",
+   "en/learn/astronomy/13-03-gravitational-lensing-and-hidden-mass",
+   "en/learn/astronomy/14-08-gravitational-wave-astronomy",
+   "en/learn/astronomy/earth-moon-orbit",
+   "en/learn/astronomy/earth-sun-orbit",
+   "en/learn/astronomy/eight-planets-kepler",
+   "en/learn/astronomy/galilean-moons-resonance",
+   "en/learn/astronomy/geostationary-orbit",
+   "en/learn/astronomy/halley-comet-orbit",
+   "en/learn/astronomy/hohmann-transfer-mars",
+   "en/learn/astronomy/lagrange-l1-l2-halo",
+   "en/learn/astronomy/leo-iss-orbit",
+   "en/learn/astronomy/sun-synchronous-orbit",
+   "en/learn/physics/02-08-gravity-and-universal-gravitation",
+   "en/learn/physics/10-14-quantum-gravity",
+   "en/learn/physics/11-01-gravity-and-celestial-motion",
+   "en/learn/physics/11-02-orbital-mechanics",
+   "en/learn/physics/11-08-gravitational-lensing",
+   "en/learn/physics/11-09-gravitational-waves",
+   "en/learn/physics/13-06-quantum-gravity",
+   "en/learn/why-fall",
+   "en/learn/wiki/aphelion",
+   "en/learn/wiki/ecliptic",
+   "en/learn/wiki/geostationary-orbit",
+   "en/learn/wiki/gravity",
+   "en/learn/wiki/hohmann-transfer",
+   "en/learn/wiki/inclination",
+   "en/learn/wiki/keplers-laws",
+   "en/learn/wiki/lagrange-point",
+   "en/learn/wiki/low-earth-orbit",
+   "en/learn/wiki/orbit",
+   "en/learn/wiki/orbital-resonance",
+   "en/learn/wiki/perihelion",
+   "en/learn/wiki/tidal-locking",
+   "fr/learn/astronomy/02-03-orbital-motion-around-the-sun",
+   "fr/learn/astronomy/05-02-asteroid-groups-by-orbit",
+   "fr/learn/astronomy/earth-moon-orbit",
+   "fr/learn/astronomy/earth-sun-orbit",
+   "fr/learn/astronomy/eight-planets-kepler",
+   "fr/learn/astronomy/galilean-moons-resonance",
+   "fr/learn/astronomy/geostationary-orbit",
+   "fr/learn/astronomy/halley-comet-orbit",
+   "fr/learn/astronomy/hohmann-transfer-mars",
+   "fr/learn/astronomy/lagrange-l1-l2-halo",
+   "fr/learn/astronomy/leo-iss-orbit",
+   "fr/learn/astronomy/sun-synchronous-orbit",
+   "fr/learn/physics/02-08-gravity-and-universal-gravitation",
+   "fr/learn/physics/10-14-quantum-gravity",
+   "fr/learn/physics/11-01-gravity-and-celestial-motion",
+   "fr/learn/physics/13-06-quantum-gravity",
+   "fr/learn/why-fall",
+   "fr/learn/wiki/aphelion",
+   "fr/learn/wiki/ecliptic",
+   "fr/learn/wiki/geostationary-orbit",
+   "fr/learn/wiki/gravity",
+   "fr/learn/wiki/hohmann-transfer",
+   "fr/learn/wiki/inclination",
+   "fr/learn/wiki/keplers-laws",
+   "fr/learn/wiki/lagrange-point",
+   "fr/learn/wiki/low-earth-orbit",
+   "fr/learn/wiki/orbit",
+   "fr/learn/wiki/orbital-resonance",
+   "fr/learn/wiki/perihelion",
+   "fr/learn/wiki/tidal-locking",
+   "vi/learn/astronomy/02-09-tides-and-gravitational-interaction",
+   "vi/learn/astronomy/05-02-asteroid-groups-by-orbit",
+   "vi/learn/astronomy/09-05-the-gravitational-microlensing-method",
+   "vi/learn/astronomy/13-03-gravitational-lensing-and-hidden-mass",
+   "vi/learn/astronomy/14-08-gravitational-wave-astronomy",
+   "vi/learn/astronomy/earth-moon-orbit",
+   "vi/learn/astronomy/earth-sun-orbit",
+   "vi/learn/astronomy/eight-planets-kepler",
+   "vi/learn/astronomy/galilean-moons-resonance",
+   "vi/learn/astronomy/geostationary-orbit",
+   "vi/learn/astronomy/halley-comet-orbit",
+   "vi/learn/astronomy/hohmann-transfer-mars",
+   "vi/learn/astronomy/lagrange-l1-l2-halo",
+   "vi/learn/astronomy/leo-iss-orbit",
+   "vi/learn/astronomy/sun-synchronous-orbit",
+   "vi/learn/physics/02-06-newtons-three-laws-of-motion",
+   "vi/learn/physics/02-08-gravity-and-universal-gravitation",
+   "vi/learn/physics/10-14-quantum-gravity",
+   "vi/learn/physics/11-01-gravity-and-celestial-motion",
+   "vi/learn/physics/11-02-orbital-mechanics",
+   "vi/learn/physics/11-08-gravitational-lensing",
+   "vi/learn/physics/11-09-gravitational-waves",
+   "vi/learn/physics/13-06-quantum-gravity",
+   "vi/learn/why-fall",
+   "vi/learn/wiki/aphelion",
+   "vi/learn/wiki/ecliptic",
+   "vi/learn/wiki/geostationary-orbit",
+   "vi/learn/wiki/gravity",
+   "vi/learn/wiki/hohmann-transfer",
+   "vi/learn/wiki/inclination",
+   "vi/learn/wiki/keplers-laws",
+   "vi/learn/wiki/lagrange-point",
+   "vi/learn/wiki/low-earth-orbit",
+   "vi/learn/wiki/orbit",
+   "vi/learn/wiki/orbital-resonance",
+   "vi/learn/wiki/perihelion",
+   "vi/learn/wiki/retrograde",
+   "vi/learn/wiki/tidal-locking"
+  ],
+  "CE-AST-000001": [
+   "en/learn/astronomy/02-03-orbital-motion-around-the-sun",
+   "en/learn/astronomy/05-02-asteroid-groups-by-orbit",
+   "en/learn/astronomy/earth-moon-orbit",
+   "en/learn/astronomy/earth-sun-orbit",
+   "en/learn/astronomy/eight-planets-kepler",
+   "en/learn/astronomy/galilean-moons-resonance",
+   "en/learn/astronomy/geostationary-orbit",
+   "en/learn/astronomy/halley-comet-orbit",
+   "en/learn/astronomy/hohmann-transfer-mars",
+   "en/learn/astronomy/lagrange-l1-l2-halo",
+   "en/learn/astronomy/leo-iss-orbit",
+   "en/learn/astronomy/sun-synchronous-orbit",
+   "en/learn/physics/11-02-orbital-mechanics",
+   "en/learn/why-fall",
+   "en/learn/wiki/aphelion",
+   "en/learn/wiki/astronomical-unit",
+   "en/learn/wiki/eccentricity",
+   "en/learn/wiki/ecliptic",
+   "en/learn/wiki/geostationary-orbit",
+   "en/learn/wiki/gravity",
+   "en/learn/wiki/hohmann-transfer",
+   "en/learn/wiki/inclination",
+   "en/learn/wiki/keplers-laws",
+   "en/learn/wiki/lagrange-point",
+   "en/learn/wiki/low-earth-orbit",
+   "en/learn/wiki/orbit",
+   "en/learn/wiki/orbital-resonance",
+   "en/learn/wiki/perihelion",
+   "en/learn/wiki/retrograde",
+   "en/learn/wiki/tidal-locking",
+   "fr/learn/astronomy/02-03-orbital-motion-around-the-sun",
+   "fr/learn/astronomy/05-02-asteroid-groups-by-orbit",
+   "fr/learn/astronomy/earth-moon-orbit",
+   "fr/learn/astronomy/earth-sun-orbit",
+   "fr/learn/astronomy/eight-planets-kepler",
+   "fr/learn/astronomy/galilean-moons-resonance",
+   "fr/learn/astronomy/geostationary-orbit",
+   "fr/learn/astronomy/halley-comet-orbit",
+   "fr/learn/astronomy/hohmann-transfer-mars",
+   "fr/learn/astronomy/lagrange-l1-l2-halo",
+   "fr/learn/astronomy/leo-iss-orbit",
+   "fr/learn/astronomy/sun-synchronous-orbit",
+   "fr/learn/why-fall",
+   "fr/learn/wiki/aphelion",
+   "fr/learn/wiki/astronomical-unit",
+   "fr/learn/wiki/eccentricity",
+   "fr/learn/wiki/ecliptic",
+   "fr/learn/wiki/geostationary-orbit",
+   "fr/learn/wiki/gravity",
+   "fr/learn/wiki/hohmann-transfer",
+   "fr/learn/wiki/inclination",
+   "fr/learn/wiki/keplers-laws",
+   "fr/learn/wiki/lagrange-point",
+   "fr/learn/wiki/low-earth-orbit",
+   "fr/learn/wiki/orbit",
+   "fr/learn/wiki/orbital-resonance",
+   "fr/learn/wiki/perihelion",
+   "fr/learn/wiki/retrograde",
+   "fr/learn/wiki/tidal-locking",
+   "vi/learn/astronomy/05-02-asteroid-groups-by-orbit",
+   "vi/learn/astronomy/earth-moon-orbit",
+   "vi/learn/astronomy/earth-sun-orbit",
+   "vi/learn/astronomy/eight-planets-kepler",
+   "vi/learn/astronomy/galilean-moons-resonance",
+   "vi/learn/astronomy/geostationary-orbit",
+   "vi/learn/astronomy/halley-comet-orbit",
+   "vi/learn/astronomy/hohmann-transfer-mars",
+   "vi/learn/astronomy/lagrange-l1-l2-halo",
+   "vi/learn/astronomy/leo-iss-orbit",
+   "vi/learn/astronomy/sun-synchronous-orbit",
+   "vi/learn/physics/02-06-newtons-three-laws-of-motion",
+   "vi/learn/physics/11-02-orbital-mechanics",
+   "vi/learn/why-fall",
+   "vi/learn/wiki/aphelion",
+   "vi/learn/wiki/astronomical-unit",
+   "vi/learn/wiki/eccentricity",
+   "vi/learn/wiki/ecliptic",
+   "vi/learn/wiki/geostationary-orbit",
+   "vi/learn/wiki/gravity",
+   "vi/learn/wiki/hohmann-transfer",
+   "vi/learn/wiki/inclination",
+   "vi/learn/wiki/keplers-laws",
+   "vi/learn/wiki/lagrange-point",
+   "vi/learn/wiki/low-earth-orbit",
+   "vi/learn/wiki/orbit",
+   "vi/learn/wiki/orbital-resonance",
+   "vi/learn/wiki/perihelion",
+   "vi/learn/wiki/retrograde",
+   "vi/learn/wiki/tidal-locking"
+  ],
+  "CE-MAT-000001": [
+   "en/learn/astronomy/earth-moon-orbit",
+   "en/learn/astronomy/earth-sun-orbit",
+   "en/learn/astronomy/eight-planets-kepler",
+   "en/learn/astronomy/galilean-moons-resonance",
+   "en/learn/astronomy/geostationary-orbit",
+   "en/learn/astronomy/halley-comet-orbit",
+   "en/learn/astronomy/sun-synchronous-orbit",
+   "en/learn/wiki/aphelion",
+   "en/learn/wiki/eccentricity",
+   "en/learn/wiki/keplers-laws",
+   "en/learn/wiki/orbit",
+   "en/learn/wiki/perihelion",
+   "fr/learn/astronomy/earth-moon-orbit",
+   "fr/learn/astronomy/earth-sun-orbit",
+   "fr/learn/astronomy/eight-planets-kepler",
+   "fr/learn/astronomy/galilean-moons-resonance",
+   "fr/learn/astronomy/geostationary-orbit",
+   "fr/learn/astronomy/halley-comet-orbit",
+   "fr/learn/astronomy/sun-synchronous-orbit",
+   "fr/learn/wiki/aphelion",
+   "fr/learn/wiki/eccentricity",
+   "fr/learn/wiki/keplers-laws",
+   "fr/learn/wiki/orbit",
+   "fr/learn/wiki/perihelion",
+   "vi/learn/astronomy/earth-moon-orbit",
+   "vi/learn/astronomy/earth-sun-orbit",
+   "vi/learn/astronomy/eight-planets-kepler",
+   "vi/learn/astronomy/galilean-moons-resonance",
+   "vi/learn/astronomy/geostationary-orbit",
+   "vi/learn/astronomy/halley-comet-orbit",
+   "vi/learn/astronomy/hohmann-transfer-mars",
+   "vi/learn/astronomy/sun-synchronous-orbit",
+   "vi/learn/wiki/aphelion",
+   "vi/learn/wiki/eccentricity",
+   "vi/learn/wiki/keplers-laws",
+   "vi/learn/wiki/orbit",
+   "vi/learn/wiki/perihelion"
+  ],
+  "CE-AST-000006": [
+   "en/learn/astronomy/earth-moon-orbit",
+   "en/learn/astronomy/earth-sun-orbit",
+   "en/learn/astronomy/geostationary-orbit",
+   "en/learn/astronomy/leo-iss-orbit",
+   "en/learn/astronomy/sun-synchronous-orbit",
+   "en/learn/wiki/ecliptic",
+   "en/learn/wiki/inclination",
+   "en/learn/wiki/orbit",
+   "en/learn/wiki/retrograde",
+   "fr/learn/astronomy/earth-moon-orbit",
+   "fr/learn/astronomy/earth-sun-orbit",
+   "fr/learn/astronomy/geostationary-orbit",
+   "fr/learn/astronomy/leo-iss-orbit",
+   "fr/learn/astronomy/sun-synchronous-orbit",
+   "fr/learn/wiki/ecliptic",
+   "fr/learn/wiki/inclination",
+   "fr/learn/wiki/orbit",
+   "fr/learn/wiki/retrograde",
+   "vi/learn/astronomy/earth-moon-orbit",
+   "vi/learn/astronomy/earth-sun-orbit",
+   "vi/learn/astronomy/eight-planets-kepler",
+   "vi/learn/astronomy/geostationary-orbit",
+   "vi/learn/astronomy/hohmann-transfer-mars",
+   "vi/learn/astronomy/sun-synchronous-orbit",
+   "vi/learn/day-night",
+   "vi/learn/wiki/ecliptic",
+   "vi/learn/wiki/inclination",
+   "vi/learn/wiki/orbit",
+   "vi/learn/wiki/retrograde"
+  ],
+  "CE-AST-000003": [
+   "en/learn/astronomy/01-04-the-ecliptic-and-the-celestial-poles",
+   "en/learn/astronomy/earth-moon-orbit",
+   "en/learn/wiki/ecliptic",
+   "en/learn/wiki/inclination",
+   "en/learn/wiki/orbit",
+   "fr/learn/astronomy/01-04-the-ecliptic-and-the-celestial-poles",
+   "fr/learn/astronomy/earth-moon-orbit",
+   "fr/learn/wiki/ecliptic",
+   "fr/learn/wiki/inclination",
+   "fr/learn/wiki/orbit",
+   "vi/learn/astronomy/01-04-the-ecliptic-and-the-celestial-poles",
+   "vi/learn/astronomy/earth-moon-orbit",
+   "vi/learn/wiki/ecliptic",
+   "vi/learn/wiki/inclination",
+   "vi/learn/wiki/orbit"
+  ],
+  "CE-AST-000004": [
+   "en/learn/astronomy/earth-sun-orbit",
+   "en/learn/astronomy/eight-planets-kepler",
+   "en/learn/astronomy/halley-comet-orbit",
+   "en/learn/astronomy/hohmann-transfer-mars",
+   "en/learn/wiki/aphelion",
+   "en/learn/wiki/eccentricity",
+   "en/learn/wiki/keplers-laws",
+   "en/learn/wiki/orbit",
+   "en/learn/wiki/perihelion",
+   "fr/learn/astronomy/earth-sun-orbit",
+   "fr/learn/astronomy/eight-planets-kepler",
+   "fr/learn/astronomy/halley-comet-orbit",
+   "fr/learn/astronomy/hohmann-transfer-mars",
+   "fr/learn/wiki/aphelion",
+   "fr/learn/wiki/eccentricity",
+   "fr/learn/wiki/keplers-laws",
+   "fr/learn/wiki/orbit",
+   "fr/learn/wiki/perihelion",
+   "vi/learn/astronomy/earth-sun-orbit",
+   "vi/learn/astronomy/eight-planets-kepler",
+   "vi/learn/astronomy/halley-comet-orbit",
+   "vi/learn/astronomy/hohmann-transfer-mars",
+   "vi/learn/wiki/aphelion",
+   "vi/learn/wiki/eccentricity",
+   "vi/learn/wiki/keplers-laws",
+   "vi/learn/wiki/orbit",
+   "vi/learn/wiki/perihelion"
+  ],
+  "CE-AST-000005": [
+   "en/learn/astronomy/earth-sun-orbit",
+   "en/learn/astronomy/eight-planets-kepler",
+   "en/learn/astronomy/halley-comet-orbit",
+   "en/learn/astronomy/hohmann-transfer-mars",
+   "en/learn/wiki/aphelion",
+   "en/learn/wiki/eccentricity",
+   "en/learn/wiki/keplers-laws",
+   "en/learn/wiki/orbit",
+   "en/learn/wiki/perihelion",
+   "fr/learn/astronomy/earth-sun-orbit",
+   "fr/learn/astronomy/eight-planets-kepler",
+   "fr/learn/astronomy/halley-comet-orbit",
+   "fr/learn/astronomy/hohmann-transfer-mars",
+   "fr/learn/wiki/aphelion",
+   "fr/learn/wiki/eccentricity",
+   "fr/learn/wiki/keplers-laws",
+   "fr/learn/wiki/orbit",
+   "fr/learn/wiki/perihelion",
+   "vi/learn/astronomy/earth-sun-orbit",
+   "vi/learn/astronomy/eight-planets-kepler",
+   "vi/learn/astronomy/halley-comet-orbit",
+   "vi/learn/astronomy/hohmann-transfer-mars",
+   "vi/learn/wiki/aphelion",
+   "vi/learn/wiki/eccentricity",
+   "vi/learn/wiki/keplers-laws",
+   "vi/learn/wiki/orbit",
+   "vi/learn/wiki/perihelion"
+  ],
+  "CE-AST-000011": [
+   "en/learn/astronomy/hohmann-transfer-mars",
+   "en/learn/wiki/gravity",
+   "en/learn/wiki/hohmann-transfer",
+   "en/learn/wiki/keplers-laws",
+   "en/learn/wiki/orbit",
+   "fr/learn/astronomy/hohmann-transfer-mars",
+   "fr/learn/wiki/gravity",
+   "fr/learn/wiki/hohmann-transfer",
+   "fr/learn/wiki/keplers-laws",
+   "fr/learn/wiki/orbit",
+   "vi/learn/astronomy/hohmann-transfer-mars",
+   "vi/learn/wiki/gravity",
+   "vi/learn/wiki/hohmann-transfer",
+   "vi/learn/wiki/keplers-laws",
+   "vi/learn/wiki/orbit"
+  ],
+  "CE-AST-000002": [
+   "en/learn/astronomy/00-07-kepler-and-the-laws-of-planetary-motion",
+   "en/learn/astronomy/earth-sun-orbit",
+   "en/learn/astronomy/eight-planets-kepler",
+   "en/learn/astronomy/galilean-moons-resonance",
+   "en/learn/astronomy/halley-comet-orbit",
+   "en/learn/astronomy/hohmann-transfer-mars",
+   "en/learn/astronomy/sun-synchronous-orbit",
+   "en/learn/wiki/aphelion",
+   "en/learn/wiki/astronomical-unit",
+   "en/learn/wiki/eccentricity",
+   "en/learn/wiki/gravity",
+   "en/learn/wiki/hohmann-transfer",
+   "en/learn/wiki/keplers-laws",
+   "en/learn/wiki/orbit",
+   "en/learn/wiki/perihelion",
+   "fr/learn/astronomy/00-07-kepler-and-the-laws-of-planetary-motion",
+   "fr/learn/astronomy/earth-sun-orbit",
+   "fr/learn/astronomy/eight-planets-kepler",
+   "fr/learn/astronomy/galilean-moons-resonance",
+   "fr/learn/astronomy/hohmann-transfer-mars",
+   "fr/learn/wiki/aphelion",
+   "fr/learn/wiki/astronomical-unit",
+   "fr/learn/wiki/eccentricity",
+   "fr/learn/wiki/gravity",
+   "fr/learn/wiki/hohmann-transfer",
+   "fr/learn/wiki/keplers-laws",
+   "fr/learn/wiki/orbit",
+   "fr/learn/wiki/perihelion",
+   "vi/learn/astronomy/00-07-kepler-and-the-laws-of-planetary-motion",
+   "vi/learn/astronomy/earth-moon-orbit",
+   "vi/learn/astronomy/earth-sun-orbit",
+   "vi/learn/astronomy/eight-planets-kepler",
+   "vi/learn/astronomy/galilean-moons-resonance",
+   "vi/learn/astronomy/halley-comet-orbit",
+   "vi/learn/astronomy/hohmann-transfer-mars",
+   "vi/learn/astronomy/leo-iss-orbit",
+   "vi/learn/astronomy/sun-synchronous-orbit",
+   "vi/learn/wiki/aphelion",
+   "vi/learn/wiki/astronomical-unit",
+   "vi/learn/wiki/eccentricity",
+   "vi/learn/wiki/gravity",
+   "vi/learn/wiki/hohmann-transfer",
+   "vi/learn/wiki/keplers-laws",
+   "vi/learn/wiki/orbit",
+   "vi/learn/wiki/perihelion"
+  ],
+  "CE-AST-000010": [
+   "en/learn/astronomy/leo-iss-orbit",
+   "en/learn/wiki/geostationary-orbit",
+   "en/learn/wiki/gravity",
+   "en/learn/wiki/low-earth-orbit",
+   "en/learn/wiki/orbit",
+   "fr/learn/astronomy/leo-iss-orbit",
+   "fr/learn/wiki/geostationary-orbit",
+   "fr/learn/wiki/gravity",
+   "fr/learn/wiki/low-earth-orbit",
+   "fr/learn/wiki/orbit",
+   "vi/learn/astronomy/hohmann-transfer-mars",
+   "vi/learn/astronomy/leo-iss-orbit",
+   "vi/learn/wiki/geostationary-orbit",
+   "vi/learn/wiki/gravity",
+   "vi/learn/wiki/low-earth-orbit",
+   "vi/learn/wiki/orbit"
+  ],
+  "CE-AST-000009": [
+   "en/learn/astronomy/geostationary-orbit",
+   "en/learn/astronomy/leo-iss-orbit",
+   "en/learn/astronomy/sun-synchronous-orbit",
+   "en/learn/wiki/geostationary-orbit",
+   "en/learn/wiki/gravity",
+   "en/learn/wiki/low-earth-orbit",
+   "en/learn/wiki/orbit",
+   "fr/learn/astronomy/geostationary-orbit",
+   "fr/learn/astronomy/leo-iss-orbit",
+   "fr/learn/astronomy/sun-synchronous-orbit",
+   "fr/learn/wiki/geostationary-orbit",
+   "fr/learn/wiki/gravity",
+   "fr/learn/wiki/low-earth-orbit",
+   "fr/learn/wiki/orbit",
+   "vi/learn/astronomy/geostationary-orbit",
+   "vi/learn/astronomy/leo-iss-orbit",
+   "vi/learn/astronomy/sun-synchronous-orbit",
+   "vi/learn/wiki/geostationary-orbit",
+   "vi/learn/wiki/gravity",
+   "vi/learn/wiki/low-earth-orbit",
+   "vi/learn/wiki/orbit"
+  ],
+  "CE-AST-000013": [
+   "en/learn/astronomy/04-13-triton-and-retrograde-motion",
+   "en/learn/astronomy/halley-comet-orbit",
+   "en/learn/astronomy/sun-synchronous-orbit",
+   "en/learn/wiki/inclination",
+   "en/learn/wiki/orbit",
+   "en/learn/wiki/retrograde",
+   "fr/learn/astronomy/04-13-triton-and-retrograde-motion",
+   "fr/learn/astronomy/halley-comet-orbit",
+   "fr/learn/astronomy/sun-synchronous-orbit",
+   "fr/learn/wiki/inclination",
+   "fr/learn/wiki/orbit",
+   "fr/learn/wiki/retrograde",
+   "vi/learn/astronomy/04-13-triton-and-retrograde-motion",
+   "vi/learn/wiki/inclination",
+   "vi/learn/wiki/orbit",
+   "vi/learn/wiki/retrograde"
+  ],
+  "CE-PHY-000002": [
+   "en/learn/astronomy/lagrange-l1-l2-halo",
+   "en/learn/wiki/gravity",
+   "en/learn/wiki/lagrange-point",
+   "en/learn/wiki/orbit",
+   "fr/learn/astronomy/lagrange-l1-l2-halo",
+   "fr/learn/wiki/gravity",
+   "fr/learn/wiki/lagrange-point",
+   "fr/learn/wiki/orbit",
+   "vi/learn/astronomy/lagrange-l1-l2-halo",
+   "vi/learn/wiki/gravity",
+   "vi/learn/wiki/lagrange-point",
+   "vi/learn/wiki/orbit"
+  ],
+  "CE-AST-000007": [
+   "en/learn/astronomy/01-06-the-astronomical-unit-au",
+   "en/learn/astronomy/earth-sun-orbit",
+   "en/learn/wiki/astronomical-unit",
+   "en/learn/wiki/keplers-laws",
+   "en/learn/wiki/orbit",
+   "fr/learn/astronomy/01-06-the-astronomical-unit-au",
+   "fr/learn/astronomy/earth-sun-orbit",
+   "fr/learn/astronomy/eight-planets-kepler",
+   "fr/learn/astronomy/halley-comet-orbit",
+   "fr/learn/astronomy/hohmann-transfer-mars",
+   "fr/learn/wiki/astronomical-unit",
+   "fr/learn/wiki/keplers-laws",
+   "fr/learn/wiki/orbit",
+   "vi/learn/astronomy/01-06-the-astronomical-unit-au",
+   "vi/learn/astronomy/earth-sun-orbit",
+   "vi/learn/astronomy/eight-planets-kepler",
+   "vi/learn/astronomy/halley-comet-orbit",
+   "vi/learn/astronomy/hohmann-transfer-mars",
+   "vi/learn/wiki/astronomical-unit",
+   "vi/learn/wiki/keplers-laws",
+   "vi/learn/wiki/orbit"
+  ],
+  "CE-AST-000012": [
+   "en/learn/astronomy/galilean-moons-resonance",
+   "en/learn/physics/05-05-resonance",
+   "en/learn/wiki/gravity",
+   "en/learn/wiki/orbit",
+   "en/learn/wiki/orbital-resonance",
+   "en/learn/wiki/tidal-locking",
+   "fr/learn/astronomy/galilean-moons-resonance",
+   "fr/learn/physics/05-05-resonance",
+   "fr/learn/wiki/gravity",
+   "fr/learn/wiki/orbit",
+   "fr/learn/wiki/orbital-resonance",
+   "fr/learn/wiki/tidal-locking",
+   "vi/learn/astronomy/galilean-moons-resonance",
+   "vi/learn/physics/05-05-resonance",
+   "vi/learn/wiki/gravity",
+   "vi/learn/wiki/orbit",
+   "vi/learn/wiki/orbital-resonance",
+   "vi/learn/wiki/tidal-locking"
+  ],
+  "CE-AST-000008": [
+   "en/learn/astronomy/04-06-tides-and-tidal-locking",
+   "en/learn/wiki/gravity",
+   "en/learn/wiki/orbit",
+   "en/learn/wiki/orbital-resonance",
+   "en/learn/wiki/tidal-locking",
+   "fr/learn/astronomy/04-06-tides-and-tidal-locking",
+   "fr/learn/astronomy/earth-moon-orbit",
+   "fr/learn/astronomy/galilean-moons-resonance",
+   "fr/learn/wiki/gravity",
+   "fr/learn/wiki/orbit",
+   "fr/learn/wiki/orbital-resonance",
+   "fr/learn/wiki/tidal-locking",
+   "vi/learn/astronomy/04-06-tides-and-tidal-locking",
+   "vi/learn/wiki/gravity",
+   "vi/learn/wiki/orbit",
+   "vi/learn/wiki/orbital-resonance",
+   "vi/learn/wiki/tidal-locking"
+  ]
+ },
+ "links": {
+  "en": {
+   "pages": 1077,
+   "internal_links": 134320,
+   "broken": 0
+  },
+  "vi": {
+   "pages": 1077,
+   "internal_links": 134323,
+   "broken": 0
+  },
+  "fr": {
+   "pages": 1077,
+   "internal_links": 134254,
+   "broken": 0
+  }
+ },
+ "issues": [
+  {
+   "severity": "info",
+   "area": "subjects",
+   "message": "Computer Science has no subject route yet; it appears only as a planned node and via math chapter 09."
+  },
+  {
+   "severity": "major",
+   "area": "levels",
+   "message": "math-registry depth_hidden is one value per chapter (e.g. 02.12 Complex Numbers is L1 like 02.01 Counting); depth is not yet assessed per topic."
+  },
+  {
+   "severity": "major",
+   "area": "levels",
+   "message": "No math topic is at L0: the ladder starts at L1 (history/thinking/arithmetic). An L0 sensory-intuitive layer is missing."
+  },
+  {
+   "severity": "minor",
+   "area": "graph",
+   "message": "22 directional relations have no stored inverse (computed, not required)"
+  },
+  {
+   "severity": "major",
+   "area": "ids",
+   "message": "Two math prefixes coexist: CE-MAT-000001 (wiki: eccentricity) and CE-MATH-000001… (math registry). Keep both IDs (no renaming); register CE-MAT as an alias namespace."
+  },
+  {
+   "severity": "minor",
+   "area": "schema",
+   "message": "wiki article_url mixes string and per-language object shapes: {'str': 21, 'dict': 1}"
+  },
+  {
+   "severity": "minor",
+   "area": "levels",
+   "message": "All 22 wiki concepts declare the same depth list ['L0', 'L1', 'L2', 'L3', 'L4', 'L5']; L6–L7 not represented."
+  },
+  {
+   "severity": "minor",
+   "area": "ids",
+   "message": "Wiki uses discipline 'mathematics' while routes use 'math'; mapped in the graph builder."
+  },
+  {
+   "severity": "major",
+   "area": "labs",
+   "message": "All 11 labs are primary astronomy; no lab yet for chemistry, biology, computer science or L0 math."
+  },
+  {
+   "severity": "major",
+   "area": "labs",
+   "message": "Lab records lack §14.2 fields: concept_ids, evidence, hypothesis, limitations, variables"
+  },
+  {
+   "severity": "major",
+   "area": "graph",
+   "message": "10/12 lessons carry no data-ce-concept-id: shadow-sun, water-journey, measure-classroom, read-map-evidence, cell-works, periodic-carbon, star-elements, continents-move, mountains-quakes, pangaea"
+  }
+ ]
+}

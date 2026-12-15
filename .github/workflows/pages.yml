@@ -51,6 +51,11 @@ jobs:
         run: |
           python3 tools/apply_apps.py
           python3 tools/test_apps.py
+      - name: Build the Learn knowledge graph (domains, pathways, ladders)
+        run: |
+          python3 -m py_compile tools/learn_graph.py tools/learn_audit.py
+          python3 tools/learn_graph.py build
+          python3 tools/test_learn_graph.py
       - name: Add the Learning Hub experience layer (journeys, foundations, integrity)
         run: |
           python3 -m py_compile tools/apply_learning_hub.py
