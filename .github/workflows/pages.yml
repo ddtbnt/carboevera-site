@@ -51,6 +51,11 @@ jobs:
         run: |
           python3 tools/apply_apps.py
           python3 tools/test_apps.py
+      - name: Publish Little Explorers (L0 playroom for young children)
+        run: |
+          python3 -m py_compile tools/publish_little_explorers.py
+          python3 tools/publish_little_explorers.py
+          python3 tools/test_little_explorers.py
       - name: Build the Learn knowledge graph (domains, pathways, ladders)
         run: |
           python3 -m py_compile tools/learn_graph.py tools/learn_audit.py

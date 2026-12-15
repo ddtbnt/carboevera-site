@@ -1,0 +1,805 @@
+{
+ "schema": "ce.learn.little-explorers.v1",
+ "_note": "L0 playroom for young children with a parent. Rendered by tools/publish_little_explorers.py into site/{en,vi,fr}/learn/little/. Everyday words only: colour, shape, number, size, animal, body and position names. No science claims.",
+ "slug": "little",
+ "levels": [
+  "L0",
+  "L1",
+  "L2"
+ ],
+ "strings": {
+  "en": {
+   "title": "Little Explorers",
+   "eyebrow": "For young children, with a parent",
+   "lead": "Tap, listen, play. No reading needed.",
+   "sound_on": "Sound on",
+   "sound_off": "Sound off",
+   "parents": "For parents",
+   "back": "← Learning Hub",
+   "again": "Again",
+   "yes": "Yes!",
+   "try": "Try again",
+   "next": "More to explore",
+   "desc": "First steps for young children with a parent: colours, shapes, counting, big and small, animals, body, where things are, patterns and the day.",
+   "parent_note": "Sit together. Tap to hear the word, say it together, then look for the same thing around you. Five minutes is plenty."
+  },
+  "vi": {
+   "title": "Bé khám phá",
+   "eyebrow": "Dành cho bé, chơi cùng bố mẹ",
+   "lead": "Chạm, nghe, chơi. Không cần biết chữ.",
+   "sound_on": "Bật tiếng",
+   "sound_off": "Tắt tiếng",
+   "parents": "Gợi ý cho bố mẹ",
+   "back": "← Học tập",
+   "again": "Chơi lại",
+   "yes": "Đúng rồi!",
+   "try": "Thử lại nhé",
+   "next": "Khám phá tiếp",
+   "desc": "Những bước đầu tiên cho bé cùng bố mẹ: màu sắc, hình dạng, đếm số, to và nhỏ, con vật, cơ thể, vị trí, quy luật và một ngày.",
+   "parent_note": "Ngồi cùng bé. Chạm để nghe từ, cùng nói to, rồi tìm thứ giống vậy quanh nhà. Năm phút mỗi lần là đủ."
+  },
+  "fr": {
+   "title": "Petits explorateurs",
+   "eyebrow": "Pour les petits, avec un parent",
+   "lead": "Touche, écoute, joue. Pas besoin de savoir lire.",
+   "sound_on": "Son activé",
+   "sound_off": "Son coupé",
+   "parents": "Pour les parents",
+   "back": "← Apprendre",
+   "again": "Encore",
+   "yes": "Bravo !",
+   "try": "Essaie encore",
+   "next": "Pour aller plus loin",
+   "desc": "Premiers pas pour les petits avec un parent : couleurs, formes, compter, grand et petit, animaux, corps, où sont les choses, motifs et la journée.",
+   "parent_note": "Asseyez-vous ensemble. Touchez pour entendre le mot, dites-le ensemble, puis cherchez la même chose autour de vous. Cinq minutes suffisent."
+  }
+ },
+ "next": [
+  "learn/day-night/",
+  "learn/shadow-sun/",
+  "learn/water-journey/",
+  "learn/why-fall/"
+ ],
+ "activities": [
+  {
+   "id": "colours",
+   "icon": "🎨",
+   "kind": "find",
+   "title": {
+    "en": "Colours",
+    "vi": "Màu sắc",
+    "fr": "Les couleurs"
+   },
+   "ask": {
+    "en": "Find {x}!",
+    "vi": "Tìm màu {x}!",
+    "fr": "Trouve {x} !"
+   },
+   "tip": {
+    "en": "Point to things at home with the same colour.",
+    "vi": "Chỉ cho bé đồ vật trong nhà có cùng màu.",
+    "fr": "Montre à la maison des objets de la même couleur."
+   },
+   "items": [
+    {
+     "id": "red",
+     "icon": "",
+     "name": {
+      "en": "red",
+      "vi": "đỏ",
+      "fr": "rouge"
+     },
+     "hex": "#E53935"
+    },
+    {
+     "id": "orange",
+     "icon": "",
+     "name": {
+      "en": "orange",
+      "vi": "cam",
+      "fr": "orange"
+     },
+     "hex": "#FB8C00"
+    },
+    {
+     "id": "yellow",
+     "icon": "",
+     "name": {
+      "en": "yellow",
+      "vi": "vàng",
+      "fr": "jaune"
+     },
+     "hex": "#FDD835"
+    },
+    {
+     "id": "green",
+     "icon": "",
+     "name": {
+      "en": "green",
+      "vi": "xanh lá",
+      "fr": "vert"
+     },
+     "hex": "#43A047"
+    },
+    {
+     "id": "blue",
+     "icon": "",
+     "name": {
+      "en": "blue",
+      "vi": "xanh dương",
+      "fr": "bleu"
+     },
+     "hex": "#1E88E5"
+    },
+    {
+     "id": "purple",
+     "icon": "",
+     "name": {
+      "en": "purple",
+      "vi": "tím",
+      "fr": "violet"
+     },
+     "hex": "#8E24AA"
+    },
+    {
+     "id": "pink",
+     "icon": "",
+     "name": {
+      "en": "pink",
+      "vi": "hồng",
+      "fr": "rose"
+     },
+     "hex": "#F06292"
+    },
+    {
+     "id": "brown",
+     "icon": "",
+     "name": {
+      "en": "brown",
+      "vi": "nâu",
+      "fr": "marron"
+     },
+     "hex": "#795548"
+    },
+    {
+     "id": "black",
+     "icon": "",
+     "name": {
+      "en": "black",
+      "vi": "đen",
+      "fr": "noir"
+     },
+     "hex": "#212121"
+    },
+    {
+     "id": "white",
+     "icon": "",
+     "name": {
+      "en": "white",
+      "vi": "trắng",
+      "fr": "blanc"
+     },
+     "hex": "#FAFAFA"
+    }
+   ],
+   "stage": "S1"
+  },
+  {
+   "id": "shapes",
+   "icon": "🔺",
+   "kind": "find",
+   "title": {
+    "en": "Shapes",
+    "vi": "Hình dạng",
+    "fr": "Les formes"
+   },
+   "ask": {
+    "en": "Find the {x}!",
+    "vi": "Tìm hình {x}!",
+    "fr": "Trouve le {x} !"
+   },
+   "tip": {
+    "en": "Look for circles and squares around you: plates, windows, books.",
+    "vi": "Cùng bé tìm hình tròn, hình vuông quanh nhà: cái đĩa, cửa sổ, quyển sách.",
+    "fr": "Cherchez des ronds et des carrés autour de vous : assiette, fenêtre, livre."
+   },
+   "items": [
+    {
+     "id": "circle",
+     "icon": "",
+     "name": {
+      "en": "circle",
+      "vi": "tròn",
+      "fr": "rond"
+     },
+     "svg": "<circle cx='50' cy='50' r='40'/>"
+    },
+    {
+     "id": "square",
+     "icon": "",
+     "name": {
+      "en": "square",
+      "vi": "vuông",
+      "fr": "carré"
+     },
+     "svg": "<rect x='12' y='12' width='76' height='76'/>"
+    },
+    {
+     "id": "triangle",
+     "icon": "",
+     "name": {
+      "en": "triangle",
+      "vi": "tam giác",
+      "fr": "triangle"
+     },
+     "svg": "<polygon points='50,8 92,90 8,90'/>"
+    },
+    {
+     "id": "rectangle",
+     "icon": "",
+     "name": {
+      "en": "rectangle",
+      "vi": "chữ nhật",
+      "fr": "rectangle"
+     },
+     "svg": "<rect x='4' y='26' width='92' height='48'/>"
+    },
+    {
+     "id": "star",
+     "icon": "",
+     "name": {
+      "en": "star",
+      "vi": "ngôi sao",
+      "fr": "étoile"
+     },
+     "svg": "<polygon points='50,5 61,38 96,38 68,58 79,92 50,71 21,92 32,58 4,38 39,38'/>"
+    },
+    {
+     "id": "heart",
+     "icon": "",
+     "name": {
+      "en": "heart",
+      "vi": "trái tim",
+      "fr": "cœur"
+     },
+     "svg": "<path d='M50 88 C10 60 4 34 22 20 C36 10 48 18 50 30 C52 18 64 10 78 20 C96 34 90 60 50 88Z'/>"
+    }
+   ],
+   "stage": "S1"
+  },
+  {
+   "id": "animals",
+   "icon": "🐶",
+   "kind": "find",
+   "title": {
+    "en": "Animals",
+    "vi": "Con vật",
+    "fr": "Les animaux"
+   },
+   "ask": {
+    "en": "Find the {x}!",
+    "vi": "Tìm con {x}!",
+    "fr": "Trouve le {x} !"
+   },
+   "tip": {
+    "en": "Name animals in picture books, and make their sounds together.",
+    "vi": "Gọi tên con vật trong sách tranh và cùng bé bắt chước tiếng kêu.",
+    "fr": "Nommez les animaux des livres d’images et imitez leurs cris ensemble."
+   },
+   "items": [
+    {
+     "id": "cat",
+     "icon": "🐱",
+     "name": {
+      "en": "cat",
+      "vi": "mèo",
+      "fr": "chat"
+     }
+    },
+    {
+     "id": "dog",
+     "icon": "🐶",
+     "name": {
+      "en": "dog",
+      "vi": "chó",
+      "fr": "chien"
+     }
+    },
+    {
+     "id": "cow",
+     "icon": "🐮",
+     "name": {
+      "en": "cow",
+      "vi": "bò",
+      "fr": "vache"
+     }
+    },
+    {
+     "id": "chicken",
+     "icon": "🐔",
+     "name": {
+      "en": "chicken",
+      "vi": "gà",
+      "fr": "poule"
+     }
+    },
+    {
+     "id": "duck",
+     "icon": "🦆",
+     "name": {
+      "en": "duck",
+      "vi": "vịt",
+      "fr": "canard"
+     }
+    },
+    {
+     "id": "fish",
+     "icon": "🐟",
+     "name": {
+      "en": "fish",
+      "vi": "cá",
+      "fr": "poisson"
+     }
+    },
+    {
+     "id": "bird",
+     "icon": "🐦",
+     "name": {
+      "en": "bird",
+      "vi": "chim",
+      "fr": "oiseau"
+     }
+    },
+    {
+     "id": "elephant",
+     "icon": "🐘",
+     "name": {
+      "en": "elephant",
+      "vi": "voi",
+      "fr": "éléphant"
+     }
+    },
+    {
+     "id": "rabbit",
+     "icon": "🐰",
+     "name": {
+      "en": "rabbit",
+      "vi": "thỏ",
+      "fr": "lapin"
+     }
+    },
+    {
+     "id": "frog",
+     "icon": "🐸",
+     "name": {
+      "en": "frog",
+      "vi": "ếch",
+      "fr": "grenouille"
+     }
+    },
+    {
+     "id": "butterfly",
+     "icon": "🦋",
+     "name": {
+      "en": "butterfly",
+      "vi": "bướm",
+      "fr": "papillon"
+     }
+    },
+    {
+     "id": "pig",
+     "icon": "🐷",
+     "name": {
+      "en": "pig",
+      "vi": "lợn",
+      "fr": "cochon"
+     }
+    }
+   ],
+   "stage": "S1"
+  },
+  {
+   "id": "body",
+   "icon": "👀",
+   "kind": "find",
+   "title": {
+    "en": "My body",
+    "vi": "Cơ thể của bé",
+    "fr": "Mon corps"
+   },
+   "ask": {
+    "en": "Where are your {x}?",
+    "vi": "{x} của bé đâu?",
+    "fr": "Où sont tes {x} ?"
+   },
+   "tip": {
+    "en": "Play “touch your nose”, then swap roles.",
+    "vi": "Chơi trò “chạm vào mũi”, rồi đổi vai cho bé hỏi.",
+    "fr": "Jouez à « touche ton nez », puis échangez les rôles."
+   },
+   "items": [
+    {
+     "id": "eyes",
+     "icon": "👀",
+     "name": {
+      "en": "eyes",
+      "vi": "mắt",
+      "fr": "yeux"
+     }
+    },
+    {
+     "id": "ears",
+     "icon": "👂",
+     "name": {
+      "en": "ears",
+      "vi": "tai",
+      "fr": "oreilles"
+     }
+    },
+    {
+     "id": "nose",
+     "icon": "👃",
+     "name": {
+      "en": "nose",
+      "vi": "mũi",
+      "fr": "nez"
+     }
+    },
+    {
+     "id": "mouth",
+     "icon": "👄",
+     "name": {
+      "en": "mouth",
+      "vi": "miệng",
+      "fr": "bouche"
+     }
+    },
+    {
+     "id": "hands",
+     "icon": "✋",
+     "name": {
+      "en": "hands",
+      "vi": "tay",
+      "fr": "mains"
+     }
+    },
+    {
+     "id": "feet",
+     "icon": "🦶",
+     "name": {
+      "en": "feet",
+      "vi": "chân",
+      "fr": "pieds"
+     }
+    }
+   ],
+   "stage": "S1"
+  },
+  {
+   "id": "count",
+   "icon": "🔢",
+   "kind": "count",
+   "title": {
+    "en": "Counting 1 to 10",
+    "vi": "Đếm từ 1 đến 10",
+    "fr": "Compter de 1 à 10"
+   },
+   "ask": {
+    "en": "How many?",
+    "vi": "Có bao nhiêu?",
+    "fr": "Combien ?"
+   },
+   "tip": {
+    "en": "Touch each one as you count together, out loud.",
+    "vi": "Cùng bé chạm vào từng vật và đếm to.",
+    "fr": "Touchez chaque objet en comptant à voix haute ensemble."
+   },
+   "words": {
+    "en": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five",
+     "six",
+     "seven",
+     "eight",
+     "nine",
+     "ten"
+    ],
+    "vi": [
+     "một",
+     "hai",
+     "ba",
+     "bốn",
+     "năm",
+     "sáu",
+     "bảy",
+     "tám",
+     "chín",
+     "mười"
+    ],
+    "fr": [
+     "un",
+     "deux",
+     "trois",
+     "quatre",
+     "cinq",
+     "six",
+     "sept",
+     "huit",
+     "neuf",
+     "dix"
+    ]
+   },
+   "things": [
+    "🍎",
+    "🐟",
+    "⭐",
+    "🎈",
+    "🐞",
+    "🌸"
+   ],
+   "stage": "S1"
+  },
+  {
+   "id": "bigsmall",
+   "icon": "🐘",
+   "kind": "compare",
+   "title": {
+    "en": "Big and small",
+    "vi": "To và nhỏ",
+    "fr": "Grand et petit"
+   },
+   "ask": {
+    "en": "Which one is {x}?",
+    "vi": "Cái nào {x}?",
+    "fr": "Lequel est {x} ?"
+   },
+   "words": {
+    "big": {
+     "en": "bigger",
+     "vi": "to hơn",
+     "fr": "plus grand"
+    },
+    "small": {
+     "en": "smaller",
+     "vi": "nhỏ hơn",
+     "fr": "plus petit"
+    }
+   },
+   "tip": {
+    "en": "Compare shoes, cups or toys: which is bigger?",
+    "vi": "So sánh giày, cốc, đồ chơi: cái nào to hơn?",
+    "fr": "Comparez chaussures, tasses ou jouets : lequel est plus grand ?"
+   },
+   "things": [
+    "🐘",
+    "🍎",
+    "🚗",
+    "🐻",
+    "🌳",
+    "🏠"
+   ],
+   "stage": "S1"
+  },
+  {
+   "id": "more",
+   "icon": "🍓",
+   "kind": "more",
+   "title": {
+    "en": "More and fewer",
+    "vi": "Nhiều hơn, ít hơn",
+    "fr": "Plus et moins"
+   },
+   "ask": {
+    "en": "Which side has {x}?",
+    "vi": "Bên nào {x}?",
+    "fr": "Quel côté en a {x} ?"
+   },
+   "words": {
+    "more": {
+     "en": "more",
+     "vi": "nhiều hơn",
+     "fr": "plus"
+    },
+    "fewer": {
+     "en": "fewer",
+     "vi": "ít hơn",
+     "fr": "moins"
+    }
+   },
+   "tip": {
+    "en": "Share sweets into two plates and ask which has more.",
+    "vi": "Chia kẹo ra hai đĩa rồi hỏi bé đĩa nào nhiều hơn.",
+    "fr": "Partagez des bonbons dans deux assiettes : laquelle en a plus ?"
+   },
+   "things": [
+    "🍓",
+    "🐥",
+    "🍪",
+    "⚽"
+   ],
+   "stage": "S2"
+  },
+  {
+   "id": "where",
+   "icon": "📦",
+   "kind": "where",
+   "title": {
+    "en": "Where is it?",
+    "vi": "Ở đâu?",
+    "fr": "Où est-il ?"
+   },
+   "ask": {
+    "en": "Where is the cat?",
+    "vi": "Con mèo ở đâu?",
+    "fr": "Où est le chat ?"
+   },
+   "tip": {
+    "en": "Hide a toy in, on or under something and ask where it is.",
+    "vi": "Giấu đồ chơi trong, trên, dưới một vật rồi hỏi bé nó ở đâu.",
+    "fr": "Cachez un jouet dans, sur ou sous un objet et demandez où il est."
+   },
+   "items": [
+    {
+     "id": "in",
+     "icon": "",
+     "name": {
+      "en": "in",
+      "vi": "trong",
+      "fr": "dans"
+     }
+    },
+    {
+     "id": "on",
+     "icon": "",
+     "name": {
+      "en": "on",
+      "vi": "trên",
+      "fr": "sur"
+     }
+    },
+    {
+     "id": "under",
+     "icon": "",
+     "name": {
+      "en": "under",
+      "vi": "dưới",
+      "fr": "sous"
+     }
+    },
+    {
+     "id": "beside",
+     "icon": "",
+     "name": {
+      "en": "beside",
+      "vi": "bên cạnh",
+      "fr": "à côté de"
+     }
+    }
+   ],
+   "stage": "S2"
+  },
+  {
+   "id": "pattern",
+   "icon": "🔁",
+   "kind": "pattern",
+   "title": {
+    "en": "What comes next?",
+    "vi": "Tiếp theo là gì?",
+    "fr": "Et après ?"
+   },
+   "ask": {
+    "en": "What comes next?",
+    "vi": "Tiếp theo là gì?",
+    "fr": "Qu’est-ce qui vient après ?"
+   },
+   "tip": {
+    "en": "Clap–stomp–clap–stomp: patterns can be sounds too.",
+    "vi": "Vỗ tay – dậm chân – vỗ tay – dậm chân: quy luật cũng có thể là âm thanh.",
+    "fr": "Taper – frapper du pied – taper… : un motif peut aussi être un son."
+   },
+   "things": [
+    "🔴",
+    "🔵",
+    "🟡",
+    "🟢",
+    "🍎",
+    "🍌",
+    "🐱",
+    "🐶"
+   ],
+   "stage": "S2"
+  },
+  {
+   "id": "order",
+   "icon": "🌅",
+   "kind": "order",
+   "title": {
+    "en": "Morning to night",
+    "vi": "Từ sáng tới tối",
+    "fr": "Du matin au soir"
+   },
+   "ask": {
+    "en": "Tap them in order, from morning to night.",
+    "vi": "Chạm theo thứ tự, từ sáng tới tối.",
+    "fr": "Touche-les dans l’ordre, du matin au soir."
+   },
+   "tip": {
+    "en": "Talk about the day: what do we do in the morning, at noon, at night?",
+    "vi": "Kể về một ngày: buổi sáng, buổi trưa, buổi tối mình làm gì?",
+    "fr": "Racontez la journée : que fait-on le matin, à midi, le soir ?"
+   },
+   "items": [
+    {
+     "id": "morning",
+     "icon": "🌅",
+     "name": {
+      "en": "morning",
+      "vi": "buổi sáng",
+      "fr": "le matin"
+     }
+    },
+    {
+     "id": "noon",
+     "icon": "☀️",
+     "name": {
+      "en": "noon",
+      "vi": "buổi trưa",
+      "fr": "midi"
+     }
+    },
+    {
+     "id": "evening",
+     "icon": "🌇",
+     "name": {
+      "en": "evening",
+      "vi": "buổi chiều",
+      "fr": "le soir"
+     }
+    },
+    {
+     "id": "night",
+     "icon": "🌙",
+     "name": {
+      "en": "night",
+      "vi": "ban đêm",
+      "fr": "la nuit"
+     }
+    }
+   ],
+   "stage": "S2"
+  }
+ ],
+ "stages": [
+  {
+   "id": "S1",
+   "journey": "DISCOVER_WORLD",
+   "levels": [
+    "L0",
+    "L1"
+   ],
+   "icon": "🌱",
+   "title": {
+    "en": "Notice and name",
+    "vi": "Nhận biết và gọi tên",
+    "fr": "Observer et nommer"
+   }
+  },
+  {
+   "id": "S2",
+   "journey": "BUILD_THINKING",
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "icon": "🧩",
+   "title": {
+    "en": "First thinking",
+    "vi": "Tập tư duy",
+    "fr": "Premières réflexions"
+   }
+  }
+ ]
+}

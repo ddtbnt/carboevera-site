@@ -158,10 +158,19 @@ def build():
                url={l: f"/{l}/learn/#foundation-{f['slug']}" for l in LANGS},
                label={l: hub["strings"][l]["foundation"][f["id"]]["title"] for l in LANGS})
 
+    # Little Explorers playroom (L0 activities) -------------------------------
+    little_cfg = PUB / "learn" / "little-explorers.v1.json"
+    if little_cfg.is_file():
+        little = jload(little_cfg)
+        slug = little["slug"]
+        for a in little["activities"]:
+            g.node(f"play:{a['id']}", "activity", icon=a["icon"], stage=a["stage"],
+                   url={l: f"/{l}/learn/{slug}/#{a['id']}" for l in LANGS}, label=a["title"])
+
     # refs -> nodes ---------------------------------------------------------
     def resolve(ref):
         kind, _, val = ref.partition(":")
-        if kind in ("lesson", "lab", "foundation"):
+        if kind in ("lesson", "lab", "foundation", "play"):
             nid = ref
         elif kind == "concept":
             nid = val

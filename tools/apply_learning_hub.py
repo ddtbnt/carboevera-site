@@ -122,17 +122,23 @@ def level_bar(cfg: dict, levels: list[str]) -> str:
 
 
 UI_NEW = {
-    "en": {"entry_world": "Explore the world", "entry_subject": "Choose a subject", "entry_question": "Start from a question",
+    "en": {"entry_little": "For little ones", "d_little": "Little ones", "little_title": "For little ones, with a parent",
+           "little_lead": "Start here before anything else: tap, listen and play. No reading needed.", "little_open": "Open Little Explorers",
+           "entry_world": "Explore the world", "entry_subject": "Choose a subject", "entry_question": "Start from a question",
            "d_domains": "Worlds", "d_ladders": "Ladders", "d_paths": "Pathways", "d_questions": "Questions",
            "domains_title": "Eight worlds to explore", "pathways_title": "Exploration pathways", "pathways_lead": "Big questions, one step at a time, across subjects.",
            "ladders_title": "Learning ladders: from L0 to expert", "ladders_lead": "Small steps from first words to research. A lit rung links to a page that already exists; a dashed one is an outline for now.",
            "avail": "Has a page", "plan": "Outline", "what": "What you will do", "gap": "coming"},
-    "vi": {"entry_world": "Khám phá thế giới", "entry_subject": "Chọn môn học", "entry_question": "Bắt đầu từ câu hỏi",
+    "vi": {"entry_little": "Cho bé bắt đầu", "d_little": "Cho bé", "little_title": "Cho bé bắt đầu, bố mẹ chơi cùng",
+           "little_lead": "Bắt đầu từ đây: chạm, nghe và chơi. Bé chưa cần biết chữ.", "little_open": "Mở Bé khám phá",
+           "entry_world": "Khám phá thế giới", "entry_subject": "Chọn môn học", "entry_question": "Bắt đầu từ câu hỏi",
            "d_domains": "Thế giới", "d_ladders": "Bậc thang", "d_paths": "Lộ trình", "d_questions": "Câu hỏi",
            "domains_title": "Tám thế giới để khám phá", "pathways_title": "Lộ trình khám phá", "pathways_lead": "Câu hỏi lớn, đi từng bước, qua nhiều môn.",
            "ladders_title": "Bậc thang học tập: từ L0 tới chuyên gia", "ladders_lead": "Từng bước nhỏ từ những từ đầu tiên tới nghiên cứu. Bậc sáng dẫn tới một trang đã có; bậc nét đứt hiện mới là khung.",
            "avail": "Có trang để học", "plan": "Mới có khung", "what": "Bạn sẽ làm gì", "gap": "sắp có"},
-    "fr": {"entry_world": "Explorer le monde", "entry_subject": "Choisir une matière", "entry_question": "Partir d’une question",
+    "fr": {"entry_little": "Pour les petits", "d_little": "Petits", "little_title": "Pour les petits, avec un parent",
+           "little_lead": "Commencez ici : toucher, écouter, jouer. Pas besoin de savoir lire.", "little_open": "Ouvrir Petits explorateurs",
+           "entry_world": "Explorer le monde", "entry_subject": "Choisir une matière", "entry_question": "Partir d’une question",
            "d_domains": "Mondes", "d_ladders": "Échelles", "d_paths": "Parcours", "d_questions": "Questions",
            "domains_title": "Huit mondes à explorer", "pathways_title": "Parcours d’exploration", "pathways_lead": "De grandes questions, pas à pas, à travers les matières.",
            "ladders_title": "Échelles d’apprentissage : de L0 à l’expertise", "ladders_lead": "De petits pas, des premiers mots à la recherche. Un barreau allumé mène à une page qui existe déjà ; un barreau en pointillés n’est encore qu’un plan.",
@@ -141,7 +147,7 @@ UI_NEW = {
 for _l in UI:
     UI[_l].update(UI_NEW[_l])
 
-KIND_ICON = {"lesson": "▶", "lab": "🧪", "concept": "📖", "math_topic": "📐", "chapter": "📚", "topic": "📄", "foundation": "🧱"}
+KIND_ICON = {"activity": "🧸", "lesson": "▶", "lab": "🧪", "concept": "📖", "math_topic": "📐", "chapter": "📚", "topic": "📄", "foundation": "🧱"}
 _GRAPH = {}
 
 
@@ -181,7 +187,7 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
     orbit = "".join(
         f'<a class="lh-planet p{i}" href="{st.href(lang, "learn/" + s + "/")}" aria-label="{E(N[s])}" title="{E(N[s])}"><span>{SUBJECT_ICONS[s]}</span></a>'
         for i, s in enumerate(SUBJECTS))
-    dock_items = [("journeys", "🛤️", U["d_journeys"]), ("subjects", "📚", U["d_subjects"]), ("foundations", "🪜", U["d_found"]),
+    dock_items = [("little", "🧸", U["d_little"]), ("journeys", "🛤️", U["d_journeys"]), ("subjects", "📚", U["d_subjects"]), ("foundations", "🪜", U["d_found"]),
                   ("domains", "🌐", U["d_domains"]), ("questions", "❓", U["d_questions"]), ("connections", "🕸️", U["d_map"]),
                   ("pathways", "🗺️", U["d_paths"]), ("labs", "🧪", U["d_labs"]), ("integrity", "✅", U["d_int"])]
     dock = "".join(f'<li><a href="#{a}" data-lh-dock="{a}"><span aria-hidden="true">{ic}</span><b>{E(t)}</b></a></li>' for a, ic, t in dock_items)
@@ -190,11 +196,23 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         f'<header class="lh-hero" id="start"><div class="lh-hero-text"><p class="eyebrow lh-eyebrow">{E(T["eyebrow"])}</p>'
         f'<h1 class="lh-h1">{E(T["headline"])}</h1><p class="lh-lead">{E(T["lead"])}</p>'
         f'<p class="lh-k">{E(T["question"])}</p><div class="lh-ctas">'
-        f'<a class="lh-btn lh-btn-main" href="#domains">🌏 {E(U["entry_world"])}</a>'
+        f'<a class="lh-btn lh-btn-main" href="#little">🧸 {E(U["entry_little"])}</a>'
+        f'<a class="lh-btn" href="#domains">🌏 {E(U["entry_world"])}</a>'
         f'<a class="lh-btn" href="#subjects">📚 {E(U["entry_subject"])}</a>'
         f'<a class="lh-btn" href="#questions">❓ {E(U["entry_question"])}</a></div></div>'
         f'<div class="lh-orbit" role="group" aria-label="{E(U["orbit"])}"><div class="lh-ring"></div><div class="lh-ring r2"></div>'
         f'<div class="lh-core" aria-hidden="true">🌏</div><div class="lh-spin">{orbit}</div></div></header>')
+    little = json.loads((ROOT / "publishing" / "learn" / "little-explorers.v1.json").read_text(encoding="utf-8"))
+    groups = []
+    for sg in little["stages"]:
+        tiles = "".join(
+            f'<li><a href="{st.href(lang, "learn/little/#" + a["id"])}"><span aria-hidden="true">{a["icon"]}</span><b>{E(a["title"][lang])}</b></a></li>'
+            for a in little["activities"] if a["stage"] == sg["id"])
+        groups.append(f'<div class="lh-lgroup"><p class="lh-k">{sg["icon"]} {E(sg["title"][lang])} · {"–".join(sg["levels"])}</p><ul class="lh-ltiles">{tiles}</ul></div>')
+    kids = (
+        f'<section class="lh-sec lh-little" id="little" aria-labelledby="lh-little-h"><h2 class="lh-h2" id="lh-little-h">🧸 {E(U["little_title"])}</h2>'
+        f'<p class="lh-small">{E(U["little_lead"])}</p>{"".join(groups)}'
+        f'<a class="lh-btn lh-btn-main" href="{st.href(lang, "learn/little/")}">▶ {E(U["little_open"])}</a></section>')
     cont = (
         f'<section class="lh-continue" id="continue" hidden aria-labelledby="lh-continue-h">'
         f'<h2 class="lh-h2" id="lh-continue-h">⏯️ {E(T["continue_title"])}</h2><ul class="lh-recent" id="lhRecent"></ul>'
@@ -221,7 +239,7 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         f'<ol class="lh-climb" id="lhClimb">{"".join(rungs)}</ol>'
         f'<div class="lh-steps"><h3 class="lh-h3">{E(T["steps_title"])}</h3><ol>{steps}</ol></div>'
         f'<p class="lh-note">{E(T["age_note"])}</p></section>')
-    return STYLE + hero + cont + journeys
+    return STYLE + hero + kids + cont + journeys
 
 
 def render_middle(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
@@ -497,6 +515,12 @@ STYLE = """<style>
 .hub-subj>p:not(.meta){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lh-hero-text .lh-k{display:block;margin:0 0 10px}
 .lh-sec{min-width:0;max-width:100%}.lh-questions,.lh-rail{max-width:100%;min-width:0}
+.lh-little{background:linear-gradient(135deg,color-mix(in srgb,var(--gold2) 14%,var(--surface)),var(--surface));border:1px solid var(--border);border-radius:28px;padding:clamp(14px,3vw,28px)}
+.lh-little .lh-h2{margin-top:0}
+.lh-ltiles{list-style:none;padding:0;margin:6px 0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.lh-ltiles a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 6px;border-radius:22px;background:var(--surface);border:2px solid var(--border);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.lh-ltiles a:hover,.lh-ltiles a:focus-visible{transform:translateY(-4px) rotate(-2deg);border-color:var(--gold2)}
+.lh-ltiles span{font-size:2.6rem;line-height:1}.lh-ltiles b{font-size:.88rem;color:var(--heading)}
 .lh-climb{list-style:none;padding:0;margin:18px 0 6px;position:relative;--p:0}
 .lh-climb::before,.lh-climb::after{content:"";position:absolute;left:50%;top:0;width:6px;margin-left:-3px;border-radius:6px}
 .lh-climb::before{bottom:0;background:var(--border)}
@@ -556,14 +580,14 @@ STYLE = """<style>
 html[data-theme="white"] .lh-btn-main,html[data-theme="white"] .lh-dock a.is-on{background:#0369A1}
 html[data-theme="white"] .lh-eyebrow,html[data-theme="white"] .lh-status{color:#8A5A12}
 @media(max-width:1000px){.lh-founds{grid-template-columns:repeat(3,minmax(0,1fr))}.lh-doms{grid-template-columns:repeat(4,minmax(0,1fr))}.lh-ladders{grid-template-columns:1fr}.lh-mapwrap{grid-template-columns:1fr}.lh-steps ol{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.lh-steps ol::before{display:none}}
-@media(max-width:700px){.lh-hero{grid-template-columns:1fr}.lh-orbit{width:min(80%,300px);order:-1}.lh-ctas .lh-btn{flex:1 1 100%;justify-content:center}
+@media(max-width:700px){.lh-ltiles{grid-template-columns:repeat(3,minmax(0,1fr))}.lh-hero{grid-template-columns:1fr}.lh-orbit{width:min(80%,300px);order:-1}.lh-ctas .lh-btn{flex:1 1 100%;justify-content:center}
  .lh-founds,.lh-doms{grid-template-columns:repeat(2,minmax(0,1fr))}
  .lh-climb::before,.lh-climb::after{left:34px}
  .lh-rungrow{grid-template-columns:68px 1fr;gap:10px}.lh-journey .lh-stone{grid-column:1;width:64px;height:64px;font-size:1.9rem;align-self:start}
  .lh-jbody,.lh-rungrow:nth-child(even) .lh-jbody{grid-column:2}.lh-jbody .lh-btn{width:100%;justify-content:center}
  .lh-nlab{font-size:24px}.lh-nico{font-size:40px}
  .hub-subjects{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.hub-subj{padding:14px!important}.hub-subj>p:not(.meta){display:none}.hub-subj h3{font-size:1.05rem}.hub-subj .meta{font-size:.78rem}}
-@media(prefers-reduced-motion:reduce){.lh-spin,.lh-planet span{animation:none}.lh-js .lh-reveal{transform:none;transition:none}.lh-btn,.lh-questions a,.hub-subj,.lh-stone,.lh-steps li span,.lh-dom summary,.lh-climb::after{transition:none}.lh-js .lh-pw[open] .lh-rail li{animation:none}.lh-questions{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.lh-spin,.lh-planet span{animation:none}.lh-js .lh-reveal{transform:none;transition:none}.lh-btn,.lh-ltiles a,.lh-questions a,.hub-subj,.lh-stone,.lh-steps li span,.lh-dom summary,.lh-climb::after{transition:none}.lh-js .lh-pw[open] .lh-rail li{animation:none}.lh-questions{scroll-behavior:auto}}
 </style>
 """
 
