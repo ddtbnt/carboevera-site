@@ -1,4 +1,13 @@
 """Generate Observatory hub + story pages from observatory_registry records.
+
+MANDATORY RULE (Tho, 2026-12-15) for every Observatory story: Part I
+Story / Part II concise Explanation split with labels, framed story,
+end-of-story mark and clear divider; explanation concise (core ideas,
+<=~1.5-2x story length excl. references); Print/Download story-only
+PDF button + print stylesheet (Part I only). A story missing any of
+these is not up to standard and must not publish. Pre-publish check:
+boundary visible desktop/mobile/3 themes, explanation length measured,
+links intact, test print/PDF story-only with correct diacritics.
 Reuses the site preface shell (header/mega menu/themes) like publish_stories.
 """
 import html, json, re

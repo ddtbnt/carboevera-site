@@ -67,3 +67,26 @@ Hub theo đúng pattern Wiki: hero+popular → search & filters trên cùng
 state, `/` focus, không dấu) → grid card kiểu Wiki progressive 12 →
 explore 6 domains click-to-filter → pathways truyện→Wiki→Learn →
 recently updated. CSS/JS ở `hub_shell.py` dùng chung Wiki/Observatory.
+
+## Story / explanation boundary + print PDF (2026-12-15)
+Every article: Part I The Story (label + framed section, end-of-story
+mark) -> clear divider -> Part II Explanation & Exploration below.
+Explanation stays concise (core ideas only, roughly <=1.5-2x story
+length excluding references). Common "Print / Download story PDF"
+button on every story: print stylesheet prints Part I only (title,
+story, end mark, CarboEvera source + URL + date), VI/EN/FR.
+
+### MANDATORY RULE for every new Observatory story (Tho, 2026-12-15)
+No exceptions. A new story missing any item is NOT up to standard and
+must not publish:
+1. Part I Story / Part II Explanation split with labels, framed story,
+   end-of-story mark and a clear divider; never mix explanation into
+   the story.
+2. Concise explanation below: core ideas only, no rambling, at most
+   ~1.5-2x the story length (references excluded).
+3. Print / Download story-only PDF button with print stylesheet
+   printing Part I only, in every language the story has.
+Pre-publish checklist (all required): boundary visible on
+desktop/mobile/3 themes; explanation length measured within limit,
+Wiki/source links intact, 0 broken; test print/PDF contains story +
+title + CarboEvera source/URL/date only, no overflow, diacritics OK.
