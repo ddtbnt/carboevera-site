@@ -90,7 +90,7 @@ EN = {
                ["Bad", "What makes something negatively valuable?"],
                ["Good Luck", "Why is an actual outcome fortunate for a subject?"],
                ["Bad Luck", "Why is an actual outcome unfortunate for a subject?"]]),
-    ("p", "The logic chain: **GOOD** (positive evaluation) → a **good outcome** (evaluated as good, with no necessary role for chance) → **Good Luck** (a good outcome to which chance or factors beyond control contributed significantly). Bad is the negative counterpart of Good; its full article is planned and will be linked here when published."),
+    ("p", "The logic chain: **GOOD** (positive evaluation) → a **good outcome** (evaluated as good, with no necessary role for chance) → **Good Luck** (a good outcome to which chance or factors beyond control contributed significantly). Bad is the negative counterpart of Good; see the linked article on Bad in Related Knowledge below."),
   ]),
   ("11. Examples and Counterexamples", [
     ("ul", [
@@ -114,9 +114,9 @@ EN = {
   ]),
  ],
  "related": "13. Related Knowledge",
- "good_luck": "Good Luck", "bad_luck": "Bad Luck",
+ "good_luck": "Good Luck", "bad_luck": "Bad Luck", "bad": "Bad",
  "wiki_hub": "Wiki knowledge system", "learn_math": "Learn Mathematics",
- "related_core": "Core concepts: Good Luck · Bad Luck · Bad (planned) · Value · Virtue · Justice · Happiness · Responsibility · Chance · Causality.",
+ "related_core": "Core concepts: Good Luck · Bad Luck · Bad · Value · Virtue · Justice · Happiness · Responsibility · Chance · Causality.",
  "related_disc": "Related disciplines — Philosophy: Ethics, Axiology, Metaethics. Psychology: Judgment and Bias. Sociology: Norms and Institutions. Science: Evidence and Models.",
  "references": "14. References",
  "discussion": "Join the Discussion",
@@ -212,7 +212,7 @@ VI = {
   ]),
  ],
  "related": "13. Tri thức liên quan",
- "good_luck": "May mắn", "bad_luck": "Xui xẻo",
+ "good_luck": "May mắn", "bad_luck": "Xui xẻo", "bad": "Xấu",
  "wiki_hub": "Hệ tri thức Wiki", "learn_math": "Học Toán",
  "related_core": "Khái niệm cốt lõi: May mắn · Xui xẻo · Xấu (đang lên kế hoạch) · Giá trị · Đức hạnh · Công lý · Hạnh phúc · Trách nhiệm · Ngẫu nhiên · Nhân quả.",
  "related_disc": "Lĩnh vực liên quan — Triết học: Đạo đức học, Giá trị học, Siêu đạo đức học. Tâm lý học: Phán đoán và thiên kiến. Xã hội học: Chuẩn mực và thể chế. Khoa học: Bằng chứng và mô hình.",
@@ -286,7 +286,7 @@ FR = {
                ["Le Mal", "Qu'est-ce qui rend une chose négativement valable ?"],
                ["La Chance", "Pourquoi un résultat réel est-il heureux pour un sujet ?"],
                ["La Malchance", "Pourquoi un résultat réel est-il malheureux pour un sujet ?"]]),
-    ("p", "La chaîne logique : **LE BIEN** (évaluation positive) → un **bon résultat** (évalué comme bon, sans rôle nécessaire du hasard) → **la Chance** (un bon résultat auquel le hasard ou des facteurs hors de contrôle ont contribué de façon significative). Le Mal est le pendant négatif du Bien ; son article complet est en préparation et sera lié ici lors de sa publication."),
+    ("p", "La chaîne logique : **LE BIEN** (évaluation positive) → un **bon résultat** (évalué comme bon, sans rôle nécessaire du hasard) → **la Chance** (un bon résultat auquel le hasard ou des facteurs hors de contrôle ont contribué de façon significative). Le Mal est le pendant négatif du Bien ; voir l'article lié sur le Mal dans les connaissances liées ci-dessous."),
   ]),
   ("11. Exemples et contre-exemples", [
     ("ul", [
@@ -310,9 +310,9 @@ FR = {
   ]),
  ],
  "related": "13. Connaissances liées",
- "good_luck": "La chance", "bad_luck": "La malchance",
+ "good_luck": "La chance", "bad_luck": "La malchance", "bad": "Le mal",
  "wiki_hub": "Système de connaissances Wiki", "learn_math": "Apprendre les mathématiques",
- "related_core": "Concepts centraux : Chance · Malchance · Mal (en préparation) · Valeur · Vertu · Justice · Bonheur · Responsabilité · Hasard · Causalité.",
+ "related_core": "Concepts centraux : Chance · Malchance · Le mal · Valeur · Vertu · Justice · Bonheur · Responsabilité · Hasard · Causalité.",
  "related_disc": "Disciplines liées — Philosophie : éthique, axiologie, métaéthique. Psychologie : jugement et biais. Sociologie : normes et institutions. Science : preuves et modèles.",
  "references": "14. Références",
  "discussion": "Participer à la discussion",
@@ -366,6 +366,7 @@ def entry(lang, concept_id, story_links=None):
         heading(t["related"]),
         f'<p><a data-ce-concept-id="CE-CON-000001" href="/{lang}/wiki/good-luck/">{escape(t["good_luck"])}</a> · '
         f'<a data-ce-concept-id="CE-CON-000002" href="/{lang}/wiki/bad-luck/">{escape(t["bad_luck"])}</a> · '
+        f'<a data-ce-concept-id="CE-CON-000004" href="/{lang}/wiki/bad/">{escape(t["bad"])}</a> · '
         f'<a href="/{lang}/wiki/">{escape(t["wiki_hub"])}</a> · '
         f'<a href="/{lang}/learn/math/">{escape(t["learn_math"])}</a></p>',
         f"<p>{escape(t['related_core'])}</p>",
@@ -385,3 +386,4 @@ def entry(lang, concept_id, story_links=None):
         f"<p>{_inline(t['principle'])}</p>",
     ])
     return "".join(result)
+

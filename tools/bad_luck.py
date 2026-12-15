@@ -152,7 +152,7 @@ EN = {
  "chapter_note": "The opening of Saga 1 offers a thematic companion on conditions and outcomes.",
  "saga": "The Star That Made Us",
  "stories": "Related Observatory Stories",
- "good_luck": "Good luck", "good": "Good",
+ "good_luck": "Good luck", "good": "Good", "bad": "Bad",
  "wiki_hub": "Wiki knowledge system",
  "learn_math": "Learn Mathematics",
  "references": "12. References and Further Reading",
@@ -288,7 +288,7 @@ VI = {
  "chapter_note": "Phần mở đầu Saga 1 gợi suy nghĩ về điều kiện và kết quả.",
  "saga": "Ngôi sao đã tạo nên chúng ta",
  "stories": "Truyện Tản mạn liên quan",
- "good_luck": "May mắn", "good": "Tốt",
+ "good_luck": "May mắn", "good": "Tốt", "bad": "Xấu",
  "wiki_hub": "Hệ tri thức Wiki",
  "learn_math": "Học Toán",
  "references": "12. Tài liệu tham khảo và đọc thêm",
@@ -396,7 +396,7 @@ FR = {
  "chapter_note": "L'ouverture de la Saga 1 offre un compagnon thématique sur conditions et résultats.",
  "saga": "L'étoile qui nous a faits",
  "stories": "Histoires d'Observatoire liées",
- "good_luck": "La chance", "good": "Le bien",
+ "good_luck": "La chance", "good": "Le bien", "bad": "Le mal",
  "wiki_hub": "Système de connaissances Wiki",
  "learn_math": "Apprendre les mathématiques",
  "references": "12. Références et lectures complémentaires",
@@ -468,6 +468,7 @@ def entry(lang, concept_id, story_links):
         heading(t["related"]),
         f'<p><a data-ce-concept-id="CE-CON-000001" href="/{lang}/wiki/good-luck/">{escape(t["good_luck"])}</a> · '
         f'<a data-ce-concept-id="CE-CON-000003" href="/{lang}/wiki/good/">{escape(t["good"])}</a> · '
+        f'<a data-ce-concept-id="CE-CON-000004" href="/{lang}/wiki/bad/">{escape(t["bad"])}</a> · '
         f'<a href="/{lang}/wiki/">{escape(t["wiki_hub"])}</a> · '
         f'<a href="/{lang}/learn/math/">{escape(t["learn_math"])}</a></p>',
         f"<p>{escape(t['related_core'])}</p>",
@@ -491,4 +492,5 @@ def entry(lang, concept_id, story_links):
     ])
     result.extend(_blocks(t["relationship_body"]))
     return "".join(result)
+
 

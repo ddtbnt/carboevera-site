@@ -5,6 +5,7 @@ from xml.etree import ElementTree as ET
 from good_luck import DEFINITION, VERSION, entry
 from bad_luck import DEFINITION as BAD_DEFINITION, VERSION as BAD_VERSION, entry as bad_entry
 from good import DEFINITION as GOOD_DEFINITION, VERSION as GOOD_VERSION, entry as good_entry
+from bad import DEFINITION as BADQ_DEFINITION, VERSION as BADQ_VERSION, entry as badq_entry
 from publish_stories import load_stories, main as publish_stories
 
 ROOT=Path("site")
@@ -14,14 +15,16 @@ assert len(D["stories"])==20
 E=lambda s:html.escape(str(s),quote=True)
 BASE="https://carboevera.com"
 defs={
-"en":["Good luck","Bad luck","Good","Good luck is a chance outcome that a subject perceives as beneficial to themselves, arising from interactions and conditions not entirely within their control, in relation to their needs, goals and circumstances at the time of the event.","Bad luck is a chance outcome that a subject perceives as unfavorable to themselves, arising from interactions and conditions not entirely within their control, in relation to their needs, goals and circumstances at the time of the event.","Good is a positive evaluative quality attributed to a person, thing, action, condition, or outcome when it contributes to, supports, or fulfills a defined value, need, purpose, or standard within a particular context."],
-"vi":["May mắn","Xui xẻo","Tốt","May mắn là kết quả ngẫu nhiên mà chủ thể thấy có lợi ích cho chính mình, hình thành từ các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh của chủ thể tại thời điểm xảy ra sự việc.","Xui xẻo là kết quả ngẫu nhiên mà chủ thể thấy gây bất lợi cho chính mình, hình thành từ các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh của chủ thể tại thời điểm xảy ra sự việc.","Tốt là phẩm chất đánh giá tích cực được gán cho một con người, sự vật, hành động, trạng thái hoặc kết quả khi nó đóng góp vào, hỗ trợ hoặc đáp ứng một giá trị, nhu cầu, mục đích hay tiêu chuẩn đã xác định trong một bối cảnh cụ thể."]}
+"en":["Good luck","Bad luck","Good","Bad","Good luck is a chance outcome that a subject perceives as beneficial to themselves, arising from interactions and conditions not entirely within their control, in relation to their needs, goals and circumstances at the time of the event.","Bad luck is a chance outcome that a subject perceives as unfavorable to themselves, arising from interactions and conditions not entirely within their control, in relation to their needs, goals and circumstances at the time of the event.","Good is a positive evaluative quality attributed to a person, thing, action, condition, or outcome when it contributes to, supports, or fulfills a defined value, need, purpose, or standard within a particular context.","Bad is a negative evaluative quality."],
+"vi":["May mắn","Xui xẻo","Tốt","Xấu","May mắn là kết quả ngẫu nhiên mà chủ thể thấy có lợi ích cho chính mình, hình thành từ các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh của chủ thể tại thời điểm xảy ra sự việc.","Xui xẻo là kết quả ngẫu nhiên mà chủ thể thấy gây bất lợi cho chính mình, hình thành từ các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh của chủ thể tại thời điểm xảy ra sự việc.","Tốt là phẩm chất đánh giá tích cực được gán cho một con người, sự vật, hành động, trạng thái hoặc kết quả khi nó đóng góp vào, hỗ trợ hoặc đáp ứng một giá trị, nhu cầu, mục đích hay tiêu chuẩn đã xác định trong một bối cảnh cụ thể.","Xấu là phẩm chất đánh giá tiêu cực."]}
 for locale in DEFINITION:
- if locale in defs: defs[locale][3]=DEFINITION[locale]
+ if locale in defs: defs[locale][4]=DEFINITION[locale]
 for locale in BAD_DEFINITION:
- if locale in defs: defs[locale][4]=BAD_DEFINITION[locale]
+ if locale in defs: defs[locale][5]=BAD_DEFINITION[locale]
 for locale in GOOD_DEFINITION:
- if locale in defs: defs[locale][5]=GOOD_DEFINITION[locale]
+ if locale in defs: defs[locale][6]=GOOD_DEFINITION[locale]
+for locale in BADQ_DEFINITION:
+ if locale in defs: defs[locale][7]=BADQ_DEFINITION[locale]
 routes=[]
 for lang in defs:
  vi=lang=="vi"
@@ -40,16 +43,16 @@ for lang in defs:
  def form(cid,path):
   labels=["Đề xuất định nghĩa","Ví dụ thực tiễn","Phản biện","Nguồn tham khảo","Báo lỗi"] if vi else ["Definition proposal","Example","Counterargument","Reference","Correction"]
   return f'<section><h2>'+("Đóng góp ý kiến" if vi else "Contribute your thoughts")+f'</h2><form action="{E(action)}" method="POST"><input type="hidden" name="_subject" value="CarboEvera Wiki {cid}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="{BASE}/{lang}/feedback/thanks/"><input type="hidden" name="concept_id" value="{cid}"><input type="hidden" name="version" value="0.1"><input type="hidden" name="locale" value="{lang}"><input type="hidden" name="page" value="{BASE}/{lang}/{path}/"><input type="text" name="_honey" hidden tabindex="-1" autocomplete="off"><label for="kind">'+("Loại đóng góp" if vi else "Contribution type")+'</label><select id="kind" name="type">'+''.join(f'<option>{E(l)}</option>' for l in labels)+'</select><label for="message">'+("Ý kiến của bạn" if vi else "Your thoughts")+'</label><textarea id="message" name="message" required maxlength="5000" rows="6"></textarea><p>'+("Không gửi thông tin cá nhân. Ý kiến được gửi riêng tới tác giả qua dịch vụ góp ý hiện có." if vi else "Do not share personal information. Your message goes privately to the author via the existing feedback service.")+'</p><button type="submit">'+("Gửi đóng góp" if vi else "Send contribution")+'</button></form></section>'
- slugs=["good-luck","bad-luck","good"]
+ slugs=["good-luck","bad-luck","good","bad"]
  def storylink(i,s):
   slug=f"story-{i:03}"
   title=PUBLISHED[slug][lang][0] if slug in PUBLISHED else s[1 if vi else 0]
   return link(f"observatory/{slug}",title)
  page("wiki",wiki,"<p>"+("Thực tại khách quan, khoa học và thực tiễn là nền tảng. Định nghĩa mở cho phản biện và phát triển." if vi else "Objective reality, science and practice ground our understanding. Definitions evolve through open inquiry.")+"</p><ul>"+''.join("<li>"+link("wiki/"+s,defs[lang][i])+"</li>" for i,s in enumerate(slugs))+"</ul>",wiki)
  for i,s in enumerate(slugs):
-  title=defs[lang][i];definition=defs[lang][i+3];cid=f"CE-CON-{i+1:06}"
+  title=defs[lang][i];definition=defs[lang][i+4];cid=f"CE-CON-{i+1:06}"
   simple=("Khi một điều tình cờ mang lại lợi ích cho mình." if i==0 else "Khi một điều tình cờ gây bất lợi cho mình.") if vi else ("When something happens by chance and helps you." if i==0 else "When something happens by chance and causes you trouble.")
-  body=f'<p>{cid} · 0.1 · CarboEvera</p><h2>'+("Định nghĩa nguyên bản" if vi else "Original definition")+f'</h2><p id="definition">{E(definition)}</p><h2>'+("Hiểu đơn giản" if vi else "In simple words")+f'</h2><p>{E(simple)}</p><p>'+("Mưa có thể giúp vườn cây nhưng làm hỏng buổi dã ngoại. Ngẫu nhiên không có nghĩa là không có nguyên nhân. Đây là cách diễn giải của CarboEvera, mở cho phản biện." if vi else "Rain can help a garden and spoil a picnic. Chance does not mean an absence of causes. This is CarboEvera's interpretation, open to revision.")+'</p><h2>'+("Khái niệm liên quan" if vi else "Related concept")+'</h2>'+link("wiki/"+slugs[1-i],defs[lang][1-i])+'<h2>'+("Truyện liên quan" if vi else "Related stories")+'</h2><ul>'+''.join("<li>"+storylink(j,t)+"</li>" for j,t in enumerate(D["stories"],1) if t[2]==s)+'</ul>'+form(cid,"wiki/"+s)
+  body=f'<p>{cid} · 0.1 · CarboEvera</p><h2>'+("Định nghĩa nguyên bản" if vi else "Original definition")+f'</h2><p id="definition">{E(definition)}</p><h2>'+("Hiểu đơn giản" if vi else "In simple words")+f'</h2><p>{E(simple)}</p><p>'+("Mưa có thể giúp vườn cây nhưng làm hỏng buổi dã ngoại. Ngẫu nhiên không có nghĩa là không có nguyên nhân. Đây là cách diễn giải của CarboEvera, mở cho phản biện." if vi else "Rain can help a garden and spoil a picnic. Chance does not mean an absence of causes. This is CarboEvera's interpretation, open to revision.")+'</p><h2>'+("Khái niệm liên quan" if vi else "Related concept")+'</h2>'+link("wiki/"+slugs[(i+1)%len(slugs)],defs[lang][(i+1)%len(slugs)])+'<h2>'+("Truyện liên quan" if vi else "Related stories")+'</h2><ul>'+''.join("<li>"+storylink(j,t)+"</li>" for j,t in enumerate(D["stories"],1) if t[2]==s)+'</ul>'+form(cid,"wiki/"+s)
   if s=="good-luck":
    story_links=[link(f"observatory/{slug}",story[lang][0]) for slug,story in PUBLISHED.items() if s in story["concepts"]]
    body=entry(lang,cid,story_links)
@@ -58,6 +61,8 @@ for lang in defs:
    body=bad_entry(lang,cid,story_links)
   if s=="good":
    body=good_entry(lang,cid)
+  if s=="bad":
+   body=badq_entry(lang,cid)
   page("wiki/"+s,title,body,definition)
  page("observatory",obs,"<ol>"+''.join("<li>"+storylink(i,s)+"</li>" for i,s in enumerate(D["stories"],1))+"</ol>",obs)
  for i,s in enumerate(D["stories"],1):
@@ -80,7 +85,7 @@ for lang,(obs,wiki) in {"en":("Observatory","Encyclopedia"),"vi":("Tản mạn",
   p.write_text(t,encoding="utf-8")
 (ROOT/"knowledge-review.css").write_text(".kr{max-width:760px;margin:0 auto;padding:24px;line-height:1.8}.kr nav{display:flex;flex-wrap:wrap;gap:12px}.kr-status{font-size:.9rem;color:inherit}.kr article{font-size:1.2rem}.kr li{margin:.7rem 0}.kr form{display:grid;gap:10px}.kr textarea,.kr select,.kr button{font:inherit;padding:10px;border:1px solid #888;border-radius:8px;max-width:100%;color:inherit;background:transparent}.kr a{text-decoration:underline}.kr button{cursor:pointer}.kr h1{line-height:1.2}",encoding="utf-8")
 publish_stories(PUBLISHED)
-assert len(routes)==50 - 2 * sum(f"story-{i:03}" in PUBLISHED for i in range(1,21))
+assert len(routes)==52 - 2 * sum(f"story-{i:03}" in PUBLISHED for i in range(1,21))
 for url in routes:
  p=ROOT/url.strip("/")/"index.html"
  assert p.is_file()
@@ -113,10 +118,10 @@ for lang in defs:
   prefix=re.sub(r'<link rel="(?:canonical|alternate)"[^>]*>','',prefix)
   seo=f'<link rel="canonical" href="{BASE}{url}"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/knowledge-review.css">'
   _slug=url.strip("/").split("/",1)[1].replace("wiki/","") if "/wiki/" in url else ""
-  if _slug in ("good-luck","bad-luck","good"):
-   _i=["good-luck","bad-luck","good"].index(_slug); _cid=f"CE-CON-{_i+1:06}"
-   _ver={"good-luck":VERSION,"bad-luck":BAD_VERSION,"good":GOOD_VERSION}[_slug]
-   _desc=defs[lang][_i+3]
+  if _slug in ("good-luck","bad-luck","good","bad"):
+   _i=["good-luck","bad-luck","good","bad"].index(_slug); _cid=f"CE-CON-{_i+1:06}"
+   _ver={"good-luck":VERSION,"bad-luck":BAD_VERSION,"good":GOOD_VERSION,"bad":BADQ_VERSION}[_slug]
+   _desc=defs[lang][_i+4]
    seo+=f'<meta name="description" content="{E(_desc)}">'
    for _l in ("en","vi","fr"):
     seo+=f'<link rel="alternate" hreflang="{_l}" href="{BASE}/{_l}/wiki/{_slug}/">'
@@ -134,8 +139,8 @@ for lang in defs:
     prefix=prefix.replace(f'href="/{locale}/preface/" data-ce-lang=',f'href="/{locale}/{route}/" data-ce-lang=')
   nav=f'<p><a href="/{lang}/wiki/">Encyclopedia</a> · <a href="/{lang}/observatory/">Observatory</a> · <a href="/{other}/{url.strip("/").split("/",1)[1]}/">'+("English" if vi else "Tiếng Việt")+'</a></p>'
   good_luck=url==f"/{lang}/wiki/good-luck/"
-  version=VERSION if good_luck else (BAD_VERSION if url==f"/{lang}/wiki/bad-luck/" else (GOOD_VERSION if url==f"/{lang}/wiki/good/" else "0.1"))
-  heading=f'<main id="main"><section class="block"><div class="wrap" style="max-width:1060px">{nav}<p class="eyebrow">'+("Bản phản biện · " if vi else "Public review · ")+version+f'</p><h1 class="sec">{E(title)}</h1>'
+  version=VERSION if good_luck else (BAD_VERSION if url==f"/{lang}/wiki/bad-luck/" else (GOOD_VERSION if url==f"/{lang}/wiki/good/" else (BADQ_VERSION if url==f"/{lang}/wiki/bad/" else "0.1")))
+  heading=f'<main id="main"><section class="block"><div class="wrap">{nav}<p class="eyebrow">'+("Bản phản biện · " if vi else "Public review · ")+version+f'</p><h1 class="sec">{E(title)}</h1>'
   footer=shell[shell.index("<footer",review_end):]
   if is_hub:
    label="Tìm kiếm theo tên hoặc nội dung" if vi else "Search by title or content"
@@ -147,8 +152,8 @@ for lang in defs:
      if f"story-{i:03}" in PUBLISHED:continue
      entries.append((f"/{lang}/observatory/story-{i:03}/",s[1 if vi else 0],s[4 if vi else 3],s[2]))
    else:
-    for i,s in enumerate(["good-luck","bad-luck","good"]):
-     entries.append((f"/{lang}/wiki/{s}/",defs[lang][i],defs[lang][i+3],s))
+    for i,s in enumerate(["good-luck","bad-luck","good","bad"]):
+     entries.append((f"/{lang}/wiki/{s}/",defs[lang][i],defs[lang][i+4],s))
    cards=''.join(f'<li data-search="{E(t+" "+d+" "+tag)}"><a href="{u}"><strong>{E(t)}</strong></a><p>{E(d[:160])}…</p></li>' for u,t,d,tag in entries)
    if "observatory" in url:
     heading+='<p><a href="/fr/observatory/" lang="fr" hreflang="fr">Français</a></p>'
@@ -159,7 +164,7 @@ for lang in defs:
    # Use original in-page review, including selected passage and shared limit.
    body=re.sub(r'<section><h2>.*?</form></section>','',body,flags=re.S)
    body=body.replace("<article>","").replace("</article>","")
-   if good_luck or url in (f"/{lang}/wiki/bad-luck/",f"/{lang}/wiki/good/"):
+   if good_luck or url in (f"/{lang}/wiki/bad-luck/",f"/{lang}/wiki/good/",f"/{lang}/wiki/bad/"):
     body=re.sub(r'<h2( class="wiki-interactive")?>(.*?)</h2>',
                 lambda m: f'<p role="heading" aria-level="2" class="preface-sec{" wiki-interactive" if m[1] else ""}"><strong>{m[2]}</strong></p>',body)
    else:
@@ -173,7 +178,7 @@ for lang in defs:
    rv=re.sub(r'<input class="rv-input rv-name"[^>]*>','<input class="rv-input rv-name" id="rvName" type="hidden">',rv,count=1)
    rv=re.sub(r'<label class="rv-label" for="rvName">.*?</label>','',rv,count=1)
    rv=rv.replace('<form class="rv-form" novalidate>','<form class="rv-form" novalidate><p>'+("Không gửi thông tin cá nhân." if vi else "Do not share personal information.")+'</p>')
-   if good_luck or url in (f"/{lang}/wiki/bad-luck/",f"/{lang}/wiki/good/"):
+   if good_luck or url in (f"/{lang}/wiki/bad-luck/",f"/{lang}/wiki/good/",f"/{lang}/wiki/bad/"):
     rv=rv.replace('<div class="rv-wrap"', '<div class="rv-wrap" id="wiki-discussion"',1)
    exports='<div class="controls"><button type="button" onclick="window.print()">'+("In / Lưu PDF" if vi else "Print / Save PDF")+'</button></div>'
    result=prefix+heading+shell[controls:start]+f'<article class="reader" id="scrollReader">{body}</article>'+exports+rv+"</div></section></main>"+reader_script+footer
@@ -255,3 +260,12 @@ if _src.is_file():
     _dst.parent.mkdir(parents=True, exist_ok=True)
     _shutil.copyfile(_src, _dst)
     print("Good V1.0 FR page published")
+
+
+# Bad V1.0 FR page (canonical CE-CON-000004): published last.
+_src = Path("publishing/wiki-bad/fr.html")
+if _src.is_file():
+    _dst = ROOT / "fr" / "wiki" / "bad" / "index.html"
+    _dst.parent.mkdir(parents=True, exist_ok=True)
+    _shutil.copyfile(_src, _dst)
+    print("Bad V1.0 FR page published")

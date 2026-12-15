@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "count": 19,
+ "count": 20,
  "disciplines": [
   "mathematics",
   "physics",
@@ -444,6 +444,11 @@
      "type": "broader_than",
      "target": "bad-luck",
      "target_id": "CE-CON-000002"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
     }
    ],
    "resource_links": [
@@ -462,6 +467,84 @@
     "bad-luck",
     "good-luck"
    ]
+  },
+  {
+   "id": "CE-CON-000004",
+   "slug": "bad",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "psychology",
+    "sociology",
+    "culture",
+    "biology"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-15",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "en": "Bad",
+    "vi": "Xấu",
+    "fr": "Le mal"
+   },
+   "short_definition": {
+    "en": "Bad is a negative evaluative quality attributed to a person, thing, action, condition, or outcome when it causes or contributes to harm, undermines well-being, violates a relevant ethical or social standard, or fails to meet a defined value, need, purpose, or requirement within a particular context.",
+    "vi": "Xấu là phẩm chất đánh giá tiêu cực được gán cho một con người, sự vật, hành động, trạng thái hoặc kết quả khi nó gây ra hoặc góp phần gây hại, làm suy yếu phúc lợi, vi phạm một chuẩn mực đạo đức hay xã hội liên quan, hoặc không đáp ứng một giá trị, nhu cầu, mục đích hay yêu cầu đã xác định trong một bối cảnh cụ thể.",
+    "fr": "Le mal est une qualité évaluative négative attribuée à une personne, une chose, une action, un état ou un résultat lorsqu'il cause un tort ou y contribue, affaiblit le bien-être, viole une norme éthique ou sociale pertinente, ou ne satisfait pas une valeur, un besoin, un but ou une exigence définis dans un contexte particulier."
+   },
+   "synonyms": {
+    "en": [
+     "bad",
+     "badness"
+    ],
+    "vi": [
+     "xấu",
+     "cái xấu",
+     "điều xấu"
+    ],
+    "fr": [
+     "mal",
+     "mauvais"
+    ]
+   },
+   "article_url": {
+    "en": "/en/wiki/bad/",
+    "vi": "/vi/wiki/bad/",
+    "fr": "/fr/wiki/bad/"
+   },
+   "relations": [
+    {
+     "type": "contrasts_with",
+     "target": "good",
+     "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "broader_than",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": {
+      "en": "/en/wiki/",
+      "vi": "/vi/wiki/",
+      "fr": "/fr/wiki/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed)."
   },
   {
    "id": "CE-MAT-000001",
@@ -1790,6 +1873,11 @@
      "type": "depends_on",
      "target": "good",
      "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "depends_on",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
     }
    ],
    "resource_links": [
