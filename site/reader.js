@@ -2,7 +2,7 @@
 (function(){
   /* ===== V3.8 preference module: carboevera.preferences.v2 ===== */
   var THEMES=['blue','white','dark'];
-  var DEFAULTS={version:2,theme:'blue',reader:{mode:'continuous',fontScale:1,lineHeight:'comfortable',width:'comfortable',fontFamily:'serif'},libraryView:'bookshelf'};
+  var DEFAULTS={version:2,theme:'blue',reader:{mode:'continuous',fontScale:1,lineHeight:'comfortable',width:'comfortable',fontFamily:'sans',fontFamilyChosen:false},libraryView:'bookshelf'};
   var storeOK=true;
   function lsGet(k){try{return localStorage.getItem(k)}catch(e){storeOK=false;return null}}
   function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){storeOK=false}}
@@ -15,7 +15,10 @@
     out.reader.fontScale=clampScale(r.fontScale);
     if(['compact','comfortable','relaxed'].indexOf(r.lineHeight)>=0)out.reader.lineHeight=r.lineHeight;
     if(['narrow','comfortable','wide'].indexOf(r.width)>=0)out.reader.width=r.width;
-    if(['serif','sans'].indexOf(r.fontFamily)>=0)out.reader.fontFamily=r.fontFamily;
+    /* Default body font = home hero family (sans/Inter). A stored serif
+       from the old default is not a self-choice: only honour serif/sans
+       when fontFamilyChosen was set by an explicit reader click. */
+    if(r.fontFamilyChosen===true&&['serif','sans'].indexOf(r.fontFamily)>=0){out.reader.fontFamily=r.fontFamily;out.reader.fontFamilyChosen=true;}
     if(typeof p.libraryView==='string')out.libraryView=p.libraryView;
     return out;
   }
@@ -52,7 +55,7 @@
     root.style.setProperty('--reader-scale',r.fontScale);
     root.style.setProperty('--reader-lh',{compact:'1.5',comfortable:'1.75',relaxed:'2'}[r.lineHeight]);
     root.style.setProperty('--reader-width',{narrow:'min(55ch,100%)',comfortable:'var(--ce-content-width)',wide:'min(92vw,1400px)'}[r.width]);
-    root.style.setProperty('--font-read',r.fontFamily==='sans'?'var(--font-body)':'Georgia,"Noto Serif",serif');
+    root.style.setProperty('--font-read',r.fontFamily==='serif'&&r.fontFamilyChosen?'Georgia,"Noto Serif",serif':'var(--ce-body-font)');
     document.querySelectorAll('[data-set-theme]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.setTheme===prefs.theme))});
     document.querySelectorAll('[data-rset]').forEach(function(b){
       var k=b.dataset.rset,v=b.dataset.rval;
@@ -72,6 +75,7 @@
     var s=ev.target.closest('[data-size]'); if(s){prefs.reader.fontScale=clampScale(prefs.reader.fontScale+parseInt(s.dataset.size,10)/10);save();applyReader();if(window.CE_reflow)window.CE_reflow();return;}
     var rs=ev.target.closest('[data-rset]'); if(rs){var k=rs.dataset.rset,v=rs.dataset.rval;
       if(k==='scale'&&v==='auto')prefs.reader.fontScale=1; else prefs.reader[k]=v;
+      if(k==='fontFamily')prefs.reader.fontFamilyChosen=true;
       save();applyReader();if(window.CE_reflow)window.CE_reflow();return;}
     var rb=ev.target.closest('[data-reset]'); if(rb){var scope=rb.dataset.reset;var _fromTheme=prefs.theme;
       if(scope==='theme')prefs.theme='blue';
