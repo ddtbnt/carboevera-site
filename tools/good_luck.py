@@ -12,9 +12,9 @@ from html import escape
 
 VERSION = "3.0"
 DEFINITION = {
-    "en": "Good luck is a favorable outcome that emerges from interacting conditions, some of which are beyond a person's control, and that is beneficial in light of that person's needs, interests, and circumstances at a given time.",
-    "vi": "May mắn là một kết quả thuận lợi hình thành từ những điều kiện tương tác với nhau, một phần nằm ngoài khả năng kiểm soát của con người, và có lợi xét theo nhu cầu, lợi ích và hoàn cảnh của người đó tại một thời điểm nhất định.",
-    "fr": "La chance est un résultat favorable qui émerge de conditions en interaction, dont certaines échappent au contrôle d'une personne, et qui lui est bénéfique au regard de ses besoins, de ses intérêts et de ses circonstances à un moment donné.",
+    "en": "Good luck is a chance outcome that has actually occurred, judged by the subject to be beneficial to themselves, arising from the interaction of relationships and conditions not entirely within the subject's control, in light of the subject's needs, goals, and circumstances at the time the event occurs.",
+    "vi": "May mắn là một kết quả ngẫu nhiên đã thực sự xảy ra, được chủ thể đánh giá là có lợi cho chính mình, hình thành từ sự tương tác giữa các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh của chủ thể tại thời điểm xảy ra sự việc.",
+    "fr": "La chance est un résultat aléatoire qui s'est effectivement produit, jugé par le sujet comme bénéfique pour lui-même, né de l'interaction de relations et de conditions qui ne sont pas entièrement sous le contrôle du sujet, au regard de ses besoins, de ses buts et de ses circonstances au moment où l'événement se produit.",
 }
 
 SOURCES = {

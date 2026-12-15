@@ -10,9 +10,9 @@ from html import escape
 
 VERSION = "1.0"
 DEFINITION = {
-    "en": "Bad luck is an unfavorable outcome that emerges from interacting conditions, some of which are beyond a person's control, and that is harmful in light of that person's needs, interests, goals, and circumstances at a given time.",
-    "vi": "Xui xẻo là một kết quả bất lợi hình thành từ những điều kiện tương tác với nhau, một phần nằm ngoài khả năng kiểm soát của con người, và gây hại xét theo nhu cầu, lợi ích, mục tiêu và hoàn cảnh của người đó tại một thời điểm nhất định.",
-    "fr": "La malchance est un résultat défavorable qui émerge de conditions en interaction, dont certaines échappent au contrôle d'une personne, et qui lui est nuisible au regard de ses besoins, de ses intérêts, de ses buts et de ses circonstances à un moment donné.",
+    "en": "Bad luck is a chance outcome that has actually occurred, judged by the subject to be harmful to themselves, arising from the interaction of relationships and conditions not entirely within the subject's control, in light of the subject's needs, goals, and circumstances at the time the event occurs.",
+    "vi": "Xui xẻo là một kết quả ngẫu nhiên đã thực sự xảy ra, được chủ thể đánh giá là gây bất lợi cho chính mình, hình thành từ sự tương tác giữa các mối liên hệ và điều kiện không hoàn toàn nằm trong khả năng kiểm soát của chủ thể, xét theo nhu cầu, mục tiêu và hoàn cảnh của chủ thể tại thời điểm xảy ra sự việc.",
+    "fr": "La malchance est un résultat aléatoire qui s'est effectivement produit, jugé par le sujet comme nuisible pour lui-même, né de l'interaction de relations et de conditions qui ne sont pas entièrement sous le contrôle du sujet, au regard de ses besoins, de ses buts et de ses circonstances au moment où l'événement se produit.",
 }
 SOURCES = {
     "aristotle": ("Aristotle, Physics, Book II — Chance and spontaneity", "https://classics.mit.edu/Aristotle/physics.2.ii.html"),
