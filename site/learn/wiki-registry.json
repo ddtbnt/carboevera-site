@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "count": 22,
+ "count": 23,
  "disciplines": [
   "mathematics",
   "physics",
@@ -390,7 +390,8 @@
    "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
    "backlinks": [
     "bad-luck",
-    "good"
+    "good",
+    "reality"
    ]
   },
   {
@@ -486,7 +487,8 @@
    "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
    "backlinks": [
     "bad-luck",
-    "good-luck"
+    "good-luck",
+    "reality"
    ]
   },
   {
@@ -575,7 +577,10 @@
      }
     }
    ],
-   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed)."
+   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
+   "backlinks": [
+    "reality"
+   ]
   },
   {
    "id": "CE-CON-000005",
@@ -681,7 +686,10 @@
     }
    ],
    "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
-   "version": "1.1"
+   "version": "1.1",
+   "backlinks": [
+    "reality"
+   ]
   },
   {
    "id": "CE-MAT-000001",
@@ -2050,7 +2058,8 @@
    "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
    "backlinks": [
     "good",
-    "good-luck"
+    "good-luck",
+    "reality"
    ]
   },
   {
@@ -2248,7 +2257,122 @@
      }
     }
    ],
-   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed)."
+   "revision_note": "2026-12-15: canonical registry record; original definition under public review (proposed).",
+   "backlinks": [
+    "reality"
+   ]
+  },
+  {
+   "id": "CE-CON-000007",
+   "slug": "reality",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "physics",
+    "biology",
+    "psychology",
+    "sociology",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-16",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "vi": "Hiện thực",
+    "en": "Reality",
+    "fr": "Réalité"
+   },
+   "short_definition": {
+    "en": "Reality is the totality of what truly exists and what truly takes place, including entities, properties, states, events and processes, together with the relationships, interactions and mutual influences among them.",
+    "vi": "Hiện thực là toàn bộ những gì thực sự tồn tại và những gì thực sự diễn ra, bao gồm các thực thể, thuộc tính, trạng thái, sự kiện và quá trình, cùng những mối quan hệ, sự tương tác và tác động qua lại giữa chúng.",
+    "fr": "La réalité est l'ensemble de ce qui existe véritablement et de ce qui se produit véritablement, comprenant les entités, les propriétés, les états, les événements et les processus, ainsi que les relations, les interactions et les influences mutuelles entre eux."
+   },
+   "synonyms": {
+    "vi": [
+     "hiện thực",
+     "thực tại",
+     "tồn tại"
+    ],
+    "en": [
+     "reality",
+     "the real",
+     "existence"
+    ],
+    "fr": [
+     "réalité",
+     "le réel",
+     "existence"
+    ]
+   },
+   "article_url": {
+    "en": "/en/wiki/reality/",
+    "vi": "/vi/wiki/reality/",
+    "fr": "/fr/wiki/reality/"
+   },
+   "relations": [
+    {
+     "type": "foundation_for",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "foundation_for",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good",
+     "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "version": "1.1",
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": {
+      "en": "/en/wiki/",
+      "vi": "/vi/wiki/",
+      "fr": "/fr/wiki/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": {
+      "en": "/en/learn/physics/",
+      "vi": "/vi/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-16: canonical registry record; original definition under public review (proposed). Draft code CE-CON-000001 already belonged to Good Luck, so Reality takes CE-CON-000007.",
+   "backlinks": []
   }
  ]
 }

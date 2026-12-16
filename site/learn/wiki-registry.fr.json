@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "fr",
- "count": 22,
+ "count": 23,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -1529,6 +1529,92 @@
     }
    ],
    "version": "1.1"
+  },
+  {
+   "id": "CE-CON-000007",
+   "slug": "reality",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "physics",
+    "biology",
+    "psychology",
+    "sociology",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-16",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Réalité",
+   "short_definition": "La réalité est l'ensemble de ce qui existe véritablement et de ce qui se produit véritablement, comprenant les entités, les propriétés, les états, les événements et les processus, ainsi que les relations, les interactions et les influences mutuelles entre eux.",
+   "synonyms": [
+    "réalité",
+    "le réel",
+    "existence"
+   ],
+   "article_url": "/fr/wiki/reality/",
+   "relations": [
+    {
+     "type": "foundation_for",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "foundation_for",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good",
+     "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "foundation_for",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "foundation_for",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "version": "1.1",
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": {
+      "en": "/en/wiki/",
+      "vi": "/vi/wiki/",
+      "fr": "/fr/wiki/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "physics",
+     "url": {
+      "en": "/en/learn/physics/",
+      "vi": "/vi/learn/physics/",
+      "fr": "/fr/learn/physics/"
+     }
+    }
+   ]
   }
  ]
 }
