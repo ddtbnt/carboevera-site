@@ -232,11 +232,14 @@ with (ROOT/"knowledge-review.css").open("a",encoding="utf-8") as f:
 .reader p{margin:.55em 0}
 .reader ul,.reader ol{margin:.6em 0 1em;padding-left:1.4em}
 .reader li{margin:.35em 0;line-height:1.65}
-.ce-toc{border:1px solid var(--muted,#888);border-radius:14px;padding:14px 20px;margin:1.2em 0}
-.ce-toc p{margin:.1em 0 .4em}
-.ce-toc ol{margin:.2em 0 .4em;padding-left:1.5em;columns:2;column-gap:2.2em}
-.ce-toc li{margin:.28em 0;break-inside:avoid}
-@media(max-width:640px){.ce-toc ol{columns:1}}
+.ce-toc{border:1px solid var(--border,#888);border-radius:14px;padding:16px 22px;margin:1.2em 0;background:transparent}
+.ce-toc p{margin:.1em 0 .55em}
+.ce-toc ul.ce-toc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32em 2.4em;font-size:.92em;line-height:1.45}
+.ce-toc li{margin:0}
+.ce-toc a{color:inherit;background:transparent;text-decoration:none}
+.ce-toc a:hover{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.ce-toc a:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:4px}
+@media(max-width:700px){.ce-toc ul.ce-toc-list{grid-template-columns:1fr}}
 .ce-table-wrap{overflow-x:auto;margin:.8em 0 1.2em}
 table.ce-terms{border-collapse:collapse;width:100%;font-size:.94em;line-height:1.55}
 table.ce-terms th,table.ce-terms td{border:1px solid var(--muted,#888);padding:8px 12px;text-align:left;vertical-align:top}

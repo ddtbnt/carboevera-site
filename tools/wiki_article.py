@@ -65,7 +65,7 @@ def toc(lang, titles):
         for i, title in enumerate(titles, 1))
     return (f'<nav class="ce-toc" aria-label="{escape(TOC_LABEL[lang], quote=True)}">'
             f"<p><strong>{escape(TOC_LABEL[lang])}</strong></p>"
-            f"<ol>{items}</ol></nav>")
+            f'<ul class="ce-toc-list">{items}</ul></nav>')
 
 
 def terminology_table(lang, text):
