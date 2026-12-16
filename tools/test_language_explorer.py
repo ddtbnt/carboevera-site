@@ -49,6 +49,19 @@ def main():
     for doc in ("CHARTER", "ARCHITECTURE", "EDUCATION_STANDARD", "INTERFACE_STANDARD",
                 "MULTILINGUAL_STANDARD", "CONTENT_SCHEMA", "IMPLEMENTATION_ROADMAP", "QA_STANDARD"):
         assert list((ROOT / "publishing/language-explorer").glob(f"*{doc}*.md")), doc
+    vc = reg["vietnamese_curriculum"]
+    assert [l["level"] for l in vc["levels"]] == [f"L{i}" for i in range(8)]
+    assert vc["module_count"] == 149 == sum(len(l["modules"]) for l in vc["levels"])
+    ids = [m["module_id"] for l in vc["levels"] for m in l["modules"]]
+    assert len(set(ids)) == 149 and ids[0] == "L0.01" and ids[-1] == "L7.15"
+    deep = [m["module_id"] for l in vc["levels"] for m in l["modules"] if m["status"] == "sample-deep"]
+    assert deep == ["L0.05", "L1.13", "L1.14"], deep
+    assert all(m["status"] in ("frame", "sample-deep") for l in vc["levels"] for m in l["modules"])
+    assert len(vc["core_competencies"]) == 4 and len(vc["source_hierarchy"]) == 5
+    vi = (site / "vi/learn/languages/index.html").read_text(encoding="utf-8")
+    for marker in ("Hành trình L0 đến L7", "149 module", "bài mẫu sâu", "lx-build", "Đã làm chủ", "Tầng 1"):
+        assert marker in vi, marker
+    assert vi.count('class="lx-card lx-level"') == 8
     print("language explorer tests passed: 12 pages, native-first, no modes/cross, governance")
 
 if __name__ == "__main__":

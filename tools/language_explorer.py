@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import publish_little_explorers as lx
+import vietnamese_curriculum as vc
 E = html.escape
 LANGS = ("vi", "en", "fr")
 
@@ -23,6 +24,7 @@ REGISTRY = {
    "domains":["Alphabet et reconnaissance des lettres","Phonétique","Relations graphème-phonème","Prononciation et écoute","Syllabification","Formation des mots","Racines, préfixes et suffixes","Genre et nombre","Conjugaison","Accord","Vocabulaire et sémantique","Lecture et écriture","Communication"]},
   {"language_id":"LANG.VI","code":"vi","native_name":"Tiếng Việt","writing_system":"Latin (chữ Quốc ngữ)","direction":"ltr","status":"active","route":"vietnamese","color":"#059669","icon":"Ăă",
    "domains":["Bảng chữ cái","Chữ hoa và chữ thường","Âm đầu và âm cuối","Nguyên âm và phụ âm","Âm đệm, âm chính, âm cuối","Thanh điệu","Ghép vần và cấu tạo âm tiết","Đọc và viết","Vốn từ và nghĩa của từ","Từ đơn và từ phức","Từ ghép và từ láy","Yếu tố Hán Việt","Từ đồng nghĩa, trái nghĩa, đa nghĩa","Từ loại và chức năng ngữ pháp","Câu và ngữ cảnh","Đọc hiểu và diễn đạt"]}],
+ "vietnamese_curriculum": vc.registry(),
  "phase":"native-first","cross_language":"reserved-for-later-deep-lessons",
  "concepts": [
   {"concept_id":"CONCEPT.TREE","related":["CONCEPT.ROOT","CONCEPT.LEAF","CONCEPT.FOREST"],
@@ -155,6 +157,97 @@ def engine_main(ui, lang):
 <h2>{E(u['domains'])}</h2><p>{domains}</p>
 <h2>{E(u['next'])}</h2>{ACTIVITY[code].format(btn=complete_btn(ui, ACT_ID[code]))}{JS}</main>"""
 
+def vi_main():
+    reg = vc.registry()
+    def esc(x): return E(str(x))
+    levels = ""
+    for lv in reg["levels"]:
+        mods = "".join(
+          f'<li><code>{m["module_id"]}</code> {esc(m["title_vi"])} '
+          + ('<strong class="lx-badge">bài mẫu sâu</strong>' if m["status"]=="sample-deep" else '<span class="lx-badge lx-frame">khung</span>')
+          + "</li>" for m in lv["modules"])
+        comps = "".join(f"<li>{esc(c)}</li>" for c in lv["competencies_vi"])
+        levels += f"""<details class="lx-card lx-level"><summary><span class="lx-lv">{lv['level']}</span>
+<strong>{esc(lv['name_vi'])}</strong> <span>· tham chiếu {esc(lv['reference_age'])} tuổi · {len(lv['modules'])} module</span>
+<br>{esc(lv['outcome_vi'])}</summary>
+<h4>Năng lực đạt được</h4><ul>{comps}</ul>
+<h4>Đánh giá làm chủ</h4><p>{esc(lv['assessment_vi'])}</p>
+<h4>Module</h4><ol class="lx-mods">{mods}</ol></details>"""
+    princ = "".join(f'<span class="lx-chip">{esc(x)}</span>' for x in reg["principles_vi"])
+    comp4 = "".join(f'<div class="lx-card"><h3>{esc(c["name_vi"])}</h3><p>{esc(c["progression_vi"])}</p></div>' for c in reg["core_competencies"])
+    mastery = "".join(f'<div class="lx-card"><h3>{esc(m["state_vi"])}</h3><p>{esc(m["meaning_vi"])}</p></div>' for m in reg["mastery_states"])
+    sources = "".join(f"<li><strong>{esc(x['tier_vi'])}:</strong> {esc(x['sources_vi'])}</li>" for x in reg["source_hierarchy"])
+    stages = "".join(f'<span class="lx-chip">{esc(x["stage_vi"])} {esc(x["reference_age"])} — {esc(x["focus_vi"])}</span>' for x in reg["developmental_stages"])
+    return f"""<main class="lx">{CSS}<style>
+.lx-badge{{background:#059669;color:#fff;border-radius:999px;padding:1px 10px;font-size:.78em}}
+.lx-frame{{background:transparent;color:inherit;border:1px solid var(--border,#64748b);opacity:.75}}
+.lx-level{{margin:14px 0}}.lx-level summary{{cursor:pointer;font-size:1.05em}}
+.lx-lv{{display:inline-block;background:#059669;color:#fff;font-weight:800;border-radius:10px;padding:2px 12px;margin-right:8px}}
+.lx-mods{{columns:2;column-gap:32px}}@media(max-width:720px){{.lx-mods{{columns:1}}}}
+.lx select{{width:auto;min-width:110px;display:inline-block}}
+</style>
+<h1><span style="color:#059669">Ăă</span> Tiếng Việt — Hành trình L0 đến L7</h1>
+<p>Người Việt học tiếng Việt trước: từ chữ cái đầu tiên đến âm, âm tiết, từ, câu, truyện, ý tưởng,
+lập luận và cuối cùng là tiếng nói độc lập. Tuổi chỉ là tham chiếu — tiến bộ theo <strong>năng lực đã chứng minh</strong>,
+không theo số bài đã bấm mở.</p>
+<p><strong>{reg['module_count']} module</strong> trong 8 cấp độ · {len(reg['sample_deep_modules'])} module đã có bài mẫu sâu tương tác ·
+phần còn lại là <em>khung lộ trình</em> chờ viết chi tiết — ghi rõ trạng thái, không giả vờ hoàn thành.</p>
+<h2>Nguyên tắc</h2><p>{princ}</p>
+<h2>Giai đoạn phát triển (tham chiếu)</h2><p>{stages}</p>
+<h2>Bốn năng lực cốt lõi</h2><div class="lx-grid">{comp4}</div>
+<h2>Lộ trình 8 cấp độ</h2>{levels}
+<h2>Bài mẫu sâu L0 · Khám phá thanh điệu (L0.05)</h2>
+<section class="lx-card"><p>Nghe và so sánh: cùng âm đầu <strong>m</strong> + vần <strong>a</strong>,
+chỉ đổi thanh là đổi nghĩa — <em>ma</em> (hồn ma), <em>mà</em> (từ nối), <em>má</em> (gò má / mẹ ở miền Nam),
+<em>mả</em> (mộ), <em>mã</em> (mật mã), <em>mạ</em> (cây mạ non).</p>
+<p>{''.join(f'<button data-lx-speak="{w}" data-lx-lang="vi">🔊 {w}</button> ' for w in ["ma","mà","má","mả","mã","mạ"])}</p>
+<div data-lx-quiz data-ok="✓ Đúng: mạ là cây lúa non; thanh nặng dấu chấm dưới a." data-no="Thử lại: nghe từng tiếng, chú ý dấu thanh.">
+<p>Tiếng nào chỉ cây lúa non?</p>
+<button data-answer="0">má</button> <button data-answer="1">mạ</button> <button data-answer="0">mã</button>
+<p data-lx-feedback aria-live="polite"></p></div></section>
+<h2>Bài mẫu sâu L1 · Cấu tạo âm tiết và thanh điệu (L1.13–L1.14)</h2>
+<section class="lx-card"><p>Âm tiết tiếng Việt = <strong>âm đầu + âm đệm + âm chính + âm cuối + thanh điệu</strong>.
+Sáu thanh: ngang (không dấu), huyền, sắc, hỏi, ngã, nặng — ghi bằng năm dấu thanh.
+Phân biệt: <em>tên chữ</em> khác <em>giá trị âm</em>; <em>âm tiết</em> khác <em>từ</em> (một từ có thể gồm nhiều âm tiết: <em>học sinh</em>).</p>
+<p><label>Âm đầu <select id="lx-init"></select></label>
+<label>Nguyên âm <select id="lx-vowel"></select></label>
+<label>Thanh <select id="lx-tone"></select></label>
+<button id="lx-build" type="button">Ghép âm tiết</button></p>
+<p class="lx-big" id="lx-out" aria-live="polite">má</p>
+<p><button id="lx-hear" type="button">🔊 Nghe âm tiết vừa ghép</button></p>
+<p><small>Bộ ghép này chỉ dùng tổ hợp hợp lệ âm đầu + nguyên âm đơn + thanh để luyện nhận diện;
+không phải tổ hợp nào cũng là tiếng Việt có nghĩa — nghĩa thật học qua từ và ngữ cảnh.</small></p>
+{ACTIVITY["vi"].format(btn=complete_btn("vi", ACT_ID["vi"]))}</section>
+<h2>Đánh giá theo năng lực</h2><div class="lx-grid">{mastery}</div>
+<p>Bài viết văn học mở dùng rubric minh bạch, không ép một diễn giải duy nhất; nhiều góc nhìn hợp lý
+được chấp nhận khi có dẫn chứng từ văn bản.</p>
+<h2>Nguồn và kiểm chứng</h2><ul>{sources}</ul>
+<p><small>Phân biệt rõ yêu cầu chương trình chính thức, nội dung bổ trợ và nội dung làm giàu riêng của CarboEvera.
+Registry máy đọc: <a href="/learn/language-explorer-registry.json">language-explorer-registry.json</a>
+(mục <code>vietnamese_curriculum</code>).</small></p>
+<script>
+(function(){{var INIT=["","b","c","ch","d","đ","g","h","k","kh","l","m","n","ng","nh","p","ph","qu","r","s","t","th","tr","v","x"];
+var VOW={{"a":["a","à","á","ả","ã","ạ"],"e":["e","è","é","ẻ","ẽ","ẹ"],"i":["i","ì","í","ỉ","ĩ","ị"],
+"o":["o","ò","ó","ỏ","õ","ọ"],"u":["u","ù","ú","ủ","ũ","ụ"],"y":["y","ỳ","ý","ỷ","ỹ","ỵ"]}};
+var TONE=["ngang","huyền","sắc","hỏi","ngã","nặng"];
+function fill(id,vals){{var el=document.getElementById(id);vals.forEach(function(v,i){{
+var o=document.createElement("option");o.value=i;o.textContent=v||"(không)";el.appendChild(o);}});}}
+fill("lx-init",INIT);fill("lx-vowel",Object.keys(VOW));fill("lx-tone",TONE);
+document.getElementById("lx-init").value=INIT.indexOf("m");
+document.getElementById("lx-tone").value=2;
+function build(){{var i=INIT[+document.getElementById("lx-init").value];
+var v=Object.keys(VOW)[+document.getElementById("lx-vowel").value];
+var t=+document.getElementById("lx-tone").value;
+document.getElementById("lx-out").textContent=i+VOW[v][t];}}
+document.getElementById("lx-build").addEventListener("click",build);
+["lx-init","lx-vowel","lx-tone"].forEach(function(id){{document.getElementById(id).addEventListener("change",build);}});
+document.getElementById("lx-hear").addEventListener("click",function(){{
+if(!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(document.getElementById("lx-out").textContent);
+u.lang="vi-VN";speechSynthesis.speak(u);}});
+build();}})();
+</script>{JS}</main>"""
+
+
 def build(site: Path):
     out = []
     reg = site / "learn" / "language-explorer-registry.json"
@@ -162,10 +255,10 @@ def build(site: Path):
     reg.write_text(json.dumps(REGISTRY, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for ui in LANGS:
         u = UI[ui]
-        pages = [("languages", u["title"], u["desc"], entry_main(ui))]
+        pages = [("languages", u["title"], u["desc"], vi_main() if ui=="vi" else entry_main(ui))]
         for lang in REGISTRY["languages"]:
             pages.append((f"languages/{lang['route']}", f"{lang['native_name']} · {u['title']}",
-                          u["engine"][lang["code"]], engine_main(ui, lang)))
+                          u["engine"][lang["code"]], vi_main() if (ui=="vi" and lang["code"]=="vi") else engine_main(ui, lang)))
         for slug, title, desc, main in pages:
             # shell() builds /{ui}/learn/<slug>/ ; nested slug keeps canonical via replace in head
             page = lx.shell(site, ui, slug, title, desc, main)

@@ -82,6 +82,999 @@
    ]
   }
  ],
+ "vietnamese_curriculum": {
+  "framework": "Vietnamese Learning Journey — Master Curriculum Framework v1.0",
+  "language": "vi-VN",
+  "levels": [
+   {
+    "level": "L0",
+    "name_vi": "Khám phá tiền đọc viết",
+    "reference_age": "3–5",
+    "outcome_vi": "Khám phá ngôn ngữ nói và chữ viết",
+    "competencies_vi": [
+     "Nhận ra âm quen thuộc",
+     "Nhận biết chữ quen thuộc và tên của mình",
+     "Nối hình ảnh với từ nói",
+     "Hiểu chỉ dẫn nói đơn giản",
+     "Kể lại sự việc đơn giản, diễn đạt ý cơ bản bằng lời"
+    ],
+    "assessment_vi": "Quan sát, nhận biết, nối hình–từ, nghe và tương tác nói. Không đòi tốc độ đọc hay viết chữ nâng cao.",
+    "modules": [
+     {
+      "module_id": "L0.01",
+      "title_vi": "Khám phá âm thanh",
+      "status": "frame"
+     },
+     {
+      "module_id": "L0.02",
+      "title_vi": "Nghe và phân biệt âm",
+      "status": "frame"
+     },
+     {
+      "module_id": "L0.03",
+      "title_vi": "Khám phá chữ cái tiếng Việt",
+      "status": "frame"
+     },
+     {
+      "module_id": "L0.04",
+      "title_vi": "Chữ hoa và chữ thường",
+      "status": "frame"
+     },
+     {
+      "module_id": "L0.05",
+      "title_vi": "Khám phá thanh điệu",
+      "status": "sample-deep"
+     },
+     {
+      "module_id": "L0.06",
+      "title_vi": "Từ qua hình ảnh",
+      "status": "frame"
+     },
+     {
+      "module_id": "L0.07",
+      "title_vi": "Vốn từ hằng ngày",
+      "status": "frame"
+     },
+     {
+      "module_id": "L0.08",
+      "title_vi": "Nghe kể chuyện",
+      "status": "frame"
+     },
+     {
+      "module_id": "L0.09",
+      "title_vi": "Kể lại câu chuyện",
+      "status": "frame"
+     },
+     {
+      "module_id": "L0.10",
+      "title_vi": "Làm quen với sách",
+      "status": "frame"
+     }
+    ]
+   },
+   {
+    "level": "L1",
+    "name_vi": "Nền tảng đọc viết tiếng Việt",
+    "reference_age": "5–8",
+    "outcome_vi": "Làm chủ chữ, âm, âm tiết và chính tả tiếng Việt",
+    "competencies_vi": [
+     "Nhận biết đủ 29 chữ cái",
+     "Hiểu quan hệ âm – chữ cơ bản",
+     "Phân tích thành phần âm tiết: âm đầu, âm đệm, âm chính, âm cuối, thanh",
+     "Đọc đúng âm tiết và từ hợp lệ, kể cả từ chưa quen",
+     "Đọc văn bản ngắn liên tục; viết đúng từ và câu cơ bản"
+    ],
+    "assessment_vi": "Nhận biết chữ/âm, ghép âm tiết, phân biệt âm tiết hợp lệ – không hợp lệ, đọc từ lạ, nghe – viết, đọc câu, hiểu đoạn ngắn.",
+    "modules": [
+     {
+      "module_id": "L1.01",
+      "title_vi": "Bảng chữ cái tiếng Việt — 29 chữ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.02",
+      "title_vi": "Tên chữ và giá trị âm",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.03",
+      "title_vi": "Chữ hoa và chữ thường",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.04",
+      "title_vi": "Nguyên âm đơn",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.05",
+      "title_vi": "Nguyên âm đôi và ba",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.06",
+      "title_vi": "Phụ âm",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.07",
+      "title_vi": "Tổ hợp phụ âm (ch, gh, kh, ng, ngh, nh, ph, qu, th, tr)",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.08",
+      "title_vi": "Âm đầu",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.09",
+      "title_vi": "Âm đệm",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.10",
+      "title_vi": "Âm chính",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.11",
+      "title_vi": "Âm cuối",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.12",
+      "title_vi": "Vần tiếng Việt",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.13",
+      "title_vi": "Sáu thanh và năm dấu thanh",
+      "status": "sample-deep"
+     },
+     {
+      "module_id": "L1.14",
+      "title_vi": "Cấu tạo âm tiết",
+      "status": "sample-deep"
+     },
+     {
+      "module_id": "L1.15",
+      "title_vi": "Quan hệ âm – chữ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.16",
+      "title_vi": "Đọc âm tiết",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.17",
+      "title_vi": "Đọc từ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.18",
+      "title_vi": "Đọc câu",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.19",
+      "title_vi": "Chính tả tiếng Việt",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.20",
+      "title_vi": "Tập viết",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.21",
+      "title_vi": "Lỗi chính tả thường gặp",
+      "status": "frame"
+     },
+     {
+      "module_id": "L1.22",
+      "title_vi": "Đọc từ chưa quen",
+      "status": "frame"
+     }
+    ]
+   },
+   {
+    "level": "L2",
+    "name_vi": "Đọc trôi chảy và vốn từ",
+    "reference_age": "8–11",
+    "outcome_vi": "Đọc độc lập và hiểu văn bản hằng ngày",
+    "competencies_vi": [
+     "Đọc độc lập văn bản phù hợp lứa tuổi",
+     "Hiểu vốn từ thông dụng và loại từ cơ bản",
+     "Nắm ý chính của đoạn văn",
+     "Kể lại truyện bằng lời của mình",
+     "Viết câu mạch lạc, đoạn miêu tả/kể ngắn"
+    ],
+    "assessment_vi": "Đoạn đọc chưa quen, vận dụng từ vựng, dựng câu, kể lại bằng lời, viết độc lập.",
+    "modules": [
+     {
+      "module_id": "L2.01",
+      "title_vi": "Đọc từ quen thuộc",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.02",
+      "title_vi": "Đọc từ chưa quen",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.03",
+      "title_vi": "Đọc câu trôi chảy",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.04",
+      "title_vi": "Đọc đoạn văn",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.05",
+      "title_vi": "Đọc truyện ngắn",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.06",
+      "title_vi": "Vốn từ thông dụng",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.07",
+      "title_vi": "Danh từ và từ gọi tên",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.08",
+      "title_vi": "Động từ và hành động",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.09",
+      "title_vi": "Tính từ và miêu tả",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.10",
+      "title_vi": "Cấu tạo từ đơn giản",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.11",
+      "title_vi": "Từ ghép",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.12",
+      "title_vi": "Từ láy",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.13",
+      "title_vi": "Từ đồng nghĩa",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.14",
+      "title_vi": "Từ trái nghĩa",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.15",
+      "title_vi": "Nghĩa theo ngữ cảnh",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.16",
+      "title_vi": "Dựng câu",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.17",
+      "title_vi": "Hỏi và trả lời",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.18",
+      "title_vi": "Kể lại truyện",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.19",
+      "title_vi": "Viết đoạn văn ngắn",
+      "status": "frame"
+     },
+     {
+      "module_id": "L2.20",
+      "title_vi": "Giao tiếp hằng ngày",
+      "status": "frame"
+     }
+    ]
+   },
+   {
+    "level": "L3",
+    "name_vi": "Đọc hiểu và diễn đạt",
+    "reference_age": "8–14",
+    "outcome_vi": "Hiểu văn bản và giao tiếp hiệu quả",
+    "competencies_vi": [
+     "Xác định ý chính và chi tiết hỗ trợ",
+     "Giải thích từ trong nhiều ngữ cảnh",
+     "Phân tích nhân vật, sự việc đơn giản",
+     "Tổ chức đoạn văn mạch lạc",
+     "Viết văn kể và miêu tả; trình bày miệng"
+    ],
+    "assessment_vi": "Đọc hiểu văn bản mới, phân tích câu/đoạn, viết có cấu trúc, thuyết trình và phản hồi.",
+    "modules": [
+     {
+      "module_id": "L3.01",
+      "title_vi": "Nghĩa của từ và quan hệ ngữ nghĩa",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.02",
+      "title_vi": "Nghĩa đen và nghĩa bóng",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.03",
+      "title_vi": "Họ từ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.04",
+      "title_vi": "Thành ngữ và tục ngữ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.05",
+      "title_vi": "Từ loại",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.06",
+      "title_vi": "Danh từ, động từ, tính từ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.07",
+      "title_vi": "Đại từ và hư từ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.08",
+      "title_vi": "Thành phần câu",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.09",
+      "title_vi": "Kiểu câu",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.10",
+      "title_vi": "Dấu câu",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.11",
+      "title_vi": "Cấu trúc đoạn văn",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.12",
+      "title_vi": "Ý chính và chi tiết hỗ trợ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.13",
+      "title_vi": "Nhân vật và bối cảnh",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.14",
+      "title_vi": "Cấu trúc truyện kể",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.15",
+      "title_vi": "Viết miêu tả",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.16",
+      "title_vi": "Diễn đạt cá nhân",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.17",
+      "title_vi": "Kể chuyện",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.18",
+      "title_vi": "Thuyết trình miệng",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.19",
+      "title_vi": "Nghe và phản hồi",
+      "status": "frame"
+     },
+     {
+      "module_id": "L3.20",
+      "title_vi": "Đọc nhiều thể loại",
+      "status": "frame"
+     }
+    ]
+   },
+   {
+    "level": "L4",
+    "name_vi": "Làm chủ ngôn ngữ và văn bản",
+    "reference_age": "11–14",
+    "outcome_vi": "Hiểu cấu trúc văn bản văn học, viết văn hoàn chỉnh",
+    "competencies_vi": [
+     "Nhận diện thể loại văn bản",
+     "Giải thích tác dụng biện pháp tu từ",
+     "Phân tích hình ảnh văn học cơ bản",
+     "Hiểu phát triển nhân vật, chủ đề, thông điệp",
+     "Viết bài văn có cấu trúc, dẫn chứng từ văn bản"
+    ],
+    "assessment_vi": "Phân tích văn bản chưa học, viết bài hoàn chỉnh có dẫn chứng, so sánh hai văn bản.",
+    "modules": [
+     {
+      "module_id": "L4.01",
+      "title_vi": "Phân loại văn bản tiếng Việt",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.02",
+      "title_vi": "Văn bản tự sự",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.03",
+      "title_vi": "Văn bản miêu tả",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.04",
+      "title_vi": "Văn bản thông tin",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.05",
+      "title_vi": "Thơ và nhịp điệu",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.06",
+      "title_vi": "Hình ảnh văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.07",
+      "title_vi": "So sánh",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.08",
+      "title_vi": "Ẩn dụ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.09",
+      "title_vi": "Nhân hóa",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.10",
+      "title_vi": "Nói quá và các biện pháp khác",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.11",
+      "title_vi": "Góc nhìn trần thuật",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.12",
+      "title_vi": "Xây dựng nhân vật",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.13",
+      "title_vi": "Cốt truyện và xung đột",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.14",
+      "title_vi": "Chủ đề và thông điệp",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.15",
+      "title_vi": "Mạch lạc đoạn văn",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.16",
+      "title_vi": "Viết bài văn hoàn chỉnh",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.17",
+      "title_vi": "Mở bài và kết bài",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.18",
+      "title_vi": "Nhập môn nghị luận",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.19",
+      "title_vi": "So sánh văn bản",
+      "status": "frame"
+     },
+     {
+      "module_id": "L4.20",
+      "title_vi": "Cảm thụ văn học",
+      "status": "frame"
+     }
+    ]
+   },
+   {
+    "level": "L5",
+    "name_vi": "Tư duy văn học và nghị luận",
+    "reference_age": "14–18",
+    "outcome_vi": "Phân tích, so sánh, diễn giải và lập luận",
+    "competencies_vi": [
+     "Diễn giải văn bản độc lập",
+     "So sánh các tác phẩm",
+     "Giải thích thủ pháp nghệ thuật",
+     "Lập luận có dẫn chứng, đánh giá diễn giải khác",
+     "Viết nghị luận văn học/xã hội mạch lạc, quan điểm riêng"
+    ],
+    "assessment_vi": "Bài nghị luận có rubric minh bạch, đọc phê phán văn bản mới, bảo vệ quan điểm bằng dẫn chứng.",
+    "modules": [
+     {
+      "module_id": "L5.01",
+      "title_vi": "Văn học dân gian Việt Nam",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.02",
+      "title_vi": "Thần thoại và truyền thuyết",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.03",
+      "title_vi": "Truyện cổ tích và ngụ ngôn",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.04",
+      "title_vi": "Thơ ca dân gian và tục ngữ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.05",
+      "title_vi": "Văn học trung đại Việt Nam",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.06",
+      "title_vi": "Văn học hiện đại Việt Nam",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.07",
+      "title_vi": "Văn học đương đại",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.08",
+      "title_vi": "Văn học thế giới",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.09",
+      "title_vi": "Thể loại văn học và đặc trưng",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.10",
+      "title_vi": "Hình ảnh và biểu tượng văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.11",
+      "title_vi": "Góc nhìn và điểm nhìn trần thuật",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.12",
+      "title_vi": "Phân tích nhân vật và tâm lý",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.13",
+      "title_vi": "Ngôn ngữ nghệ thuật",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.14",
+      "title_vi": "Chủ đề và cảm hứng văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.15",
+      "title_vi": "Nghị luận xã hội",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.16",
+      "title_vi": "Nghị luận văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.17",
+      "title_vi": "Viết bài so sánh",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.18",
+      "title_vi": "Đọc phê phán",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.19",
+      "title_vi": "Dẫn chứng và lập luận",
+      "status": "frame"
+     },
+     {
+      "module_id": "L5.20",
+      "title_vi": "Diễn giải văn học độc lập",
+      "status": "frame"
+     }
+    ]
+   },
+   {
+    "level": "L6",
+    "name_vi": "Văn học nâng cao và chuyên sâu",
+    "reference_age": "14–18+",
+    "outcome_vi": "Phân tích nâng cao, sẵn sàng thi chuyên/học sinh giỏi",
+    "competencies_vi": [
+     "Diễn giải văn bản lạ phức tạp",
+     "Phân tích cấu trúc nghệ thuật",
+     "Đánh giá quan điểm văn học đối lập",
+     "Nối văn học với lịch sử, triết học, xã hội",
+     "Lập luận tinh vi, viết nghị luận nâng cao, nghiên cứu độc lập"
+    ],
+    "assessment_vi": "Phân biệt rõ kiểm tra phổ thông / thi học sinh giỏi / thi trường chuyên / nghiên cứu; chỉ dùng định dạng thi đã kiểm chứng, không giả định mọi trường chuyên giống nhau.",
+    "modules": [
+     {
+      "module_id": "L6.01",
+      "title_vi": "Nhập môn lý luận văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.02",
+      "title_vi": "Mỹ học văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.03",
+      "title_vi": "Hình ảnh và biểu tượng",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.04",
+      "title_vi": "Cảm hứng và chủ đề",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.05",
+      "title_vi": "Phong cách tác giả",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.06",
+      "title_vi": "Cấu trúc trần thuật",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.07",
+      "title_vi": "Phân tích thơ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.08",
+      "title_vi": "Phân tích văn xuôi",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.09",
+      "title_vi": "Văn học kịch",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.10",
+      "title_vi": "Lịch sử văn học Việt Nam",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.11",
+      "title_vi": "Truyền thống văn học thế giới",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.12",
+      "title_vi": "Văn học so sánh",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.13",
+      "title_vi": "Phê bình văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.14",
+      "title_vi": "Chiều kích triết học của văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.15",
+      "title_vi": "Nghị luận xã hội nâng cao",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.16",
+      "title_vi": "Nghị luận văn học nâng cao",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.17",
+      "title_vi": "Diễn giải nhận định phê bình",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.18",
+      "title_vi": "Đọc văn bản chưa gặp",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.19",
+      "title_vi": "Luyện thi học sinh giỏi",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.20",
+      "title_vi": "Chuẩn bị thi vào trường chuyên",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.21",
+      "title_vi": "Chỉnh sửa bài viết và phong cách",
+      "status": "frame"
+     },
+     {
+      "module_id": "L6.22",
+      "title_vi": "Nghiên cứu độc lập",
+      "status": "frame"
+     }
+    ]
+   },
+   {
+    "level": "L7",
+    "name_vi": "Sáng tạo văn học và nghiên cứu độc lập",
+    "reference_age": "18+",
+    "outcome_vi": "Sáng tạo, nghiên cứu, phê bình, bảo vệ quan điểm riêng",
+    "competencies_vi": [
+     "Sáng tác tác phẩm gốc, phong cách riêng",
+     "Nghiên cứu văn học độc lập",
+     "Đánh giá phê bình, trình bày và bảo vệ diễn giải",
+     "Chỉnh sửa tác phẩm, xây dựng portfolio"
+    ],
+    "assessment_vi": "Portfolio tác phẩm + dự án nghiên cứu có rubric; L7 là lộ trình nâng cao, không bắt buộc với mọi người học.",
+    "modules": [
+     {
+      "module_id": "L7.01",
+      "title_vi": "Nền tảng viết sáng tạo",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.02",
+      "title_vi": "Sáng tác thơ",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.03",
+      "title_vi": "Viết truyện ngắn",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.04",
+      "title_vi": "Xây dựng nhân vật và thế giới",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.05",
+      "title_vi": "Giọng kể và phong cách",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.06",
+      "title_vi": "Thử nghiệm văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.07",
+      "title_vi": "Phương pháp nghiên cứu văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.08",
+      "title_vi": "Viết học thuật",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.09",
+      "title_vi": "Nghiên cứu văn học so sánh",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.10",
+      "title_vi": "Phê bình văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.11",
+      "title_vi": "Biên tập và chỉnh sửa",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.12",
+      "title_vi": "Xuất bản văn học",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.13",
+      "title_vi": "Thảo luận văn học công chúng",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.14",
+      "title_vi": "Dự án nghiên cứu độc lập",
+      "status": "frame"
+     },
+     {
+      "module_id": "L7.15",
+      "title_vi": "Hồ sơ tác phẩm gốc",
+      "status": "frame"
+     }
+    ]
+   }
+  ],
+  "module_count": 149,
+  "sample_deep_modules": [
+   "L0.05",
+   "L1.13",
+   "L1.14"
+  ],
+  "status_note": "frame = khung lộ trình chờ viết chi tiết; sample-deep = đã có bài mẫu sâu tương tác. Không module nào bị ghi hoàn thành khi chưa có nội dung thật.",
+  "principles_vi": [
+   "Ngôn ngữ trước trình diễn văn học",
+   "Năng lực trước hoàn thành bài",
+   "Hiểu trước ghi nhớ",
+   "Tư duy gốc trước bài văn mẫu",
+   "Ngữ cảnh trước phức tạp",
+   "Phức tạp dần theo cấp độ"
+  ],
+  "core_competencies": [
+   {
+    "name_vi": "Đọc",
+    "progression_vi": "Giải mã → nhận biết → đọc trôi chảy → hiểu → diễn giải → phân tích → phê phán"
+   },
+   {
+    "name_vi": "Viết",
+    "progression_vi": "Tạo chữ → viết từ → dựng câu → phát triển đoạn → viết bài → lập luận → sáng tạo"
+   },
+   {
+    "name_vi": "Nói",
+    "progression_vi": "Phát âm → gọi tên → miêu tả → kể → giải thích → trình bày → tranh biện"
+   },
+   {
+    "name_vi": "Nghe",
+    "progression_vi": "Nhận âm → hiểu từ → làm theo chỉ dẫn → hiểu truyện → diễn giải nghĩa → đánh giá lập luận"
+   }
+  ],
+  "mastery_states": [
+   {
+    "state_vi": "Đang học",
+    "meaning_vi": "Đã giới thiệu nhưng chưa hiểu đủ"
+   },
+   {
+    "state_vi": "Đang luyện",
+    "meaning_vi": "Thể hiện năng lực một phần"
+   },
+   {
+    "state_vi": "Đã làm chủ",
+    "meaning_vi": "Thể hiện độc lập, nhất quán — chỉ khi có bằng chứng đánh giá, không phải vì đã bấm mở bài"
+   }
+  ],
+  "developmental_stages": [
+   {
+    "stage_vi": "Mầm non",
+    "reference_age": "3–5",
+    "focus_vi": "Khám phá ngôn ngữ"
+   },
+   {
+    "stage_vi": "Đầu tiểu học",
+    "reference_age": "5–8",
+    "focus_vi": "Nền tảng đọc viết"
+   },
+   {
+    "stage_vi": "Tiểu học",
+    "reference_age": "8–11",
+    "focus_vi": "Đọc hiểu và diễn đạt"
+   },
+   {
+    "stage_vi": "Trung học cơ sở",
+    "reference_age": "11–14",
+    "focus_vi": "Làm chủ ngôn ngữ, ý thức văn học"
+   },
+   {
+    "stage_vi": "Trung học phổ thông",
+    "reference_age": "14–18",
+    "focus_vi": "Văn học nâng cao, tư duy phê phán"
+   },
+   {
+    "stage_vi": "Học suốt đời",
+    "reference_age": "18+",
+    "focus_vi": "Phát triển văn học độc lập"
+   }
+  ],
+  "source_hierarchy": [
+   {
+    "tier_vi": "Tầng 1 — Chính thức",
+    "sources_vi": "Bộ Giáo dục và Đào tạo, Chương trình giáo dục phổ thông, chương trình chuyên, thông báo thi/tuyển sinh chính thức"
+   },
+   {
+    "tier_vi": "Tầng 2 — Học thuật",
+    "sources_vi": "Nghiên cứu ngôn ngữ học và văn học, ấn phẩm đại học, từ điển học thuật, nghiên cứu bình duyệt"
+   },
+   {
+    "tier_vi": "Tầng 3 — Giáo dục chuyên nghiệp",
+    "sources_vi": "Tài nguyên giáo viên, thư viện học liệu, cộng đồng giáo viên"
+   },
+   {
+    "tier_vi": "Tầng 4 — Báo chí uy tín",
+    "sources_vi": "Báo Giáo dục và Thời đại, Nhân Dân, Tuổi Trẻ, Thanh Niên, VnExpress…"
+   },
+   {
+    "tier_vi": "Tầng 5 — Bổ trợ cộng đồng",
+    "sources_vi": "Website giáo dục độc lập, diễn đàn — chỉ gợi ý, không vượt nguồn chính thức/học thuật"
+   }
+  ],
+  "lesson_standard": [
+   "Nhận diện",
+   "Mục tiêu",
+   "Điều kiện tiên quyết",
+   "Khám phá",
+   "Hiểu",
+   "Khám phá sâu",
+   "Luyện tập",
+   "Vận dụng",
+   "Suy ngẫm",
+   "Đánh giá",
+   "Tiêu chí làm chủ",
+   "Nguồn tham khảo"
+  ]
+ },
  "phase": "native-first",
  "cross_language": "reserved-for-later-deep-lessons",
  "concepts": [
