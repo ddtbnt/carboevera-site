@@ -93,10 +93,12 @@
       transform: scale(1.045);
     }
 
-    .subject-tooltip{position:absolute;z-index:20;width:min(320px,calc(100% - 24px));pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .16s ease,transform .16s ease;background:#0f172a;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 45px rgba(15,23,42,.28)}
+    .subject-tooltip{position:absolute;z-index:20;width:min(350px,calc(100% - 24px));pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .16s ease,transform .16s ease;background:#0f172a;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 45px rgba(15,23,42,.28)}
     .subject-tooltip.is-visible{opacity:1;transform:translate(-50%,0)}
     .subject-tooltip h3{margin:0 0 5px;font-size:1rem;line-height:1.25}
     .subject-tooltip p{margin:0;font-size:.86rem;line-height:1.5;color:#e2e8f0}
+    .subject-tooltip p+p{margin-top:7px}
+    .subject-tooltip p strong{color:#fff}
     .subject-tooltip small{display:block;margin-top:8px;font-weight:700;color:#fbbf24}
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -743,7 +745,7 @@
             data-radial-subject="${subj.id}"
             role="button"
             tabindex="0"
-            aria-label="${subj.fullName}. ${subjectIntro(subj)} Click or press Enter to open." aria-describedby="subject-tooltip" data-route="${subj.route}"
+            aria-label="${subj.fullName}. ${subjectPurpose(subj)} ${subjectPathway(subj)}" aria-describedby="subject-tooltip" data-route="${subj.route}"
             style="opacity: ${opacity};"
           >
             <!-- Hub Ring Arc Segment -->
@@ -887,24 +889,55 @@
       svg.innerHTML = svgMarkup;
     }
 
-    const SUBJECT_INTROS = {
-      en:{little:"Tap, listen and play with a parent: colours, shapes, animals, body, counting and first thinking games.",languages:"Naming, meaning, symbols, communication and clear concepts across every subject.",math:"Numbers, patterns, shapes, spatial reasoning, functions and mathematical structures.",biology:"Living organisms, cells, the human body, genetics, adaptation and ecosystems.",geography:"Maps, landscapes, climate, Earth processes and human–environment relationships.",astronomy:"Day and night, the Moon, planets, stars, orbits and celestial mechanics.",physics:"Motion, gravity, forces, energy, waves and fundamental physical laws.",chemistry:"Matter, materials, atoms, bonding and chemical transformations.",cs:"Computational thinking, programming, systems, data, AI and digital responsibility.",hint:"Click to open this subject pathway"},
-      vi:{little:"Chạm, nghe và chơi cùng bố mẹ: màu sắc, hình dạng, con vật, cơ thể, đếm số và trò chơi tư duy đầu tiên.",languages:"Gọi tên, ý nghĩa, ký hiệu, giao tiếp và khái niệm rõ ràng trong mọi môn học.",math:"Số, quy luật, hình dạng, tư duy không gian, hàm số và cấu trúc toán học.",biology:"Sinh vật, tế bào, cơ thể người, di truyền, thích nghi và hệ sinh thái.",geography:"Bản đồ, cảnh quan, khí hậu, quá trình Trái Đất và quan hệ con người–môi trường.",astronomy:"Ngày và đêm, Mặt Trăng, hành tinh, sao, quỹ đạo và cơ học thiên thể.",physics:"Chuyển động, trọng lực, lực, năng lượng, sóng và các định luật vật lý nền tảng.",chemistry:"Vật chất, vật liệu, nguyên tử, liên kết và biến đổi hóa học.",cs:"Tư duy tính toán, lập trình, hệ thống, dữ liệu, AI và trách nhiệm số.",hint:"Nhấp để mở lộ trình môn học"},
-      fr:{little:"Toucher, écouter et jouer avec un parent : couleurs, formes, animaux, corps, nombres et premiers jeux de réflexion.",languages:"Nommer, signifier, symboliser, communiquer et clarifier les concepts dans toutes les matières.",math:"Nombres, motifs, formes, raisonnement spatial, fonctions et structures mathématiques.",biology:"Êtres vivants, cellules, corps humain, génétique, adaptation et écosystèmes.",geography:"Cartes, paysages, climat, processus terrestres et relations humain–environnement.",astronomy:"Jour et nuit, Lune, planètes, étoiles, orbites et mécanique céleste.",physics:"Mouvement, gravité, forces, énergie, ondes et lois physiques fondamentales.",chemistry:"Matière, matériaux, atomes, liaisons et transformations chimiques.",cs:"Pensée informatique, programmation, systèmes, données, IA et responsabilité numérique.",hint:"Cliquez pour ouvrir le parcours de cette matière"}
+    const SUBJECT_TOOLTIPS = {
+      en:{purposeLabel:"Purpose",pathwayLabel:"Pathway",hint:"Click to open this subject pathway",touchHint:"Tap again to open this subject pathway",
+        little:["Recognize and name the world through play with a parent, without needing to read.","Colours & shapes → animals & body → counting & comparing → first thinking games"],
+        languages:["Name, communicate and think clearly with words, symbols and precise concepts.","Naming & listening → symbols & representation → meaning & logic → expression & research"],
+        math:["Reason about quantity, pattern, shape and structure, then model real situations.","Counting & patterns → geometry & measurement → algebra & functions → modelling & proof"],
+        biology:["Understand living things, the human body and how life adapts and connects.","Animals & body → cells & energy → genetics & evolution → ecosystems & research"],
+        geography:["Understand places, Earth processes and how people live with their environment.","Position & maps → landscapes & climate → Earth systems → environmental solutions"],
+        astronomy:["Understand the sky, our place in the Solar System and the wider universe.","Day, night & Moon → planets & stars → orbits & gravity → cosmology & exploration"],
+        physics:["Explain motion, forces and energy with models that can be tested.","Motion & forces → energy & waves → electricity & light → simulation & research"],
+        chemistry:["Understand matter, materials and how substances change.","Materials & states → atoms & periodic table → bonding & reactions → applied chemistry & lab work"],
+        cs:["Use computational thinking to create useful, responsible digital solutions.","Instructions & logic → programming & data → systems & AI → build real projects"]},
+      vi:{purposeLabel:"Mục đích",pathwayLabel:"Lộ trình",hint:"Nhấp để mở lộ trình môn học",touchHint:"Chạm lần nữa để mở lộ trình môn học",
+        little:["Nhận biết và gọi tên thế giới qua chơi cùng bố mẹ, chưa cần biết đọc.","Màu & hình → con vật & cơ thể → đếm & so sánh → trò chơi tư duy đầu tiên"],
+        languages:["Gọi tên, giao tiếp và tư duy rõ ràng bằng từ ngữ, ký hiệu và khái niệm chính xác.","Gọi tên & lắng nghe → ký hiệu & biểu diễn → ý nghĩa & logic → diễn đạt & nghiên cứu"],
+        math:["Tư duy về số lượng, quy luật, hình dạng và cấu trúc, rồi mô hình hóa tình huống thật.","Đếm & quy luật → hình học & đo lường → đại số & hàm số → mô hình & chứng minh"],
+        biology:["Hiểu sinh vật, cơ thể người và cách sự sống thích nghi, kết nối với nhau.","Con vật & cơ thể → tế bào & năng lượng → di truyền & tiến hóa → hệ sinh thái & nghiên cứu"],
+        geography:["Hiểu nơi chốn, các quá trình của Trái Đất và cách con người sống cùng môi trường.","Vị trí & bản đồ → cảnh quan & khí hậu → hệ thống Trái Đất → giải pháp môi trường"],
+        astronomy:["Hiểu bầu trời, vị trí của chúng ta trong Hệ Mặt Trời và vũ trụ rộng lớn.","Ngày, đêm & Mặt Trăng → hành tinh & sao → quỹ đạo & trọng lực → vũ trụ học & khám phá"],
+        physics:["Giải thích chuyển động, lực và năng lượng bằng mô hình có thể kiểm chứng.","Chuyển động & lực → năng lượng & sóng → điện & ánh sáng → mô phỏng & nghiên cứu"],
+        chemistry:["Hiểu vật chất, vật liệu và cách các chất biến đổi.","Vật liệu & trạng thái → nguyên tử & bảng tuần hoàn → liên kết & phản ứng → hóa ứng dụng & thí nghiệm"],
+        cs:["Dùng tư duy tính toán để tạo giải pháp số hữu ích và có trách nhiệm.","Chỉ dẫn & logic → lập trình & dữ liệu → hệ thống & AI → xây dựng dự án thật"]},
+      fr:{purposeLabel:"Objectif",pathwayLabel:"Parcours",hint:"Cliquez pour ouvrir le parcours de cette matière",touchHint:"Touchez à nouveau pour ouvrir le parcours de cette matière",
+        little:["Reconnaître et nommer le monde en jouant avec un parent, sans savoir lire.","Couleurs & formes → animaux & corps → compter & comparer → premiers jeux de réflexion"],
+        languages:["Nommer, communiquer et penser clairement avec les mots, les symboles et des concepts précis.","Nommer & écouter → symboles & représentation → sens & logique → expression & recherche"],
+        math:["Raisonner sur les quantités, motifs, formes et structures, puis modéliser le réel.","Nombres & motifs → géométrie & mesure → algèbre & fonctions → modélisation & preuve"],
+        biology:["Comprendre les êtres vivants, le corps humain et les liens du vivant.","Animaux & corps → cellules & énergie → génétique & évolution → écosystèmes & recherche"],
+        geography:["Comprendre les lieux, les processus terrestres et la vie avec l’environnement.","Position & cartes → paysages & climat → système Terre → solutions environnementales"],
+        astronomy:["Comprendre le ciel, notre place dans le Système solaire et l’univers.","Jour, nuit & Lune → planètes & étoiles → orbites & gravité → cosmologie & exploration"],
+        physics:["Expliquer mouvement, forces et énergie avec des modèles vérifiables.","Mouvement & forces → énergie & ondes → électricité & lumière → simulation & recherche"],
+        chemistry:["Comprendre la matière, les matériaux et leurs transformations.","Matériaux & états → atomes & tableau périodique → liaisons & réactions → chimie appliquée & laboratoire"],
+        cs:["Créer des solutions numériques utiles et responsables par la pensée informatique.","Instructions & logique → programmation & données → systèmes & IA → projets réels"]}
     };
     function subjectLang(){const m=location.pathname.match(/^\/(vi|en|fr)\//);return m?m[1]:"en";}
-    function subjectIntro(subj){return (SUBJECT_INTROS[subjectLang()]||SUBJECT_INTROS.en)[subj.id]||subj.summary;}
-    function showSubjectTooltip(subj,node){
+    function subjectTip(subj){return (SUBJECT_TOOLTIPS[subjectLang()]||SUBJECT_TOOLTIPS.en)[subj.id]||[subj.summary,subj.bestEntry];}
+    function subjectPurpose(subj){return subjectTip(subj)[0];}
+    function subjectPathway(subj){return subjectTip(subj)[1];}
+    let tooltipSubjectId=null;
+    function showSubjectTooltip(subj,node,touch=false){
       const tip=document.getElementById("subject-tooltip"),wrap=tip.parentElement;
-      const lang=subjectLang();
-      tip.innerHTML=`<h3>${subj.badgeIcon} ${subj.fullName}</h3><p>${subjectIntro(subj)}</p><small>${SUBJECT_INTROS[lang].hint}</small>`;
+      const copy=SUBJECT_TOOLTIPS[subjectLang()]||SUBJECT_TOOLTIPS.en;
+      tooltipSubjectId=subj.id;
+      tip.innerHTML=`<h3>${subj.badgeIcon} ${subj.fullName}</h3><p><strong>${copy.purposeLabel}:</strong> ${subjectPurpose(subj)}</p><p><strong>${copy.pathwayLabel}:</strong> ${subjectPathway(subj)}</p><small>${touch?copy.touchHint:copy.hint}</small>`;
       const wr=wrap.getBoundingClientRect(),nr=node.getBoundingClientRect();
-      let left=nr.left-wr.left+nr.width/2; left=Math.max(170,Math.min(wr.width-170,left));
+      let left=nr.left-wr.left+nr.width/2; left=Math.max(180,Math.min(wr.width-180,left));
       let top=nr.top-wr.top-12; tip.style.left=left+"px";
       tip.classList.add("is-visible"); tip.setAttribute("aria-hidden","false");
       requestAnimationFrame(()=>{const h=tip.offsetHeight; tip.style.top=(top-h>8?top-h:nr.bottom-wr.top+12)+"px";});
     }
-    function hideSubjectTooltip(){const tip=document.getElementById("subject-tooltip");tip.classList.remove("is-visible");tip.setAttribute("aria-hidden","true");}
+    function hideSubjectTooltip(){const tip=document.getElementById("subject-tooltip");tooltipSubjectId=null;tip.classList.remove("is-visible");tip.setAttribute("aria-hidden","true");}
 
     /**
      * =========================================================================
@@ -957,7 +990,7 @@
       }
     });
 
-    // Hover/focus: tooltip. Click/tap/Enter/Space: open pathway immediately.
+    // Hover/focus: purpose+pathway tooltip. Mouse click/Enter/Space opens; first touch tap shows tooltip, second opens.
     const radialSvg = document.getElementById("subjects-radial-svg");
     radialSvg.addEventListener("pointerover", e => {
       const node = e.target.closest("[data-radial-subject]"); if (!node) return;
@@ -971,9 +1004,18 @@
       if(subj) showSubjectTooltip(subj,node);
     });
     radialSvg.addEventListener("focusout", hideSubjectTooltip);
+    let lastPointerType="mouse";
+    radialSvg.addEventListener("pointerdown", e => { lastPointerType=e.pointerType||"mouse"; });
     radialSvg.addEventListener("click", e => {
       const node = e.target.closest("[data-radial-subject]"); if (!node) return;
-      e.preventDefault(); openSubject(node.getAttribute("data-radial-subject"));
+      e.preventDefault();
+      const id=node.getAttribute("data-radial-subject");
+      if ((lastPointerType==="touch"||lastPointerType==="pen") && tooltipSubjectId!==id) {
+        const subj=RADIAL_SUBJECTS.find(s=>s.id===id);
+        if (subj) showSubjectTooltip(subj,node,true);
+        return;
+      }
+      openSubject(id);
     });
     radialSvg.addEventListener("keydown", e => {
       const node = e.target.closest("[data-radial-subject]"); if (!node) return;
