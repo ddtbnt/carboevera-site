@@ -1,0 +1,399 @@
+{
+ "discipline_id": "COMPUTER_SCIENCE",
+ "slug": "computer-science",
+ "status": "framework",
+ "chapters": [
+  {
+   "chapter": 0,
+   "journey": "DISCOVER_WORLD",
+   "levels": [
+    "L0",
+    "L1"
+   ],
+   "topics": [
+    {
+     "id": "CE-CS-000001",
+     "code": "00.01",
+     "title": {
+      "en": "Machines around us that follow instructions",
+      "vi": "Những cỗ máy quanh ta làm theo chỉ dẫn",
+      "fr": "Les machines autour de nous qui suivent des instructions"
+     },
+     "level": "L0",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000002",
+     "code": "00.02",
+     "title": {
+      "en": "Press, and something happens: action and result",
+      "vi": "Bấm thì có điều xảy ra: hành động và kết quả",
+      "fr": "On appuie, il se passe quelque chose : action et résultat"
+     },
+     "level": "L0",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000003",
+     "code": "00.03",
+     "title": {
+      "en": "Putting pictures in the right order",
+      "vi": "Xếp tranh theo đúng thứ tự",
+      "fr": "Remettre des images dans le bon ordre"
+     },
+     "level": "L0",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000004",
+     "code": "00.04",
+     "title": {
+      "en": "Sorting things into boxes",
+      "vi": "Phân loại đồ vật vào từng hộp",
+      "fr": "Ranger les objets dans des boîtes"
+     },
+     "level": "L1",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000005",
+     "code": "00.05",
+     "title": {
+      "en": "Following a rule step by step, without a computer",
+      "vi": "Làm theo quy tắc từng bước, không cần máy tính",
+      "fr": "Suivre une règle pas à pas, sans ordinateur"
+     },
+     "level": "L1",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "chapter": 1,
+   "journey": "BUILD_THINKING",
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "topics": [
+    {
+     "id": "CE-CS-000006",
+     "code": "01.01",
+     "title": {
+      "en": "A chain of commands moves a character",
+      "vi": "Chuỗi lệnh điều khiển nhân vật di chuyển",
+      "fr": "Une suite de commandes fait avancer un personnage"
+     },
+     "level": "L1",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000007",
+     "code": "01.02",
+     "title": {
+      "en": "Repeat: doing the same steps again",
+      "vi": "Lặp lại: làm lại cùng các bước",
+      "fr": "Répéter : refaire les mêmes étapes"
+     },
+     "level": "L2",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000008",
+     "code": "01.03",
+     "title": {
+      "en": "If and else: choosing a path",
+      "vi": "Nếu và nếu không: chọn đường đi",
+      "fr": "Si et sinon : choisir un chemin"
+     },
+     "level": "L2",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000009",
+     "code": "01.04",
+     "title": {
+      "en": "Finding and fixing the mistake",
+      "vi": "Tìm và sửa chỗ sai",
+      "fr": "Trouver et corriger l’erreur"
+     },
+     "level": "L2",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000010",
+     "code": "01.05",
+     "title": {
+      "en": "Breaking a problem into small steps",
+      "vi": "Chia vấn đề thành các bước nhỏ",
+      "fr": "Découper un problème en petites étapes"
+     },
+     "level": "L2",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "journey": "LEARN_FUNDAMENTALS",
+   "levels": [
+    "L2",
+    "L3"
+   ],
+   "topics": [
+    {
+     "id": "CE-CS-000011",
+     "code": "02.01",
+     "title": {
+      "en": "Information as symbols: 0 and 1",
+      "vi": "Thông tin là ký hiệu: 0 và 1",
+      "fr": "L’information en symboles : 0 et 1"
+     },
+     "level": "L2",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000012",
+     "code": "02.02",
+     "title": {
+      "en": "Collecting data in a table",
+      "vi": "Thu thập dữ liệu vào bảng",
+      "fr": "Recueillir des données dans un tableau"
+     },
+     "level": "L3",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000013",
+     "code": "02.03",
+     "title": {
+      "en": "Simple algorithms: search and sort",
+      "vi": "Thuật toán đơn giản: tìm kiếm và sắp xếp",
+      "fr": "Algorithmes simples : chercher et trier"
+     },
+     "level": "L3",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000014",
+     "code": "02.04",
+     "title": {
+      "en": "Visual programming with blocks",
+      "vi": "Lập trình trực quan bằng khối lệnh",
+      "fr": "Programmation visuelle par blocs"
+     },
+     "level": "L3",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000015",
+     "code": "02.05",
+     "title": {
+      "en": "Computational thinking: pattern, abstraction, algorithm",
+      "vi": "Tư duy tính toán: quy luật, trừu tượng, thuật toán",
+      "fr": "Pensée informatique : motif, abstraction, algorithme"
+     },
+     "level": "L3",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "journey": "EXPLORE_SCIENCES",
+   "levels": [
+    "L3",
+    "L5"
+   ],
+   "topics": [
+    {
+     "id": "CE-CS-000016",
+     "code": "03.01",
+     "title": {
+      "en": "Programming in a text language",
+      "vi": "Lập trình bằng ngôn ngữ văn bản",
+      "fr": "Programmer dans un langage textuel"
+     },
+     "level": "L3",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000017",
+     "code": "03.02",
+     "title": {
+      "en": "Data structures: lists, trees, graphs",
+      "vi": "Cấu trúc dữ liệu: danh sách, cây, đồ thị",
+      "fr": "Structures de données : listes, arbres, graphes"
+     },
+     "level": "L4",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000018",
+     "code": "03.03",
+     "title": {
+      "en": "Algorithms and complexity",
+      "vi": "Thuật toán và độ phức tạp",
+      "fr": "Algorithmes et complexité"
+     },
+     "level": "L4",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000019",
+     "code": "03.04",
+     "title": {
+      "en": "Computer architecture, operating systems and networks",
+      "vi": "Kiến trúc máy tính, hệ điều hành và mạng",
+      "fr": "Architecture des ordinateurs, systèmes et réseaux"
+     },
+     "level": "L4",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000020",
+     "code": "03.05",
+     "title": {
+      "en": "Databases",
+      "vi": "Cơ sở dữ liệu",
+      "fr": "Bases de données"
+     },
+     "level": "L4",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000021",
+     "code": "03.06",
+     "title": {
+      "en": "Data science",
+      "vi": "Khoa học dữ liệu",
+      "fr": "Science des données"
+     },
+     "level": "L5",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000022",
+     "code": "03.07",
+     "title": {
+      "en": "Machine learning",
+      "vi": "Học máy",
+      "fr": "Apprentissage automatique"
+     },
+     "level": "L5",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000023",
+     "code": "03.08",
+     "title": {
+      "en": "Artificial intelligence",
+      "vi": "Trí tuệ nhân tạo",
+      "fr": "Intelligence artificielle"
+     },
+     "level": "L5",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000024",
+     "code": "03.09",
+     "title": {
+      "en": "Robotics: sensors, motors and control",
+      "vi": "Robot: cảm biến, động cơ và điều khiển",
+      "fr": "Robotique : capteurs, moteurs et commande"
+     },
+     "level": "L5",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "chapter": 4,
+   "journey": "RESEARCH_CREATE",
+   "levels": [
+    "L5",
+    "L7"
+   ],
+   "topics": [
+    {
+     "id": "CE-CS-000025",
+     "code": "04.01",
+     "title": {
+      "en": "Scientific computing and numerical simulation",
+      "vi": "Tính toán khoa học và mô phỏng số",
+      "fr": "Calcul scientifique et simulation numérique"
+     },
+     "level": "L6",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000026",
+     "code": "04.02",
+     "title": {
+      "en": "Computational physics",
+      "vi": "Vật lý tính toán",
+      "fr": "Physique numérique"
+     },
+     "level": "L6",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000027",
+     "code": "04.03",
+     "title": {
+      "en": "Computational biology",
+      "vi": "Sinh học tính toán",
+      "fr": "Biologie computationnelle"
+     },
+     "level": "L6",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000028",
+     "code": "04.04",
+     "title": {
+      "en": "Computational chemistry",
+      "vi": "Hóa học tính toán",
+      "fr": "Chimie numérique"
+     },
+     "level": "L6",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000029",
+     "code": "04.05",
+     "title": {
+      "en": "Geographic information systems",
+      "vi": "Hệ thống thông tin địa lý",
+      "fr": "Systèmes d’information géographique"
+     },
+     "level": "L6",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000030",
+     "code": "04.06",
+     "title": {
+      "en": "Scientific machine learning",
+      "vi": "Học máy khoa học",
+      "fr": "Apprentissage automatique scientifique"
+     },
+     "level": "L7",
+     "status": "planned"
+    },
+    {
+     "id": "CE-CS-000031",
+     "code": "04.07",
+     "title": {
+      "en": "Robots and AI for exploring space",
+      "vi": "Robot và AI khám phá vũ trụ",
+      "fr": "Robots et IA pour explorer l’espace"
+     },
+     "level": "L7",
+     "status": "planned"
+    }
+   ]
+  }
+ ],
+ "topic_count": 31
+}

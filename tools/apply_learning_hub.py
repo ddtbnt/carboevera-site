@@ -158,6 +158,7 @@ UI_STAGE = {
 for _l in UI:
     UI[_l].update(UI_NEW[_l]); UI[_l].update(UI_STAGE[_l])
 
+STEP_COLORS = ["#38BDF8","#2E9BE6","#2563EB","#4F46E5","#7C3AED","#9333EA"]
 KIND_ICON = {"activity": "🧸", "lesson": "▶", "lab": "🧪", "concept": "📖", "math_topic": "📐", "chapter": "📚", "topic": "📄", "foundation": "🧱"}
 _GRAPH = {}
 
@@ -265,9 +266,9 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         lv = "–".join(j["levels"])
         more = "".join(f'<a class="lh-pill" href="{st.href(lang, r)}">{link_label(cfg, lessons, lang, r)}</a>' for r in j["more"])
         rungs.append(
-            f'<li class="lh-rungrow"><article class="lh-journey" id="journey-{j["slug"]}" data-journey="{j["id"]}">'
+            f'<li class="lh-rungrow" style="--step:{STEP_COLORS[k]}"><article class="lh-journey" id="journey-{j["slug"]}" data-journey="{j["id"]}">'
             f'<span class="lh-stone" aria-hidden="true">{j["icon"]}</span><div class="lh-jbody">'
-            f'<p class="lh-meta"><span class="lh-num">{k + 1}</span>{E(t["stage"])} · {lv} {level_bar(cfg, j["levels"])}</p>'
+            f'<p class="lh-meta"><span class="lh-stepbadge">STEP 0{k + 1}</span><span class="lh-num">{k + 1}</span>{E(t["stage"])} · {lv} {level_bar(cfg, j["levels"])}</p>'
             f'<h3>{E(t["title"])}</h3><p class="lh-small">{E(t["desc"])}</p>'
             f'<details class="lh-jmore"><summary>{E(U["themes_of"])} · {E(U["outcomes"])}</summary>'
             f'<ul class="lh-branches">{"".join(f"<li>{E(x)}</li>" for x in STAGE_BY_JOURNEY[j["id"]]["themes"][lang])}</ul>'
@@ -357,6 +358,33 @@ def render_explore_main(cfg: dict, st: Site, lang: str) -> str:
             f'<p class="lh-small">{E(U["pathways_lead"])}</p><div class="lh-pws">{"".join(pws)}</div></section></div></section></main>')
 
 
+
+SUBJECT_NODES = [  # slug, icon, color, route or None=planned anchor
+    ("little", "🧸", "#F59E0B", "learn/little/"), ("math", "📐", "#2563EB", "learn/math/"),
+    ("physics", "⚛️", "#7C3AED", "learn/physics/"), ("chemistry", "🧪", "#059669", "learn/chemistry/"),
+    ("astronomy", "🔭", "#0EA5E9", "learn/astronomy/"), ("biology", "🌱", "#16A34A", "learn/biology/"),
+    ("geography", "🌍", "#D97706", "learn/geography/"),
+    ("computer-science", "💻", "#DB2777", "learn/computer-science/"),
+    ("languages", "🗣️", "#0891B2", "learn/roadmap/#ladder-language")]
+NODE_LABELS = {"en": {"little": "Little Explorers", "computer-science": "Computer Science", "languages": "Languages", "center": "Learn", "planned": "framework"},
+ "vi": {"little": "Bé khám phá", "computer-science": "Khoa học máy tính", "languages": "Ngôn ngữ", "center": "Học tập", "planned": "khung"},
+ "fr": {"little": "Petits explorateurs", "computer-science": "Informatique", "languages": "Langues", "center": "Apprendre", "planned": "cadre"}}
+
+
+def render_subjects_info(st: Site, lang: str) -> str:
+    N, L = SUBJECT_NAMES[lang], NODE_LABELS[lang]
+    nodes = []
+    for i, (slug, icon, color, route) in enumerate(SUBJECT_NODES):
+        label = L.get(slug) or N.get(slug, slug)
+        tag = f'<small>{E(L["planned"])}</small>' if slug in ("computer-science", "languages") else ""
+        nodes.append(f'<a class="lh-snode n{i}" style="--c:{color}" href="{st.href(lang, route)}">'
+                     f'<span class="lh-sico" aria-hidden="true">{icon}</span><b>{E(label)}</b>{tag}</a>')
+    return (f'<div class="lh-info" role="group" aria-label="{E(L["center"])}">'
+            f'<div class="lh-info-ring" aria-hidden="true"></div>'
+            f'<div class="lh-info-center" aria-hidden="true"><span>🌏</span><b>{E(L["center"])}</b></div>'
+            f'{"".join(nodes)}</div>')
+
+
 def render_middle(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
     """After the subject cards: the two deeper pages, then first questions."""
     T, U = cfg["strings"][lang], UI[lang]
@@ -433,7 +461,7 @@ def transform(page: str, cfg: dict, lessons: dict, st: Site, lang: str) -> str:
     # E. Subjects: proper heading, a lead, no "0 laboratories" counters.
     m = re.search(re.escape(H3) + r'([^<]*)</h3>\n(?=<div class="hub-subjects">)', page)
     subj_title = m.group(1) if m else re.search(r'<h2 class="lh-h2" id="subjects">([^<]*)</h2>', page).group(1)
-    page = region(page, "subjects", f'<h2 class="lh-h2" id="subjects">{subj_title}</h2><p class="lh-small">{E(T["subjects_lead"])}</p>\n',
+    page = region(page, "subjects", f'<h2 class="lh-h2" id="subjects">{subj_title}</h2><p class="lh-small">{E(T["subjects_lead"])}</p>' + render_subjects_info(st, lang) + '\n',
                   re.escape(H3) + r'[^<]*</h3>\n(?=<div class="hub-subjects">)')
     page = re.sub(r'(<p class="meta">[^<]*?) · 0 [^<·]*</p>', r"\1</p>", page)
     # Cross-subject links and the Computer Science bridge, then the labs heading
@@ -656,6 +684,24 @@ html[data-theme="white"] .lh-eyebrow,html[data-theme="white"] .lh-status{color:#
  .lh-jbody,.lh-rungrow:nth-child(even) .lh-jbody{grid-column:2}.lh-jbody .lh-btn{width:100%;justify-content:center}
  .lh-nlab{font-size:24px}.lh-nico{font-size:40px}
  .hub-subjects{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.hub-subj{padding:14px!important}.hub-subj>p:not(.meta){display:none}.hub-subj h3{font-size:1.05rem}.hub-subj .meta{font-size:.78rem}}
+
+.lh-stepbadge{display:inline-block;background:var(--step,#2563EB);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.08em;border-radius:4px 14px 14px 4px;padding:4px 12px 4px 8px;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%)}
+.lh-jbody{border-top:6px solid var(--step,#2563EB);background:linear-gradient(135deg,color-mix(in srgb,var(--step,#2563EB) 12%,var(--surface)),var(--surface))}
+.lh-rungrow .lh-stone{border-color:var(--step,#2563EB)}
+.lh-info{position:relative;width:min(100%,640px);aspect-ratio:1;margin:18px auto 8px}
+.lh-info-ring{position:absolute;inset:11%;border-radius:50%;border:3px dashed var(--border)}
+.lh-info-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:27%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 35% 30%,var(--surface-raised),var(--surface));border:3px solid var(--gold2);box-shadow:0 10px 34px rgba(0,0,0,.2);text-align:center}
+.lh-info-center span{font-size:clamp(2rem,7vw,3.4rem);line-height:1}.lh-info-center b{color:var(--heading)}
+.lh-snode{position:absolute;left:50%;top:50%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-162%) rotate(calc(-1*var(--a)));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,var(--surface));border:3px solid var(--c);color:var(--text);text-decoration:none;padding:4px;box-sizing:border-box;transition:transform .18s ease}
+.lh-snode:hover,.lh-snode:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.lh-sico{font-size:clamp(1.3rem,4.5vw,2.2rem);line-height:1}.lh-snode b{font-size:clamp(.62rem,1.9vw,.92rem);color:var(--heading);line-height:1.15}.lh-snode small{font-size:.62rem;color:var(--text-muted)}
+.n0{--a:0deg}.n1{--a:40deg}.n2{--a:80deg}.n3{--a:120deg}.n4{--a:160deg}.n5{--a:200deg}.n6{--a:240deg}.n7{--a:280deg}.n8{--a:320deg}
+.lh-csgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;align-items:start}
+.lh-cscard{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px}
+.lh-cstopics{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.lh-cstopics li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--surface-raised);border-radius:12px;padding:8px 12px;font-size:.9rem;color:var(--text)}
+.lh-cstopics code{color:var(--text-muted);font-size:.75rem;white-space:nowrap}
+@media(max-width:560px){.lh-info{width:100%}.lh-snode{width:26%}.lh-snode b{font-size:.58rem}.lh-info-center b{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.lh-spin,.lh-planet span{animation:none}.lh-js .lh-reveal{transform:none;transition:none}.lh-btn,.lh-ltiles a,.lh-questions a,.hub-subj,.lh-stone,.lh-steps li span,.lh-dom summary,.lh-climb::after{transition:none}.lh-js .lh-pw[open] .lh-rail li{animation:none}.lh-questions{scroll-behavior:auto}}
 </style>
 """
@@ -723,6 +769,42 @@ if('IntersectionObserver' in window){
 
 
 
+
+CS_COPY = {"en": ("Computer Science", "From machines that follow instructions to AI and space robots — a framework of chapters and topics, detailed lessons coming next.", "chapters", "topics", "framework — detailed content coming"),
+ "vi": ("Khoa học máy tính", "Từ máy làm theo chỉ dẫn tới AI và robot khám phá vũ trụ — khung chương và chủ đề, nội dung chi tiết sẽ bổ sung sau.", "chương", "chủ đề", "khung — nội dung chi tiết sắp tới"),
+ "fr": ("Informatique", "Des machines qui suivent des instructions à l’IA et aux robots spatiaux — un cadre de chapitres et de sujets, le contenu détaillé arrive ensuite.", "chapitres", "sujets", "cadre — contenu détaillé à venir")}
+
+
+def cs_registry() -> dict:
+    prog = json.loads((ROOT / "publishing" / "learn" / "progressions.v1.json").read_text(encoding="utf-8"))
+    tr = next(t for t in prog["tracks"] if t["id"] == "computer-science")
+    chapters, n = [], 0
+    for ci, sg in enumerate(tr["stages"]):
+        topics = []
+        for it in sg["items"]:
+            n += 1
+            topics.append({"id": f"CE-CS-{n:06d}", "code": f"{ci:02d}.{len(topics)+1:02d}",
+                           "title": it["title"], "level": it["level"], "status": "planned"})
+        chapters.append({"chapter": ci, "journey": sg["journey"], "levels": sg["levels"], "topics": topics})
+    return {"discipline_id": "COMPUTER_SCIENCE", "slug": "computer-science", "status": "framework",
+            "chapters": chapters, "topic_count": n}
+
+
+def render_cs_main(cfg: dict, st: Site, lang: str) -> str:
+    title, lead, chw, tow, planned = CS_COPY[lang]
+    reg, T = cs_registry(), cfg["strings"][lang]
+    cards = []
+    for ch in reg["chapters"]:
+        pills = "".join(f'<li><span>{E(t["title"][lang])}</span><code>{t["code"]} · {t["level"]}</code></li>' for t in ch["topics"])
+        cards.append(f'<article class="lh-cscard"><p class="lh-meta"><span class="lh-stepbadge">{ch["chapter"]:02d}</span>'
+                     f'{E(T["journey"][ch["journey"]]["title"])} · {"–".join(ch["levels"])}</p><ul class="lh-cstopics">{pills}</ul></article>')
+    return (f'<main data-ce-kind="subject" class="lh-page">{STYLE}<section class="block"><div class="wrap">'
+            f'<p><a href="{st.href(lang, "learn/")}#subjects">← {E(UI[lang]["d_subjects"])}</a></p>'
+            f'<h1 class="lh-h1">💻 {E(title)}</h1><p class="lh-lead">{E(lead)}</p>'
+            f'<p class="lh-small">{len(reg["chapters"])} {chw} · {reg["topic_count"]} {tow} · {E(planned)}</p>'
+            f'<div class="lh-csgrid">{"".join(cards)}</div></div></section></main>')
+
+
 def load_config(path: Path) -> dict:
     cfg = json.loads(path.read_text(encoding="utf-8"))
     assert cfg["schema_version"] == 1
@@ -748,6 +830,8 @@ def apply(site: Path, config: Path) -> list[Path]:
     arch_out = site / "learn" / "learning-architecture.v1.json"
     arch_out.parent.mkdir(parents=True, exist_ok=True)
     arch_out.write_text(json.dumps(_STAGES, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (site / "learn" / "computer-science-registry.json").write_text(
+        json.dumps(cs_registry(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import publish_little_explorers as lx
@@ -763,6 +847,12 @@ def apply(site: Path, config: Path) -> list[Path]:
             if not out.exists() or out.read_text(encoding="utf-8") != html_:
                 out.write_text(html_, encoding="utf-8")
             done.append(out)
+        cs_out = site / lang / "learn" / "computer-science" / "index.html"
+        cs_out.parent.mkdir(parents=True, exist_ok=True)
+        cs_html = lx.shell(site, lang, "computer-science", CS_COPY[lang][0], CS_COPY[lang][1], render_cs_main(cfg, st, lang))
+        if not cs_out.exists() or cs_out.read_text(encoding="utf-8") != cs_html:
+            cs_out.write_text(cs_html, encoding="utf-8")
+        done.append(cs_out)
         mp = site / lang / "learn" / "math" / "index.html"
         mpage = mp.read_text(encoding="utf-8")
         mnew = region(mpage, "mathladder", math_ladder(cfg, st, lang), r'(?=<div class="cehub-filters math-filters")')
