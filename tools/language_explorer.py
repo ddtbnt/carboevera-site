@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""CarboEvera Language Explorer: registry-driven EN/FR/VI learning ecosystem.
+"""CarboEvera Language Explorer: native/school language first (author 2026-12-16).
 
-Entry /{ui}/learn/languages/ + engines /{ui}/learn/languages/{english,french,vietnamese}/
-UI locale (route) is independent of learning language and support language (localStorage).
+Each locale learns its own language: /vi/ Vietnamese, /en/ English, /fr/ French.
+No cross-language comparison or support on hub/engine; cross learning (e.g. EN-VI)
+comes later in deep lessons. Concept data stays in the registry, reserved.
 Governance: publishing/language-explorer/*.md
 """
 import html, json, sys
@@ -22,7 +23,7 @@ REGISTRY = {
    "domains":["Alphabet & Letter Recognition","Phonétique","Graphème-Phonème Relationships","Pronunciation & Listening","Syllabification","Word Formation","Racines, Préfixes & Suffixes","Genre & Nombre","Conjugaison","Accord","Vocabulary & Semantics","Reading & Writing","Communication"]},
   {"language_id":"LANG.VI","code":"vi","native_name":"Tiếng Việt","writing_system":"Latin (chữ Quốc ngữ)","direction":"ltr","status":"active","route":"vietnamese","color":"#059669","icon":"Ăă",
    "domains":["Bảng chữ cái","Chữ hoa và chữ thường","Âm đầu và âm cuối","Nguyên âm và phụ âm","Âm đệm, âm chính, âm cuối","Thanh điệu","Ghép vần và cấu tạo âm tiết","Đọc và viết","Vốn từ và nghĩa của từ","Từ đơn và từ phức","Từ ghép và từ láy","Yếu tố Hán Việt","Từ đồng nghĩa, trái nghĩa, đa nghĩa","Từ loại và chức năng ngữ pháp","Câu và ngữ cảnh","Đọc hiểu và diễn đạt"]}],
- "comparison":"reserved-for-deep-lessons",
+ "phase":"native-first","cross_language":"reserved-for-later-deep-lessons",
  "concepts": [
   {"concept_id":"CONCEPT.TREE","related":["CONCEPT.ROOT","CONCEPT.LEAF","CONCEPT.FOREST"],
    "expressions":{"en":[{"form":"tree","ipa":"/triː/","pos":"noun","context":"a tall plant with a trunk and branches"}],
@@ -47,25 +48,25 @@ REGISTRY = {
 }
 
 UI = {
- "vi": {"title":"Khám phá Ngôn ngữ","desc":"Học tiếng Anh, tiếng Pháp và tiếng Việt theo đúng bản chất từng ngôn ngữ: cấu trúc từ, âm thanh, ngữ pháp, ý nghĩa trong ngữ cảnh.",
-  "lead":"Không học mọi ngôn ngữ theo cùng một cách. Mỗi ngôn ngữ có cấu trúc riêng — một hệ sinh thái chung để khám phá và kết nối chúng.",
+ "vi": {"title":"Tiếng Việt","desc":"Học tiếng Việt theo đúng bản chất tiếng Việt: âm tiết, thanh điệu, ghép vần, cấu tạo từ, câu và diễn đạt.",
+  "lead":"Người Việt học tiếng Việt trước — ngôn ngữ bản ngữ và nhà trường, theo đúng cấu tạo âm tiết và thanh điệu của tiếng Việt. Học chéo sang ngôn ngữ khác sẽ đến sau, trong các bài chuyên sâu.",
   "config":"Cấu hình học","ui":"Ngôn ngữ giao diện","learning":"Ngôn ngữ đang học","support":"Ngôn ngữ hỗ trợ","age":"Độ tuổi",
   "ages":["3–5 tuổi","6–8 tuổi","9–11 tuổi","12–14 tuổi","15–18 tuổi","18+"],
-  "dashboard":"Bảng điều khiển","progress":"Tiến độ","next":"Hoạt động tiếp theo","domains":"Lĩnh vực học","concepts":"Khái niệm liên ngôn ngữ",
+  "dashboard":"Bảng điều khiển","later":"Học chéo sang ngôn ngữ khác sẽ mở sau, trong các bài học chuyên sâu.","own":"Về lộ trình tiếng Việt","progress":"Tiến độ","next":"Hoạt động tiếp theo","domains":"Lĩnh vực học","concepts":"Khái niệm liên ngôn ngữ",
   "listen":"Nghe","done":"Đánh dấu hoàn thành","completed":"Đã hoàn thành","open":"Mở lộ trình","related":"Khái niệm liên quan","context":"Ngữ cảnh",
   "engine":{"en":"Tiếng Anh — Word DNA: gốc từ, tiền tố, hậu tố, họ từ","fr":"Tiếng Pháp — âm vị, giống, chia động từ, hợp giống số","vi":"Tiếng Việt — âm tiết, thanh điệu, ghép vần, cấu tạo từ"}},
- "en": {"title":"Language Explorer","desc":"Learn English, French and Vietnamese according to each language's own nature: word structure, sounds, grammar, meaning in context.",
-  "lead":"Do not learn every language the same way. Each language has its own structure — one shared ecosystem to explore and connect them.",
+ "en": {"title":"English","desc":"Learn English according to its own nature: phonics, spelling patterns, roots, prefixes, suffixes, word families and sentences.",
+  "lead":"English speakers learn English first — their native and school language, through its own sounds, spelling and word structure. Cross-language learning comes later, in deep lessons.",
   "config":"Learning configuration","ui":"Interface language","learning":"Learning language","support":"Support language","age":"Age path",
   "ages":["Ages 3–5","Ages 6–8","Ages 9–11","Ages 12–14","Ages 15–18","18+"],
-  "dashboard":"Dashboard","progress":"Progress","next":"Recommended next activity","domains":"Learning domains","concepts":"Cross-language concepts",
+  "dashboard":"Dashboard","later":"Cross-language learning opens later, in deep lessons.","own":"Back to the English pathway","progress":"Progress","next":"Recommended next activity","domains":"Learning domains","concepts":"Cross-language concepts",
   "listen":"Listen","done":"Mark complete","completed":"Completed","open":"Open pathway","related":"Related concepts","context":"Context",
   "engine":{"en":"English — Word DNA: roots, prefixes, suffixes, word families","fr":"French — phonetics, gender, conjugation, agreement","vi":"Vietnamese — syllables, tones, rhyme building, word formation"}},
- "fr": {"title":"Explorateur des Langues","desc":"Apprendre l'anglais, le français et le vietnamien selon la nature de chaque langue : structure des mots, sons, grammaire, sens en contexte.",
-  "lead":"On n'apprend pas toutes les langues de la même façon. Chaque langue a sa structure — un écosystème commun pour les explorer et les relier.",
+ "fr": {"title":"Français","desc":"Apprendre le français selon sa propre nature : phonétique, graphèmes, syllabes, genre, conjugaison et accord.",
+  "lead":"Les francophones apprennent d'abord le français — leur langue maternelle et scolaire, selon ses sons, son orthographe et sa grammaire. L'apprentissage croisé viendra plus tard, dans les leçons approfondies.",
   "config":"Configuration d'apprentissage","ui":"Langue d'interface","learning":"Langue apprise","support":"Langue de soutien","age":"Parcours par âge",
   "ages":["3–5 ans","6–8 ans","9–11 ans","12–14 ans","15–18 ans","18+"],
-  "dashboard":"Tableau de bord","progress":"Progression","next":"Activité suivante recommandée","domains":"Domaines d'apprentissage","concepts":"Concepts entre les langues",
+  "dashboard":"Tableau de bord","later":"L'apprentissage croisé ouvrira plus tard, dans les leçons approfondies.","own":"Retour au parcours de français","progress":"Progression","next":"Activité suivante recommandée","domains":"Domaines d'apprentissage","concepts":"Concepts entre les langues",
   "listen":"Écouter","done":"Marquer comme terminé","completed":"Terminé","open":"Ouvrir le parcours","related":"Concepts liés","context":"Contexte",
   "engine":{"en":"Anglais — Word DNA : racines, préfixes, suffixes, familles de mots","fr":"Français — phonétique, genre, conjugaison, accord","vi":"Vietnamien — syllabes, tons, rimes, formation des mots"}},
 }
@@ -90,19 +91,13 @@ function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){retu
 function save(s){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
 var ui=document.documentElement.lang||'en';
 var s=Object.assign({learning:'en',done:{}},load());delete s.mode;
-s.support=ui; /* support language follows the user's site language choice, no config table */
-var pageLearning=document.querySelector('[data-lx-learning]');if(pageLearning)s.learning=pageLearning.dataset.lxLearning;
-else if(!s.learning||s.learning===ui)s.learning=(ui==='en'?'fr':'en');
+s.learning=ui;delete s.support; /* native-first: locale learns its own language */
 function apply(){
- document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){
-  b.classList.toggle('lx-on',b.dataset.lxLearningChip===s.learning);});
  var total=document.querySelectorAll('[data-lx-complete]').length,done=0;
  document.querySelectorAll('[data-lx-complete]').forEach(function(b){var on=!!s.done[b.dataset.lxComplete];if(on)done++;
   b.textContent=on?b.dataset.doneLabel:b.dataset.todoLabel;b.setAttribute('aria-pressed',on);});
  var bar=document.getElementById('lx-progress');if(bar){bar.max=Math.max(total,1);bar.value=done;}
  var txt=document.getElementById('lx-progress-text');if(txt)txt.textContent=done+' / '+total;}
-document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){b.addEventListener('click',function(){
- s.learning=b.dataset.lxLearningChip;save(s);});});
 document.querySelectorAll('[data-lx-complete]').forEach(function(b){b.addEventListener('click',function(){
  s.done[b.dataset.lxComplete]=!s.done[b.dataset.lxComplete];save(s);apply();});});
 document.querySelectorAll('[data-lx-speak]').forEach(function(b){b.addEventListener('click',function(){
@@ -114,31 +109,12 @@ document.querySelectorAll('[data-lx-quiz]').forEach(function(q){q.querySelectorA
 apply();})();
 </script>"""
 
-def dashboard_html(ui, learning=None):
-    """Compact dashboard only: no configuration table. Interface + support
-    language follow the user's site language (route locale) automatically;
-    learning language is chosen by opening a language card/engine."""
+def dashboard_html(ui):
+    """Progress only. Native-first: no language choice, no modes, no config."""
     u = UI[ui]
-    chips = "".join(
-        f'<a class="lx-chip" data-lx-learning-chip="{c}" href="/{ui}/learn/languages/{r}/">{NAMES[c]}</a>'
-        for c, r in (("en", "english"), ("fr", "french"), ("vi", "vietnamese")))
-    attr = f' data-lx-learning="{learning}"' if learning else ""
-    return f"""<section class="lx-card lx-dash" aria-label="{E(u['dashboard'])}"{attr}>
-<p class="lx-dash-row"><strong>{E(u['learning'])}:</strong> {chips}</p>
+    return f"""<section class="lx-card lx-dash" aria-label="{E(u['dashboard'])}">
 <p class="lx-dash-row"><strong>{E(u['progress'])}:</strong> <span id="lx-progress-text">0 / 0</span></p>
 <progress id="lx-progress" value="0" max="1"></progress></section>"""
-
-def concepts_html(ui):
-    u = UI[ui]; out = [f"<h2>{E(u['concepts'])}</h2>"]
-    for c in REGISTRY["concepts"]:
-        out.append(f'<section class="lx-card"><h3>{c["concept_id"]}</h3><div class="lx-grid">')
-        for code, exprs in c["expressions"].items():
-            for x in exprs:
-                out.append(f"""<div data-lx-expr="{code}"><span class="lx-big">{E(x['form'])}</span>
- <span>{E(x['ipa'])}</span> <em>{E(x['pos'])}</em><p>{E(u['context'])}: {E(x['context'])}</p>
- <button data-lx-speak="{E(x['form'])}" data-lx-lang="{code}">🔊 {E(u['listen'])} {NAMES[code]}</button></div>""")
-        out.append(f"</div><p>{E(u['related'])}: {', '.join(c['related'])}</p></section>")
-    return "".join(out)
 
 def complete_btn(ui, aid):
     u = UI[ui]
@@ -166,26 +142,26 @@ Cấu tạo âm tiết: âm đầu + âm đệm + âm chính + âm cuối + than
 ACT_ID = {"en":"ACT.EN.WORDDNA.JECT","fr":"ACT.FR.CONJ.ETRE","vi":"ACT.VI.SYLLABLE.TONES"}
 
 def entry_main(ui):
-    u = UI[ui]; cards = []
-    for lang in REGISTRY["languages"]:
-        cards.append(f"""<article class="lx-card"><div class="lx-icon" style="color:{lang['color']}">{lang['icon']}</div>
-<h3>{lang['native_name']}</h3><p>{E(u['engine'][lang['code']])}</p>
-<p>{len(lang['domains'])} {E(u['domains'])}</p>
-<a href="/{ui}/learn/languages/{lang['route']}/">{E(u['open'])} →</a></article>""")
-    return f"""<main class="lx">{CSS}<h1>{E(u['title'])}</h1><p>{E(u['lead'])}</p>
-{dashboard_html(ui)}<h2>{E(u['learning'])}</h2><div class="lx-grid">{''.join(cards)}</div>
-{concepts_html(ui)}<h2>{E(u['next'])}</h2><div class="lx-grid">
-{''.join(ACTIVITY[c].format(btn=complete_btn(ui, ACT_ID[c])) for c in ('en','fr','vi'))}</div>{JS}</main>"""
+    u = UI[ui]
+    lang = next(l for l in REGISTRY["languages"] if l["code"] == ui)
+    domains = "".join(f'<span class="lx-chip">{i+1}. {E(d)}</span>' for i, d in enumerate(lang["domains"]))
+    return f"""<main class="lx">{CSS}<h1><span style="color:{lang['color']}">{lang['icon']}</span> {E(u['title'])}</h1><p>{E(u['lead'])}</p>
+{dashboard_html(ui)}<p>{E(u['engine'][ui])}</p>
+<h2>{E(u['domains'])}</h2><p>{domains}</p>
+<h2>{E(u['next'])}</h2>{ACTIVITY[ui].format(btn=complete_btn(ui, ACT_ID[ui]))}{JS}</main>"""
 
 def engine_main(ui, lang):
     u = UI[ui]; code = lang["code"]
+    if code != ui:
+        own = next(l for l in REGISTRY["languages"] if l["code"] == ui)
+        return f"""<main class="lx">{CSS}<h1>{lang['native_name']}</h1><p>{E(u['later'])}</p>
+<p><a href="/{ui}/learn/languages/{own['route']}/">{E(u['own'])} →</a></p>{JS}</main>"""
     domains = "".join(f'<span class="lx-chip">{i+1}. {E(d)}</span>' for i, d in enumerate(lang["domains"]))
     return f"""<main class="lx">{CSS}<p><a href="/{ui}/learn/languages/">← {E(u['title'])}</a></p>
 <h1><span style="color:{lang['color']}">{lang['icon']}</span> {lang['native_name']}</h1>
-<p>{E(u['engine'][code])}</p>{dashboard_html(ui, code)}
+<p>{E(u['engine'][code])}</p>{dashboard_html(ui)}
 <h2>{E(u['domains'])}</h2><p>{domains}</p>
-<h2>{E(u['next'])}</h2>{ACTIVITY[code].format(btn=complete_btn(ui, ACT_ID[code]))}
-{concepts_html(ui)}{JS}</main>"""
+<h2>{E(u['next'])}</h2>{ACTIVITY[code].format(btn=complete_btn(ui, ACT_ID[code]))}{JS}</main>"""
 
 def build(site: Path):
     out = []

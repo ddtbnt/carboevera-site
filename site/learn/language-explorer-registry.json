@@ -82,7 +82,8 @@
    ]
   }
  ],
- "comparison": "reserved-for-deep-lessons",
+ "phase": "native-first",
+ "cross_language": "reserved-for-later-deep-lessons",
  "concepts": [
   {
    "concept_id": "CONCEPT.TREE",
