@@ -1,6 +1,6 @@
 {
  "version": 1,
- "count": 8,
+ "count": 9,
  "domains": [
   "PERCEPTION",
   "RELATIONSHIPS",
@@ -12,29 +12,29 @@
  "shard_rule": "<=500 one shard/lang; >500 by domain; >5000 domain chunks of 1000",
  "languages": {
   "vi": {
-   "count": 8,
+   "count": 9,
    "shards": [
     {
      "url": "/observatory/registry/observatory.vi.json",
-     "count": 8
+     "count": 9
     }
    ]
   },
   "en": {
-   "count": 8,
+   "count": 9,
    "shards": [
     {
      "url": "/observatory/registry/observatory.en.json",
-     "count": 8
+     "count": 9
     }
    ]
   },
   "fr": {
-   "count": 8,
+   "count": 9,
    "shards": [
     {
      "url": "/observatory/registry/observatory.fr.json",
-     "count": 8
+     "count": 9
     }
    ]
   }
