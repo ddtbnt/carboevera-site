@@ -1,441 +1,471 @@
-*Đôi khi, một chuyến đi không đến nơi chúng ta muốn lại đưa chúng ta đến nơi mình chưa từng biết.*
+## 01 · Câu chuyện
 
-Carbo chưa bao giờ nhìn thấy một ngôi sao chết.
+*Tái ông thất mã – Liệu một chuyện không may có thể trở thành điều may mắn?*
 
-Cậu đã nhìn thấy những ngôi sao đang hình thành, những ngôi sao rực rỡ và cả những ngôi sao ở xa đến mức ánh sáng của chúng phải đi hàng triệu năm mới đến được nơi cậu đứng.
+Carbo chưa bao giờ nhìn thấy tàn tích của một ngôi sao đã kết thúc vòng đời.
 
-Nhưng lần này, Luna hứa sẽ đưa cậu đến một đài quan sát đặc biệt.
+Cậu từng nhìn thấy những ngôi sao đang hình thành, những ngôi sao rực sáng và cả những ngôi sao ở xa đến mức ánh sáng của chúng phải đi hàng triệu năm mới tới được nơi cậu đứng.
 
-Ở đó, họ có thể nhìn thấy tàn tích của một ngôi sao từng bùng nổ từ rất lâu trước đây.
+Nhưng lần này, Luna hứa sẽ đưa cậu đến một đài quan sát đặc biệt. Ở đó, họ có thể quan sát những gì còn lại sau một vụ nổ sao từ rất lâu trước đây.
 
-— Nó đã chết rồi mà chúng ta vẫn nhìn thấy nó sao? — Carbo hỏi.
+— Chúng ta có thể nhìn thấy một ngôi sao đã chết thật sao? — Carbo hỏi.
 
-— Chúng ta nhìn thấy những gì nó để lại — Luna đáp.
+— Chúng ta có thể quan sát những vật chất và dấu vết mà nó để lại — Luna đáp. — Ánh sáng từ những vùng ấy vẫn đang truyền đến chúng ta.
 
-Carbo suy nghĩ.
+Carbo tròn mắt.
 
-— Vậy chết có giống biến mất không?
+— Vậy là một ngôi sao có thể không còn tồn tại như trước, nhưng câu chuyện của nó vẫn chưa kết thúc?
 
-Luna nhìn ra khoảng không gian trước mặt.
+— Có thể hiểu như vậy.
 
-— Không hẳn.
+Carbo định hỏi tiếp thì Oxy chạy đến.
 
-Carbo định hỏi tiếp thì Oxy chạy tới.
+— Đi thôi! Tớ đã chuẩn bị xong hết rồi!
 
-— Đi thôi! Tớ đã chuẩn bị mọi thứ!
+Cô mang theo ba chiếc máy ảnh, hai hộp thức ăn, một tấm bản đồ và một chiếc kính thiên văn nhỏ.
 
-Cô mang theo ba chiếc máy ảnh, hai hộp thức ăn, một bản đồ và một chiếc kính thiên văn nhỏ.
+Carbo nhìn đống hành lý.
 
-Carbo mang theo một chiếc bánh.
+— Cậu định đi tham quan hay chuyển nhà vậy?
 
-Hydra kiểm tra hành lý của hai đứa.
+— Cẩn thận vẫn hơn!
 
-— Carbo, con chỉ mang một chiếc bánh thôi à?
+Carbo giơ chiếc túi nhỏ của mình lên.
 
-— Vâng. Con nghĩ nếu nhìn thấy một ngôi sao chết, con sẽ cần thứ gì đó làm mình vui.
+— Tớ cũng chuẩn bị rất kỹ.
 
-Oxy nhìn chiếc bánh.
+Oxy nhìn vào trong.
 
-— Thế nếu không nhìn thấy thì sao?
+— Một chiếc bánh?
 
-— Thì tớ càng cần cái bánh chứ!
+— Đúng. Tớ đã tính toán rồi. Nếu nhìn thấy ngôi sao đẹp, tớ ăn mừng. Nếu không nhìn thấy, tớ ăn cho đỡ buồn.
 
-Hydra bật cười.
+Mother Hydra bật cười.
 
-Chiếc tàu rời trạm vào một buổi sáng yên tĩnh.
+— Kế hoạch này có vẻ khá chắc chắn đấy.
 
-Không ai biết rằng chuyến đi hôm ấy sẽ chẳng diễn ra giống như kế hoạch.
+Chiếc tàu rời trạm vào một buổi sáng đẹp trời.
 
-Họ đã đi được khá xa thì hệ thống định hướng phát tín hiệu cảnh báo.
+Mọi thứ diễn ra thuận lợi cho đến khi một tiếng chuông cảnh báo vang lên.
 
-Luna kiểm tra màn hình.
+Bíp! Bíp! Bíp!
 
-Một thiết bị định vị gặp trục trặc, khiến hệ thống không thể xác nhận chính xác vị trí hiện tại của con tàu.
+Luna lập tức nhìn bảng điều khiển.
 
-Cô lập tức dừng hành trình theo lộ trình cũ và sử dụng hệ thống dự phòng để đưa tàu đến một trạm quan sát gần đó.
+— Hệ thống định vị đang báo lỗi. Chúng ta chưa xác định được chính xác vị trí hiện tại.
+
+Oxy ngồi thẳng dậy.
+
+— Có nguy hiểm không?
+
+— Chưa có dấu hiệu nguy hiểm, nhưng chúng ta không thể tiếp tục theo lộ trình cũ khi chưa xác minh được vị trí. Tôi sẽ chuyển sang hệ thống dự phòng và đưa tàu đến trạm quan sát gần nhất.
+
+Carbo nhìn màn hình.
+
+— Vậy là chúng ta bị lạc rồi ạ?
+
+Luna vẫn chăm chú điều khiển.
+
+— Chúng ta đang phải thay đổi hành trình. Còn có đến nơi nào khác hay không, hãy để hệ thống kiểm tra đã.
 
 Oxy nhìn đồng hồ.
 
-— Chúng ta sẽ muộn mất!
+— Nhưng buổi quan sát của chúng ta thì sao?
 
-Carbo nhìn ra ngoài cửa sổ.
+Không ai trả lời ngay.
 
-— Có khi ngôi sao sẽ đợi chúng ta.
+Một lúc sau, chiếc tàu cập vào một trạm quan sát nhỏ nằm ngoài tuyến đường dự kiến.
 
-— Nó đã chết từ rất lâu rồi, Carbo.
+Trạm khá yên tĩnh. Bên ngoài có vài ăng-ten, một mái vòm quan sát và những tấm pin năng lượng đã cũ.
 
-— Thế thì nó có nhiều thời gian mà.
+Một người đàn ông lớn tuổi bước ra đón. Ông mặc bộ quần áo kỹ thuật màu xanh đã bạc, trên tay còn cầm một chiếc cờ-lê.
 
-Oxy không cười.
+— Chào mừng các vị khách bất ngờ! Lâu lắm rồi trạm này mới có người ghé thăm.
 
-Cô đã chờ đợi chuyến đi này suốt nhiều tuần.
+Luna giải thích tình trạng của con tàu.
 
-Khi chiếc tàu ghé vào trạm quan sát, Luna thông báo rằng họ cần chờ thiết bị thay thế trước khi tiếp tục.
+Người đàn ông gật đầu.
 
-Chuyến tham quan phải hủy.
+— Tôi là bác Viễn, người phụ trách trạm. Trước đây tôi từng làm kỹ thuật viên dẫn đường cho các tàu thăm dò. Để tôi xem thử hệ thống dự phòng có cần hỗ trợ gì không.
 
-Oxy đặt chiếc máy ảnh xuống bàn.
+Oxy đặt máy ảnh xuống.
 
-— Thật xui xẻo!
+— Chúng cháu không định đến đây đâu ạ. Chúng cháu đang trên đường đến một đài quan sát khác.
 
-Carbo quay sang Hydra.
+Bác Viễn nhìn cô, rồi nhìn Carbo.
 
-— Mẹ cũng nghĩ hôm nay chúng ta gặp xui à?
+— Vậy hôm nay trạm của bác được một chuyến ghé thăm miễn phí rồi!
 
-Hydra nhìn chiếc tàu rồi nhìn trạm quan sát nhỏ bé.
+Carbo thì thầm với Oxy:
 
-— Chúng ta không đến được nơi đã định. Điều đó thật đáng tiếc.
+— Cậu thấy chưa? Chúng ta đã trở thành khách VIP mà không cần đặt chỗ.
 
-— Vậy là xui xẻo?
+Oxy cố nhịn cười, nhưng vẫn chưa hết thất vọng.
 
-— Nếu chỉ tính chuyện mình lỡ buổi tham quan thì đúng là xui.
+Cô đã chờ chuyến đi này suốt nhiều tuần. Cô muốn chụp những hình ảnh của tàn tích ngôi sao, muốn được nhìn thấy tận mắt điều mà mình chỉ mới đọc trong sách.
 
-Carbo chờ đợi.
+Bây giờ, tất cả phải hoãn lại.
 
-— Nhưng?
+---
 
-Hydra mỉm cười.
+Trong lúc Luna cùng bác Viễn kiểm tra hệ thống định vị, Carbo đi quanh trạm.
 
-— Mẹ chưa biết có chữ “nhưng” nào không. Ngày hôm nay vẫn chưa kết thúc.
+Trên tường có rất nhiều bức ảnh thiên văn. Một bức ảnh chụp một đám mây khổng lồ với những dải sáng rực rỡ khiến cậu dừng lại.
 
-Trạm quan sát nhỏ hơn nhiều so với những gì Carbo tưởng tượng.
+— Bác ơi, đây là gì vậy ạ?
 
-Nó có một phòng điều khiển, một phòng nghỉ, vài chiếc kính thiên văn cũ và một người gác trạm đã sống ở đây rất lâu.
+Bác Viễn bước đến.
 
-Ông đang cố sửa một thiết bị ghi hình.
+— Đó là một vùng hình thành sao. Trong những đám mây khí và bụi như thế này, vật chất có thể tập trung lại dưới tác động của lực hấp dẫn. Qua thời gian, một số vùng có thể co lại và hình thành những ngôi sao mới.
 
-— Có khách à? — ông ngạc nhiên. — Lâu lắm rồi mới có người ghé qua.
+Carbo nhìn bức ảnh thật lâu.
 
-Oxy ngồi xuống một chiếc ghế.
+— Trông giống một chiếc nôi khổng lồ!
 
-— Chúng cháu không định đến đây đâu ạ.
+— Một chiếc nôi lớn hơn bất kỳ chiếc nôi nào cháu từng thấy.
 
-Carbo huých nhẹ vào tay cô.
+— Lớn bằng căn phòng của cháu không ạ?
 
-— Cậu có thể nói câu đó theo cách vui hơn không?
-
-Oxy suy nghĩ.
-
-— Chúng cháu đi lạc rất chuyên nghiệp ạ!
-
-Người gác trạm bật cười.
-
-— Vậy thì chào mừng các cháu đến nơi không ai định đến!
-
-Ông mời cả nhóm dùng bữa.
-
-Trong khi Hydra trò chuyện với ông, Luna giúp kiểm tra thiết bị ghi hình. Oxy đi quanh trạm, còn Carbo dừng lại trước một bức ảnh cũ.
-
-Trong ảnh là một đám mây khổng lồ với những dải màu rực rỡ.
-
-— Đây là gì vậy ạ?
-
-Người gác trạm bước đến.
-
-— Một vùng hình thành sao.
-
-— Những ngôi sao được sinh ra ở đó sao?
-
-— Một số ngôi sao có thể hình thành trong những vùng khí và bụi như thế.
-
-Carbo áp sát mặt vào bức ảnh.
-
-— Trông giống một chiếc nôi.
-
-— Một chiếc nôi khá lớn.
-
-— Lớn bằng phòng cháu không?
-
-— Lớn hơn một chút.
+— Lớn hơn nhiều.
 
 — Bằng cả con tàu?
 
-— Lớn hơn rất nhiều.
+— Cũng lớn hơn nhiều.
 
 Carbo im lặng.
 
-Cậu nghĩ những chiếc nôi của vũ trụ hẳn chẳng tiện mang đi đâu cả.
+— Cháu nghĩ nếu có em bé nào nằm trong chiếc nôi ấy thì chắc phải mất rất lâu mới tìm được chỗ để thay tã.
 
-Khi Luna sửa xong thiết bị ghi hình, người gác trạm đề nghị cho cả nhóm quan sát vùng hình thành sao mà ông đang nghiên cứu.
+Bác Viễn bật cười.
 
-Oxy ban đầu không mấy hào hứng.
+— Bác chưa từng nghĩ đến chuyện đó!
 
-Cô muốn nhìn thấy tàn tích của một ngôi sao đã chết, không phải những ngôi sao đang hình thành.
+Ở phía bên kia, Luna đang kiểm tra một thiết bị ghi hình cũ.
 
-Nhưng khi hình ảnh hiện lên trên màn hình lớn, cô đứng bật dậy.
+— Bác Viễn, thiết bị này cũng đang gặp trục trặc sao?
 
-Những đám mây khí và bụi trải dài trong không gian. Ánh sáng từ các ngôi sao trẻ làm nổi bật những hình thù lạ lùng bên trong chúng.
+— Đúng vậy. Nó vẫn hoạt động, nhưng hình ảnh bị nhiễu. Bác đang định sửa từ hôm qua.
 
-Carbo há miệng.
+Luna cúi xuống kiểm tra.
 
-— Chúng đang lớn lên à?
+— Nếu có linh kiện dự phòng trên tàu, chúng tôi có thể thử giúp bác.
 
-Luna giải thích rằng trong những điều kiện thích hợp, lực hấp dẫn có thể khiến các vùng vật chất trong đám mây co lại. Qua một quá trình lâu dài, một số vùng có thể hình thành những ngôi sao mới.
+Bác Viễn vui vẻ:
 
-Carbo nhìn bức ảnh cũ, rồi nhìn hình ảnh trên màn hình.
+— Thế thì tốt quá! Trạm này có nhiều dữ liệu thú vị, chỉ tiếc là thiết bị ghi hình không còn hoạt động tốt.
 
-— Vậy vũ trụ vẫn đang tạo ra những ngôi sao mới?
+Oxy nghe thấy, nhưng vẫn ngồi yên bên cửa sổ.
 
-— Đúng.
+Carbo đến ngồi cạnh cô.
 
-— Ngay cả khi những ngôi sao khác đã chết?
+— Cậu vẫn buồn à?
 
-— Đúng.
+— Tất nhiên rồi. Tớ đã chuẩn bị cho chuyến đi này rất lâu.
 
-Carbo ngồi xuống.
+— Tớ cũng tiếc.
 
-Cậu bỗng nhớ đến câu hỏi lúc khởi hành.
+— Thế sao cậu cứ đi xem ảnh khắp nơi?
 
-Chết có giống biến mất không?
+Carbo gãi đầu.
 
-Cậu chưa tìm được câu trả lời đầy đủ.
+— Vì tớ chưa từng nhìn thấy vùng hình thành sao này. Nhưng nếu được chọn, tớ vẫn muốn đến đài quan sát ban đầu.
 
-Nhưng có lẽ vật chất không kết thúc câu chuyện của mình ở một hình dạng duy nhất.
+Oxy nhìn cậu rồi mỉm cười nhẹ.
 
-Oxy đã lấy máy ảnh ra từ lúc nào.
+— Ít nhất cậu cũng không giả vờ là mình không tiếc.
 
-Cô chụp liên tục, quên mất cả việc mình đang giận.
+---
 
-— Luna! Chỗ này đẹp quá!
+Sau một hồi kiểm tra, Luna và bác Viễn đã khôi phục được thiết bị ghi hình.
 
-Carbo quay sang Hydra.
+Bác Viễn mời cả nhóm vào phòng quan sát.
 
-— Mẹ ơi, vậy chúng ta gặp may rồi!
+— Các cháu có muốn xem một số hình ảnh mà trạm đã ghi lại không?
 
-Hydra nhìn cậu.
+Oxy ngập ngừng.
 
-— Con không còn tiếc chuyến đi ban đầu nữa à?
+— Có phải hình ảnh của ngôi sao đã nổ không ạ?
+
+— Không. Hôm nay bác đang theo dõi một vùng hình thành sao gần đây. Nhưng nếu các cháu thích, bác có thể cho xem.
+
+Oxy nhìn Carbo.
+
+Carbo nhún vai.
+
+— Chúng ta đã đi lạc đến đây rồi. Xem thử nơi này có gì nhé!
+
+Màn hình lớn bật sáng.
+
+[[OBS-IMAGE]]
+
+Những đám mây khí và bụi trải dài trong không gian. Ánh sáng từ những ngôi sao trẻ làm hiện lên những hình thù kỳ lạ, giống như những dải lụa đang trôi giữa bóng tối.
+
+Oxy đứng bật dậy.
+
+— Đẹp quá!
+
+Cô lập tức lấy máy ảnh ra.
+
+— Luna! Cậu nhìn kìa! Tớ chưa từng thấy hình ảnh nào như thế này!
+
+Carbo áp sát màn hình.
+
+— Những ngôi sao ấy đang được sinh ra ở đây sao?
+
+Bác Viễn gật đầu.
+
+— Một số vùng vật chất trong đám mây có thể co lại dưới tác động của lực hấp dẫn. Nếu điều kiện phù hợp, quá trình ấy có thể dẫn đến sự hình thành những ngôi sao mới.
+
+Carbo nhìn bức ảnh cũ trên tường, rồi nhìn màn hình.
+
+— Vậy trong khi có những ngôi sao kết thúc vòng đời, lại có những ngôi sao khác đang bắt đầu?
+
+— Đúng vậy.
 
 Carbo suy nghĩ.
 
-— Vẫn tiếc ạ.
+Cậu nhớ lại câu hỏi lúc khởi hành: một ngôi sao chết có phải là biến mất hoàn toàn không?
 
-— Thế tại sao phải chọn một trong hai?
+Có lẽ câu trả lời còn phức tạp hơn cậu tưởng.
 
-Carbo nhìn ra ngoài.
+Vũ trụ không chỉ có những kết thúc. Ở đâu đó, những khởi đầu mới vẫn đang diễn ra.
 
-Cậu nhận ra mình có thể vừa tiếc một điều đã mất, vừa vui vì một điều mới xuất hiện.
+Oxy chụp liên tục.
 
-Cậu có thể giữ cả hai cảm xúc ấy.
+— Tớ muốn có thêm thời gian ở đây!
 
-Buổi tối, cả nhóm ngồi quanh chiếc bàn nhỏ của người gác trạm.
+Carbo nhìn cô.
 
-Carbo kể lại chuyến đi của mình.
+— Thế còn chuyến đi ban đầu?
 
-— Lúc đầu chúng cháu gặp xui. Sau đó lại gặp may. Vậy cuối cùng hôm nay là ngày may mắn hay xui xẻo ạ?
+Oxy dừng lại một chút.
 
-Người gác trạm rót thêm trà.
+— Tớ vẫn muốn đến đó. Nhưng nơi này cũng tuyệt vời.
 
-— Câu hỏi của cháu làm ta nhớ đến một câu chuyện rất cổ trên Trái Đất.
+Carbo quay sang mẹ Hydra.
 
-Ông kể rằng ngày xưa, ở vùng biên giới phía bắc Trung Hoa, có một ông lão bị mất ngựa.
+— Mẹ ơi, vậy hôm nay chúng ta gặp may rồi phải không?
 
-Hàng xóm đến chia buồn.
+Mẹ nhìn cậu.
 
-Ông lão không vội xem đó là tai họa.
+— Con nghĩ sao?
 
-Một thời gian sau, con ngựa trở về, dẫn theo những con ngựa khác.
+— Lúc đầu chúng ta bị hỏng thiết bị, không đến được nơi định đến. Nhưng sau đó lại nhìn thấy một thứ rất đẹp.
 
-Hàng xóm đến chúc mừng.
+— Đúng là chúng ta đã có một trải nghiệm mới. Nhưng điều đó có làm cho việc lỡ chuyến tham quan ban đầu biến mất không?
 
-Ông lão cũng không vội xem đó là phúc lành.
+Carbo lắc đầu.
 
-Rồi con trai ông cưỡi ngựa, bị ngã và gãy chân.
+— Không ạ.
+
+— Vậy con có thể vừa tiếc chuyến đi đã lỡ, vừa vui vì điều mình vừa khám phá được không?
+
+Carbo nghĩ một lúc.
+
+— Con nghĩ là được ạ.
+
+Oxy gật đầu.
+
+— Tớ cũng vậy.
+
+---
+
+Buổi tối, cả nhóm dùng bữa tại trạm.
+
+Bác Viễn lấy một bình trà nóng, đặt lên bàn.
+
+Carbo nhìn những bức ảnh cũ treo trên tường rồi hỏi:
+
+— Bác Viễn ơi, bác đã từng gặp chuyện gì mà lúc đầu tưởng là xui, nhưng sau đó lại thành may chưa ạ?
+
+Bác Viễn cười.
+
+— Có chứ. Nhưng bác không nghĩ chuyện nào cũng có một kết thúc đẹp như vậy đâu.
+
+Ông rót trà cho mọi người.
+
+— Câu hỏi của cháu làm bác nhớ đến một câu chuyện cổ ở Trung Hoa. Chuyện kể về một ông lão sống gần vùng biên giới phía Bắc. Ông có một con ngựa rất quý, nhưng một hôm con ngựa bỏ đi mất.
+
+Hàng xóm đến chia buồn. Ai cũng cho rằng ông lão gặp chuyện chẳng lành.
+
+Nhưng ông chỉ bình thản nói:
+
+— Biết đâu đó chưa hẳn là điều xấu.
+
+Một thời gian sau, con ngựa quay trở về, còn dẫn theo vài con ngựa khác.
+
+Hàng xóm lại đến chúc mừng. Họ cho rằng ông lão thật may mắn.
+
+Nhưng ông vẫn không vội kết luận:
+
+— Biết đâu đó chưa hẳn là điều tốt.
+
+Rồi con trai ông cưỡi một con ngựa mới, chẳng may bị ngã và gãy chân.
 
 Mọi người lại đến chia buồn.
 
-Sau đó, chiến tranh xảy ra. Nhiều thanh niên trong vùng phải ra trận. Người con vì bị thương ở chân nên không phải tham chiến.
+Sau đó, chiến tranh xảy ra. Nhiều thanh niên trong vùng phải ra trận. Người con trai vì bị thương ở chân nên không phải tham gia cuộc chiến ấy.
 
-— Người xưa gọi đó là chuyện Tái ông mất ngựa — ông nói.
+Bác Viễn ngừng lại, nhấp một ngụm trà.
+
+— Người đời sau gọi câu chuyện ấy là “Tái ông thất mã”.
 
 Carbo giơ tay.
 
-— Cháu có một câu hỏi.
+— Cháu có một câu hỏi!
 
 — Cháu hỏi đi.
 
-— Cuối cùng con ngựa có bị mắng không ạ?
+— Con ngựa có biết mình đang tạo ra một câu chuyện nổi tiếng không ạ?
 
-Người gác trạm bật cười.
+Bác Viễn bật cười.
 
-— Câu chuyện không nói đến chuyện đó.
+— Bác nghĩ nó chỉ quan tâm xem có cỏ ngon ở đâu thôi.
 
-— Tội nghiệp nó. Mọi người cứ tranh luận xem nó mang phúc hay họa, trong khi có thể nó chỉ muốn đi chơi.
+Oxy cười theo.
 
-Oxy cũng cười.
+— Có khi nó còn chẳng biết mọi người đang tranh luận về mình.
 
-Hydra nhìn Carbo.
+Carbo gật gù:
 
-— Con vừa nhận ra một điều thú vị đấy. Con ngựa đâu cần biết chuyện gì sẽ xảy ra sau khi nó bỏ đi.
+— Thế mà nó lại trở thành nhân vật chính!
 
-Carbo chống cằm.
+Bác Viễn nhìn ra cửa sổ.
 
-— Thế ông lão có biết trước mọi chuyện không?
+— Câu chuyện ấy không có nghĩa rằng cứ mất thứ gì thì sau này sẽ nhận được thứ tốt hơn. Nó chỉ nhắc chúng ta đừng vội kết luận toàn bộ tương lai từ một sự việc vừa xảy ra.
 
-— Không có lý do gì để nghĩ như vậy — Luna đáp. — Ông chỉ không vội kết luận.
+Luna tiếp lời:
 
-Carbo gật đầu.
+— Vì một sự kiện có thể tạo ra nhiều hệ quả. Một số hệ quả xuất hiện ngay, một số khác chỉ xuất hiện sau thời gian dài. Và chúng ta không thể biết trước tất cả.
 
-Cậu thích ông lão này.
+Carbo nhìn bác Viễn:
 
-Không phải vì ông biết nhiều hơn tất cả mọi người.
+— Vậy ông lão không biết trước chuyện con ngựa sẽ quay về hay chiến tranh sẽ xảy ra?
 
-Mà vì ông sẵn sàng thừa nhận rằng mình chưa biết hết.
+— Không. Ông chỉ không vội kết luận khi chưa biết điều gì sẽ đến tiếp theo.
 
-Sáng hôm sau, thiết bị thay thế vẫn chưa đến.
+Oxy chống cằm.
 
-Oxy mở lại những bức ảnh đã chụp.
+— Nhưng nếu một người mất đi thứ gì đó rất quan trọng thì sao? Chẳng lẽ cứ bảo họ đừng buồn vì biết đâu sau này sẽ gặp may?
 
-— Nếu chiếc tàu không gặp trục trặc, chúng ta đã không nhìn thấy những thứ này.
+Mother Hydra nhẹ nhàng lắc đầu.
 
-Carbo reo lên:
+— Không nên con ạ. Có những mất mát là thật, có những nỗi đau không thể đổi lại bằng một điều tốt đẹp nào khác. Khi ai đó buồn, điều họ cần có thể chỉ là một người lắng nghe, một bàn tay giúp đỡ hoặc một chút thời gian.
 
-— Vậy trong cái rủi lúc nào cũng có cái may!
+Carbo nhìn Oxy.
 
-Hydra đặt tách trà xuống.
+— Hôm nay cậu vẫn tiếc chuyến đi ban đầu chứ?
 
-— Không đâu, con.
+— Có chứ.
 
-Carbo ngạc nhiên.
+Carbo lấy chiếc bánh trong túi ra.
 
-— Nhưng chuyện của ông lão...
+— Vậy chúng ta ăn bánh nhé?
 
-— Có những mất mát không thể bù đắp. Có những người gặp bất hạnh mà không nhận được điều tốt đẹp nào để đổi lại.
+Oxy nhìn chiếc bánh.
 
-Hydra im lặng một lúc.
+— Cậu mang từ sáng đến giờ mà vẫn chưa ăn à?
 
-— Khi ai đó đang đau buồn, chúng ta không nên bảo họ rằng chuyện ấy xảy ra vì một điều tốt đẹp nào đó đang chờ phía trước. Chúng ta không biết điều đó.
+— Tớ đang để dành cho một dịp đặc biệt.
 
-Carbo nhìn xuống chiếc bánh vẫn còn nguyên trong túi.
+— Thế bây giờ có phải dịp đặc biệt không?
 
-— Vậy chúng ta nên làm gì?
+Carbo suy nghĩ.
 
-— Có thể ở bên họ. Giúp họ nếu có thể. Và cho họ thời gian.
+— Chúng ta đi lạc, gặp một bác kỹ thuật viên, sửa được một thiết bị và nhìn thấy một vùng hình thành sao. Tớ nghĩ cũng đủ đặc biệt rồi.
 
-Oxy khẽ gật đầu.
+Cậu bẻ chiếc bánh làm đôi và đưa Oxy một nửa.
 
-Cô nhớ đến cảm giác thất vọng của mình ngày hôm qua.
+Oxy nhận lấy, rồi bẻ một miếng nhỏ đưa lại cho cậu.
 
-Nếu lúc đó mọi người cứ bắt cô phải vui lên, có lẽ cô sẽ càng buồn hơn.
+Carbo nhìn phần bánh của mình.
 
-Carbo lấy chiếc bánh ra, bẻ làm hai.
+— Ơ, tớ vừa chia bánh mà lại nhận được bánh à?
 
-Cậu đưa một nửa cho Oxy.
+Oxy mỉm cười:
 
-— Cậu vẫn buồn vì không được đến đài quan sát à?
+— Có vẻ hôm nay cậu gặp may đấy.
 
-— Một chút.
+Carbo cắn một miếng.
 
-— Thế thì cậu ăn một chút bánh nhé.
+— Không! Đây là kết quả của một thỏa thuận rất công bằng.
 
-Oxy nhận lấy.
+Cả bàn bật cười.
 
-— Cảm ơn cậu.
+---
 
-Carbo nhìn nửa bánh còn lại.
+Sáng hôm sau, linh kiện thay thế được chuyển đến.
 
-— Tớ cũng đang buồn vì vừa mất một nửa chiếc bánh.
+Luna hoàn tất việc sửa chữa và kiểm tra hệ thống định vị. Con tàu đã sẵn sàng tiếp tục hành trình.
 
-Oxy bẻ một miếng từ phần của mình, đưa lại cho cậu.
+Bác Viễn tiễn cả nhóm ra cửa.
 
-— Thế thì cậu ăn thêm một chút.
+— Lần sau, nếu có dịp, các cháu hãy ghé thăm trạm nhé. Nhưng tốt nhất là đừng để tàu gặp sự cố mới đến!
 
-Carbo mỉm cười.
+Carbo vẫy tay:
 
-Cậu nghĩ rằng chia sẻ là một trong những phát minh kỳ lạ nhất của vũ trụ.
+— Cháu hứa lần sau sẽ đến theo đúng kế hoạch!
 
-Đôi khi, số lượng bánh không tăng lên.
+Luna nhìn cậu:
 
-Nhưng niềm vui thì có.
+— Tốt. Và chúng ta sẽ kiểm tra hệ thống định vị trước khi khởi hành.
 
-Đến chiều, linh kiện thay thế được chuyển tới.
+Oxy giơ máy ảnh lên:
 
-Luna hoàn tất việc sửa chữa và kiểm tra an toàn trước khi khởi hành.
+— Tớ đã chụp được rất nhiều ảnh. Chuyến đi này không giống điều tớ mong đợi, nhưng tớ sẽ không quên nó.
 
-Người gác trạm tiễn cả nhóm ra cửa.
+Chiếc tàu từ từ rời khỏi trạm.
 
-— Hy vọng lần sau các cháu sẽ ghé lại.
+Carbo nhìn lại mái vòm quan sát nhỏ bé đang xa dần.
 
-Carbo ôm ông.
+Cậu vẫn muốn đến đài quan sát ban đầu. Nhưng giờ đây, cậu cũng có thêm một nơi muốn quay lại.
 
-— Lần sau chúng cháu sẽ cố tình đi lạc đến đây!
+Carbo quay sang Mother Hydra:
 
-Luna lập tức sửa lời:
+— Mẹ ơi, cuối cùng hôm qua là ngày may mắn hay xui xẻo?
 
-— Chúng ta sẽ đến theo một lộ trình đã được xác định.
+Mẹ mỉm cười:
 
-Carbo thở dài.
+— Có lẽ con đã biết câu trả lời của mình rồi.
 
-— Cậu làm mất hết vẻ lãng mạn của việc đi lạc rồi.
+Carbo nhìn Oxy, nhìn những bức ảnh trong máy và chiếc bánh đã ăn hết.
 
-Oxy đưa cho người gác trạm một bức ảnh cả nhóm chụp cùng nhau.
+— Con nghĩ… hôm qua là một ngày có cả hai.
 
-Ông nhìn nó rất lâu.
+Cậu ngừng một chút rồi nói thêm:
 
-— Cảm ơn các cháu. Hôm qua ta cứ nghĩ sẽ lại là một ngày chẳng có gì đặc biệt.
+— Nhưng con vẫn muốn lần sau tàu đừng hỏng nữa!
 
-Carbo chợt nhận ra một điều.
+Luna bật cười:
 
-Chuyến đi bị gián đoạn là một chuyện không may đối với họ.
+— Điều đó thì chúng ta sẽ cố gắng chuẩn bị thật tốt.
 
-Nhưng sự xuất hiện bất ngờ của cả nhóm có thể lại là một điều vui đối với người gác trạm.
+Carbo tựa vào cửa sổ.
 
-Cùng một chuyện, mà thành hai câu chuyện khác nhau.
+Có những chuyện xảy ra không như mong đợi. Chúng ta có thể tiếc nuối, thất vọng, thậm chí đau buồn. Nhưng đôi khi, thời gian sẽ cho ta thấy những hệ quả mà lúc đầu ta chưa thể nhìn ra.
 
-Khi con tàu rời đi, Carbo mở bản đồ.
+Điều quan trọng không phải là tin rằng mọi chuyện xấu đều sẽ hóa tốt.
 
-Cậu đánh dấu vị trí trạm quan sát bằng một ngôi sao nhỏ.
+Mà là hiểu rằng khi một sự việc vừa xảy ra, câu chuyện của nó có thể vẫn chưa kết thúc.
 
-Bên cạnh, cậu viết:
+## 02 · Câu hỏi trung tâm
 
-*Nơi chúng mình không định đến.*
+Một chuyện không may có thể trở thành điều may mắn không — hay chỉ là câu chuyện của nó chưa kết thúc, và ta chưa thấy hết các hệ quả?
 
-Suy nghĩ một lúc, cậu thêm:
+## 03 · “Tái ông thất mã” nói điều gì
 
-*Nơi chúng mình muốn quay lại.*
+Truyện cổ không hứa rằng mất mát sẽ được đền bù. Ông lão không biết trước tương lai; ông chỉ không vội kết luận khi hệ quả còn đang mở ra. Một sự kiện có thể sinh nhiều hệ quả: vài hệ quả đến ngay, vài hệ quả đến muộn, và không ai thấy trước tất cả.
 
-Họ vẫn lỡ buổi tham quan, và con tàu vẫn phải thay linh kiện.
+Chuyến đi của Carbo cũng vậy: hỏng định vị là một mất mát thật — buổi quan sát đã lỡ — đồng thời mở ra vùng hình thành sao mà kế hoạch ban đầu không có. Hai điều cùng đúng; điều mới không xóa điều đã mất.
 
-Nhưng Carbo mang về một bức ảnh của vùng hình thành sao, một câu chuyện về con ngựa và một người bạn mới.
+## 04 · Vừa tiếc, vừa vui
 
-Tối hôm ấy, cậu hỏi Hydra:
+Đánh giá may hay xui phụ thuộc vào nhu cầu, mục tiêu và thời điểm của người đánh giá. Vì thế Carbo có thể vừa tiếc chuyến đi đã lỡ, vừa vui vì điều vừa khám phá, mà không mâu thuẫn. Kết luận vội “hôm nay xui” hay “hôm nay may” đều cắt mất một nửa câu chuyện.
 
-— Mẹ ơi, nếu được quay lại buổi sáng hôm qua, mẹ có muốn chiếc tàu bị hỏng nữa không?
+## 05 · Giới hạn
 
-— Không.
+Không nên dùng “biết đâu sau này sẽ may” để gạt đi nỗi buồn của người khác. Có những mất mát không đổi lại được bằng điều tốt đẹp nào khác; khi ấy điều cần thiết là lắng nghe, giúp đỡ và thời gian. Và chuẩn bị vẫn quan trọng: Luna kiểm tra định vị trước chuyến sau, vì hiểu hệ quả không thay cho phòng tránh sự cố.
 
-Carbo ngạc nhiên.
+## 06 · Khám phá tiếp
 
-— Nhưng nếu không hỏng, chúng ta sẽ không gặp người gác trạm!
-
-— Chúng ta có thể chủ động đến thăm ông mà không cần làm hỏng con tàu.
-
-Carbo im lặng.
-
-Rồi cậu bật cười.
-
-— Đúng nhỉ! Con cứ tưởng muốn gặp may thì trước tiên phải gặp xui!
-
-Hydra xoa đầu cậu.
-
-— Mình đâu cần tự làm mình khổ mới tìm được điều tốt.
-
-Carbo mở cuốn sổ nhỏ của mình.
-
-Cậu viết:
-
-*Hôm qua, chúng mình không đến được nơi muốn đến.*
-
-*Nhưng chúng mình đã tìm thấy một nơi muốn quay lại.*
-
-*Hai điều đó đều đúng.*
-
-Cậu đóng sổ.
-
-Ngoài cửa sổ, những ngôi sao vẫn lặng lẽ tỏa sáng.
-
-Có những ngôi sao đang bắt đầu cuộc đời của mình.
-
-Có những ngôi sao đã kết thúc từ rất lâu.
-
-Và có những câu chuyện vẫn đang tiếp tục, dù chúng ta chưa biết trang tiếp theo sẽ viết gì.
+Đọc thêm [May mắn](/vi/wiki/good-luck/), [Xui xẻo](/vi/wiki/bad-luck/) và [Tương đối](/vi/wiki/relative/) trong Wiki CarboEvera.

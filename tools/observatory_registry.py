@@ -31,7 +31,7 @@ DOMAINS = {
 # slug -> (primary, related, themes, wiki concept ids, planned concepts)
 CLASSIFY = {
  "story-001":("SYSTEMS",["RELATIONSHIPS","ACTION"],["cause-chain","domino"],["CE-CON-000002","CE-CON-000005"],[]),
- "story-002":("PERCEPTION",["CHANGE","RELATIONSHIPS"],["detour","discovery"],["CE-CON-000001","CE-CON-000002","CE-CON-000005"],[]),
+ "story-002":("PERCEPTION",["CHANGE","RELATIONSHIPS"],["detour","discovery","consequence"],["CE-CON-000001","CE-CON-000002","CE-CON-000005"],[]),
  "story-003":("RELATIONSHIPS",["VALUES","SYSTEMS"],["rain","perspective"],["CE-CON-000005","CE-CON-000001","CE-CON-000002"],[]),
  "story-004":("VALUES",["PERCEPTION"],["expectation","reward"],["CE-CON-000001","CE-CON-000003"],[]),
  "story-005":("PERCEPTION",["RELATIONSHIPS"],["idiom","language"],["CE-CON-000001"],[]),
@@ -53,7 +53,7 @@ CLASSIFY = {
 }
 QUESTIONS = {  # central question vi/en (+fr where translated)
  "story-001":("Một ngày hỏng liên tiếp là xui xẻo, hay một chuỗi nguyên nhân nối nhau?","Is a run of mishaps bad luck, or a chain of causes?","Une série d'ennuis est-elle de la malchance, ou une chaîne de causes ?"),
- "story-002":("Đi lạc khỏi kế hoạch có thể mở ra điều gì mà kế hoạch không thấy?","What can a detour reveal that the plan could not?","Que peut révéler un détour que le plan ne voyait pas ?"),
+ "story-002":("Một chuyện không may có thể trở thành điều may mắn không — hay câu chuyện của nó chỉ chưa kết thúc?","Can an unlucky event become a lucky one — or is its story simply not finished yet?","Un événement malheureux peut-il devenir une chance — ou son histoire n'est-elle simplement pas encore terminée ?"),
  "story-003":("Cùng một cơn mưa, vì sao ba người thấy ba kết quả khác nhau?","Why does the same rain mean three different outcomes?"),
  "story-004":("Vũ trụ có nợ ta phần thưởng vì ta đã cố gắng?","Does the universe owe us a prize for trying?"),
  "story-005":("Một thành ngữ chúc may mắn hoạt động bằng ngôn ngữ hay bằng phép màu?","Does a lucky idiom work through language or magic?"),
@@ -266,8 +266,17 @@ STORY_IMAGES = {  # migrated stories with a cover illustration (mid-story anchor
   "caption": {"vi": "Chiếc lá đậu trên đầu Nitro trong vườn — một trong những chuyện không may nối đuôi nhau hôm ấy.",
               "en": "The leaf lands on Nitro's head in the garden — one of that day's string of mishaps.",
               "fr": "La feuille se pose sur la tête de Nitro dans le jardin — l'une des mésaventures de cette journée."}},
+ "story-002": {"src": "/observatory/assets/story-002.webp",
+  "thumb": "/observatory/assets/story-002-thumb.webp",
+  "og": "/observatory/assets/story-002.jpg", "width": 1024, "height": 768,
+  "alt": {"vi": "Tranh đen trắng: trong phòng quan sát của trạm nhỏ, Carbo chỉ vào màn hình thiên hà xoáy, Oxy cầm máy ảnh, Byte ghi chép, Mẹ Hydra mỉm cười, bác Viễn cầm cờ-lê đứng bên cạnh.",
+          "en": "Black-and-white illustration: inside the little station's observation room, Carbo points at a spiral galaxy on the screen, Oxy holds her camera, Byte takes notes, Mother Hydra smiles, and Uncle Vien stands beside them holding a wrench.",
+          "fr": "Illustration en noir et blanc : dans la salle d'observation de la petite station, Carbo montre une galaxie spirale à l'écran, Oxy tient son appareil photo, Byte prend des notes, Mère Hydra sourit et l'oncle Viên se tient près d'eux, une clé à la main."},
+  "caption": {"vi": "Màn hình vùng hình thành sao tại trạm của bác Viễn: chuyến đi đã lỡ, và điều khám phá mới, cùng tồn tại.",
+              "en": "The star-forming region on the screen at Uncle Vien's station: the missed trip and the new discovery, side by side.",
+              "fr": "La région de formation d'étoiles à l'écran, à la station de l'oncle Viên : le voyage manqué et la nouvelle découverte, côte à côte."}},
 }
-FULL_MD = {"story-001"}  # migrated stories whose md carries Part I + Part II
+FULL_MD = {"story-001", "story-002"}  # migrated stories whose md carries Part I + Part II
 
 def build_records(kr_stories, published_meta):
     """kr_stories: knowledge-review stories list; published_meta: slug->{lang:[title,desc]}"""
@@ -282,7 +291,7 @@ def build_records(kr_stories, published_meta):
                "status": "published" if full else "review",
                "published": "2026-12-15", "updated": "2026-12-15",
                "featured": slug in ("story-001","story-002","story-003"),
-               "reading_minutes": 8 if slug in FULL_MD else (6 if full else 2), "i18n": {}}
+               "reading_minutes": 10 if slug == "story-002" else (8 if slug in FULL_MD else (6 if full else 2)), "i18n": {}}
         if slug in FULL_MD: rec["full"] = True; rec["updated"] = "2026-12-16"
         if slug in STORY_IMAGES: rec["image"] = STORY_IMAGES[slug]
         q = QUESTIONS[slug]

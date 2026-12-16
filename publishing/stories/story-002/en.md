@@ -1,215 +1,471 @@
-*Sometimes a journey takes you somewhere you never thought to look.*
+## 01 · The Story
 
-Carbo had never seen a dead star. He’d seen stars being born, stars blazing brightly, and stars so far away that their light had spent millions of years traveling to reach him.
+*The Old Man Who Lost His Horse – Can something unfortunate turn into something lucky?*
 
-This time Luna had promised to take him to a special observatory. There they could see what was left of a star that had exploded long ago.
+Carbo had never seen the remains of a star that had reached the end of its life.
 
-“We can still see it after it’s dead?” Carbo asked.
+He had seen stars being born, stars shining brightly, and stars so far away that their light took millions of years to reach the place where he stood.
 
-“We can see what it left behind,” Luna said.
+This time, however, Luna had promised to take him to a special observatory. There, they could observe what was left after a star had exploded long ago.
 
-“Is dying the same as disappearing, then?”
+— Can we really see a dead star? — Carbo asked.
 
-Luna looked out into space. “Not exactly.”
+— We can observe the matter and traces it left behind — Luna replied. — Light from those regions is still traveling toward us.
 
-Before Carbo could ask another question, Oxy came running. “Let’s go! I’ve packed everything!”
+Carbo's eyes widened.
 
-She had three cameras, two boxes of food, a map, and a small telescope. Carbo had a cookie.
+— So a star may no longer exist as it once did, but its story isn't over yet?
 
-“Is that all you’re bringing?” Hydra asked him.
+— You could put it that way.
 
-“Yes. I thought if I saw a dead star, I’d need something to cheer me up.”
+Carbo was about to ask another question when Oxy came running over.
 
-“What if you don’t see it?” Oxy asked.
+— Let's go! I've got everything ready!
 
-“Then I’ll need it even more.”
+She had brought three cameras, two boxes of food, a map, and a small telescope.
 
-Hydra laughed. The ship left the station on a quiet morning. Nobody knew how far the day would stray from their plans.
+Carbo looked at the pile of luggage.
 
-They’d come a long way when a warning sounded. Luna checked the screen. One of the navigation instruments had failed, and the ship could no longer confirm its exact position. Luna changed course and used the backup system to reach a nearby observation station.
+— Are you going on a visit or moving house?
 
-Oxy looked at the clock. “We’ll be late!”
+— Better safe than sorry!
 
-“Maybe the star will wait for us,” Carbo said, looking out the window.
+Carbo held up his small bag.
 
-“It died ages ago, Carbo.”
+— I prepared very carefully too.
 
-“Then it’s got plenty of time.”
+Oxy looked inside.
 
-Oxy didn’t laugh. She’d been looking forward to this for weeks.
+— One cake?
 
-Once they docked, Luna told them they’d have to wait for a replacement part. The visit was canceled. Oxy set her camera down. “What rotten luck.”
+— That's right. I've worked it all out. If we see a beautiful star, I'll celebrate. If we don't, I'll eat it to cheer myself up.
 
-“Do you think we’re unlucky too, Mom?” Carbo asked.
+Mother Hydra burst out laughing.
 
-Hydra looked at the ship, then at the tiny station. “We didn’t get where we meant to go. That’s a shame.”
+— That plan sounds pretty solid.
 
-“So it is bad luck?”
+The ship left the station on a beautiful morning.
 
-“For what we came to do, yes.”
+Everything went smoothly until an alarm began to sound.
 
-Carbo waited. “But?”
+Beep! Beep! Beep!
 
-Hydra smiled. “I don’t know if there’s a ‘but’ yet. The day’s not over.”
+Luna immediately looked at the control panel.
 
-The station was smaller than Carbo had imagined. It had a control room, a lounge, a few old telescopes, and a keeper who’d lived there a very long time. He was trying to fix a camera equipment.
+— The navigation system is reporting an error. We can't determine our exact position yet.
 
-“Visitors?” he said in surprise. “Nobody’s stopped by in ages.”
+Oxy sat up straight.
 
-“We didn’t mean to come here,” Oxy said, sinking into a chair.
+— Is it dangerous?
 
-Carbo nudged her. “Can you make that sound a little happier?”
+— There's no sign of danger yet, but we can't continue on our original route until we've verified our position. I'll switch to the backup system and take the ship to the nearest observation station.
 
-She thought about it. “We’ve had great success at not getting where we wanted to go.”
+Carbo looked at the screen.
 
-The keeper laughed. “Then welcome to the place nobody means to go!”
+— So we're lost?
 
-He invited them to share a meal. Hydra chatted with him while Luna looked at the camera equipment. Oxy wandered around the station, and Carbo stopped in front of an old photograph. It showed an enormous cloud in brilliant ribbons of color.
+Luna kept her attention on the controls.
 
-“What’s this?”
+— We have to change our journey. As for whether we'll end up somewhere else, let's let the system check first.
 
-“A star-forming region,” said the keeper, coming over.
+Oxy looked at the clock.
 
-“Stars are born in there?”
+— But what about our observation session?
 
-“Some stars can form in clouds of gas and dust like that one.”
+No one answered right away.
 
-Carbo leaned close to the picture. “It looks like a cradle.”
+A little later, the ship docked at a small observation station off their planned route.
 
-“A rather large cradle.”
+The station was fairly quiet. Outside were a few antennas, an observation dome, and some old solar panels.
 
-“As big as my room?”
+An older man came out to greet them. He was wearing a faded blue technician's uniform and still holding a wrench in his hand.
 
-“A little bigger.”
+— Welcome, unexpected guests! It's been a long time since anyone visited this station.
 
-“As big as the whole ship?”
+Luna explained the ship's situation.
 
-“Much, much bigger.”
+The man nodded.
 
-Carbo went quiet. He decided the universe had some very inconvenient cradles to carry around.
+— I'm Uncle Vien, and I'm in charge of the station. I used to work as a navigation technician for exploration ships. Let me see whether your backup system needs any help.
 
-When Luna had fixed the rig, the keeper offered to show them the region he’d been studying. Oxy wasn’t excited at first. She’d wanted the remains of a dead star, not a bunch of stars just getting started. But when the picture came up on the big screen, she jumped to her feet.
+Oxy set her camera down.
 
-Clouds of gas and dust stretched across space. The light of young stars picked out strange shapes within them.
+— We didn't mean to come here. We were on our way to another observatory.
 
-Carbo’s mouth fell open. “Are they growing?”
+Uncle Vien looked at her, then at Carbo.
 
-Luna explained that, in the right conditions, gravity can draw parts of a cloud together. Given a very long time, new stars can form in some of those places.
+— Then today my station gets a free visit!
 
-“So the universe is still making stars?” Carbo looked from the old picture to the screen.
+Carbo whispered to Oxy:
 
-“Yes.”
+— See? We've become VIP guests without even making a reservation.
 
-“Even after other stars have died?”
+Oxy tried not to laugh, but she was still disappointed.
 
-“Yes.”
+She had been waiting for this trip for weeks. She wanted to photograph the remains of the star and see with her own eyes something she had only read about in books.
 
-Carbo sat down. He remembered the question he’d asked before they left. Was dying the same as disappearing? He didn’t have a whole answer yet. But perhaps matter’s story didn’t have to end with the shape it had now.
+Now all of that would have to be postponed.
 
-Oxy had her camera out. She was taking picture after picture, having forgotten all about being upset. “Luna, it’s beautiful!”
+---
 
-“Mom, we got lucky after all!” said Carbo.
+While Luna and Uncle Vien checked the navigation system, Carbo walked around the station.
 
-“Are you still sorry we missed the first observatory?” Hydra asked.
+There were many astronomical photographs on the wall. One photograph of an enormous cloud with brilliant bands of light made him stop.
 
-Carbo thought about it. “Yes.”
+— Uncle Vien, what is this?
 
-“Then why choose between the two?”
+Uncle Vien came over.
 
-He looked out into space. He could miss something he’d lost and be glad about something he’d found. There was room for both feelings.
+— That's a star-forming region. In clouds of gas and dust like this, matter can gather together under the pull of gravity. Over time, some regions can contract and form new stars.
 
-That evening they gathered around the keeper’s little table. “First we were unlucky. Then we were lucky,” Carbo said. “So which kind of day was it in the end?”
+Carbo looked at the photograph for a long time.
 
-The keeper poured more tea. “Your question reminds me of a very old story from Earth.”
+— It looks like a giant cradle!
 
-Long ago on the northern frontier of China, an old man lost his horse. The neighbors came to console him, but he wasn’t quick to call it a disaster. In time the horse came back, bringing other horses with it. The neighbors came to congratulate him, but the old man wasn’t quick to call it a blessing, either.
+— A cradle bigger than any you've ever seen.
 
-Then his son fell while riding and broke his leg. The neighbors came to console him again. Later, war broke out and many young men in the region had to go and fight. The son, with his injured leg, stayed home.
+— Bigger than my room?
 
-That was the end of the story.
+— Much bigger.
 
-Carbo raised a hand. “Did anyone scold the horse?”
+— As big as our whole ship?
 
-The keeper laughed. “The story doesn’t say.”
+— Much bigger than that, too.
 
-“Poor thing. Everyone’s arguing over whether it brought good luck or bad luck. Maybe it just wanted to go out for a bit.”
+Carbo was silent.
+
+— I think if there were a baby in that cradle, it would take a very long time to find a place to change its diaper.
+
+Uncle Vien burst out laughing.
+
+— I'd never thought of that!
+
+On the other side of the room, Luna was examining an old imaging device.
+
+— Uncle Vien, is this device having trouble too?
+
+— Yes. It still works, but the images are noisy. I was planning to fix it yesterday.
+
+Luna bent down to inspect it.
+
+— If we have spare parts on the ship, we may be able to help you.
+
+Uncle Vien said happily:
+
+— That would be wonderful! This station has a lot of interesting data. It's just a shame the imaging device no longer works well.
+
+Oxy heard them, but she stayed seated by the window.
+
+Carbo went and sat beside her.
+
+— Are you still sad?
+
+— Of course. I prepared for this trip for a long time.
+
+— I'm disappointed too.
+
+— Then why do you keep going around looking at photographs?
+
+Carbo scratched his head.
+
+— Because I'd never seen this star-forming region. But if I could choose, I'd still want to go to the original observatory.
+
+Oxy looked at him and smiled faintly.
+
+— At least you're not pretending you aren't disappointed.
+
+---
+
+After checking it for a while, Luna and Uncle Vien restored the imaging device.
+
+Uncle Vien invited the whole group into the observation room.
+
+— Would you like to see some of the images the station has recorded?
+
+Oxy hesitated.
+
+— Are they images of the star that exploded?
+
+— No. Today I'm monitoring a nearby star-forming region. But if you'd like, I can show you.
+
+Oxy looked at Carbo.
+
+Carbo shrugged.
+
+— We've already gotten lost and ended up here. Let's see what this place has!
+
+The large screen lit up.
+
+[[OBS-IMAGE]]
+
+Clouds of gas and dust stretched across space. Light from young stars revealed strange shapes, like ribbons of silk drifting through the darkness.
+
+Oxy jumped to her feet.
+
+— It's so beautiful!
+
+She immediately took out her camera.
+
+— Luna! Look at that! I've never seen an image like this!
+
+Carbo pressed close to the screen.
+
+— Are those stars being born here?
+
+Uncle Vien nodded.
+
+— Some regions of matter in the cloud can contract under the pull of gravity. If the conditions are right, that process can lead to the formation of new stars.
+
+Carbo looked at the old photograph on the wall, then at the screen.
+
+— So while some stars are reaching the end of their lives, other stars are beginning theirs?
+
+— That's right.
+
+Carbo thought about it.
+
+He remembered his question at the start of the journey: did a dead star disappear completely?
+
+Perhaps the answer was more complicated than he had thought.
+
+The universe did not contain only endings. Somewhere, new beginnings were still taking place.
+
+Oxy kept taking photographs.
+
+— I want more time here!
+
+Carbo looked at her.
+
+— What about the original trip?
+
+Oxy paused for a moment.
+
+— I still want to go there. But this place is wonderful too.
+
+Carbo turned to Mother Hydra.
+
+— Mom, so we got lucky today, didn't we?
+
+His mother looked at him.
+
+— What do you think?
+
+— At first our equipment broke, and we couldn't get where we meant to go. But then we saw something very beautiful.
+
+— We did have a new experience. But does that make missing the original visit disappear?
+
+Carbo shook his head.
+
+— No.
+
+— So can you be sorry about the trip you missed and happy about what you just discovered at the same time?
+
+Carbo thought for a moment.
+
+— I think I can.
+
+Oxy nodded.
+
+— Me too.
+
+---
+
+That evening, the whole group had dinner at the station.
+
+Uncle Vien brought a pot of hot tea and set it on the table.
+
+Carbo looked at the old photographs hanging on the wall and asked:
+
+— Uncle Vien, have you ever had something happen that seemed unlucky at first but later turned out to be lucky?
+
+Uncle Vien smiled.
+
+— I have. But I don't think everything has such a happy ending.
+
+He poured tea for everyone.
+
+— Your question reminds me of an old story from China. It tells of an old man who lived near the northern border. He had a horse he treasured, but one day the horse ran away.
+
+His neighbors came to offer their sympathy. They all thought something unfortunate had happened to the old man.
+
+But he calmly said:
+
+— Who knows? It may not be a bad thing.
+
+Some time later, the horse came back and brought several other horses with it.
+
+His neighbors came again, this time to congratulate him. They thought the old man was very lucky.
+
+But he still did not rush to a conclusion:
+
+— Who knows? It may not be a good thing.
+
+Then his son rode one of the new horses, fell off, and broke his leg.
+
+Everyone came to offer their sympathy again.
+
+Later, war broke out. Many young men in the area had to go off to fight. Because of his injured leg, the son did not have to take part in that war.
+
+Uncle Vien paused and took a sip of tea.
+
+— Later generations called the story “The Old Man Who Lost His Horse.”
+
+Carbo raised his hand.
+
+— I have a question!
+
+— Go ahead.
+
+— Did the horse know it was creating a famous story?
+
+Uncle Vien burst out laughing.
+
+— I think it only cared about where the good grass was.
 
 Oxy laughed too.
 
-“That’s an interesting thought,” Hydra said. “The horse didn’t have to know what would happen once it left.”
+— Maybe it didn't even know everyone was arguing about it.
 
-“Did the old man know what would happen?” Carbo asked, propping up his chin.
+Carbo nodded thoughtfully:
 
-“There’s no reason to think so,” Luna said. “He just didn’t rush to make up his mind.”
+— And yet it became the main character!
 
-Carbo liked the old man. He liked that the old man could admit he didn’t know everything yet.
+Uncle Vien looked out the window.
 
-The next morning the part still hadn’t arrived. Oxy looked through her photos. “If the ship hadn’t broken down, we wouldn’t have seen any of this.”
+— That story doesn't mean that whenever you lose something, you'll later receive something better. It only reminds us not to rush to conclusions about the whole future based on something that has just happened.
 
-“Then all bad luck turns out to be good!” cried Carbo.
+Luna added:
 
-Hydra put down her cup. “No, sweetheart.”
+— Because one event can produce many consequences. Some appear right away, while others appear only after a long time. And we cannot know them all in advance.
 
-“But the old man’s story…”
+Carbo looked at Uncle Vien:
 
-“Some losses can’t be made up for. Some people suffer and nothing good comes along in return.” She was quiet for a moment. “When someone’s hurting, we shouldn’t tell them it happened because something good is waiting for them. We don’t know that.”
+— So the old man didn't know in advance that the horse would come back or that war would break out?
 
-Carbo looked down at the cookie still in his bag. “So what should we do?”
+— No. He simply didn't rush to a conclusion before he knew what would happen next.
 
-“Sit with them. Help if we can. Give them time.”
+Oxy rested her chin on her hand.
 
-Oxy nodded. She remembered how disappointed she’d felt the day before. If everyone had told her to cheer up, she probably would have felt worse.
+— But what if someone loses something very important? Are we supposed to tell them not to be sad because maybe they'll be lucky later?
 
-Carbo took out the cookie and broke it in two. “Are you still sad we didn’t get to the observatory?”
+Mother Hydra gently shook her head.
 
-“A little.”
+— No, we shouldn't. Some losses are real, and some pain cannot be exchanged for something good. When someone is sad, what they may need is simply someone to listen, a helping hand, or a little time.
 
-“Then have a little cookie.”
+Carbo looked at Oxy.
 
-“Thanks,” Oxy said, taking it.
+— Are you still sorry about the original trip today?
 
-Carbo looked at his remaining half. “I’m a little sad now too. I just lost half a cookie.”
+— I am.
 
-Oxy broke a bit off her share and gave it back. “Then have a little more.”
+Carbo took the cake out of his bag.
 
-Carbo smiled. Sharing, he decided, was one of the strangest inventions in the universe. Sometimes there was no more cookie than before, but there was more joy.
+— Then shall we eat the cake?
 
-The replacement part arrived that afternoon. Luna finished the repair and ran her safety checks. The keeper walked them to the door. “I hope you’ll stop by again.”
+Oxy looked at the cake.
 
-Carbo hugged him. “Next time we’ll get lost here on purpose!”
+— You've had it since this morning and still haven't eaten it?
 
-“We’ll come by a planned route,” Luna corrected him at once.
+— I was saving it for a special occasion.
 
-Carbo sighed. “You’ve taken all the romance out of getting lost.”
+— Is this a special occasion, then?
 
-Oxy gave the keeper a photograph they’d taken together. He looked at it for a long time. “Thank you. I thought yesterday would be another day when nothing much happened.”
+Carbo thought about it.
 
-Carbo hadn’t thought of that. Their interrupted trip had been bad luck for them. For the keeper it might have been a happy surprise. One thing had happened, and it belonged in two different stories.
+— We got lost, met a technician, fixed a device, and saw a star-forming region. I think that's special enough.
 
-As the ship pulled away, Carbo marked the station on his map with a little star. Beside it he wrote: *The place we didn’t mean to go.*
+He broke the cake in half and gave one half to Oxy.
 
-After a moment, he added: *The place we’d like to go back to.*
+Oxy took it, then broke off a small piece and gave it back to him.
 
-They still missed their visit, and the ship still needed a replacement part. But Carbo brought home a picture of a place where stars were born, a story about a horse, and a new friend.
+Carbo looked at his piece of cake.
 
-That evening he asked Hydra, “Mom, if you could go back to yesterday morning, would you want the ship to break down again?”
+— Wait, I just shared my cake and got cake back?
 
-“No.”
+Oxy smiled:
 
-“But then we wouldn’t meet the keeper!”
+— It looks like you got lucky today.
 
-“We can decide to visit him without breaking the ship.”
+Carbo took a bite.
 
-Carbo went quiet. Then he laughed. “Of course! I thought we had to get unlucky before we could get lucky.”
+— No! This is the result of a very fair agreement.
 
-Hydra ruffled his hair. “We don’t need to make ourselves miserable to find something good.”
+Everyone at the table burst out laughing.
 
-Carbo opened his notebook.
+---
 
-*Yesterday we didn’t get where we wanted to go.*
+The next morning, the replacement parts arrived.
 
-*But we found a place we want to go back to.*
+Luna finished the repairs and checked the navigation system. The ship was ready to continue its journey.
 
-*Both things are true.*
+Uncle Vien saw the whole group to the door.
 
-He closed the notebook. Outside, the stars shone quietly. Some were just beginning their lives. Some had come to the end long ago. And some stories were still going on, though nobody knew what the next page would say.
+— Next time, if you have the chance, come visit the station. But it's best not to wait until your ship breaks down!
+
+Carbo waved:
+
+— I promise next time we'll come according to plan!
+
+Luna looked at him:
+
+— Good. And we'll check the navigation system before we leave.
+
+Oxy held up her camera:
+
+— I took lots of photographs. This trip wasn't what I expected, but I won't forget it.
+
+The ship slowly left the station.
+
+Carbo looked back at the small observation dome as it grew farther and farther away.
+
+He still wanted to go to the original observatory. But now he also had another place he wanted to return to.
+
+Carbo turned to Mother Hydra:
+
+— Mom, in the end, was yesterday a lucky day or an unlucky one?
+
+His mother smiled:
+
+— Perhaps you already know your answer.
+
+Carbo looked at Oxy, at the photographs in her camera, and at the cake that had been eaten.
+
+— I think… yesterday was a day that had both.
+
+He paused for a moment, then added:
+
+— But I still want the ship not to break down next time!
+
+Luna burst out laughing:
+
+— We'll do our best to prepare very well for that.
+
+Carbo leaned against the window.
+
+Some things do not happen as expected. We may feel regret, disappointment, or even grief. But sometimes time shows us consequences we could not see at first.
+
+What matters is not believing that every bad thing will turn into a good one.
+
+It is understanding that when something has just happened, its story may not be over yet.
+
+## 02 · The Central Question
+
+Can something unfortunate turn into something lucky — or is its story simply not over yet, and we have not seen all of its consequences?
+
+## 03 · What “The Old Man Who Lost His Horse” Tells Us
+
+The old tale does not promise that a loss will be made up for. The old man did not know the future in advance; he simply did not rush to a conclusion while the consequences were still unfolding. One event can produce many consequences: some come right away, some come late, and no one can see them all in advance.
+
+Carbo's trip was the same: the broken navigation system was a real loss — the observation session was missed — and at the same time it opened the way to a star-forming region that was not in the original plan. Both things are true; the new experience does not erase what was lost.
+
+## 04 · Sorry and Happy at the Same Time
+
+Whether something is judged lucky or unlucky depends on the needs, goals, and timing of the person judging it. That is why Carbo can be sorry about the trip he missed and happy about what he just discovered without any contradiction. Rushing to conclude “today was unlucky” or “today was lucky” cuts away half the story.
+
+## 05 · Limits
+
+We should not use “maybe you'll be lucky later” to brush aside someone else's sadness. Some losses cannot be exchanged for anything good; then what is needed is listening, help, and time. Preparation still matters, too: Luna will check the navigation system before the next trip, because understanding consequences is no substitute for preventing trouble.
+
+## 06 · Explore Further
+
+Read more about [Good Luck](/en/wiki/good-luck/), [Bad Luck](/en/wiki/bad-luck/), and [Relative](/en/wiki/relative/) in the CarboEvera Wiki.

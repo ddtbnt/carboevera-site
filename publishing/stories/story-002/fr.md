@@ -1,291 +1,471 @@
-*Parfois, un détour nous mène là où nous n’aurions jamais pensé aller.*
+## 01 · L'histoire
 
-Carbo n’avait jamais vu d’étoile morte. Il avait vu des étoiles en train de naître, des étoiles éclatantes et d’autres si lointaines que leur lumière avait mis des millions d’années à lui parvenir.
+*Tái ông thất mã — Un événement malheureux peut-il devenir une chance ?*
 
-Cette fois, Luna avait promis de l’emmener dans un observatoire un peu particulier. Ils pourraient y voir ce qu’il restait d’une étoile qui avait explosé il y a très longtemps.
+Carbo n'avait jamais vu les restes d'une étoile arrivée au bout de sa vie.
 
-— On peut la voir même si elle est morte ? demanda Carbo.
+Il avait déjà vu des étoiles en train de se former, des étoiles éclatantes, et même des étoiles si lointaines que leur lumière devait voyager pendant des millions d'années avant d'arriver jusqu'à l'endroit où il se trouvait.
 
-— On peut voir ce qu’elle a laissé derrière elle, répondit Luna.
+Mais cette fois, Luna avait promis de l'emmener dans un observatoire très spécial. Là-bas, ils pourraient observer ce qui restait d'une explosion d'étoile survenue très longtemps auparavant.
 
-— Alors, mourir, c’est comme disparaître ?
+— On peut vraiment voir une étoile qui est morte ? demanda Carbo.
 
-Luna regarda l’espace devant elle.
+— Nous pouvons observer la matière et les traces qu'elle a laissées, répondit Luna. — La lumière de ces régions continue de nous parvenir.
 
-— Pas tout à fait.
+Carbo écarquilla les yeux.
 
-Carbo allait poser une autre question quand Oxy arriva en courant.
+— Alors, une étoile peut ne plus exister comme avant, mais son histoire n'est pas encore terminée ?
 
-— On y va ! J’ai tout préparé !
+— On peut le dire comme ça.
 
-Elle avait trois appareils photo, deux boîtes de provisions, une carte et un petit télescope. Carbo avait un biscuit.
+Carbo s'apprêtait à poser une autre question quand Oxy arriva en courant.
 
-— C’est tout ce que tu emportes ? lui demanda Hydra.
+— Allons-y ! J'ai tout préparé !
 
-— Oui. Si je vois une étoile morte, j’aurai besoin de me remonter le moral.
+Elle avait apporté trois appareils photo, deux boîtes de nourriture, une carte et un petit télescope.
 
-— Et si tu ne la vois pas ? demanda Oxy.
+Carbo regarda tout ce bagage.
 
-— J’en aurai encore plus besoin.
+— Tu pars en visite ou tu déménages ?
 
-Hydra éclata de rire. Le vaisseau quitta la station par un matin tranquille. Personne ne se doutait que le voyage prendrait une tout autre tournure.
+— Mieux vaut être prudente !
 
-Ils avaient déjà fait du chemin quand une alarme retentit. Luna consulta l’écran. Un instrument de navigation était tombé en panne : impossible de confirmer la position exacte du vaisseau. Luna abandonna aussitôt l’itinéraire prévu et utilisa le système de secours pour rejoindre une station d’observation voisine.
+Carbo leva son petit sac.
 
-Oxy regarda l’heure.
+— Moi aussi, je me suis très bien préparé.
 
-— On va être en retard !
+Oxy regarda à l'intérieur.
 
-Carbo regarda par le hublot.
+— Un gâteau ?
 
-— L’étoile nous attendra peut-être.
+— Oui. J'ai bien calculé. Si je vois une belle étoile, je fête ça. Si je ne la vois pas, je mange pour me consoler.
 
-— Elle est morte depuis très longtemps, Carbo.
+Mère Hydra éclata de rire.
 
-— Alors elle a tout son temps.
+— Ce plan a l'air plutôt sûr.
 
-Oxy ne rit pas. Cela faisait des semaines qu’elle attendait cette sortie.
+Le vaisseau quitta la station par une belle matinée.
 
-Une fois le vaisseau amarré, Luna annonça qu’ils devaient attendre une pièce de rechange. La visite était annulée. Oxy posa son appareil avec dépit.
+Tout se passait bien, jusqu'à ce qu'une alarme retentisse.
 
-— Quelle malchance !
+Bip ! Bip ! Bip !
 
-— Tu trouves aussi qu’on n’a pas de chance, maman ? demanda Carbo.
+Luna regarda aussitôt le tableau de bord.
 
-Hydra regarda le vaisseau, puis la petite station.
+— Le système de navigation signale une erreur. Nous n'avons pas encore déterminé exactement notre position actuelle.
 
-— Nous n’arriverons pas là où nous voulions aller. C’est dommage.
+Oxy se redressa.
 
-— Alors c’est de la malchance ?
+— C'est dangereux ?
 
-— Pour la visite qu’on avait prévue, oui.
+— Aucun signe de danger pour le moment, mais nous ne pouvons pas continuer sur l'ancien itinéraire sans avoir vérifié notre position. Je vais passer au système de secours et emmener le vaisseau jusqu'à la station d'observation la plus proche.
 
-Carbo attendit.
+Carbo regarda l'écran.
 
-— Mais ?
+— Alors, on est perdus ?
 
-Hydra sourit.
+Luna restait concentrée sur les commandes.
 
-— Je ne sais pas encore s’il y a un « mais ». La journée n’est pas finie.
+— Nous devons changer de trajet. Quant à savoir si nous arriverons ailleurs, laissons d'abord le système vérifier.
 
-La station était bien plus petite que Carbo ne l’avait imaginée. Il y avait une salle de commande, une salle de repos, quelques vieux télescopes et un gardien installé là depuis très longtemps. Il essayait de réparer un appareil photo.
+Oxy regarda l'heure.
 
-— Des visiteurs ? s’étonna-t-il. Voilà bien longtemps que personne n’est passé !
+— Et notre séance d'observation ?
 
-Oxy s’assit.
+Personne ne répondit tout de suite.
 
-— On n’avait pas prévu de venir ici.
+Un peu plus tard, le vaisseau arriva à une petite station d'observation située hors de l'itinéraire prévu.
 
-Carbo lui donna un léger coup de coude.
+La station était très calme. Dehors, il y avait quelques antennes, un dôme d'observation et de vieux panneaux d'énergie.
 
-— Tu ne pourrais pas le dire d’une façon un peu plus gaie ?
+Un homme âgé sortit pour les accueillir. Il portait une tenue de technicien bleue délavée et tenait encore une clé à molette à la main.
 
-Oxy réfléchit.
+— Bienvenue aux visiteurs surprises ! Cela faisait longtemps que cette station n'avait reçu personne.
 
-— On a parfaitement réussi à ne pas arriver là où on voulait aller.
+Luna lui expliqua la situation du vaisseau.
 
-Le gardien éclata de rire.
+L'homme hocha la tête.
 
-— Alors, bienvenue là où personne n’a prévu de venir !
+— Je suis l'oncle Viên, le responsable de la station. Avant, j'étais technicien de navigation pour les vaisseaux d'exploration. Laissez-moi voir si le système de secours a besoin d'aide.
 
-Il les invita à partager son repas. Pendant qu’Hydra bavardait avec lui, Luna examina l’appareil. Oxy fit le tour de la station et Carbo s’arrêta devant une vieille photo. On y voyait un nuage immense, traversé de rubans aux couleurs éclatantes.
+Oxy posa son appareil photo.
 
-— Qu’est-ce que c’est ?
+— Nous ne devions pas venir ici. Nous étions en route pour un autre observatoire.
 
-Le gardien s’approcha.
+L'oncle Viên la regarda, puis regarda Carbo.
 
-— Une région où naissent des étoiles.
+— Alors aujourd'hui, ma station reçoit une visite gratuite !
 
-— Des étoiles naissent là-dedans ?
+Carbo murmura à Oxy :
 
-— Certaines se forment dans des nuages de gaz et de poussière comme celui-là.
+— Tu vois ? On est devenus des invités VIP sans même réserver.
 
-Carbo approcha le nez de la photo.
+Oxy retint un rire, mais elle restait déçue.
 
-— On dirait un berceau.
+Elle attendait ce voyage depuis des semaines. Elle voulait photographier les restes de l'étoile, voir de ses propres yeux ce qu'elle n'avait lu que dans les livres.
 
-— Un berceau plutôt grand.
+Maintenant, tout devait être reporté.
 
-— Grand comme ma chambre ?
+---
 
-— Un peu plus.
+Pendant que Luna et l'oncle Viên vérifiaient le système de navigation, Carbo fit le tour de la station.
 
-— Comme le vaisseau tout entier ?
+Sur les murs, il y avait beaucoup de photos astronomiques. Une image montrant un immense nuage aux rubans lumineux éclatants le fit s'arrêter.
 
-— Beaucoup, beaucoup plus.
+— Oncle Viên, qu'est-ce que c'est ?
 
-Carbo se tut. Dans l’univers, se dit-il, les berceaux n’étaient vraiment pas pratiques à transporter.
+L'oncle Viên s'approcha.
 
-Une fois l’appareil réparé, le gardien proposa au groupe d’observer la région qu’il étudiait. Au début, Oxy n’était pas très enthousiaste. Elle voulait voir les restes d’une étoile morte, et pas des étoiles à peine nées. Mais lorsque l’image apparut sur le grand écran, elle se leva d’un bond.
+— C'est une région de formation d'étoiles. Dans des nuages de gaz et de poussière comme celui-ci, la matière peut se rassembler sous l'effet de la gravité. Avec le temps, certaines régions peuvent se contracter et former de nouvelles étoiles.
 
-Des nuages de gaz et de poussière s’étendaient dans l’espace. La lumière des jeunes étoiles y faisait ressortir des formes étranges.
+Carbo regarda longuement la photo.
 
-Carbo resta bouche bée.
+— On dirait un berceau géant !
 
-— Elles grandissent ?
+— Un berceau plus grand que tous ceux que tu as vus.
 
-Luna expliqua que, dans certaines conditions, la gravité peut faire se resserrer des parties du nuage. Au bout de très longtemps, de nouvelles étoiles peuvent se former à certains endroits.
+— Aussi grand que ma chambre ?
 
-Carbo regarda la vieille photo, puis l’écran.
+— Beaucoup plus grand.
 
-— L’univers fabrique encore des étoiles ?
+— Que tout le vaisseau ?
 
-— Oui.
+— Beaucoup plus grand aussi.
 
-— Même quand d’autres sont mortes ?
+Carbo se tut.
 
-— Oui.
+— Je me dis que si un bébé dormait dans ce berceau, il faudrait très longtemps pour trouver où changer sa couche.
 
-Carbo se rassit. Il se rappela sa question du départ. Mourir, était-ce disparaître ? Il n’avait pas encore toute la réponse. Mais peut-être que l’histoire de la matière ne s’arrêtait pas à la forme qu’elle avait prise un jour.
+L'oncle Viên éclata de rire.
 
-Oxy avait déjà sorti son appareil. Elle enchaînait les photos, oubliant jusqu’à sa mauvaise humeur.
+— Je n'y avais jamais pensé !
 
-— Luna, que c’est beau !
+De l'autre côté, Luna examinait un vieil appareil d'enregistrement d'images.
 
-— Maman, finalement, on a de la chance ! s’écria Carbo.
+— Oncle Viên, cet appareil a aussi un problème ?
 
-— Tu ne regrettes plus la visite qu’on a manquée ?
+— Oui. Il fonctionne encore, mais l'image est brouillée. Je comptais le réparer depuis hier.
+
+Luna se pencha pour l'examiner.
+
+— Si nous avons des pièces de rechange dans le vaisseau, nous pourrons essayer de vous aider.
+
+L'oncle Viên, tout content :
+
+— Ce serait formidable ! Cette station contient beaucoup de données intéressantes, mais malheureusement, l'appareil d'enregistrement ne fonctionne plus très bien.
+
+Oxy entendit, mais resta assise près de la fenêtre.
+
+Carbo vint s'asseoir à côté d'elle.
+
+— Tu es toujours triste ?
+
+— Bien sûr. Je préparais ce voyage depuis longtemps.
+
+— Moi aussi, je suis déçu.
+
+— Alors pourquoi tu regardes toutes les photos partout ?
+
+Carbo se gratta la tête.
+
+— Parce que je n'avais jamais vu cette région de formation d'étoiles. Mais si je pouvais choisir, je voudrais toujours aller à l'observatoire prévu au départ.
+
+Oxy le regarda et sourit légèrement.
+
+— Au moins, tu ne fais pas semblant de ne pas être déçu.
+
+---
+
+Après un moment de vérifications, Luna et l'oncle Viên avaient remis l'appareil d'enregistrement en état.
+
+L'oncle Viên invita tout le groupe dans la salle d'observation.
+
+— Voulez-vous voir quelques images enregistrées par la station ?
+
+Oxy hésita.
+
+— Ce sont les images de l'étoile qui a explosé ?
+
+— Non. Aujourd'hui, je surveille une région de formation d'étoiles toute proche. Mais si vous voulez, je peux vous la montrer.
+
+Oxy regarda Carbo.
+
+Carbo haussa les épaules.
+
+— On s'est perdus jusqu'ici. Allons voir ce qu'il y a dans cet endroit !
+
+Le grand écran s'alluma.
+
+[[OBS-IMAGE]]
+
+Des nuages de gaz et de poussière s'étendaient dans l'espace. La lumière des jeunes étoiles y faisait apparaître des formes étranges, comme des rubans de soie flottant dans l'obscurité.
+
+Oxy se leva d'un bond.
+
+— C'est magnifique !
+
+Elle sortit aussitôt son appareil photo.
+
+— Luna ! Regarde ! Je n'avais jamais vu une image comme celle-ci !
+
+Carbo se colla presque à l'écran.
+
+— Ces étoiles sont en train de naître ici ?
+
+L'oncle Viên hocha la tête.
+
+— Certaines régions de matière du nuage peuvent se contracter sous l'effet de la gravité. Si les conditions conviennent, ce processus peut conduire à la formation de nouvelles étoiles.
+
+Carbo regarda la vieille photo sur le mur, puis l'écran.
+
+— Alors, pendant que certaines étoiles arrivent au bout de leur vie, d'autres sont en train de commencer ?
+
+— C'est exact.
 
 Carbo réfléchit.
 
-— Si, quand même.
+Il se rappela la question du départ : une étoile qui meurt disparaît-elle complètement ?
 
-— Alors, pourquoi choisir ?
+La réponse était peut-être plus compliquée qu'il ne l'avait imaginé.
 
-Carbo regarda dehors. Il pouvait regretter ce qu’il avait perdu et se réjouir de ce qu’il venait de découvrir. Il y avait de la place pour les deux.
+L'univers ne contient pas que des fins. Quelque part, de nouveaux commencements sont encore en train de se produire.
 
-Le soir, ils s’installèrent autour de la petite table du gardien.
+Oxy photographiait sans s'arrêter.
 
-— D’abord, on a eu de la malchance. Après, on a eu de la chance, dit Carbo. Alors, au bout du compte, c’était quel genre de journée ?
+— Je veux rester plus longtemps ici !
 
-Le gardien resservit du thé.
+Carbo la regarda.
 
-— Ta question me rappelle une très vieille histoire de la Terre.
+— Et le voyage prévu au départ ?
 
-Il raconta que, jadis, à la frontière nord de la Chine, un vieil homme avait perdu son cheval. Ses voisins vinrent le consoler. Le vieil homme ne se hâta pas d’y voir un malheur. Quelque temps plus tard, le cheval revint avec d’autres chevaux. Les voisins vinrent le féliciter. Le vieil homme ne se hâta pas non plus d’y voir un bonheur.
+Oxy s'arrêta un instant.
 
-Puis son fils tomba de cheval et se cassa la jambe. Les voisins vinrent de nouveau le consoler. Plus tard, la guerre éclata. Beaucoup de jeunes gens de la région durent partir se battre. Le fils, à cause de sa blessure, resta chez lui.
+— Je veux toujours y aller. Mais cet endroit est magnifique aussi.
 
-L’histoire se terminait là.
+Carbo se tourna vers Mère Hydra.
 
-Carbo leva la main.
+— Maman, alors aujourd'hui, on a eu de la chance, non ?
 
-— Est-ce qu’à la fin, le cheval s’est fait gronder ?
+Sa maman le regarda.
 
-Le gardien éclata de rire.
+— Qu'est-ce que tu en penses ?
 
-— L’histoire ne le dit pas.
+— Au début, notre appareil est tombé en panne et on n'a pas pu aller là où on voulait. Mais ensuite, on a vu quelque chose de très beau.
 
-— Pauvre cheval. Tout le monde se dispute pour savoir s’il a porté bonheur ou malheur, alors qu’il avait peut-être juste envie de se promener.
+— C'est vrai que nous avons vécu une nouvelle expérience. Mais est-ce que cela fait disparaître la visite manquée du départ ?
 
-Oxy rit elle aussi.
-
-— C’est une bonne remarque, dit Hydra. Le cheval ne pouvait pas forcément savoir ce qui arriverait après son départ.
-
-Carbo posa le menton dans ses mains.
-
-— Et le vieil homme, il savait d’avance ?
-
-— Rien ne le laisse penser, répondit Luna. Il prenait juste son temps avant de se faire une idée.
-
-Ce vieil homme plaisait à Carbo. Il acceptait de ne pas tout savoir, et Carbo trouvait ça bien.
-
-Le lendemain matin, la pièce de rechange n’était toujours pas arrivée. Oxy regarda ses photos.
-
-— Si le vaisseau n’était pas tombé en panne, on n’aurait jamais vu tout ça.
-
-— Alors, à quelque chose malheur est toujours bon ! s’écria Carbo.
-
-Hydra posa sa tasse.
-
-— Non, mon grand.
-
-— Mais dans l’histoire du vieil homme…
-
-— Il y a des pertes qu’on ne peut pas réparer. Il y a des gens à qui il arrive des malheurs sans qu’un bonheur vienne ensuite les consoler.
-
-Elle se tut un instant.
-
-— Quand quelqu’un a du chagrin, on ne devrait pas lui dire que c’est parce qu’une bonne chose l’attend plus loin. Ça, nous n’en savons rien.
-
-Carbo baissa les yeux vers son biscuit, toujours dans son sac.
-
-— Alors qu’est-ce qu’on peut faire ?
-
-— Rester près de cette personne. L’aider si on le peut. Et lui laisser du temps.
-
-Oxy hocha la tête. Elle se souvenait de sa déception. Si tout le monde lui avait dit de se réjouir, elle se serait sans doute sentie encore plus triste.
-
-Carbo sortit son biscuit et le cassa en deux.
-
-— Tu es encore triste de ne pas avoir vu l’observatoire ?
-
-— Un peu.
-
-— Alors, prends un peu de biscuit.
-
-— Merci, dit Oxy.
-
-Carbo regarda la moitié qui lui restait.
-
-— Moi aussi, je suis un peu triste. Je viens de perdre la moitié de mon biscuit.
-
-Oxy détacha un morceau de sa part et le lui tendit.
-
-— Alors, reprends-en un peu.
-
-Carbo sourit. Le partage était l’une des inventions les plus étranges de l’univers. Il n’y avait pas plus de biscuit qu’avant, et pourtant il y avait plus de joie.
-
-La pièce de rechange arriva dans l’après-midi. Luna termina la réparation et fit les vérifications de sécurité. Le gardien les raccompagna jusqu’à la porte.
-
-— J’espère que vous reviendrez.
-
-Carbo le serra dans ses bras.
-
-— La prochaine fois, on se perdra exprès jusqu’ici !
-
-— La prochaine fois, précisa aussitôt Luna, nous suivrons un itinéraire établi.
-
-Carbo soupira.
-
-— Avec toi, même se perdre, ce n’est plus une aventure !
-
-Oxy offrit au gardien une photo qu’ils avaient prise tous ensemble. Il la regarda longtemps.
-
-— Merci. Hier matin, je pensais que ce serait encore une journée sans histoire.
-
-Carbo n’y avait pas pensé. Pour eux, la panne avait gâché le voyage. Pour le gardien, leur arrivée avait peut-être été une heureuse surprise. Un seul événement, deux histoires différentes.
-
-Quand le vaisseau s’éloigna, Carbo dessina une petite étoile sur la carte, à l’endroit de la station. À côté, il écrivit : *L’endroit où nous n’avions pas prévu d’aller.*
-
-Après un instant, il ajouta : *L’endroit où nous aimerions revenir.*
-
-Ils avaient tout de même manqué leur visite, et il avait fallu remplacer une pièce du vaisseau. Mais Carbo rapportait une photo d’un endroit où naissent les étoiles, une histoire de cheval et un nouvel ami.
-
-Ce soir-là, il demanda à Hydra :
-
-— Maman, si tu pouvais revenir à hier matin, est-ce que tu voudrais que le vaisseau retombe en panne ?
+Carbo secoua la tête.
 
 — Non.
 
-— Mais alors, on ne rencontrerait pas le gardien !
+— Alors, peux-tu à la fois regretter le voyage manqué et te réjouir de ce que tu viens de découvrir ?
 
-— Rien ne nous empêche d’aller le voir avec un vaisseau qui fonctionne.
+Carbo réfléchit un moment.
 
-Carbo se tut, puis éclata de rire.
+— Je crois que oui.
 
-— C’est vrai ! Je croyais qu’il fallait d’abord avoir de la malchance pour avoir de la chance.
+Oxy hocha la tête.
 
-Hydra lui ébouriffa les cheveux.
+— Moi aussi.
 
-— On n’a pas besoin de se fabriquer des malheurs pour trouver du bonheur.
+---
 
-Carbo ouvrit son carnet.
+Le soir, tout le groupe dîna à la station.
 
-*Hier, nous ne sommes pas arrivés là où nous voulions aller.*
+L'oncle Viên apporta une théière de thé chaud et la posa sur la table.
 
-*Mais nous avons trouvé un endroit où nous voulons revenir.*
+Carbo regarda les vieilles photos accrochées au mur, puis demanda :
 
-*Et tout ça est vrai en même temps.*
+— Oncle Viên, est-ce que vous avez déjà vécu quelque chose qui semblait d'abord être une malchance, puis qui est devenu une chance ?
 
-Il referma le carnet. Dehors, les étoiles brillaient en silence. Certaines commençaient leur vie. D’autres l’avaient achevée depuis très longtemps. Et des histoires continuaient, même si personne ne savait ce qui serait écrit à la page suivante.
+L'oncle Viên sourit.
+
+— Bien sûr. Mais je ne crois pas que toutes les histoires se terminent aussi bien.
+
+Il servit du thé à tout le monde.
+
+— Ta question me rappelle un conte ancien de Chine. Il parle d'un vieil homme qui vivait près de la frontière du Nord. Il avait un cheval auquel il tenait beaucoup, mais un jour, le cheval s'en alla.
+
+Les voisins vinrent lui présenter leurs condoléances. Tous pensaient qu'un malheur lui était arrivé.
+
+Mais lui dit simplement, calmement :
+
+— Qui sait ? Ce n'est peut-être pas un malheur.
+
+Quelque temps plus tard, le cheval revint, en ramenant avec lui plusieurs autres chevaux.
+
+Les voisins revinrent le féliciter. Ils pensaient que le vieil homme avait beaucoup de chance.
+
+Mais lui ne se hâta toujours pas de conclure :
+
+— Qui sait ? Ce n'est peut-être pas un bonheur.
+
+Puis son fils monta l'un des nouveaux chevaux, tomba malheureusement et se cassa la jambe.
+
+Tout le monde revint lui présenter ses condoléances.
+
+Ensuite, la guerre éclata. Beaucoup de jeunes hommes de la région durent partir au combat. Le fils, à cause de sa jambe blessée, n'eut pas à participer à cette guerre.
+
+L'oncle Viên s'arrêta et but une gorgée de thé.
+
+— Plus tard, on a appelé cette histoire « Tái ông thất mã ».
+
+Carbo leva la main.
+
+— J'ai une question !
+
+— Pose-la.
+
+— Est-ce que le cheval savait qu'il était en train de créer une histoire célèbre ?
+
+L'oncle Viên éclata de rire.
+
+— Je crois qu'il cherchait surtout où trouver de la bonne herbe.
+
+Oxy rit avec lui.
+
+— Peut-être qu'il ne savait même pas que tout le monde discutait de lui.
+
+Carbo hocha la tête :
+
+— Et pourtant, c'est lui le personnage principal !
+
+L'oncle Viên regarda par la fenêtre.
+
+— Cette histoire ne veut pas dire que, chaque fois qu'on perd quelque chose, on recevra plus tard quelque chose de mieux. Elle nous rappelle seulement de ne pas conclure trop vite sur tout l'avenir à partir d'un événement qui vient de se produire.
+
+Luna continua :
+
+— Parce qu'un événement peut produire beaucoup de conséquences. Certaines apparaissent tout de suite, d'autres seulement après longtemps. Et nous ne pouvons pas toutes les connaître à l'avance.
+
+Carbo regarda l'oncle Viên :
+
+— Alors, le vieil homme ne savait pas à l'avance que le cheval reviendrait ou que la guerre éclaterait ?
+
+— Non. Il ne se hâtait simplement pas de conclure avant de savoir ce qui allait arriver ensuite.
+
+Oxy posa son menton sur ses mains.
+
+— Mais si quelqu'un perd quelque chose de très important ? Faut-il lui dire de ne pas être triste, parce que peut-être, plus tard, il aura de la chance ?
+
+Mère Hydra secoua doucement la tête.
+
+— Non, ma chérie. Certaines pertes sont réelles, et certaines douleurs ne peuvent être échangées contre aucun bonheur. Quand quelqu'un est triste, ce dont il a besoin, c'est peut-être simplement d'une personne qui l'écoute, d'une main qui l'aide, ou d'un peu de temps.
+
+Carbo regarda Oxy.
+
+— Aujourd'hui, tu regrettes toujours le voyage prévu au départ ?
+
+— Oui, bien sûr.
+
+Carbo sortit le gâteau de son sac.
+
+— Alors, on mange le gâteau ?
+
+Oxy regarda le gâteau.
+
+— Tu l'as gardé depuis ce matin sans le manger ?
+
+— Je le gardais pour une occasion spéciale.
+
+— Et maintenant, c'est une occasion spéciale ?
+
+Carbo réfléchit.
+
+— On s'est perdus, on a rencontré un oncle technicien, on a réparé un appareil et on a vu une région de formation d'étoiles. Je crois que c'est assez spécial.
+
+Il cassa le gâteau en deux et en donna la moitié à Oxy.
+
+Oxy la prit, puis en cassa un petit morceau qu'elle lui redonna.
+
+Carbo regarda sa part de gâteau.
+
+— Hé, je viens de partager mon gâteau, et je reçois du gâteau ?
+
+Oxy sourit :
+
+— On dirait qu'aujourd'hui, tu as de la chance.
+
+Carbo en croqua un morceau.
+
+— Non ! C'est le résultat d'un accord très équitable.
+
+Toute la table éclata de rire.
+
+---
+
+Le lendemain matin, la pièce de rechange fut livrée.
+
+Luna termina la réparation et vérifia le système de navigation. Le vaisseau était prêt à poursuivre son voyage.
+
+L'oncle Viên raccompagna tout le groupe jusqu'à la porte.
+
+— La prochaine fois, si vous en avez l'occasion, venez visiter la station. Mais le mieux serait de ne pas attendre une panne du vaisseau pour venir !
+
+Carbo agita la main :
+
+— Je promets que la prochaine fois, nous viendrons comme prévu !
+
+Luna le regarda :
+
+— Très bien. Et nous vérifierons le système de navigation avant le départ.
+
+Oxy leva son appareil photo :
+
+— J'ai pris beaucoup de photos. Ce voyage n'était pas celui que j'espérais, mais je ne l'oublierai pas.
+
+Le vaisseau s'éloigna lentement de la station.
+
+Carbo regarda le petit dôme d'observation qui rapetissait au loin.
+
+Il voulait toujours aller à l'observatoire prévu au départ. Mais maintenant, il avait aussi un nouvel endroit où il voulait revenir.
+
+Carbo se tourna vers Mère Hydra :
+
+— Maman, au final, hier, c'était une journée de chance ou de malchance ?
+
+Sa maman sourit :
+
+— Tu connais peut-être déjà ta propre réponse.
+
+Carbo regarda Oxy, les photos dans l'appareil et le gâteau entièrement mangé.
+
+— Je crois… qu'hier, c'était une journée avec les deux.
+
+Il s'arrêta un instant, puis ajouta :
+
+— Mais je veux quand même que, la prochaine fois, le vaisseau ne tombe pas en panne !
+
+Luna éclata de rire :
+
+— Pour cela, nous allons essayer de très bien nous préparer.
+
+Carbo s'appuya contre la fenêtre.
+
+Certaines choses ne se passent pas comme on l'espérait. Nous pouvons les regretter, être déçus, et même avoir du chagrin. Mais parfois, le temps nous montre des conséquences que nous ne pouvions pas voir au début.
+
+L'important n'est pas de croire que toutes les mauvaises choses deviendront bonnes.
+
+C'est de comprendre que, lorsqu'un événement vient de se produire, son histoire n'est peut-être pas encore terminée.
+
+## 02 · La question centrale
+
+Un événement malheureux peut-il devenir une chance — ou son histoire n'est-elle simplement pas encore terminée, parce que nous n'en avons pas encore vu toutes les conséquences ?
+
+## 03 · Ce que raconte « Tái ông thất mã »
+
+Le conte ancien ne promet pas qu'une perte sera compensée. Le vieil homme ne connaissait pas l'avenir à l'avance ; il ne se hâtait simplement pas de conclure pendant que les conséquences continuaient de se déployer. Un événement peut produire beaucoup de conséquences : certaines arrivent tout de suite, d'autres plus tard, et personne ne les voit toutes à l'avance.
+
+Le voyage de Carbo est pareil : la panne de navigation est une vraie perte — la séance d'observation a été manquée — et elle ouvre en même temps sur une région de formation d'étoiles que le plan de départ ne contenait pas. Les deux choses sont vraies ensemble ; la nouvelle ne fait pas disparaître ce qui a été perdu.
+
+## 04 · Regretter et se réjouir à la fois
+
+Dire si quelque chose est une chance ou une malchance dépend des besoins, des buts et du moment de la personne qui juge. C'est pourquoi Carbo peut à la fois regretter le voyage manqué et se réjouir de ce qu'il vient de découvrir, sans contradiction. Conclure trop vite « aujourd'hui, c'est la malchance » ou « aujourd'hui, c'est la chance » coupe l'histoire en deux.
+
+## 05 · Les limites
+
+Il ne faut pas utiliser « qui sait, plus tard, ce sera peut-être une chance » pour écarter la tristesse de quelqu'un d'autre. Certaines pertes ne peuvent être échangées contre aucun bonheur ; dans ce cas, ce qu'il faut, c'est écouter, aider et laisser du temps. Et se préparer reste important : Luna vérifiera la navigation avant le prochain voyage, car comprendre les conséquences ne remplace pas la prévention des pannes.
+
+## 06 · Pour aller plus loin
+
+Lis aussi [La chance](/fr/wiki/good-luck/), [La malchance](/fr/wiki/bad-luck/) et [Le relatif](/fr/wiki/relative/) dans le Wiki CarboEvera.
