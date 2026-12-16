@@ -176,7 +176,32 @@ EXTRA_STORIES = [  # full Observatory articles added after the 20 migrated stori
      "summary":"Deux graines de haricot identiques grandissent différemment dans deux conditions — le groupe apprend que l'environnement façonne le développement sans le décider seul.",
      "question":"Deux graines identiques grandissent différemment : est-ce la graine elle-même, le jardin — ou la relation entre les deux ?",
      "keywords":["environment","adaptation","development"],
-     "url":"/fr/observatory/two-beans-and-two-gardens/"}}}]
+     "url":"/fr/observatory/two-beans-and-two-gardens/"}}},
+ {"id":"OBS-000024","slug":"the-small-stream-and-the-large-rock","primary_domain":"CHANGE",
+  "related_domains":["SYSTEMS","ACTION"],
+  "themes":["stability","change","persistence","erosion"],
+  "wiki_concepts":["CE-CON-000005","CE-CON-000006","CE-CON-000001","CE-CON-000002",
+                   "CE-CON-000003","CE-CON-000004"],
+  "planned_concepts":["EROSION","ABRASION","WEATHERING","PERSISTENCE","FEEDBACK"],
+  "content_type":"story","status":"published","published":"2026-12-16","updated":"2026-12-16",
+  "featured":True,"reading_minutes":8,"full":True,
+  "i18n":{
+   "vi":{"title":"Dòng nước nhỏ và tảng đá lớn",
+     "summary":"Một dòng suối nhỏ, một rãnh đá và câu tục ngữ Nước chảy đá mòn — cả nhóm học rằng thay đổi cần tác động thật, điều kiện phù hợp và thời gian đủ lâu.",
+     "question":"Một tác động nhỏ đến mức không nhìn thấy trong một buổi chiều, vì sao sau nhiều năm lại để lại dấu vết rõ ràng — và khi nào lặp lại mãi vẫn không tạo ra thay đổi?",
+     "keywords":["stability","change","persistence","erosion"],
+     "url":"/vi/observatory/the-small-stream-and-the-large-rock/"},
+   "en":{"title":"The Small Stream and the Large Rock",
+     "summary":"A small stream, a groove in the rock, and the proverb that flowing water wears away stone — the group learns that change needs a real effect, suitable conditions, and enough time.",
+     "question":"How can an effect too small to see in one afternoon leave a clear mark after many years — and when does endless repetition still create no change?",
+     "keywords":["stability","change","persistence","erosion"],
+     "url":"/en/observatory/the-small-stream-and-the-large-rock/"},
+   "fr":{"title":"Le petit ruisseau et le grand rocher",
+     "summary":"Un petit ruisseau, une rainure dans la pierre et le proverbe de l'eau qui use la pierre — le groupe apprend que le changement demande un effet réel, des conditions favorables et assez de temps.",
+     "question":"Comment un effet trop petit pour être vu en un après-midi peut-il laisser une trace claire après de nombreuses années — et quand la répétition sans fin ne crée-t-elle toujours aucun changement ?",
+     "keywords":["stability","change","persistence","erosion"],
+     "url":"/fr/observatory/the-small-stream-and-the-large-rock/"}}}]
+
 CONCEPT_SLUG = {"CE-CON-000001":"good-luck","CE-CON-000002":"bad-luck","CE-CON-000003":"good",
  "CE-CON-000004":"bad","CE-CON-000005":"relative","CE-CON-000006":"absolute"}
 CONCEPT_LABEL = {"CE-CON-000001":("May mắn","Good Luck","La chance"),"CE-CON-000002":("Xui xẻo","Bad Luck","La malchance"),

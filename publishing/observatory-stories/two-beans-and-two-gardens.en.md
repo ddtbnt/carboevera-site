@@ -147,7 +147,7 @@ To understand an individual, learn both its characteristics and the conditions i
 - [Good Luck](/en/wiki/good-luck/), [Bad Luck](/en/wiki/bad-luck/), [Good](/en/wiki/good/), [Bad](/en/wiki/bad/) — the layer of evaluation by subject and circumstance.
 - Planned concepts, no Wiki article yet: ENVIRONMENT, ADAPTATION, DEVELOPMENT, NATURE AND NURTURE, SYSTEM, FEEDBACK.
 - Planned Biology simulation: "The same seed — different environments" — vary light, water and nutrients to observe plant growth. Not yet published, no link yet.
-- The five-proverb series on Relative – Absolute: story 01 [The Strange Shadow in the Garden](/en/observatory/the-strange-shadow-in-the-garden/) (The Blind Men and the Elephant); story 02 [The Kite That Did Not Fly as Planned](/en/observatory/the-kite-that-did-not-fly-as-planned/) (Man proposes, Heaven disposes); story 04 "Water wears away stone", story 05 "No family stays rich for three generations, none stays poor for three lifetimes" — planned, not yet published.
+- The five-proverb series on Relative – Absolute: story 01 [The Strange Shadow in the Garden](/en/observatory/the-strange-shadow-in-the-garden/) (The Blind Men and the Elephant); story 02 [The Kite That Did Not Fly as Planned](/en/observatory/the-kite-that-did-not-fly-as-planned/) (Man proposes, Heaven disposes); story 04 [The Small Stream and the Large Rock](/en/observatory/the-small-stream-and-the-large-rock/) (flowing water wears away stone); story 05 "No family stays rich for three generations, none stays poor for three lifetimes" — planned, not yet published.
 
 ## References
 

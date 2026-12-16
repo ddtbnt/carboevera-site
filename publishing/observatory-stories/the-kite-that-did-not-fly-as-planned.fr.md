@@ -164,7 +164,7 @@ Le cerf-volant sur l'herbe ne prouve ni que le groupe a mal fait, ni que l'effor
 - [Absolu](/fr/wiki/absolute/) — l'invariance dans une portée définie.
 - [La chance](/fr/wiki/good-luck/) et [La malchance](/fr/wiki/bad-luck/) — des résultats en partie hors de contrôle, jugés par le sujet.
 - [Le bien](/fr/wiki/good/) et [Le mal](/fr/wiki/bad/) — la couche d'évaluation sur le même résultat.
-- La série des cinq proverbes sur Relatif – Absolu : histoire 01 [L'ombre étrange dans le jardin](/fr/observatory/the-strange-shadow-in-the-garden/) (Les aveugles et l'éléphant) ; histoire 03 [Deux haricots et deux jardins](/fr/observatory/two-beans-and-two-gardens/) (Dans une calebasse, rond ; dans un tube, long) ; histoire 04 « L'eau use la pierre », histoire 05 « Nul riche trois générations, nul pauvre trois vies » — prévues, pas encore publiées.
+- La série des cinq proverbes sur Relatif – Absolu : histoire 01 [L'ombre étrange dans le jardin](/fr/observatory/the-strange-shadow-in-the-garden/) (Les aveugles et l'éléphant) ; histoire 03 [Deux haricots et deux jardins](/fr/observatory/two-beans-and-two-gardens/) (Dans une calebasse, rond ; dans un tube, long) ; histoire 04 [Le petit ruisseau et le grand rocher](/fr/observatory/the-small-stream-and-the-large-rock/) (l'eau qui coule use la pierre) ; histoire 05 « Nul riche trois générations, nul pauvre trois vies » — prévues, pas encore publiées.
 
 ## Références
 

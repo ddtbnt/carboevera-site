@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="preface";window.CE_CONTENT_ID="preface";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
+<title>The Small Stream and the Large Rock | CarboEvera</title><meta name="description" content="A small stream, a groove in the rock, and the proverb that flowing water wears away stone — the group learns that change needs a real effect, suitable conditions, and enough time."><link rel="canonical" href="https://carboevera.com/en/observatory/the-small-stream-and-the-large-rock/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/observatory/the-small-stream-and-the-large-rock/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/observatory/the-small-stream-and-the-large-rock/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/observatory/the-small-stream-and-the-large-rock/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/observatory/the-small-stream-and-the-large-rock/"><style>
+.obs-wrap{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}
+.obs-hero{padding:2.2rem 0 1rem}.obs-hero h1{font-size:2em;line-height:1.2;margin:.3em 0}
+.obs-kicker{letter-spacing:.12em;text-transform:uppercase;font-size:.72em;opacity:.75}
+.obs-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0}
+.obs-domain,.obs-card{border:1px solid var(--border,#8884);border-radius:16px;padding:1.1rem;background:var(--surface,transparent)}
+.obs-domain button{all:unset;cursor:pointer;display:block;width:100%}
+.obs-count{font-size:.8em;opacity:.75}.obs-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.obs-toolbar input,.obs-toolbar select{font:inherit;font-size:.85em;padding:.5em .8em;border-radius:999px;border:1px solid var(--border,#8888);background:transparent;color:inherit}
+.obs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.obs-card h3{margin:.4em 0}.obs-q{font-style:italic}.obs-meta{font-size:.75em;opacity:.8}
+.obs-pill{display:inline-block;border:1px solid var(--border,#8888);border-radius:999px;padding:.05em .7em;margin:.15em;font-size:.72em}
+.obs-article p{margin:0 0 1em;overflow-wrap:anywhere}.obs-article a,.obs-article li{overflow-wrap:anywhere}.obs-layer{border-left:4px solid var(--gold2,#c9a227);padding:.4rem 1rem;margin:1rem 0}
+.obs-boundary{border:1px dashed var(--border,#8888);border-radius:16px;padding:1rem}
+.obs-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2rem 0}
+.obs-fontbtn{font:inherit;border:1px solid var(--border,#8888);background:transparent;color:inherit;border-radius:999px;padding:.2em .9em;cursor:pointer}
+.obs-part-label{display:inline-block;letter-spacing:.12em;text-transform:uppercase;font-size:.72em;font-weight:700;border:1px solid var(--gold2,#c9a227);color:var(--gold2,#c9a227);border-radius:999px;padding:.25em 1em;margin:1.2rem 0 .4rem}
+.obs-story-part{border:1px solid var(--border,#8884);border-radius:20px;padding:1.2rem 1.4rem;background:var(--surface,transparent)}
+.obs-end{text-align:center;letter-spacing:.2em;opacity:.75;margin:1.4rem 0 .2rem}
+.obs-divider{border:0;border-top:3px double var(--gold2,#c9a227);margin:2.6rem 0 0}
+.obs-cover{margin:1.2rem 0}.obs-cover img{width:100%;height:auto;display:block;border-radius:16px}
+.obs-cover figcaption{font-size:.8em;opacity:.8;margin-top:.45rem;text-align:center}
+.cehub-thumb{display:block}.cehub-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
+.obs-print-head{display:none}
+@media print{
+ @page{margin:18mm 16mm}
+ body *{visibility:hidden}
+ .obs-story-part,.obs-story-part *{visibility:visible}
+ .obs-story-part{position:absolute;inset:0 auto auto 0;width:100%;border:0;border-radius:0;padding:0;background:#fff;color:#111;font-size:12pt;line-height:1.65}
+ .obs-story-part a{color:#111;text-decoration:none}
+ .obs-print-head{display:block;visibility:visible;margin-bottom:1.2rem}
+ .obs-print-head h1{font-size:20pt;margin:.2em 0}
+ .obs-print-head p{font-size:10pt;color:#444;margin:.2em 0}
+ .obs-cover img{max-height:82mm;object-fit:cover;border-radius:0}
+ .obs-cover figcaption{font-size:9pt;color:#444}
+ .obs-no-print{display:none!important}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Small Stream and the Large Rock", "description": "A small stream, a groove in the rock, and the proverb that flowing water wears away stone — the group learns that change needs a real effect, suitable conditions, and enough time.", "inLanguage": "en", "url": "https://carboevera.com/en/observatory/the-small-stream-and-the-large-rock/", "isPartOf": {"@type": "CollectionPage", "url": "https://carboevera.com/en/observatory/"}}</script></head>
+<body data-era="brand">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/en/">Carbo<span>Evera</span></a>
+<nav aria-label="Main">
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Library ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Library"><div class="mega-head"><span class="t">📚 Library</span><span class="s">10 books · 30 sagas · 4.54 billion years</span><button class="x" id="megaClose" aria-label="Close library menu">✕</button></div><div class="mega-grid"><a class="mega-preface" href="/en/preface/">📖 Preface — read first</a><div class="mega-vol" style="--era:#7C5CFF"><a href="/en/ages/vol-000/"><img class="vic" data-icon="vol-000" alt="" width="76" height="76"><span><span class="vn">Book 1 · Before Earth</span><span class="vw">4.6 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-001/"><b>1</b>The Star That Made Us</a></li><li><a href="/en/sagas/saga-002/"><b>2</b>The Gathering Dust</a></li><li><a href="/en/sagas/saga-003/"><b>3</b>A Young Yellow Sun</a></li></ul></div><div class="mega-vol" style="--era:#E4572E"><a href="/en/ages/vol-001/"><img class="vic" data-icon="vol-001" alt="" width="76" height="76"><span><span class="vn">Book 2 · Hadean</span><span class="vw">4.6 – 4.0 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-004/"><b>4</b>The Molten World</a></li><li><a href="/en/sagas/saga-005/"><b>5</b>When Oceans Fell</a></li><li><a href="/en/sagas/saga-006/"><b>6</b>The First Quiet Shore</a></li></ul></div><div class="mega-vol" style="--era:#2EA6C9"><a href="/en/ages/vol-002/"><img class="vic" data-icon="vol-002" alt="" width="76" height="76"><span><span class="vn">Book 3 · Archean</span><span class="vw">4.0 – 2.5 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-007/"><b>7</b>The Warm Shallow Sea</a></li><li><a href="/en/sagas/saga-008/"><b>8</b>The First Copy</a></li><li><a href="/en/sagas/saga-009/"><b>9</b>Mats of Green</a></li></ul></div><div class="mega-vol" style="--era:#5B8DEF"><a href="/en/ages/vol-003/"><img class="vic" data-icon="vol-003" alt="" width="76" height="76"><span><span class="vn">Book 4 · Proterozoic</span><span class="vw">2.5 billion – 541 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-010/"><b>10</b>The Great Breath</a></li><li><a href="/en/sagas/saga-011/"><b>11</b>Cells Within Cells</a></li><li><a href="/en/sagas/saga-012/"><b>12</b>The Frozen World</a></li></ul></div><div class="mega-vol" style="--era:#4CAF7D"><a href="/en/ages/vol-004/"><img class="vic" data-icon="vol-004" alt="" width="76" height="76"><span><span class="vn">Book 5 · Paleozoic</span><span class="vw">541 – 252 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-013/"><b>13</b>Shells and Eyes</a></li><li><a href="/en/sagas/saga-014/"><b>14</b>The First Forests</a></li><li><a href="/en/sagas/saga-015/"><b>15</b>Feet on the Shore</a></li></ul></div><div class="mega-vol" style="--era:#D9A441"><a href="/en/ages/vol-005/"><img class="vic" data-icon="vol-005" alt="" width="76" height="76"><span><span class="vn">Book 6 · Mesozoic</span><span class="vw">252 – 66 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-016/"><b>16</b>The Age of Giants</a></li><li><a href="/en/sagas/saga-017/"><b>17</b>Wings</a></li><li><a href="/en/sagas/saga-018/"><b>18</b>The Day the Sky Fell</a></li></ul></div><div class="mega-vol" style="--era:#E07B39"><a href="/en/ages/vol-006/"><img class="vic" data-icon="vol-006" alt="" width="76" height="76"><span><span class="vn">Book 7 · Paleogene</span><span class="vw">66 – 23 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-019/"><b>19</b>Small and Warm</a></li><li><a href="/en/sagas/saga-020/"><b>20</b>Forests Return</a></li><li><a href="/en/sagas/saga-021/"><b>21</b>The First Primates</a></li></ul></div><div class="mega-vol" style="--era:#B59A5B"><a href="/en/ages/vol-007/"><img class="vic" data-icon="vol-007" alt="" width="76" height="76"><span><span class="vn">Book 8 · Neogene</span><span class="vw">23 – 2.6 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-022/"><b>22</b>The Spreading Grass</a></li><li><a href="/en/sagas/saga-023/"><b>23</b>Standing Up</a></li><li><a href="/en/sagas/saga-024/"><b>24</b>The Curious Ape</a></li></ul></div><div class="mega-vol" style="--era:#4E9BD8"><a href="/en/ages/vol-008/"><img class="vic" data-icon="vol-008" alt="" width="76" height="76"><span><span class="vn">Book 9 · Quaternary</span><span class="vw">2.6 million years ago – today</span></span></a><ul><li><a href="/en/sagas/saga-025/"><b>25</b>Fire and Ice</a></li><li><a href="/en/sagas/saga-026/"><b>26</b>The Storytellers</a></li><li><a href="/en/sagas/saga-027/"><b>27</b>The Child of Stars</a></li></ul></div><div class="mega-vol" style="--era:#6C7BFF"><a href="/en/ages/vol-009/"><img class="vic" data-icon="vol-009" alt="" width="76" height="76"><span><span class="vn">Book 10 · Humanity & Beyond</span><span class="vw">Today – tomorrow</span></span></a><ul><li><a href="/en/sagas/saga-028/"><b>28</b>The Woven World</a></li><li><a href="/en/sagas/saga-029/"><b>29</b>Guardians</a></li><li><a href="/en/sagas/saga-030/"><b>30</b>Beyond</a></li></ul></div></div></div></span>
+<a class="desk" href="/en/read/">Read</a><a class="desk" href="/en/learn/">Learn</a><a class="desk" href="/adventure/">Play &amp; Discover</a><a class="desk ce-apps-nav" data-ce-apps-nav href="/en/apps/">Apps</a><a data-knowledge-review class="desk" href="/en/wiki/">Encyclopedia</a><a class="desk" href="/en/observatory/">Observatory</a>
+<span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose theme">🎨 <span class="tlabel">Theme</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Choose theme">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Classic Blue<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>White<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Dark<span class="check" aria-hidden="true"></span></button>
+</span></span>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> EN <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Choose language">
+<a href="/en/observatory/two-beans-and-two-gardens/" data-ce-lang="en" aria-current="true"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/observatory/two-beans-and-two-gardens/" data-ce-lang="vi"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/observatory/two-beans-and-two-gardens/" data-ce-lang="fr"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<hr class="lang-div">
+<div class="lang-soon-label">Coming soon</div>
+<span class="lang-soon">🇨🇳 简体中文</span>
+<span class="lang-soon">🇯🇵 日本語</span>
+<a class="lang-vote" href="/en/feedback/">Vote for the next language →</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+</nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Close menu">✕</button>
+<h3 style="margin-top:0">CarboEvera</h3>
+<a data-ce-apps-drawer href="/en/apps/">Apps</a><a href="/en/wiki/">Encyclopedia</a><a href="/en/observatory/">Observatory</a><a href="/en/">Library home</a><a href="/en/preface/">📖 Preface — read first</a><a href="/en/read/">Reading room</a><a href="/adventure/">Play &amp; Discover</a><a href="/en/dashboard/">🌱 My Journey</a><a href="/en/about/">About</a><h3><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Book 1 — Before Earth</h3><a href="/en/ages/vol-000/">Book page</a><a class="saga" href="/en/sagas/saga-001/">1. The Star That Made Us</a><a class="saga" href="/en/sagas/saga-002/">2. The Gathering Dust</a><a class="saga" href="/en/sagas/saga-003/">3. A Young Yellow Sun</a><h3><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Book 2 — Hadean</h3><a href="/en/ages/vol-001/">Book page</a><a class="saga" href="/en/sagas/saga-004/">4. The Molten World</a><a class="saga" href="/en/sagas/saga-005/">5. When Oceans Fell</a><a class="saga" href="/en/sagas/saga-006/">6. The First Quiet Shore</a><h3><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Book 3 — Archean</h3><a href="/en/ages/vol-002/">Book page</a><a class="saga" href="/en/sagas/saga-007/">7. The Warm Shallow Sea</a><a class="saga" href="/en/sagas/saga-008/">8. The First Copy</a><a class="saga" href="/en/sagas/saga-009/">9. Mats of Green</a><h3><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Book 4 — Proterozoic</h3><a href="/en/ages/vol-003/">Book page</a><a class="saga" href="/en/sagas/saga-010/">10. The Great Breath</a><a class="saga" href="/en/sagas/saga-011/">11. Cells Within Cells</a><a class="saga" href="/en/sagas/saga-012/">12. The Frozen World</a><h3><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Book 5 — Paleozoic</h3><a href="/en/ages/vol-004/">Book page</a><a class="saga" href="/en/sagas/saga-013/">13. Shells and Eyes</a><a class="saga" href="/en/sagas/saga-014/">14. The First Forests</a><a class="saga" href="/en/sagas/saga-015/">15. Feet on the Shore</a><h3><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Book 6 — Mesozoic</h3><a href="/en/ages/vol-005/">Book page</a><a class="saga" href="/en/sagas/saga-016/">16. The Age of Giants</a><a class="saga" href="/en/sagas/saga-017/">17. Wings</a><a class="saga" href="/en/sagas/saga-018/">18. The Day the Sky Fell</a><h3><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Book 7 — Paleogene</h3><a href="/en/ages/vol-006/">Book page</a><a class="saga" href="/en/sagas/saga-019/">19. Small and Warm</a><a class="saga" href="/en/sagas/saga-020/">20. Forests Return</a><a class="saga" href="/en/sagas/saga-021/">21. The First Primates</a><h3><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Book 8 — Neogene</h3><a href="/en/ages/vol-007/">Book page</a><a class="saga" href="/en/sagas/saga-022/">22. The Spreading Grass</a><a class="saga" href="/en/sagas/saga-023/">23. Standing Up</a><a class="saga" href="/en/sagas/saga-024/">24. The Curious Ape</a><h3><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Book 9 — Quaternary</h3><a href="/en/ages/vol-008/">Book page</a><a class="saga" href="/en/sagas/saga-025/">25. Fire and Ice</a><a class="saga" href="/en/sagas/saga-026/">26. The Storytellers</a><a class="saga" href="/en/sagas/saga-027/">27. The Child of Stars</a><h3><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Book 10 — Humanity & Beyond</h3><a href="/en/ages/vol-009/">Book page</a><a class="saga" href="/en/sagas/saga-028/">28. The Woven World</a><a class="saga" href="/en/sagas/saga-029/">29. Guardians</a><a class="saga" href="/en/sagas/saga-030/">30. Beyond</a>
+</aside>
+
+<main id="main"><div class="obs-wrap obs-article" id="obsArticle">
+<p class="obs-meta"><a href="/en/observatory/">Observatory</a> · OBS-000024 ·
+Time &amp; Change · 8 min read
+</p>
+<h1>The Small Stream and the Large Rock</h1>
+<p><button class="obs-fontbtn" type="button" onclick="obsFont(-1)">A−</button>
+<button class="obs-fontbtn" type="button" onclick="obsFont(1)">A+</button></p><p><span class="obs-part-label">Part I · The Story</span> <button class="obs-fontbtn obs-no-print" type="button" onclick="window.print()">⎙ Print / Download story PDF</button></p><section class="obs-story-part"><div class="obs-print-head"><p>CarboEvera Observatory · OBS-000024</p><h1>The Small Stream and the Large Rock</h1><p>https://carboevera.com/en/observatory/the-small-stream-and-the-large-rock/ · 2026-12-16</p></div><h2>01 · The Story</h2>
+<p><em>Observatory · Stability, change, and the conditions that sustain them</em></p>
+<p>One afternoon, Carbo, Nitro, Byte, Oxy, and Gravix were playing beside a small stream near the garden.</p>
+<p>Nitro picked up a large stone, set it in the middle of the current, and cried:</p>
+<p>&quot;Hey! Let&#x27;s see what a little stream like this can do to a stone!&quot;</p>
+<p>Gravix looked at the stone and laughed:</p>
+<p>&quot;Are you joking? A stone that big — water could flow all day and probably change nothing!&quot;</p>
+<p>Nitro would not give in:</p>
+<p>&quot;Then let&#x27;s try!&quot;</p>
+<p>The group found a flat stone, placed it under the current, and watched.</p>
+<p>A little later, Nitro bent down to check:</p>
+<p>&quot;Nothing has changed!&quot;</p>
+<p>Byte took out a magnifying glass and examined the stone&#x27;s surface closely:</p>
+<p>&quot;True, no noticeable difference yet. But perhaps we need to watch for longer.&quot;</p>
+<p>Oxy pointed at a boulder near the bank:</p>
+<p>&quot;Look! There is a small groove on that rock. Who made it, I wonder?&quot;</p>
+<p>Carbo came closer. Water from a crack above was falling onto exactly one spot on the boulder, drop by drop, steadily.</p>
+<p>&quot;How strange! Can such a small stream really carve a groove in rock?&quot;</p>
+<p>Just then an elderly stonemason who was repairing the stone steps nearby came over.</p>
+<p>He followed Carbo&#x27;s pointing hand and smiled:</p>
+<p>&quot;Are you wondering about this groove?&quot;</p>
+<p>Carbo nodded:</p>
+<p>&quot;Yes! Water is so soft, and rock is so hard. How can water change rock at all?&quot;</p>
+<p>The stonemason sat down beside the boulder:</p>
+<p>&quot;Look carefully — is the water carrying anything with it?&quot;</p>
+<p>Byte watched for a moment, then answered:</p>
+<p>&quot;There are tiny grains of sand drifting with the current!&quot;</p>
+<p>The old man nodded:</p>
+<p>&quot;Exactly. Flowing water can carry sand and small particles. They collide and rub against the rock&#x27;s surface over a long time. Water can also slowly dissolve some kinds of rock. Little by little, the surface changes.&quot;</p>
+<p>Nitro&#x27;s eyes widened:</p>
+<p>&quot;But how long does it take to make a groove like this?&quot;</p>
+<p>&quot;It may take many years, perhaps longer, depending on the rock, the amount of water, and the conditions around it.&quot;</p>
+<p>Gravix looked at the stream and asked:</p>
+<p>&quot;So if water just keeps flowing, will the rock wear away completely?&quot;</p>
+<p>The stonemason laughed:</p>
+<p>&quot;Not that simple. Rocks differ in hardness, currents differ in strength. Whether the water carries sand, whether the flow concentrates on one spot — all of that affects the process.&quot;</p>
+<p>Carbo bent over the stream:</p>
+<p>&quot;So what matters is not only that water flows, but how it acts and the conditions that sustain that action?&quot;</p>
+<p>The stonemason smiled:</p>
+<p>&quot;You observe quite well!&quot;</p>
+<p>Oxy looked at the groove and said:</p>
+<p>&quot;How strange! Something so small we barely notice it each day can leave such a clear mark after many years.&quot;</p>
+<p>The stonemason looked at the stream:</p>
+<p>&quot;People long ago observed this too, and summed it up in a proverb: &#x27;Flowing water wears away stone.&#x27;&quot;</p>
+<p>Nitro asked at once:</p>
+<p>&quot;Does that mean if we keep doing something forever, we are sure to succeed?&quot;</p>
+<p>The stonemason shook his head:</p>
+<p>&quot;Not necessarily. If we keep doing something the wrong way, we may only waste time. To create change, we need a suitable method, suitable conditions, and enough sustained time.&quot;</p>
+<p>Byte opened a notebook:</p>
+<p>&quot;So repetition alone is not enough. We also have to check whether each attempt actually creates an effect?&quot;</p>
+<p>&quot;Exactly!&quot; said the old man. &quot;And sometimes we need patience, because results do not appear right before our eyes.&quot;</p>
+<p>Carbo looked back at the stone the group had placed under the current:</p>
+<p>&quot;Perhaps we cannot see the change after one afternoon. But if we watch longer, we may notice things we never paid attention to before.&quot;</p>
+<p>Gravix laughed:</p>
+<p>&quot;Then let&#x27;s come back tomorrow to check!&quot;</p>
+<p>Nitro objected at once:</p>
+<p>&quot;Tomorrow we won&#x27;t see any difference! How about coming back in a thousand years?&quot;</p>
+<p>The whole group burst out laughing.</p>
+<p>The stonemason laughed too:</p>
+<p>&quot;If you remember that appointment, good. But don&#x27;t forget: some changes need a very long time. What matters is understanding what you are doing and why you keep doing it.&quot;</p>
+<p>On the stream, the water kept quietly flowing over the flat stones.</p>
+<p>Carbo watched it and wondered:</p>
+<p>&quot;How many changes are happening around us that our eyes have not yet had time to notice?&quot;</p><p class="obs-end">— End of story —</p></section><hr class="obs-divider"><p><span class="obs-part-label">Part II · Explanation &amp; Exploration</span></p><section class="obs-explain-part"><h2>02 · The Central Question</h2>
+<p>How can an effect too small to see in one afternoon leave a clear mark after many years — and when does endless repetition still create no change? This is story 04 in the five-story series on <a href="/en/wiki/relative/">Relative</a> and <a href="/en/wiki/absolute/">Absolute</a>: stability, change, and the conditions that sustain them.</p>
+<h2>03 · The Science: How Water Wears Rock</h2>
+<p>Flowing water does not wear rock by being &quot;soft&quot;. The current carries sand, gravel, and particles; they collide, rub, roll, and slide over the rock surface like sandpaper — geology calls this abrasion. Water also sweeps away loosened fragments, and with some rocks such as limestone, slightly acidic water slowly dissolves minerals (solution) [1][2]. The wearing rate therefore depends on conditions: the rock&#x27;s hardness and fractures, the flow&#x27;s volume and speed, how much sand it carries, whether the flow concentrates on one spot or spreads out, and how long it acts. Without sand, with a weak current, or with a sediment cover shielding the surface, the process slows markedly [2].</p>
+<h2>04 · Relative and Absolute in the Groove</h2>
+<p>&quot;The boulder does not change&quot; is true only within one afternoon of watching: at that time scale, the change is smaller than the eye can notice. Stretch the time scale and the same boulder is changing — the conclusion is <a href="/en/wiki/relative/">relative</a> to the conditions of observation and action. Conversely, the mechanisms of abrasion and dissolution operate stably within their scope: enough sand, enough flow, enough time, and the rock surface wears — the <a href="/en/wiki/absolute/">absolute</a> side within a defined scope. The proverb &quot;Flowing water wears away stone&quot; is folk experience about persistence, not evidence that people long ago held a theory of relative and absolute; the story uses it to open a question, not to prove one.</p>
+<h2>05 · Limits: Repetition Is Not Enough</h2>
+<ul><li><strong>Repeating the wrong way creates no change.</strong> Water flowing beside the boulder, or carrying no sand, leaves little mark even in a thousand years; doing something the wrong way forever mostly wastes time.</li><li><strong>Not every rock wears the same way.</strong> Rock type, fractures, current, and climate give different rates; do not generalize from one groove to every case.</li><li><strong>Patience does not replace checking.</strong> Byte&#x27;s notebook and returning to observe are what show whether the effect is real; the feeling of &quot;trying hard&quot; is not yet evidence of progress. Whether a result arrives is also <a href="/en/wiki/good-luck/">good luck</a> or <a href="/en/wiki/bad-luck/">bad luck</a> as judged by the subject, and whether repetition is <a href="/en/wiki/good/">good</a> or <a href="/en/wiki/bad/">bad</a> depends on whether it creates a real effect under the actual conditions.</li></ul>
+<h2>06 · Reflection</h2>
+<p>In the work you are doing, does your &quot;stream&quot; carry any &quot;grains of sand&quot; — does each repetition create a measurable effect, at the exact spot that needs to change, and what conditions are sustaining your flow or deflecting it?</p>
+<h2>07 · Explore Further</h2>
+<ul><li><a href="/en/wiki/relative/">Relative</a> — outcomes depend on relations, conditions, and the scale of observation.</li><li><a href="/en/wiki/absolute/">Absolute</a> — mechanisms stable within a defined scope.</li><li><a href="/en/wiki/good-luck/">Good Luck</a>, <a href="/en/wiki/bad-luck/">Bad Luck</a>, <a href="/en/wiki/good/">Good</a>, <a href="/en/wiki/bad/">Bad</a> — the layer of evaluation by subject and circumstance.</li><li>Planned concepts, no Wiki article yet: EROSION, ABRASION, WEATHERING, PERSISTENCE, FEEDBACK.</li><li>The five-proverb series on Relative and Absolute: story 01 <a href="/en/observatory/the-strange-shadow-in-the-garden/">The Strange Shadow in the Garden</a> (the blind men and the elephant); story 02 <a href="/en/observatory/the-kite-that-did-not-fly-as-planned/">The Kite That Did Not Fly as Planned</a> (man proposes, heaven disposes); story 03 <a href="/en/observatory/two-beans-and-two-gardens/">Two Beans and Two Gardens</a> (round in a gourd, long in a tube); story 05 &quot;No family stays rich for three generations, none stays poor for three generations&quot; — planned, not yet published.</li></ul>
+<h2>References</h2>
+<p>[1] National Geographic Education, &quot;Erosion&quot; — erosion and weathering, liquid water as the main agent of erosion: https://education.nationalgeographic.org/resource/erosion/</p>
+<p>[2] Geosciences LibreTexts, &quot;10.3: Geologic Work of Streams&quot; — four ways streams erode: solution, hydraulic plucking, abrasion, and attrition: https://geo.libretexts.org/Courses/De_Anza_College/Physical_Geography%3A_Learning_about_our_Earth&#x27;s_treasures/10%3A_Landforms_Carved_by_Rivers/10.03%3A_Geologic_Work_of_Streams</p>
+</section><h3>Related stories</h3><ul><li><a href="/en/observatory/story-001/">Nitro and the Day the Universe Got Mad</a></li><li><a href="/en/observatory/story-002/">Carbo and the Ship That Lost Its Way</a></li><li><a href="/en/observatory/story-003/">One Rain, Three Parties</a></li></ul>
+<nav class="obs-nav"><a href="/en/observatory/two-beans-and-two-gardens/">← Previous story: Two Beans and Two Gardens</a></nav></div></main><script>let obsScale=parseFloat(localStorage.getItem('ce-obs-scale')||'1');
+function obsFont(d){obsScale=Math.min(1.6,Math.max(.8,obsScale+d*.1));
+localStorage.setItem('ce-obs-scale',obsScale);applyObs();}
+function applyObs(){document.getElementById('obsArticle').style.fontSize=
+'calc(var(--ce-body-size) * '+obsScale+')';}applyObs();</script><footer class="site"><div class="wrap foot">
+<div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Free to read · All rights reserved.</div>
+<div><a href="/en/dashboard/">My Journey</a> · <a href="/en/stats/">📊 Site statistics</a> · <a href="/en/about/">About &amp; privacy</a> · <a href="/adventure/">Play &amp; Discover</a> · <a href="/en/feedback/">Reader feedback</a></div>
+</div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
+<script src="/icons-data.js" defer></script>
+<script src="/reader.js" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
+</body></html>

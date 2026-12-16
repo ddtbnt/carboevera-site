@@ -147,7 +147,7 @@ Pour comprendre un individu, apprenez à la fois ses caractéristiques et les co
 - [La chance](/fr/wiki/good-luck/), [La malchance](/fr/wiki/bad-luck/), [Le bien](/fr/wiki/good/), [Le mal](/fr/wiki/bad/) — le niveau d'évaluation selon le sujet et les circonstances.
 - Concepts prévus, pas encore d'article Wiki : ENVIRONMENT, ADAPTATION, DEVELOPMENT, NATURE AND NURTURE, SYSTEM, FEEDBACK.
 - Simulation de Biologie prévue : « La même graine — des environnements différents » — varier lumière, eau et nutriments pour observer la croissance des plantes. Pas encore publiée, pas encore de lien.
-- La série de cinq proverbes sur Relatif – Absolu : histoire 01 [L'ombre étrange dans le jardin](/fr/observatory/the-strange-shadow-in-the-garden/) (Les aveugles et l'éléphant) ; histoire 02 [Le cerf-volant qui n'a pas volé comme prévu](/fr/observatory/the-kite-that-did-not-fly-as-planned/) (L'homme propose, le Ciel dispose) ; histoire 04 « L'eau use la pierre », histoire 05 « Aucune famille ne reste riche trois générations, aucune ne reste pauvre trois vies » — prévues, pas encore publiées.
+- La série de cinq proverbes sur Relatif – Absolu : histoire 01 [L'ombre étrange dans le jardin](/fr/observatory/the-strange-shadow-in-the-garden/) (Les aveugles et l'éléphant) ; histoire 02 [Le cerf-volant qui n'a pas volé comme prévu](/fr/observatory/the-kite-that-did-not-fly-as-planned/) (L'homme propose, le Ciel dispose) ; histoire 04 [Le petit ruisseau et le grand rocher](/fr/observatory/the-small-stream-and-the-large-rock/) (l'eau qui coule use la pierre) ; histoire 05 « Aucune famille ne reste riche trois générations, aucune ne reste pauvre trois vies » — prévues, pas encore publiées.
 
 ## Références
 
