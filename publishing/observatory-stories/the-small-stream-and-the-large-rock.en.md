@@ -46,6 +46,8 @@ Carbo nodded:
 
 The stonemason sat down beside the boulder:
 
+[[OBS-IMAGE]]
+
 "Look carefully — is the water carrying anything with it?"
 
 Byte watched for a moment, then answered:

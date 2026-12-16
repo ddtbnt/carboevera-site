@@ -46,6 +46,8 @@ Carbo hocha la tête :
 
 Le tailleur de pierre s'assit près du rocher :
 
+[[OBS-IMAGE]]
+
 « Regardez bien : l'eau transporte-t-elle quelque chose avec elle ? »
 
 Byte observa un moment, puis répondit :

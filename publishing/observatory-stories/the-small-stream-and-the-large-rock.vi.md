@@ -46,6 +46,8 @@ Carbo gật đầu:
 
 Bác thợ đá ngồi xuống bên tảng đá:
 
+[[OBS-IMAGE]]
+
 — Các cháu thử nhìn kỹ xem, dòng nước có mang theo thứ gì không?
 
 Byte quan sát một lúc rồi đáp:
