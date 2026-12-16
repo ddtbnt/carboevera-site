@@ -64,8 +64,6 @@
 <h1><span style="color:#2563EB">Aa</span> English</h1>
 <p>Tiếng Anh — Word DNA: gốc từ, tiền tố, hậu tố, họ từ</p><section class="lx-card lx-dash" aria-label="Bảng điều khiển" data-lx-learning="en">
 <p class="lx-dash-row"><strong>Ngôn ngữ đang học:</strong> <a class="lx-chip" data-lx-learning-chip="en" href="/vi/learn/languages/english/">English</a><a class="lx-chip" data-lx-learning-chip="fr" href="/vi/learn/languages/french/">Français</a><a class="lx-chip" data-lx-learning-chip="vi" href="/vi/learn/languages/vietnamese/">Tiếng Việt</a></p>
-<p class="lx-dash-row"><strong>Chế độ học:</strong> <button type="button" class="lx-chip" data-lx-mode-btn="immersion" aria-pressed="false">Nhập vai (chỉ ngôn ngữ học)</button><button type="button" class="lx-chip" data-lx-mode-btn="bilingual" aria-pressed="false">Song ngữ</button><button type="button" class="lx-chip" data-lx-mode-btn="assisted" aria-pressed="false">Có hỗ trợ</button><button type="button" class="lx-chip" data-lx-mode-btn="comparative" aria-pressed="false">So sánh ngôn ngữ</button></p>
-<p data-lx-mode-note="immersion">Chỉ dùng ngôn ngữ đang học để hiểu trực tiếp.</p><p data-lx-mode-note="bilingual">Ngôn ngữ học và hỗ trợ đặt cạnh nhau.</p><p data-lx-mode-note="assisted">Ngôn ngữ học là chính, hỗ trợ chỉ giải thích chỗ khó.</p><p data-lx-mode-note="comparative">So sánh 2–3 ngôn ngữ: từ, âm, ngữ pháp, ý nghĩa.</p>
 <p class="lx-dash-row"><strong>Tiến độ:</strong> <span id="lx-progress-text">0 / 0</span></p>
 <progress id="lx-progress" value="0" max="1"></progress></section>
 <h2>Lĩnh vực học</h2><p><span class="lx-chip">1. Alphabet &amp; Letter Recognition</span><span class="lx-chip">2. Phonetics &amp; Phonics</span><span class="lx-chip">3. Pronunciation &amp; Listening</span><span class="lx-chip">4. Syllables &amp; Spelling Patterns</span><span class="lx-chip">5. Word Formation</span><span class="lx-chip">6. Roots, Prefixes &amp; Suffixes</span><span class="lx-chip">7. Word Families</span><span class="lx-chip">8. Parts of Speech</span><span class="lx-chip">9. Grammar &amp; Sentence Construction</span><span class="lx-chip">10. Vocabulary &amp; Semantic Relationships</span><span class="lx-chip">11. Reading Comprehension</span><span class="lx-chip">12. Writing &amp; Communication</span></p>
@@ -103,24 +101,18 @@
 function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
 var ui=document.documentElement.lang||'en';
-var s=Object.assign({learning:'en',mode:'assisted',done:{}},load());
+var s=Object.assign({learning:'en',done:{}},load());delete s.mode;
 s.support=ui; /* support language follows the user's site language choice, no config table */
 var pageLearning=document.querySelector('[data-lx-learning]');if(pageLearning)s.learning=pageLearning.dataset.lxLearning;
 else if(!s.learning||s.learning===ui)s.learning=(ui==='en'?'fr':'en');
-function apply(){document.querySelectorAll('[data-lx-mode-btn]').forEach(function(b){
-  var on=b.dataset.lxModeBtn===s.mode;b.setAttribute('aria-pressed',on);b.classList.toggle('lx-on',on);});
+function apply(){
  document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){
   b.classList.toggle('lx-on',b.dataset.lxLearningChip===s.learning);});
- document.querySelectorAll('[data-lx-mode-note]').forEach(function(el){el.style.display=el.dataset.lxModeNote===s.mode?'':'none';});
- document.querySelectorAll('[data-lx-expr]').forEach(function(el){var c=el.dataset.lxExpr;
-  el.style.display=(s.mode==='comparative'||c===s.learning||(s.mode!=='immersion'&&c===s.support))?'':'none';});
  var total=document.querySelectorAll('[data-lx-complete]').length,done=0;
  document.querySelectorAll('[data-lx-complete]').forEach(function(b){var on=!!s.done[b.dataset.lxComplete];if(on)done++;
   b.textContent=on?b.dataset.doneLabel:b.dataset.todoLabel;b.setAttribute('aria-pressed',on);});
  var bar=document.getElementById('lx-progress');if(bar){bar.max=Math.max(total,1);bar.value=done;}
  var txt=document.getElementById('lx-progress-text');if(txt)txt.textContent=done+' / '+total;}
-document.querySelectorAll('[data-lx-mode-btn]').forEach(function(b){b.addEventListener('click',function(){
- s.mode=b.dataset.lxModeBtn;save(s);apply();});});
 document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){b.addEventListener('click',function(){
  s.learning=b.dataset.lxLearningChip;save(s);});});
 document.querySelectorAll('[data-lx-complete]').forEach(function(b){b.addEventListener('click',function(){

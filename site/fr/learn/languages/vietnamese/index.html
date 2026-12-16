@@ -64,8 +64,6 @@
 <h1><span style="color:#059669">Ăă</span> Tiếng Việt</h1>
 <p>Vietnamien — syllabes, tons, rimes, formation des mots</p><section class="lx-card lx-dash" aria-label="Tableau de bord" data-lx-learning="vi">
 <p class="lx-dash-row"><strong>Langue apprise:</strong> <a class="lx-chip" data-lx-learning-chip="en" href="/fr/learn/languages/english/">English</a><a class="lx-chip" data-lx-learning-chip="fr" href="/fr/learn/languages/french/">Français</a><a class="lx-chip" data-lx-learning-chip="vi" href="/fr/learn/languages/vietnamese/">Tiếng Việt</a></p>
-<p class="lx-dash-row"><strong>Mode d&#x27;apprentissage:</strong> <button type="button" class="lx-chip" data-lx-mode-btn="immersion" aria-pressed="false">Immersion</button><button type="button" class="lx-chip" data-lx-mode-btn="bilingual" aria-pressed="false">Bilingue</button><button type="button" class="lx-chip" data-lx-mode-btn="assisted" aria-pressed="false">Apprentissage assisté</button><button type="button" class="lx-chip" data-lx-mode-btn="comparative" aria-pressed="false">Linguistique comparative</button></p>
-<p data-lx-mode-note="immersion">Uniquement la langue apprise, pour comprendre directement.</p><p data-lx-mode-note="bilingual">Langue apprise et langue de soutien côte à côte.</p><p data-lx-mode-note="assisted">La langue apprise d&#x27;abord ; le soutien explique les difficultés.</p><p data-lx-mode-note="comparative">Comparer 2–3 langues : mots, sons, grammaire, sens.</p>
 <p class="lx-dash-row"><strong>Progression:</strong> <span id="lx-progress-text">0 / 0</span></p>
 <progress id="lx-progress" value="0" max="1"></progress></section>
 <h2>Domaines d&#x27;apprentissage</h2><p><span class="lx-chip">1. Bảng chữ cái</span><span class="lx-chip">2. Chữ hoa và chữ thường</span><span class="lx-chip">3. Âm đầu và âm cuối</span><span class="lx-chip">4. Nguyên âm và phụ âm</span><span class="lx-chip">5. Âm đệm, âm chính, âm cuối</span><span class="lx-chip">6. Thanh điệu</span><span class="lx-chip">7. Ghép vần và cấu tạo âm tiết</span><span class="lx-chip">8. Đọc và viết</span><span class="lx-chip">9. Vốn từ và nghĩa của từ</span><span class="lx-chip">10. Từ đơn và từ phức</span><span class="lx-chip">11. Từ ghép và từ láy</span><span class="lx-chip">12. Yếu tố Hán Việt</span><span class="lx-chip">13. Từ đồng nghĩa, trái nghĩa, đa nghĩa</span><span class="lx-chip">14. Từ loại và chức năng ngữ pháp</span><span class="lx-chip">15. Câu và ngữ cảnh</span><span class="lx-chip">16. Đọc hiểu và diễn đạt</span></p>
@@ -104,24 +102,18 @@ Cấu tạo âm tiết: âm đầu + âm đệm + âm chính + âm cuối + than
 function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
 var ui=document.documentElement.lang||'en';
-var s=Object.assign({learning:'en',mode:'assisted',done:{}},load());
+var s=Object.assign({learning:'en',done:{}},load());delete s.mode;
 s.support=ui; /* support language follows the user's site language choice, no config table */
 var pageLearning=document.querySelector('[data-lx-learning]');if(pageLearning)s.learning=pageLearning.dataset.lxLearning;
 else if(!s.learning||s.learning===ui)s.learning=(ui==='en'?'fr':'en');
-function apply(){document.querySelectorAll('[data-lx-mode-btn]').forEach(function(b){
-  var on=b.dataset.lxModeBtn===s.mode;b.setAttribute('aria-pressed',on);b.classList.toggle('lx-on',on);});
+function apply(){
  document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){
   b.classList.toggle('lx-on',b.dataset.lxLearningChip===s.learning);});
- document.querySelectorAll('[data-lx-mode-note]').forEach(function(el){el.style.display=el.dataset.lxModeNote===s.mode?'':'none';});
- document.querySelectorAll('[data-lx-expr]').forEach(function(el){var c=el.dataset.lxExpr;
-  el.style.display=(s.mode==='comparative'||c===s.learning||(s.mode!=='immersion'&&c===s.support))?'':'none';});
  var total=document.querySelectorAll('[data-lx-complete]').length,done=0;
  document.querySelectorAll('[data-lx-complete]').forEach(function(b){var on=!!s.done[b.dataset.lxComplete];if(on)done++;
   b.textContent=on?b.dataset.doneLabel:b.dataset.todoLabel;b.setAttribute('aria-pressed',on);});
  var bar=document.getElementById('lx-progress');if(bar){bar.max=Math.max(total,1);bar.value=done;}
  var txt=document.getElementById('lx-progress-text');if(txt)txt.textContent=done+' / '+total;}
-document.querySelectorAll('[data-lx-mode-btn]').forEach(function(b){b.addEventListener('click',function(){
- s.mode=b.dataset.lxModeBtn;save(s);apply();});});
 document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){b.addEventListener('click',function(){
  s.learning=b.dataset.lxLearningChip;save(s);});});
 document.querySelectorAll('[data-lx-complete]').forEach(function(b){b.addEventListener('click',function(){

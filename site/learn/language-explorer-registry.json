@@ -82,12 +82,7 @@
    ]
   }
  ],
- "modes": [
-  "immersion",
-  "bilingual",
-  "assisted",
-  "comparative"
- ],
+ "comparison": "reserved-for-deep-lessons",
  "concepts": [
   {
    "concept_id": "CONCEPT.TREE",

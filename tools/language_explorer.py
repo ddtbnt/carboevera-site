@@ -22,7 +22,7 @@ REGISTRY = {
    "domains":["Alphabet & Letter Recognition","Phonétique","Graphème-Phonème Relationships","Pronunciation & Listening","Syllabification","Word Formation","Racines, Préfixes & Suffixes","Genre & Nombre","Conjugaison","Accord","Vocabulary & Semantics","Reading & Writing","Communication"]},
   {"language_id":"LANG.VI","code":"vi","native_name":"Tiếng Việt","writing_system":"Latin (chữ Quốc ngữ)","direction":"ltr","status":"active","route":"vietnamese","color":"#059669","icon":"Ăă",
    "domains":["Bảng chữ cái","Chữ hoa và chữ thường","Âm đầu và âm cuối","Nguyên âm và phụ âm","Âm đệm, âm chính, âm cuối","Thanh điệu","Ghép vần và cấu tạo âm tiết","Đọc và viết","Vốn từ và nghĩa của từ","Từ đơn và từ phức","Từ ghép và từ láy","Yếu tố Hán Việt","Từ đồng nghĩa, trái nghĩa, đa nghĩa","Từ loại và chức năng ngữ pháp","Câu và ngữ cảnh","Đọc hiểu và diễn đạt"]}],
- "modes": ["immersion","bilingual","assisted","comparative"],
+ "comparison":"reserved-for-deep-lessons",
  "concepts": [
   {"concept_id":"CONCEPT.TREE","related":["CONCEPT.ROOT","CONCEPT.LEAF","CONCEPT.FOREST"],
    "expressions":{"en":[{"form":"tree","ipa":"/triː/","pos":"noun","context":"a tall plant with a trunk and branches"}],
@@ -47,30 +47,24 @@ REGISTRY = {
 }
 
 UI = {
- "vi": {"title":"Khám phá Ngôn ngữ","desc":"Học tiếng Anh, tiếng Pháp và tiếng Việt theo đúng bản chất từng ngôn ngữ: cấu trúc từ, âm thanh, ngữ pháp, ý nghĩa và so sánh liên ngôn ngữ.",
+ "vi": {"title":"Khám phá Ngôn ngữ","desc":"Học tiếng Anh, tiếng Pháp và tiếng Việt theo đúng bản chất từng ngôn ngữ: cấu trúc từ, âm thanh, ngữ pháp, ý nghĩa trong ngữ cảnh.",
   "lead":"Không học mọi ngôn ngữ theo cùng một cách. Mỗi ngôn ngữ có cấu trúc riêng — một hệ sinh thái chung để khám phá và kết nối chúng.",
-  "config":"Cấu hình học","ui":"Ngôn ngữ giao diện","learning":"Ngôn ngữ đang học","support":"Ngôn ngữ hỗ trợ","mode":"Chế độ học","age":"Độ tuổi",
+  "config":"Cấu hình học","ui":"Ngôn ngữ giao diện","learning":"Ngôn ngữ đang học","support":"Ngôn ngữ hỗ trợ","age":"Độ tuổi",
   "ages":["3–5 tuổi","6–8 tuổi","9–11 tuổi","12–14 tuổi","15–18 tuổi","18+"],
-  "modes":{"immersion":"Nhập vai (chỉ ngôn ngữ học)","bilingual":"Song ngữ","assisted":"Có hỗ trợ","comparative":"So sánh ngôn ngữ"},
-  "mode_note":{"immersion":"Chỉ dùng ngôn ngữ đang học để hiểu trực tiếp.","bilingual":"Ngôn ngữ học và hỗ trợ đặt cạnh nhau.","assisted":"Ngôn ngữ học là chính, hỗ trợ chỉ giải thích chỗ khó.","comparative":"So sánh 2–3 ngôn ngữ: từ, âm, ngữ pháp, ý nghĩa."},
   "dashboard":"Bảng điều khiển","progress":"Tiến độ","next":"Hoạt động tiếp theo","domains":"Lĩnh vực học","concepts":"Khái niệm liên ngôn ngữ",
   "listen":"Nghe","done":"Đánh dấu hoàn thành","completed":"Đã hoàn thành","open":"Mở lộ trình","related":"Khái niệm liên quan","context":"Ngữ cảnh",
   "engine":{"en":"Tiếng Anh — Word DNA: gốc từ, tiền tố, hậu tố, họ từ","fr":"Tiếng Pháp — âm vị, giống, chia động từ, hợp giống số","vi":"Tiếng Việt — âm tiết, thanh điệu, ghép vần, cấu tạo từ"}},
- "en": {"title":"Language Explorer","desc":"Learn English, French and Vietnamese according to each language's own nature: word structure, sounds, grammar, meaning and cross-language comparison.",
+ "en": {"title":"Language Explorer","desc":"Learn English, French and Vietnamese according to each language's own nature: word structure, sounds, grammar, meaning in context.",
   "lead":"Do not learn every language the same way. Each language has its own structure — one shared ecosystem to explore and connect them.",
-  "config":"Learning configuration","ui":"Interface language","learning":"Learning language","support":"Support language","mode":"Learning mode","age":"Age path",
+  "config":"Learning configuration","ui":"Interface language","learning":"Learning language","support":"Support language","age":"Age path",
   "ages":["Ages 3–5","Ages 6–8","Ages 9–11","Ages 12–14","Ages 15–18","18+"],
-  "modes":{"immersion":"Immersion","bilingual":"Bilingual","assisted":"Assisted learning","comparative":"Comparative linguistics"},
-  "mode_note":{"immersion":"Only the learning language, for direct comprehension.","bilingual":"Learning and support languages side by side.","assisted":"Learning language first; support only explains difficulty.","comparative":"Compare 2–3 languages: words, sounds, grammar, meaning."},
   "dashboard":"Dashboard","progress":"Progress","next":"Recommended next activity","domains":"Learning domains","concepts":"Cross-language concepts",
   "listen":"Listen","done":"Mark complete","completed":"Completed","open":"Open pathway","related":"Related concepts","context":"Context",
   "engine":{"en":"English — Word DNA: roots, prefixes, suffixes, word families","fr":"French — phonetics, gender, conjugation, agreement","vi":"Vietnamese — syllables, tones, rhyme building, word formation"}},
- "fr": {"title":"Explorateur des Langues","desc":"Apprendre l'anglais, le français et le vietnamien selon la nature de chaque langue : structure des mots, sons, grammaire, sens et comparaison.",
+ "fr": {"title":"Explorateur des Langues","desc":"Apprendre l'anglais, le français et le vietnamien selon la nature de chaque langue : structure des mots, sons, grammaire, sens en contexte.",
   "lead":"On n'apprend pas toutes les langues de la même façon. Chaque langue a sa structure — un écosystème commun pour les explorer et les relier.",
-  "config":"Configuration d'apprentissage","ui":"Langue d'interface","learning":"Langue apprise","support":"Langue de soutien","mode":"Mode d'apprentissage","age":"Parcours par âge",
+  "config":"Configuration d'apprentissage","ui":"Langue d'interface","learning":"Langue apprise","support":"Langue de soutien","age":"Parcours par âge",
   "ages":["3–5 ans","6–8 ans","9–11 ans","12–14 ans","15–18 ans","18+"],
-  "modes":{"immersion":"Immersion","bilingual":"Bilingue","assisted":"Apprentissage assisté","comparative":"Linguistique comparative"},
-  "mode_note":{"immersion":"Uniquement la langue apprise, pour comprendre directement.","bilingual":"Langue apprise et langue de soutien côte à côte.","assisted":"La langue apprise d'abord ; le soutien explique les difficultés.","comparative":"Comparer 2–3 langues : mots, sons, grammaire, sens."},
   "dashboard":"Tableau de bord","progress":"Progression","next":"Activité suivante recommandée","domains":"Domaines d'apprentissage","concepts":"Concepts entre les langues",
   "listen":"Écouter","done":"Marquer comme terminé","completed":"Terminé","open":"Ouvrir le parcours","related":"Concepts liés","context":"Contexte",
   "engine":{"en":"Anglais — Word DNA : racines, préfixes, suffixes, familles de mots","fr":"Français — phonétique, genre, conjugaison, accord","vi":"Vietnamien — syllabes, tons, rimes, formation des mots"}},
@@ -95,24 +89,18 @@ JS = """<script>
 function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
 var ui=document.documentElement.lang||'en';
-var s=Object.assign({learning:'en',mode:'assisted',done:{}},load());
+var s=Object.assign({learning:'en',done:{}},load());delete s.mode;
 s.support=ui; /* support language follows the user's site language choice, no config table */
 var pageLearning=document.querySelector('[data-lx-learning]');if(pageLearning)s.learning=pageLearning.dataset.lxLearning;
 else if(!s.learning||s.learning===ui)s.learning=(ui==='en'?'fr':'en');
-function apply(){document.querySelectorAll('[data-lx-mode-btn]').forEach(function(b){
-  var on=b.dataset.lxModeBtn===s.mode;b.setAttribute('aria-pressed',on);b.classList.toggle('lx-on',on);});
+function apply(){
  document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){
   b.classList.toggle('lx-on',b.dataset.lxLearningChip===s.learning);});
- document.querySelectorAll('[data-lx-mode-note]').forEach(function(el){el.style.display=el.dataset.lxModeNote===s.mode?'':'none';});
- document.querySelectorAll('[data-lx-expr]').forEach(function(el){var c=el.dataset.lxExpr;
-  el.style.display=(s.mode==='comparative'||c===s.learning||(s.mode!=='immersion'&&c===s.support))?'':'none';});
  var total=document.querySelectorAll('[data-lx-complete]').length,done=0;
  document.querySelectorAll('[data-lx-complete]').forEach(function(b){var on=!!s.done[b.dataset.lxComplete];if(on)done++;
   b.textContent=on?b.dataset.doneLabel:b.dataset.todoLabel;b.setAttribute('aria-pressed',on);});
  var bar=document.getElementById('lx-progress');if(bar){bar.max=Math.max(total,1);bar.value=done;}
  var txt=document.getElementById('lx-progress-text');if(txt)txt.textContent=done+' / '+total;}
-document.querySelectorAll('[data-lx-mode-btn]').forEach(function(b){b.addEventListener('click',function(){
- s.mode=b.dataset.lxModeBtn;save(s);apply();});});
 document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){b.addEventListener('click',function(){
  s.learning=b.dataset.lxLearningChip;save(s);});});
 document.querySelectorAll('[data-lx-complete]').forEach(function(b){b.addEventListener('click',function(){
@@ -134,14 +122,9 @@ def dashboard_html(ui, learning=None):
     chips = "".join(
         f'<a class="lx-chip" data-lx-learning-chip="{c}" href="/{ui}/learn/languages/{r}/">{NAMES[c]}</a>'
         for c, r in (("en", "english"), ("fr", "french"), ("vi", "vietnamese")))
-    modes = "".join(
-        f'<button type="button" class="lx-chip" data-lx-mode-btn="{m}" aria-pressed="false">{E(u["modes"][m])}</button>'
-        for m in REGISTRY["modes"])
     attr = f' data-lx-learning="{learning}"' if learning else ""
     return f"""<section class="lx-card lx-dash" aria-label="{E(u['dashboard'])}"{attr}>
 <p class="lx-dash-row"><strong>{E(u['learning'])}:</strong> {chips}</p>
-<p class="lx-dash-row"><strong>{E(u['mode'])}:</strong> {modes}</p>
-{''.join(f'<p data-lx-mode-note="{m}">{E(u["mode_note"][m])}</p>' for m in REGISTRY['modes'])}
 <p class="lx-dash-row"><strong>{E(u['progress'])}:</strong> <span id="lx-progress-text">0 / 0</span></p>
 <progress id="lx-progress" value="0" max="1"></progress></section>"""
 
