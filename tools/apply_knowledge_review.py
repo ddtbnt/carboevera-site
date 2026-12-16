@@ -154,7 +154,7 @@ for lang in defs:
     seo+=f'<meta property="og:title" content="{E(title)} | CarboEvera"><meta property="og:description" content="{E(_desc)}"><meta property="og:image" content="{BASE}/wiki/assets/{_slug}.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:url" content="{BASE}{url}"><meta property="og:type" content="article">'
    seo+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"DefinedTerm","@id":f"{BASE}{url}#{_cid}","name":title,"description":_desc,"inDefinedTermSet":f"{BASE}/{lang}/wiki/","termCode":_cid,"version":_ver},ensure_ascii=False)+'</script>'
    if _slug in ("reality","subject"):
-    _kw={"reality":{"vi":"hiện thực, thực tại, tồn tại, bản thể luận, nhận thức luận","en":"reality, the real, existence, ontology, epistemology"},
+    _kw={"reality":{"vi":"hiện thực, thực tại, tồn tại, bản thể luận, nhận thức luận, vận động, chuyển hóa","en":"reality, the real, existence, ontology, epistemology, motion, transformation"},
          "subject":{"vi":"chủ thể, tác nhân, trải nghiệm, nhận thức, ý thức","en":"subject, agent, experience, cognition, consciousness"}}[_slug][lang]
     seo+=f'<meta name="keywords" content="{E(_kw)}">'
     seo+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CarboEvera","item":f"{BASE}/{lang}/"},{"@type":"ListItem","position":2,"name":"Wiki","item":f"{BASE}/{lang}/wiki/"},{"@type":"ListItem","position":3,"name":title,"item":f"{BASE}{url}"}]},ensure_ascii=False)+'</script>'
@@ -379,13 +379,13 @@ if _obs_src.is_dir():
 
 
 
-# Reality V1.1 FR page (canonical CE-CON-000007): published last.
+# Reality V1.2 FR page (canonical CE-CON-000007): published last.
 _src = Path("publishing/wiki-reality/fr.html")
 if _src.is_file():
     _dst = ROOT / "fr" / "wiki" / "reality" / "index.html"
     _dst.parent.mkdir(parents=True, exist_ok=True)
     _shutil.copyfile(_src, _dst)
-    print("Reality V1.1 FR page published")
+    print("Reality V1.2 FR page published")
 
 # Reality illustration assets (Thọ's image): published from publishing/.
 for _name in ("reality.webp", "reality.jpg"):
