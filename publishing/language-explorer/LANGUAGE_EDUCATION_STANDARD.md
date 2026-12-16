@@ -1,0 +1,3 @@
+# Language Education Standard
+
+English: alphabet, phonics, syllables/spelling, word formation, roots/prefixes/suffixes, word families, parts of speech, grammar, semantics, reading, writing. French: phonetique, grapheme-phoneme, syllabification, morphology, gender/number, conjugation, agreement, liaison, nasal vowels, silent letters. Vietnamese: alphabet, initials/finals, vowels/consonants, medial/main/final, tones, syllable structure, reading/writing, vocabulary, compound/reduplicative words, Sino-Vietnamese elements, synonyms/antonyms/polysemy, word classes, sentences, comprehension. Age paths 3-5,6-8,9-11,12-14,15-18,18+. Validate content against authoritative references before publication; mark frames honestly.

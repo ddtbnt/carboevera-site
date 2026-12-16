@@ -1,0 +1,246 @@
+{
+ "version": "1.0",
+ "languages": [
+  {
+   "language_id": "LANG.EN",
+   "code": "en",
+   "native_name": "English",
+   "writing_system": "Latin",
+   "direction": "ltr",
+   "status": "active",
+   "route": "english",
+   "color": "#2563EB",
+   "icon": "Aa",
+   "domains": [
+    "Alphabet & Letter Recognition",
+    "Phonetics & Phonics",
+    "Pronunciation & Listening",
+    "Syllables & Spelling Patterns",
+    "Word Formation",
+    "Roots, Prefixes & Suffixes",
+    "Word Families",
+    "Parts of Speech",
+    "Grammar & Sentence Construction",
+    "Vocabulary & Semantic Relationships",
+    "Reading Comprehension",
+    "Writing & Communication"
+   ]
+  },
+  {
+   "language_id": "LANG.FR",
+   "code": "fr",
+   "native_name": "Français",
+   "writing_system": "Latin",
+   "direction": "ltr",
+   "status": "active",
+   "route": "french",
+   "color": "#7C3AED",
+   "icon": "Éé",
+   "domains": [
+    "Alphabet & Letter Recognition",
+    "Phonétique",
+    "Graphème-Phonème Relationships",
+    "Pronunciation & Listening",
+    "Syllabification",
+    "Word Formation",
+    "Racines, Préfixes & Suffixes",
+    "Genre & Nombre",
+    "Conjugaison",
+    "Accord",
+    "Vocabulary & Semantics",
+    "Reading & Writing",
+    "Communication"
+   ]
+  },
+  {
+   "language_id": "LANG.VI",
+   "code": "vi",
+   "native_name": "Tiếng Việt",
+   "writing_system": "Latin (chữ Quốc ngữ)",
+   "direction": "ltr",
+   "status": "active",
+   "route": "vietnamese",
+   "color": "#059669",
+   "icon": "Ăă",
+   "domains": [
+    "Bảng chữ cái",
+    "Chữ hoa và chữ thường",
+    "Âm đầu và âm cuối",
+    "Nguyên âm và phụ âm",
+    "Âm đệm, âm chính, âm cuối",
+    "Thanh điệu",
+    "Ghép vần và cấu tạo âm tiết",
+    "Đọc và viết",
+    "Vốn từ và nghĩa của từ",
+    "Từ đơn và từ phức",
+    "Từ ghép và từ láy",
+    "Yếu tố Hán Việt",
+    "Từ đồng nghĩa, trái nghĩa, đa nghĩa",
+    "Từ loại và chức năng ngữ pháp",
+    "Câu và ngữ cảnh",
+    "Đọc hiểu và diễn đạt"
+   ]
+  }
+ ],
+ "modes": [
+  "immersion",
+  "bilingual",
+  "assisted",
+  "comparative"
+ ],
+ "concepts": [
+  {
+   "concept_id": "CONCEPT.TREE",
+   "related": [
+    "CONCEPT.ROOT",
+    "CONCEPT.LEAF",
+    "CONCEPT.FOREST"
+   ],
+   "expressions": {
+    "en": [
+     {
+      "form": "tree",
+      "ipa": "/triː/",
+      "pos": "noun",
+      "context": "a tall plant with a trunk and branches"
+     }
+    ],
+    "fr": [
+     {
+      "form": "arbre",
+      "ipa": "/aʁbʁ/",
+      "pos": "nom masculin",
+      "context": "plante ligneuse à tronc"
+     }
+    ],
+    "vi": [
+     {
+      "form": "cây",
+      "ipa": "/kəj˧˧/",
+      "pos": "danh từ",
+      "context": "thực vật có thân, cành, lá"
+     }
+    ]
+   }
+  },
+  {
+   "concept_id": "CONCEPT.WATER",
+   "related": [
+    "CONCEPT.RIVER",
+    "CONCEPT.RAIN"
+   ],
+   "expressions": {
+    "en": [
+     {
+      "form": "water",
+      "ipa": "/ˈwɔːtə/",
+      "pos": "noun",
+      "context": "the liquid in rivers and seas"
+     }
+    ],
+    "fr": [
+     {
+      "form": "eau",
+      "ipa": "/o/",
+      "pos": "nom féminin",
+      "context": "liquide des rivières et des mers"
+     }
+    ],
+    "vi": [
+     {
+      "form": "nước",
+      "ipa": "/nɯək̚˧˦/",
+      "pos": "danh từ",
+      "context": "chất lỏng ở sông, biển; cũng chỉ quốc gia trong 'đất nước'"
+     }
+    ]
+   }
+  },
+  {
+   "concept_id": "CONCEPT.BOOK",
+   "related": [
+    "CONCEPT.READ",
+    "CONCEPT.STORY"
+   ],
+   "expressions": {
+    "en": [
+     {
+      "form": "book",
+      "ipa": "/bʊk/",
+      "pos": "noun",
+      "context": "pages bound together to read"
+     }
+    ],
+    "fr": [
+     {
+      "form": "livre",
+      "ipa": "/livʁ/",
+      "pos": "nom masculin",
+      "context": "pages reliées à lire"
+     }
+    ],
+    "vi": [
+     {
+      "form": "sách",
+      "ipa": "/ʂajk̚˧˦/",
+      "pos": "danh từ",
+      "context": "tập trang in đóng thành quyển để đọc"
+     }
+    ]
+   }
+  },
+  {
+   "concept_id": "CONCEPT.SUN",
+   "related": [
+    "CONCEPT.LIGHT",
+    "CONCEPT.DAY"
+   ],
+   "expressions": {
+    "en": [
+     {
+      "form": "sun",
+      "ipa": "/sʌn/",
+      "pos": "noun",
+      "context": "the star Earth orbits"
+     }
+    ],
+    "fr": [
+     {
+      "form": "soleil",
+      "ipa": "/sɔ.lɛj/",
+      "pos": "nom masculin",
+      "context": "l'étoile autour de laquelle tourne la Terre"
+     }
+    ],
+    "vi": [
+     {
+      "form": "mặt trời",
+      "ipa": "/mat̚˨˩˨ ʈəj˨˩/",
+      "pos": "danh từ",
+      "context": "ngôi sao Trái Đất quay quanh"
+     }
+    ]
+   }
+  }
+ ],
+ "activities": [
+  {
+   "activity_id": "ACT.EN.WORDDNA.JECT",
+   "language": "en",
+   "type": "word-dna",
+   "objective": "Build words from the root JECT (Latin iacere, to throw) with prefixes"
+  },
+  {
+   "activity_id": "ACT.FR.CONJ.ETRE",
+   "language": "fr",
+   "type": "conjugation",
+   "objective": "Conjugate être/avoir in the present and match gender agreement"
+  },
+  {
+   "activity_id": "ACT.VI.SYLLABLE.TONES",
+   "language": "vi",
+   "type": "syllable-builder",
+   "objective": "Build Vietnamese syllables: initial + rhyme + tone"
+  }
+ ]
+}

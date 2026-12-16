@@ -66,6 +66,9 @@ jobs:
           python3 -m py_compile tools/apply_learning_hub.py
           python3 tools/test_learning_hub.py
           python3 tools/apply_learning_hub.py
+          python3 -m py_compile tools/language_explorer.py
+          python3 tools/language_explorer.py
+          python3 tools/test_language_explorer.py
       - name: Validate standalone HTML and refresh content index
         run: python3 tools/index_static_content.py
       - uses: actions/upload-pages-artifact@v3
