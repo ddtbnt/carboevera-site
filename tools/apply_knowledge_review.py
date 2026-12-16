@@ -153,6 +153,11 @@ for lang in defs:
    if _slug in ("reality","subject"):
     seo+=f'<meta property="og:title" content="{E(title)} | CarboEvera"><meta property="og:description" content="{E(_desc)}"><meta property="og:image" content="{BASE}/wiki/assets/{_slug}.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:url" content="{BASE}{url}"><meta property="og:type" content="article">'
    seo+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"DefinedTerm","@id":f"{BASE}{url}#{_cid}","name":title,"description":_desc,"inDefinedTermSet":f"{BASE}/{lang}/wiki/","termCode":_cid,"version":_ver},ensure_ascii=False)+'</script>'
+   if _slug in ("reality","subject"):
+    _kw={"reality":{"vi":"hiện thực, thực tại, tồn tại, bản thể luận, nhận thức luận","en":"reality, the real, existence, ontology, epistemology"},
+         "subject":{"vi":"chủ thể, tác nhân, trải nghiệm, nhận thức, ý thức","en":"subject, agent, experience, cognition, consciousness"}}[_slug][lang]
+    seo+=f'<meta name="keywords" content="{E(_kw)}">'
+    seo+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CarboEvera","item":f"{BASE}/{lang}/"},{"@type":"ListItem","position":2,"name":"Wiki","item":f"{BASE}/{lang}/wiki/"},{"@type":"ListItem","position":3,"name":title,"item":f"{BASE}{url}"}]},ensure_ascii=False)+'</script>'
   prefix=prefix.replace("</head>",seo+"</head>")
   prefix=re.sub(r'<meta (?:name="description"|property="og:[^"]+")[^>]*>','',prefix)
   if url in (f"/{lang}/wiki/reality/",f"/{lang}/wiki/subject/"):
@@ -191,15 +196,20 @@ for lang in defs:
    # Use original in-page review, including selected passage and shared limit.
    body=re.sub(r'<section><h2>.*?</form></section>','',body,flags=re.S)
    body=body.replace("<article>","").replace("</article>","")
-   if good_luck or url in (f"/{lang}/wiki/bad-luck/",f"/{lang}/wiki/good/",f"/{lang}/wiki/bad/",f"/{lang}/wiki/relative/",f"/{lang}/wiki/absolute/",f"/{lang}/wiki/reality/",f"/{lang}/wiki/subject/"):
+   _semantic = url in (f"/{lang}/wiki/reality/", f"/{lang}/wiki/subject/")
+   if _semantic:
+    pass  # Reality/Subject keep real h2 headings, lists and tables (SEO + readability)
+   elif good_luck or url in (f"/{lang}/wiki/bad-luck/",f"/{lang}/wiki/good/",f"/{lang}/wiki/bad/",f"/{lang}/wiki/relative/",f"/{lang}/wiki/absolute/"):
     body=re.sub(r'<h2( class="wiki-interactive")?>(.*?)</h2>',
                 lambda m: f'<p role="heading" aria-level="2" class="preface-sec{" wiki-interactive" if m[1] else ""}"><strong>{m[2]}</strong></p>',body)
    else:
     body=re.sub(r'<h2>(.*?)</h2>',r'<p class="preface-sec"><strong>\1</strong></p>',body)
-   body=re.sub(r'<ul>(.*?)</ul>',lambda m:re.sub(r'<li>(.*?)</li>',r'<p>\1</p>',m.group(1)),body,flags=re.S)
+   if not _semantic:
+    body=re.sub(r'<ul>(.*?)</ul>',lambda m:re.sub(r'<li>(.*?)</li>',r'<p>\1</p>',m.group(1)),body,flags=re.S)
    body=re.sub(r'(?<![>])<a ', '<a ',body)
    # Include links in paragraph-based pagination.
-   body=re.sub(r'(</p>)(<a .*?</a>)',r'\1<p>\2</p>',body)
+   if not _semantic:
+    body=re.sub(r'(</p>)(<a .*?</a>)',r'\1<p>\2</p>',body)
    rv=re.sub(r'data-title="[^"]*"',f'data-title="{E(title)} · {version}"',review,count=1)
    rv=re.sub(r'data-path="[^"]*"',f'data-path="{url}"',rv,count=1)
    rv=re.sub(r'<input class="rv-input rv-name"[^>]*>','<input class="rv-input rv-name" id="rvName" type="hidden">',rv,count=1)
@@ -209,9 +219,30 @@ for lang in defs:
     rv=rv.replace('<div class="rv-wrap"', '<div class="rv-wrap" id="wiki-discussion"',1)
    exports='<div class="controls"><button type="button" onclick="window.print()">'+("In / Lưu PDF" if vi else "Print / Save PDF")+'</button></div>'
    result=prefix+heading+shell[controls:start]+f'<article class="reader" id="scrollReader">{body}</article>'+exports+rv+"</div></section></main>"+reader_script+footer
+   if _semantic:
+    result=result.replace("reader.querySelectorAll('p')",
+                          "reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap')")
   target.write_text(result.replace("<body ",'<body class="knowledge-page" ',1),encoding="utf-8")
 with (ROOT/"knowledge-review.css").open("a",encoding="utf-8") as f:
  f.write("\n.kr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;list-style:none;padding:0}.kr-grid li{padding:20px;border:1px solid var(--muted);border-radius:14px}.kr-grid li[hidden]{display:none}.kr-grid p{overflow-wrap:anywhere}#krSearch{width:100%;max-width:680px;min-height:44px;font:inherit}@media print{header,footer,.controls,.rv-wrap,.settings-panel,.resume-banner,.focus-exit,.progress,#pagedWrap,nav,.skip-link,.wiki-interactive{display:none!important}#scrollReader{display:block!important;color:#111!important;background:white!important}#scrollReader a[href]::after{content:none!important}body{background:white!important;color:#111!important}}")
+with (ROOT/"knowledge-review.css").open("a",encoding="utf-8") as f:
+ f.write("""
+.reader h2{font-size:1.35em;line-height:1.3;margin:1.6em 0 .55em;scroll-margin-top:96px}
+.reader h3{font-size:1.12em;margin:1.3em 0 .45em}
+.reader p{margin:.55em 0}
+.reader ul,.reader ol{margin:.6em 0 1em;padding-left:1.4em}
+.reader li{margin:.35em 0;line-height:1.65}
+.ce-toc{border:1px solid var(--muted,#888);border-radius:14px;padding:14px 20px;margin:1.2em 0}
+.ce-toc p{margin:.1em 0 .4em}
+.ce-toc ol{margin:.2em 0 .4em;padding-left:1.5em;columns:2;column-gap:2.2em}
+.ce-toc li{margin:.28em 0;break-inside:avoid}
+@media(max-width:640px){.ce-toc ol{columns:1}}
+.ce-table-wrap{overflow-x:auto;margin:.8em 0 1.2em}
+table.ce-terms{border-collapse:collapse;width:100%;font-size:.94em;line-height:1.55}
+table.ce-terms th,table.ce-terms td{border:1px solid var(--muted,#888);padding:8px 12px;text-align:left;vertical-align:top}
+table.ce-terms thead th{font-weight:700}
+table.ce-terms tbody th{white-space:nowrap;font-weight:600}
+""")
 print("Applied shared localized reader shell and searchable catalogs.")
 
 # Use shared CSS, which is already loaded by all existing page shells.

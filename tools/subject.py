@@ -12,6 +12,8 @@ English and French preserve all of its elements.
 import re
 from html import escape
 
+from wiki_article import heading as _heading, paragraphs, terminology_table, toc
+
 VERSION = "1.0"
 DEFINITION = {
     "en": "A subject is an entity considered in the role of having the capacity to experience, to be aware, to cognize or to perform actions within a specific relationship or activity. Depending on its structure and conditions of existence, a subject may receive and process information, form experiences or subjective states, respond, or actively affect itself, other entities and the environment.",
@@ -244,8 +246,15 @@ def entry(lang, concept_id, story_links=None):
     """Render the V1.0 article body in the shared reader shell."""
     t = TEXT[lang]
 
+    _counter = [0]
+
     def heading(title, extra=""):
-        return f"<h2{extra}>{escape(title)}</h2>"
+        _counter[0] += 1
+        return _heading(title, _counter[0], extra)
+
+    _toc_titles = ([t["definition"]] + [s[0] for s in t["sections"]]
+                   + [t["related"], t["references"], t["discussion"],
+                      t["history"]])
 
     result = [
         f"<p>{escape(t['domains'])}</p>",
@@ -257,7 +266,8 @@ def entry(lang, concept_id, story_links=None):
         f'alt="{escape(t["alt"], quote=True)}" width="1344" height="756" '
         'loading="lazy" style="max-width:100%;height:auto;border-radius:14px">'
         f"<figcaption>{escape(t['caption'])}</figcaption></figure>",
-        f"<p>{_inline(t['central'])}</p>",
+        toc(lang, _toc_titles),
+        paragraphs(t["central"]),
     ]
     for title, blocks in t["sections"]:
         result.append(heading(title))
@@ -267,8 +277,11 @@ def entry(lang, concept_id, story_links=None):
             elif kind == "ul":
                 result.append("<ul>" + "".join(
                     f"<li>{_inline(i)}</li>" for i in value) + "</ul>")
+            elif any(k in title.lower() for k in
+                     ("thuật ngữ", "terminology", "terminologie", "termes liés")):
+                result.append(terminology_table(lang, value))
             else:
-                result.append(f"<p>{_inline(value)}</p>")
+                result.append(paragraphs(value))
     result.extend([
         heading(t["related"]),
         f'<p><a data-ce-concept-id="CE-CON-000007" href="/{lang}/wiki/reality/">{escape(t["reality"])}</a> · '
@@ -284,14 +297,14 @@ def entry(lang, concept_id, story_links=None):
     if story_links:
         result.extend(f"<p>{s}</p>" for s in story_links)
     result.append(heading(t["references"]))
-    result.extend(
-        f'<p><a href="{escape(url, quote=True)}">{escape(title)}</a></p>'
-        for title, url in SOURCES)
+    result.append("<ul>" + "".join(
+        f'<li><a href="{escape(url, quote=True)}">{escape(title)}</a></li>'
+        for title, url in SOURCES) + "</ul>")
     result.extend([
         heading(t["discussion"], ' class="wiki-interactive"'),
         f'<p class="wiki-interactive"><a href="#wiki-discussion">{escape(t["invite"])}</a></p>',
         heading(t["history"]),
-        f"<p>{escape(t['versions'])}</p>",
-        f"<p>{_inline(t['principle'])}</p>",
+        paragraphs(t["versions"]),
+        paragraphs(t["principle"]),
     ])
     return "".join(result)
