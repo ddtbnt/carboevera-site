@@ -39,11 +39,11 @@
   --font-read:var(--ce-body-font);
   --gold:#E8B34B; --gold2:#C98F2D; --accent:#6C7BFF; --deep:#23396C; --ink:#0B1026; --ink2:#121A3A;
   /* Typography+layout standard (Tho 2026-12-15): default body = home hero
-     subtitle size, fluid by viewport; content column 68% centered on
-     desktop (cap 1180px), near-full width on small screens. */
+     subtitle size, fluid by viewport; content column 78% centered on
+     desktop, near-full width on small screens. */
   --ce-body-size:clamp(1.05rem,2vw,1.3rem);
   --ce-body-lh:1.65;
-  --ce-content-width:min(1180px,92vw,max(68vw,860px));
+  --ce-content-width:min(92vw,max(78vw,860px));
   /* Reader typography: standard baseline x stored A-/A+ scale */
   --reader-base:var(--ce-body-size);
   --reader-scale:1; --reader-lh:1.75; --reader-width:var(--ce-content-width);
@@ -145,7 +145,7 @@ body.focus-mode .focus-exit{display:inline-block!important}
 @media(forced-colors:active){.btn,.card,.panel,.theme-menu{border:1px solid ButtonText}.theme-menu .sw{forced-color-adjust:none}}
 @media(max-width:760px){.theme-btn .tlabel{display:none}.theme-btn{min-width:44px;justify-content:center}}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
-.wrap{width:var(--ce-content-width);margin:0 auto;padding:0}
+.wrap,.ce-main-width{width:var(--ce-content-width);margin:0 auto;padding:0}
 header.site{position:sticky;top:0;z-index:50;background:var(--header-bg);color:var(--header-text);border-bottom:1px solid var(--border)}
 .nav{display:flex;align-items:center;gap:20px;padding:14px 0;flex-wrap:wrap}
 .logo{font-family:var(--font-display);font-weight:700;font-size:1.45rem;color:var(--header-text);text-decoration:none;letter-spacing:.02em}

@@ -75,7 +75,7 @@ UI = {
 NAMES = {"en":"English","fr":"Français","vi":"Tiếng Việt"}
 
 CSS = """<style>
-.lx{max-width:min(1180px,92vw);margin:0 auto;padding:24px 0 64px;font-size:var(--ce-body-size,1.05rem);line-height:1.65}
+.lx{width:var(--ce-content-width,min(92vw,max(78vw,860px)));margin:0 auto;padding:24px 0 64px;font-size:var(--ce-body-size,1.05rem);line-height:1.65}
 .lx h1{font-size:2.2em;line-height:1.15}.lx h2{margin-top:1.6em}
 .lx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .lx-card{border:1px solid var(--border,#334155);border-radius:18px;padding:20px;background:var(--surface,transparent)}
