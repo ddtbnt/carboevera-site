@@ -82,6 +82,8 @@ Byte observa le jeu :
 
 — Vous n'êtes donc pas reparti de zéro. Vous avez utilisé ce que deux générations avant vous avaient accumulé, puis ajouté des connaissances nouvelles.
 
+[[OBS-IMAGE]]
+
 L'homme hocha la tête :
 
 — Exactement. Aujourd'hui, l'atelier n'est pas une grande entreprise, mais il a des clients stables et des artisans qui travaillent ensemble. Je dois encore apprendre chaque jour.

@@ -82,6 +82,8 @@ Byte examined the toy kit:
 
 "So you did not start again from zero. You used what two earlier generations had accumulated, then added new knowledge."
 
+[[OBS-IMAGE]]
+
 The man nodded:
 
 "Exactly. The workshop is not a big business now, but it has steady customers and craftspeople working together. I still have to learn every day."

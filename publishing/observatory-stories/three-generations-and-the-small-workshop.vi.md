@@ -82,6 +82,8 @@ Byte quan sát bộ đồ chơi:
 
 — Vậy chú không bắt đầu lại từ con số không. Chú sử dụng những gì hai thế hệ trước đã tích lũy, rồi bổ sung kiến thức mới.
 
+[[OBS-IMAGE]]
+
 Người đàn ông gật đầu:
 
 — Chính xác. Bây giờ xưởng chưa phải là một cơ sở lớn, nhưng đã có khách hàng ổn định và những người thợ cùng làm việc. Chú vẫn phải học hỏi mỗi ngày.
