@@ -210,7 +210,32 @@ EXTRA_STORIES = [  # full Observatory articles added after the 20 migrated stori
      "summary":"Un petit ruisseau, une rainure dans la pierre et le proverbe de l'eau qui use la pierre — le groupe apprend que le changement demande un effet réel, des conditions favorables et assez de temps.",
      "question":"Comment un effet trop petit pour être vu en un après-midi peut-il laisser une trace claire après de nombreuses années — et quand la répétition sans fin ne crée-t-elle toujours aucun changement ?",
      "keywords":["stability","change","persistence","erosion"],
-     "url":"/fr/observatory/the-small-stream-and-the-large-rock/"}}}]
+     "url":"/fr/observatory/the-small-stream-and-the-large-rock/"}}},
+ {"id":"OBS-000025","slug":"three-generations-and-the-small-workshop","primary_domain":"CHANGE",
+  "related_domains":["SYSTEMS","VALUES"],
+  "themes":["inheritance","accumulation","adaptation","generations"],
+  "wiki_concepts":["CE-CON-000005","CE-CON-000006","CE-CON-000001","CE-CON-000002",
+                   "CE-CON-000003","CE-CON-000004"],
+  "planned_concepts":["PERSISTENCE","CUMULATIVE_EFFECT","INHERITANCE","ADAPTATION",
+                      "DEVELOPMENT","SOCIAL_MOBILITY"],
+  "content_type":"story","status":"published","published":"2026-12-16","updated":"2026-12-16",
+  "featured":True,"reading_minutes":9,"full":True,
+  "i18n":{
+   "vi":{"title":"Ba thế hệ và chiếc xưởng nhỏ",
+     "summary":"Một xưởng gỗ qua ba thế hệ: ông gây dựng, bố mở rộng rồi gặp khó, chú kế thừa có chọn lọc và đổi mới — bài cuối loạt năm bài Tương đối – Tuyệt đối.",
+     "question":"Một gia đình duy trì thành quả qua nhiều thế hệ bằng cách nào — và vì sao hoàn cảnh giàu nghèo không phải định mệnh của ba đời?",
+     "keywords":["inheritance","accumulation","adaptation","generations"],
+     "url":"/vi/observatory/three-generations-and-the-small-workshop/"},
+   "en":{"title":"Three Generations and the Small Workshop",
+     "summary":"A woodworking workshop across three generations: the grandfather builds it, the father expands then struggles, the son inherits selectively and renews — the last of five Relative – Absolute stories.",
+     "question":"How does a family sustain its achievements across generations — and why is being rich or poor not a three-generation destiny?",
+     "keywords":["inheritance","accumulation","adaptation","generations"],
+     "url":"/en/observatory/three-generations-and-the-small-workshop/"},
+   "fr":{"title":"Trois générations et le petit atelier",
+     "summary":"Un atelier de menuiserie sur trois générations : le grand-père le bâtit, le père le développe puis traverse des difficultés, le fils hérite de façon sélective et renouvelle — la dernière des cinq histoires Relatif – Absolu.",
+     "question":"Comment une famille maintient-elle ses réussites au fil des générations — et pourquoi richesse ou pauvreté ne sont-elles pas un destin de trois générations ?",
+     "keywords":["inheritance","accumulation","adaptation","generations"],
+     "url":"/fr/observatory/three-generations-and-the-small-workshop/"}}}]
 
 CONCEPT_SLUG = {"CE-CON-000001":"good-luck","CE-CON-000002":"bad-luck","CE-CON-000003":"good",
  "CE-CON-000004":"bad","CE-CON-000005":"relative","CE-CON-000006":"absolute"}

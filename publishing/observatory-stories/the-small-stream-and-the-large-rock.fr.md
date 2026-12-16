@@ -154,7 +154,7 @@ Dans ce que vous faites, votre « ruisseau » transporte-t-il des « grains de s
 - [Absolu](/fr/wiki/absolute/) — des mécanismes stables dans un cadre défini.
 - [La chance](/fr/wiki/good-luck/), [La malchance](/fr/wiki/bad-luck/), [Le bien](/fr/wiki/good/), [Le mal](/fr/wiki/bad/) — la couche d'évaluation selon le sujet et les circonstances.
 - Concepts prévus, pas encore d'article Wiki : EROSION, ABRASION, WEATHERING, PERSISTENCE, FEEDBACK.
-- La série de cinq proverbes sur le Relatif et l'Absolu : histoire 01 [L'ombre étrange dans le jardin](/fr/observatory/the-strange-shadow-in-the-garden/) (les aveugles et l'éléphant) ; histoire 02 [Le cerf-volant qui n'a pas volé comme prévu](/fr/observatory/the-kite-that-did-not-fly-as-planned/) (l'homme propose, le ciel dispose) ; histoire 03 [Deux haricots et deux jardins](/fr/observatory/two-beans-and-two-gardens/) (rond dans une calebasse, long dans un tube) ; histoire 05 « Aucune famille ne reste riche trois générations, aucune ne reste pauvre trois générations » — prévue, pas encore publiée.
+- La série de cinq proverbes sur le Relatif et l'Absolu : histoire 01 [L'ombre étrange dans le jardin](/fr/observatory/the-strange-shadow-in-the-garden/) (les aveugles et l'éléphant) ; histoire 02 [Le cerf-volant qui n'a pas volé comme prévu](/fr/observatory/the-kite-that-did-not-fly-as-planned/) (l'homme propose, le ciel dispose) ; histoire 03 [Deux haricots et deux jardins](/fr/observatory/two-beans-and-two-gardens/) (rond dans une calebasse, long dans un tube) ; histoire 05 [Trois générations et le petit atelier](/fr/observatory/three-generations-and-the-small-workshop/) (aucune famille riche ou pauvre pendant trois générations) — la série est complète.
 
 ## Références
 

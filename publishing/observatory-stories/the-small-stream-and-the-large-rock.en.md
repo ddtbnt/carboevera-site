@@ -154,7 +154,7 @@ In the work you are doing, does your "stream" carry any "grains of sand" — doe
 - [Absolute](/en/wiki/absolute/) — mechanisms stable within a defined scope.
 - [Good Luck](/en/wiki/good-luck/), [Bad Luck](/en/wiki/bad-luck/), [Good](/en/wiki/good/), [Bad](/en/wiki/bad/) — the layer of evaluation by subject and circumstance.
 - Planned concepts, no Wiki article yet: EROSION, ABRASION, WEATHERING, PERSISTENCE, FEEDBACK.
-- The five-proverb series on Relative and Absolute: story 01 [The Strange Shadow in the Garden](/en/observatory/the-strange-shadow-in-the-garden/) (the blind men and the elephant); story 02 [The Kite That Did Not Fly as Planned](/en/observatory/the-kite-that-did-not-fly-as-planned/) (man proposes, heaven disposes); story 03 [Two Beans and Two Gardens](/en/observatory/two-beans-and-two-gardens/) (round in a gourd, long in a tube); story 05 "No family stays rich for three generations, none stays poor for three generations" — planned, not yet published.
+- The five-proverb series on Relative and Absolute: story 01 [The Strange Shadow in the Garden](/en/observatory/the-strange-shadow-in-the-garden/) (the blind men and the elephant); story 02 [The Kite That Did Not Fly as Planned](/en/observatory/the-kite-that-did-not-fly-as-planned/) (man proposes, heaven disposes); story 03 [Two Beans and Two Gardens](/en/observatory/two-beans-and-two-gardens/) (round in a gourd, long in a tube); story 05 [Three Generations and the Small Workshop](/en/observatory/three-generations-and-the-small-workshop/) (no family rich or poor for three generations) — the series is complete.
 
 ## References
 

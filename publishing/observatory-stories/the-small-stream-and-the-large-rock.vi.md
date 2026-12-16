@@ -154,7 +154,7 @@ Trong việc bạn đang làm, "dòng nước" của bạn có mang theo "hạt 
 - [Tuyệt đối](/vi/wiki/absolute/) — cơ chế ổn định trong phạm vi xác định.
 - [May mắn](/vi/wiki/good-luck/), [Xui xẻo](/vi/wiki/bad-luck/), [Tốt](/vi/wiki/good/), [Xấu](/vi/wiki/bad/) — lớp đánh giá theo chủ thể và hoàn cảnh.
 - Khái niệm dự kiến, chưa có bài Wiki: EROSION, ABRASION, WEATHERING, PERSISTENCE, FEEDBACK.
-- Loạt năm bài thành ngữ về Tương đối – Tuyệt đối: bài 01 [Chiếc bóng kỳ lạ trong khu vườn](/vi/observatory/the-strange-shadow-in-the-garden/) (Thầy bói xem voi); bài 02 [Cánh diều không bay theo kế hoạch](/vi/observatory/the-kite-that-did-not-fly-as-planned/) (Mưu sự tại nhân, thành sự tại thiên); bài 03 [Hai hạt đậu và hai khu vườn](/vi/observatory/two-beans-and-two-gardens/) (Ở bầu thì tròn, ở ống thì dài); bài 05 "Không ai giàu ba họ, không ai khó ba đời" — dự kiến, chưa xuất bản.
+- Loạt năm bài thành ngữ về Tương đối – Tuyệt đối: bài 01 [Chiếc bóng kỳ lạ trong khu vườn](/vi/observatory/the-strange-shadow-in-the-garden/) (Thầy bói xem voi); bài 02 [Cánh diều không bay theo kế hoạch](/vi/observatory/the-kite-that-did-not-fly-as-planned/) (Mưu sự tại nhân, thành sự tại thiên); bài 03 [Hai hạt đậu và hai khu vườn](/vi/observatory/two-beans-and-two-gardens/) (Ở bầu thì tròn, ở ống thì dài); bài 05 [Ba thế hệ và chiếc xưởng nhỏ](/vi/observatory/three-generations-and-the-small-workshop/) (Không ai giàu ba họ, không ai khó ba đời) — loạt bài hoàn tất.
 
 ## Nguồn tham khảo
 
