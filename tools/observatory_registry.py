@@ -256,6 +256,19 @@ CONCEPT_LABEL = {"CE-CON-000001":("May mắn","Good Luck","La chance"),"CE-CON-0
 def norm(s):
     return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn").replace("đ","d")
 
+STORY_IMAGES = {  # migrated stories with a cover illustration (mid-story anchor)
+ "story-001": {"src": "/observatory/assets/story-001.webp",
+  "thumb": "/observatory/assets/story-001-thumb.webp",
+  "og": "/observatory/assets/story-001.jpg", "width": 1024, "height": 768,
+  "alt": {"vi": "Tranh đen trắng: trong khu vườn, chiếc lá khô đậu trên đầu Nitro, khăn giấy bay trong gió, Mẹ Hydra mỉm cười phía sau, Carbo, Byte và Oxy nhìn theo.",
+          "en": "Black-and-white illustration: in the garden, a dry leaf lands on Nitro's head, a napkin flies in the wind, Mother Hydra smiles behind, Carbo, Byte and Oxy look on.",
+          "fr": "Illustration en noir et blanc : dans le jardin, une feuille sèche se pose sur la tête de Nitro, une serviette vole au vent, Mère Hydra sourit derrière, Carbo, Byte et Oxy regardent."},
+  "caption": {"vi": "Chiếc lá đậu trên đầu Nitro trong vườn — một trong những chuyện không may nối đuôi nhau hôm ấy.",
+              "en": "The leaf lands on Nitro's head in the garden — one of that day's string of mishaps.",
+              "fr": "La feuille se pose sur la tête de Nitro dans le jardin — l'une des mésaventures de cette journée."}},
+}
+FULL_MD = {"story-001"}  # migrated stories whose md carries Part I + Part II
+
 def build_records(kr_stories, published_meta):
     """kr_stories: knowledge-review stories list; published_meta: slug->{lang:[title,desc]}"""
     records = []
@@ -269,7 +282,9 @@ def build_records(kr_stories, published_meta):
                "status": "published" if full else "review",
                "published": "2026-12-15", "updated": "2026-12-15",
                "featured": slug in ("story-001","story-002","story-003"),
-               "reading_minutes": 6 if full else 2, "i18n": {}}
+               "reading_minutes": 8 if slug in FULL_MD else (6 if full else 2), "i18n": {}}
+        if slug in FULL_MD: rec["full"] = True; rec["updated"] = "2026-12-16"
+        if slug in STORY_IMAGES: rec["image"] = STORY_IMAGES[slug]
         q = QUESTIONS[slug]
         for li, lang in enumerate(("vi","en","fr")):
             if lang == "fr" and not full:

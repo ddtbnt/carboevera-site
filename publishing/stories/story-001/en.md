@@ -1,195 +1,245 @@
-*The day everything broke except a friendship.*
+## 01 · The Story
 
-Nitro woke up absolutely certain that this was going to be the greatest day in the history of the universe.
+*Misfortunes never come singly – When unlucky things keep following one another.*
 
-He’d spent three weeks building a small space probe. It had a new engine, a clever navigation system, and a seat that adjusted itself to the pilot’s mood.
+That morning, Nitro woke up in a wonderful mood.
 
-At least, that’s what Nitro had written in the brochure.
+He whistled, skipped down the corridor, and announced with confidence:
 
-Carbo had tried the seat once.
+"Today is definitely going to be the luckiest day of the week!"
 
-It threw him onto the floor.
+Carbo, sitting by the window, looked up:
 
-Nitro explained that the system was still learning to recognize moods.
+"How do you know?"
 
-Carbo suspected the seat had a mood of its own.
+"I just flipped a coin. It landed heads three times in a row!"
 
-Today Nitro was going to show his invention to everyone. He’d even prepared an acceptance speech, though nobody had organized a competition.
+Byte looked at the coin in Nitro's hand.
 
-He stepped out of his room, chin high. “Universe, prepare to witness a genius!”
+"Did you flip it three times, or flip it once and pick it up and flip it again?"
 
-At that very moment, the automatic door caught the corner of his shirt.
+"Three times, of course!"
 
-Nitro looked at the door. “I shall overlook this lack of respect.”
+"Then the chance of each flip is the same," Byte said. "But that does not mean you will be lucky at everything today."
 
-That was the first mishap of the day.
+Nitro waved a hand:
 
-The second happened in the control room. Nitro set a glass of juice beside the ship’s control panel. When he bent to check the engine, his elbow knocked it over.
+"Byte, don't turn a beautiful morning into a maths lesson. I have a feeling today!"
 
-Juice spilled across the table. A few drops slipped through the controller’s air vent.
+Carbo smiled:
 
-The screen flickered.
+"Then I hope your feeling works well."
 
-Then it went black.
+And at that very moment, the automatic door in front of Nitro closed.
 
-“No problem!” Nitro said. “A genius always has a backup plan.”
+Click!
 
-He switched to the backup controller, restarted the system, and ignored a warning to check the sensor connections.
+His bag got caught in the door.
 
-The ship rose slowly off the floor. Nitro smiled.
+"Ah! Does the door want to keep me here too?"
 
-It tilted to the left. Nitro stopped smiling.
+Carbo quickly pressed the open button. The door sprang open, the bag was freed, and Nitro fell sitting onto the floor.
 
-It crashed into the tool rack. The impact stopped the engine. A box also fell from the rack, snapping the charging station’s cable. The ship landed with a noise Nitro had no intention of putting in the brochure.
+Oxy ran over:
 
-Carbo walked in. “Testing the landing system?”
+"Are you all right?"
 
-“Yes.”
+Nitro stood up and dusted himself off:
 
-“Did it work?”
+"I'm fine. The door just doesn't know I'm having a lucky day."
 
-Nitro looked at the ship. “I successfully found a way not to land.”
+The whole group laughed.
 
-Byte came over and started logging the damage. “Three pieces of equipment affected.”
+***
 
-“Four!” Nitro pointed at his chest. “My pride!”
+A little later, they went to the laboratory to prepare to observe tiny crystals under a microscope.
 
-Byte added to the report: *Fourth item: unable to locate components.*
+Nitro volunteered to carry the tray of tools to the table.
 
-By noon Nitro had a long list. Door caught shirt. Juice spilled. Controller broke. Ship crashed. Charger disconnected. Demonstration postponed.
+"Leave this to the expert!"
 
-He sat in the middle of the room, arms folded. “I’ve figured it out. The universe hates me today.”
+"Has the expert read the instructions?" Oxy asked.
 
-Carbo looked up at the ceiling. “Does the universe know who you are?”
+"I have! Er… maybe not."
 
-“Of course!”
+Nitro set the tray down a little too hard. A small cup of water beside it wobbled, tilted, and spilled across the table.
 
-“No evidence to confirm that,” said Byte.
+The water flowed towards the microscope controller.
 
-“Could you be on my side for once?”
+"Nitro! A cloth!" Carbo called.
 
-“I am standing on your left.”
+Nitro hurriedly grabbed a cloth. But in his rush, he pulled the whole roll of paper towels onto the floor.
 
-“That’s not what I meant!”
+Byte looked at the white paper rolling across the room.
 
-Gravix came in, took one look at the mess, and pulled up a chair. “What happened?”
+"For the record: the amount of paper towel on the floor has just increased considerably."
 
-Nitro told him everything in the voice of a great inventor betrayed by every law of nature at once.
+"Byte! This is not the time for statistics!" Nitro cried.
 
-“Did the door catching your shirt spill the juice?” Gravix asked.
+Luckily, Carbo cut the power in time and Oxy helped dry the table. The equipment was not damaged, but the observation had to be postponed for a check.
 
-“No.”
+Nitro sighed:
 
-“Could the spill have damaged the controller?”
+"All right. Maybe the universe really doesn't like me today."
 
-“Maybe.”
+Carbo looked at the empty cup, then at the roll of paper towels at Nitro's feet.
 
-“Could the controller have had something to do with the ship hitting the rack?”
+"Are you sure both things were the universe's doing?"
 
-Nitro said nothing.
+"Who else?"
 
-“And could the crash have had something to do with the charger failing?”
+"The door closed because its sensor detected an obstacle. And the cup spilled because you put the tray too close to it."
 
-Nitro looked around the room again.
+Nitro was silent for a few seconds.
 
-“I get it!” Carbo cried. “Some bits of bad luck are friends with each other!”
+"So the door had a reason, and the cup… wasn't standing in the right place?"
 
-Gravix raised an eyebrow. “You could put it that way. Some of these mishaps are connected.”
+"You could say that," Oxy replied. "But you could also have put it somewhere safer."
 
-Byte amended the report. Nitro looked at his list. For the first time all day he wondered how many things on it were aftershocks of a single mistake.
+Nitro looked at the cup and nodded:
 
-Carbo found a box of dominoes and lined them up across the table. “Watch this, Nitro.”
+"I'm beginning to suspect the universe is sending me a lot of reminders."
 
-He nudged the first tile.
+***
 
-Click. Click. Click.
+At break time, the group went out to the garden behind the building.
 
-The whole row went down.
+Nitro had just sat down on a bench when a dry leaf fell onto his head.
 
-“Twelve disasters!” Carbo declared.
+He looked up at the tree.
 
-“One push,” Byte corrected him. “Twelve dominoes falling as a result.”
+A small bird perched on a branch, tilting its head down at him.
 
-Carbo stood them up again, leaving a gap in the middle. He nudged the first tile. Six fell. The other six stayed upright.
+"All right! Is the tree joining in too?"
 
-Nitro looked at the gap, then at his ship. “If I’d paid attention to that sensor warning…”
+Carbo laughed:
 
-“The chain might have stopped sooner,” Gravix said.
+"Shall we ask the tree what its plan is?"
 
-“And if I’d put my juice somewhere else…”
+"No need! I know the answer. It's plotting!"
 
-“It might never have started.”
+Byte opened his notebook:
 
-Carbo eyed the six standing dominoes. “So the gap is good luck?”
+"Event number three: a leaf fell on Nitro's head. No evidence found that the leaf acted on purpose."
 
-“This time,” Gravix said, “it’s called being prepared.”
+Oxy giggled:
 
-Byte wrote that down. So did Nitro, in much bigger letters.
+"Maybe the leaf just wanted a lunch break too."
 
-Nitro still had a question. “The door had nothing to do with the juice. What about two bits of bad luck in a row?”
+Nitro was about to reply when a gust of wind blew the paper napkin from his hand up into the tree.
 
-Byte took a coin from Carbo’s game box. “Let’s say this is a fair coin and one toss has no effect on the next.”
+"No! The napkin too?!"
 
-He tossed it. Heads.
+This time, even Nitro burst out laughing.
 
-Again. Heads.
+***
 
-A third time. Still heads.
+That afternoon, Mother Hydra came to collect them. Hearing Nitro tell the whole story, she smiled:
 
-Carbo’s eyes widened. “It likes heads!”
+[[OBS-IMAGE]]
 
-The fourth time it came up tails.
+"You've had quite a lot happen today, haven't you?"
 
-“It changed its mind.”
+"Not quite a lot, Mum. Too much! I think the universe is targeting me."
 
-“The coin doesn’t have an opinion,” said Byte.
+Mother Hydra sat down beside them:
 
-Nitro picked it up. “So three heads in a row don’t make tails any more likely on the next toss?”
+"People of old had a saying: 'Misfortunes never come singly.' Sometimes unlucky things seem to follow one another, making us feel we cannot catch a single break."
 
-“Correct, under the conditions we started with.”
+Nitro nodded at once:
 
-“Then after a whole day of bad luck, tomorrow isn’t necessarily going to be better?”
+"Exactly! See, Mum? Even a proverb confirms it!"
 
-“No rule says it has to be.”
+"A proverb records human experience of life; it is not a certificate that the universe is angry with you," she replied gently.
 
-Carbo sighed. “I was going to drop three cookies so the fourth one would definitely fall into my mouth.”
+Carbo laughed.
 
-“I suggest using your hands,” said Gravix.
+Mother Hydra asked:
 
-That afternoon everyone helped Nitro repair the ship. Byte checked the software. Gravix braced the tool rack. Carbo wiped down the control table and put up a little sign: **NO JUICE BEYOND THIS POINT. GENIUSES INCLUDED.**
+"But think: were the things that happened to Nitro today all the same?"
 
-Nitro was about to take it down. After a moment he left it where it was.
+Byte opened his notebook:
 
-The ship wouldn’t fly that day. It needed a replacement part, and the demonstration would have to wait until next week. Nitro was still upset. A few kind words couldn’t give him back three weeks of work.
+"The door incident was because the sensor detected an obstacle. The water spilled because the cup was too close to the work area. The leaf fell because of the wind. And the napkin flew away because of the wind too."
 
-Carbo sat down beside him. “Do you still think the universe hates you?”
+Oxy added:
 
-Nitro watched his friends tidy the room. “I don’t know. But at least I know a few people who don’t.”
+"Some things we cannot completely prevent, but with others we can be more careful."
 
-Carbo smiled. “I do hate one thing.”
+Nitro looked at Byte's notebook:
 
-“What?”
+"You wrote down the leaf as well?"
 
-“That seat of yours that adjusts to my mood.”
+"Yes."
 
-Nitro laughed. “All right. I’ll fix it next week.”
+"Did you write that I was attacked by a leaf?"
 
-Byte looked up. “I recommend fixing the seat before any further tests on living creatures.”
+"I wrote 'a leaf fell on Nitro's head'."
 
-“For the first time today,” Gravix said, “I agree with Byte entirely.”
+"You really don't know how to take the victim's side!"
 
-That evening Nitro opened the speech he’d prepared. The first line read: *My success is the result of my superior intelligence.*
+Everyone laughed loudly.
 
-He stared at it for a while, then deleted it.
+Mother Hydra looked at Nitro:
 
-*I finished this ship thanks to many trials, several embarrassing mistakes, and the help of my friends.*
+"You see? When many things happen at once, we easily think they all share one cause. But sometimes they only appear near each other by chance. Sometimes one incident creates the next trouble. And sometimes our own reaction makes everything more complicated."
 
-He read it back. It sounded a little short on greatness. He added one more line.
+Nitro thought for a moment, then asked:
 
-*I am, of course, still the chief inventor.*
+"So if something unlucky happens again tomorrow?"
 
-Satisfied, he switched off the screen.
+"Then we will look at what happened, why it happened, and whether there is a way to do better," she replied.
 
-In the next room, Carbo was building a spaceship out of dominoes. He carefully left a few gaps.
+Carbo added:
 
-He wasn’t afraid of bad luck. He just knew now that sometimes the smartest thing you can do is leave a gap where one mishap can stop.
+"Instead of asking 'Why does the universe hate me?', we can ask 'What can I do next?'."
+
+Nitro nodded with determination:
+
+"Right! Tomorrow I'll start a completely new day. I'll be careful, calm, and won't let anything fluster me!"
+
+Byte closed his notebook:
+
+"I shall record this declaration."
+
+Nitro turned to him:
+
+"But you don't need to write it down right away!"
+
+At that moment, the dry leaf from before fell from the branch and landed gently right on Nitro's head.
+
+The whole group burst out laughing.
+
+Nitro closed his eyes and sighed:
+
+"All right. This particular leaf definitely has a grudge against me!"
+
+And this time, he laughed along.
+
+Perhaps that day was not Nitro's luckiest. But at least he understood one more thing: not everything that goes wrong has the same cause, and we are not always helpless before what happens.
+
+Sometimes the first thing to do is not to blame bad luck, but to stop, look carefully, and deal with each thing one at a time.
+
+## 02 · Central Question
+
+Is a run of mishaps bad luck, or many different causes standing next to each other by chance?
+
+## 03 · What "Misfortunes Never Come Singly" Means
+
+The saying records a familiar feeling: unlucky things seem to follow one another. It is distilled life experience, not evidence that the universe intends to target a person. In the story, each incident has its own cause: the door sensor, the cup placed too close to the tray, the wind carrying the leaf and the napkin.
+
+## 04 · Three Ways Mishaps Connect
+
+- **Chance proximity:** independent events appear on the same day, like the leaf falling after the door incident.
+- **A chain of causes:** one incident creates the next trouble, like the spilled cup making everyone flustered and the paper roll falling to the floor.
+- **Human reaction:** rushing, losing calm, or being careless because one feels "lucky" can make a situation more complicated.
+
+The coin is the same: each flip is independent, and three heads do not make the next flip — or a whole day — reliably luckier.
+
+## 05 · The Boundary
+
+Separating causes does not mean everything is under our control. The wind and the leaf were outside the plan. What we can do is distinguish the part that is chance, the part that could have been prevented, and the part that needs handling next, instead of bundling it all into a single "bad luck".
+
+## 06 · Explore Further
+
+Read more about [Bad Luck](/en/wiki/bad-luck/), [Good Luck](/en/wiki/good-luck/) and [Relative](/en/wiki/relative/) in the CarboEvera Wiki.

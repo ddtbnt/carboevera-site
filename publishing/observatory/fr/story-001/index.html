@@ -16,23 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/reader.css"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="preface";window.CE_CONTENT_ID="preface";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
-<title>Nitro et le jour où l’univers s’est fâché | CarboEvera</title><meta name="description" content="La grande démonstration de Nitro tourne court. Avec Carbo, Byte et une rangée de dominos, il remonte le fil de ses mésaventures."><link rel="canonical" href="https://carboevera.com/fr/observatory/story-001/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/observatory/story-001/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/observatory/story-001/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/observatory/story-001/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/observatory/story-001/"><style>
-.obs-wrap{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}
-.obs-hero{padding:2.2rem 0 1rem}.obs-hero h1{font-size:2em;line-height:1.2;margin:.3em 0}
-.obs-kicker{letter-spacing:.12em;text-transform:uppercase;font-size:.72em;opacity:.75}
-.obs-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0}
-.obs-domain,.obs-card{border:1px solid var(--border,#8884);border-radius:16px;padding:1.1rem;background:var(--surface,transparent)}
-.obs-domain button{all:unset;cursor:pointer;display:block;width:100%}
-.obs-count{font-size:.8em;opacity:.75}.obs-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
-.obs-toolbar input,.obs-toolbar select{font:inherit;font-size:.85em;padding:.5em .8em;border-radius:999px;border:1px solid var(--border,#8888);background:transparent;color:inherit}
-.obs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
-.obs-card h3{margin:.4em 0}.obs-q{font-style:italic}.obs-meta{font-size:.75em;opacity:.8}
-.obs-pill{display:inline-block;border:1px solid var(--border,#8888);border-radius:999px;padding:.05em .7em;margin:.15em;font-size:.72em}
-.obs-article p{margin:0 0 1em}.obs-article a,.obs-article li{overflow-wrap:anywhere}.obs-layer{border-left:4px solid var(--gold2,#c9a227);padding:.4rem 1rem;margin:1rem 0}
-.obs-boundary{border:1px dashed var(--border,#8888);border-radius:16px;padding:1rem}
-.obs-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2rem 0}
-.obs-fontbtn{font:inherit;border:1px solid var(--border,#8888);background:transparent;color:inherit;border-radius:999px;padding:.2em .9em;cursor:pointer}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Nitro et le jour où l’univers s’est fâché", "description": "La grande démonstration de Nitro tourne court. Avec Carbo, Byte et une rangée de dominos, il remonte le fil de ses mésaventures.", "inLanguage": "fr", "url": "https://carboevera.com/fr/observatory/story-001/", "isPartOf": {"@type": "CollectionPage", "url": "https://carboevera.com/fr/observatory/"}}</script><style>
+<title>Nitro et le jour où l’univers s’est fâché | CarboEvera</title><meta name="description" content="Trois faces, une porte, un gobelet renversé et une feuille : Nitro est sûr que l&#x27;univers le vise, jusqu&#x27;à ce que Mère Hydra aide le groupe à séparer chaque cause."><link rel="canonical" href="https://carboevera.com/fr/observatory/story-001/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/observatory/story-001/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/observatory/story-001/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/observatory/story-001/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/observatory/story-001/"><meta property="og:type" content="article"><meta property="og:title" content="Nitro et le jour où l’univers s’est fâché"><meta property="og:description" content="Trois faces, une porte, un gobelet renversé et une feuille : Nitro est sûr que l&#x27;univers le vise, jusqu&#x27;à ce que Mère Hydra aide le groupe à séparer chaque cause."><meta property="og:url" content="https://carboevera.com/fr/observatory/story-001/"><meta property="og:image" content="https://carboevera.com/observatory/assets/story-001.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://carboevera.com/observatory/assets/story-001.jpg"><style>
 .obs-wrap{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}
 .obs-hero{padding:2.2rem 0 1rem}.obs-hero h1{font-size:2em;line-height:1.2;margin:.3em 0}
 .obs-kicker{letter-spacing:.12em;text-transform:uppercase;font-size:.72em;opacity:.75}
@@ -52,6 +36,9 @@
 .obs-story-part{border:1px solid var(--border,#8884);border-radius:20px;padding:1.2rem 1.4rem;background:var(--surface,transparent)}
 .obs-end{text-align:center;letter-spacing:.2em;opacity:.75;margin:1.4rem 0 .2rem}
 .obs-divider{border:0;border-top:3px double var(--gold2,#c9a227);margin:2.6rem 0 0}
+.obs-cover{margin:1.2rem 0}.obs-cover img{width:100%;height:auto;display:block;border-radius:16px}
+.obs-cover figcaption{font-size:.8em;opacity:.8;margin-top:.45rem;text-align:center}
+.cehub-thumb{display:block}.cehub-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
 .obs-print-head{display:none}
 @media print{
  @page{margin:18mm 16mm}
@@ -62,9 +49,11 @@
  .obs-print-head{display:block;visibility:visible;margin-bottom:1.2rem}
  .obs-print-head h1{font-size:20pt;margin:.2em 0}
  .obs-print-head p{font-size:10pt;color:#444;margin:.2em 0}
+ .obs-cover img{max-height:82mm;object-fit:cover;border-radius:0}
+ .obs-cover figcaption{font-size:9pt;color:#444}
  .obs-no-print{display:none!important}
 }
-</style></head>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Nitro et le jour où l’univers s’est fâché", "description": "Trois faces, une porte, un gobelet renversé et une feuille : Nitro est sûr que l'univers le vise, jusqu'à ce que Mère Hydra aide le groupe à séparer chaque cause.", "inLanguage": "fr", "url": "https://carboevera.com/fr/observatory/story-001/", "isPartOf": {"@type": "CollectionPage", "url": "https://carboevera.com/fr/observatory/"}, "image": "https://carboevera.com/observatory/assets/story-001.jpg"}</script></head>
 <body data-era="brand">
 <a class="skip-link" href="#main">Aller au contenu principal</a>
 <header class="site"><div class="wrap nav">
@@ -99,139 +88,131 @@
 
 <main id="main"><div class="obs-wrap obs-article" id="obsArticle">
 <p class="obs-meta"><a href="/fr/observatory/">Observatoire</a> · OBS-000001 ·
-Systèmes &amp; environnement · 6 min de lecture
+Systèmes &amp; environnement · 8 min de lecture
 </p>
 <h1>Nitro et le jour où l’univers s’est fâché</h1>
 <p><button class="obs-fontbtn" type="button" onclick="obsFont(-1)">A−</button>
-<button class="obs-fontbtn" type="button" onclick="obsFont(1)">A+</button></p>
-<p><span class="obs-part-label">Partie I · L&#x27;histoire</span> <button class="obs-fontbtn obs-no-print" type="button" onclick="window.print()">⎙ Imprimer / Télécharger l&#x27;histoire en PDF</button></p><section class="obs-story-part"><div class="obs-print-head"><p>Observatoire CarboEvera · OBS-000001</p><h1>Nitro et le jour où l’univers s’est fâché</h1><p>https://carboevera.com/fr/observatory/story-001/ · 2026-12-15</p></div><h2>01 · L&#x27;histoire</h2><p><em>Le jour où tout est tombé en panne, sauf une amitié.</em></p>
-<p>En se réveillant, Nitro en était certain : aujourd’hui serait le plus beau jour de toute l’histoire de l’univers.</p>
-<p>Cela faisait trois semaines qu’il construisait un petit vaisseau d’exploration. Il l’avait équipé d’un moteur tout neuf, d’un système de navigation intelligent et d’un siège qui s’adaptait tout seul à l’humeur du pilote.</p>
-<p>C’était du moins ce qu’il avait mis dans sa brochure.</p>
-<p>Carbo avait essayé le siège une fois.</p>
-<p>Il l’avait envoyé par terre.</p>
-<p>D’après Nitro, le siège apprenait encore à reconnaître les humeurs.</p>
-<p>D’après Carbo, il avait surtout la sienne.</p>
-<p>Aujourd’hui, Nitro allait présenter son invention à tout le monde. Il avait même préparé un discours pour le jour où il recevrait son prix, alors que personne n’avait organisé de concours.</p>
-<p>Il sortit de sa chambre, le menton haut.</p>
-<p>— Univers, prépare-toi à voir un génie à l’œuvre !</p>
-<p>À cet instant précis, la porte automatique se referma sur un pan de sa chemise.</p>
-<p>Nitro regarda la porte.</p>
-<p>— Je passerai sur ce manque de respect.</p>
-<p>Ce fut le premier pépin de la journée.</p>
-<p>Le deuxième eut lieu dans la salle de commande. Nitro posa un verre de jus de fruits près du tableau de bord du vaisseau. En se penchant pour vérifier le moteur, il accrocha le verre du coude.</p>
-<p>Le jus se répandit sur la table. Quelques gouttes se glissèrent dans une fente d’aération du boîtier de commande.</p>
-<p>L’écran clignota.</p>
-<p>Puis il s’éteignit d’un coup.</p>
-<p>— Pas de panique ! Un génie a toujours un plan B.</p>
-<p>Nitro passa au boîtier de secours, relança le système et ignora l’alerte qui lui demandait de vérifier le branchement des capteurs.</p>
-<p>Le vaisseau décolla lentement. Nitro sourit.</p>
-<p>Le vaisseau pencha à gauche. Nitro cessa de sourire.</p>
-<p>Le vaisseau percuta l’étagère à outils. Le choc arrêta le moteur. Une boîte tomba aussi de l’étagère et coupa le câble de la station de recharge. Le vaisseau se posa dans un bruit que Nitro n’avait aucune envie de faire entendre dans sa brochure.</p>
-<p>Carbo entra sur ces entrefaites.</p>
-<p>— Tu fais un essai d’atterrissage ?</p>
+<button class="obs-fontbtn" type="button" onclick="obsFont(1)">A+</button></p><p><span class="obs-part-label">Partie I · L&#x27;histoire</span> <button class="obs-fontbtn obs-no-print" type="button" onclick="window.print()">⎙ Imprimer / Télécharger l&#x27;histoire en PDF</button></p><section class="obs-story-part"><div class="obs-print-head"><p>Observatoire CarboEvera · OBS-000001</p><h1>Nitro et le jour où l’univers s’est fâché</h1><p>https://carboevera.com/fr/observatory/story-001/ · 2026-12-16</p></div><h2>01 · L&#x27;histoire</h2>
+<p><em>Un malheur n&#x27;arrive jamais seul – Quand les mésaventures se suivent les unes après les autres.</em></p>
+<p>Ce matin-là, Nitro se réveilla d&#x27;une humeur merveilleuse.</p>
+<p>Il sifflotait, sautillait dans le couloir et déclara avec assurance :</p>
+<p>« Aujourd&#x27;hui sera certainement le jour le plus chanceux de la semaine ! »</p>
+<p>Carbo, assis près de la fenêtre, leva la tête :</p>
+<p>« Comment le sais-tu ? »</p>
+<p>« Je viens de lancer une pièce. Elle est tombée sur face trois fois de suite ! »</p>
+<p>Byte regarda la pièce dans la main de Nitro.</p>
+<p>« Tu l&#x27;as lancée trois fois, ou une fois puis ramassée pour la relancer ? »</p>
+<p>« Trois fois, bien sûr ! »</p>
+<p>« Alors la probabilité de chaque lancer est la même, dit Byte. Mais cela ne veut pas dire que tu auras de la chance en tout aujourd&#x27;hui. »</p>
+<p>Nitro fit un geste de la main :</p>
+<p>« Byte, ne transforme pas une belle matinée en cours de mathématiques. Aujourd&#x27;hui, j&#x27;ai un pressentiment ! »</p>
+<p>Carbo sourit :</p>
+<p>« Alors j&#x27;espère que ton pressentiment fonctionnera bien. »</p>
+<p>Et à cet instant précis, la porte automatique devant Nitro se referma.</p>
+<p>Clic !</p>
+<p>Son sac resta coincé dans la porte.</p>
+<p>« Aïe ! La porte veut aussi me garder ici ? »</p>
+<p>Carbo appuya vite sur le bouton d&#x27;ouverture. La porte s&#x27;ouvrit, le sac fut libéré, et Nitro tomba assis sur le sol.</p>
+<p>Oxy accourut :</p>
+<p>« Tu n&#x27;as rien ? »</p>
+<p>Nitro se releva et s&#x27;épousseta :</p>
+<p>« Ça va. La porte ne sait simplement pas que je suis en pleine journée de chance. »</p>
+<p>Tout le groupe éclata de rire.</p>
+<p>***</p>
+<p>Un peu plus tard, ils allèrent au laboratoire préparer l&#x27;observation de petits cristaux au microscope.</p>
+<p>Nitro se porta volontaire pour porter le plateau d&#x27;outils jusqu&#x27;à la table.</p>
+<p>« Laissez faire l&#x27;expert ! »</p>
+<p>« L&#x27;expert a-t-il lu les instructions ? demanda Oxy.</p>
+<p>— Je les ai lues ! Euh… peut-être pas. »</p>
+<p>Nitro posa le plateau un peu trop fort. Un petit gobelet d&#x27;eau à côté trembla, pencha, puis se renversa sur la table.</p>
+<p>L&#x27;eau coula vers le boîtier de commande du microscope.</p>
+<p>« Nitro ! Un chiffon ! appela Carbo. »</p>
+<p>Nitro attrapa un chiffon en hâte. Mais dans sa précipitation, il fit tomber tout le rouleau de papier absorbant par terre.</p>
+<p>Byte regarda le papier blanc rouler dans la pièce.</p>
+<p>« Je note : la quantité de papier absorbant au sol vient d&#x27;augmenter considérablement. »</p>
+<p>« Byte ! Ce n&#x27;est pas le moment de faire des statistiques ! s&#x27;écria Nitro. »</p>
+<p>Heureusement, Carbo coupa le courant à temps et Oxy aida à sécher la table. Le matériel n&#x27;était pas endommagé, mais l&#x27;observation dut être reportée pour vérification.</p>
+<p>Nitro soupira :</p>
+<p>« D&#x27;accord. Peut-être que l&#x27;univers ne m&#x27;aime vraiment pas aujourd&#x27;hui. »</p>
+<p>Carbo regarda le gobelet vide, puis le rouleau de papier aux pieds de Nitro.</p>
+<p>« Tu es sûr que ces deux choses sont l&#x27;œuvre de l&#x27;univers ?</p>
+<p>— Qui d&#x27;autre ?</p>
+<p>— La porte s&#x27;est fermée parce que son capteur a détecté un obstacle. Et le gobelet s&#x27;est renversé parce que tu as posé le plateau trop près de lui. »</p>
+<p>Nitro resta silencieux quelques secondes.</p>
+<p>« Donc la porte avait une raison, et le gobelet… n&#x27;était pas au bon endroit ?</p>
+<p>— On peut dire ça, répondit Oxy. Mais tu aurais aussi pu le mettre dans un endroit plus sûr. »</p>
+<p>Nitro regarda le gobelet et hocha la tête :</p>
+<p>« Je commence à soupçonner que l&#x27;univers m&#x27;envoie beaucoup de rappels. »</p>
+<p>***</p>
+<p>À la pause, le groupe sortit dans le jardin derrière le bâtiment.</p>
+<p>Nitro venait de s&#x27;asseoir sur un banc quand une feuille sèche lui tomba sur la tête.</p>
+<p>Il leva les yeux vers l&#x27;arbre.</p>
+<p>Un petit oiseau perché sur une branche pencha la tête vers lui.</p>
+<p>« D&#x27;accord ! L&#x27;arbre s&#x27;y met aussi ? »</p>
+<p>Carbo rit :</p>
+<p>« Veux-tu que nous demandions à l&#x27;arbre quel est son plan ?</p>
+<p>— Pas la peine ! Je connais la réponse. Il complote ! »</p>
+<p>Byte ouvrit son carnet :</p>
+<p>« Événement numéro trois : une feuille est tombée sur la tête de Nitro. Aucune preuve que la feuille ait agi exprès. »</p>
+<p>Oxy gloussa :</p>
+<p>« Peut-être que la feuille voulait aussi une pause déjeuner. »</p>
+<p>Nitro allait répondre quand un coup de vent emporta la serviette en papier de sa main jusque dans l&#x27;arbre.</p>
+<p>« Non ! La serviette aussi ?! »</p>
+<p>Cette fois, même Nitro éclata de rire.</p>
+<p>***</p>
+<p>Cet après-midi-là, Mère Hydra vint les chercher. En entendant Nitro raconter toute l&#x27;histoire, elle sourit :</p><figure class="obs-cover"><img src="/observatory/assets/story-001.webp" srcset="/observatory/assets/story-001-thumb.webp 640w, /observatory/assets/story-001.webp 1024w" sizes="(max-width:700px) 92vw, 1088px" alt="Illustration en noir et blanc : dans le jardin, une feuille sèche se pose sur la tête de Nitro, une serviette vole au vent, Mère Hydra sourit derrière, Carbo, Byte et Oxy regardent." width="1024" height="768" loading="lazy" decoding="async"><figcaption>La feuille se pose sur la tête de Nitro dans le jardin — l&#x27;une des mésaventures de cette journée.</figcaption></figure><p>« Il t&#x27;est arrivé beaucoup de choses aujourd&#x27;hui, n&#x27;est-ce pas ?</p>
+<p>— Pas beaucoup, maman. Trop ! Je crois que l&#x27;univers me vise. »</p>
+<p>Mère Hydra s&#x27;assit près d&#x27;eux :</p>
+<p>« Les anciens avaient un dicton : &quot;Un malheur n&#x27;arrive jamais seul.&quot; Parfois, les mésaventures semblent se suivre, au point que nous avons l&#x27;impression de ne jamais avoir un moment de répit. »</p>
+<p>Nitro hocha aussitôt la tête :</p>
+<p>« Exactement ! Tu vois, maman ? Même un proverbe le confirme !</p>
+<p>— Un proverbe recueille l&#x27;expérience de vie des humains ; ce n&#x27;est pas un certificat attestant que l&#x27;univers est fâché contre toi, répondit-elle doucement. »</p>
+<p>Carbo rit.</p>
+<p>Mère Hydra demanda :</p>
+<p>« Mais réfléchissez : les choses arrivées à Nitro aujourd&#x27;hui étaient-elles toutes les mêmes ? »</p>
+<p>Byte ouvrit son carnet :</p>
+<p>« L&#x27;incident de la porte vient du capteur qui a détecté un obstacle. L&#x27;eau s&#x27;est renversée parce que le gobelet était trop près de la zone de travail. La feuille est tombée à cause du vent. Et la serviette s&#x27;est envolée à cause du vent aussi. »</p>
+<p>Oxy ajouta :</p>
+<p>« Certaines choses, nous ne pouvons pas les empêcher complètement, mais pour d&#x27;autres, nous pouvons être plus prudents. »</p>
+<p>Nitro regarda le carnet de Byte :</p>
+<p>« Tu as aussi noté la feuille ?</p>
 <p>— Oui.</p>
-<p>— Et ça a marché ?</p>
-<p>Nitro regarda le vaisseau.</p>
-<p>— J’ai réussi à trouver une façon de ne surtout pas atterrir.</p>
-<p>Byte s’approcha et commença son rapport.</p>
-<p>— Trois appareils touchés.</p>
-<p>— Quatre ! fit Nitro en se montrant la poitrine. Mon amour-propre aussi !</p>
-<p>Byte ajouta : <em>Quatrième appareil : impossible de localiser les pièces.</em></p>
-<p>À midi, Nitro avait déjà une belle liste : chemise coincée, jus renversé, boîtier en panne, collision, station de recharge hors service, démonstration reportée.</p>
-<p>Il s’assit au milieu de la salle, les bras croisés.</p>
-<p>— J’ai compris. Aujourd’hui, l’univers me déteste.</p>
-<p>Carbo leva les yeux vers le plafond.</p>
-<p>— Il sait qui tu es, l’univers ?</p>
-<p>— Évidemment !</p>
-<p>— Rien ne permet de le confirmer, dit Byte.</p>
-<p>— Tu pourrais être de mon côté, pour une fois ?</p>
-<p>— Je suis debout à ta gauche.</p>
-<p>— Ce n’est pas ce que je voulais dire !</p>
-<p>Gravix entra, jeta un coup d’œil au désordre et tira une chaise.</p>
-<p>— Que s’est-il passé ?</p>
-<p>Nitro lui raconta tout, de la voix d’un grand inventeur à qui toutes les lois de la nature venaient de jouer un sale tour.</p>
-<p>— Est-ce la porte qui a renversé le verre ? demanda Gravix.</p>
-<p>— Non.</p>
-<p>— Le jus a-t-il pu abîmer le boîtier ?</p>
-<p>— Peut-être.</p>
-<p>— Et la panne du boîtier a-t-elle pu envoyer le vaisseau dans l’étagère ?</p>
-<p>Nitro se tut.</p>
-<p>— Et le choc, est-ce qu’il aurait un rapport avec la panne de la station de recharge ?</p>
-<p>Nitro regarda la pièce d’un autre œil.</p>
-<p>— Ça y est, j’ai compris ! s’écria Carbo. Il y a des pépins qui sont copains !</p>
-<p>Gravix leva un sourcil.</p>
-<p>— On peut dire ça comme ça. Certains pépins sont liés.</p>
-<p>Byte rectifia son rapport. Pour la première fois de la journée, Nitro se demanda combien de fois il avait compté les suites d’un même accident.</p>
-<p>Carbo trouva une boîte de dominos et les mit en rang sur la table.</p>
-<p>— Regarde, Nitro.</p>
-<p>Il poussa le premier domino.</p>
-<p>Tac. Tac. Tac.</p>
-<p>Toute la rangée tomba.</p>
-<p>— Douze catastrophes ! annonça Carbo.</p>
-<p>— Une seule poussée, rectifia Byte. Et douze dominos qui tombent à la suite.</p>
-<p>Carbo remit les dominos debout en laissant un espace au milieu. Il poussa le premier. Six tombèrent. Les six autres restèrent debout.</p>
-<p>Nitro regarda le vide dans la rangée, puis son vaisseau.</p>
-<p>— Si j’avais vérifié les capteurs…</p>
-<p>— La série se serait peut-être arrêtée plus tôt, dit Gravix.</p>
-<p>— Et si j’avais posé mon verre ailleurs…</p>
-<p>— Elle n’aurait peut-être jamais commencé.</p>
-<p>Carbo contemplait les six dominos encore debout.</p>
-<p>— Alors, cet espace, c’est de la chance ?</p>
-<p>— Cette fois, répondit Gravix, c’est de la prévoyance.</p>
-<p>Byte prit note. Nitro aussi, en beaucoup plus gros.</p>
-<p>Pourtant, Nitro n’était pas tout à fait convaincu.</p>
-<p>— La porte n’a rien à voir avec le verre. Et quand on a deux coups de malchance d’affilée, alors ?</p>
-<p>Byte prit une pièce dans la boîte de jeux de Carbo.</p>
-<p>— Imaginons qu’on ait autant de chances de faire pile que face, et qu’un lancer ne change rien au suivant.</p>
-<p>Il lança la pièce. Face.</p>
-<p>Une deuxième fois. Face.</p>
-<p>Une troisième. Encore face.</p>
-<p>Carbo ouvrit de grands yeux.</p>
-<p>— Elle préfère face !</p>
-<p>Au quatrième lancer, la pièce tomba sur pile.</p>
-<p>— Elle a changé d’avis.</p>
-<p>— Les pièces n’ont pas d’avis, dit Byte.</p>
-<p>Nitro ramassa la pièce.</p>
-<p>— Alors, même après trois faces, on n’a pas plus de chances de faire pile au lancer suivant ?</p>
-<p>— Exact, avec les conditions qu’on a posées au départ.</p>
-<p>— Donc, après une journée pleine de pépins, demain n’ira pas forcément mieux ?</p>
-<p>— Aucune règle ne l’exige.</p>
-<p>Carbo soupira.</p>
-<p>— Moi qui comptais laisser tomber trois biscuits pour être sûr que le quatrième tomberait dans ma bouche…</p>
-<p>— Je te conseille de te servir de tes mains, dit Gravix.</p>
-<p>L’après-midi, tout le monde aida Nitro à réparer le vaisseau. Byte vérifia le logiciel. Gravix consolida l’étagère. Carbo essuya la table de commande et posa un petit écriteau : <strong>JUS DE FRUITS INTERDIT. MÊME AUX GÉNIES.</strong></p>
-<p>Nitro voulut retirer l’écriteau. Tout compte fait, il le laissa.</p>
-<p>Le vaisseau ne volerait pas ce jour-là. Il fallait changer une pièce et reporter la démonstration à la semaine suivante. Nitro était encore triste. Quelques mots gentils ne lui rendraient pas ses trois semaines de travail.</p>
-<p>Carbo s’assit près de lui.</p>
-<p>— Tu crois toujours que l’univers te déteste ?</p>
-<p>Nitro regarda ses amis ranger la salle.</p>
-<p>— Je ne sais pas. Mais au moins, je sais qu’il y en a quelques-uns qui ne me détestent pas.</p>
-<p>Carbo sourit.</p>
-<p>— Moi, il y a quand même une chose que je déteste.</p>
-<p>— Quoi ?</p>
-<p>— Ton siège qui s’adapte à l’humeur du pilote.</p>
-<p>Nitro éclata de rire.</p>
-<p>— D’accord. Je le répare la semaine prochaine.</p>
-<p>Byte releva la tête.</p>
-<p>— Je recommande de réparer le siège avant tout nouvel essai sur un être vivant.</p>
-<p>— Pour la première fois aujourd’hui, fit Gravix, je suis entièrement d’accord avec Byte.</p>
-<p>Le soir, Nitro rouvrit le discours qu’il avait préparé le matin. Il commençait par : <em>Je dois ma réussite à mon intelligence supérieure.</em></p>
-<p>Il relut la phrase un moment, puis l’effaça.</p>
-<p><em>J’ai terminé ce vaisseau grâce à beaucoup d’essais, à quelques erreurs dont je ne suis pas fier et à l’aide de mes amis.</em></p>
-<p>À la relecture, cela manquait un peu de grandeur. Il ajouta une ligne :</p>
-<p><em>L’inventeur en chef, bien entendu, c’est toujours moi.</em></p>
-<p>Satisfait, il éteignit l’écran.</p>
-<p>Dans la pièce voisine, Carbo dessinait un vaisseau avec ses dominos. Il prit soin de laisser quelques espaces.</p>
-<p>Il n’avait pas peur de la malchance. Il savait simplement, à présent, qu’il suffit parfois d’un espace bien placé pour qu’un pépin s’arrête là.</p>
-<p class="obs-end">— Fin de l&#x27;histoire —</p></section><hr class="obs-divider"><p><span class="obs-part-label">Partie II · Explication et exploration</span></p><section class="obs-explain-part"><h2>02 · Question centrale</h2><p class="obs-q">“Une série d&#x27;ennuis est-elle de la malchance, ou une chaîne de causes ?”</p>
-<h2>03 · Regarder de plus près</h2><div class="obs-layer"><strong>Observation — que s&#x27;est-il passé ?</strong></div><div class="obs-layer"><strong>Interprétation — comment les personnages le lisent-ils ?</strong></div><div class="obs-layer"><strong>Explication — quels concepts, mécanismes et conditions aident ?</strong></div><div class="obs-layer"><strong>Limite — qu&#x27;est-ce qui reste à prouver ?</strong></div>
-<h2>04 · Idées &amp; preuves</h2><p><a href="/fr/wiki/bad-luck/">La malchance</a> · <a href="/fr/wiki/relative/">Relatif</a></p>
-<h2>05 · La limite</h2><div class="obs-boundary"><p>Cette histoire ouvre une question ; elle ne prouve pas à elle seule une règle universelle.</p></div>
-<h2>06 · Explorer plus loin</h2><p><a href="/fr/wiki/bad-luck/">La malchance</a> · <a href="/fr/wiki/relative/">Relatif</a> · <a href="/fr/learn/">Learn</a> · <a href="/fr/wiki/">Wiki</a></p>
-</section><h3>Histoires liées</h3><ul><li><a href="/fr/observatory/story-002/">Carbo et le vaisseau qui s’est égaré</a></li><li><a href="/fr/observatory/the-strange-shadow-in-the-garden/">L&#x27;ombre étrange dans le jardin</a></li></ul>
-<nav class="obs-nav"><a href="/fr/observatory/story-002/">Histoire suivante: Carbo et le vaisseau qui s’est égaré →</a></nav></div></main>
-<script>let obsScale=parseFloat(localStorage.getItem('ce-obs-scale')||'1');
+<p>— Tu as écrit que j&#x27;ai été attaqué par une feuille ?</p>
+<p>— J&#x27;ai écrit &quot;une feuille est tombée sur la tête de Nitro&quot;.</p>
+<p>— Tu ne sais vraiment pas prendre le parti de la victime ! »</p>
+<p>Tout le monde rit aux éclats.</p>
+<p>Mère Hydra regarda Nitro :</p>
+<p>« Tu vois ? Quand beaucoup de choses arrivent en même temps, nous pensons facilement qu&#x27;elles ont toutes une seule cause. Mais parfois, elles apparaissent seulement l&#x27;une près de l&#x27;autre par hasard. Parfois, un incident crée l&#x27;ennui suivant. Et parfois, notre propre réaction rend tout plus compliqué. »</p>
+<p>Nitro réfléchit un instant, puis demanda :</p>
+<p>« Et si quelque chose de malchanceux arrive encore demain ?</p>
+<p>— Alors nous regarderons ce qui s&#x27;est passé, pourquoi cela s&#x27;est passé, et s&#x27;il existe une façon de mieux faire, répondit-elle. »</p>
+<p>Carbo ajouta :</p>
+<p>« Au lieu de demander &quot;Pourquoi l&#x27;univers me déteste-t-il ?&quot;, nous pouvons demander &quot;Que puis-je faire ensuite ?&quot;. »</p>
+<p>Nitro hocha la tête avec détermination :</p>
+<p>« D&#x27;accord ! Demain, je commencerai une journée entièrement nouvelle. Je serai prudent, calme, et je ne laisserai rien me déstabiliser ! »</p>
+<p>Byte ferma son carnet :</p>
+<p>« Je vais consigner cette déclaration. »</p>
+<p>Nitro se tourna vers lui :</p>
+<p>« Mais tu n&#x27;as pas besoin de l&#x27;écrire tout de suite ! »</p>
+<p>À cet instant, la feuille sèche de tout à l&#x27;heure tomba de la branche et se posa doucement juste sur la tête de Nitro.</p>
+<p>Tout le groupe éclata de rire.</p>
+<p>Nitro ferma les yeux et soupira :</p>
+<p>« D&#x27;accord. Cette feuille-là, en particulier, m&#x27;en veut vraiment ! »</p>
+<p>Et cette fois, il rit avec les autres.</p>
+<p>Peut-être que ce jour n&#x27;était pas le plus chanceux de Nitro. Mais au moins, il avait compris une chose de plus : tout ce qui tourne mal n&#x27;a pas la même cause, et nous ne sommes pas toujours impuissants devant ce qui arrive.</p>
+<p>Parfois, la première chose à faire n&#x27;est pas de blâmer la malchance, mais de s&#x27;arrêter, de regarder attentivement et de traiter chaque chose une à une.</p><p class="obs-end">— Fin de l&#x27;histoire —</p></section><hr class="obs-divider"><p><span class="obs-part-label">Partie II · Explication et exploration</span></p><section class="obs-explain-part"><h2>02 · Question centrale</h2>
+<p>Une série de mésaventures est-elle de la malchance, ou beaucoup de causes différentes réunies par hasard ?</p>
+<h2>03 · Ce que signifie « Un malheur n&#x27;arrive jamais seul »</h2>
+<p>Le dicton recueille un sentiment familier : les mésaventures semblent se suivre. C&#x27;est une expérience de vie distillée, non la preuve que l&#x27;univers cherche à viser une personne. Dans l&#x27;histoire, chaque incident a sa propre cause : le capteur de la porte, le gobelet posé trop près du plateau, le vent qui emporte la feuille et la serviette.</p>
+<h2>04 · Trois façons dont les mésaventures se relient</h2>
+<ul><li><strong>Proximité due au hasard :</strong> des événements indépendants apparaissent le même jour, comme la feuille qui tombe après l&#x27;incident de la porte.</li><li><strong>Chaîne de causes :</strong> un incident crée l&#x27;ennui suivant, comme le gobelet renversé qui affole tout le monde et fait tomber le rouleau de papier.</li><li><strong>Réaction humaine :</strong> se précipiter, perdre son calme ou être négligent parce qu&#x27;on se sent « chanceux » peut compliquer une situation.</li></ul>
+<p>La pièce, c&#x27;est pareil : chaque lancer est indépendant, et trois faces ne rendent ni le lancer suivant — ni toute une journée — assurément plus chanceux.</p>
+<h2>05 · La limite</h2>
+<p>Séparer les causes ne signifie pas que tout est sous notre contrôle. Le vent et la feuille étaient hors du plan. Ce que nous pouvons faire, c&#x27;est distinguer la part du hasard, la part qui aurait pu être évitée et la part qu&#x27;il faut traiter ensuite, au lieu de tout regrouper en une seule « malchance ».</p>
+<h2>06 · Explorer plus loin</h2>
+<p>Lire aussi <a href="/fr/wiki/bad-luck/">La malchance</a>, <a href="/fr/wiki/good-luck/">La chance</a> et <a href="/fr/wiki/relative/">Relatif</a> dans le Wiki CarboEvera.</p>
+</section><h3>Histoires liées</h3><ul><li><a href="/fr/observatory/story-002/">Carbo et le vaisseau qui s’est égaré</a></li><li><a href="/fr/observatory/the-strange-shadow-in-the-garden/">L&#x27;ombre étrange dans le jardin</a></li><li><a href="/fr/observatory/the-kite-that-did-not-fly-as-planned/">Le cerf-volant qui n&#x27;a pas volé comme prévu</a></li></ul>
+<nav class="obs-nav"><a href="/fr/observatory/story-002/">Histoire suivante: Carbo et le vaisseau qui s’est égaré →</a></nav></div></main><script>let obsScale=parseFloat(localStorage.getItem('ce-obs-scale')||'1');
 function obsFont(d){obsScale=Math.min(1.6,Math.max(.8,obsScale+d*.1));
 localStorage.setItem('ce-obs-scale',obsScale);applyObs();}
 function applyObs(){document.getElementById('obsArticle').style.fontSize=
@@ -243,4 +224,3 @@ function applyObs(){document.getElementById('obsArticle').style.fontSize=
 <script src="/icons-data.js" defer></script>
 <script src="/reader.js" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
 </body></html>
-

@@ -1,349 +1,245 @@
-*Ngày mà mọi thứ đều hỏng, trừ một tình bạn.*
+## 01 · Câu chuyện
 
-Nitro vừa mở mắt đã tin chắc: hôm nay sẽ là ngày tuyệt nhất lịch sử vũ trụ.
+*Họa vô đơn chí – Khi những chuyện không may cứ nối đuôi nhau.*
 
-Nitro đã bỏ ra cả ba tuần để chế tạo một chiếc tàu thăm dò nhỏ. Nó có động cơ mới, hệ thống định hướng thông minh và một chiếc ghế có thể tự điều chỉnh theo tâm trạng của người lái.
+Sáng hôm ấy, Nitro thức dậy với một tâm trạng tuyệt vời.
 
-Ít nhất, đó là những gì Nitro viết trong tờ giới thiệu.
+Cậu huýt sáo, nhảy chân sáo qua hành lang và tự tin tuyên bố:
 
-Carbo từng ngồi thử chiếc ghế ấy.
+— Hôm nay chắc chắn là ngày may mắn nhất trong tuần!
 
-Nó ném cậu xuống sàn.
+Carbo đang ngồi bên cửa sổ, ngẩng lên:
 
-Nitro giải thích rằng hệ thống vẫn đang học cách nhận biết tâm trạng.
+— Sao cậu biết?
 
-Carbo ngờ rằng chiếc ghế có tâm trạng riêng.
+— Tớ vừa tung đồng xu. Nó rơi đúng mặt ngửa ba lần liên tiếp!
 
-Hôm nay, Nitro sẽ trình diễn phát minh trước tất cả mọi người. Cậu thậm chí đã chuẩn bị sẵn bài phát biểu nhận giải, mặc dù chẳng ai tổ chức cuộc thi nào cả.
+Byte nhìn chiếc đồng xu trên tay Nitro.
 
-Cậu bước ra khỏi phòng, ngẩng cao đầu và tuyên bố:
+— Cậu tung ba lần hay tung một lần rồi nhặt lên tung lại?
 
-— Vũ trụ, hãy chuẩn bị chứng kiến một thiên tài!
+— Ba lần chứ!
 
-Ngay lúc ấy, cánh cửa tự động đóng lại, kẹp một góc áo của cậu.
+— Vậy xác suất của mỗi lần tung là như nhau, — Byte nói. — Nhưng điều đó không có nghĩa hôm nay cậu sẽ gặp may trong mọi việc.
 
-Nitro nhìn cánh cửa.
+Nitro khoát tay:
 
-— Cái cửa này… ta sẽ bỏ qua lần này.
+— Byte à, đừng biến một buổi sáng đẹp trời thành tiết học toán. Hôm nay tớ có linh cảm!
 
-Đó là chuyện không may đầu tiên trong ngày.
+Carbo mỉm cười:
 
-Chuyện thứ hai xảy ra trong phòng điều khiển.
+— Thế thì chúc linh cảm của cậu hoạt động tốt nhé.
 
-Nitro đặt một cốc nước trái cây bên cạnh bảng điều khiển chiếc tàu. Khi cúi xuống kiểm tra động cơ, cậu vô tình huých khuỷu tay vào chiếc cốc.
+Và đúng lúc ấy, chiếc cửa tự động trước mặt Nitro đóng lại.
 
-Nước tràn ra bàn.
+Cạch!
 
-Một vài giọt lọt vào khe thông gió của bộ điều khiển.
+Chiếc túi của cậu mắc vào khe cửa.
 
-Màn hình nhấp nháy.
+— Á! Cửa cũng muốn giữ tớ lại à?
 
-Rồi tắt phụt.
+Carbo vội bấm nút mở. Cánh cửa bật ra, chiếc túi được giải thoát, còn Nitro thì ngã ngồi xuống sàn.
 
-— Không sao! — Nitro nói. — Thiên tài luôn có phương án dự phòng.
+Oxy chạy tới:
 
-Cậu chuyển sang bộ điều khiển dự phòng, khởi động lại hệ thống và bỏ qua thông báo yêu cầu kiểm tra kết nối cảm biến.
+— Cậu có sao không?
 
-Chiếc tàu từ từ nhấc lên khỏi mặt sàn.
+Nitro đứng dậy, phủi bụi:
 
-Nitro mỉm cười.
+— Không sao. Chỉ là cửa chưa biết hôm nay tớ đang có vận may thôi.
 
-Chiếc tàu nghiêng sang trái.
+Cả nhóm bật cười.
 
-Nitro thôi mỉm cười.
+***
 
-Chiếc tàu đâm vào giá dụng cụ.
+Một lúc sau, cả nhóm đến phòng thí nghiệm để chuẩn bị cho buổi quan sát những tinh thể nhỏ dưới kính hiển vi.
 
-Cú va làm động cơ ngừng hoạt động.
+Nitro xung phong mang khay dụng cụ đến bàn.
 
-Một chiếc hộp trên giá cũng rơi xuống, làm đứt dây kết nối của trạm sạc.
+— Việc này cứ để chuyên gia!
 
-Chiếc tàu đáp xuống kèm một tiếng động mà Nitro chẳng muốn đưa vào tờ giới thiệu.
+— Chuyên gia đã đọc hướng dẫn chưa? — Oxy hỏi.
 
-Carbo vừa bước vào.
+— Đọc rồi! À… hình như chưa.
 
-— Cậu đang thử nghiệm khả năng hạ cánh à?
+Nitro đặt khay xuống hơi mạnh. Một chiếc cốc nước nhỏ bên cạnh rung lên, nghiêng dần rồi đổ xuống bàn.
 
-— Đúng.
+Nước chảy đến gần bộ điều khiển của kính hiển vi.
 
-— Thành công không?
+— Nitro! Khăn lau! — Carbo gọi.
 
-Nitro nhìn chiếc tàu.
+Nitro cuống quýt lấy khăn. Nhưng vì quá vội, cậu kéo cả cuộn giấy lau rơi xuống sàn.
 
-— Thành công trong việc tìm ra một cách không nên hạ cánh.
+Byte nhìn đống giấy trắng đang lăn khắp phòng.
 
-Byte tiến lại gần và bắt đầu ghi nhận sự cố.
+— Tớ xin ghi nhận: số lượng giấy lau trên sàn vừa tăng đáng kể.
 
-— Có ba thiết bị bị ảnh hưởng.
+— Byte! Đây không phải lúc thống kê! — Nitro kêu lên.
 
-— Bốn! — Nitro chỉ vào ngực mình. — Cái tự ái của tớ nữa!
+May mà Carbo kịp ngắt nguồn điện và Oxy giúp lau khô mặt bàn. Thiết bị không bị hỏng, nhưng buổi quan sát phải tạm hoãn để kiểm tra lại.
 
-Byte bổ sung vào báo cáo:
+Nitro thở dài:
 
-*Thiết bị thứ tư: tự ái của Nitro (chưa xác định được vị trí linh kiện).*
+— Được rồi. Chắc hôm nay vũ trụ thật sự không thích tớ.
 
-Đến giữa trưa, Nitro đã có một danh sách dài những chuyện không may.
+Carbo nhìn chiếc cốc rỗng, rồi nhìn cuộn giấy lau nằm dưới chân Nitro.
 
-Cánh cửa kẹp áo.
+— Cậu có chắc cả hai chuyện đều do vũ trụ không?
 
-Cốc nước bị đổ.
+— Chứ còn ai nữa?
 
-Bộ điều khiển hỏng.
+— Chiếc cửa đóng vì cảm biến nhận ra có vật cản. Còn cốc nước đổ vì cậu đặt khay quá sát nó.
 
-Chiếc tàu va chạm.
+Nitro im lặng vài giây.
 
-Trạm sạc mất kết nối.
+— Vậy là cửa có lý do, còn cái cốc thì… không đứng đúng chỗ?
 
-Buổi trình diễn bị hoãn.
+— Có thể nói thế, — Oxy đáp. — Nhưng cậu cũng có thể đặt nó ở nơi an toàn hơn.
 
-Nitro ngồi giữa phòng, khoanh tay.
+Nitro nhìn chiếc cốc rồi gật gù:
 
-— Tớ hiểu rồi. Hôm nay vũ trụ ghét tớ.
+— Tớ bắt đầu nghi ngờ rằng vũ trụ đang gửi cho tớ rất nhiều lời nhắc nhở.
 
-Carbo nhìn lên trần nhà.
+***
 
-— Vũ trụ có biết cậu là ai không?
+Đến giờ nghỉ, cả nhóm ra khu vườn phía sau.
 
-— Tất nhiên!
+Nitro vừa ngồi xuống ghế thì một chiếc lá khô rơi trúng đầu.
 
-Byte lên tiếng:
+Cậu ngước lên nhìn cây.
 
-— Chưa có bằng chứng xác nhận.
+Một con chim nhỏ đậu trên cành, nghiêng đầu nhìn xuống.
 
-Nitro quay sang Byte.
+— Được rồi! Đến cả cái cây cũng tham gia nữa à?
 
-— Cậu có thể đứng về phía tớ một lần được không?
+Carbo cười:
 
-— Tôi đang đứng bên trái cậu.
+— Cậu có muốn chúng tớ hỏi cây xem nó có kế hoạch gì không?
 
-— Không phải theo nghĩa đó!
+— Không cần! Tớ biết câu trả lời rồi. Nó đang âm mưu!
 
-Gravix bước vào, quan sát căn phòng bừa bộn rồi kéo một chiếc ghế ngồi xuống.
+Byte mở sổ:
 
-— Chuyện gì đã xảy ra?
+— Sự kiện thứ ba: một chiếc lá rơi trúng đầu Nitro. Chưa tìm thấy bằng chứng cho thấy chiếc lá có chủ đích.
 
-Nitro kể lại tất cả.
+Oxy cười khúc khích:
 
-Cậu kể bằng giọng của một nhà phát minh vĩ đại vừa bị toàn bộ các định luật tự nhiên phản bội.
+— Có khi chiếc lá cũng chỉ muốn nghỉ trưa thôi.
 
-Gravix nghe xong, hỏi:
+Nitro vừa định đáp thì một cơn gió thổi qua, cuốn chiếc khăn giấy trên tay cậu bay lên cành cây.
 
-— Cánh cửa kẹp áo có làm đổ cốc nước không?
+— Không! Cả khăn giấy nữa sao?!
 
-— Không.
+Lần này, ngay cả Nitro cũng phải bật cười.
 
-— Cốc nước đổ có liên quan đến bộ điều khiển bị hỏng không?
+***
 
-— Có thể.
+Chiều hôm đó, Mother Hydra đến đón các bạn. Nghe Nitro kể lại mọi chuyện, mẹ mỉm cười:
 
-— Bộ điều khiển bị hỏng có liên quan đến việc chiếc tàu va vào giá dụng cụ không?
+[[OBS-IMAGE]]
 
-Nitro im lặng.
+— Hôm nay con có một ngày khá nhiều chuyện xảy ra nhỉ?
 
-— Còn cú va có liên quan đến trạm sạc bị hỏng không?
+— Không phải khá nhiều đâu mẹ. Là quá nhiều! Con nghĩ vũ trụ đang nhắm vào con.
 
-Nitro bắt đầu nhìn lại căn phòng.
+Mẹ Hydra ngồi xuống cạnh các bạn:
 
-Carbo reo lên:
+— Người xưa có câu “Họa vô đơn chí”. Có những lúc chuyện không may dường như cứ nối tiếp nhau, khiến ta cảm thấy mình chẳng gặp được chút thuận lợi nào.
 
-— Tớ biết rồi! Có những chuyện xui xẻo chơi thân với nhau!
+Nitro lập tức gật đầu:
 
-Gravix nhướng mày.
+— Đúng rồi! Mẹ thấy chưa? Có cả thành ngữ xác nhận điều đó!
 
-— Có thể nói như vậy. Một số sự cố có liên hệ với nhau.
+— Thành ngữ ghi lại kinh nghiệm sống của con người, chứ không phải giấy chứng nhận rằng vũ trụ đang giận con đâu, — mẹ nhẹ nhàng đáp.
 
-Byte sửa lại báo cáo.
+Carbo bật cười.
 
-Nitro nhìn danh sách của mình.
+Mother Hydra hỏi:
 
-Lần đầu tiên trong ngày, cậu tự hỏi: trong danh sách này, có bao nhiêu chuyện bắt nguồn từ cùng một sai lầm?
+— Nhưng các con thử nghĩ xem, những chuyện hôm nay của Nitro có giống nhau không?
 
-Carbo tìm được một hộp quân domino.
+Byte mở sổ:
 
-Cậu xếp chúng thành một hàng dài trên bàn.
+— Sự cố ở cửa là do cảm biến phát hiện vật cản. Nước đổ vì chiếc cốc đặt quá gần khu vực làm việc. Chiếc lá rơi do gió. Còn khăn giấy bay đi cũng do gió.
 
-— Nitro, cậu nhìn này.
+Oxy nói thêm:
 
-Carbo đẩy quân đầu tiên.
+— Có chuyện chúng ta không thể ngăn hoàn toàn, nhưng cũng có chuyện mình có thể cẩn thận hơn.
 
-Cạch.
+Nitro nhìn cuốn sổ của Byte:
 
-Cạch.
+— Cậu ghi cả chuyện chiếc lá vào đấy à?
 
-Cạch.
+— Có.
 
-Cả hàng domino lần lượt đổ xuống.
+— Thế có ghi chuyện tớ bị chiếc lá tấn công không?
 
-— Mười hai tai họa! — Carbo tuyên bố.
+— Tớ ghi là “lá rơi trúng đầu Nitro”.
 
-Byte lập tức phản đối:
+— Cậu đúng là không biết đứng về phía người bị hại!
 
-— Một cú đẩy ban đầu làm mười hai quân domino đổ theo nhau.
+Mọi người cười vang.
 
-Carbo xếp lại chúng, lần này để một khoảng trống ở giữa.
+Mother Hydra nhìn Nitro:
 
-Cậu đẩy quân đầu tiên.
+— Con thấy không? Khi nhiều chuyện xảy ra cùng lúc, chúng ta dễ nghĩ rằng tất cả đều có chung một nguyên nhân. Nhưng đôi khi chúng chỉ tình cờ xuất hiện gần nhau. Đôi khi một sự cố lại tạo ra những rắc rối tiếp theo. Và đôi khi chính cách chúng ta phản ứng khiến mọi chuyện trở nên phức tạp hơn.
 
-Sáu quân đổ xuống.
+Nitro suy nghĩ một lúc rồi hỏi:
 
-Sáu quân còn lại đứng nguyên.
+— Vậy nếu ngày mai con lại gặp chuyện không may thì sao?
 
-Nitro nhìn khoảng trống.
+— Thì chúng ta sẽ xem chuyện gì đã xảy ra, vì sao nó xảy ra và liệu có cách nào làm tốt hơn không, — mẹ đáp.
 
-Rồi nhìn chiếc tàu của mình.
+Carbo tiếp lời:
 
-— Nếu tớ không bỏ qua cảnh báo cảm biến...
+— Tức là thay vì hỏi “Tại sao vũ trụ ghét mình?”, chúng ta có thể hỏi “Mình có thể làm gì tiếp theo?”.
 
-Gravix gật đầu.
+Nitro gật đầu đầy quyết tâm:
 
-— Có thể chuỗi sự cố đã dừng lại sớm hơn.
+— Được! Ngày mai tớ sẽ bắt đầu một ngày hoàn toàn mới. Tớ sẽ cẩn thận, bình tĩnh và không để bất cứ chuyện gì làm mình rối trí!
 
-Nitro nhìn bộ điều khiển.
+Byte khép sổ:
 
-— Nếu tớ đặt cốc nước ở chỗ khác...
+— Tớ sẽ ghi nhận lời tuyên bố này.
 
-— Có thể sự cố ban đầu đã không xảy ra.
+Nitro quay sang:
 
-Carbo chăm chú nhìn những quân domino còn đứng.
+— Nhưng cậu không cần ghi ngay đâu!
 
-— Thế thì khoảng trống này là may mắn à?
+Đúng lúc ấy, chiếc lá khô ban nãy từ trên cành cây rơi xuống, nhẹ nhàng đáp ngay trên đầu Nitro.
 
-— Không — Gravix đáp. — Lần này, đó là sự chuẩn bị.
+Cả nhóm phá lên cười.
 
-Byte ghi lại câu nói.
+Nitro nhắm mắt, thở dài:
 
-Nitro cũng ghi lại.
+— Thôi được. Riêng chiếc lá này thì chắc chắn có thù với tớ rồi!
 
-Nhưng cậu viết bằng chữ lớn hơn.
+Và lần này, cậu cũng cười theo.
 
-Nitro vẫn chưa phục.
+Có lẽ ngày hôm ấy không phải ngày may mắn nhất của Nitro. Nhưng ít nhất, cậu đã hiểu thêm một điều: không phải mọi chuyện không như ý đều có cùng một nguyên nhân, và không phải lúc nào chúng ta cũng bất lực trước những gì xảy ra.
 
-— Nhưng cánh cửa kẹp áo chẳng liên quan gì đến cốc nước. Hai chuyện không may liên tiếp thì sao?
+Đôi khi, điều đầu tiên cần làm không phải là trách vận rủi, mà là dừng lại, nhìn kỹ và tìm cách xử lý từng việc một.
 
-Byte lấy một đồng xu dùng trong bộ trò chơi của Carbo.
+## 02 · Câu hỏi trung tâm
 
-— Giả sử đây là một đồng xu cân đối và mỗi lần tung độc lập với lần trước.
+Một ngày hỏng liên tiếp là xui xẻo, hay nhiều nguyên nhân khác nhau tình cờ đứng cạnh nhau?
 
-Byte tung đồng xu.
+## 03 · “Họa vô đơn chí” nói điều gì
 
-Mặt ngửa.
+Thành ngữ ghi lại một cảm nhận quen thuộc: chuyện không may dường như nối đuôi nhau. Nó là kinh nghiệm sống được đúc kết, không phải bằng chứng rằng vũ trụ có ý định nhắm vào một người. Trong truyện, mỗi sự cố có nguyên nhân riêng: cảm biến cửa, chiếc cốc đặt quá gần khay, gió cuốn lá và khăn giấy.
 
-Lần thứ hai.
+## 04 · Ba cách những chuyện không may nối nhau
 
-Mặt ngửa.
+- **Tình cờ gần nhau:** các sự kiện độc lập xuất hiện trong cùng một ngày, như chiếc lá rơi sau sự cố ở cửa.
+- **Chuỗi nguyên nhân:** một sự cố tạo ra rắc rối tiếp theo, như cốc đổ khiến cả nhóm cuống và cuộn giấy rơi xuống sàn.
+- **Phản ứng của con người:** vội vàng, mất bình tĩnh hoặc chủ quan vì “đang có vận may” có thể làm tình hình phức tạp hơn.
 
-Lần thứ ba.
+Đồng xu cũng vậy: mỗi lần tung độc lập, ba lần mặt ngửa không làm lần tung sau — hay cả một ngày — chắc chắn may mắn hơn.
 
-Vẫn mặt ngửa.
+## 05 · Giới hạn
 
-Carbo tròn mắt.
+Tách nguyên nhân không có nghĩa mọi chuyện đều do mình kiểm soát. Gió và chiếc lá nằm ngoài kế hoạch. Điều ta làm được là phân biệt phần tình cờ, phần có thể phòng tránh và phần cần xử lý tiếp theo, thay vì gộp tất cả thành một “vận rủi” duy nhất.
 
-— Nó thích mặt ngửa!
+## 06 · Khám phá tiếp
 
-Byte tung lần thứ tư.
-
-Mặt sấp.
-
-Carbo nhìn đồng xu.
-
-— Nó vừa đổi ý.
-
-— Đồng xu không có ý kiến.
-
-Nitro cầm lấy đồng xu.
-
-— Vậy sau ba lần mặt ngửa, khả năng lần tiếp theo ra mặt sấp vẫn không tăng lên?
-
-— Đúng. Đồng xu vẫn cân đối, và lần tung trước không ảnh hưởng đến lần sau.
-
-Nitro suy nghĩ.
-
-— Thế sau một ngày toàn chuyện xui xẻo, ngày mai cũng không nhất thiết phải may mắn hơn?
-
-— Không có quy luật nào bắt buộc điều đó.
-
-Carbo thở dài.
-
-— Tớ đang định làm rơi ba cái bánh để cái thứ tư chắc chắn rơi vào miệng.
-
-Gravix nhìn cậu.
-
-— Ta khuyên cháu nên dùng tay.
-
-Buổi chiều, mọi người cùng giúp Nitro sửa chiếc tàu.
-
-Byte kiểm tra phần mềm.
-
-Gravix gia cố giá dụng cụ.
-
-Carbo lau sạch bàn điều khiển và đặt một chiếc biển nhỏ bên cạnh:
-
-**CẤM MANG NƯỚC TRÁI CÂY VÀO — THIÊN TÀI CŨNG KHÔNG NGOẠI LỆ.**
-
-Nitro định tháo chiếc biển xuống.
-
-Sau một lúc suy nghĩ, cậu quyết định giữ lại.
-
-Chiếc tàu chưa thể bay trong ngày hôm ấy. Một linh kiện cần được thay thế, và buổi trình diễn phải dời sang tuần sau.
-
-Nitro vẫn buồn.
-
-Ba tuần làm việc không thể lấy lại chỉ bằng vài lời an ủi.
-
-Carbo ngồi xuống bên cạnh cậu.
-
-— Cậu còn nghĩ vũ trụ ghét cậu không?
-
-Nitro nhìn những người bạn đang thu dọn căn phòng.
-
-— Không biết. Nhưng ít nhất, hôm nay tớ biết có vài người không ghét tớ.
-
-Carbo mỉm cười.
-
-— Tớ có ghét một thứ.
-
-— Thứ gì?
-
-— Chiếc ghế tự chỉnh theo tâm trạng của cậu.
-
-Nitro bật cười.
-
-— Được rồi. Tuần sau tớ sẽ sửa nó.
-
-Byte ngẩng đầu.
-
-— Đề nghị ưu tiên sửa ghế trước khi thử nghiệm với sinh vật sống.
-
-Gravix gật đầu.
-
-— Lần đầu tiên hôm nay, ta hoàn toàn đồng ý với Byte.
-
-Tối hôm đó, Nitro mở bản phát biểu đã chuẩn bị từ sáng.
-
-Dòng đầu tiên viết:
-
-*Thành công của tôi là kết quả của trí tuệ vượt trội.*
-
-Cậu nhìn nó một lúc rồi xóa đi.
-
-Cậu viết lại:
-
-*Chiếc tàu này được hoàn thiện nhờ nhiều lần thử nghiệm, một số sai lầm đáng xấu hổ và sự giúp đỡ của những người bạn.*
-
-Nitro đọc lại.
-
-Nghe hơi kém hoành tráng.
-
-Cậu thêm một dòng:
-
-*Trong đó, nhà phát minh chính vẫn là tôi.*
-
-Cậu hài lòng tắt màn hình.
-
-Ở phòng bên cạnh, Carbo đang xếp domino thành hình một chiếc tàu.
-
-Cậu cẩn thận để lại vài khoảng trống.
-
-Không phải vì sợ xui xẻo.
-
-Mà vì đôi khi, điều thông minh nhất chúng ta có thể làm là không để một chuyện không may kéo theo tất cả những chuyện còn lại.
+Đọc thêm [Xui xẻo](/vi/wiki/bad-luck/), [May mắn](/vi/wiki/good-luck/) và [Tương đối](/vi/wiki/relative/) trong Wiki CarboEvera.
