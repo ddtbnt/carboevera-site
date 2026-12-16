@@ -147,7 +147,7 @@ Muốn hiểu một cá thể, hãy tìm hiểu cả đặc điểm của nó v�
 - [May mắn](/vi/wiki/good-luck/), [Xui xẻo](/vi/wiki/bad-luck/), [Tốt](/vi/wiki/good/), [Xấu](/vi/wiki/bad/) — lớp đánh giá theo chủ thể và hoàn cảnh.
 - Khái niệm dự kiến, chưa có bài Wiki: ENVIRONMENT, ADAPTATION, DEVELOPMENT, NATURE AND NURTURE, SYSTEM, FEEDBACK.
 - Mô phỏng dự kiến trong Sinh học: "Cùng một hạt giống – những môi trường khác nhau" — thay đổi ánh sáng, nước, dinh dưỡng để quan sát cây phát triển. Chưa xuất bản, chưa có liên kết.
-- Loạt năm bài thành ngữ về Tương đối – Tuyệt đối: bài 01 [Chiếc bóng kỳ lạ trong khu vườn](/vi/observatory/the-strange-shadow-in-the-garden/) (Thầy bói xem voi); bài 02 [Cánh diều không bay theo kế hoạch](/vi/observatory/the-kite-that-did-not-fly-as-planned/) (Mưu sự tại nhân, thành sự tại thiên); bài 04 [Dòng nước nhỏ và tảng đá lớn](/vi/observatory/the-small-stream-and-the-large-rock/) (Nước chảy đá mòn); bài 05 [Ba thế hệ và chiếc xưởng nhỏ](/vi/observatory/three-generations-and-the-small-workshop/) (Không ai giàu ba họ, không ai khó ba đời) — loạt bài hoàn tất.
+- Loạt năm bài thành ngữ về Tương đối – Tuyệt đối: bài 01 [Chiếc bóng kỳ lạ trong khu vườn](/vi/observatory/the-strange-shadow-in-the-garden/) (Thầy bói xem voi); bài 02 [Cánh diều không bay theo kế hoạch](/vi/observatory/the-kite-that-did-not-fly-as-planned/) (Mưu sự tại nhân, thành sự tại thiên); bài 04 [Dòng nước nhỏ và tảng đá lớn](/vi/observatory/the-small-stream-and-the-large-rock/) (Nước chảy đá mòn); bài 05 [Ba thế hệ và cái xưởng nhỏ](/vi/observatory/three-generations-and-the-small-workshop/) (Không ai giàu ba họ, không ai khó ba đời) — loạt bài hoàn tất.
 
 ## Nguồn tham khảo
 

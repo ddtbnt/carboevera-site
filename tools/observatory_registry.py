@@ -221,7 +221,7 @@ EXTRA_STORIES = [  # full Observatory articles added after the 20 migrated stori
   "content_type":"story","status":"published","published":"2026-12-16","updated":"2026-12-16",
   "featured":True,"reading_minutes":9,"full":True,
   "i18n":{
-   "vi":{"title":"Ba thế hệ và chiếc xưởng nhỏ",
+   "vi":{"title":"Ba thế hệ và cái xưởng nhỏ",
      "summary":"Một xưởng gỗ qua ba thế hệ: ông gây dựng, bố mở rộng rồi gặp khó, chú kế thừa có chọn lọc và đổi mới — bài cuối loạt năm bài Tương đối – Tuyệt đối.",
      "question":"Một gia đình duy trì thành quả qua nhiều thế hệ bằng cách nào — và vì sao hoàn cảnh giàu nghèo không phải định mệnh của ba đời?",
      "keywords":["inheritance","accumulation","adaptation","generations"],
