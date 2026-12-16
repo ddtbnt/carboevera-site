@@ -224,9 +224,9 @@ def hub_page(out_site, lang, records):
     body = f"""<style>{HUB_CSS}
 .obs-wrap{{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}}
 .cehub-thumb{{display:block}}.cehub-thumb img{{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block;border-radius:12px}}
-.obs-wrap .cehub-grid.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}}
-@media(max-width:1024px){{.obs-wrap .cehub-grid.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
-@media(max-width:640px){{.obs-wrap .cehub-grid.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:1fr}}}}
+.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}}
+@media(max-width:1024px){{.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+@media(max-width:640px){{.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:1fr}}}}
 </style>
 <main id="main" data-ce-kind="observatory-home"><section class="block"><div class="wrap obs-wrap">
 <p class="eyebrow" style="color:var(--gold2)">{E(t['eyebrow'])}</p>
