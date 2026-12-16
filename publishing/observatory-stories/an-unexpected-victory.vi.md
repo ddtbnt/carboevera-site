@@ -38,6 +38,8 @@ Chú Tùng mở hộp. Một mảnh thiên thạch đen sẫm nằm gọn bên t
 
 — Chúc mừng! Cháu tìm đúng rồi!
 
+[[OBS-IMAGE]]
+
 Carbo há hốc miệng:
 
 — Ơ... thật ạ?

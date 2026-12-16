@@ -38,6 +38,8 @@ L'oncle Tùng ouvrit la boîte. Un morceau de météorite d'un noir profond repo
 
 — Félicitations ! Tu as trouvé la bonne !
 
+[[OBS-IMAGE]]
+
 Carbo resta bouche bée :
 
 — Hein... c'est vrai ?

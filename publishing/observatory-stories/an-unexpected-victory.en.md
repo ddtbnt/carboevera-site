@@ -38,6 +38,8 @@ Uncle Tung opened the box. A dark piece of meteorite lay neatly inside.
 
 — Congratulations! You found the right one!
 
+[[OBS-IMAGE]]
+
 Carbo's mouth fell open:
 
 — Wait... really?
