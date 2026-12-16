@@ -149,10 +149,13 @@ class Shell:
 
 def prose(path):
     text = path.read_text(encoding="utf-8").strip()
-    if not text or re.search(r"^#|OBS-\d|Outside Canon", text, re.M):
+    if not text or re.search(r"^# |OBS-\d|Outside Canon", text, re.M):
         raise ValueError(f"Expected published story prose in {path}")
+    text = text.replace("[[OBS-IMAGE]]", "")
     blocks = []
     for paragraph in re.split(r"\n\s*\n", text):
+        if paragraph.startswith("## "):
+            blocks.append(f"<h2>{escape(paragraph[3:].strip())}</h2>"); continue
         paragraph = escape(paragraph)
         paragraph = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", paragraph)
         paragraph = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", paragraph)
