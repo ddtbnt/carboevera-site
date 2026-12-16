@@ -165,7 +165,7 @@
           <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">
             Bảng môn học theo giai đoạn (BƯỚC 01 – 06)
           </h2>
-          <span class="text-xs text-slate-500">Chạm hàng hoặc thẻ môn để xem</span>
+          <span class="text-xs text-slate-500">Click a subject chip to open its pathway</span>
         </div>
 
         <div class="overflow-hidden rounded-2xl border border-slate-200">
@@ -257,7 +257,7 @@
         code: "STAGE_01",
         purpose: "Quan sát, nhận biết và gọi tên",
         entryGuide: "Tap, listen and play with a parent—no reading needed. Start from concrete objects, colours, shapes, animals, and counting 1–10.",
-        subjects: ["Bé khám phá + bố mẹ", "Ngôn ngữ & khái niệm", "Toán học"],
+        subjects: ["Bé khám phá + bố mẹ", "Ngôn ngữ & khái niệm", "Toán học"], subjectRoutes: ["/vi/learn/little/", "/vi/learn/languages/", "/vi/learn/math/"],
         subjectIds: ["little", "languages", "math"],
         primaryColor: "#0ea5e9",
         ribbonColor: "#0284c7",
@@ -271,7 +271,7 @@
         code: "STAGE_02",
         purpose: "Nhận ra quy luật, quan hệ và trình tự",
         entryGuide: "Guided play, visual pattern spotting, spatial comparisons, and short parent-supported or early-reader explorations.",
-        subjects: ["Toán học", "Sinh học", "Địa lý", "Thiên văn học"],
+        subjects: ["Toán học", "Sinh học", "Địa lý", "Thiên văn học"], subjectRoutes: ["/vi/learn/math/", "/vi/learn/biology/", "/vi/learn/geography/", "/vi/learn/astronomy/"],
         subjectIds: ["math", "biology", "geography", "astronomy"],
         primaryColor: "#0284c7",
         ribbonColor: "#0369a1",
@@ -285,7 +285,7 @@
         code: "STAGE_03",
         purpose: "Xây khái niệm liên kết và mô hình giải thích",
         entryGuide: "Start from a 'Why / How' question, visual explanation, or interactive simulation, then connect concepts across subjects.",
-        subjects: ["Vật lý", "Thiên văn học", "Sinh học", "Địa lý", "Toán học"],
+        subjects: ["Vật lý", "Thiên văn học", "Sinh học", "Địa lý", "Toán học"], subjectRoutes: ["/vi/learn/physics/", "/vi/learn/astronomy/", "/vi/learn/biology/", "/vi/learn/geography/", "/vi/learn/math/"],
         subjectIds: ["physics", "astronomy", "biology", "geography", "math"],
         primaryColor: "#2563eb",
         ribbonColor: "#1d4ed8",
@@ -299,7 +299,7 @@
         code: "STAGE_04",
         purpose: "Hiểu ngành học, phương pháp khoa học và bằng chứng",
         entryGuide: "Enter through a discipline knowledge tree or laboratory—test hypotheses, vary parameters, and inspect evidence.",
-        subjects: ["Vật lý", "Hóa học", "Sinh học", "Thiên văn học", "Khoa học máy tính"],
+        subjects: ["Vật lý", "Hóa học", "Sinh học", "Thiên văn học", "Khoa học máy tính"], subjectRoutes: ["/vi/learn/physics/", "/vi/learn/chemistry/", "/vi/learn/biology/", "/vi/learn/astronomy/", "/vi/learn/computer-science/"],
         subjectIds: ["physics", "chemistry", "biology", "astronomy", "cs"],
         primaryColor: "#1d4ed8",
         ribbonColor: "#1e40af",
@@ -313,7 +313,7 @@
         code: "STAGE_05",
         purpose: "Ứng dụng tri thức, xây mô hình và làm dự án",
         entryGuide: "Combine concepts across disciplines into computational simulations, prototypes, structured problem sets, and projects.",
-        subjects: ["Khoa học máy tính", "Toán học", "Vật lý", "Hóa học", "Địa lý"],
+        subjects: ["Khoa học máy tính", "Toán học", "Vật lý", "Hóa học", "Địa lý"], subjectRoutes: ["/vi/learn/computer-science/", "/vi/learn/math/", "/vi/learn/physics/", "/vi/learn/chemistry/", "/vi/learn/geography/"],
         subjectIds: ["cs", "math", "physics", "chemistry", "geography"],
         primaryColor: "#312e81",
         ribbonColor: "#1e1b4b",
@@ -327,7 +327,7 @@
         code: "STAGE_06",
         purpose: "Phát triển chuyên môn, nghiên cứu và đóng góp",
         entryGuide: "Enter advanced knowledge nodes directly, examine formal models, open scientific questions, and contribute original work.",
-        subjects: ["Mọi môn học", "Khoa học máy tính", "Toán học", "Vật lý", "Thiên văn học"],
+        subjects: ["Mọi môn học", "Khoa học máy tính", "Toán học", "Vật lý", "Thiên văn học"], subjectRoutes: ["/vi/learn/#explore-subjects", "/vi/learn/computer-science/", "/vi/learn/math/", "/vi/learn/physics/", "/vi/learn/astronomy/"],
         subjectIds: ["languages", "math", "biology", "geography", "astronomy", "physics", "chemistry", "cs"],
         primaryColor: "#0f172a",
         ribbonColor: "#334155",
@@ -502,8 +502,8 @@
 
         return `
           <div class="flex flex-col md:flex-row ${isEven ? "md:justify-start" : "md:justify-end"}">
-            <button
-              type="button"
+            <div
+              role="button" tabindex="0"
               data-step-card="${idx}"
               style="--bubble-color: ${st.primaryColor};"
               class="step-bubble-tail group relative flex w-full cursor-pointer items-stretch overflow-visible rounded-3xl text-left text-white shadow-lg transition duration-200 md:w-[94%] ${
@@ -535,10 +535,10 @@
                     </div>
                     <p class="mt-3 text-base font-medium leading-relaxed tracking-wide text-white/95 sm:text-lg">${st.purpose}</p>
                     <div class="mt-4 flex flex-wrap gap-2">
-                      ${st.subjects.map(sub => `
-                        <span class="rounded-lg bg-black/20 px-3.5 py-1.5 text-sm font-medium tracking-wide text-white">
+                      ${st.subjects.map((sub, i) => `
+                        <a href="${st.subjectRoutes[i]}" class="rounded-lg bg-black/20 px-3.5 py-1.5 text-sm font-medium tracking-wide text-white transition hover:bg-black/40 hover:underline">
                           ${sub}
-                        </span>
+                        </a>
                       `).join("")}
                     </div>
                   </div>
@@ -549,7 +549,7 @@
                   ${st.iconSvg}
                 </div>
               </div>
-            </button>
+            </div>
           </div>
         `;
       }).join("");
@@ -650,14 +650,14 @@
             </td>
             <td class="px-4 py-4 align-top">
               <div class="flex flex-wrap gap-1.5">
-                ${st.subjects.map(sub => `
-                  <button
-                    type="button"
+                ${st.subjects.map((sub, i) => `
+                  <a
+                    href="${st.subjectRoutes[i]}"
                     data-table-subject="${sub}"
-                    class="cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold transition hover:scale-[1.02] ${st.badgeBg}"
+                    class="cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold transition hover:scale-[1.02] hover:underline ${st.badgeBg}"
                   >
                     ${sub}
-                  </button>
+                  </a>
                 `).join("")}
               </div>
             </td>
@@ -743,7 +743,7 @@
             data-radial-subject="${subj.id}"
             role="button"
             tabindex="0"
-            aria-label="${subj.fullName}. ${subjectIntro(subj)} Double-click or press Enter to open." aria-describedby="subject-tooltip" data-route="${subj.route}"
+            aria-label="${subj.fullName}. ${subjectIntro(subj)} Click or press Enter to open." aria-describedby="subject-tooltip" data-route="${subj.route}"
             style="opacity: ${opacity};"
           >
             <!-- Hub Ring Arc Segment -->
@@ -888,9 +888,9 @@
     }
 
     const SUBJECT_INTROS = {
-      en:{little:"Tap, listen and play with a parent: colours, shapes, animals, body, counting and first thinking games.",languages:"Naming, meaning, symbols, communication and clear concepts across every subject.",math:"Numbers, patterns, shapes, spatial reasoning, functions and mathematical structures.",biology:"Living organisms, cells, the human body, genetics, adaptation and ecosystems.",geography:"Maps, landscapes, climate, Earth processes and human–environment relationships.",astronomy:"Day and night, the Moon, planets, stars, orbits and celestial mechanics.",physics:"Motion, gravity, forces, energy, waves and fundamental physical laws.",chemistry:"Matter, materials, atoms, bonding and chemical transformations.",cs:"Computational thinking, programming, systems, data, AI and digital responsibility.",hint:"Double-click to open this subject pathway"},
-      vi:{little:"Chạm, nghe và chơi cùng bố mẹ: màu sắc, hình dạng, con vật, cơ thể, đếm số và trò chơi tư duy đầu tiên.",languages:"Gọi tên, ý nghĩa, ký hiệu, giao tiếp và khái niệm rõ ràng trong mọi môn học.",math:"Số, quy luật, hình dạng, tư duy không gian, hàm số và cấu trúc toán học.",biology:"Sinh vật, tế bào, cơ thể người, di truyền, thích nghi và hệ sinh thái.",geography:"Bản đồ, cảnh quan, khí hậu, quá trình Trái Đất và quan hệ con người–môi trường.",astronomy:"Ngày và đêm, Mặt Trăng, hành tinh, sao, quỹ đạo và cơ học thiên thể.",physics:"Chuyển động, trọng lực, lực, năng lượng, sóng và các định luật vật lý nền tảng.",chemistry:"Vật chất, vật liệu, nguyên tử, liên kết và biến đổi hóa học.",cs:"Tư duy tính toán, lập trình, hệ thống, dữ liệu, AI và trách nhiệm số.",hint:"Kích đúp để mở lộ trình môn học"},
-      fr:{little:"Toucher, écouter et jouer avec un parent : couleurs, formes, animaux, corps, nombres et premiers jeux de réflexion.",languages:"Nommer, signifier, symboliser, communiquer et clarifier les concepts dans toutes les matières.",math:"Nombres, motifs, formes, raisonnement spatial, fonctions et structures mathématiques.",biology:"Êtres vivants, cellules, corps humain, génétique, adaptation et écosystèmes.",geography:"Cartes, paysages, climat, processus terrestres et relations humain–environnement.",astronomy:"Jour et nuit, Lune, planètes, étoiles, orbites et mécanique céleste.",physics:"Mouvement, gravité, forces, énergie, ondes et lois physiques fondamentales.",chemistry:"Matière, matériaux, atomes, liaisons et transformations chimiques.",cs:"Pensée informatique, programmation, systèmes, données, IA et responsabilité numérique.",hint:"Double-cliquez pour ouvrir le parcours de cette matière"}
+      en:{little:"Tap, listen and play with a parent: colours, shapes, animals, body, counting and first thinking games.",languages:"Naming, meaning, symbols, communication and clear concepts across every subject.",math:"Numbers, patterns, shapes, spatial reasoning, functions and mathematical structures.",biology:"Living organisms, cells, the human body, genetics, adaptation and ecosystems.",geography:"Maps, landscapes, climate, Earth processes and human–environment relationships.",astronomy:"Day and night, the Moon, planets, stars, orbits and celestial mechanics.",physics:"Motion, gravity, forces, energy, waves and fundamental physical laws.",chemistry:"Matter, materials, atoms, bonding and chemical transformations.",cs:"Computational thinking, programming, systems, data, AI and digital responsibility.",hint:"Click to open this subject pathway"},
+      vi:{little:"Chạm, nghe và chơi cùng bố mẹ: màu sắc, hình dạng, con vật, cơ thể, đếm số và trò chơi tư duy đầu tiên.",languages:"Gọi tên, ý nghĩa, ký hiệu, giao tiếp và khái niệm rõ ràng trong mọi môn học.",math:"Số, quy luật, hình dạng, tư duy không gian, hàm số và cấu trúc toán học.",biology:"Sinh vật, tế bào, cơ thể người, di truyền, thích nghi và hệ sinh thái.",geography:"Bản đồ, cảnh quan, khí hậu, quá trình Trái Đất và quan hệ con người–môi trường.",astronomy:"Ngày và đêm, Mặt Trăng, hành tinh, sao, quỹ đạo và cơ học thiên thể.",physics:"Chuyển động, trọng lực, lực, năng lượng, sóng và các định luật vật lý nền tảng.",chemistry:"Vật chất, vật liệu, nguyên tử, liên kết và biến đổi hóa học.",cs:"Tư duy tính toán, lập trình, hệ thống, dữ liệu, AI và trách nhiệm số.",hint:"Nhấp để mở lộ trình môn học"},
+      fr:{little:"Toucher, écouter et jouer avec un parent : couleurs, formes, animaux, corps, nombres et premiers jeux de réflexion.",languages:"Nommer, signifier, symboliser, communiquer et clarifier les concepts dans toutes les matières.",math:"Nombres, motifs, formes, raisonnement spatial, fonctions et structures mathématiques.",biology:"Êtres vivants, cellules, corps humain, génétique, adaptation et écosystèmes.",geography:"Cartes, paysages, climat, processus terrestres et relations humain–environnement.",astronomy:"Jour et nuit, Lune, planètes, étoiles, orbites et mécanique céleste.",physics:"Mouvement, gravité, forces, énergie, ondes et lois physiques fondamentales.",chemistry:"Matière, matériaux, atomes, liaisons et transformations chimiques.",cs:"Pensée informatique, programmation, systèmes, données, IA et responsabilité numérique.",hint:"Cliquez pour ouvrir le parcours de cette matière"}
     };
     function subjectLang(){const m=location.pathname.match(/^\/(vi|en|fr)\//);return m?m[1]:"en";}
     function subjectIntro(subj){return (SUBJECT_INTROS[subjectLang()]||SUBJECT_INTROS.en)[subj.id]||subj.summary;}
@@ -935,28 +935,21 @@
 
     // Click handlers for Zigzag cards
     document.getElementById("zigzag-steps-container").addEventListener("click", e => {
+      if (e.target.closest("a")) return; // subject chip: follow its link
       const card = e.target.closest("[data-step-card]");
       if (!card) return;
       selectStage(Number(card.getAttribute("data-step-card")));
     });
+    document.getElementById("zigzag-steps-container").addEventListener("keydown", e => {
+      if (e.target.closest("a")) return;
+      const card = e.target.closest("[data-step-card]");
+      if (!card || (e.key !== "Enter" && e.key !== " ")) return;
+      e.preventDefault(); selectStage(Number(card.getAttribute("data-step-card")));
+    });
 
     // Click handlers for 6-Step Matrix Table rows and subject chips
     document.getElementById("stages-table-body").addEventListener("click", e => {
-      const subChip = e.target.closest("[data-table-subject]");
-      if (subChip) {
-        e.stopPropagation();
-        const label = subChip.getAttribute("data-table-subject").toLowerCase();
-        const found = RADIAL_SUBJECTS.find(s =>
-          label.includes(s.id) ||
-          label.includes(s.fullName.toLowerCase()) ||
-          (label.includes("computer") && s.id === "cs")
-        );
-        if (found) {
-          selectSubject(found.id);
-          document.getElementById("explore-subjects").scrollIntoView({ behavior: "smooth" });
-        }
-        return;
-      }
+      if (e.target.closest("[data-table-subject]")) return; // chip link opens the subject
 
       const row = e.target.closest("[data-table-step]");
       if (row) {
@@ -964,7 +957,7 @@
       }
     });
 
-    // Hover/tap/click: select + tooltip. Double-click/Enter: open pathway.
+    // Hover/focus: tooltip. Click/tap/Enter/Space: open pathway immediately.
     const radialSvg = document.getElementById("subjects-radial-svg");
     radialSvg.addEventListener("pointerover", e => {
       const node = e.target.closest("[data-radial-subject]"); if (!node) return;
@@ -980,16 +973,12 @@
     radialSvg.addEventListener("focusout", hideSubjectTooltip);
     radialSvg.addEventListener("click", e => {
       const node = e.target.closest("[data-radial-subject]"); if (!node) return;
-      selectSubject(node.getAttribute("data-radial-subject"),node);
-    });
-    radialSvg.addEventListener("dblclick", e => {
-      const node = e.target.closest("[data-radial-subject]"); if (!node) return;
       e.preventDefault(); openSubject(node.getAttribute("data-radial-subject"));
     });
     radialSvg.addEventListener("keydown", e => {
       const node = e.target.closest("[data-radial-subject]"); if (!node) return;
       if (e.key === "Enter") { e.preventDefault(); openSubject(node.getAttribute("data-radial-subject")); }
-      else if (e.key === " ") { e.preventDefault(); selectSubject(node.getAttribute("data-radial-subject"),node); }
+      else if (e.key === " ") { e.preventDefault(); openSubject(node.getAttribute("data-radial-subject")); }
       else if (e.key === "Escape") hideSubjectTooltip();
     });
     document.addEventListener("pointerdown", e=>{if(!e.target.closest("#explore-subjects"))hideSubjectTooltip();});
