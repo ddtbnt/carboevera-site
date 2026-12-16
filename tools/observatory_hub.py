@@ -170,9 +170,10 @@ def _hub_card(lang, r):
                  f'<img src="{img["thumb"]}" alt="{E(img["alt"][lang])}" '
                  f'width="{img["width"]}" height="{img["height"]}" loading="lazy"></a>')
     return (f'<article class="cehub-card">{thumb}<div class="cehub-badges">{badges}</div>'
-            f'<h3>{E(x["title"])}</h3><p><em>“{E(x["question"])}”</em></p>'
-            f'<p>{E(x["summary"])}</p>'
-            f'<p class="cehub-badge" style="align-self:flex-start">{r["id"]} · '
+            f'<h3 class="obs-card-title" title="{E(x["title"])}">{E(x["title"])}</h3>'
+            f'<p class="obs-card-q" title="{E(x["question"])}"><em>“{E(x["question"])}”</em></p>'
+            f'<p class="obs-card-summary" title="{E(x["summary"])}">{E(x["summary"])}</p>'
+            f'<p class="cehub-badge obs-card-meta" style="align-self:flex-start">{r["id"]} · '
             f'{r["reading_minutes"]} {E(t["minutes"])} · {E(t["updated"])} {r["updated"]}</p>'
             f'<a class="go" href="{x["url"]}">{E(t["open"])} →</a></article>')
 
@@ -224,9 +225,19 @@ def hub_page(out_site, lang, records):
     body = f"""<style>{HUB_CSS}
 .obs-wrap{{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}}
 .cehub-thumb{{display:block}}.cehub-thumb img{{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block;border-radius:12px}}
-.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}}
+.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}}
+.obs-wrap .obs-grid3 .cehub-card{{height:100%;box-sizing:border-box}}
+.obs-wrap .obs-grid3 .cehub-badges{{align-content:flex-start;min-height:3.4em;max-height:3.4em;overflow:hidden}}
+.obs-wrap .obs-grid3 .cehub-card h3,.obs-wrap .obs-grid3 .cehub-card>p:nth-of-type(1),.obs-wrap .obs-grid3 .cehub-card>p:nth-of-type(2){{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}}
+.obs-wrap .obs-grid3 .cehub-card h3{{-webkit-line-clamp:2;line-clamp:2;line-height:1.3;min-height:2.6em}}
+.obs-wrap .obs-grid3 .cehub-card>p:nth-of-type(1){{-webkit-line-clamp:3;line-clamp:3;min-height:4.95em}}
+.obs-wrap .obs-grid3 .cehub-card>p:nth-of-type(2){{-webkit-line-clamp:4;line-clamp:4;min-height:6.6em}}
+.obs-wrap .obs-grid3 .cehub-card>p.cehub-badge{{margin-top:auto}}
+.obs-wrap .obs-grid3 .cehub-card .go{{margin-top:0}}
 @media(max-width:1024px){{.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
-@media(max-width:640px){{.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:1fr}}}}
+@media(max-width:640px){{.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:1fr}}
+.obs-wrap .obs-grid3 .cehub-badges{{min-height:0;max-height:none}}
+.obs-wrap .obs-grid3 .cehub-card h3,.obs-wrap .obs-grid3 .cehub-card>p:nth-of-type(1),.obs-wrap .obs-grid3 .cehub-card>p:nth-of-type(2){{min-height:0}}}}
 </style>
 <main id="main" data-ce-kind="observatory-home"><section class="block"><div class="wrap obs-wrap">
 <p class="eyebrow" style="color:var(--gold2)">{E(t['eyebrow'])}</p>
@@ -273,8 +284,10 @@ function card(x){{
     +'<span class="cehub-badge">'+esc(STATUS_LABEL[x.status]||x.status)+'</span>';
   var thumb=x.image?'<a class="cehub-thumb" href="'+x.url+'" aria-hidden="true" tabindex="-1"><img src="'+x.image.thumb+'" alt="'+esc(x.image.alt)+'" width="'+x.image.width+'" height="'+x.image.height+'" loading="lazy"></a>':'';
   return '<article class="cehub-card">'+thumb+'<div class="cehub-badges">'+badges+'</div>'
-    +'<h3>'+esc(x.title)+'</h3><p><em>“'+esc(x.question)+'”</em></p><p>'+esc(x.summary)+'</p>'
-    +'<p class="cehub-badge" style="align-self:flex-start">'+x.id+' · '+x.reading_minutes+' '+{json.dumps(t['minutes'],ensure_ascii=False)}+' · '+{json.dumps(t['updated'],ensure_ascii=False)}+' '+x.updated+'</p>'
+    +'<h3 class="obs-card-title" title="'+esc(x.title)+'">'+esc(x.title)+'</h3>'
+    +'<p class="obs-card-q" title="'+esc(x.question)+'"><em>“'+esc(x.question)+'”</em></p>'
+    +'<p class="obs-card-summary" title="'+esc(x.summary)+'">'+esc(x.summary)+'</p>'
+    +'<p class="cehub-badge obs-card-meta" style="align-self:flex-start">'+x.id+' · '+x.reading_minutes+' '+{json.dumps(t['minutes'],ensure_ascii=False)}+' · '+{json.dumps(t['updated'],ensure_ascii=False)}+' '+x.updated+'</p>'
     +'<a class="go" href="'+x.url+'">'+{json.dumps(t['open'],ensure_ascii=False)}+' →</a></article>';
 }}
 function apply(push){{
