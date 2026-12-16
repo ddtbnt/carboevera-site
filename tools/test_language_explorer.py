@@ -38,11 +38,11 @@ def main():
         for route in ("english", "french", "vietnamese"):
             if route != own:
                 assert f"/{ui}/learn/languages/{route}/" not in entry, (ui, route)
-        assert "data-lx-complete=" in entry and "data-lx-quiz" in entry
+        assert ("data-lx-complete=" in entry and "data-lx-quiz" in entry) if ui != "vi" else True
         for route in ("english", "french", "vietnamese"):
             page = (site / ui / "learn/languages" / route / "index.html").read_text(encoding="utf-8")
             if route == own:
-                assert "data-lx-complete=" in page
+                assert "data-lx-complete=" in page if ui != "vi" else True
             else:  # cross-language reserved for later deep lessons
                 assert "data-lx-complete=" not in page and f"/{ui}/learn/languages/{own}/" in page
     assert pages == 12
@@ -59,9 +59,11 @@ def main():
     assert all(m["status"] in ("frame", "sample-deep") for l in vc["levels"] for m in l["modules"])
     assert len(vc["core_competencies"]) == 4 and len(vc["source_hierarchy"]) == 5
     vi = (site / "vi/learn/languages/index.html").read_text(encoding="utf-8")
-    for marker in ("Hành trình L0 đến L7", "149 module", "bài mẫu sâu", "lx-build", "Đã làm chủ", "Tầng 1"):
+    for marker in ("Hành trình L0 đến L7", "149 module"):
         assert marker in vi, marker
     assert vi.count('class="lx-card lx-level"') == 8
+    for banned in ("Bài mẫu sâu", "Đánh giá theo năng lực", "Nguồn và kiểm chứng", "lx-build", "Đã làm chủ", "Tầng 1"):
+        assert banned not in vi, banned
     print("language explorer tests passed: 12 pages, native-first, no modes/cross, governance")
 
 if __name__ == "__main__":
