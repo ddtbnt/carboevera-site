@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "count": 23,
+ "count": 24,
  "disciplines": [
   "mathematics",
   "physics",
@@ -2372,6 +2372,122 @@
     }
    ],
    "revision_note": "2026-12-16: canonical registry record; original definition under public review (proposed). Draft code CE-CON-000001 already belonged to Good Luck, so Reality takes CE-CON-000007.",
+   "backlinks": []
+  },
+  {
+   "id": "CE-CON-000008",
+   "slug": "subject",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "biology",
+    "psychology",
+    "sociology",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-16",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "vi": "Chủ thể",
+    "en": "Subject",
+    "fr": "Sujet"
+   },
+   "short_definition": {
+    "en": "A subject is an entity considered in the role of having the capacity to experience, to be aware, to cognize or to perform actions within a specific relationship or activity. Depending on its structure and conditions of existence, a subject may receive and process information, form experiences or subjective states, respond, or actively affect itself, other entities and the environment.",
+    "vi": "Chủ thể là một thực thể được xét trong vai trò có năng lực trải nghiệm, nhận biết, nhận thức hoặc thực hiện hành động trong một quan hệ hay hoạt động cụ thể. Tùy theo cấu trúc và điều kiện tồn tại, chủ thể có thể tiếp nhận và xử lý thông tin, hình thành trải nghiệm hoặc trạng thái chủ quan, đưa ra phản ứng hay chủ động tác động đến bản thân, các thực thể khác và môi trường.",
+    "fr": "Le sujet est une entité considérée dans le rôle de posséder la capacité d'expérimenter, de percevoir, de connaître ou d'accomplir des actions au sein d'une relation ou d'une activité déterminée. Selon sa structure et ses conditions d'existence, le sujet peut recevoir et traiter des informations, former des expériences ou des états subjectifs, réagir, ou agir activement sur lui-même, sur d'autres entités et sur l'environnement."
+   },
+   "synonyms": {
+    "en": [
+     "subject",
+     "agent",
+     "self"
+    ],
+    "vi": [
+     "chủ thể",
+     "tác nhân",
+     "bản ngã"
+    ],
+    "fr": [
+     "sujet",
+     "agent",
+     "soi"
+    ]
+   },
+   "article_url": {
+    "en": "/en/wiki/subject/",
+    "vi": "/vi/wiki/subject/",
+    "fr": "/fr/wiki/subject/"
+   },
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "reality",
+     "target_id": "CE-CON-000007"
+    },
+    {
+     "type": "related_to",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
+    },
+    {
+     "type": "related_to",
+     "target": "good",
+     "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "related_to",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": {
+      "en": "/en/wiki/",
+      "vi": "/vi/wiki/",
+      "fr": "/fr/wiki/"
+     }
+    },
+    {
+     "kind": "learn",
+     "slug": "biology",
+     "url": {
+      "en": "/en/learn/biology/",
+      "vi": "/vi/learn/biology/",
+      "fr": "/fr/learn/biology/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-16: canonical registry record; original CarboEvera definition V1.0 (draft code CE-CON-000002 already Bad Luck, assigned CE-CON-000008).",
+   "version": "1.0",
    "backlinks": []
   }
  ]

@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "fr",
- "count": 23,
+ "count": 24,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -1615,6 +1615,90 @@
      }
     }
    ]
+  },
+  {
+   "id": "CE-CON-000008",
+   "slug": "subject",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy",
+    "biology",
+    "psychology",
+    "sociology",
+    "culture"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-16",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Sujet",
+   "short_definition": "Le sujet est une entité considérée dans le rôle de posséder la capacité d'expérimenter, de percevoir, de connaître ou d'accomplir des actions au sein d'une relation ou d'une activité déterminée. Selon sa structure et ses conditions d'existence, le sujet peut recevoir et traiter des informations, former des expériences ou des états subjectifs, réagir, ou agir activement sur lui-même, sur d'autres entités et sur l'environnement.",
+   "synonyms": [
+    "sujet",
+    "agent",
+    "soi"
+   ],
+   "article_url": "/fr/wiki/subject/",
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "reality",
+     "target_id": "CE-CON-000007"
+    },
+    {
+     "type": "related_to",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
+    },
+    {
+     "type": "related_to",
+     "target": "good",
+     "target_id": "CE-CON-000003"
+    },
+    {
+     "type": "related_to",
+     "target": "bad",
+     "target_id": "CE-CON-000004"
+    },
+    {
+     "type": "related_to",
+     "target": "good-luck",
+     "target_id": "CE-CON-000001"
+    },
+    {
+     "type": "related_to",
+     "target": "bad-luck",
+     "target_id": "CE-CON-000002"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": "/fr/wiki/"
+    },
+    {
+     "kind": "learn",
+     "slug": "biology",
+     "url": "/fr/learn/biology/"
+    }
+   ],
+   "revision_note": "2026-12-16: canonical registry record; original CarboEvera definition V1.0 (draft code CE-CON-000002 already Bad Luck, assigned CE-CON-000008).",
+   "version": "1.0",
+   "backlinks": []
   }
  ]
 }
