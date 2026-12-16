@@ -400,8 +400,8 @@
   {
    "id": "computer-science",
    "icon": "💻",
-   "status": "planned",
-   "route": null,
+   "status": "framework",
+   "route": "learn/computer-science/",
    "note": "No empty subject tree (spec §6). Its ladder lives in progressions.v1.json and reuses CE-MATH chapter 09 by ID."
   }
  ],

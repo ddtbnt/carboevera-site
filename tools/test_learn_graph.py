@@ -31,10 +31,10 @@ def main():
         idx = [levels.index(x) for x in seq]
         assert idx == sorted(idx), f"{t['id']}: levels go backwards"
         assert sum(1 for x in seq if x == "L0") >= 3, f"{t['id']}: L0 too thin"
-    # Computer Science stays planned: no empty subject route.
+    # Computer Science is a framework subject page (chapters/topics, detail later).
     cs = next(s for s in arch["subjects"] if s["id"] == "computer-science")
-    assert cs["status"] == "planned" and cs["route"] is None
-    assert not (ROOT / "site" / "en" / "learn" / "computer-science").exists()
+    assert cs["status"] == "framework" and cs["route"] == "learn/computer-science/"
+    assert (ROOT / "site" / "en" / "learn" / "computer-science" / "index.html").exists()
     # Every pathway step and domain localised in three languages.
     for p in arch["pathways"]:
         for s in p["steps"]:
