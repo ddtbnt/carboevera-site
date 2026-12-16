@@ -93,6 +93,11 @@
       transform: scale(1.045);
     }
 
+    .subject-tooltip{position:absolute;z-index:20;width:min(320px,calc(100% - 24px));pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .16s ease,transform .16s ease;background:#0f172a;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 45px rgba(15,23,42,.28)}
+    .subject-tooltip.is-visible{opacity:1;transform:translate(-50%,0)}
+    .subject-tooltip h3{margin:0 0 5px;font-size:1rem;line-height:1.25}
+    .subject-tooltip p{margin:0;font-size:.86rem;line-height:1.5;color:#e2e8f0}
+    .subject-tooltip small{display:block;margin-top:8px;font-weight:700;color:#fbbf24}
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -198,7 +203,7 @@
             Explore Subjects (Khám phá môn học)
           </h2>
           <p class="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-600">
-            Each circle in the hub-and-spoke tree represents an independent learning world—including <strong>Little Ones + Parent</strong> structured systematically like <span class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-slate-800">/en/learn/math/</span>. Click any circle to explore its pathway.
+            Each circle in the hub-and-spoke tree represents an independent learning world—including <strong>Little Ones + Parent</strong> structured systematically like <span class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-slate-800">/en/learn/math/</span>. Hover or tap a circle for an introduction; double-click it to open its learning pathway.
           </p>
         </div>
 
@@ -211,11 +216,9 @@
         </button>
       </div>
 
-      <!-- Radial Tree + Interactive Inspector Layout -->
-      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-
-        <!-- 2A. JavaScript-Drawn Radial Hub-and-Spoke Tree SVG -->
-        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-5 lg:col-span-7">
+      <!-- Radial tree: hover/tap for a tooltip, double-click or Enter to open -->
+      <div class="mt-6">
+        <div class="relative mx-auto max-w-5xl rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-5">
           <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
               Interactive Subject Tree (9 Nodes)
@@ -228,31 +231,16 @@
           <div class="w-full overflow-hidden">
             <svg
               id="subjects-radial-svg"
-              viewBox="0 0 820 760"
+              viewBox="0 0 880 800"
               role="img"
               aria-label="Radial hub and spoke diagram of CarboEvera subjects around the central Learning Hub"
-              class="mx-auto h-auto w-full max-w-[740px] select-none"
+              class="mx-auto h-auto w-full max-w-[880px] select-none"
             ></svg>
           </div>
         </div>
 
-        <!-- 2B. Subject & Parent-Module Detail Panel -->
-        <aside
-          aria-live="polite"
-          class="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 lg:col-span-5"
-        >
-          <div id="subject-inspector-content"></div>
-
-          <!-- Quick Subject Selector Pills for Touch / Keyboard Convenience -->
-          <div class="mt-6 border-t border-slate-200 pt-4">
-            <div class="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              Quick Jump to Any Subject Circle
-            </div>
-            <div id="quick-subject-pills" class="flex flex-wrap gap-1.5"></div>
-          </div>
-        </aside>
-
-      </div>
+          <div id="subject-tooltip" class="subject-tooltip" role="tooltip" aria-hidden="true"></div>
+        </div>
     </section>
 
   </main><script>
@@ -692,15 +680,15 @@
         ? `Highlighting: ${activeStage.step} (${activeStage.age})`
         : "Showing: All 9 Subject Worlds";
 
-      const cx = 410;
-      const cy = 355;
+      const cx = 440;
+      const cy = 380;
       const hubOuterR = 112;
       const hubInnerR = 88;
       const spokeInnerStart = 122;
-      const nodeDistance = 242;
-      const nodeRadius = 56;
-      const satelliteOffset = 74;
-      const satelliteRadius = 21;
+      const nodeDistance = 250;
+      const nodeRadius = 64;
+      const satelliteOffset = 88;
+      const satelliteRadius = 32;
 
       let svgMarkup = `
         <defs>
@@ -715,10 +703,10 @@
         <!-- Grounded Pedestal Stem & Base (matching Image 2) -->
         <rect x="${cx - 11}" y="${cy + hubOuterR - 4}" width="22" height="275" rx="4" fill="#94a3b8" />
         <rect x="${cx - 32}" y="${cy + hubOuterR + 4}" width="64" height="8" rx="4" fill="#64748b" />
-        <line x1="${cx - 140}" y1="736" x2="${cx + 140}" y2="736" stroke="#64748b" stroke-width="5" stroke-linecap="round" />
+        <line x1="${cx - 140}" y1="776" x2="${cx + 140}" y2="776" stroke="#64748b" stroke-width="5" stroke-linecap="round" />
         ${Array.from({ length: 17 }).map((_, k) => {
           const hx = cx - 128 + k * 16;
-          return `<line x1="${hx}" y1="736" x2="${hx - 10}" y2="748" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />`;
+          return `<line x1="${hx}" y1="776" x2="${hx - 10}" y2="788" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />`;
         }).join("")}
       `;
 
@@ -755,7 +743,7 @@
             data-radial-subject="${subj.id}"
             role="button"
             tabindex="0"
-            aria-label="${subj.fullName} — click to inspect"
+            aria-label="${subj.fullName}. ${subjectIntro(subj)} Double-click or press Enter to open." aria-describedby="subject-tooltip" data-route="${subj.route}"
             style="opacity: ${opacity};"
           >
             <!-- Hub Ring Arc Segment -->
@@ -803,9 +791,9 @@
             />
             <text
               x="${sx.toFixed(1)}"
-              y="${(sy + 5).toFixed(1)}"
+              y="${(sy + 8).toFixed(1)}"
               text-anchor="middle"
-              font-size="14"
+              font-size="21"
             >${subj.badgeIcon}</text>
 
             <!-- Selection Halo if active -->
@@ -836,15 +824,15 @@
               y="${(ny - 6).toFixed(1)}"
               text-anchor="middle"
               fill="#ffffff"
-              font-size="11.5"
+              font-size="13"
               font-weight="800"
               letter-spacing="0.4"
             >${subj.shortTitle}</text>
 
             <line
-              x1="${(nx - 28).toFixed(1)}"
+              x1="${(nx - 34).toFixed(1)}"
               y1="${(ny + 2).toFixed(1)}"
-              x2="${(nx + 28).toFixed(1)}"
+              x2="${(nx + 34).toFixed(1)}"
               y2="${(ny + 2).toFixed(1)}"
               stroke="rgba(255,255,255,0.65)"
               stroke-width="1.3"
@@ -855,7 +843,7 @@
               y="${(ny + 16).toFixed(1)}"
               text-anchor="middle"
               fill="rgba(255,255,255,0.95)"
-              font-size="9.5"
+              font-size="11"
               font-weight="600"
             >${subj.subTitle}</text>
           </g>
@@ -899,115 +887,24 @@
       svg.innerHTML = svgMarkup;
     }
 
-    /**
-     * =========================================================================
-     * RENDER BLOCK 2B: SUBJECT INSPECTOR CARD & QUICK PILLS
-     * =========================================================================
-     */
-    function renderSubjectInspector() {
-      const container = document.getElementById("subject-inspector-content");
-      const pillsEl = document.getElementById("quick-subject-pills");
-      const subj = RADIAL_SUBJECTS.find(s => s.id === selectedSubjectId) || RADIAL_SUBJECTS[0];
-
-      const parentModulesHtml = subj.parentModules
-        ? `
-          <div class="mt-4 space-y-3 rounded-xl border border-amber-200 bg-amber-50/80 p-3.5">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">
-              Structured Like /en/learn/math/ · Parent-Guided Modules
-            </div>
-            ${subj.parentModules.map(mod => `
-              <div class="rounded-xl border border-amber-200 bg-white p-3">
-                <div class="text-xs font-bold text-slate-900">${mod.code}</div>
-                <p class="mt-1 text-[11px] leading-relaxed text-amber-900">${mod.tip}</p>
-                <div class="mt-2 flex flex-wrap gap-1.5">
-                  ${mod.items.map(item => `
-                    <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-800">
-                      ${item}
-                    </span>
-                  `).join("")}
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        `
-        : "";
-
-      container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span
-            style="background-color: ${subj.color};"
-            class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold text-white"
-          >
-            <span>${subj.badgeIcon}</span>
-            <span>${subj.fullName}</span>
-          </span>
-          <span class="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
-            ${subj.depthMeta}
-          </span>
-        </div>
-
-        <h3 class="mt-3 text-lg font-extrabold text-slate-900">${subj.fullName}</h3>
-        <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">${subj.summary}</p>
-
-        <div class="mt-3 rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-700">
-          <span class="font-bold text-slate-900">Best way to enter:</span> ${subj.bestEntry}
-        </div>
-
-        ${parentModulesHtml}
-
-        <div class="mt-4">
-          <div class="text-xs font-bold text-slate-800">Knowledge Tree Entry Branches:</div>
-          <ul class="mt-1.5 space-y-1 text-xs text-slate-700">
-            ${subj.treeBranches.map(branch => `
-              <li class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium">
-                <span style="background-color: ${subj.color};" class="h-2 w-2 shrink-0 rounded-full"></span>
-                <span>${branch}</span>
-              </li>
-            `).join("")}
-          </ul>
-        </div>
-
-        <div class="mt-4">
-          <div class="text-xs font-bold text-slate-800">Aligned Developmental Stages (Guidance only):</div>
-          <div class="mt-1.5 flex flex-wrap gap-1.5">
-            ${subj.stageGuidance.map(st => `
-              <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700">
-                ${st}
-              </span>
-            `).join("")}
-          </div>
-        </div>
-
-        <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
-          <span class="font-mono text-xs text-slate-500">${subj.route}</span>
-          <a
-            href="${subj.route}"
-            style="background-color: ${subj.color};"
-            class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:opacity-90"
-          >
-            <span>Open ${subj.fullName}</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      `;
-
-      pillsEl.innerHTML = RADIAL_SUBJECTS.map(s => {
-        const active = s.id === selectedSubjectId;
-        return `
-          <button
-            type="button"
-            data-quick-subject="${s.id}"
-            class="cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
-              active
-                ? "border-slate-900 bg-slate-900 text-white"
-                : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"
-            }"
-          >
-            ${s.badgeIcon} ${s.fullName}
-          </button>
-        `;
-      }).join("");
+    const SUBJECT_INTROS = {
+      en:{little:"Tap, listen and play with a parent: colours, shapes, animals, body, counting and first thinking games.",languages:"Naming, meaning, symbols, communication and clear concepts across every subject.",math:"Numbers, patterns, shapes, spatial reasoning, functions and mathematical structures.",biology:"Living organisms, cells, the human body, genetics, adaptation and ecosystems.",geography:"Maps, landscapes, climate, Earth processes and human–environment relationships.",astronomy:"Day and night, the Moon, planets, stars, orbits and celestial mechanics.",physics:"Motion, gravity, forces, energy, waves and fundamental physical laws.",chemistry:"Matter, materials, atoms, bonding and chemical transformations.",cs:"Computational thinking, programming, systems, data, AI and digital responsibility.",hint:"Double-click to open this subject pathway"},
+      vi:{little:"Chạm, nghe và chơi cùng bố mẹ: màu sắc, hình dạng, con vật, cơ thể, đếm số và trò chơi tư duy đầu tiên.",languages:"Gọi tên, ý nghĩa, ký hiệu, giao tiếp và khái niệm rõ ràng trong mọi môn học.",math:"Số, quy luật, hình dạng, tư duy không gian, hàm số và cấu trúc toán học.",biology:"Sinh vật, tế bào, cơ thể người, di truyền, thích nghi và hệ sinh thái.",geography:"Bản đồ, cảnh quan, khí hậu, quá trình Trái Đất và quan hệ con người–môi trường.",astronomy:"Ngày và đêm, Mặt Trăng, hành tinh, sao, quỹ đạo và cơ học thiên thể.",physics:"Chuyển động, trọng lực, lực, năng lượng, sóng và các định luật vật lý nền tảng.",chemistry:"Vật chất, vật liệu, nguyên tử, liên kết và biến đổi hóa học.",cs:"Tư duy tính toán, lập trình, hệ thống, dữ liệu, AI và trách nhiệm số.",hint:"Kích đúp để mở lộ trình môn học"},
+      fr:{little:"Toucher, écouter et jouer avec un parent : couleurs, formes, animaux, corps, nombres et premiers jeux de réflexion.",languages:"Nommer, signifier, symboliser, communiquer et clarifier les concepts dans toutes les matières.",math:"Nombres, motifs, formes, raisonnement spatial, fonctions et structures mathématiques.",biology:"Êtres vivants, cellules, corps humain, génétique, adaptation et écosystèmes.",geography:"Cartes, paysages, climat, processus terrestres et relations humain–environnement.",astronomy:"Jour et nuit, Lune, planètes, étoiles, orbites et mécanique céleste.",physics:"Mouvement, gravité, forces, énergie, ondes et lois physiques fondamentales.",chemistry:"Matière, matériaux, atomes, liaisons et transformations chimiques.",cs:"Pensée informatique, programmation, systèmes, données, IA et responsabilité numérique.",hint:"Double-cliquez pour ouvrir le parcours de cette matière"}
+    };
+    function subjectLang(){const m=location.pathname.match(/^\/(vi|en|fr)\//);return m?m[1]:"en";}
+    function subjectIntro(subj){return (SUBJECT_INTROS[subjectLang()]||SUBJECT_INTROS.en)[subj.id]||subj.summary;}
+    function showSubjectTooltip(subj,node){
+      const tip=document.getElementById("subject-tooltip"),wrap=tip.parentElement;
+      const lang=subjectLang();
+      tip.innerHTML=`<h3>${subj.badgeIcon} ${subj.fullName}</h3><p>${subjectIntro(subj)}</p><small>${SUBJECT_INTROS[lang].hint}</small>`;
+      const wr=wrap.getBoundingClientRect(),nr=node.getBoundingClientRect();
+      let left=nr.left-wr.left+nr.width/2; left=Math.max(170,Math.min(wr.width-170,left));
+      let top=nr.top-wr.top-12; tip.style.left=left+"px";
+      tip.classList.add("is-visible"); tip.setAttribute("aria-hidden","false");
+      requestAnimationFrame(()=>{const h=tip.offsetHeight; tip.style.top=(top-h>8?top-h:nr.bottom-wr.top+12)+"px";});
     }
+    function hideSubjectTooltip(){const tip=document.getElementById("subject-tooltip");tip.classList.remove("is-visible");tip.setAttribute("aria-hidden","true");}
 
     /**
      * =========================================================================
@@ -1024,17 +921,17 @@
       renderZigzagJourney();
       renderStagesTable();
       renderRadialSubjectsSvg();
-      renderSubjectInspector();
       showToast(`${stage.step} (${stage.age}): ${stage.name}`);
     }
 
-    function selectSubject(subjectId) {
+    function selectSubject(subjectId,node) {
       selectedSubjectId = subjectId;
       renderRadialSubjectsSvg();
-      renderSubjectInspector();
       const subj = RADIAL_SUBJECTS.find(s => s.id === subjectId);
-      if (subj) showToast(`Exploring ${subj.fullName}`);
+      const fresh=document.querySelector(`[data-radial-subject="${subjectId}"]`);
+      if (subj && (fresh||node)) showSubjectTooltip(subj,fresh||node);
     }
+    function openSubject(subjectId){const subj=RADIAL_SUBJECTS.find(s=>s.id===subjectId);if(subj)location.href=subj.route;}
 
     // Click handlers for Zigzag cards
     document.getElementById("zigzag-steps-container").addEventListener("click", e => {
@@ -1067,27 +964,35 @@
       }
     });
 
-    // Click & Keyboard handlers for Radial SVG Circles
+    // Hover/tap/click: select + tooltip. Double-click/Enter: open pathway.
     const radialSvg = document.getElementById("subjects-radial-svg");
+    radialSvg.addEventListener("pointerover", e => {
+      const node = e.target.closest("[data-radial-subject]"); if (!node) return;
+      const subj=RADIAL_SUBJECTS.find(s=>s.id===node.getAttribute("data-radial-subject"));
+      if(subj) showSubjectTooltip(subj,node);
+    });
+    radialSvg.addEventListener("pointerleave", hideSubjectTooltip);
+    radialSvg.addEventListener("focusin", e => {
+      const node = e.target.closest("[data-radial-subject]"); if (!node) return;
+      const subj=RADIAL_SUBJECTS.find(s=>s.id===node.getAttribute("data-radial-subject"));
+      if(subj) showSubjectTooltip(subj,node);
+    });
+    radialSvg.addEventListener("focusout", hideSubjectTooltip);
     radialSvg.addEventListener("click", e => {
-      const node = e.target.closest("[data-radial-subject]");
-      if (!node) return;
-      selectSubject(node.getAttribute("data-radial-subject"));
+      const node = e.target.closest("[data-radial-subject]"); if (!node) return;
+      selectSubject(node.getAttribute("data-radial-subject"),node);
+    });
+    radialSvg.addEventListener("dblclick", e => {
+      const node = e.target.closest("[data-radial-subject]"); if (!node) return;
+      e.preventDefault(); openSubject(node.getAttribute("data-radial-subject"));
     });
     radialSvg.addEventListener("keydown", e => {
-      if (e.key !== "Enter" && e.key !== " ") return;
-      const node = e.target.closest("[data-radial-subject]");
-      if (!node) return;
-      e.preventDefault();
-      selectSubject(node.getAttribute("data-radial-subject"));
+      const node = e.target.closest("[data-radial-subject]"); if (!node) return;
+      if (e.key === "Enter") { e.preventDefault(); openSubject(node.getAttribute("data-radial-subject")); }
+      else if (e.key === " ") { e.preventDefault(); selectSubject(node.getAttribute("data-radial-subject"),node); }
+      else if (e.key === "Escape") hideSubjectTooltip();
     });
-
-    // Quick pills handler
-    document.getElementById("quick-subject-pills").addEventListener("click", e => {
-      const pill = e.target.closest("[data-quick-subject]");
-      if (!pill) return;
-      selectSubject(pill.getAttribute("data-quick-subject"));
-    });
+    document.addEventListener("pointerdown", e=>{if(!e.target.closest("#explore-subjects"))hideSubjectTooltip();});
 
     // Reset stage filter highlight on radial tree
     document.getElementById("reset-highlight-btn").addEventListener("click", () => {
@@ -1103,7 +1008,6 @@
     renderZigzagJourney();
     renderStagesTable();
     renderRadialSubjectsSvg();
-    renderSubjectInspector();
   </script></main><!--lh:script-->
 <script>
 (function(){
