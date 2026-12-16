@@ -403,3 +403,5 @@ def manifest(records):
         m["languages"][lang] = {"count": sum(len(v) for v in shards.values()),
             "shards": [{"url": f"/observatory/registry/{k}", "count": len(v)} for k, v in shards.items()]}
     return m
+
+# OBS-000027 Nitro perfect plan published 2026-12-16
