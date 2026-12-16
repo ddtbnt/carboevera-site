@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/reader.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="keywords" content="CarboEvera, learning hub, interactive laboratories, Kepler, orbit simulations, mathematics, physics, chemistry, astronomy, biology, geography"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Apprendre avec Carbo — Mathématiques, Physique, Chimie, Astronomie, Biologie, Géographie","url":"https://carboevera.com/fr/learn/","inLanguage":"fr","mainEntity":{"@type":"ItemList","numberOfItems":11,"itemListElement":[{"@type":"ListItem","position":1,"name":"Laboratoire de Kepler — forme, vitesse, période","url":"https://carboevera.com/fr/learn/wiki/keplers-laws/"},{"@type":"ListItem","position":2,"name":"La Terre autour du Soleil (1 UA)","url":"https://carboevera.com/fr/learn/astronomy/earth-sun-orbit/"},{"@type":"ListItem","position":3,"name":"Le système Terre–Lune (i = 5,14°)","url":"https://carboevera.com/fr/learn/astronomy/earth-moon-orbit/"},{"@type":"ListItem","position":4,"name":"Les huit planètes et la troisième loi de Kepler","url":"https://carboevera.com/fr/learn/astronomy/eight-planets-kepler/"},{"@type":"ListItem","position":5,"name":"Orbite géostationnaire (GEO, 35 786 km)","url":"https://carboevera.com/fr/learn/astronomy/geostationary-orbit/"},{"@type":"ListItem","position":6,"name":"Orbite terrestre basse et l’ISS (~408 km)","url":"https://carboevera.com/fr/learn/astronomy/leo-iss-orbit/"},{"@type":"ListItem","position":7,"name":"Orbite héliosynchrone (SSO, i ≈ 98°)","url":"https://carboevera.com/fr/learn/astronomy/sun-synchronous-orbit/"},{"@type":"ListItem","position":8,"name":"Transfert de Hohmann vers Mars","url":"https://carboevera.com/fr/learn/astronomy/hohmann-transfer-mars/"},{"@type":"ListItem","position":9,"name":"Lunes galiléennes : résonance de Laplace 1:2:4","url":"https://carboevera.com/fr/learn/astronomy/galilean-moons-resonance/"},{"@type":"ListItem","position":10,"name":"Comète de Halley (e = 0,967, rétrograde)","url":"https://carboevera.com/fr/learn/astronomy/halley-comet-orbit/"},{"@type":"ListItem","position":11,"name":"Points de Lagrange L1 et L2 (orbite halo du JWST)","url":"https://carboevera.com/fr/learn/astronomy/lagrange-l1-l2-halo/"}]}}</script><script>window.CE_ROUTE_TYPE="learn";window.CE_CONTENT_ID="ch-000-001";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
-</head>
+<script src="/learn/tailwind-3.4.17.js"></script></head>
 <body data-era="brand">
 <a class="skip-link" href="#main">Aller au contenu principal</a>
 <header class="site"><div class="wrap nav">
@@ -49,283 +49,1062 @@
 <a data-ce-apps-drawer href="/fr/apps/">Applications</a><a href="/fr/wiki/">Encyclopédie</a><a href="/fr/observatory/">Observatoire</a><a href="/fr/">Accueil de la bibliothèque</a><a href="/fr/preface/">📖 Préface — à lire d’abord</a><a href="/fr/read/">Salle de lecture</a><a href="/fr/adventure/">Jouer et découvrir</a><a href="/fr/dashboard/">🌱 Mon voyage</a><a href="/fr/about/">À propos</a><h3><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Livre 1 — Avant la Terre</h3><a href="/fr/ages/vol-000/">Page du livre</a><a class="saga" href="/fr/sagas/saga-001/">1. L’étoile qui nous a faits</a><a class="saga" href="/fr/sagas/saga-002/">2. La poussière qui se rassemble</a><a class="saga" href="/fr/sagas/saga-003/">3. Un jeune Soleil doré</a><h3><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Livre 2 — Hadéen</h3><a href="/fr/ages/vol-001/">Page du livre</a><a class="saga" href="/fr/sagas/saga-004/">4. Le monde en fusion</a><a class="saga" href="/fr/sagas/saga-005/">5. Quand les océans sont tombés</a><a class="saga" href="/fr/sagas/saga-006/">6. Le premier rivage tranquille</a><h3><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Livre 3 — Archéen</h3><a href="/fr/ages/vol-002/">Page du livre</a><a class="saga" href="/fr/sagas/saga-007/">7. La mer chaude et peu profonde</a><a class="saga" href="/fr/sagas/saga-008/">8. La première copie</a><a class="saga" href="/fr/sagas/saga-009/">9. Les tapis verts</a><h3><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Livre 4 — Protérozoïque</h3><a href="/fr/ages/vol-003/">Page du livre</a><a class="saga" href="/fr/sagas/saga-010/">10. Le grand souffle</a><a class="saga" href="/fr/sagas/saga-011/">11. Des cellules dans les cellules</a><a class="saga" href="/fr/sagas/saga-012/">12. Le monde gelé</a><h3><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Livre 5 — Paléozoïque</h3><a href="/fr/ages/vol-004/">Page du livre</a><a class="saga" href="/fr/sagas/saga-013/">13. Coquilles et yeux</a><a class="saga" href="/fr/sagas/saga-014/">14. Les premières forêts</a><a class="saga" href="/fr/sagas/saga-015/">15. Des pieds sur le rivage</a><h3><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Livre 6 — Mésozoïque</h3><a href="/fr/ages/vol-005/">Page du livre</a><a class="saga" href="/fr/sagas/saga-016/">16. L’âge des géants</a><a class="saga" href="/fr/sagas/saga-017/">17. Des ailes</a><a class="saga" href="/fr/sagas/saga-018/">18. Le jour où le ciel est tombé</a><h3><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Livre 7 — Paléogène</h3><a href="/fr/ages/vol-006/">Page du livre</a><a class="saga" href="/fr/sagas/saga-019/">19. Petits et chauds</a><a class="saga" href="/fr/sagas/saga-020/">20. Le retour des forêts</a><a class="saga" href="/fr/sagas/saga-021/">21. Les premiers primates</a><h3><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Livre 8 — Néogène</h3><a href="/fr/ages/vol-007/">Page du livre</a><a class="saga" href="/fr/sagas/saga-022/">22. L’herbe qui s’étend</a><a class="saga" href="/fr/sagas/saga-023/">23. Se tenir debout</a><a class="saga" href="/fr/sagas/saga-024/">24. Le singe curieux</a><h3><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Livre 9 — Quaternaire</h3><a href="/fr/ages/vol-008/">Page du livre</a><a class="saga" href="/fr/sagas/saga-025/">25. Le feu et la glace</a><a class="saga" href="/fr/sagas/saga-026/">26. Les conteurs</a><a class="saga" href="/fr/sagas/saga-027/">27. L’Enfant des étoiles</a><h3><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Livre 10 — L’humanité et au-delà</h3><a href="/fr/ages/vol-009/">Page du livre</a><a class="saga" href="/fr/sagas/saga-028/">28. Le monde tissé</a><a class="saga" href="/fr/sagas/saga-029/">29. Les gardiens</a><a class="saga" href="/fr/sagas/saga-030/">30. Plus loin</a>
 </aside>
 
-<main data-ce-depth="L0 L1 L2 L3 L4 L5" data-ce-kind="learning-hub"><section class="block"><div class="wrap">
-<style>
-.hub-subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:18px 0}
-.hub-subj{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;text-decoration:none;color:var(--text);display:block}
-.hub-subj:hover{background:var(--surface-raised)}
-.hub-subj h3{margin:6px 0;color:var(--heading);font-family:var(--font-display)}
-.hub-subj p{color:var(--text-muted);margin:6px 0}
-.hub-subj .meta{font-size:.9rem}.hub-subj .go{color:var(--gold2);font-weight:700}
-.hub-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin:18px 0}
-.hub-filters label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:700;color:var(--text-muted)}
-.hub-filters input[type=search]{min-width:min(320px,80vw)}
-.hub-filters input,.hub-filters select{padding:10px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);font:inherit}
-.hub-filters input:focus,.hub-filters select:focus,.hub-filters button:focus{outline:2px solid var(--gold2);outline-offset:2px}
-.hub-reset{border:1px solid var(--border);background:var(--surface-raised);color:var(--text);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
-.hub-count{font-weight:700;color:var(--text-muted)}
-.hub-labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:18px 0}
-.hub-lab{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.hub-lab h3{margin:0;color:var(--heading);font-family:var(--font-display);font-size:1.12rem}
-.hub-lab p{margin:0;color:var(--text-muted)}
-.hub-lab .go{margin-top:auto;color:var(--gold2);font-weight:700;text-decoration:none}
-.hub-badges{display:flex;flex-wrap:wrap;gap:6px}
-.hub-badge{font-size:.78rem;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--text-muted)}
-.hub-badge.feat{background:var(--action-bg);color:var(--action-text);border-color:transparent}
-.hub-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:18px 0}
-[hidden]{display:none!important}
-@media(max-width:640px){.hub-labs,.hub-subjects,.hub-res{grid-template-columns:1fr}}
-</style>
-<!--lh:top--><style>
-.lh-dock{position:sticky;top:var(--lh-top,64px);z-index:40;margin:0 0 14px;background:color-mix(in srgb,var(--canvas,var(--surface)) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
-.lh-dock ul{list-style:none;margin:0 auto;padding:8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.lh-dock ul::-webkit-scrollbar{display:none}
-.lh-dock a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--border);color:var(--text);text-decoration:none;white-space:nowrap;font-size:.9rem;background:var(--surface)}
-.lh-dock a.is-on{background:var(--action-bg);color:var(--action-text);border-color:transparent}
-.lh-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,4vw,48px);align-items:center;padding:clamp(18px,4vw,48px) 0 8px}
-.lh-eyebrow{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;margin:0}
-.lh-h1{font-family:var(--font-display);color:var(--heading);font-size:clamp(2rem,5.4vw,3.6rem);line-height:1.05;margin:.2em 0 .3em;letter-spacing:-.01em}
-.lh-lead{color:var(--text-muted);font-size:clamp(1rem,1.6vw,1.2rem);max-width:46ch;margin:0 0 22px}
-.lh-ctas{display:flex;flex-wrap:wrap;gap:10px}
-.lh-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-weight:700;background:var(--surface-raised);transition:transform .15s ease}
-.lh-btn:hover{transform:translateY(-2px)}
-.lh-btn-main{background:var(--action-bg);color:var(--action-text);border-color:transparent}
-.lh-orbit{position:relative;aspect-ratio:1;width:min(100%,420px);margin:0 auto}
-.lh-ring{position:absolute;inset:6%;border-radius:50%;border:1.5px dashed var(--border)}
-.lh-ring.r2{inset:26%;border-style:solid;opacity:.6}
-.lh-core{position:absolute;inset:34%;display:grid;place-items:center;font-size:clamp(3rem,9vw,5.5rem);border-radius:50%;background:radial-gradient(circle,var(--surface-raised),transparent 70%)}
-.lh-spin{position:absolute;inset:0;animation:lh-rot 60s linear infinite}
-.lh-orbit:hover .lh-spin,.lh-orbit:focus-within .lh-spin{animation-play-state:paused}
-.lh-planet{position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;margin:-9.5% 0 0 -9.5%;display:grid;place-items:center;border-radius:50%;background:var(--surface);border:1px solid var(--border);text-decoration:none;font-size:clamp(1.4rem,3.6vw,2.2rem);box-shadow:0 6px 24px rgba(0,0,0,.18)}
-.lh-planet span{display:block;animation:lh-rot 60s linear infinite reverse}
-.lh-orbit:hover .lh-planet span,.lh-orbit:focus-within .lh-planet span{animation-play-state:paused}
-.lh-planet:hover,.lh-planet:focus-visible{border-color:var(--gold2);transform:scale(1.12)}
-.p0{transform:rotate(0deg) translate(0,-210%) rotate(0deg)}
-.p1{transform:rotate(60deg) translate(0,-210%) rotate(-60deg)}
-.p2{transform:rotate(120deg) translate(0,-210%) rotate(-120deg)}
-.p3{transform:rotate(180deg) translate(0,-210%) rotate(-180deg)}
-.p4{transform:rotate(240deg) translate(0,-210%) rotate(-240deg)}
-.p5{transform:rotate(300deg) translate(0,-210%) rotate(-300deg)}
-@keyframes lh-rot{to{transform:rotate(360deg)}}
-.lh-big{font-size:2.6rem;line-height:1}
-.lh-found summary small{color:var(--text-muted);font-size:.8rem;border:1px solid var(--border);border-radius:999px;padding:1px 10px}
-.lh-note,.lh-small{font-size:.88rem;color:var(--text-muted);margin:8px 0}
-.lh-h2{font-family:var(--font-display);color:var(--heading);font-size:clamp(1.4rem,3vw,2rem);margin:40px 0 12px;scroll-margin-top:130px}
-.lh-h3{font-family:var(--font-display);color:var(--heading);font-size:1.15rem;margin:22px 0 8px}
-.lh-continue{border:1px dashed var(--border);border-radius:18px;padding:10px 18px;margin:16px 0 0}
-.lh-continue .lh-h2{margin:4px 0;font-size:1.1rem}
-.lh-recent{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:6px 0}
-.lh-recent a,.lh-pill{display:inline-flex;min-height:36px;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-size:.88rem;background:var(--surface-raised)}
-.lh-link{background:none;border:0;padding:0;color:var(--link,var(--gold2));font:inherit;text-decoration:underline;cursor:pointer}
-.lh-meta{font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.lh-lvbar{display:inline-flex;gap:3px}.lh-lvbar i{width:14px;height:8px;border-radius:3px;background:var(--border)}.lh-lvbar i.on{background:var(--gold2)}
-.lh-obj{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-.lh-obj li{background:var(--surface-raised);border-radius:14px;padding:10px 12px 10px 36px;position:relative;font-size:.92rem;color:var(--text)}
-.lh-obj li::before{content:"✓";position:absolute;left:12px;top:9px;color:var(--gold2);font-weight:800}
-.lh-jfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.lh-more{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.lh-k{font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
-.lh-levels{margin:6px 0}.lh-levels summary,.lh-list summary{cursor:pointer;font-weight:700;color:var(--text);min-height:36px;display:flex;align-items:center}
-.lh-levels dl,.lh-evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:8px 0}
-.lh-levels dl div,.lh-evidence div{border:1px solid var(--border);border-radius:14px;padding:10px 12px;background:var(--surface)}
-.lh-levels dt,.lh-evidence dt{font-weight:700;color:var(--heading)}.lh-levels dd,.lh-evidence dd{margin:2px 0 0;color:var(--text-muted);font-size:.85rem}
-.lh-eicon{font-size:1.5rem;margin-right:8px;vertical-align:-4px}
-.lh-qhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.lh-arrows{display:flex;gap:6px}.lh-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.1rem;cursor:pointer}
-.lh-questions{list-style:none;padding:4px 2px 14px;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,230px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin}
-.lh-questions li{scroll-snap-align:start}
-.lh-questions a{display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box;padding:18px;border-radius:22px;background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
-.lh-questions a:hover,.lh-questions a:focus-visible{transform:translateY(-4px);border-color:var(--gold2)}
-.lh-qicon{font-size:2.8rem;line-height:1}.lh-qt{font-weight:700;color:var(--heading);line-height:1.3}.lh-questions small{color:var(--text-muted);margin-top:auto}
-.lh-steps ol{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;position:relative}
-.lh-steps ol::before{content:"";position:absolute;left:6%;right:6%;top:28px;height:3px;background:var(--border)}
-.lh-steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.82rem;color:var(--text)}
-.lh-steps li span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--surface);border:2px solid var(--border);font-size:1.6rem;transition:border-color .3s ease,transform .3s ease}
-.lh-steps li.is-lit span{border-color:var(--gold2);transform:scale(1.08)}
-.lh-founds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
-.lh-found{background:var(--surface);border:1px solid var(--border);border-radius:22px;scroll-margin-top:130px}
-.lh-found summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:18px 10px;border-radius:22px}
-.lh-found summary::-webkit-details-marker{display:none}
-.lh-found summary b{color:var(--heading)}
-.lh-found[open]{grid-column:1/-1}
-.lh-found[open] summary{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding-bottom:4px}
-.lh-fbody{padding:0 18px 18px}
-.lh-branches{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0}
-.lh-branches li{font-size:.85rem;border-radius:999px;padding:4px 12px;background:var(--surface-raised);color:var(--text)}
-.lh-status{font-weight:700;color:var(--gold2);font-size:.88rem}
-.lh-mapwrap{max-width:640px;margin:0 auto}
-.lh-map{width:100%;height:auto;display:block}
-.lh-edges line{stroke:var(--text-muted);stroke-opacity:.35;stroke-linecap:round;transition:stroke .2s ease,opacity .2s ease}
-.lh-edges line.lh-planned{stroke-dasharray:6 8;stroke-width:3}
-.lh-map.is-focus .lh-edges line{opacity:.15}.lh-map.is-focus .lh-edges line.is-on{opacity:1;stroke:var(--gold2);stroke-opacity:1}
-.lh-node circle{fill:var(--surface);stroke:var(--border);stroke-width:2;transition:stroke .2s ease}
-.lh-node.lh-planned circle{stroke-dasharray:5 5}
-.lh-node:hover circle,.lh-node:focus-visible circle,.lh-node.is-on circle{stroke:var(--gold2);stroke-width:3}
-.lh-node:focus{outline:none}.lh-node:focus-visible circle{stroke-width:4}
-.lh-nico{font-size:34px}.lh-nlab{font-size:17px;font-weight:700;fill:var(--text)}
-.lh-mapinfo{min-height:1.5em;font-weight:700;color:var(--heading);text-align:center;margin:4px 0}
-.lh-list ul{margin:6px 0;padding-left:1.1em;font-size:.88rem}
-.lh-evidence div{text-align:left}
-.lh-js .lh-reveal{transform:translateY(18px);transition:transform .6s ease}
-.lh-js .lh-reveal.is-in{transform:none}
-.hub-lab p{font-size:.95rem;line-height:1.45}.hub-lab h3{font-size:1.05rem!important}.hub-lab{transition:transform .18s ease,border-color .18s ease}.hub-lab:hover{transform:translateY(-3px);border-color:var(--gold2)}
-.hub-subj{transition:transform .18s ease,border-color .18s ease}
-.hub-subj:hover{transform:translateY(-4px);border-color:var(--gold2)}
-.hub-subj>div[aria-hidden]{font-size:2.6rem!important}
-.hub-subj>p:not(.meta){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lh-hero-text .lh-k{display:block;margin:0 0 10px}
-.lh-sec{min-width:0;max-width:100%}.lh-questions,.lh-rail{max-width:100%;min-width:0}
-.lh-little{background:linear-gradient(135deg,color-mix(in srgb,var(--gold2) 14%,var(--surface)),var(--surface));border:1px solid var(--border);border-radius:28px;padding:clamp(14px,3vw,28px)}
-.lh-little .lh-h2{margin-top:0}
-.lh-ltiles{list-style:none;padding:0;margin:6px 0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
-.lh-ltiles a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 6px;border-radius:22px;background:var(--surface);border:2px solid var(--border);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
-.lh-ltiles a:hover,.lh-ltiles a:focus-visible{transform:translateY(-4px) rotate(-2deg);border-color:var(--gold2)}
-.lh-ltiles span{font-size:2.6rem;line-height:1}.lh-ltiles b{font-size:.88rem;color:var(--heading)}
-.lh-page .lh-h1{margin-top:.4em}
-.lh-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0}
-.lh-go a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:16px 18px;border-radius:22px;background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
-.lh-go a:hover,.lh-go a:focus-visible{transform:translateY(-3px);border-color:var(--gold2)}
-.lh-go span{grid-row:1/3;font-size:2.4rem}.lh-go b{color:var(--heading);font-size:1.1rem}.lh-go small{color:var(--text-muted)}
-.lh-stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;align-items:start}
-.lh-stagecol{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:12px 12px 4px;min-width:0}
-.lh-stagehead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:.92rem}.lh-stagehead b{color:var(--heading)}.lh-stagehead small{color:var(--text-muted)}
-article.lh-found{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px 10px}
-article.lh-found small{color:var(--text-muted);font-size:.8rem}article.lh-found b{color:var(--heading)}
-article.lh-dom{padding:14px 16px}article.lh-dom h3,article.lh-pw h3{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-family:var(--font-display);color:var(--heading);font-size:1.15rem}
-article.lh-pw h3{padding:14px 18px 0}article.lh-pw h3 b{display:block}article.lh-pw h3 small{display:block;font-family:inherit;font-weight:400;font-size:.88rem;color:var(--text-muted)}
-.lh-page .lh-doms{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
-.lh-climb{list-style:none;padding:0;margin:18px 0 6px;position:relative;--p:0}
-.lh-climb::before,.lh-climb::after{content:"";position:absolute;left:50%;top:0;width:6px;margin-left:-3px;border-radius:6px}
-.lh-climb::before{bottom:0;background:var(--border)}
-.lh-climb::after{height:calc(var(--p) * 100%);background:linear-gradient(var(--gold2),#3DA5D9);transition:height .15s linear}
-.lh-rungrow{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;margin:0 0 clamp(26px,6vw,64px);position:relative;z-index:1}
-.lh-journey{display:contents}
-.lh-journey .lh-stone{grid-column:2;justify-self:center;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;font-size:2.6rem;background:var(--surface);border:3px solid var(--border);transition:transform .4s ease,border-color .4s ease,box-shadow .4s ease}
-.lh-rungrow.is-in .lh-stone{border-color:var(--gold2);transform:scale(1.08);box-shadow:0 0 0 8px color-mix(in srgb,var(--gold2) 20%,transparent)}
-.lh-jbody{grid-column:3;grid-row:1;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px 18px;scroll-margin-top:140px}
-.lh-rungrow:nth-child(even) .lh-jbody{grid-column:1}
-.lh-jbody h3{margin:2px 0 12px;font-family:var(--font-display);color:var(--heading);font-size:1.3rem}
-.lh-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--action-bg);color:var(--action-text);font-size:.8rem;margin-right:6px}
-.lh-srlist{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.lh-jnext{margin-top:12px}
-.lh-jmore{margin-top:10px}.lh-jmore summary{cursor:pointer;color:var(--text-muted);font-weight:700;min-height:36px;display:flex;align-items:center}
-.lh-jmore p{margin:4px 0;color:var(--text-muted)}
-.lh-doms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;gap:12px;align-items:start}
-.lh-dom,.lh-pw,.lh-track{background:var(--surface);border:1px solid var(--border);border-radius:22px}
-.lh-dom summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:20px 10px;border-radius:22px;transition:transform .18s ease}
-.lh-dom summary:hover{transform:translateY(-3px)}
-.lh-dom summary::-webkit-details-marker,.lh-pw summary::-webkit-details-marker,.lh-rung summary::-webkit-details-marker{display:none}
-.lh-dom summary b{color:var(--heading)}
-.lh-dom[open]{grid-column:1/-1}.lh-dom[open] summary{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding-bottom:4px}
-.lh-dq{font-weight:700;color:var(--heading)!important}
-.lh-subj{display:flex;flex-wrap:wrap;gap:8px;font-size:1.5rem;margin:8px 0}
-.lh-reflist{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:8px}
-.lh-reflist a{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 12px;border-radius:14px;background:var(--surface-raised);color:var(--text);text-decoration:none;font-size:.9rem}
-.lh-reflist a:hover{outline:1px solid var(--gold2)}
-.lh-ladders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.lh-track{padding:6px 14px 12px}.lh-track .lh-h3{margin:10px 0 6px}
-.lh-rung{border-top:1px solid var(--border)}
-.lh-rung summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:46px;font-size:.95rem}
-.lh-rung summary b{color:var(--heading);flex:1}.lh-rung summary small{color:var(--text-muted);font-variant-numeric:tabular-nums}
-.lh-items{list-style:none;margin:0 0 10px;padding:0 0 0 14px;border-left:3px solid var(--border)}
-.lh-items li{position:relative;display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:.9rem;color:var(--text)}
-.lh-items li::before{content:"";position:absolute;left:-21px;top:11px;width:11px;height:11px;border-radius:50%;background:var(--surface);border:2px dashed var(--border)}
-.lh-items li.on::before{background:var(--gold2);border:2px solid var(--gold2)}
-.lh-items li.plan{color:var(--text-muted)}
-.lh-items a{color:var(--text);font-weight:700}
-.lh-lv{flex:0 0 auto;font-size:.72rem;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--surface-raised);color:var(--text-muted);font-variant-numeric:tabular-nums}
-.lh-legend{display:flex;gap:16px;font-size:.85rem;color:var(--text-muted)}
-.lh-legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px dashed var(--border)}
-.lh-legend .on::before{background:var(--gold2);border:2px solid var(--gold2)}
-.lh-pws{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.lh-pw,.lh-dom,.lh-track{min-width:0}
-.lh-pw summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 18px}
-.lh-pw summary b{display:block;color:var(--heading);font-size:1.1rem}.lh-pw summary small{display:block;color:var(--text-muted);font-size:.88rem}
-.lh-rail{list-style:none;margin:0;padding:6px 18px 18px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(120px,1fr);gap:8px;overflow-x:auto;position:relative}
-.lh-rail li{position:relative;text-align:center}
-.lh-rail li::before{content:"";position:absolute;top:22px;left:-50%;width:100%;height:3px;background:var(--border);z-index:0}
-.lh-rail li:first-child::before{display:none}
-.lh-rail a,.lh-rail li.gap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text);text-decoration:none;font-size:.86rem;padding:0 4px}
-.lh-dot{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);border:3px solid var(--gold2);font-weight:800;color:var(--heading);transition:transform .2s ease}
-.lh-rail a:hover .lh-dot{transform:scale(1.12)}
-.lh-rail li.gap .lh-dot{border-style:dashed;border-color:var(--border)}.lh-rail li.gap small{color:var(--text-muted)}
-.lh-js .lh-pw[open] .lh-rail li{animation:lh-pop .5s ease both}
-.lh-js .lh-pw[open] .lh-rail li:nth-child(2){animation-delay:.08s}.lh-js .lh-pw[open] .lh-rail li:nth-child(3){animation-delay:.16s}.lh-js .lh-pw[open] .lh-rail li:nth-child(4){animation-delay:.24s}.lh-js .lh-pw[open] .lh-rail li:nth-child(5){animation-delay:.32s}.lh-js .lh-pw[open] .lh-rail li:nth-child(6){animation-delay:.4s}.lh-js .lh-pw[open] .lh-rail li:nth-child(7){animation-delay:.48s}.lh-js .lh-pw[open] .lh-rail li:nth-child(8){animation-delay:.56s}
-@keyframes lh-pop{from{transform:translateY(10px) scale(.9)}to{transform:none}}
-.lh-hero a:focus-visible,.lh-sec a:focus-visible,.lh-dock a:focus-visible,.lh-continue a:focus-visible,.lh-link:focus-visible,.lh-sec summary:focus-visible,.lh-sec button:focus-visible,.lh-questions:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-html[data-theme="white"] .lh-btn-main,html[data-theme="white"] .lh-dock a.is-on{background:#0369A1}
-html[data-theme="white"] .lh-eyebrow,html[data-theme="white"] .lh-status{color:#8A5A12}
-@media(max-width:1000px){.lh-founds{grid-template-columns:repeat(3,minmax(0,1fr))}.lh-doms{grid-template-columns:repeat(4,minmax(0,1fr))}.lh-ladders{grid-template-columns:1fr}.lh-mapwrap{grid-template-columns:1fr}.lh-steps ol{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.lh-steps ol::before{display:none}}
-@media(max-width:700px){.lh-stages,.lh-go{grid-template-columns:1fr}.lh-ltiles{grid-template-columns:repeat(3,minmax(0,1fr))}.lh-hero{grid-template-columns:1fr}.lh-orbit{width:min(80%,300px);order:-1}.lh-ctas .lh-btn{flex:1 1 100%;justify-content:center}
- .lh-founds,.lh-doms{grid-template-columns:repeat(2,minmax(0,1fr))}
- .lh-climb::before,.lh-climb::after{left:34px}
- .lh-rungrow{grid-template-columns:68px 1fr;gap:10px}.lh-journey .lh-stone{grid-column:1;width:64px;height:64px;font-size:1.9rem;align-self:start}
- .lh-jbody,.lh-rungrow:nth-child(even) .lh-jbody{grid-column:2}.lh-jbody .lh-btn{width:100%;justify-content:center}
- .lh-nlab{font-size:24px}.lh-nico{font-size:40px}
- .hub-subjects{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.hub-subj{padding:14px!important}.hub-subj>p:not(.meta){display:none}.hub-subj h3{font-size:1.05rem}.hub-subj .meta{font-size:.78rem}}
+<main data-ce-kind="learn-hub-standalone"><style>
+    html[data-theme="dark"] .bg-white,html[data-theme="blue"] .bg-white{background:var(--surface)!important}
+    html[data-theme="dark"] .bg-slate-50,html[data-theme="blue"] .bg-slate-50{background:var(--surface-raised)!important}
+    html[data-theme="dark"] .text-slate-900,html[data-theme="blue"] .text-slate-900{color:var(--heading)!important}
+    html[data-theme="dark"] .text-slate-600,html[data-theme="blue"] .text-slate-600,html[data-theme="dark"] .text-slate-500,html[data-theme="blue"] .text-slate-500{color:var(--text-muted)!important}
+    html[data-theme="dark"] .border-slate-200,html[data-theme="blue"] .border-slate-200,html[data-theme="dark"] .border-slate-100,html[data-theme="blue"] .border-slate-100{border-color:var(--border)!important}
+    </style><style>
+    /* Base typography and smooth rendering */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
 
-.lh-stepbadge{display:inline-block;background:var(--step,#2563EB);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.08em;border-radius:4px 14px 14px 4px;padding:4px 12px 4px 8px;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%)}
-.lh-jbody{border-top:6px solid var(--step,#2563EB);background:linear-gradient(135deg,color-mix(in srgb,var(--step,#2563EB) 12%,var(--surface)),var(--surface))}
-.lh-rungrow .lh-stone{border-color:var(--step,#2563EB)}
-.lh-info{position:relative;width:min(100%,640px);aspect-ratio:1;margin:18px auto 8px}
-.lh-info-ring{position:absolute;inset:11%;border-radius:50%;border:3px dashed var(--border)}
-.lh-info-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:27%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 35% 30%,var(--surface-raised),var(--surface));border:3px solid var(--gold2);box-shadow:0 10px 34px rgba(0,0,0,.2);text-align:center}
-.lh-info-center span{font-size:clamp(2rem,7vw,3.4rem);line-height:1}.lh-info-center b{color:var(--heading)}
-.lh-snode{position:absolute;left:50%;top:50%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-162%) rotate(calc(-1*var(--a)));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,var(--surface));border:3px solid var(--c);color:var(--text);text-decoration:none;padding:4px;box-sizing:border-box;transition:transform .18s ease}
-.lh-snode:hover,.lh-snode:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-.lh-sico{font-size:clamp(1.3rem,4.5vw,2.2rem);line-height:1}.lh-snode b{font-size:clamp(.62rem,1.9vw,.92rem);color:var(--heading);line-height:1.15}.lh-snode small{font-size:.62rem;color:var(--text-muted)}
-.n0{--a:0deg}.n1{--a:40deg}.n2{--a:80deg}.n3{--a:120deg}.n4{--a:160deg}.n5{--a:200deg}.n6{--a:240deg}.n7{--a:280deg}.n8{--a:320deg}
-.lh-csgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;align-items:start}
-.lh-cscard{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px}
-.lh-cstopics{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
-.lh-cstopics li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--surface-raised);border-radius:12px;padding:8px 12px;font-size:.9rem;color:var(--text)}
-.lh-cstopics code{color:var(--text-muted);font-size:.75rem;white-space:nowrap}
-@media(max-width:560px){.lh-info{width:100%}.lh-snode{width:26%}.lh-snode b{font-size:.58rem}.lh-info-center b{font-size:.8rem}}
+    :focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 2px;
+      border-radius: 10px;
+    }
 
-/* Final hub hierarchy: two primary blocks, compact supporting sections */
-.lh-dock{border:1px solid var(--border);border-radius:999px;padding:0 10px;margin-bottom:18px}
-.lh-dock ul{justify-content:center}.lh-dock a{border-color:transparent;background:transparent}
-.lh-hero{grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--border);border-radius:28px;padding:clamp(20px,4vw,38px);background:linear-gradient(135deg,color-mix(in srgb,var(--gold2) 13%,var(--surface)),var(--surface) 58%)}
-.lh-h1{font-size:clamp(2rem,4.6vw,3.25rem)}.lh-hero-text .lh-k{text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:500;line-height:1.55}.lh-lead{margin-bottom:8px}.lh-hero-mark{font-size:clamp(4rem,10vw,7rem);line-height:1;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
-.lh-sec{border:1px solid var(--border);border-radius:28px;background:var(--surface);padding:clamp(16px,3vw,30px);margin:18px 0}
-.lh-sec .lh-h2{margin-top:0}.lh-continue{margin-top:18px}
-#journeys,#subjects{box-shadow:0 18px 50px rgba(0,0,0,.10)}
-.lh-doms{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
-article.lh-dom{display:flex;flex-direction:column;gap:4px;padding:18px}article.lh-dom .lh-btn{margin-top:auto;justify-content:center;min-height:42px}
-.lh-duo{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.lh-duo .lh-sec{margin:0}
-.lh-duo .lh-obj{grid-template-columns:1fr}.lh-go{margin:18px 0}
-.hub-filters{display:grid!important;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(130px,1fr)) auto;gap:10px;align-items:end;padding:16px;border:1px solid var(--border);border-radius:22px;background:var(--surface-raised)}
-.hub-filters label{display:grid;gap:6px;font-weight:700;color:var(--heading);font-size:.88rem}
-.hub-filters input,.hub-filters select{min-height:46px;border:1px solid var(--border);border-radius:14px;padding:0 14px;background:var(--surface);color:var(--text);font:inherit}
-.hub-reset{min-height:46px;border-radius:999px;padding:0 18px}
-.hub-labs,.hub-res{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
-.hub-lab{border:1px solid var(--border);border-radius:22px;padding:18px;background:var(--surface)}
-.lh-evidence{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
-@media(max-width:900px){.hub-filters{grid-template-columns:1fr 1fr}.lh-duo{grid-template-columns:1fr}}
-@media(max-width:640px){.lh-hero{grid-template-columns:1fr}.lh-hero-mark{order:-1;font-size:4rem}.lh-dock{border-radius:22px}.lh-dock ul{justify-content:flex-start}.hub-filters{grid-template-columns:1fr}.lh-sec{border-radius:22px;padding:16px}}
-@media(prefers-reduced-motion:reduce){.lh-spin,.lh-planet span{animation:none}.lh-js .lh-reveal{transform:none;transition:none}.lh-btn,.lh-ltiles a,.lh-questions a,.hub-subj,.lh-stone,.lh-steps li span,.lh-dom summary,.lh-climb::after{transition:none}.lh-js .lh-pw[open] .lh-rail li{animation:none}.lh-questions{scroll-behavior:auto}}
-</style>
-<nav class="lh-dock" aria-label="Sur cette page"><ul><li><a href="#journeys" data-lh-dock="journeys"><span aria-hidden="true">🛤️</span><b>Parcours</b></a></li><li><a href="#subjects" data-lh-dock="subjects"><span aria-hidden="true">📚</span><b>Matières</b></a></li><li><a href="#themes" data-lh-dock="themes"><span aria-hidden="true">🌐</span><b>Thèmes</b></a></li><li><a href="#labs" data-lh-dock="labs"><span aria-hidden="true">🧪</span><b>Labos</b></a></li><li><a href="#parents" data-lh-dock="parents"><span aria-hidden="true">💛</span><b>Parents</b></a></li></ul></nav><header class="lh-hero" id="start"><div class="lh-hero-text"><p class="eyebrow lh-eyebrow">L’univers d’apprentissage CarboEvera</p><h1 class="lh-h1">De la curiosité à la découverte</h1><p class="lh-lead">Explorer le monde. Construire des savoirs. Apprendre à penser. Créer l’avenir.</p><p class="lh-k">Un parcours de vie, de la découverte du monde à la compréhension des sciences, à la création de technologies et à la contribution à l’humanité. L’âge est un point de départ, pas une limite : profondeur L0–L7.</p><div class="lh-ctas"><a class="lh-btn lh-btn-main" href="#journeys">🛤️ Parcours</a><a class="lh-btn" href="#subjects">📚 Choisir une matière</a><a class="lh-btn" href="#labs">🧪 Labos</a></div></div><div class="lh-hero-mark" aria-hidden="true">🌏</div></header><section class="lh-continue" id="continue" hidden aria-labelledby="lh-continue-h"><h2 class="lh-h2" id="lh-continue-h">⏯️ Reprendre</h2><ul class="lh-recent" id="lhRecent"></ul><p class="lh-small">Enregistré uniquement sur cet appareil, à partir des pages ouvertes ici. <a href="/fr/dashboard/">Ouvrir Mon parcours</a> · <button type="button" class="lh-link" id="lhForget">Effacer cette liste</button></p></section><section class="lh-sec" id="journeys" aria-labelledby="lh-journeys-h"><h2 class="lh-h2" id="lh-journeys-h">1. 🛤️ Parcours d’apprentissage</h2><ol class="lh-climb" id="lhClimb"><li class="lh-rungrow" style="--step:#38BDF8"><article class="lh-journey" id="journey-discover" data-journey="DISCOVER_WORLD"><span class="lh-stone" aria-hidden="true">🧸</span><div class="lh-jbody"><p class="lh-meta"><span class="lh-stepbadge">STEP 01</span><span class="lh-num">1</span>Étape 1 · Petite enfance · 3–5 ans · L0–L1 <span class="lh-lvbar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></p><h3>Découvrir le monde</h3><p class="lh-small">Reconnaître et nommer le monde familier, avec un parent. Le monde réel est la classe ; l’écran n’aide que brièvement.</p><details class="lh-jmore"><summary>Thèmes d’apprentissage · Résultats attendus</summary><ul class="lh-branches"><li>Êtres vivants</li><li>Objets du quotidien</li><li>Nombres et motifs</li><li>Lumière et son</li><li>Eau et météo</li><li>Terre et ciel</li></ul><ul class="lh-obj"><li>Reconnaître et nommer les objets familiers</li><li>Regrouper selon les traits visibles</li><li>Comparer quantité, taille et forme</li><li>Poser des questions simples</li></ul></details><a class="lh-btn lh-btn-main lh-start" href="/fr/learn/little/">▶ Petits explorateurs</a><div class="lh-more lh-jnext"><span class="lh-k">Ensuite</span><a class="lh-pill" href="/fr/learn/little/#colours">Couleurs</a><a class="lh-pill" href="/fr/learn/little/#count">Compter de 1 à 10</a></div></div></article></li><li class="lh-rungrow" style="--step:#2E9BE6"><article class="lh-journey" id="journey-thinking" data-journey="BUILD_THINKING"><span class="lh-stone" aria-hidden="true">🧩</span><div class="lh-jbody"><p class="lh-meta"><span class="lh-stepbadge">STEP 02</span><span class="lh-num">2</span>Étape 2 · Premiers fondements · 6–8 ans · L1–L2 <span class="lh-lvbar" aria-hidden="true"><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></p><h3>Construire la pensée</h3><p class="lh-small">Comprendre caractéristiques, relations, séquences et causes simples.</p><details class="lh-jmore"><summary>Thèmes d’apprentissage · Résultats attendus</summary><ul class="lh-branches"><li>Nombres, mesure et géométrie</li><li>Êtres vivants et habitats</li><li>Corps et santé</li><li>Mouvement, forces et lumière</li><li>Terre, cartes et météo</li><li>Soleil, Lune et système solaire</li></ul><ul class="lh-obj"><li>Questionner les phénomènes</li><li>Comparer, mesurer et classer</li><li>Prédire et vérifier en observant</li><li>Lire schémas et cartes simples</li></ul></details><a class="lh-btn lh-btn-main lh-start" href="/fr/learn/little/#stage-s2">▶ Premiers jeux de réflexion</a><div class="lh-more lh-jnext"><span class="lh-k">Ensuite</span><a class="lh-pill" href="/fr/learn/little/#where">Où est-ce ?</a><a class="lh-pill" href="/fr/learn/little/#pattern">Et ensuite ?</a><a class="lh-pill" href="/fr/learn/little/#order">Du matin au soir</a></div></div></article></li><li class="lh-rungrow" style="--step:#2563EB"><article class="lh-journey" id="journey-fundamentals" data-journey="LEARN_FUNDAMENTALS"><span class="lh-stone" aria-hidden="true">📏</span><div class="lh-jbody"><p class="lh-meta"><span class="lh-stepbadge">STEP 03</span><span class="lh-num">3</span>Étape 3 · École primaire · 9–11 ans · L2–L3 <span class="lh-lvbar" aria-hidden="true"><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></p><h3>Comprendre le monde</h3><p class="lh-small">Relier les notions en savoirs structurés et modèles explicatifs.</p><details class="lh-jmore"><summary>Thèmes d’apprentissage · Résultats attendus</summary><ul class="lh-branches"><li>Matière, atomes et molécules</li><li>Cellules, organismes et hérédité</li><li>Écosystèmes et biodiversité</li><li>Terre et climat</li><li>Système solaire et étoiles</li><li>Fractions, géométrie et données</li></ul><ul class="lh-obj"><li>Expliquer avec des notions reliées</li><li>Utiliser des modèles simples</li><li>Lire et interpréter des données</li><li>Distinguer observation et explication</li></ul></details><a class="lh-btn lh-btn-main lh-start" href="/fr/learn/measure-classroom/">▶ Mesurer tailles et distances dans la classe</a><div class="lh-more lh-jnext"><span class="lh-k">Ensuite</span><a class="lh-pill" href="/fr/learn/day-night/">Pourquoi y a-t-il le jour et la nuit ?</a><a class="lh-pill" href="/fr/learn/read-map-evidence/">Lire une carte et juger les preuves</a><a class="lh-pill" href="/fr/learn/why-fall/">Pourquoi les objets tombent-ils ?</a></div></div></article></li><li class="lh-rungrow" style="--step:#4F46E5"><article class="lh-journey" id="journey-sciences" data-journey="EXPLORE_SCIENCES"><span class="lh-stone" aria-hidden="true">🔬</span><div class="lh-jbody"><p class="lh-meta"><span class="lh-stepbadge">STEP 04</span><span class="lh-num">4</span>Étape 4 · Collège · 12–14 ans · L3–L4 <span class="lh-lvbar" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></p><h3>Explorer les sciences</h3><p class="lh-small">Comprendre disciplines, modèles, lois, méthodes et limites du savoir.</p><details class="lh-jmore"><summary>Thèmes d’apprentissage · Résultats attendus</summary><ul class="lh-branches"><li>Mécanique, énergie et ondes</li><li>Chimie et réactions</li><li>Génétique et évolution</li><li>Systèmes terrestres</li><li>Astronomie et espace</li><li>Algèbre, probabilités et statistiques</li></ul><ul class="lh-obj"><li>Formuler des hypothèses</li><li>Concevoir des investigations simples</li><li>Utiliser des modèles mathématiques</li><li>Évaluer preuves et limites des modèles</li></ul></details><a class="lh-btn lh-btn-main lh-start" href="/fr/learn/physics/">▶ Arbre des savoirs de physique</a><div class="lh-more lh-jnext"><span class="lh-k">Ensuite</span><a class="lh-pill" href="/fr/learn/periodic-carbon/">Le tableau périodique et le carbone</a><a class="lh-pill" href="/fr/learn/star-elements/">Comment une étoile fabrique-t-elle les éléments ?</a><a class="lh-pill" href="/fr/learn/continents-move/">Comment les continents ont-ils bougé ?</a></div></div></article></li><li class="lh-rungrow" style="--step:#7C3AED"><article class="lh-journey" id="journey-laboratories" data-journey="LABORATORIES"><span class="lh-stone" aria-hidden="true">🧪</span><div class="lh-jbody"><p class="lh-meta"><span class="lh-stepbadge">STEP 05</span><span class="lh-num">5</span>Étape 5 · Lycée · 15–18 ans · L4–L5 <span class="lh-lvbar" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span></p><h3>Concevoir et innover</h3><p class="lh-small">Utiliser savoirs interdisciplinaires, laboratoires et projets pour résoudre des problèmes réels.</p><details class="lh-jmore"><summary>Thèmes d’apprentissage · Résultats attendus</summary><ul class="lh-branches"><li>Modélisation mathématique</li><li>Simulation physique</li><li>Données et programmation</li><li>Intelligence artificielle</li><li>Ingénierie et technologie</li><li>Énergie et durabilité</li></ul><ul class="lh-obj"><li>Définir un problème réel</li><li>Construire et tester des modèles</li><li>Analyser résultats et limites</li><li>Produire un projet ou prototype</li></ul></details><a class="lh-btn lh-btn-main lh-start" href="/fr/learn/wiki/keplers-laws/#kepler-lab">▶ Laboratoire Kepler</a><div class="lh-more lh-jnext"><span class="lh-k">Ensuite</span><a class="lh-pill" href="/fr/learn/astronomy/simulations/">Simulations d’astronomie</a><a class="lh-pill" href="/fr/learn/astronomy/hohmann-transfer-mars/">Transfert de Hohmann vers Mars (laboratoire)</a></div></div></article></li><li class="lh-rungrow" style="--step:#9333EA"><article class="lh-journey" id="journey-research" data-journey="RESEARCH_CREATE"><span class="lh-stone" aria-hidden="true">🔭</span><div class="lh-jbody"><p class="lh-meta"><span class="lh-stepbadge">STEP 06</span><span class="lh-num">6</span>Étape 6 · Adultes · 18 ans et + · L5–L7 <span class="lh-lvbar" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i></span></p><h3>Rechercher, créer et contribuer</h3><p class="lh-small">Développer une expertise et créer une valeur scientifique, pratique ou sociale.</p><details class="lh-jmore"><summary>Thèmes d’apprentissage · Résultats attendus</summary><ul class="lh-branches"><li>Savoirs interdisciplinaires avancés</li><li>Recherche et développement</li><li>Ingénierie et technologie</li><li>Communication scientifique</li><li>Innovation et entrepreneuriat</li><li>Apprentissage tout au long de la vie</li></ul><ul class="lh-obj"><li>Développer une expertise autonome</li><li>Créer savoirs ou solutions</li><li>Évaluer impact et éthique</li><li>Contribuer à la société</li></ul></details><a class="lh-btn lh-btn-main lh-start" href="/fr/learn/roadmap/">▶ Parcours d’apprentissage</a><div class="lh-more lh-jnext"><span class="lh-k">Ensuite</span><a class="lh-pill" href="/fr/wiki/">Encyclopédie</a><a class="lh-pill" href="/fr/learn/explore/">Explorer entre les matières</a></div></div></article></li></ol><div class="lh-steps"><h3 class="lh-h3">Comment se déroule une leçon</h3><ol><li><span aria-hidden="true">👀</span><b>Découvrir</b></li><li><span aria-hidden="true">🔎</span><b>Reconnaître</b></li><li><span aria-hidden="true">💡</span><b>Comprendre</b></li><li><span aria-hidden="true">🔗</span><b>Relier</b></li><li><span aria-hidden="true">🧪</span><b>Expérimenter</b></li><li><span aria-hidden="true">🛠️</span><b>Appliquer</b></li><li><span aria-hidden="true">🪞</span><b>Réfléchir</b></li><li><span aria-hidden="true">🚀</span><b>Approfondir</b></li></ol></div><p class="lh-note">Les âges et les étapes sont des suggestions, pas des barrières. Chaque matière, leçon et laboratoire reste ouvert à tous.</p></section><!--/lh:top--><!--lh:subjects--><h2 class="lh-h2" id="subjects">2. Explorer les matières</h2><p class="lh-small">Va directement à un arbre des savoirs. Les apprenants avancés n’ont pas à passer par les activités d’initiation.</p><div class="lh-info" role="group" aria-label="Apprendre"><div class="lh-info-ring" aria-hidden="true"></div><div class="lh-info-center" aria-hidden="true"><span>🌏</span><b>Apprendre</b></div><a class="lh-snode n0" style="--c:#F59E0B" href="/fr/learn/little/"><span class="lh-sico" aria-hidden="true">🧸</span><b>Petits explorateurs</b></a><a class="lh-snode n1" style="--c:#2563EB" href="/fr/learn/math/"><span class="lh-sico" aria-hidden="true">📐</span><b>Mathématiques</b></a><a class="lh-snode n2" style="--c:#7C3AED" href="/fr/learn/physics/"><span class="lh-sico" aria-hidden="true">⚛️</span><b>Physique</b></a><a class="lh-snode n3" style="--c:#059669" href="/fr/learn/chemistry/"><span class="lh-sico" aria-hidden="true">🧪</span><b>Chimie</b></a><a class="lh-snode n4" style="--c:#0EA5E9" href="/fr/learn/astronomy/"><span class="lh-sico" aria-hidden="true">🔭</span><b>Astronomie</b></a><a class="lh-snode n5" style="--c:#16A34A" href="/fr/learn/biology/"><span class="lh-sico" aria-hidden="true">🌱</span><b>Biologie</b></a><a class="lh-snode n6" style="--c:#D97706" href="/fr/learn/geography/"><span class="lh-sico" aria-hidden="true">🌍</span><b>Géographie</b></a><a class="lh-snode n7" style="--c:#DB2777" href="/fr/learn/computer-science/"><span class="lh-sico" aria-hidden="true">💻</span><b>Informatique</b><small>cadre</small></a><a class="lh-snode n8" style="--c:#0891B2" href="/fr/learn/roadmap/#ladder-language"><span class="lh-sico" aria-hidden="true">🗣️</span><b>Langues</b><small>cadre</small></a></div>
-<!--/lh:subjects--><div class="hub-subjects"><a class="hub-subj" href="/fr/learn/math/"><div aria-hidden="true" style="font-size:1.6rem">📐</div><h3>Mathématiques</h3><p>Compter, mesurer, formes, équations et données — l&#x27;outil que toutes les autres sciences empruntent.</p><p class="meta">13 chapitres · 143 sujets · 7 laboratoires</p><span class="go">Ouvrir la matière →</span></a><a class="hub-subj" href="/fr/learn/physics/"><div aria-hidden="true" style="font-size:1.6rem">⚛️</div><h3>Physique</h3><p>Des pierres qui tombent aux trous noirs : mécanique, énergie, ondes, électricité, lumière, atomes et univers.</p><p class="meta">14 chapitres · 178 sujets · 11 laboratoires</p><span class="go">Ouvrir la matière →</span></a><a class="hub-subj" href="/fr/learn/chemistry/"><div aria-hidden="true" style="font-size:1.6rem">🧪</div><h3>Chimie</h3><p>Atomes, liaisons et réactions — comment la matière se construit, se transforme, et comment le vivant s&#x27;en sert.</p><p class="meta">4 chapitres · 12 sujets</p><span class="go">Ouvrir la matière →</span></a><a class="hub-subj" href="/fr/learn/astronomy/"><div aria-hidden="true" style="font-size:1.6rem">🔭</div><h3>Astronomie</h3><p>Du ciel nocturne à l&#x27;univers en expansion : planètes, étoiles, galaxies, cosmologie — avec 11 laboratoires interactifs.</p><p class="meta">18 chapitres · 282 sujets · 11 laboratoires</p><span class="go">Ouvrir la matière →</span></a><a class="hub-subj" href="/fr/learn/biology/"><div aria-hidden="true" style="font-size:1.6rem">🌿</div><h3>Biologie</h3><p>Des molécules et cellules aux écosystèmes et à l&#x27;Arbre du Vivant : comment les êtres vivants se construisent, évoluent et se relient.</p><p class="meta">19 chapitres · 347 sujets</p><span class="go">Ouvrir la matière →</span></a><a class="hub-subj" href="/fr/learn/geography/"><div aria-hidden="true" style="font-size:1.6rem">🌍</div><h3>Géographie</h3><p>La Terre vivante : cartes, reliefs, climat, océans, villes et humains — pourquoi les choses sont où elles sont, et comment elles changent.</p><p class="meta">20 chapitres · 189 sujets · 4 laboratoires</p><span class="go">Ouvrir la matière →</span></a></div>
-<!--lh:labs--><section class="lh-sec" id="themes" aria-labelledby="lh-themes-h"><h2 class="lh-h2" id="lh-themes-h">3. 🌐 Explorer les grands thèmes</h2><p class="lh-small">Les thèmes avant les leçons : un thème du monde réel, plusieurs disciplines. Parcours → Thème → Leçon → Activité / Quiz / Projet.</p><div class="lh-doms"><article class="lh-dom" id="theme-living-things"><h3><span class="lh-big" aria-hidden="true">🌿</span>Êtres vivants et vie</h3><p class="lh-small">Organismes, cellules, plantes, animaux, évolution et écosystèmes.</p><p class="lh-small">Biologie · Chimie · Géographie<br>Étapes: 1, 2, 3, 4</p><a class="lh-btn" href="/fr/learn/biology/">▶ Êtres vivants et vie</a></article><article class="lh-dom" id="theme-matter-materials"><h3><span class="lh-big" aria-hidden="true">🧪</span>Matière et matériaux</h3><p class="lh-small">Matière, éléments, atomes, molécules et transformations chimiques.</p><p class="lh-small">Chimie · Physique · Biologie<br>Étapes: 3, 4, 5</p><a class="lh-btn" href="/fr/learn/chemistry/">▶ Matière et matériaux</a></article><article class="lh-dom" id="theme-motion-energy"><h3><span class="lh-big" aria-hidden="true">⚛️</span>Mouvement et énergie</h3><p class="lh-small">Mouvement, forces, énergie, électricité, ondes et transformations.</p><p class="lh-small">Physique · Mathématiques · Astronomie<br>Étapes: 2, 3, 4, 5</p><a class="lh-btn" href="/fr/learn/physics/">▶ Mouvement et énergie</a></article><article class="lh-dom" id="theme-earth-environment"><h3><span class="lh-big" aria-hidden="true">🌍</span>Terre et environnement</h3><p class="lh-small">Structure terrestre, géographie, climat, eau et écosystèmes.</p><p class="lh-small">Géographie · Biologie · Chimie<br>Étapes: 1, 2, 3, 4</p><a class="lh-btn" href="/fr/learn/geography/">▶ Terre et environnement</a></article><article class="lh-dom" id="theme-universe"><h3><span class="lh-big" aria-hidden="true">🔭</span>Soleil, Terre et Univers</h3><p class="lh-small">Soleil, Lune, planètes, étoiles, galaxies et exploration spatiale.</p><p class="lh-small">Astronomie · Physique · Mathématiques<br>Étapes: 1, 2, 3, 4</p><a class="lh-btn" href="/fr/learn/astronomy/">▶ Soleil, Terre et Univers</a></article><article class="lh-dom" id="theme-numbers-data"><h3><span class="lh-big" aria-hidden="true">📐</span>Nombres, motifs et données</h3><p class="lh-small">Nombres, géométrie, mesure, probabilités, statistiques et données.</p><p class="lh-small">Mathématiques · Informatique<br>Étapes: 1, 2, 3, 4, 5</p><a class="lh-btn" href="/fr/learn/math/">▶ Nombres, motifs et données</a></article><article class="lh-dom" id="theme-humans-society"><h3><span class="lh-big" aria-hidden="true">🧑‍🤝‍🧑</span>Humains et société</h3><p class="lh-small">Corps, développement, société, technologie et environnement.</p><p class="lh-small">Biologie · Géographie · languages<br>Étapes: 2, 3, 4, 5, 6</p><a class="lh-btn" href="/fr/learn/explore/">▶ Humains et société</a></article></div><p class="lh-note">Disciplines prévues au registre : Informatique et Langues — ajoutées par enregistrement de données quand le contenu est prêt, jamais en faux liens.</p></section><section class="lh-sec lh-little" id="parents" aria-labelledby="lh-parents-h"><h2 class="lh-h2" id="lh-parents-h">💛 Un mot doux pour les parents</h2><p class="lh-small">Le monde est plus grand que l’écran. CarboEvera aide votre enfant à explorer et questionner — mais la classe la plus importante reste la maison, le jardin, le parc, le ciel et les personnes aimées.</p><ul class="lh-obj"><li>Explorez ensemble dès que possible ; gardez des activités courtes et ciblées.</li><li>Parlez, montrez, observez et jouez hors écran ; encouragez le mouvement dehors.</li><li>Protégez repas et coucher ; arrêtez quand l’enfant est fatigué ou perd l’intérêt.</li><li>L’apprentissage assisté par la technologie commence ici à 3 ans ; avant 3 ans, aucun parcours dépendant de l’écran.</li><li>3–4 ans : l’OMS recommande au plus 1 heure d’écran récréatif par jour au total — moins, c’est mieux, et le maximum n’est pas un objectif. Nos sessions de 5–10 minutes à 3–5 ans sont un choix de conception CarboEvera, pas une limite médicale de l’OMS.</li><li>Aucune durée d’écran ne garantit la sécurité des yeux. Pauses, distance, lumière et plein air comptent ; des symptômes visuels persistants relèvent d’un professionnel de la vue.</li></ul><div class="lh-ctas"><a class="lh-btn" href="#journeys">Choisir l’âge de mon enfant</a><a class="lh-btn lh-btn-main" href="/fr/learn/little/">Commencer à explorer ensemble</a></div></section><section class="lh-sec" id="projects" aria-labelledby="lh-projects-h"><h2 class="lh-h2" id="lh-projects-h">🛠️ Projets et contributions</h2><p class="lh-small">De l’observation guidée à la création autonome : observer et documenter → construire un modèle → concevoir une expérience → analyser les preuves → développer un prototype → présenter → contribuer une solution.</p><div class="lh-ctas"><a class="lh-btn" href="/fr/learn/explore/">Explorer entre les matières</a><a class="lh-btn" href="#labs">Labos</a><a class="lh-btn" href="/fr/learn/roadmap/">Parcours d’apprentissage L0 → L7</a></div></section></div><div class="lh-go"><a href="/fr/learn/roadmap/"><span aria-hidden="true">🪜</span><b>Parcours d’apprentissage L0 → L7</b><small>Mathématiques, langage et informatique, pas à pas</small></a><a href="/fr/learn/explore/"><span aria-hidden="true">🌐</span><b>Explorer entre les matières</b><small>8 mondes et 6 parcours à travers les matières</small></a></div><section class="lh-sec" id="questions" aria-labelledby="lh-q-h"><div class="lh-qhead"><h2 class="lh-h2" id="lh-q-h">❓ Premières questions</h2><div class="lh-arrows"><button type="button" data-lh-scroll="-1" aria-label="Précédent">←</button><button type="button" data-lh-scroll="1" aria-label="Suivant">→</button></div></div><ul class="lh-questions" id="lhQuestions" tabindex="0" aria-labelledby="lh-q-h"><li><a href="/fr/learn/day-night/"><span class="lh-qicon" aria-hidden="true">🌍</span><span class="lh-qt">Pourquoi y a-t-il le jour et la nuit ?</span><small>Astronomie</small></a></li><li><a href="/fr/learn/shadow-sun/"><span class="lh-qicon" aria-hidden="true">🌗</span><span class="lh-qt">Pourquoi l’ombre change-t-elle avec le Soleil ?</span><small>Physique</small></a></li><li><a href="/fr/learn/why-fall/"><span class="lh-qicon" aria-hidden="true">🍎</span><span class="lh-qt">Pourquoi les objets tombent-ils ?</span><small>Physique</small></a></li><li><a href="/fr/learn/water-journey/"><span class="lh-qicon" aria-hidden="true">💧</span><span class="lh-qt">Comment l’eau voyage-t-elle à travers la Terre ?</span><small>Géographie</small></a></li><li><a href="/fr/learn/measure-classroom/"><span class="lh-qicon" aria-hidden="true">📏</span><span class="lh-qt">Mesurer tailles et distances dans la classe</span><small>Mathématiques</small></a></li><li><a href="/fr/learn/read-map-evidence/"><span class="lh-qicon" aria-hidden="true">🧭</span><span class="lh-qt">Lire une carte et juger les preuves</span><small>Langage et mathématiques</small></a></li><li><a href="/fr/learn/cell-works/"><span class="lh-qicon" aria-hidden="true">🦠</span><span class="lh-qt">Comment fonctionne une cellule ?</span><small>Biologie</small></a></li><li><a href="/fr/learn/periodic-carbon/"><span class="lh-qicon" aria-hidden="true">⬢</span><span class="lh-qt">Le tableau périodique et le carbone</span><small>Chimie</small></a></li><li><a href="/fr/learn/star-elements/"><span class="lh-qicon" aria-hidden="true">⭐</span><span class="lh-qt">Comment une étoile fabrique-t-elle les éléments ?</span><small>Astronomie</small></a></li><li><a href="/fr/learn/continents-move/"><span class="lh-qicon" aria-hidden="true">🗺️</span><span class="lh-qt">Comment les continents ont-ils bougé ?</span><small>Sciences de la Terre</small></a></li><li><a href="/fr/learn/mountains-quakes/"><span class="lh-qicon" aria-hidden="true">⛰️</span><span class="lh-qt">Pourquoi y a-t-il des montagnes et des séismes ?</span><small>Géologie</small></a></li><li><a href="/fr/learn/pangaea/"><span class="lh-qicon" aria-hidden="true">🌋</span><span class="lh-qt">La Terre au temps de la Pangée</span><small>Géographie</small></a></li></ul></section><section class="lh-sec lh-links" id="connections" aria-labelledby="lh-links-h"><h2 class="lh-h2" id="lh-links-h">🕸️ Comment les matières se relient</h2><div class="lh-mapwrap"><div><svg class="lh-map" viewBox="0 0 600 520" role="group" aria-label="Comment les matières se relient"><g class="lh-edges"><line x1="485" y1="292" x2="382" y2="421" stroke-width="10.5" data-a="physics" data-b="astronomy" data-info="Physique ↔ Astronomie: Laboratoires 11 · Notions du Wiki 14"/><line x1="300" y1="60" x2="485" y2="292" stroke-width="6.9" data-a="math" data-b="physics" data-info="Mathématiques ↔ Physique: Laboratoires 7 · Notions du Wiki 8"/><line x1="300" y1="60" x2="382" y2="421" stroke-width="6.2" data-a="math" data-b="astronomy" data-info="Mathématiques ↔ Astronomie: Laboratoires 7 · Notions du Wiki 6"/><line x1="382" y1="421" x2="151" y2="132" stroke-width="4.0" data-a="astronomy" data-b="geography" data-info="Astronomie ↔ Géographie: Laboratoires 4 · Notions du Wiki 3"/><line x1="485" y1="292" x2="151" y2="132" stroke-width="3.7" data-a="physics" data-b="geography" data-info="Physique ↔ Géographie: Laboratoires 4 · Notions du Wiki 2"/><line x1="300" y1="60" x2="151" y2="132" stroke-width="1.9" data-a="math" data-b="geography" data-info="Mathématiques ↔ Géographie: Laboratoires 1 · Notions du Wiki 0"/><line class="lh-planned" x1="300" y1="60" x2="449" y2="132" data-a="math" data-b="computer-science" data-info="Mathématiques ↔ Informatique (prévu)"/></g><a href="/fr/learn/math/" class="lh-node" data-node="math" aria-label="Mathématiques"><circle cx="300" cy="60" r="44"/><text x="300" y="69" class="lh-nico" text-anchor="middle">📐</text><text x="300" y="122" class="lh-nlab" text-anchor="middle">Mathématiques</text></a><a href="/fr/learn/roadmap/#ladder-computer-science" class="lh-node lh-planned" data-node="computer-science" aria-label="Informatique (prévu)"><circle cx="449" cy="132" r="38"/><text x="449" y="141" class="lh-nico" text-anchor="middle">💻</text><text x="449" y="188" class="lh-nlab" text-anchor="middle">Informatique</text></a><a href="/fr/learn/physics/" class="lh-node" data-node="physics" aria-label="Physique"><circle cx="485" cy="292" r="44"/><text x="485" y="301" class="lh-nico" text-anchor="middle">⚛️</text><text x="485" y="354" class="lh-nlab" text-anchor="middle">Physique</text></a><a href="/fr/learn/astronomy/" class="lh-node" data-node="astronomy" aria-label="Astronomie"><circle cx="382" cy="421" r="44"/><text x="382" y="430" class="lh-nico" text-anchor="middle">🔭</text><text x="382" y="483" class="lh-nlab" text-anchor="middle">Astronomie</text></a><a href="/fr/learn/chemistry/" class="lh-node" data-node="chemistry" aria-label="Chimie"><circle cx="218" cy="421" r="44"/><text x="218" y="430" class="lh-nico" text-anchor="middle">🧪</text><text x="218" y="483" class="lh-nlab" text-anchor="middle">Chimie</text></a><a href="/fr/learn/biology/" class="lh-node" data-node="biology" aria-label="Biologie"><circle cx="115" cy="292" r="44"/><text x="115" y="301" class="lh-nico" text-anchor="middle">🌿</text><text x="115" y="354" class="lh-nlab" text-anchor="middle">Biologie</text></a><a href="/fr/learn/geography/" class="lh-node" data-node="geography" aria-label="Géographie"><circle cx="151" cy="132" r="44"/><text x="151" y="141" class="lh-nico" text-anchor="middle">🌍</text><text x="151" y="194" class="lh-nlab" text-anchor="middle">Géographie</text></a></svg><p class="lh-mapinfo" id="lhMapInfo" aria-live="polite">Survole ou touche une matière pour voir ce qu’elle partage.</p><ul class="sr-only lh-srlist"><li>Physique ↔ Astronomie: Laboratoires 11 · Notions du Wiki 14 <a href="/fr/learn/?subject=astronomy#labs">Voir →</a></li><li>Mathématiques ↔ Physique: Laboratoires 7 · Notions du Wiki 8 <a href="/fr/learn/?subject=physics#labs">Voir →</a></li><li>Mathématiques ↔ Astronomie: Laboratoires 7 · Notions du Wiki 6 <a href="/fr/learn/?subject=astronomy#labs">Voir →</a></li><li>Astronomie ↔ Géographie: Laboratoires 4 · Notions du Wiki 3 <a href="/fr/learn/?subject=geography#labs">Voir →</a></li><li>Physique ↔ Géographie: Laboratoires 4 · Notions du Wiki 2 <a href="/fr/learn/?subject=geography#labs">Voir →</a></li><li>Mathématiques ↔ Géographie: Laboratoires 1 · Notions du Wiki 0 <a href="/fr/learn/?subject=geography#labs">Voir →</a></li></ul></div></div></section><h2 class="lh-h2" id="labs">Laboratoires interactifs</h2>
-<!--/lh:labs--><form class="hub-filters" role="search" aria-label="Recherche et filtres" onsubmit="return false">
-<label>Recherche et filtres<input type="search" id="hubQ" placeholder="Rechercher un laboratoire… (Kepler, orbite, saisons)" autocomplete="off"></label>
-<label>Matière<select id="hubSubject"><option value="">Tout</option><option value="math">Mathématiques</option><option value="physics">Physique</option><option value="chemistry">Chimie</option><option value="astronomy">Astronomie</option><option value="biology">Biologie</option><option value="geography">Géographie</option></select></label>
-<label>Type<select id="hubType"><option value="">Tout</option><option value="laboratory">Laboratoires</option><option value="article">Articles</option><option value="collection">Collections</option></select></label>
-<label>Niveau<select id="hubLevel"><option value="">Tout</option><option value="beginner">Débutant</option><option value="intermediate">Intermédiaire</option><option value="advanced">Avancé</option></select></label>
-<label>Tri<select id="hubSort">
-<option value="featured">À la une d’abord</option>
-<option value="recent">Ajouts récents</option>
-<option value="title">Titre A–Z</option></select></label>
-<button type="button" class="hub-reset" id="hubReset">Réinitialiser les filtres</button>
-<span class="hub-count" id="hubCount" data-word="résultats" aria-live="polite"></span>
-</form>
-<!--lh:labsold--><!--/lh:labsold--><p class="sub">Ouvre un laboratoire, change les paramètres, regarde les nombres répondre — puis lis l’article sous le modèle.</p>
-<div class="hub-labs" id="hubLabs"><article class="hub-lab" data-hub-card data-type="laboratory" data-subjects="astronomy physics math" data-level="intermediate" data-featured="1" data-added="2026-12-15" data-title="laboratoire de kepler — forme, vitesse, période" data-search="Laboratoire de Kepler — forme, vitesse, période Trois modèles en un laboratoire : géométrie de l&#x27;ellipse, aires égales en temps égaux et T² ∝ a³ selon la masse centrale. lois de Kepler ellipse orbite période aire laboratoire kepler ellipse orbit period area law two-body Astronomie Physique Mathématiques"><div class="hub-badges"><span class="hub-badge feat">★ À la une</span><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Mathématiques</span><span class="hub-badge">Intermédiaire</span></div><h3>Laboratoire de Kepler — forme, vitesse, période</h3><p>Trois modèles en un laboratoire : géométrie de l&#x27;ellipse, aires égales en temps égaux et T² ∝ a³ selon la masse centrale.</p><a class="go" href="/fr/learn/wiki/keplers-laws/#kepler-lab">Ouvrir le laboratoire →</a></article><article class="hub-lab" data-hub-card data-type="laboratory" data-subjects="astronomy physics geography math" data-level="beginner" data-featured="0" data-added="2026-12-14" data-title="la terre autour du soleil (1 ua)" data-search="La Terre autour du Soleil (1 UA) Les saisons viennent de l&#x27;inclinaison de 23,44°, pas de la distance. earth heliocentric orbit &amp; axial obliquity earth sun seasons axial tilt au earth sun seasons axial tilt au Astronomie Physique Géographie Mathématiques"><div class="hub-badges"><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Géographie</span><span class="hub-badge">Mathématiques</span><span class="hub-badge">Débutant</span></div><h3>La Terre autour du Soleil (1 UA)</h3><p>Les saisons viennent de l&#x27;inclinaison de 23,44°, pas de la distance.</p><a class="go" href="/fr/learn/astronomy/earth-sun-orbit/">Ouvrir le laboratoire →</a></article><article class="hub-lab" data-hub-card data-type="laboratory" data-subjects="astronomy physics" data-level="beginner" data-featured="0" data-added="2026-12-14" data-title="le système terre–lune (i = 5,14°)" data-search="Le système Terre–Lune (i = 5,14°) L&#x27;inclinaison de 5,14° explique pourquoi il n&#x27;y a pas d&#x27;éclipse chaque mois. earth–moon system &amp; lunar orbital inclination moon eclipse inclination tides moon eclipse inclination tides Astronomie Physique"><div class="hub-badges"><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Débutant</span></div><h3>Le système Terre–Lune (i = 5,14°)</h3><p>L&#x27;inclinaison de 5,14° explique pourquoi il n&#x27;y a pas d&#x27;éclipse chaque mois.</p><a class="go" href="/fr/learn/astronomy/earth-moon-orbit/">Ouvrir le laboratoire →</a></article><article class="hub-lab" data-hub-card data-type="laboratory" data-subjects="astronomy physics math" data-level="intermediate" data-featured="0" data-added="2026-12-14" data-title="les huit planètes et la troisième loi de kepler" data-search="Les huit planètes et la troisième loi de Kepler Plus une planète est loin, plus elle va lentement : T² = a³. solar system planetary architecture &amp; kepler&#x27;s third law planets kepler period solar system planets kepler period solar system Astronomie Physique Mathématiques"><div class="hub-badges"><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Mathématiques</span><span class="hub-badge">Intermédiaire</span></div><h3>Les huit planètes et la troisième loi de Kepler</h3><p>Plus une planète est loin, plus elle va lentement : T² = a³.</p><a class="go" href="/fr/learn/astronomy/eight-planets-kepler/">Ouvrir le laboratoire →</a></article><article class="hub-lab" data-hub-card data-type="laboratory" data-subjects="astronomy physics geography" data-level="beginner" data-featured="0" data-added="2026-12-14" data-title="orbite géostationnaire (geo, 35 786 km)" data-search="Orbite géostationnaire (GEO, 35 786 km) Elle tourne avec la Terre et reste au-dessus d&#x27;une longitude. geostationary earth orbit (geo) geo satellite geostationary longitude geo satellite geostationary longitude Astronomie Physique Géographie"><div class="hub-badges"><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Géographie</span><span class="hub-badge">Débutant</span></div><h3>Orbite géostationnaire (GEO, 35 786 km)</h3><p>Elle tourne avec la Terre et reste au-dessus d&#x27;une longitude.</p><a class="go" href="/fr/learn/astronomy/geostationary-orbit/">Ouvrir le laboratoire →</a></article><article class="hub-lab" data-hub-card data-type="laboratory" data-subjects="astronomy physics geography" data-level="beginner" data-featured="0" data-added="2026-12-14" data-title="orbite terrestre basse et l&#x27;iss (~408 km)" data-search="Orbite terrestre basse et l&#x27;ISS (~408 km) 15,5 orbites par jour à 27 600 km/h. low earth orbit (leo) &amp; international space station leo iss satellite low earth orbit leo iss satellite low earth orbit Astronomie Physique Géographie"><div class="hub-badges"><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Géographie</span><span class="hub-badge">Débutant</span></div><h3>Orbite terrestre basse et l&#x27;ISS (~408 km)</h3><p>15,5 orbites par jour à 27 600 km/h.</p><a class="go" href="/fr/learn/astronomy/leo-iss-orbit/">Ouvrir le laboratoire →</a></article><article class="hub-lab" data-hub-card data-type="laboratory" data-subjects="astronomy physics geography" data-level="intermediate" data-featured="0" data-added="2026-12-14" data-title="orbite héliosynchrone (sso, i ≈ 98°)" data-search="Orbite héliosynchrone (SSO, i ≈ 98°) Le renflement équatorial (J2) fait tourner le plan orbital de 360° par an. sun-synchronous orbit (sso) sso sun-synchronous j2 earth observation sso sun-synchronous j2 earth observation Astronomie Physique Géographie"><div class="hub-badges"><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Géographie</span><span class="hub-badge">Intermédiaire</span></div><h3>Orbite héliosynchrone (SSO, i ≈ 98°)</h3><p>Le renflement équatorial (J2) fait tourner le plan orbital de 360° par an.</p><a class="go" href="/fr/learn/astronomy/sun-synchronous-orbit/">Ouvrir le laboratoire →</a></article><article class="hub-lab" data-hub-card data-type="laboratory" data-subjects="astronomy physics math" data-level="advanced" data-featured="0" data-added="2026-12-14" data-title="transfert de hohmann vers mars" data-search="Transfert de Hohmann vers Mars Voler sur une demi-ellipse tangente aux deux orbites, pas en ligne droite. hohmann transfer orbit (earth to mars) hohmann mars transfer mission hohmann mars transfer mission Astronomie Physique Mathématiques"><div class="hub-badges"><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Mathématiques</span><span class="hub-badge">Avancé</span></div><h3>Transfert de Hohmann vers Mars</h3><p>Voler sur une demi-ellipse tangente aux deux orbites, pas en ligne droite.</p><a class="go" href="/fr/learn/astronomy/hohmann-transfer-mars/">Ouvrir le laboratoire →</a></article><article class="hub-lab" data-hub-card data-type="laboratory" data-subjects="astronomy physics math" data-level="intermediate" data-featured="0" data-added="2026-12-14" data-title="lunes galiléennes : résonance de laplace 1:2:4" data-search="Lunes galiléennes : résonance de Laplace 1:2:4 Io fait 4 tours pendant qu&#x27;Europe en fait 2 et Ganymède 1. galilean moons &amp; laplace orbital resonance jupiter galilean moons resonance laplace jupiter galilean moons resonance laplace Astronomie Physique Mathématiques"><div class="hub-badges"><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Mathématiques</span><span class="hub-badge">Intermédiaire</span></div><h3>Lunes galiléennes : résonance de Laplace 1:2:4</h3><p>Io fait 4 tours pendant qu&#x27;Europe en fait 2 et Ganymède 1.</p><a class="go" href="/fr/learn/astronomy/galilean-moons-resonance/">Ouvrir le laboratoire →</a></article><article class="hub-lab" data-hub-card data-type="laboratory" data-subjects="astronomy physics math" data-level="intermediate" data-featured="0" data-added="2026-12-14" data-title="comète de halley (e = 0,967, rétrograde)" data-search="Comète de Halley (e = 0,967, rétrograde) 54,6 km/s au périhélie, 0,91 km/s à l&#x27;aphélie. 1p/halley retrograde highly eccentric orbit halley comet eccentricity retrograde halley comet eccentricity retrograde Astronomie Physique Mathématiques"><div class="hub-badges"><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Mathématiques</span><span class="hub-badge">Intermédiaire</span></div><h3>Comète de Halley (e = 0,967, rétrograde)</h3><p>54,6 km/s au périhélie, 0,91 km/s à l&#x27;aphélie.</p><a class="go" href="/fr/learn/astronomy/halley-comet-orbit/">Ouvrir le laboratoire →</a></article><article class="hub-lab" data-hub-card data-type="laboratory" data-subjects="astronomy physics math" data-level="advanced" data-featured="0" data-added="2026-12-14" data-title="points de lagrange l1 et l2 (orbite halo du jwst)" data-search="Points de Lagrange L1 et L2 (orbite halo du JWST) La gravité du Soleil et de la Terre s&#x27;équilibre pour accompagner la Terre. sun–earth lagrange points (l1, l2) &amp; halo orbits lagrange jwst halo orbit three-body lagrange jwst halo orbit three-body Astronomie Physique Mathématiques"><div class="hub-badges"><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Mathématiques</span><span class="hub-badge">Avancé</span></div><h3>Points de Lagrange L1 et L2 (orbite halo du JWST)</h3><p>La gravité du Soleil et de la Terre s&#x27;équilibre pour accompagner la Terre.</p><a class="go" href="/fr/learn/astronomy/lagrange-l1-l2-halo/">Ouvrir le laboratoire →</a></article></div>
-<p id="hubNone" hidden>Aucun laboratoire ne correspond. Essaie moins de filtres.</p>
-<!--lh:resources--><h2 class="lh-h2" id="resources">Ressources d’apprentissage choisies</h2>
-<!--/lh:resources--><p class="sub">Commence par ces vraies pages, puis explore les arbres de connaissances de chaque matière.</p>
-<div class="hub-res"><article class="hub-lab" data-hub-card data-type="article" data-subjects="astronomy physics math" data-level="intermediate" data-search="Lois de Kepler — Wiki Forme, vitesse et période : les trois lois, les limites du modèle et le laboratoire dans l&#x27;article. Astronomie Physique Mathématiques"><div class="hub-badges"><span class="hub-badge">Articles</span><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span><span class="hub-badge">Mathématiques</span></div><h3>Lois de Kepler — Wiki</h3><p>Forme, vitesse et période : les trois lois, les limites du modèle et le laboratoire dans l&#x27;article.</p><a class="go" href="/fr/learn/wiki/keplers-laws/">Lire l’article →</a></article><article class="hub-lab" data-hub-card data-type="collection" data-subjects="astronomy physics" data-level="beginner" data-search="Simulations interactives — Astronomie Les 11 laboratoires en méga-menu, grille ou liste, chacun avec son article. Astronomie Physique"><div class="hub-badges"><span class="hub-badge">Collections</span><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span></div><h3>Simulations interactives — Astronomie</h3><p>Les 11 laboratoires en méga-menu, grille ou liste, chacun avec son article.</p><a class="go" href="/fr/learn/astronomy/simulations/">Ouvrir la collection →</a></article><article class="hub-lab" data-hub-card data-type="article" data-subjects="astronomy physics" data-level="beginner" data-search="Orbite — Wiki Ce qu&#x27;est une orbite, et les mots pour nommer ses parties. Astronomie Physique"><div class="hub-badges"><span class="hub-badge">Articles</span><span class="hub-badge">Astronomie</span><span class="hub-badge">Physique</span></div><h3>Orbite — Wiki</h3><p>Ce qu&#x27;est une orbite, et les mots pour nommer ses parties.</p><a class="go" href="/fr/learn/wiki/orbit/">Lire l’article →</a></article><article class="hub-lab" data-hub-card data-type="collection" data-subjects="physics" data-level="intermediate" data-search="Arbre de connaissances en physique 14 chapitres, de l&#x27;histoire et de la méthode à la frontière inconnue. Physique"><div class="hub-badges"><span class="hub-badge">Collections</span><span class="hub-badge">Physique</span></div><h3>Arbre de connaissances en physique</h3><p>14 chapitres, de l&#x27;histoire et de la méthode à la frontière inconnue.</p><a class="go" href="/fr/learn/physics/">Ouvrir la collection →</a></article></div>
-<!--lh:integrity--><section class="lh-sec lh-integrity" id="integrity" aria-labelledby="lh-int-h"><h2 class="lh-h2" id="lh-int-h">✅ Intégrité scientifique</h2><p class="lh-small">Chaque contenu indique quel type de savoir il présente, d’où il vient et quelles sont ses limites.</p><dl class="lh-evidence"><div data-evidence="ESTABLISHED_FACT"><dt><span class="lh-eicon" aria-hidden="true">✅</span>Savoir établi</dt><dd>Appuyé par des preuves scientifiques solides</dd></div><div data-evidence="SCIENTIFIC_MODEL"><dt><span class="lh-eicon" aria-hidden="true">🧩</span>Modèle scientifique</dt><dd>Une représentation structurée de la réalité, avec ses limites</dd></div><div data-evidence="HYPOTHESIS"><dt><span class="lh-eicon" aria-hidden="true">❓</span>Hypothèse scientifique</dt><dd>Une explication proposée et testable</dd></div><div data-evidence="OPEN_QUESTION"><dt><span class="lh-eicon" aria-hidden="true">🌌</span>Question ouverte</dt><dd>Un problème scientifique non résolu</dd></div><div data-evidence="HISTORICAL_INTERPRETATION"><dt><span class="lh-eicon" aria-hidden="true">📜</span>Interprétation historique</dt><dd>Une lecture des savoirs du passé</dd></div><div data-evidence="FICTIONAL_REPRESENTATION"><dt><span class="lh-eicon" aria-hidden="true">🎭</span>Fiction</dt><dd>Une histoire imaginée, clairement signalée</dd></div></dl><p data-lh-sources style="margin-top:26px;font-size:13px;color:var(--text-muted)">Chaque sujet renvoie à des sources vérifiables — <a href="https://www.nist.gov/" rel="noopener" target="_blank">NIST</a>, <a href="https://science.nasa.gov/" rel="noopener" target="_blank">NASA</a>, <a href="https://www.iau.org/" rel="noopener" target="_blank">IAU</a>, <a href="https://iupac.org/" rel="noopener" target="_blank">IUPAC</a>, <a href="https://phet.colorado.edu/" rel="noopener" target="_blank">PhET</a> et <a href="https://openstax.org/" rel="noopener" target="_blank">OpenStax</a>. Nous distinguons fait, modèle, hypothèse et fiction, et nous révisons quand les preuves changent.</p>
-</section><!--/lh:integrity--></div></section></main><!--lh:script-->
+    /* Stepped speech-bubble tail matching the stepped infographic visual language */
+    .step-bubble-tail {
+      position: relative;
+    }
+    .step-bubble-tail::after {
+      content: "";
+      position: absolute;
+      bottom: -14px;
+      right: 28px;
+      width: 0;
+      height: 0;
+      border-top: 15px solid var(--bubble-color, #1d4ed8);
+      border-left: 26px solid transparent;
+    }
+
+    /* Interactive SVG node hover/focus transitions */
+    .radial-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .radial-node:hover {
+      transform: scale(1.045);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .radial-node:hover {
+        transform: none;
+      }
+    }
+  </style><main class="mx-auto max-w-7xl space-y-10 px-4 py-7 sm:px-6 lg:px-8 lg:py-10">
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 1: LEARNING JOURNEYS (LỘ TRÌNH PHÁT TRIỂN)                       -->
+    <!-- ===================================================================== -->
+    <section
+      id="learning-journeys"
+      aria-labelledby="journeys-heading"
+      class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+    >
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-100 pb-5">
+        <div>
+          <span class="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
+            01 · Étapes de développement
+          </span>
+          <h1 id="journeys-heading" class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Parcours d’apprentissage
+          </h1>
+          <p class="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-600">
+            Choisissez une étape du parcours ou du tableau en 6 étapes pour voir son objectif, les matières conseillées et les mettre en évidence dans <strong>Explore Subjects</strong>.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-blue-100 bg-blue-50/70 px-3.5 py-2 text-xs font-medium text-blue-900">
+          L’âge guide, il ne limite pas · La profondeur L0–L7 reste indépendante
+        </div>
+      </div>
+
+      <!-- 1A. JavaScript-Drawn Stepped Zigzag Infographic (ÉTAPE 01 -> ÉTAPE 06) -->
+      <div class="mt-6">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Parcours en étapes (touchez pour choisir)
+          </h2>
+          <span id="active-step-indicator" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+            Choisi : ÉTAPE 01 · Découvrir le monde (3–5)
+          </span>
+        </div>
+
+        <div class="relative mx-auto max-w-4xl rounded-2xl border border-slate-100 bg-slate-50/60 p-4 sm:p-6">
+          <!-- SVG Layer for alternating U/Z rounded connectors -->
+          <svg
+            id="zigzag-connector-svg"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
+          ></svg>
+          <!-- Stepped Cards Container populated by JS -->
+          <div id="zigzag-steps-container" class="relative z-10 flex flex-col gap-6"></div>
+        </div>
+      </div>
+
+      <!-- 1B. Full 6-Step Matrix / Table (ÉTAPE 01 through ÉTAPE 06) -->
+      <div class="mt-8">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">
+            Tableau des matières par étape (ÉTAPES 01–06)
+          </h2>
+          <span class="text-xs text-slate-500">Touchez une ligne ou une matière</span>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-slate-200">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+              <thead class="bg-slate-100/90 text-xs font-bold uppercase tracking-wider text-slate-600">
+                <tr>
+                  <th scope="col" class="px-4 py-3.5">Étape et âge</th>
+                  <th scope="col" class="px-4 py-3.5">Étape et code</th>
+                  <th scope="col" class="px-4 py-3.5">Objectif et entrée</th>
+                  <th scope="col" class="px-4 py-3.5">Matières conseillées</th>
+                </tr>
+              </thead>
+              <tbody id="stages-table-body" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 2: EXPLORE SUBJECTS (KHÁM PHÁ MÔN HỌC — RADIAL HUB & SPOKE)     -->
+    <!-- ===================================================================== -->
+    <section
+      id="explore-subjects"
+      aria-labelledby="subjects-heading"
+      class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+    >
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-100 pb-5">
+        <div>
+          <span class="inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-800">
+            02 · Mondes de savoir par matière
+          </span>
+          <h2 id="subjects-heading" class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Explorer les matières
+          </h2>
+          <p class="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-600">
+            Chaque cercle est un monde d’apprentissage indépendant — dont <strong>Petits explorateurs + parent</strong> organisé comme <span class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-slate-800">/fr/learn/math/</span>. Touchez un cercle pour explorer son parcours.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="reset-highlight-btn"
+          class="cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+        >
+          Afficher toutes les matières
+        </button>
+      </div>
+
+      <!-- Radial Tree + Interactive Inspector Layout -->
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+
+        <!-- 2A. JavaScript-Drawn Radial Hub-and-Spoke Tree SVG -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-5 lg:col-span-7">
+          <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Arbre interactif des matières (9 nœuds)
+            </span>
+            <span id="tree-filter-badge" class="rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-semibold text-blue-900">
+              En évidence : ÉTAPE 01 (3–5)
+            </span>
+          </div>
+
+          <div class="w-full overflow-hidden">
+            <svg
+              id="subjects-radial-svg"
+              viewBox="0 0 820 760"
+              role="img"
+              aria-label="Radial hub and spoke diagram of CarboEvera subjects around the central Learning Hub"
+              class="mx-auto h-auto w-full max-w-[740px] select-none"
+            ></svg>
+          </div>
+        </div>
+
+        <!-- 2B. Subject & Parent-Module Detail Panel -->
+        <aside
+          aria-live="polite"
+          class="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 lg:col-span-5"
+        >
+          <div id="subject-inspector-content"></div>
+
+          <!-- Quick Subject Selector Pills for Touch / Keyboard Convenience -->
+          <div class="mt-6 border-t border-slate-200 pt-4">
+            <div class="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Accès rapide aux matières
+            </div>
+            <div id="quick-subject-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main><script>
+    /**
+     * =========================================================================
+     * CANONICAL DATA MODEL (Preserving separation of Stage, Discipline, Depth)
+     * =========================================================================
+     */
+    const LEARNING_STAGES = [
+      {
+        step: "ÉTAPE 01",
+        age: "3–5",
+        name: "Découvrir le monde",
+        code: "STAGE_01",
+        purpose: "Observer, reconnaître et nommer",
+        entryGuide: "Tap, listen and play with a parent—no reading needed. Start from concrete objects, colours, shapes, animals, and counting 1–10.",
+        subjects: ["Petits explorateurs + parent", "Langues et concepts", "Mathématiques"],
+        subjectIds: ["little", "languages", "math"],
+        primaryColor: "#0ea5e9",
+        ribbonColor: "#0284c7",
+        badgeBg: "bg-sky-50 text-sky-900 border-sky-200",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8a14 14 0 0 0-14 14c0 5.2 2.8 9.7 7 12.1V38h14v-3.9c4.2-2.4 7-6.9 7-12.1A14 14 0 0 0 24 8Z"/><path d="M19 22a5 5 0 0 1 10 0c0 2.5-2 3.5-2 6h-6c0-2.5-2-3.5-2-6Z"/><path d="M19 42h10"/></svg>`
+      },
+      {
+        step: "ÉTAPE 02",
+        age: "6–8",
+        name: "Construire la pensée",
+        code: "STAGE_02",
+        purpose: "Reconnaître motifs, relations et suites",
+        entryGuide: "Guided play, visual pattern spotting, spatial comparisons, and short parent-supported or early-reader explorations.",
+        subjects: ["Mathématiques", "Biologie", "Géographie", "Astronomie"],
+        subjectIds: ["math", "biology", "geography", "astronomy"],
+        primaryColor: "#0284c7",
+        ribbonColor: "#0369a1",
+        badgeBg: "bg-blue-50 text-blue-900 border-blue-200",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h26a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H10a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z"/><path d="M6 20h32M6 26h32M28 14v8l3-2 3 2v-8"/></svg>`
+      },
+      {
+        step: "ÉTAPE 03",
+        age: "9–11",
+        name: "Comprendre le monde",
+        code: "STAGE_03",
+        purpose: "Relier les concepts et les modèles",
+        entryGuide: "Start from a 'Why / How' question, visual explanation, or interactive simulation, then connect concepts across subjects.",
+        subjects: ["Physique", "Astronomie", "Biologie", "Géographie", "Mathématiques"],
+        subjectIds: ["physics", "astronomy", "biology", "geography", "math"],
+        primaryColor: "#2563eb",
+        ribbonColor: "#1d4ed8",
+        badgeBg: "bg-indigo-50 text-indigo-900 border-indigo-200",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 24 10l16 12"/><path d="M12 20v18h24V20"/><path d="M21 38V28h6v10"/><path d="M16 24h2M30 24h2"/></svg>`
+      },
+      {
+        step: "ÉTAPE 04",
+        age: "12–14",
+        name: "Explorer les sciences",
+        code: "STAGE_04",
+        purpose: "Comprendre disciplines, méthodes et preuves",
+        entryGuide: "Enter through a discipline knowledge tree or laboratory—test hypotheses, vary parameters, and inspect evidence.",
+        subjects: ["Physique", "Chimie", "Biologie", "Astronomie", "Informatique"],
+        subjectIds: ["physics", "chemistry", "biology", "astronomy", "cs"],
+        primaryColor: "#1d4ed8",
+        ribbonColor: "#1e40af",
+        badgeBg: "bg-blue-50 text-blue-950 border-blue-300",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 24 11l18 8-18 8-18-8Z"/><path d="M13 22.5V31c0 3 5 5.5 11 5.5s11-2.5 11-5.5v-8.5"/><path d="M40 20v11"/></svg>`
+      },
+      {
+        step: "ÉTAPE 05",
+        age: "15–18",
+        name: "Concevoir et innover",
+        code: "STAGE_05",
+        purpose: "Appliquer, modéliser et réaliser des projets",
+        entryGuide: "Combine concepts across disciplines into computational simulations, prototypes, structured problem sets, and projects.",
+        subjects: ["Informatique", "Mathématiques", "Physique", "Chimie", "Géographie"],
+        subjectIds: ["cs", "math", "physics", "chemistry", "geography"],
+        primaryColor: "#312e81",
+        ribbonColor: "#1e1b4b",
+        badgeBg: "bg-violet-50 text-violet-950 border-violet-200",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="14" width="24" height="24" rx="5"/><path d="M18 14v-3a6 6 0 0 1 12 0v3"/><path d="M12 24h24M20 24v5M28 24v5"/></svg>`
+      },
+      {
+        step: "ÉTAPE 06",
+        age: "18+",
+        name: "Rechercher et contribuer",
+        code: "STAGE_06",
+        purpose: "Développer l’expertise, chercher et contribuer",
+        entryGuide: "Enter advanced knowledge nodes directly, examine formal models, open scientific questions, and contribute original work.",
+        subjects: ["Toutes les matières", "Informatique", "Mathématiques", "Physique", "Astronomie"],
+        subjectIds: ["languages", "math", "biology", "geography", "astronomy", "physics", "chemistry", "cs"],
+        primaryColor: "#0f172a",
+        ribbonColor: "#334155",
+        badgeBg: "bg-slate-100 text-slate-900 border-slate-300",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14"/><path d="M10 24h28M24 10a21 21 0 0 1 0 28M24 10a21 21 0 0 0 0 28"/></svg>`
+      }
+    ];
+
+    /**
+     * 9 Radial Circles around the Central Learning Hub (matching Image 2 architecture).
+     * Top center is Petits explorateurs + parent, flanked symmetrically by the 8 core disciplines.
+     */
+    const RADIAL_SUBJECTS = [
+      {
+        id: "little", shortTitle: "PETITS", subTitle: "Avec un parent",
+        fullName: "Petits explorateurs + parent", route: "/fr/learn/little/", color: "#db2777",
+        badgeIcon: "🧸", angleDeg: -90,
+        summary: "Tap, listen and play with a parent: colours, shapes, animals, body, counting and first thinking games. No reading needed.",
+        bestEntry: "Start together with any of the 10 touch-and-listen games.",
+        stageGuidance: ["STAGE_01 (3–5)", "STAGE_02 (6–8)"], depthMeta: "L0–L2 · With a parent",
+        treeBranches: ["Recognize: colours, shapes, animals, body", "Count 1–10 and compare", "Think: more–less, position, what next"]
+      },
+      {
+        id: "languages",
+        shortTitle: "LANGUAGES",
+        subTitle: "& Concepts",
+        fullName: "Langues et concepts",
+        route: "/fr/learn/languages/",
+        color: "#ea580c",
+        badgeIcon: "💬",
+        angleDeg: -50,
+        summary: "Naming, meaning, symbols, communication, and clear conceptual definitions across all knowledge domains.",
+        bestEntry: "Begin with everyday naming & listening for young learners or conceptual semantics for advanced study.",
+        stageGuidance: ["STAGE_01 (3–5)", "STAGE_02 (6–8)", "STAGE_03 (9–11)", "STAGE_06 (18+)"],
+        depthMeta: "L0–L7 Independent",
+        treeBranches: ["Naming & Vocabulary", "Symbols & Representation", "Conceptual Clarity & Logic"]
+      },
+      {
+        id: "math",
+        shortTitle: "MATHEMATICS",
+        subTitle: "Numbers & Logic",
+        fullName: "Mathématiques",
+        route: "/fr/learn/math/",
+        color: "#f59e0b",
+        badgeIcon: "🔢",
+        angleDeg: -12,
+        summary: "Numbers, patterns, shapes, spatial reasoning, functions, and formal mathematical structures.",
+        bestEntry: "Enter directly into Counting & Patterns, Guided Exercises, or any concept node in the Mathématiques tree.",
+        stageGuidance: ["STAGE_01 (3–5)", "STAGE_02 (6–8)", "STAGE_03 (9–11)", "STAGE_05 (15–18)", "STAGE_06 (18+)"],
+        depthMeta: "L0–L7 Independent",
+        treeBranches: ["Numbers & Counting", "Patterns & Sequences", "Geometry & Measurement", "Functions & Modeling"]
+      },
+      {
+        id: "biology",
+        shortTitle: "BIOLOGY",
+        subTitle: "Living Systems",
+        fullName: "Biologie",
+        route: "/fr/learn/biology/",
+        color: "#65a30d",
+        badgeIcon: "🧬",
+        angleDeg: 26,
+        summary: "Living organisms, cells, human body, genetics, adaptation, and interconnected ecosystems.",
+        bestEntry: "Start from Animals & My Body, 'How does a cell work?', or interactive biological observations.",
+        stageGuidance: ["STAGE_02 (6–8)", "STAGE_03 (9–11)", "STAGE_04 (12–14)", "STAGE_06 (18+)"],
+        depthMeta: "L0–L7 Independent",
+        treeBranches: ["Organisms & Body", "Cell Structure & Energy", "Genetics & Evolution", "Ecology & Life"]
+      },
+      {
+        id: "geography",
+        shortTitle: "GEOGRAPHY",
+        subTitle: "Earth & Space",
+        fullName: "Géographie",
+        route: "/fr/learn/geography/",
+        color: "#0d9488",
+        badgeIcon: "🌍",
+        angleDeg: 62,
+        summary: "Spatial orientation, landscapes, climate, Earth processes, and human-environment interactions.",
+        bestEntry: "Begin with 'Where is it?', maps & habitats, or the Earth & Environment interdisciplinary theme.",
+        stageGuidance: ["STAGE_02 (6–8)", "STAGE_03 (9–11)", "STAGE_05 (15–18)", "STAGE_06 (18+)"],
+        depthMeta: "L0–L7 Independent",
+        treeBranches: ["Spatial Position & Maps", "Earth Systems & Climate", "Humans & Environment"]
+      },
+      {
+        id: "astronomy",
+        shortTitle: "ASTRONOMY",
+        subTitle: "Cosmos & Orbits",
+        fullName: "Astronomie",
+        route: "/fr/learn/astronomy/",
+        color: "#7c3aed",
+        badgeIcon: "🪐",
+        angleDeg: 118,
+        summary: "Day and night cycles, Moon phases, planetary orbits, stars, and celestial mechanics.",
+        bestEntry: "Start with 'Morning to night', 'Why does the Moon change shape?', or Celestial Mechanics → Orbital Motion.",
+        stageGuidance: ["STAGE_02 (6–8)", "STAGE_03 (9–11)", "STAGE_04 (12–14)", "STAGE_06 (18+)"],
+        depthMeta: "L0–L7 Independent",
+        treeBranches: ["Sun, Earth & Moon", "Solar System & Stars", "Celestial Mechanics → Orbital Motion"]
+      },
+      {
+        id: "physics",
+        shortTitle: "PHYSICS",
+        subTitle: "Motion & Energy",
+        fullName: "Physique",
+        route: "/fr/learn/physics/",
+        color: "#2563eb",
+        badgeIcon: "⚡",
+        angleDeg: 154,
+        summary: "Motion, gravity, forces, energy, waves, and fundamental physical laws.",
+        bestEntry: "Explore 'Why do things fall?', Mechanics → Motion → Acceleration, or interactive simulations.",
+        stageGuidance: ["STAGE_03 (9–11)", "STAGE_04 (12–14)", "STAGE_05 (15–18)", "STAGE_06 (18+)"],
+        depthMeta: "L1–L7 Independent",
+        treeBranches: ["Mechanics → Motion → Acceleration", "Gravity & Forces", "Energy, Light & Waves"]
+      },
+      {
+        id: "chemistry",
+        shortTitle: "CHEMISTRY",
+        subTitle: "Matter & Atoms",
+        fullName: "Chimie",
+        route: "/fr/learn/chemistry/",
+        color: "#0284c7",
+        badgeIcon: "⚗️",
+        angleDeg: 192,
+        summary: "Matter, materials, atomic structure, chemical bonding, and transformations.",
+        bestEntry: "Start from Matter & Materials phenomena, molecular models, or laboratory explorations.",
+        stageGuidance: ["STAGE_04 (12–14)", "STAGE_05 (15–18)", "STAGE_06 (18+)"],
+        depthMeta: "L1–L7 Independent",
+        treeBranches: ["Matter & Materials", "Atoms & Periodic Structure", "Reactions & Energy"]
+      },
+      {
+        id: "cs",
+        shortTitle: "COMPUTER SCI",
+        subTitle: "Logic & Systems",
+        fullName: "Informatique",
+        route: "/fr/learn/computer-science/",
+        color: "#f97316",
+        badgeIcon: "💻",
+        angleDeg: 230,
+        summary: "Computational thinking, programming, operating systems, data & AI, simulations, and digital responsibility.",
+        bestEntry: "Start with 'How do computers follow instructions?', Computer Systems → Processes → Scheduling, or simulations.",
+        stageGuidance: ["STAGE_04 (12–14)", "STAGE_05 (15–18)", "STAGE_06 (18+)"],
+        depthMeta: "L1–L7 Independent",
+        treeBranches: ["Computational Thinking", "Computer Systems → Processes → Scheduling", "Data, AI & Security"]
+      }
+    ];
+
+    // State
+    let selectedStageIndex = 0; // ÉTAPE 01 active initially
+    let filterByStageActive = true;
+    let selectedSubjectId = "languages";
+
+    function showToast(message) {
+      const toast = document.getElementById("status-toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    /**
+     * =========================================================================
+     * RENDER BLOCK 1A: ÉTAPEPED ZIGZAG INFOGRAPHIC + SVG Z-CONNECTORS
+     * =========================================================================
+     */
+    function renderZigzagJourney() {
+      const container = document.getElementById("zigzag-steps-container");
+      const indicator = document.getElementById("active-step-indicator");
+      const activeStage = LEARNING_STAGES[selectedStageIndex];
+      indicator.textContent = `Choisi : ${activeStage.step} · ${activeStage.name} (${activeStage.age})`;
+
+      container.innerHTML = LEARNING_STAGES.map((st, idx) => {
+        const isEven = idx % 2 === 1;
+        const isSelected = idx === selectedStageIndex;
+
+        return `
+          <div class="flex flex-col md:flex-row ${isEven ? "md:justify-start" : "md:justify-end"}">
+            <button
+              type="button"
+              data-step-card="${idx}"
+              style="--bubble-color: ${st.primaryColor};"
+              class="step-bubble-tail group relative flex w-full cursor-pointer items-stretch overflow-visible rounded-2xl text-left text-white shadow-md transition duration-200 md:w-[76%] ${
+                isSelected ? "ring-4 ring-amber-400/90 scale-[1.01]" : "opacity-95 hover:opacity-100"
+              }"
+            >
+              <!-- Main Colored Body -->
+              <div
+                style="background-color: ${st.primaryColor};"
+                class="flex w-full items-center justify-between gap-4 rounded-2xl px-4 py-4 sm:px-6"
+              >
+                <!-- Left Ribbon Badge + Text -->
+                <div class="flex items-start gap-3.5 sm:gap-4">
+                  <div
+                    style="background-color: ${st.ribbonColor};"
+                    class="flex shrink-0 flex-col items-center justify-center rounded-b-xl rounded-t-md px-3 py-2.5 text-center shadow-inner"
+                  >
+                    <span class="text-[10px] font-extrabold tracking-widest uppercase opacity-90">ÉTAPE</span>
+                    <span class="text-lg font-extrabold leading-none">0${idx + 1}</span>
+                    <span class="mt-1 rounded bg-white/20 px-1.5 py-0.5 text-[10px] font-bold">${st.age}</span>
+                  </div>
+
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-base font-extrabold tracking-tight sm:text-lg">${st.name}</h3>
+                      <span class="rounded-md bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold">
+                        ${st.code}
+                      </span>
+                    </div>
+                    <p class="mt-1 text-xs font-medium text-white/90 sm:text-sm">${st.purpose}</p>
+                    <div class="mt-2 flex flex-wrap gap-1">
+                      ${st.subjects.map(sub => `
+                        <span class="rounded-md bg-black/20 px-2 py-0.5 text-[11px] font-medium text-white">
+                          ${sub}
+                        </span>
+                      `).join("")}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right White Line-Art Icon (like Image 1) -->
+                <div class="hidden shrink-0 rounded-2xl bg-white/10 p-2.5 sm:flex">
+                  ${st.iconSvg}
+                </div>
+              </div>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      requestAnimationFrame(drawZigzagConnectors);
+    }
+
+    function drawZigzagConnectors() {
+      const svg = document.getElementById("zigzag-connector-svg");
+      const container = document.getElementById("zigzag-steps-container");
+      if (!svg || !container) return;
+
+      const cards = Array.from(container.querySelectorAll("[data-step-card]"));
+      if (cards.length < 2) return;
+
+      const parentRect = svg.parentElement.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${parentRect.width} ${parentRect.height}`);
+
+      let paths = "";
+      for (let i = 0; i < cards.length - 1; i++) {
+        const r1 = cards[i].getBoundingClientRect();
+        const r2 = cards[i + 1].getBoundingClientRect();
+        const stage = LEARNING_STAGES[i];
+
+        const y1 = r1.top - parentRect.top + r1.height * 0.5;
+        const y2 = r2.top - parentRect.top + r2.height * 0.5;
+        const goLeft = i % 2 === 0; // Even index cards sit on the right -> loop around the left side
+
+        if (goLeft) {
+          const xStart = r1.left - parentRect.left;
+          const xEnd = r2.left - parentRect.left;
+          const xOuter = Math.max(14, Math.min(xStart, xEnd) - 34);
+          const r = 18;
+          paths += `
+            <path
+              d="M ${xStart} ${y1} H ${xOuter + r} Q ${xOuter} ${y1} ${xOuter} ${y1 + r} V ${y2 - r} Q ${xOuter} ${y2} ${xOuter + r} ${y2} H ${xEnd}"
+              fill="none"
+              stroke="${stage.primaryColor}"
+              stroke-width="2.75"
+              stroke-linecap="round"
+            />
+          `;
+        } else {
+          const xStart = r1.right - parentRect.left;
+          const xEnd = r2.right - parentRect.left;
+          const xOuter = Math.min(parentRect.width - 14, Math.max(xStart, xEnd) + 34);
+          const r = 18;
+          paths += `
+            <path
+              d="M ${xStart} ${y1} H ${xOuter - r} Q ${xOuter} ${y1} ${xOuter} ${y1 + r} V ${y2 - r} Q ${xOuter} ${y2} ${xOuter - r} ${y2} H ${xEnd}"
+              fill="none"
+              stroke="${stage.primaryColor}"
+              stroke-width="2.75"
+              stroke-linecap="round"
+            />
+          `;
+        }
+      }
+      svg.innerHTML = paths;
+    }
+
+    /**
+     * =========================================================================
+     * RENDER BLOCK 1B: FULL 6-ÉTAPE MATRIX TABLE
+     * =========================================================================
+     */
+    function renderStagesTable() {
+      const tbody = document.getElementById("stages-table-body");
+      tbody.innerHTML = LEARNING_STAGES.map((st, idx) => {
+        const isSelected = idx === selectedStageIndex;
+        return `
+          <tr
+            data-table-step="${idx}"
+            class="cursor-pointer transition ${
+              isSelected ? "bg-blue-50/80" : "hover:bg-slate-50"
+            }"
+          >
+            <td class="whitespace-nowrap px-4 py-4 align-top">
+              <div class="inline-flex items-center gap-2">
+                <span
+                  style="background-color: ${st.primaryColor};"
+                  class="rounded-lg px-2.5 py-1 text-xs font-extrabold text-white"
+                >
+                  ${st.step}
+                </span>
+                <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs font-bold text-slate-800">
+                  ${st.age}
+                </span>
+              </div>
+            </td>
+            <td class="whitespace-nowrap px-4 py-4 align-top">
+              <div class="font-bold text-slate-900">${st.name}</div>
+              <div class="mt-0.5 font-mono text-xs text-slate-500">${st.code}</div>
+            </td>
+            <td class="max-w-md px-4 py-4 align-top">
+              <div class="font-semibold text-slate-800">${st.purpose}</div>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">${st.entryGuide}</p>
+            </td>
+            <td class="px-4 py-4 align-top">
+              <div class="flex flex-wrap gap-1.5">
+                ${st.subjects.map(sub => `
+                  <button
+                    type="button"
+                    data-table-subject="${sub}"
+                    class="cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold transition hover:scale-[1.02] ${st.badgeBg}"
+                  >
+                    ${sub}
+                  </button>
+                `).join("")}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /**
+     * =========================================================================
+     * RENDER BLOCK 2A: RADIAL HUB-AND-SPOKE TREE SVG (IMAGE 2 ARCHITECTURE)
+     * =========================================================================
+     */
+    function renderRadialSubjectsSvg() {
+      const svg = document.getElementById("subjects-radial-svg");
+      const badge = document.getElementById("tree-filter-badge");
+      const activeStage = LEARNING_STAGES[selectedStageIndex];
+
+      badge.textContent = filterByStageActive
+        ? `En évidence : ${activeStage.step} (${activeStage.age})`
+        : "Showing: All 9 Subject Worlds";
+
+      const cx = 410;
+      const cy = 355;
+      const hubOuterR = 112;
+      const hubInnerR = 88;
+      const spokeInnerStart = 122;
+      const nodeDistance = 242;
+      const nodeRadius = 56;
+      const satelliteOffset = 74;
+      const satelliteRadius = 21;
+
+      let svgMarkup = `
+        <defs>
+          <filter id="hubShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.12" />
+          </filter>
+          <filter id="nodeShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.14" />
+          </filter>
+        </defs>
+
+        <!-- Grounded Pedestal Stem & Base (matching Image 2) -->
+        <rect x="${cx - 11}" y="${cy + hubOuterR - 4}" width="22" height="275" rx="4" fill="#94a3b8" />
+        <rect x="${cx - 32}" y="${cy + hubOuterR + 4}" width="64" height="8" rx="4" fill="#64748b" />
+        <line x1="${cx - 140}" y1="736" x2="${cx + 140}" y2="736" stroke="#64748b" stroke-width="5" stroke-linecap="round" />
+        ${Array.from({ length: 17 }).map((_, k) => {
+          const hx = cx - 128 + k * 16;
+          return `<line x1="${hx}" y1="736" x2="${hx - 10}" y2="748" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />`;
+        }).join("")}
+      `;
+
+      // Spokes + Colored Arcs + Outer Subject Circles + Satellite Icon Circles
+      RADIAL_SUBJECTS.forEach(subj => {
+        const rad = (subj.angleDeg * Math.PI) / 180;
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+
+        const isRecommendedForStage = !filterByStageActive || activeStage.subjectIds.includes(subj.id);
+        const isSelectedSubject = subj.id === selectedSubjectId;
+        const opacity = isSelectedSubject ? 1 : (isRecommendedForStage ? 0.96 : 0.34);
+
+        const x1 = cx + cos * spokeInnerStart;
+        const y1 = cy + sin * spokeInnerStart;
+        const nx = cx + cos * nodeDistance;
+        const ny = cy + sin * nodeDistance;
+
+        const sx = nx + cos * satelliteOffset;
+        const sy = ny + sin * satelliteOffset;
+
+        // Small colored arc segment hugging the hub ring
+        const arcSpan = 0.24; // radians
+        const aStart = rad - arcSpan;
+        const aEnd = rad + arcSpan;
+        const ax1 = cx + Math.cos(aStart) * spokeInnerStart;
+        const ay1 = cy + Math.sin(aStart) * spokeInnerStart;
+        const ax2 = cx + Math.cos(aEnd) * spokeInnerStart;
+        const ay2 = cy + Math.sin(aEnd) * spokeInnerStart;
+
+        svgMarkup += `
+          <g
+            class="radial-node"
+            data-radial-subject="${subj.id}"
+            role="button"
+            tabindex="0"
+            aria-label="${subj.fullName} — click to inspect"
+            style="opacity: ${opacity};"
+          >
+            <!-- Hub Ring Arc Segment -->
+            <path
+              d="M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${spokeInnerStart} ${spokeInnerStart} 0 0 1 ${ax2.toFixed(1)} ${ay2.toFixed(1)}"
+              fill="none"
+              stroke="${subj.color}"
+              stroke-width="6.5"
+              stroke-linecap="round"
+            />
+
+            <!-- Radial Spoke Line -->
+            <line
+              x1="${x1.toFixed(1)}"
+              y1="${y1.toFixed(1)}"
+              x2="${nx.toFixed(1)}"
+              y2="${ny.toFixed(1)}"
+              stroke="${subj.color}"
+              stroke-width="${isSelectedSubject ? 4 : 2.6}"
+            />
+
+            <!-- Connector neck to outer icon satellite -->
+            <line
+              x1="${nx.toFixed(1)}"
+              y1="${ny.toFixed(1)}"
+              x2="${sx.toFixed(1)}"
+              y2="${sy.toFixed(1)}"
+              stroke="${subj.color}"
+              stroke-width="14"
+              stroke-linecap="round"
+            />
+
+            <!-- Outer Satellite Icon Circle -->
+            <circle
+              cx="${sx.toFixed(1)}"
+              cy="${sy.toFixed(1)}"
+              r="${satelliteRadius}"
+              fill="${subj.color}"
+            />
+            <circle
+              cx="${sx.toFixed(1)}"
+              cy="${sy.toFixed(1)}"
+              r="${satelliteRadius - 5}"
+              fill="#ffffff"
+            />
+            <text
+              x="${sx.toFixed(1)}"
+              y="${(sy + 5).toFixed(1)}"
+              text-anchor="middle"
+              font-size="14"
+            >${subj.badgeIcon}</text>
+
+            <!-- Selection Halo if active -->
+            ${isSelectedSubject ? `
+              <circle
+                cx="${nx.toFixed(1)}"
+                cy="${ny.toFixed(1)}"
+                r="${nodeRadius + 7}"
+                fill="none"
+                stroke="#0f172a"
+                stroke-width="3"
+                stroke-dasharray="5 4"
+              />
+            ` : ""}
+
+            <!-- Main Subject Circle -->
+            <circle
+              cx="${nx.toFixed(1)}"
+              cy="${ny.toFixed(1)}"
+              r="${nodeRadius}"
+              fill="${subj.color}"
+              filter="url(#nodeShadow)"
+            />
+
+            <!-- Subject Title inside Circle -->
+            <text
+              x="${nx.toFixed(1)}"
+              y="${(ny - 6).toFixed(1)}"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-size="11.5"
+              font-weight="800"
+              letter-spacing="0.4"
+            >${subj.shortTitle}</text>
+
+            <line
+              x1="${(nx - 28).toFixed(1)}"
+              y1="${(ny + 2).toFixed(1)}"
+              x2="${(nx + 28).toFixed(1)}"
+              y2="${(ny + 2).toFixed(1)}"
+              stroke="rgba(255,255,255,0.65)"
+              stroke-width="1.3"
+            />
+
+            <text
+              x="${nx.toFixed(1)}"
+              y="${(ny + 16).toFixed(1)}"
+              text-anchor="middle"
+              fill="rgba(255,255,255,0.95)"
+              font-size="9.5"
+              font-weight="600"
+            >${subj.subTitle}</text>
+          </g>
+        `;
+      });
+
+      // Central Hub Circle (rendered on top of spoke origins)
+      svgMarkup += `
+        <g filter="url(#hubShadow)">
+          <circle cx="${cx}" cy="${cy}" r="${hubOuterR}" fill="#cbd5e1" />
+          <circle cx="${cx}" cy="${cy}" r="${hubInnerR}" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+          <text
+            x="${cx}"
+            y="${cy - 10}"
+            text-anchor="middle"
+            fill="#0f172a"
+            font-size="22"
+            font-weight="800"
+            letter-spacing="1"
+          >LEARN</text>
+          <text
+            x="${cx}"
+            y="${cy + 12}"
+            text-anchor="middle"
+            fill="#475569"
+            font-size="12"
+            font-weight="600"
+            letter-spacing="1.8"
+          >SUBJECTS</text>
+          <text
+            x="${cx}"
+            y="${cy + 30}"
+            text-anchor="middle"
+            fill="#1d4ed8"
+            font-size="10"
+            font-weight="700"
+          >/fr/learn/</text>
+        </g>
+      `;
+
+      svg.innerHTML = svgMarkup;
+    }
+
+    /**
+     * =========================================================================
+     * RENDER BLOCK 2B: SUBJECT INSPECTOR CARD & QUICK PILLS
+     * =========================================================================
+     */
+    function renderSubjectInspector() {
+      const container = document.getElementById("subject-inspector-content");
+      const pillsEl = document.getElementById("quick-subject-pills");
+      const subj = RADIAL_SUBJECTS.find(s => s.id === selectedSubjectId) || RADIAL_SUBJECTS[0];
+
+      const parentModulesHtml = subj.parentModules
+        ? `
+          <div class="mt-4 space-y-3 rounded-xl border border-amber-200 bg-amber-50/80 p-3.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+              Structured Like /fr/learn/math/ · Parent-Guided Modules
+            </div>
+            ${subj.parentModules.map(mod => `
+              <div class="rounded-xl border border-amber-200 bg-white p-3">
+                <div class="text-xs font-bold text-slate-900">${mod.code}</div>
+                <p class="mt-1 text-[11px] leading-relaxed text-amber-900">${mod.tip}</p>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  ${mod.items.map(item => `
+                    <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-800">
+                      ${item}
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `
+        : "";
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span
+            style="background-color: ${subj.color};"
+            class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold text-white"
+          >
+            <span>${subj.badgeIcon}</span>
+            <span>${subj.fullName}</span>
+          </span>
+          <span class="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+            ${subj.depthMeta}
+          </span>
+        </div>
+
+        <h3 class="mt-3 text-lg font-extrabold text-slate-900">${subj.fullName}</h3>
+        <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">${subj.summary}</p>
+
+        <div class="mt-3 rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-700">
+          <span class="font-bold text-slate-900">Best way to enter:</span> ${subj.bestEntry}
+        </div>
+
+        ${parentModulesHtml}
+
+        <div class="mt-4">
+          <div class="text-xs font-bold text-slate-800">Knowledge Tree Entry Branches:</div>
+          <ul class="mt-1.5 space-y-1 text-xs text-slate-700">
+            ${subj.treeBranches.map(branch => `
+              <li class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium">
+                <span style="background-color: ${subj.color};" class="h-2 w-2 shrink-0 rounded-full"></span>
+                <span>${branch}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+
+        <div class="mt-4">
+          <div class="text-xs font-bold text-slate-800">Aligned Developmental Stages (Guidance only):</div>
+          <div class="mt-1.5 flex flex-wrap gap-1.5">
+            ${subj.stageGuidance.map(st => `
+              <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                ${st}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
+          <span class="font-mono text-xs text-slate-500">${subj.route}</span>
+          <a
+            href="${subj.route}"
+            style="background-color: ${subj.color};"
+            class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:opacity-90"
+          >
+            <span>Ouvrir ${subj.fullName}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      `;
+
+      pillsEl.innerHTML = RADIAL_SUBJECTS.map(s => {
+        const active = s.id === selectedSubjectId;
+        return `
+          <button
+            type="button"
+            data-quick-subject="${s.id}"
+            class="cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+              active
+                ? "border-slate-900 bg-slate-900 text-white"
+                : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"
+            }"
+          >
+            ${s.badgeIcon} ${s.fullName}
+          </button>
+        `;
+      }).join("");
+    }
+
+    /**
+     * =========================================================================
+     * INTERACTION WIRING & RESPONSIVE RESIZE
+     * =========================================================================
+     */
+    function selectStage(index) {
+      selectedStageIndex = index;
+      filterByStageActive = true;
+      const stage = LEARNING_STAGES[index];
+      if (stage.subjectIds.length > 0 && !stage.subjectIds.includes(selectedSubjectId)) {
+        selectedSubjectId = stage.subjectIds[0];
+      }
+      renderZigzagJourney();
+      renderStagesTable();
+      renderRadialSubjectsSvg();
+      renderSubjectInspector();
+      showToast(`${stage.step} (${stage.age}): ${stage.name}`);
+    }
+
+    function selectSubject(subjectId) {
+      selectedSubjectId = subjectId;
+      renderRadialSubjectsSvg();
+      renderSubjectInspector();
+      const subj = RADIAL_SUBJECTS.find(s => s.id === subjectId);
+      if (subj) showToast(`Exploration : ${subj.fullName}`);
+    }
+
+    // Click handlers for Zigzag cards
+    document.getElementById("zigzag-steps-container").addEventListener("click", e => {
+      const card = e.target.closest("[data-step-card]");
+      if (!card) return;
+      selectStage(Number(card.getAttribute("data-step-card")));
+    });
+
+    // Click handlers for 6-Step Matrix Table rows and subject chips
+    document.getElementById("stages-table-body").addEventListener("click", e => {
+      const subChip = e.target.closest("[data-table-subject]");
+      if (subChip) {
+        e.stopPropagation();
+        const label = subChip.getAttribute("data-table-subject").toLowerCase();
+        const found = RADIAL_SUBJECTS.find(s =>
+          label.includes(s.id) ||
+          label.includes(s.fullName.toLowerCase()) ||
+          (label.includes("computer") && s.id === "cs")
+        );
+        if (found) {
+          selectSubject(found.id);
+          document.getElementById("explore-subjects").scrollIntoView({ behavior: "smooth" });
+        }
+        return;
+      }
+
+      const row = e.target.closest("[data-table-step]");
+      if (row) {
+        selectStage(Number(row.getAttribute("data-table-step")));
+      }
+    });
+
+    // Click & Keyboard handlers for Radial SVG Circles
+    const radialSvg = document.getElementById("subjects-radial-svg");
+    radialSvg.addEventListener("click", e => {
+      const node = e.target.closest("[data-radial-subject]");
+      if (!node) return;
+      selectSubject(node.getAttribute("data-radial-subject"));
+    });
+    radialSvg.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const node = e.target.closest("[data-radial-subject]");
+      if (!node) return;
+      e.preventDefault();
+      selectSubject(node.getAttribute("data-radial-subject"));
+    });
+
+    // Quick pills handler
+    document.getElementById("quick-subject-pills").addEventListener("click", e => {
+      const pill = e.target.closest("[data-quick-subject]");
+      if (!pill) return;
+      selectSubject(pill.getAttribute("data-quick-subject"));
+    });
+
+    // Reset stage filter highlight on radial tree
+    document.getElementById("reset-highlight-btn").addEventListener("click", () => {
+      filterByStageActive = false;
+      renderRadialSubjectsSvg();
+      showToast("Les 9 matières sont affichées également");
+    });
+
+    // Redraw zigzag connectors on resize
+    window.addEventListener("resize", drawZigzagConnectors);
+
+    // Initial render
+    renderZigzagJourney();
+    renderStagesTable();
+    renderRadialSubjectsSvg();
+    renderSubjectInspector();
+  </script></main><!--lh:script-->
 <script>
 (function(){
 var L='fr',KEY='ce-learn-v1',MAX=6,D=document,root=D.documentElement;
@@ -385,51 +1164,7 @@ if('IntersectionObserver' in window){
 }else{D.querySelectorAll('.lh-steps li').forEach(function(li){li.classList.add('is-lit');});}
 })();
 </script><!--/lh:script-->
-<script>
-(function(){
-var norm=function(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');};
-var q=document.getElementById('hubQ'),fs=document.getElementById('hubSubject'),
-ft=document.getElementById('hubType'),fl=document.getElementById('hubLevel'),
-fo=document.getElementById('hubSort'),cnt=document.getElementById('hubCount'),
-none=document.getElementById('hubNone'),grid=document.getElementById('hubLabs');
-var cards=[].slice.call(document.querySelectorAll('[data-hub-card]'));
-function apply(push){
-  var query=norm(q.value.trim()),sub=fs.value,typ=ft.value,lev=fl.value,shown=0;
-  cards.forEach(function(c){
-    var ok=(!query||norm(c.getAttribute('data-search')).indexOf(query)>-1)
-      &&(!sub||(' '+c.getAttribute('data-subjects')+' ').indexOf(' '+sub+' ')>-1)
-      &&(!typ||c.getAttribute('data-type')===typ)
-      &&(!lev||c.getAttribute('data-level')===lev);
-    c.hidden=!ok; if(ok)shown++;
-  });
-  cnt.textContent=shown+' '+cnt.getAttribute('data-word');
-  none.hidden=shown>0;
-  var labCards=cards.filter(function(c){return c.parentNode===grid;});
-  labCards.sort(function(a,b){
-    if(fo.value==='recent')return b.getAttribute('data-added').localeCompare(a.getAttribute('data-added'))||a.getAttribute('data-title').localeCompare(b.getAttribute('data-title'));
-    if(fo.value==='title')return a.getAttribute('data-title').localeCompare(b.getAttribute('data-title'));
-    return (b.getAttribute('data-featured')-a.getAttribute('data-featured'))||b.getAttribute('data-added').localeCompare(a.getAttribute('data-added'));
-  }).forEach(function(c){grid.appendChild(c);});
-  if(push){
-    var p=new URLSearchParams();
-    if(q.value.trim())p.set('q',q.value.trim());
-    if(sub)p.set('subject',sub); if(typ)p.set('type',typ);
-    if(lev)p.set('level',lev); if(fo.value!=='featured')p.set('sort',fo.value);
-    history.pushState(null,'',location.pathname+(p.toString()?'?'+p.toString():''));
-  }
-}
-function fromUrl(){
-  var p=new URLSearchParams(location.search);
-  q.value=p.get('q')||''; fs.value=p.get('subject')||''; ft.value=p.get('type')||'';
-  fl.value=p.get('level')||''; fo.value=p.get('sort')||'featured'; apply(false);
-}
-[q,fs,ft,fl,fo].forEach(function(el){el.addEventListener('input',function(){apply(true);});el.addEventListener('change',function(){apply(true);});});
-document.getElementById('hubReset').addEventListener('click',function(){
-  q.value='';fs.value='';ft.value='';fl.value='';fo.value='featured';apply(true);q.focus();});
-window.addEventListener('popstate',fromUrl);
-fromUrl();
-})();
-</script>
+
 
 
 <footer class="site"><div class="wrap foot">

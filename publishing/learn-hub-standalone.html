@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarboEvera Learning Hub — Learning Journeys &amp; Explore Subjects</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Base typography and smooth rendering */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 2px;
+      border-radius: 10px;
+    }
+
+    /* Stepped speech-bubble tail matching the stepped infographic visual language */
+    .step-bubble-tail {
+      position: relative;
+    }
+    .step-bubble-tail::after {
+      content: "";
+      position: absolute;
+      bottom: -14px;
+      right: 28px;
+      width: 0;
+      height: 0;
+      border-top: 15px solid var(--bubble-color, #1d4ed8);
+      border-left: 26px solid transparent;
+    }
+
+    /* Interactive SVG node hover/focus transitions */
+    .radial-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .radial-node:hover {
+      transform: scale(1.045);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .radial-node:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Non-blocking Toast Notification -->
+  <div
+    id="status-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-blue-200 bg-white px-4 py-3 text-xs font-semibold text-slate-800 shadow-lg"
+  ></div>
+
+  <!-- Minimal Sticky Top Toolbar -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="/en/" class="rounded-lg bg-blue-700 px-2.5 py-1 text-xs font-extrabold tracking-wide text-white no-underline">
+          CARBOEVERA
+        </a>
+        <span class="text-sm font-bold text-slate-900 sm:text-base">
+          Learning Hub <span class="font-mono text-xs font-normal text-slate-500">/en/learn/</span>
+        </span>
+        <span class="hidden rounded-full bg-slate-100 px-3 py-0.5 text-xs font-medium text-slate-600 md:inline-block">
+          Age is a guide, not a limit · L0–L7 depth is independent
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a
+          href="#learning-journeys"
+          class="hidden rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 sm:inline-block"
+        >
+          1. Learning Journeys
+        </a>
+        <a
+          href="#explore-subjects"
+          class="hidden rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 sm:inline-block"
+        >
+          2. Explore Subjects
+        </a>
+        <button
+          type="button"
+          id="download-html-btn"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-800"
+        >
+          <span aria-hidden="true">⬇</span>
+          <span>Download HTML</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container: Strictly Two Core Blocks -->
+  <main class="mx-auto max-w-7xl space-y-10 px-4 py-7 sm:px-6 lg:px-8 lg:py-10">
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 1: LEARNING JOURNEYS (LỘ TRÌNH PHÁT TRIỂN)                       -->
+    <!-- ===================================================================== -->
+    <section
+      id="learning-journeys"
+      aria-labelledby="journeys-heading"
+      class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+    >
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-100 pb-5">
+        <div>
+          <span class="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
+            01 · Developmental Harmony (Chiều giai đoạn phát triển)
+          </span>
+          <h1 id="journeys-heading" class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Learning Journeys (Lộ trình phát triển)
+          </h1>
+          <p class="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-600">
+            Select any stage in the stepped journey or the 6-step table below to inspect its developmental purpose, recommended subjects, and cross-highlight matching disciplines in <strong>Explore Subjects</strong>.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-blue-100 bg-blue-50/70 px-3.5 py-2 text-xs font-medium text-blue-900">
+          Age is guidance, never a lock · L0–L7 depth remains independent
+        </div>
+      </div>
+
+      <!-- 1A. JavaScript-Drawn Stepped Zigzag Infographic (STEP 01 -> STEP 06) -->
+      <div class="mt-6">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Stepped Developmental Flow (Click any step)
+          </h2>
+          <span id="active-step-indicator" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+            Selected: STEP 01 · Discover the World (3–5)
+          </span>
+        </div>
+
+        <div class="relative mx-auto max-w-4xl rounded-2xl border border-slate-100 bg-slate-50/60 p-4 sm:p-6">
+          <!-- SVG Layer for alternating U/Z rounded connectors -->
+          <svg
+            id="zigzag-connector-svg"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
+          ></svg>
+          <!-- Stepped Cards Container populated by JS -->
+          <div id="zigzag-steps-container" class="relative z-10 flex flex-col gap-6"></div>
+        </div>
+      </div>
+
+      <!-- 1B. Full 6-Step Matrix / Table (STEP 01 through STEP 06) -->
+      <div class="mt-8">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">
+            Stage-by-Stage Subject Harmony Table (STEP 01 – STEP 06)
+          </h2>
+          <span class="text-xs text-slate-500">Click a row or subject chip to inspect</span>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-slate-200">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+              <thead class="bg-slate-100/90 text-xs font-bold uppercase tracking-wider text-slate-600">
+                <tr>
+                  <th scope="col" class="px-4 py-3.5">Step &amp; Age</th>
+                  <th scope="col" class="px-4 py-3.5">Stage &amp; Code</th>
+                  <th scope="col" class="px-4 py-3.5">Educational Purpose &amp; Entry Approach</th>
+                  <th scope="col" class="px-4 py-3.5">Recommended Subjects</th>
+                </tr>
+              </thead>
+              <tbody id="stages-table-body" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BLOCK 2: EXPLORE SUBJECTS (KHÁM PHÁ MÔN HỌC — RADIAL HUB & SPOKE)     -->
+    <!-- ===================================================================== -->
+    <section
+      id="explore-subjects"
+      aria-labelledby="subjects-heading"
+      class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+    >
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-100 pb-5">
+        <div>
+          <span class="inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-800">
+            02 · Independent Knowledge Worlds (Khám phá theo môn học)
+          </span>
+          <h2 id="subjects-heading" class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Explore Subjects (Khám phá môn học)
+          </h2>
+          <p class="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-600">
+            Each circle in the hub-and-spoke tree represents an independent learning world—including <strong>Little Ones + Parent</strong> structured systematically like <span class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-slate-800">/en/learn/math/</span>. Click any circle to explore its pathway.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="reset-highlight-btn"
+          class="cursor-pointer rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+        >
+          Show All Subjects Equally
+        </button>
+      </div>
+
+      <!-- Radial Tree + Interactive Inspector Layout -->
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+
+        <!-- 2A. JavaScript-Drawn Radial Hub-and-Spoke Tree SVG -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-5 lg:col-span-7">
+          <div class="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Interactive Subject Tree (9 Nodes)
+            </span>
+            <span id="tree-filter-badge" class="rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-semibold text-blue-900">
+              Highlighting: STEP 01 (3–5)
+            </span>
+          </div>
+
+          <div class="w-full overflow-hidden">
+            <svg
+              id="subjects-radial-svg"
+              viewBox="0 0 820 760"
+              role="img"
+              aria-label="Radial hub and spoke diagram of CarboEvera subjects around the central Learning Hub"
+              class="mx-auto h-auto w-full max-w-[740px] select-none"
+            ></svg>
+          </div>
+        </div>
+
+        <!-- 2B. Subject & Parent-Module Detail Panel -->
+        <aside
+          aria-live="polite"
+          class="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 lg:col-span-5"
+        >
+          <div id="subject-inspector-content"></div>
+
+          <!-- Quick Subject Selector Pills for Touch / Keyboard Convenience -->
+          <div class="mt-6 border-t border-slate-200 pt-4">
+            <div class="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Quick Jump to Any Subject Circle
+            </div>
+            <div id="quick-subject-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * CANONICAL DATA MODEL (Preserving separation of Stage, Discipline, Depth)
+     * =========================================================================
+     */
+    const LEARNING_STAGES = [
+      {
+        step: "STEP 01",
+        age: "3–5",
+        name: "Discover the World",
+        code: "STAGE_01",
+        purpose: "Observe, recognize and name",
+        entryGuide: "Tap, listen and play with a parent—no reading needed. Start from concrete objects, colours, shapes, animals, and counting 1–10.",
+        subjects: ["Little Ones + Parent", "Languages & Concepts", "Mathematics"],
+        subjectIds: ["languages", "math"],
+        primaryColor: "#0ea5e9",
+        ribbonColor: "#0284c7",
+        badgeBg: "bg-sky-50 text-sky-900 border-sky-200",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8a14 14 0 0 0-14 14c0 5.2 2.8 9.7 7 12.1V38h14v-3.9c4.2-2.4 7-6.9 7-12.1A14 14 0 0 0 24 8Z"/><path d="M19 22a5 5 0 0 1 10 0c0 2.5-2 3.5-2 6h-6c0-2.5-2-3.5-2-6Z"/><path d="M19 42h10"/></svg>`
+      },
+      {
+        step: "STEP 02",
+        age: "6–8",
+        name: "Build Thinking",
+        code: "STAGE_02",
+        purpose: "Recognize patterns, relationships and sequences",
+        entryGuide: "Guided play, visual pattern spotting, spatial comparisons, and short parent-supported or early-reader explorations.",
+        subjects: ["Mathematics", "Biology", "Geography", "Astronomy"],
+        subjectIds: ["math", "biology", "geography", "astronomy"],
+        primaryColor: "#0284c7",
+        ribbonColor: "#0369a1",
+        badgeBg: "bg-blue-50 text-blue-900 border-blue-200",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h26a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H10a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z"/><path d="M6 20h32M6 26h32M28 14v8l3-2 3 2v-8"/></svg>`
+      },
+      {
+        step: "STEP 03",
+        age: "9–11",
+        name: "Understand the World",
+        code: "STAGE_03",
+        purpose: "Build connected concepts and explanatory models",
+        entryGuide: "Start from a 'Why / How' question, visual explanation, or interactive simulation, then connect concepts across subjects.",
+        subjects: ["Physics", "Astronomy", "Biology", "Geography", "Mathematics"],
+        subjectIds: ["physics", "astronomy", "biology", "geography", "math"],
+        primaryColor: "#2563eb",
+        ribbonColor: "#1d4ed8",
+        badgeBg: "bg-indigo-50 text-indigo-900 border-indigo-200",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 24 10l16 12"/><path d="M12 20v18h24V20"/><path d="M21 38V28h6v10"/><path d="M16 24h2M30 24h2"/></svg>`
+      },
+      {
+        step: "STEP 04",
+        age: "12–14",
+        name: "Explore Science",
+        code: "STAGE_04",
+        purpose: "Understand disciplines, scientific methods and evidence",
+        entryGuide: "Enter through a discipline knowledge tree or laboratory—test hypotheses, vary parameters, and inspect evidence.",
+        subjects: ["Physics", "Chemistry", "Biology", "Astronomy", "Computer Science"],
+        subjectIds: ["physics", "chemistry", "biology", "astronomy", "cs"],
+        primaryColor: "#1d4ed8",
+        ribbonColor: "#1e40af",
+        badgeBg: "bg-blue-50 text-blue-950 border-blue-300",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 24 11l18 8-18 8-18-8Z"/><path d="M13 22.5V31c0 3 5 5.5 11 5.5s11-2.5 11-5.5v-8.5"/><path d="M40 20v11"/></svg>`
+      },
+      {
+        step: "STEP 05",
+        age: "15–18",
+        name: "Design & Innovate",
+        code: "STAGE_05",
+        purpose: "Apply knowledge, build models and develop projects",
+        entryGuide: "Combine concepts across disciplines into computational simulations, prototypes, structured problem sets, and projects.",
+        subjects: ["Computer Science", "Mathematics", "Physics", "Chemistry", "Geography"],
+        subjectIds: ["cs", "math", "physics", "chemistry", "geography"],
+        primaryColor: "#312e81",
+        ribbonColor: "#1e1b4b",
+        badgeBg: "bg-violet-50 text-violet-950 border-violet-200",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="14" width="24" height="24" rx="5"/><path d="M18 14v-3a6 6 0 0 1 12 0v3"/><path d="M12 24h24M20 24v5M28 24v5"/></svg>`
+      },
+      {
+        step: "STEP 06",
+        age: "18+",
+        name: "Research & Contribute",
+        code: "STAGE_06",
+        purpose: "Develop expertise, conduct research and contribute",
+        entryGuide: "Enter advanced knowledge nodes directly, examine formal models, open scientific questions, and contribute original work.",
+        subjects: ["All Disciplines", "Computer Science", "Mathematics", "Physics", "Astronomy"],
+        subjectIds: ["languages", "math", "biology", "geography", "astronomy", "physics", "chemistry", "cs"],
+        primaryColor: "#0f172a",
+        ribbonColor: "#334155",
+        badgeBg: "bg-slate-100 text-slate-900 border-slate-300",
+        iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14"/><path d="M10 24h28M24 10a21 21 0 0 1 0 28M24 10a21 21 0 0 0 0 28"/></svg>`
+      }
+    ];
+
+    /**
+     * 9 Radial Circles around the Central Learning Hub (matching Image 2 architecture).
+     * Top center is Little Ones + Parent, flanked symmetrically by the 8 core disciplines.
+     */
+    const RADIAL_SUBJECTS = [
+      {
+        id: "languages",
+        shortTitle: "LANGUAGES",
+        subTitle: "& Concepts",
+        fullName: "Languages & Concepts",
+        route: "/en/learn/languages/",
+        color: "#ea580c",
+        badgeIcon: "💬",
+        angleDeg: -50,
+        summary: "Naming, meaning, symbols, communication, and clear conceptual definitions across all knowledge domains.",
+        bestEntry: "Begin with everyday naming & listening for young learners or conceptual semantics for advanced study.",
+        stageGuidance: ["STAGE_01 (3–5)", "STAGE_02 (6–8)", "STAGE_03 (9–11)", "STAGE_06 (18+)"],
+        depthMeta: "L0–L7 Independent",
+        treeBranches: ["Naming & Vocabulary", "Symbols & Representation", "Conceptual Clarity & Logic"]
+      },
+      {
+        id: "math",
+        shortTitle: "MATHEMATICS",
+        subTitle: "Numbers & Logic",
+        fullName: "Mathematics",
+        route: "/en/learn/math/",
+        color: "#f59e0b",
+        badgeIcon: "🔢",
+        angleDeg: -12,
+        summary: "Numbers, patterns, shapes, spatial reasoning, functions, and formal mathematical structures.",
+        bestEntry: "Enter directly into Counting & Patterns, Guided Exercises, or any concept node in the Mathematics tree.",
+        stageGuidance: ["STAGE_01 (3–5)", "STAGE_02 (6–8)", "STAGE_03 (9–11)", "STAGE_05 (15–18)", "STAGE_06 (18+)"],
+        depthMeta: "L0–L7 Independent",
+        treeBranches: ["Numbers & Counting", "Patterns & Sequences", "Geometry & Measurement", "Functions & Modeling"]
+      },
+      {
+        id: "biology",
+        shortTitle: "BIOLOGY",
+        subTitle: "Living Systems",
+        fullName: "Biology",
+        route: "/en/learn/biology/",
+        color: "#65a30d",
+        badgeIcon: "🧬",
+        angleDeg: 26,
+        summary: "Living organisms, cells, human body, genetics, adaptation, and interconnected ecosystems.",
+        bestEntry: "Start from Animals & My Body, 'How does a cell work?', or interactive biological observations.",
+        stageGuidance: ["STAGE_02 (6–8)", "STAGE_03 (9–11)", "STAGE_04 (12–14)", "STAGE_06 (18+)"],
+        depthMeta: "L0–L7 Independent",
+        treeBranches: ["Organisms & Body", "Cell Structure & Energy", "Genetics & Evolution", "Ecology & Life"]
+      },
+      {
+        id: "geography",
+        shortTitle: "GEOGRAPHY",
+        subTitle: "Earth & Space",
+        fullName: "Geography",
+        route: "/en/learn/geography/",
+        color: "#0d9488",
+        badgeIcon: "🌍",
+        angleDeg: 62,
+        summary: "Spatial orientation, landscapes, climate, Earth processes, and human-environment interactions.",
+        bestEntry: "Begin with 'Where is it?', maps & habitats, or the Earth & Environment interdisciplinary theme.",
+        stageGuidance: ["STAGE_02 (6–8)", "STAGE_03 (9–11)", "STAGE_05 (15–18)", "STAGE_06 (18+)"],
+        depthMeta: "L0–L7 Independent",
+        treeBranches: ["Spatial Position & Maps", "Earth Systems & Climate", "Humans & Environment"]
+      },
+      {
+        id: "astronomy",
+        shortTitle: "ASTRONOMY",
+        subTitle: "Cosmos & Orbits",
+        fullName: "Astronomy",
+        route: "/en/learn/astronomy/",
+        color: "#7c3aed",
+        badgeIcon: "🪐",
+        angleDeg: 118,
+        summary: "Day and night cycles, Moon phases, planetary orbits, stars, and celestial mechanics.",
+        bestEntry: "Start with 'Morning to night', 'Why does the Moon change shape?', or Celestial Mechanics → Orbital Motion.",
+        stageGuidance: ["STAGE_02 (6–8)", "STAGE_03 (9–11)", "STAGE_04 (12–14)", "STAGE_06 (18+)"],
+        depthMeta: "L0–L7 Independent",
+        treeBranches: ["Sun, Earth & Moon", "Solar System & Stars", "Celestial Mechanics → Orbital Motion"]
+      },
+      {
+        id: "physics",
+        shortTitle: "PHYSICS",
+        subTitle: "Motion & Energy",
+        fullName: "Physics",
+        route: "/en/learn/physics/",
+        color: "#2563eb",
+        badgeIcon: "⚡",
+        angleDeg: 154,
+        summary: "Motion, gravity, forces, energy, waves, and fundamental physical laws.",
+        bestEntry: "Explore 'Why do things fall?', Mechanics → Motion → Acceleration, or interactive simulations.",
+        stageGuidance: ["STAGE_03 (9–11)", "STAGE_04 (12–14)", "STAGE_05 (15–18)", "STAGE_06 (18+)"],
+        depthMeta: "L1–L7 Independent",
+        treeBranches: ["Mechanics → Motion → Acceleration", "Gravity & Forces", "Energy, Light & Waves"]
+      },
+      {
+        id: "chemistry",
+        shortTitle: "CHEMISTRY",
+        subTitle: "Matter & Atoms",
+        fullName: "Chemistry",
+        route: "/en/learn/chemistry/",
+        color: "#0284c7",
+        badgeIcon: "⚗️",
+        angleDeg: 192,
+        summary: "Matter, materials, atomic structure, chemical bonding, and transformations.",
+        bestEntry: "Start from Matter & Materials phenomena, molecular models, or laboratory explorations.",
+        stageGuidance: ["STAGE_04 (12–14)", "STAGE_05 (15–18)", "STAGE_06 (18+)"],
+        depthMeta: "L1–L7 Independent",
+        treeBranches: ["Matter & Materials", "Atoms & Periodic Structure", "Reactions & Energy"]
+      },
+      {
+        id: "cs",
+        shortTitle: "COMPUTER SCI",
+        subTitle: "Logic & Systems",
+        fullName: "Computer Science",
+        route: "/en/learn/computer-science/",
+        color: "#f97316",
+        badgeIcon: "💻",
+        angleDeg: 230,
+        summary: "Computational thinking, programming, operating systems, data & AI, simulations, and digital responsibility.",
+        bestEntry: "Start with 'How do computers follow instructions?', Computer Systems → Processes → Scheduling, or simulations.",
+        stageGuidance: ["STAGE_04 (12–14)", "STAGE_05 (15–18)", "STAGE_06 (18+)"],
+        depthMeta: "L1–L7 Independent",
+        treeBranches: ["Computational Thinking", "Computer Systems → Processes → Scheduling", "Data, AI & Security"]
+      }
+    ];
+
+    // State
+    let selectedStageIndex = 0; // STEP 01 active initially
+    let filterByStageActive = true;
+    let selectedSubjectId = "languages";
+
+    function showToast(message) {
+      const toast = document.getElementById("status-toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    /**
+     * =========================================================================
+     * RENDER BLOCK 1A: STEPPED ZIGZAG INFOGRAPHIC + SVG Z-CONNECTORS
+     * =========================================================================
+     */
+    function renderZigzagJourney() {
+      const container = document.getElementById("zigzag-steps-container");
+      const indicator = document.getElementById("active-step-indicator");
+      const activeStage = LEARNING_STAGES[selectedStageIndex];
+      indicator.textContent = `Selected: ${activeStage.step} · ${activeStage.name} (${activeStage.age})`;
+
+      container.innerHTML = LEARNING_STAGES.map((st, idx) => {
+        const isEven = idx % 2 === 1;
+        const isSelected = idx === selectedStageIndex;
+
+        return `
+          <div class="flex flex-col md:flex-row ${isEven ? "md:justify-start" : "md:justify-end"}">
+            <button
+              type="button"
+              data-step-card="${idx}"
+              style="--bubble-color: ${st.primaryColor};"
+              class="step-bubble-tail group relative flex w-full cursor-pointer items-stretch overflow-visible rounded-2xl text-left text-white shadow-md transition duration-200 md:w-[76%] ${
+                isSelected ? "ring-4 ring-amber-400/90 scale-[1.01]" : "opacity-95 hover:opacity-100"
+              }"
+            >
+              <!-- Main Colored Body -->
+              <div
+                style="background-color: ${st.primaryColor};"
+                class="flex w-full items-center justify-between gap-4 rounded-2xl px-4 py-4 sm:px-6"
+              >
+                <!-- Left Ribbon Badge + Text -->
+                <div class="flex items-start gap-3.5 sm:gap-4">
+                  <div
+                    style="background-color: ${st.ribbonColor};"
+                    class="flex shrink-0 flex-col items-center justify-center rounded-b-xl rounded-t-md px-3 py-2.5 text-center shadow-inner"
+                  >
+                    <span class="text-[10px] font-extrabold tracking-widest uppercase opacity-90">STEP</span>
+                    <span class="text-lg font-extrabold leading-none">0${idx + 1}</span>
+                    <span class="mt-1 rounded bg-white/20 px-1.5 py-0.5 text-[10px] font-bold">${st.age}</span>
+                  </div>
+
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-base font-extrabold tracking-tight sm:text-lg">${st.name}</h3>
+                      <span class="rounded-md bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold">
+                        ${st.code}
+                      </span>
+                    </div>
+                    <p class="mt-1 text-xs font-medium text-white/90 sm:text-sm">${st.purpose}</p>
+                    <div class="mt-2 flex flex-wrap gap-1">
+                      ${st.subjects.map(sub => `
+                        <span class="rounded-md bg-black/20 px-2 py-0.5 text-[11px] font-medium text-white">
+                          ${sub}
+                        </span>
+                      `).join("")}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right White Line-Art Icon (like Image 1) -->
+                <div class="hidden shrink-0 rounded-2xl bg-white/10 p-2.5 sm:flex">
+                  ${st.iconSvg}
+                </div>
+              </div>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      requestAnimationFrame(drawZigzagConnectors);
+    }
+
+    function drawZigzagConnectors() {
+      const svg = document.getElementById("zigzag-connector-svg");
+      const container = document.getElementById("zigzag-steps-container");
+      if (!svg || !container) return;
+
+      const cards = Array.from(container.querySelectorAll("[data-step-card]"));
+      if (cards.length < 2) return;
+
+      const parentRect = svg.parentElement.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${parentRect.width} ${parentRect.height}`);
+
+      let paths = "";
+      for (let i = 0; i < cards.length - 1; i++) {
+        const r1 = cards[i].getBoundingClientRect();
+        const r2 = cards[i + 1].getBoundingClientRect();
+        const stage = LEARNING_STAGES[i];
+
+        const y1 = r1.top - parentRect.top + r1.height * 0.5;
+        const y2 = r2.top - parentRect.top + r2.height * 0.5;
+        const goLeft = i % 2 === 0; // Even index cards sit on the right -> loop around the left side
+
+        if (goLeft) {
+          const xStart = r1.left - parentRect.left;
+          const xEnd = r2.left - parentRect.left;
+          const xOuter = Math.max(14, Math.min(xStart, xEnd) - 34);
+          const r = 18;
+          paths += `
+            <path
+              d="M ${xStart} ${y1} H ${xOuter + r} Q ${xOuter} ${y1} ${xOuter} ${y1 + r} V ${y2 - r} Q ${xOuter} ${y2} ${xOuter + r} ${y2} H ${xEnd}"
+              fill="none"
+              stroke="${stage.primaryColor}"
+              stroke-width="2.75"
+              stroke-linecap="round"
+            />
+          `;
+        } else {
+          const xStart = r1.right - parentRect.left;
+          const xEnd = r2.right - parentRect.left;
+          const xOuter = Math.min(parentRect.width - 14, Math.max(xStart, xEnd) + 34);
+          const r = 18;
+          paths += `
+            <path
+              d="M ${xStart} ${y1} H ${xOuter - r} Q ${xOuter} ${y1} ${xOuter} ${y1 + r} V ${y2 - r} Q ${xOuter} ${y2} ${xOuter - r} ${y2} H ${xEnd}"
+              fill="none"
+              stroke="${stage.primaryColor}"
+              stroke-width="2.75"
+              stroke-linecap="round"
+            />
+          `;
+        }
+      }
+      svg.innerHTML = paths;
+    }
+
+    /**
+     * =========================================================================
+     * RENDER BLOCK 1B: FULL 6-STEP MATRIX TABLE
+     * =========================================================================
+     */
+    function renderStagesTable() {
+      const tbody = document.getElementById("stages-table-body");
+      tbody.innerHTML = LEARNING_STAGES.map((st, idx) => {
+        const isSelected = idx === selectedStageIndex;
+        return `
+          <tr
+            data-table-step="${idx}"
+            class="cursor-pointer transition ${
+              isSelected ? "bg-blue-50/80" : "hover:bg-slate-50"
+            }"
+          >
+            <td class="whitespace-nowrap px-4 py-4 align-top">
+              <div class="inline-flex items-center gap-2">
+                <span
+                  style="background-color: ${st.primaryColor};"
+                  class="rounded-lg px-2.5 py-1 text-xs font-extrabold text-white"
+                >
+                  ${st.step}
+                </span>
+                <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs font-bold text-slate-800">
+                  ${st.age}
+                </span>
+              </div>
+            </td>
+            <td class="whitespace-nowrap px-4 py-4 align-top">
+              <div class="font-bold text-slate-900">${st.name}</div>
+              <div class="mt-0.5 font-mono text-xs text-slate-500">${st.code}</div>
+            </td>
+            <td class="max-w-md px-4 py-4 align-top">
+              <div class="font-semibold text-slate-800">${st.purpose}</div>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">${st.entryGuide}</p>
+            </td>
+            <td class="px-4 py-4 align-top">
+              <div class="flex flex-wrap gap-1.5">
+                ${st.subjects.map(sub => `
+                  <button
+                    type="button"
+                    data-table-subject="${sub}"
+                    class="cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold transition hover:scale-[1.02] ${st.badgeBg}"
+                  >
+                    ${sub}
+                  </button>
+                `).join("")}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /**
+     * =========================================================================
+     * RENDER BLOCK 2A: RADIAL HUB-AND-SPOKE TREE SVG (IMAGE 2 ARCHITECTURE)
+     * =========================================================================
+     */
+    function renderRadialSubjectsSvg() {
+      const svg = document.getElementById("subjects-radial-svg");
+      const badge = document.getElementById("tree-filter-badge");
+      const activeStage = LEARNING_STAGES[selectedStageIndex];
+
+      badge.textContent = filterByStageActive
+        ? `Highlighting: ${activeStage.step} (${activeStage.age})`
+        : "Showing: All 9 Subject Worlds";
+
+      const cx = 410;
+      const cy = 355;
+      const hubOuterR = 112;
+      const hubInnerR = 88;
+      const spokeInnerStart = 122;
+      const nodeDistance = 242;
+      const nodeRadius = 56;
+      const satelliteOffset = 74;
+      const satelliteRadius = 21;
+
+      let svgMarkup = `
+        <defs>
+          <filter id="hubShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.12" />
+          </filter>
+          <filter id="nodeShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.14" />
+          </filter>
+        </defs>
+
+        <!-- Grounded Pedestal Stem & Base (matching Image 2) -->
+        <rect x="${cx - 11}" y="${cy + hubOuterR - 4}" width="22" height="275" rx="4" fill="#94a3b8" />
+        <rect x="${cx - 32}" y="${cy + hubOuterR + 4}" width="64" height="8" rx="4" fill="#64748b" />
+        <line x1="${cx - 140}" y1="736" x2="${cx + 140}" y2="736" stroke="#64748b" stroke-width="5" stroke-linecap="round" />
+        ${Array.from({ length: 17 }).map((_, k) => {
+          const hx = cx - 128 + k * 16;
+          return `<line x1="${hx}" y1="736" x2="${hx - 10}" y2="748" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />`;
+        }).join("")}
+      `;
+
+      // Spokes + Colored Arcs + Outer Subject Circles + Satellite Icon Circles
+      RADIAL_SUBJECTS.forEach(subj => {
+        const rad = (subj.angleDeg * Math.PI) / 180;
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+
+        const isRecommendedForStage = !filterByStageActive || activeStage.subjectIds.includes(subj.id);
+        const isSelectedSubject = subj.id === selectedSubjectId;
+        const opacity = isSelectedSubject ? 1 : (isRecommendedForStage ? 0.96 : 0.34);
+
+        const x1 = cx + cos * spokeInnerStart;
+        const y1 = cy + sin * spokeInnerStart;
+        const nx = cx + cos * nodeDistance;
+        const ny = cy + sin * nodeDistance;
+
+        const sx = nx + cos * satelliteOffset;
+        const sy = ny + sin * satelliteOffset;
+
+        // Small colored arc segment hugging the hub ring
+        const arcSpan = 0.24; // radians
+        const aStart = rad - arcSpan;
+        const aEnd = rad + arcSpan;
+        const ax1 = cx + Math.cos(aStart) * spokeInnerStart;
+        const ay1 = cy + Math.sin(aStart) * spokeInnerStart;
+        const ax2 = cx + Math.cos(aEnd) * spokeInnerStart;
+        const ay2 = cy + Math.sin(aEnd) * spokeInnerStart;
+
+        svgMarkup += `
+          <g
+            class="radial-node"
+            data-radial-subject="${subj.id}"
+            role="button"
+            tabindex="0"
+            aria-label="${subj.fullName} — click to inspect"
+            style="opacity: ${opacity};"
+          >
+            <!-- Hub Ring Arc Segment -->
+            <path
+              d="M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${spokeInnerStart} ${spokeInnerStart} 0 0 1 ${ax2.toFixed(1)} ${ay2.toFixed(1)}"
+              fill="none"
+              stroke="${subj.color}"
+              stroke-width="6.5"
+              stroke-linecap="round"
+            />
+
+            <!-- Radial Spoke Line -->
+            <line
+              x1="${x1.toFixed(1)}"
+              y1="${y1.toFixed(1)}"
+              x2="${nx.toFixed(1)}"
+              y2="${ny.toFixed(1)}"
+              stroke="${subj.color}"
+              stroke-width="${isSelectedSubject ? 4 : 2.6}"
+            />
+
+            <!-- Connector neck to outer icon satellite -->
+            <line
+              x1="${nx.toFixed(1)}"
+              y1="${ny.toFixed(1)}"
+              x2="${sx.toFixed(1)}"
+              y2="${sy.toFixed(1)}"
+              stroke="${subj.color}"
+              stroke-width="14"
+              stroke-linecap="round"
+            />
+
+            <!-- Outer Satellite Icon Circle -->
+            <circle
+              cx="${sx.toFixed(1)}"
+              cy="${sy.toFixed(1)}"
+              r="${satelliteRadius}"
+              fill="${subj.color}"
+            />
+            <circle
+              cx="${sx.toFixed(1)}"
+              cy="${sy.toFixed(1)}"
+              r="${satelliteRadius - 5}"
+              fill="#ffffff"
+            />
+            <text
+              x="${sx.toFixed(1)}"
+              y="${(sy + 5).toFixed(1)}"
+              text-anchor="middle"
+              font-size="14"
+            >${subj.badgeIcon}</text>
+
+            <!-- Selection Halo if active -->
+            ${isSelectedSubject ? `
+              <circle
+                cx="${nx.toFixed(1)}"
+                cy="${ny.toFixed(1)}"
+                r="${nodeRadius + 7}"
+                fill="none"
+                stroke="#0f172a"
+                stroke-width="3"
+                stroke-dasharray="5 4"
+              />
+            ` : ""}
+
+            <!-- Main Subject Circle -->
+            <circle
+              cx="${nx.toFixed(1)}"
+              cy="${ny.toFixed(1)}"
+              r="${nodeRadius}"
+              fill="${subj.color}"
+              filter="url(#nodeShadow)"
+            />
+
+            <!-- Subject Title inside Circle -->
+            <text
+              x="${nx.toFixed(1)}"
+              y="${(ny - 6).toFixed(1)}"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-size="11.5"
+              font-weight="800"
+              letter-spacing="0.4"
+            >${subj.shortTitle}</text>
+
+            <line
+              x1="${(nx - 28).toFixed(1)}"
+              y1="${(ny + 2).toFixed(1)}"
+              x2="${(nx + 28).toFixed(1)}"
+              y2="${(ny + 2).toFixed(1)}"
+              stroke="rgba(255,255,255,0.65)"
+              stroke-width="1.3"
+            />
+
+            <text
+              x="${nx.toFixed(1)}"
+              y="${(ny + 16).toFixed(1)}"
+              text-anchor="middle"
+              fill="rgba(255,255,255,0.95)"
+              font-size="9.5"
+              font-weight="600"
+            >${subj.subTitle}</text>
+          </g>
+        `;
+      });
+
+      // Central Hub Circle (rendered on top of spoke origins)
+      svgMarkup += `
+        <g filter="url(#hubShadow)">
+          <circle cx="${cx}" cy="${cy}" r="${hubOuterR}" fill="#cbd5e1" />
+          <circle cx="${cx}" cy="${cy}" r="${hubInnerR}" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+          <text
+            x="${cx}"
+            y="${cy - 10}"
+            text-anchor="middle"
+            fill="#0f172a"
+            font-size="22"
+            font-weight="800"
+            letter-spacing="1"
+          >LEARN</text>
+          <text
+            x="${cx}"
+            y="${cy + 12}"
+            text-anchor="middle"
+            fill="#475569"
+            font-size="12"
+            font-weight="600"
+            letter-spacing="1.8"
+          >SUBJECTS</text>
+          <text
+            x="${cx}"
+            y="${cy + 30}"
+            text-anchor="middle"
+            fill="#1d4ed8"
+            font-size="10"
+            font-weight="700"
+          >/en/learn/</text>
+        </g>
+      `;
+
+      svg.innerHTML = svgMarkup;
+    }
+
+    /**
+     * =========================================================================
+     * RENDER BLOCK 2B: SUBJECT INSPECTOR CARD & QUICK PILLS
+     * =========================================================================
+     */
+    function renderSubjectInspector() {
+      const container = document.getElementById("subject-inspector-content");
+      const pillsEl = document.getElementById("quick-subject-pills");
+      const subj = RADIAL_SUBJECTS.find(s => s.id === selectedSubjectId) || RADIAL_SUBJECTS[0];
+
+      const parentModulesHtml = subj.parentModules
+        ? `
+          <div class="mt-4 space-y-3 rounded-xl border border-amber-200 bg-amber-50/80 p-3.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+              Structured Like /en/learn/math/ · Parent-Guided Modules
+            </div>
+            ${subj.parentModules.map(mod => `
+              <div class="rounded-xl border border-amber-200 bg-white p-3">
+                <div class="text-xs font-bold text-slate-900">${mod.code}</div>
+                <p class="mt-1 text-[11px] leading-relaxed text-amber-900">${mod.tip}</p>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  ${mod.items.map(item => `
+                    <span class="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-800">
+                      ${item}
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `
+        : "";
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span
+            style="background-color: ${subj.color};"
+            class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold text-white"
+          >
+            <span>${subj.badgeIcon}</span>
+            <span>${subj.fullName}</span>
+          </span>
+          <span class="rounded-md border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+            ${subj.depthMeta}
+          </span>
+        </div>
+
+        <h3 class="mt-3 text-lg font-extrabold text-slate-900">${subj.fullName}</h3>
+        <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">${subj.summary}</p>
+
+        <div class="mt-3 rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-700">
+          <span class="font-bold text-slate-900">Best way to enter:</span> ${subj.bestEntry}
+        </div>
+
+        ${parentModulesHtml}
+
+        <div class="mt-4">
+          <div class="text-xs font-bold text-slate-800">Knowledge Tree Entry Branches:</div>
+          <ul class="mt-1.5 space-y-1 text-xs text-slate-700">
+            ${subj.treeBranches.map(branch => `
+              <li class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-medium">
+                <span style="background-color: ${subj.color};" class="h-2 w-2 shrink-0 rounded-full"></span>
+                <span>${branch}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+
+        <div class="mt-4">
+          <div class="text-xs font-bold text-slate-800">Aligned Developmental Stages (Guidance only):</div>
+          <div class="mt-1.5 flex flex-wrap gap-1.5">
+            ${subj.stageGuidance.map(st => `
+              <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                ${st}
+              </span>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
+          <span class="font-mono text-xs text-slate-500">${subj.route}</span>
+          <a
+            href="${subj.route}"
+            style="background-color: ${subj.color};"
+            class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:opacity-90"
+          >
+            <span>Open ${subj.fullName}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      `;
+
+      pillsEl.innerHTML = RADIAL_SUBJECTS.map(s => {
+        const active = s.id === selectedSubjectId;
+        return `
+          <button
+            type="button"
+            data-quick-subject="${s.id}"
+            class="cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+              active
+                ? "border-slate-900 bg-slate-900 text-white"
+                : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"
+            }"
+          >
+            ${s.badgeIcon} ${s.fullName}
+          </button>
+        `;
+      }).join("");
+    }
+
+    /**
+     * =========================================================================
+     * INTERACTION WIRING & RESPONSIVE RESIZE
+     * =========================================================================
+     */
+    function selectStage(index) {
+      selectedStageIndex = index;
+      filterByStageActive = true;
+      const stage = LEARNING_STAGES[index];
+      if (stage.subjectIds.length > 0 && !stage.subjectIds.includes(selectedSubjectId)) {
+        selectedSubjectId = stage.subjectIds[0];
+      }
+      renderZigzagJourney();
+      renderStagesTable();
+      renderRadialSubjectsSvg();
+      renderSubjectInspector();
+      showToast(`${stage.step} (${stage.age}): ${stage.name}`);
+    }
+
+    function selectSubject(subjectId) {
+      selectedSubjectId = subjectId;
+      renderRadialSubjectsSvg();
+      renderSubjectInspector();
+      const subj = RADIAL_SUBJECTS.find(s => s.id === subjectId);
+      if (subj) showToast(`Exploring ${subj.fullName}`);
+    }
+
+    // Click handlers for Zigzag cards
+    document.getElementById("zigzag-steps-container").addEventListener("click", e => {
+      const card = e.target.closest("[data-step-card]");
+      if (!card) return;
+      selectStage(Number(card.getAttribute("data-step-card")));
+    });
+
+    // Click handlers for 6-Step Matrix Table rows and subject chips
+    document.getElementById("stages-table-body").addEventListener("click", e => {
+      const subChip = e.target.closest("[data-table-subject]");
+      if (subChip) {
+        e.stopPropagation();
+        const label = subChip.getAttribute("data-table-subject").toLowerCase();
+        const found = RADIAL_SUBJECTS.find(s =>
+          label.includes(s.id) ||
+          label.includes(s.fullName.toLowerCase()) ||
+          (label.includes("computer") && s.id === "cs")
+        );
+        if (found) {
+          selectSubject(found.id);
+          document.getElementById("explore-subjects").scrollIntoView({ behavior: "smooth" });
+        }
+        return;
+      }
+
+      const row = e.target.closest("[data-table-step]");
+      if (row) {
+        selectStage(Number(row.getAttribute("data-table-step")));
+      }
+    });
+
+    // Click & Keyboard handlers for Radial SVG Circles
+    const radialSvg = document.getElementById("subjects-radial-svg");
+    radialSvg.addEventListener("click", e => {
+      const node = e.target.closest("[data-radial-subject]");
+      if (!node) return;
+      selectSubject(node.getAttribute("data-radial-subject"));
+    });
+    radialSvg.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const node = e.target.closest("[data-radial-subject]");
+      if (!node) return;
+      e.preventDefault();
+      selectSubject(node.getAttribute("data-radial-subject"));
+    });
+
+    // Quick pills handler
+    document.getElementById("quick-subject-pills").addEventListener("click", e => {
+      const pill = e.target.closest("[data-quick-subject]");
+      if (!pill) return;
+      selectSubject(pill.getAttribute("data-quick-subject"));
+    });
+
+    // Reset stage filter highlight on radial tree
+    document.getElementById("reset-highlight-btn").addEventListener("click", () => {
+      filterByStageActive = false;
+      renderRadialSubjectsSvg();
+      showToast("Showing all 9 subject circles equally");
+    });
+
+    // Download standalone HTML file
+    document.getElementById("download-html-btn").addEventListener("click", () => {
+      try {
+        const htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "carboevera-learn-hub.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Downloaded carboevera-learn-hub.html");
+      } catch (err) {
+        showToast("Unable to trigger file download in this environment.");
+      }
+    });
+
+    // Redraw zigzag connectors on resize
+    window.addEventListener("resize", drawZigzagConnectors);
+
+    // Initial render
+    renderZigzagJourney();
+    renderStagesTable();
+    renderRadialSubjectsSvg();
+    renderSubjectInspector();
+  </script>
+</body>
+</html>

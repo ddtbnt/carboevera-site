@@ -1,0 +1,300 @@
+{
+ "discipline_id": "LANGUAGES",
+ "slug": "languages",
+ "status": "framework",
+ "chapters": [
+  {
+   "chapter": 0,
+   "journey": "DISCOVER_WORLD",
+   "levels": [
+    "L0",
+    "L1"
+   ],
+   "topics": [
+    {
+     "id": "CE-LANG-000001",
+     "code": "00.01",
+     "title": {
+      "en": "Listen, look and point to the thing named",
+      "vi": "Nghe, nhìn và chỉ vào vật được gọi tên",
+      "fr": "Écouter, regarder et montrer la chose nommée"
+     },
+     "level": "L0",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000002",
+     "code": "00.02",
+     "title": {
+      "en": "Naming what I see: sun, moon, water, tree",
+      "vi": "Gọi tên điều mình thấy: Mặt Trời, Mặt Trăng, nước, cây",
+      "fr": "Nommer ce que je vois : Soleil, Lune, eau, arbre"
+     },
+     "level": "L0",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000003",
+     "code": "00.03",
+     "title": {
+      "en": "Words for colour, shape and size",
+      "vi": "Từ chỉ màu sắc, hình dạng, kích thước",
+      "fr": "Les mots de la couleur, de la forme et de la taille"
+     },
+     "level": "L0",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000004",
+     "code": "00.04",
+     "title": {
+      "en": "Action words: fall, roll, float, grow, melt",
+      "vi": "Từ chỉ hành động: rơi, lăn, nổi, lớn lên, tan",
+      "fr": "Les mots d’action : tomber, rouler, flotter, grandir, fondre"
+     },
+     "level": "L0",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000005",
+     "code": "00.05",
+     "title": {
+      "en": "Words for where and when",
+      "vi": "Từ chỉ nơi chốn và thời gian",
+      "fr": "Les mots du où et du quand"
+     },
+     "level": "L0",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000006",
+     "code": "00.06",
+     "title": {
+      "en": "Describing an object in a short sentence",
+      "vi": "Mô tả một vật bằng câu ngắn",
+      "fr": "Décrire un objet en une phrase courte"
+     },
+     "level": "L1",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000007",
+     "code": "00.07",
+     "title": {
+      "en": "Asking first questions: what, where, why",
+      "vi": "Đặt câu hỏi đầu tiên: cái gì, ở đâu, vì sao",
+      "fr": "Poser les premières questions : quoi, où, pourquoi"
+     },
+     "level": "L1",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "chapter": 1,
+   "journey": "BUILD_THINKING",
+   "levels": [
+    "L1",
+    "L2"
+   ],
+   "topics": [
+    {
+     "id": "CE-LANG-000008",
+     "code": "01.01",
+     "title": {
+      "en": "Properties: it is hard, it is wet, it is alive",
+      "vi": "Thuộc tính: nó cứng, nó ướt, nó sống",
+      "fr": "Les propriétés : c’est dur, c’est mouillé, c’est vivant"
+     },
+     "level": "L1",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000009",
+     "code": "01.02",
+     "title": {
+      "en": "Same and different",
+      "vi": "Giống nhau và khác nhau",
+      "fr": "Pareil et différent"
+     },
+     "level": "L2",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000010",
+     "code": "01.03",
+     "title": {
+      "en": "Group words: animals, plants, materials, planets",
+      "vi": "Từ chỉ nhóm: động vật, thực vật, vật liệu, hành tinh",
+      "fr": "Les mots de groupe : animaux, plantes, matériaux, planètes"
+     },
+     "level": "L2",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000011",
+     "code": "01.04",
+     "title": {
+      "en": "Telling a sequence: first, then, finally",
+      "vi": "Kể theo trình tự: đầu tiên, sau đó, cuối cùng",
+      "fr": "Raconter une suite : d’abord, puis, enfin"
+     },
+     "level": "L2",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000012",
+     "code": "01.05",
+     "title": {
+      "en": "Because and so: cause and effect",
+      "vi": "Vì và nên: nguyên nhân và kết quả",
+      "fr": "Parce que et donc : cause et effet"
+     },
+     "level": "L2",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "chapter": 2,
+   "journey": "LEARN_FUNDAMENTALS",
+   "levels": [
+    "L2",
+    "L3"
+   ],
+   "topics": [
+    {
+     "id": "CE-LANG-000013",
+     "code": "02.01",
+     "title": {
+      "en": "Everyday word and scientific term",
+      "vi": "Từ thường ngày và thuật ngữ khoa học",
+      "fr": "Mot de tous les jours et terme scientifique"
+     },
+     "level": "L2",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000014",
+     "code": "02.02",
+     "title": {
+      "en": "Defining a concept: group plus what makes it special",
+      "vi": "Định nghĩa khái niệm: thuộc nhóm nào và khác ở đâu",
+      "fr": "Définir un concept : son groupe et ce qui le distingue"
+     },
+     "level": "L3",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000015",
+     "code": "02.03",
+     "title": {
+      "en": "Reading labels, keys and diagrams",
+      "vi": "Đọc nhãn, chú giải và sơ đồ",
+      "fr": "Lire étiquettes, légendes et schémas"
+     },
+     "level": "L3",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000016",
+     "code": "02.04",
+     "title": {
+      "en": "Claim, evidence, reason",
+      "vi": "Nhận định, bằng chứng, lý lẽ",
+      "fr": "Affirmation, preuve, raisonnement"
+     },
+     "level": "L3",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "chapter": 3,
+   "journey": "EXPLORE_SCIENCES",
+   "levels": [
+    "L3",
+    "L5"
+   ],
+   "topics": [
+    {
+     "id": "CE-LANG-000017",
+     "code": "03.01",
+     "title": {
+      "en": "Saying how sure we are: fact, model, hypothesis, open question",
+      "vi": "Nói rõ mức chắc chắn: sự thật, mô hình, giả thuyết, câu hỏi mở",
+      "fr": "Dire notre degré de certitude : fait, modèle, hypothèse, question ouverte"
+     },
+     "level": "L4",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000018",
+     "code": "03.02",
+     "title": {
+      "en": "Words that need care: relative and absolute",
+      "vi": "Những từ cần cẩn trọng: tương đối và tuyệt đối",
+      "fr": "Des mots à manier avec soin : relatif et absolu"
+     },
+     "level": "L4",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000019",
+     "code": "03.03",
+     "title": {
+      "en": "Citing a source and saying its limits",
+      "vi": "Trích nguồn và nêu giới hạn của nguồn",
+      "fr": "Citer une source et dire ses limites"
+     },
+     "level": "L5",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "chapter": 4,
+   "journey": "RESEARCH_CREATE",
+   "levels": [
+    "L5",
+    "L7"
+   ],
+   "topics": [
+    {
+     "id": "CE-LANG-000020",
+     "code": "04.01",
+     "title": {
+      "en": "Writing a lab report",
+      "vi": "Viết báo cáo thí nghiệm",
+      "fr": "Rédiger un compte rendu d’expérience"
+     },
+     "level": "L6",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000021",
+     "code": "04.02",
+     "title": {
+      "en": "Writing a research question that can be tested",
+      "vi": "Viết câu hỏi nghiên cứu có thể kiểm chứng",
+      "fr": "Écrire une question de recherche testable"
+     },
+     "level": "L7",
+     "status": "planned"
+    },
+    {
+     "id": "CE-LANG-000022",
+     "code": "04.03",
+     "title": {
+      "en": "Carrying one concept across English, Vietnamese and French",
+      "vi": "Giữ nguyên một khái niệm qua tiếng Anh, Việt và Pháp",
+      "fr": "Garder un même concept en anglais, vietnamien et français"
+     },
+     "level": "L7",
+     "status": "planned"
+    }
+   ]
+  }
+ ],
+ "topic_count": 22
+}

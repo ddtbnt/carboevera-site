@@ -27,7 +27,7 @@ SUBJECTS = ("math", "physics", "chemistry", "astronomy", "biology", "geography")
 H3 = '<h3 style="font-family:var(--font-display);color:var(--heading)">'
 SUBJECT_NAMES = {
     "en": {"math": "Mathematics", "physics": "Physics", "chemistry": "Chemistry", "astronomy": "Astronomy", "biology": "Biology", "geography": "Geography", "computer-science": "Computer Science"},
-    "vi": {"math": "Toán học", "physics": "Vật lý", "chemistry": "Hóa học", "astronomy": "Thiên văn học", "biology": "Sinh học", "geography": "Địa lý", "computer-science": "Tin học"},
+    "vi": {"math": "Toán học", "physics": "Vật lý", "chemistry": "Hóa học", "astronomy": "Thiên văn học", "biology": "Sinh học", "geography": "Địa lý", "computer-science": "Khoa học máy tính"},
     "fr": {"math": "Mathématiques", "physics": "Physique", "chemistry": "Chimie", "astronomy": "Astronomie", "biology": "Biologie", "geography": "Géographie", "computer-science": "Informatique"},
 }
 # Copy for the cross-subject block; kept here because it is computed, not curated.
@@ -36,7 +36,7 @@ LINK_COPY = {
            "cs_title": "Computer Science starts in Mathematics", "cs_lead": "Computer Science is planned. Its knowledge tree will reuse these Mathematics topics by their IDs instead of copying them, so every future simulation links back to the same concept.",
            "published": "Published", "framework": "Outline", "open_math": "Open the Mathematics tree"},
     "vi": {"title": "Các môn học liên kết với nhau thế nào", "lead": "Đếm từ các phòng thí nghiệm và khái niệm Wiki đã xuất bản: một mô hình dùng chung, có mặt ở mọi môn mà nó chạm tới.", "labs": "Phòng thí nghiệm", "concepts": "Khái niệm Wiki", "see": "Xem",
-           "cs_title": "Tin học bắt đầu từ Toán học", "cs_lead": "Tin học đang được lên kế hoạch. Cây tri thức Tin học sẽ dùng lại các chủ đề Toán học này theo mã định danh thay vì sao chép, để mọi mô phỏng sau này đều nối về cùng một khái niệm.",
+           "cs_title": "Khoa học máy tính bắt đầu từ Toán học", "cs_lead": "Khoa học máy tính đang được lên kế hoạch. Cây tri thức Khoa học máy tính sẽ dùng lại các chủ đề Toán học này theo mã định danh thay vì sao chép, để mọi mô phỏng sau này đều nối về cùng một khái niệm.",
            "published": "Đã xuất bản", "framework": "Khung", "open_math": "Mở cây tri thức Toán học"},
     "fr": {"title": "Comment les matières se relient", "lead": "Compté à partir des laboratoires et des notions du Wiki publiés : un même modèle, présent dans chaque matière qu’il touche.", "labs": "Laboratoires", "concepts": "Notions du Wiki", "see": "Voir",
            "cs_title": "L’informatique commence par les mathématiques", "cs_lead": "L’informatique est prévue. Son arbre des savoirs réutilisera ces sujets de mathématiques par leurs identifiants au lieu de les copier, afin que chaque future simulation renvoie à la même notion.",
@@ -133,7 +133,7 @@ UI_NEW = {
            "avail": "Has a page", "plan": "Outline", "what": "What you will do", "gap": "coming"},
     "vi": {"entry_little": "Cho bé bắt đầu", "d_little": "Cho bé", "little_title": "Cho bé bắt đầu, bố mẹ chơi cùng",
            "little_lead": "Bắt đầu từ đây: chạm, nghe và chơi. Bé chưa cần biết chữ.", "little_open": "Mở Bé khám phá",
-           "go_roadmap": "Lộ trình học L0 → L7", "go_roadmap_s": "Toán, Ngôn ngữ và Tin học, đi từng bước", "go_explore_s": "8 thế giới và 6 lộ trình qua nhiều môn",
+           "go_roadmap": "Lộ trình học L0 → L7", "go_roadmap_s": "Toán, Ngôn ngữ và Khoa học máy tính, đi từng bước", "go_explore_s": "8 thế giới và 6 lộ trình qua nhiều môn",
            "explore_title": "Khám phá liên môn", "explore_lead": "Những thế giới lớn và câu hỏi lớn, mỗi cái ghép từ các trang thật của nhiều môn.", "back": "← Học tập",
            "entry_world": "Khám phá thế giới", "entry_subject": "Chọn môn học", "entry_question": "Bắt đầu từ câu hỏi",
            "d_domains": "Thế giới", "d_ladders": "Bậc thang", "d_paths": "Lộ trình", "d_questions": "Câu hỏi",
@@ -152,7 +152,7 @@ UI_NEW = {
 }
 UI_STAGE = {
  "en": {"d_themes":"Themes","d_parent":"Parents","themes_title":"Explore the Great Themes","themes_lead":"Themes come before lessons: one real-world theme, many disciplines. Journey → Theme → Lesson → Activity / Quiz / Project.","stages_in":"Stages","parent_title":"A Gentle Note for Parents","parent_lead":"The world is bigger than the screen. CarboEvera helps your child explore and ask questions — but the most important classroom is home, the garden, the park, the sky and the people they love.","parent_points":["Explore together whenever possible; keep activities short and purposeful.","Talk, point, observe and play beyond the screen; encourage outdoor movement.","Protect mealtimes and bedtime; stop when your child is tired or loses interest.","Technology-supported learning here starts at age 3; under 3, no screen-dependent path.","Ages 3–4: WHO guidance is no more than 1 hour of total recreational screen time a day — less is better, and the maximum is not a target. Our 5–10 minute sessions at ages 3–5 are a CarboEvera design choice, not a WHO medical limit.","No screen duration guarantees eye safety. Breaks, distance, lighting and outdoor time matter; persistent visual symptoms belong with an eye-care professional."],"parent_age":"Choose my child's age","parent_start":"Start exploring together","projects_title":"Projects & Contributions","projects_lead":"From guided observation to independent creation: observe and document → build a model → design an experiment → analyze evidence → develop a prototype → present findings → contribute a solution.","themes_of":"Learning themes","outcomes":"Expected outcomes","planned_disc":"Planned disciplines in the registry: Computer Science and Languages — added by data record when their content is ready, never as fake links."},
- "vi": {"d_themes":"Chủ đề","d_parent":"Phụ huynh","themes_title":"Khám phá các chủ đề lớn","themes_lead":"Chủ đề đi trước bài học: một chủ đề thế giới thật, nhiều môn học. Hành trình → Chủ đề → Bài học → Hoạt động / Quiz / Dự án.","stages_in":"Giai đoạn","parent_title":"Lời nhắn nhẹ nhàng cho bố mẹ","parent_lead":"Thế giới lớn hơn màn hình. CarboEvera giúp bé khám phá và đặt câu hỏi — nhưng lớp học quan trọng nhất vẫn là nhà, khu vườn, công viên, bầu trời và những người bé yêu thương.","parent_points":["Khám phá cùng bé khi có thể; giữ hoạt động ngắn và có mục đích.","Nói chuyện, chỉ, quan sát và chơi ngoài màn hình; khuyến khích vận động ngoài trời.","Bảo vệ bữa ăn và giờ ngủ; dừng khi bé mệt hoặc mất hứng thú.","Học có hỗ trợ công nghệ tại đây bắt đầu từ 3 tuổi; dưới 3 tuổi không có lộ trình phụ thuộc màn hình.","3–4 tuổi: hướng dẫn WHO là tối đa 1 giờ màn hình giải trí mỗi ngày tính tổng — ít hơn càng tốt, và mức tối đa không phải mục tiêu. Buổi 5–10 phút ở tuổi 3–5 là lựa chọn thiết kế của CarboEvera, không phải giới hạn y tế của WHO.","Không thời lượng màn hình nào bảo đảm an toàn cho mắt. Nghỉ, khoảng cách, ánh sáng và thời gian ngoài trời đều quan trọng; triệu chứng thị giác kéo dài cần gặp chuyên gia mắt."],"parent_age":"Chọn tuổi của bé","parent_start":"Bắt đầu khám phá cùng bé","projects_title":"Dự án & đóng góp","projects_lead":"Từ quan sát có hướng dẫn tới sáng tạo độc lập: quan sát và ghi lại → xây mô hình → thiết kế thí nghiệm → phân tích bằng chứng → phát triển nguyên mẫu → trình bày kết quả → đóng góp giải pháp.","themes_of":"Chủ đề học tập","outcomes":"Kết quả kỳ vọng","planned_disc":"Môn dự kiến trong registry: Tin học và Ngôn ngữ — thêm bằng bản ghi dữ liệu khi nội dung sẵn sàng, không bao giờ là link giả."},
+ "vi": {"d_themes":"Chủ đề","d_parent":"Phụ huynh","themes_title":"Khám phá các chủ đề lớn","themes_lead":"Chủ đề đi trước bài học: một chủ đề thế giới thật, nhiều môn học. Hành trình → Chủ đề → Bài học → Hoạt động / Quiz / Dự án.","stages_in":"Giai đoạn","parent_title":"Lời nhắn nhẹ nhàng cho bố mẹ","parent_lead":"Thế giới lớn hơn màn hình. CarboEvera giúp bé khám phá và đặt câu hỏi — nhưng lớp học quan trọng nhất vẫn là nhà, khu vườn, công viên, bầu trời và những người bé yêu thương.","parent_points":["Khám phá cùng bé khi có thể; giữ hoạt động ngắn và có mục đích.","Nói chuyện, chỉ, quan sát và chơi ngoài màn hình; khuyến khích vận động ngoài trời.","Bảo vệ bữa ăn và giờ ngủ; dừng khi bé mệt hoặc mất hứng thú.","Học có hỗ trợ công nghệ tại đây bắt đầu từ 3 tuổi; dưới 3 tuổi không có lộ trình phụ thuộc màn hình.","3–4 tuổi: hướng dẫn WHO là tối đa 1 giờ màn hình giải trí mỗi ngày tính tổng — ít hơn càng tốt, và mức tối đa không phải mục tiêu. Buổi 5–10 phút ở tuổi 3–5 là lựa chọn thiết kế của CarboEvera, không phải giới hạn y tế của WHO.","Không thời lượng màn hình nào bảo đảm an toàn cho mắt. Nghỉ, khoảng cách, ánh sáng và thời gian ngoài trời đều quan trọng; triệu chứng thị giác kéo dài cần gặp chuyên gia mắt."],"parent_age":"Chọn tuổi của bé","parent_start":"Bắt đầu khám phá cùng bé","projects_title":"Dự án & đóng góp","projects_lead":"Từ quan sát có hướng dẫn tới sáng tạo độc lập: quan sát và ghi lại → xây mô hình → thiết kế thí nghiệm → phân tích bằng chứng → phát triển nguyên mẫu → trình bày kết quả → đóng góp giải pháp.","themes_of":"Chủ đề học tập","outcomes":"Kết quả kỳ vọng","planned_disc":"Môn dự kiến trong registry: Khoa học máy tính và Ngôn ngữ — thêm bằng bản ghi dữ liệu khi nội dung sẵn sàng, không bao giờ là link giả."},
  "fr": {"d_themes":"Thèmes","d_parent":"Parents","themes_title":"Explorer les grands thèmes","themes_lead":"Les thèmes avant les leçons : un thème du monde réel, plusieurs disciplines. Parcours → Thème → Leçon → Activité / Quiz / Projet.","stages_in":"Étapes","parent_title":"Un mot doux pour les parents","parent_lead":"Le monde est plus grand que l’écran. CarboEvera aide votre enfant à explorer et questionner — mais la classe la plus importante reste la maison, le jardin, le parc, le ciel et les personnes aimées.","parent_points":["Explorez ensemble dès que possible ; gardez des activités courtes et ciblées.","Parlez, montrez, observez et jouez hors écran ; encouragez le mouvement dehors.","Protégez repas et coucher ; arrêtez quand l’enfant est fatigué ou perd l’intérêt.","L’apprentissage assisté par la technologie commence ici à 3 ans ; avant 3 ans, aucun parcours dépendant de l’écran.","3–4 ans : l’OMS recommande au plus 1 heure d’écran récréatif par jour au total — moins, c’est mieux, et le maximum n’est pas un objectif. Nos sessions de 5–10 minutes à 3–5 ans sont un choix de conception CarboEvera, pas une limite médicale de l’OMS.","Aucune durée d’écran ne garantit la sécurité des yeux. Pauses, distance, lumière et plein air comptent ; des symptômes visuels persistants relèvent d’un professionnel de la vue."],"parent_age":"Choisir l’âge de mon enfant","parent_start":"Commencer à explorer ensemble","projects_title":"Projets et contributions","projects_lead":"De l’observation guidée à la création autonome : observer et documenter → construire un modèle → concevoir une expérience → analyser les preuves → développer un prototype → présenter → contribuer une solution.","themes_of":"Thèmes d’apprentissage","outcomes":"Résultats attendus","planned_disc":"Disciplines prévues au registre : Informatique et Langues — ajoutées par enregistrement de données quand le contenu est prêt, jamais en faux liens."},
 }
 for _l in UI:
@@ -808,8 +808,119 @@ def render_cs_main(cfg: dict, st: Site, lang: str) -> str:
         cards.append(f'<article class="lh-cscard"><p class="lh-meta"><span class="lh-stepbadge">{ch["chapter"]:02d}</span>'
                      f'{E(T["journey"][ch["journey"]]["title"])} · {"–".join(ch["levels"])}</p><ul class="lh-cstopics">{pills}</ul></article>')
     return (f'<main data-ce-kind="subject" class="lh-page">{STYLE}<section class="block"><div class="wrap">'
-            f'<p><a href="{st.href(lang, "learn/")}#subjects">← {E(UI[lang]["d_subjects"])}</a></p>'
+            f'<p><a href="{st.href(lang, "learn/")}#explore-subjects">← {E(UI[lang]["d_subjects"])}</a></p>'
             f'<h1 class="lh-h1">💻 {E(title)}</h1><p class="lh-lead">{E(lead)}</p>'
+            f'<p class="lh-small">{len(reg["chapters"])} {chw} · {reg["topic_count"]} {tow} · {E(planned)}</p>'
+            f'<div class="lh-csgrid">{"".join(cards)}</div></div></section></main>')
+
+
+
+# --- Standalone Learning Hub (supplied 2026-12-16) replaces Learn body ---
+STANDALONE_I18N = {
+ "vi": {
+  "Learning Journeys (Lộ trình phát triển)":"Hành trình học tập","Explore Subjects (Khám phá môn học)":"Khám phá môn học",
+  "01 · Developmental Harmony (Chiều giai đoạn phát triển)":"01 · Giai đoạn phát triển","02 · Independent Knowledge Worlds (Khám phá theo môn học)":"02 · Thế giới tri thức theo môn",
+  "Select any stage in the stepped journey or the 6-step table below to inspect its developmental purpose, recommended subjects, and cross-highlight matching disciplines in":"Chọn một giai đoạn trong hành trình hoặc bảng 6 bước để xem mục đích, môn học gợi ý và làm nổi bật các môn tương ứng trong",
+  "Age is guidance, never a lock · L0–L7 depth remains independent":"Tuổi là gợi ý, không phải giới hạn · Độ sâu L0–L7 độc lập",
+  "Stepped Developmental Flow (Click any step)":"Hành trình từng bước (chạm để chọn)","Selected:":"Đã chọn:",
+  "Stage-by-Stage Subject Harmony Table (STEP 01 – STEP 06)":"Bảng môn học theo giai đoạn (BƯỚC 01 – 06)","Click a row or subject chip to inspect":"Chạm hàng hoặc thẻ môn để xem",
+  "Step &amp; Age":"Bước & tuổi","Stage &amp; Code":"Giai đoạn & mã","Educational Purpose &amp; Entry Approach":"Mục đích & cách bắt đầu","Recommended Subjects":"Môn gợi ý",
+  "Each circle in the hub-and-spoke tree represents an independent learning world—including":"Mỗi vòng tròn là một thế giới học tập độc lập — gồm",
+  "structured systematically like":"được tổ chức có hệ thống như","Click any circle to explore its pathway.":"Chạm một vòng tròn để khám phá lộ trình.",
+  "Show All Subjects Equally":"Hiện mọi môn như nhau","Interactive Subject Tree (9 Nodes)":"Cây môn học tương tác (9 nút)","Highlighting:":"Đang nổi bật:",
+  "Quick Jump to Any Subject Circle":"Chuyển nhanh tới môn học","Discover the World":"Khám phá thế giới","Build Thinking":"Hình thành tư duy",
+  "Understand the World":"Hiểu thế giới","Explore Science":"Khám phá khoa học","Design & Innovate":"Thiết kế & sáng tạo","Research & Contribute":"Nghiên cứu & đóng góp",
+  "Observe, recognize and name":"Quan sát, nhận biết và gọi tên","Recognize patterns, relationships and sequences":"Nhận ra quy luật, quan hệ và trình tự",
+  "Build connected concepts and explanatory models":"Xây khái niệm liên kết và mô hình giải thích","Understand disciplines, scientific methods and evidence":"Hiểu ngành học, phương pháp khoa học và bằng chứng",
+  "Apply knowledge, build models and develop projects":"Ứng dụng tri thức, xây mô hình và làm dự án","Develop expertise, conduct research and contribute":"Phát triển chuyên môn, nghiên cứu và đóng góp",
+  "Languages & Concepts":"Ngôn ngữ & khái niệm","Mathematics":"Toán học","Biology":"Sinh học","Geography":"Địa lý","Astronomy":"Thiên văn học","Physics":"Vật lý","Chemistry":"Hóa học","Computer Science":"Khoa học máy tính","All Disciplines":"Mọi môn học",
+  "Showing all 9 subject circles equally":"Đang hiện cả 9 môn như nhau","Exploring":"Đang khám phá","Open":"Mở","STEP":"BƯỚC",
+ },
+ "fr": {
+  "Learning Journeys (Lộ trình phát triển)":"Parcours d’apprentissage","Explore Subjects (Khám phá môn học)":"Explorer les matières",
+  "01 · Developmental Harmony (Chiều giai đoạn phát triển)":"01 · Étapes de développement","02 · Independent Knowledge Worlds (Khám phá theo môn học)":"02 · Mondes de savoir par matière",
+  "Select any stage in the stepped journey or the 6-step table below to inspect its developmental purpose, recommended subjects, and cross-highlight matching disciplines in":"Choisissez une étape du parcours ou du tableau en 6 étapes pour voir son objectif, les matières conseillées et les mettre en évidence dans",
+  "Age is guidance, never a lock · L0–L7 depth remains independent":"L’âge guide, il ne limite pas · La profondeur L0–L7 reste indépendante",
+  "Stepped Developmental Flow (Click any step)":"Parcours en étapes (touchez pour choisir)","Selected:":"Choisi :",
+  "Stage-by-Stage Subject Harmony Table (STEP 01 – STEP 06)":"Tableau des matières par étape (ÉTAPES 01–06)","Click a row or subject chip to inspect":"Touchez une ligne ou une matière",
+  "Step &amp; Age":"Étape et âge","Stage &amp; Code":"Étape et code","Educational Purpose &amp; Entry Approach":"Objectif et entrée","Recommended Subjects":"Matières conseillées",
+  "Each circle in the hub-and-spoke tree represents an independent learning world—including":"Chaque cercle est un monde d’apprentissage indépendant — dont",
+  "structured systematically like":"organisé comme","Click any circle to explore its pathway.":"Touchez un cercle pour explorer son parcours.",
+  "Show All Subjects Equally":"Afficher toutes les matières","Interactive Subject Tree (9 Nodes)":"Arbre interactif des matières (9 nœuds)","Highlighting:":"En évidence :",
+  "Quick Jump to Any Subject Circle":"Accès rapide aux matières","Discover the World":"Découvrir le monde","Build Thinking":"Construire la pensée",
+  "Understand the World":"Comprendre le monde","Explore Science":"Explorer les sciences","Design & Innovate":"Concevoir et innover","Research & Contribute":"Rechercher et contribuer",
+  "Observe, recognize and name":"Observer, reconnaître et nommer","Recognize patterns, relationships and sequences":"Reconnaître motifs, relations et suites",
+  "Build connected concepts and explanatory models":"Relier les concepts et les modèles","Understand disciplines, scientific methods and evidence":"Comprendre disciplines, méthodes et preuves",
+  "Apply knowledge, build models and develop projects":"Appliquer, modéliser et réaliser des projets","Develop expertise, conduct research and contribute":"Développer l’expertise, chercher et contribuer",
+  "Languages & Concepts":"Langues et concepts","Mathematics":"Mathématiques","Biology":"Biologie","Geography":"Géographie","Astronomy":"Astronomie","Physics":"Physique","Chemistry":"Chimie","Computer Science":"Informatique","All Disciplines":"Toutes les matières",
+  "Showing all 9 subject circles equally":"Les 9 matières sont affichées également","Exploring":"Exploration :","Open":"Ouvrir","STEP":"ÉTAPE",
+ },
+}
+
+def render_standalone_main(lang: str) -> str:
+    src = (ROOT / "publishing" / "learn-hub-standalone.html").read_text(encoding="utf-8")
+    style = re.search(r"<style>.*?</style>", src, re.S).group(0)
+    main = re.search(r"<main\b.*?</main>", src, re.S).group(0)
+    script = re.search(r"<script>\s*/\*\*.*?</script>", src, re.S).group(0)
+    little = (
+      '      {\n'
+      '        id: "little", shortTitle: "LITTLE ONES", subTitle: "With a Parent",\n'
+      '        fullName: "Little Ones + Parent", route: "/en/learn/little/", color: "#db2777",\n'
+      '        badgeIcon: "🧸", angleDeg: -90,\n'
+      '        summary: "Tap, listen and play with a parent: colours, shapes, animals, body, counting and first thinking games. No reading needed.",\n'
+      '        bestEntry: "Start together with any of the 10 touch-and-listen games.",\n'
+      '        stageGuidance: ["STAGE_01 (3–5)", "STAGE_02 (6–8)"], depthMeta: "L0–L2 · With a parent",\n'
+      '        treeBranches: ["Recognize: colours, shapes, animals, body", "Count 1–10 and compare", "Think: more–less, position, what next"]\n'
+      '      },\n')
+    script = script.replace("    const RADIAL_SUBJECTS = [\n", "    const RADIAL_SUBJECTS = [\n" + little, 1)
+    script = script.replace('subjectIds: ["languages", "math"]', 'subjectIds: ["little", "languages", "math"]', 1)
+    script = re.sub(r"    // Download standalone HTML file.*?    // Redraw zigzag", "    // Redraw zigzag", script, flags=re.S)
+    body = style + main + script
+    body = body.replace("/en/learn/", f"/{lang}/learn/").replace('href="/en/"', f'href="/{lang}/"')
+    for a, b in sorted(STANDALONE_I18N.get(lang, {}).items(), key=lambda x: -len(x[0])):
+        body = body.replace(a, b)
+    if lang == "vi":
+        body = body.replace("Little Ones + Parent", "Bé khám phá + bố mẹ").replace("LITTLE ONES", "BÉ KHÁM PHÁ").replace("With a Parent", "Cùng bố mẹ")
+    if lang == "fr":
+        body = body.replace("Little Ones + Parent", "Petits explorateurs + parent").replace("LITTLE ONES", "PETITS").replace("With a Parent", "Avec un parent")
+    theme_css = """<style>
+    html[data-theme="dark"] .bg-white,html[data-theme="blue"] .bg-white{background:var(--surface)!important}
+    html[data-theme="dark"] .bg-slate-50,html[data-theme="blue"] .bg-slate-50{background:var(--surface-raised)!important}
+    html[data-theme="dark"] .text-slate-900,html[data-theme="blue"] .text-slate-900{color:var(--heading)!important}
+    html[data-theme="dark"] .text-slate-600,html[data-theme="blue"] .text-slate-600,html[data-theme="dark"] .text-slate-500,html[data-theme="blue"] .text-slate-500{color:var(--text-muted)!important}
+    html[data-theme="dark"] .border-slate-200,html[data-theme="blue"] .border-slate-200,html[data-theme="dark"] .border-slate-100,html[data-theme="blue"] .border-slate-100{border-color:var(--border)!important}
+    </style>"""
+    return '<main data-ce-kind="learn-hub-standalone">' + theme_css + body + "</main>"
+
+LANG_COPY = {"en": ("Languages & Concepts", "Naming, meaning, symbols and clear concepts — a framework of chapters and topics, detailed lessons coming next.", "chapters", "topics", "framework — detailed content coming"),
+ "vi": ("Ngôn ngữ & khái niệm", "Gọi tên, ý nghĩa, ký hiệu và khái niệm rõ ràng — khung chương và chủ đề, nội dung chi tiết sẽ bổ sung sau.", "chương", "chủ đề", "khung — nội dung chi tiết sắp tới"),
+ "fr": ("Langues et concepts", "Nommer, signifier, symboliser et clarifier les concepts — un cadre de chapitres et de sujets, le contenu détaillé arrive ensuite.", "chapitres", "sujets", "cadre — contenu détaillé à venir")}
+
+def track_registry(track_id: str, prefix: str, slug: str) -> dict:
+    prog = json.loads((ROOT / "publishing" / "learn" / "progressions.v1.json").read_text(encoding="utf-8"))
+    tr = next(t for t in prog["tracks"] if t["id"] == track_id)
+    chapters, n = [], 0
+    for ci, sg in enumerate(tr["stages"]):
+        topics = []
+        for it in sg["items"]:
+            n += 1
+            topics.append({"id": f"{prefix}-{n:06d}", "code": f"{ci:02d}.{len(topics)+1:02d}",
+                           "title": it["title"], "level": it["level"], "status": "planned"})
+        chapters.append({"chapter": ci, "journey": sg["journey"], "levels": sg["levels"], "topics": topics})
+    return {"discipline_id": slug.upper().replace("-", "_"), "slug": slug, "status": "framework",
+            "chapters": chapters, "topic_count": n}
+
+def render_track_main(cfg: dict, st: Site, lang: str, slug: str, copy: tuple, reg: dict, icon: str) -> str:
+    title, lead, chw, tow, planned = copy
+    T = cfg["strings"][lang]
+    cards = []
+    for ch in reg["chapters"]:
+        pills = "".join(f'<li><span>{E(t["title"][lang])}</span><code>{t["code"]} · {t["level"]}</code></li>' for t in ch["topics"])
+        cards.append(f'<article class="lh-cscard"><p class="lh-meta"><span class="lh-stepbadge">{ch["chapter"]:02d}</span>'
+                     f'{E(T["journey"][ch["journey"]]["title"])} · {"–".join(ch["levels"])}</p><ul class="lh-cstopics">{pills}</ul></article>')
+    return (f'<main data-ce-kind="subject" class="lh-page">{STYLE}<section class="block"><div class="wrap">'
+            f'<p><a href="{st.href(lang, "learn/")}#explore-subjects">← {E(UI[lang]["d_subjects"])}</a></p>'
+            f'<h1 class="lh-h1">{icon} {E(title)}</h1><p class="lh-lead">{E(lead)}</p>'
             f'<p class="lh-small">{len(reg["chapters"])} {chw} · {reg["topic_count"]} {tow} · {E(planned)}</p>'
             f'<div class="lh-csgrid">{"".join(cards)}</div></div></section></main>')
 
@@ -841,6 +952,8 @@ def apply(site: Path, config: Path) -> list[Path]:
     arch_out.write_text(json.dumps(_STAGES, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (site / "learn" / "computer-science-registry.json").write_text(
         json.dumps(cs_registry(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (site / "learn" / "languages-registry.json").write_text(
+        json.dumps(track_registry("language", "CE-LANG", "languages"), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import publish_little_explorers as lx
@@ -862,6 +975,14 @@ def apply(site: Path, config: Path) -> list[Path]:
         if not cs_out.exists() or cs_out.read_text(encoding="utf-8") != cs_html:
             cs_out.write_text(cs_html, encoding="utf-8")
         done.append(cs_out)
+        lang_out = site / lang / "learn" / "languages" / "index.html"
+        lang_out.parent.mkdir(parents=True, exist_ok=True)
+        lang_html = lx.shell(site, lang, "languages", LANG_COPY[lang][0], LANG_COPY[lang][1],
+                             render_track_main(cfg, st, lang, "languages", LANG_COPY[lang],
+                                               track_registry("language", "CE-LANG", "languages"), "💬"))
+        if not lang_out.exists() or lang_out.read_text(encoding="utf-8") != lang_html:
+            lang_out.write_text(lang_html, encoding="utf-8")
+        done.append(lang_out)
         mp = site / lang / "learn" / "math" / "index.html"
         mpage = mp.read_text(encoding="utf-8")
         mnew = region(mpage, "mathladder", math_ladder(cfg, st, lang), r'(?=<div class="cehub-filters math-filters")')
@@ -869,7 +990,13 @@ def apply(site: Path, config: Path) -> list[Path]:
             mp.write_text(mnew, encoding="utf-8")
         path = site / lang / "learn" / "index.html"
         page = path.read_text(encoding="utf-8")
-        new = transform(page, cfg, lessons, st, lang)
+        tw = site / "learn" / "tailwind-3.4.17.js"
+        tw.write_bytes((ROOT / "publishing" / "learn" / "tailwind-3.4.17.js").read_bytes())
+        if "tailwind-3.4.17.js" not in page:
+            page = page.replace("</head>", '<script src="/learn/tailwind-3.4.17.js"></script></head>', 1)
+        new = re.sub(r"<main\b.*</main>", lambda _m: render_standalone_main(lang), page, count=1, flags=re.S)
+        new = re.sub(r"<script>(?:(?!</script>).)*hubQ(?:(?!</script>).)*</script>", "", new, flags=re.S)
+        assert 'id="learning-journeys"' in new and 'id="explore-subjects"' in new
         if new != page:
             path.write_text(new, encoding="utf-8")
         done.append(path)

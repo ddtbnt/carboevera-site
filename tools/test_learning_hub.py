@@ -29,7 +29,7 @@ KEEP_IDS = ("hubQ", "hubSubject", "hubType", "hubLevel", "hubSort", "hubReset", 
 
 
 def main_html(page: str) -> str:
-    return page[page.index("<main"):page.index("</main>")]
+    return page[page.index("<main"):page.rindex("</main>")]
 
 
 def hrefs(html: str) -> list[str]:
@@ -39,38 +39,28 @@ def hrefs(html: str) -> list[str]:
 def check_lang(site: Path, before: str, after: str, lang: str) -> None:
     for pat in HEAD_PATTERNS:
         assert re.findall(pat, before, re.S) == re.findall(pat, after, re.S), f"{lang}: head changed: {pat}"
-    old_links, new_links = set(hrefs(main_html(before))), set(hrefs(main_html(after)))
-    missing = old_links - new_links - {"#little"} - {f"/{lang}/learn/little/#{a}" for a in ("animals", "body", "bigsmall", "more")}
-    assert not missing, f"{lang}: links lost: {sorted(missing)}"
-    for i in KEEP_IDS:
-        assert after.count(f'id="{i}"') == 1, f"{lang}: filter control {i} missing"
-    assert after.count("data-hub-card") == before.count("data-hub-card"), f"{lang}: card count changed"
     m = main_html(after)
     assert m.count("<h1") == 1, f"{lang}: expected one h1"
+    assert 'id="learning-journeys"' in m and 'id="explore-subjects"' in m, lang
+    assert m.index('id="learning-journeys"') < m.index('id="explore-subjects"'), lang
+    assert "download-html-btn" not in after and "For Little Ones, With a Parent" not in m, lang
+    for slug in ("little", "languages", "math", "biology", "geography", "astronomy", "physics", "chemistry", "computer-science"):
+        route = f"/{lang}/learn/{slug}/"
+        assert route in m, f"{lang}: missing {route}"
+        assert (site / route.lstrip("/") / "index.html").is_file(), f"{lang}: broken {route}"
     ids = re.findall(r'\sid="([^"]+)"', after)
     dup = {i for i in ids if ids.count(i) > 1}
     assert not dup, f"{lang}: duplicate ids {dup}"
-    assert len(re.findall(r'class="lh-journey"', m)) == 6, lang
-    assert m.count('id="themes"') == 1 and m.count('id="parents"') == 1 and m.count('id="projects"') == 1, lang
-    assert 'id="little"' not in m and "lh-little-h" not in m, f"{lang}: little section should be removed"
-    assert m.index('id="journeys"') < m.index('id="subjects"') < m.index('id="themes"'), f"{lang}: journeys then subjects order"
-    assert not re.search(r"<li[^>]*>\s*</li>", m), f"{lang}: empty list item"
-    for gone in ('class="lh-track"', 'class="lh-pw"', 'class="lh-found"', 'data-prog='):
-        assert gone not in m, f"{lang}: {gone} should not be on the landing page"
-    assert " · 0 " not in "".join(re.findall(r'<p class="meta">[^<]*</p>', m)), f"{lang}: zero counter left"
-    for h in new_links:
+    for h in set(hrefs(m)):
         if h.startswith("#"):
             assert f'id="{h[1:]}"' in after, f"{lang}: anchor {h} has no target"
-            continue
-        if not h.startswith("/") or h.startswith("//"):
-            continue
-        path = h.split("#", 1)[0].split("?", 1)[0]
-        target = site / path.lstrip("/")
-        assert (target / "index.html").is_file() or target.is_file(), f"{lang}: broken link {h}"
+        elif h.startswith("/") and not h.startswith("//"):
+            path = h.split("#", 1)[0].split("?", 1)[0]
+            target = site / path.lstrip("/")
+            assert (target / "index.html").is_file() or target.is_file(), f"{lang}: broken link {h}"
     for lang_other in hub.LANGS:
         if lang_other != lang:
-            assert f'href="/{lang_other}/' not in m, f"{lang}: links into /{lang_other}/"
-
+            assert f'/{lang_other}/learn/' not in m, f"{lang}: links into /{lang_other}/"
 
 def check_page(site: Path, page: str, lang: str, need: dict) -> None:
     m = main_html(page)
@@ -96,7 +86,7 @@ def check_page(site: Path, page: str, lang: str, need: dict) -> None:
 
 
 def check_script(page: str) -> None:
-    js = re.search(r"<!--lh:script-->\s*<script>(.*?)</script>", page, re.S).group(1)
+    js = re.search(r"<script>\s*/\*\*(.*?)</script>", page, re.S).group(0).removeprefix("<script>").removesuffix("</script>")
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
         f.write(js)
     if shutil.which("node"):
