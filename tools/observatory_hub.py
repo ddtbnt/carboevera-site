@@ -223,7 +223,10 @@ def hub_page(out_site, lang, records):
     status_labels = {s: t["status_"+s] for s in statuses}
     body = f"""<style>{HUB_CSS}
 .obs-wrap{{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}}
-.cehub-thumb{{display:block}}.cehub-thumb img{{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}}
+.cehub-thumb{{display:block}}.cehub-thumb img{{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block;border-radius:12px}}
+.obs-wrap .cehub-grid.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}}
+@media(max-width:1024px){{.obs-wrap .cehub-grid.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+@media(max-width:640px){{.obs-wrap .cehub-grid.obs-wrap .cehub-grid.obs-grid3{{grid-template-columns:1fr}}}}
 </style>
 <main id="main" data-ce-kind="observatory-home"><section class="block"><div class="wrap obs-wrap">
 <p class="eyebrow" style="color:var(--gold2)">{E(t['eyebrow'])}</p>
@@ -243,7 +246,7 @@ def hub_page(out_site, lang, records):
 <button type="button" class="cehub-reset" id="obsReset">{E(t['reset'])}</button>
 <span class="cehub-count" id="obsCount" data-word="{E(t['stories'])}" role="status"></span>
 </div>
-<div class="cehub-grid" id="obsGrid"></div>
+<div class="cehub-grid obs-grid3" id="obsGrid"></div>
 <p id="obsEmpty" hidden>{E(t['empty'])}</p>
 <p><button type="button" class="cehub-more" id="obsMore" hidden>{E(t['more'])}</button></p>
 <noscript><ul>{noscript}</ul></noscript>
@@ -253,7 +256,7 @@ def hub_page(out_site, lang, records):
 <div class="cehub-paths">{path_html}</div>
 <p><a href="/{lang}/wiki/">Wiki →</a> · <a href="/{lang}/learn/">Learn →</a></p>
 <h2 class="sec">{E(t['recent'])}</h2>
-<div class="cehub-grid">{recent_html}</div>
+<div class="cehub-grid obs-grid3">{recent_html}</div>
 <p style="color:var(--text-muted)">{E(t['note'])}</p>
 </div></section></main>
 <script>
