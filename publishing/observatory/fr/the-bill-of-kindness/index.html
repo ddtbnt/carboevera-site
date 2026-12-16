@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="preface";window.CE_CONTENT_ID="preface";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
+<title>La facture de la gentillesse | CarboEvera</title><meta name="description" content="Un orage détruit la serre et les graines précieuses de l&#x27;oncle Henri, le jardinier le plus gentil — histoire 05, la dernière de la série Chance – Malchance : faire le bien garantit-il le bien en retour ?"><link rel="canonical" href="https://carboevera.com/fr/observatory/the-bill-of-kindness/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/observatory/the-bill-of-kindness/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/observatory/the-bill-of-kindness/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/observatory/the-bill-of-kindness/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/observatory/the-bill-of-kindness/"><meta property="og:type" content="article"><meta property="og:title" content="La facture de la gentillesse"><meta property="og:description" content="Un orage détruit la serre et les graines précieuses de l&#x27;oncle Henri, le jardinier le plus gentil — histoire 05, la dernière de la série Chance – Malchance : faire le bien garantit-il le bien en retour ?"><meta property="og:url" content="https://carboevera.com/fr/observatory/the-bill-of-kindness/"><meta property="og:image" content="https://carboevera.com/observatory/assets/the-bill-of-kindness.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://carboevera.com/observatory/assets/the-bill-of-kindness.jpg"><style>
+.obs-wrap{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}
+.obs-hero{padding:2.2rem 0 1rem}.obs-hero h1{font-size:2em;line-height:1.2;margin:.3em 0}
+.obs-kicker{letter-spacing:.12em;text-transform:uppercase;font-size:.72em;opacity:.75}
+.obs-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0}
+.obs-domain,.obs-card{border:1px solid var(--border,#8884);border-radius:16px;padding:1.1rem;background:var(--surface,transparent)}
+.obs-domain button{all:unset;cursor:pointer;display:block;width:100%}
+.obs-count{font-size:.8em;opacity:.75}.obs-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.obs-toolbar input,.obs-toolbar select{font:inherit;font-size:.85em;padding:.5em .8em;border-radius:999px;border:1px solid var(--border,#8888);background:transparent;color:inherit}
+.obs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.obs-card h3{margin:.4em 0}.obs-q{font-style:italic}.obs-meta{font-size:.75em;opacity:.8}
+.obs-pill{display:inline-block;border:1px solid var(--border,#8888);border-radius:999px;padding:.05em .7em;margin:.15em;font-size:.72em}
+.obs-article p{margin:0 0 1em;overflow-wrap:anywhere}.obs-article a,.obs-article li{overflow-wrap:anywhere}.obs-layer{border-left:4px solid var(--gold2,#c9a227);padding:.4rem 1rem;margin:1rem 0}
+.obs-boundary{border:1px dashed var(--border,#8888);border-radius:16px;padding:1rem}
+.obs-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2rem 0}
+.obs-fontbtn{font:inherit;border:1px solid var(--border,#8888);background:transparent;color:inherit;border-radius:999px;padding:.2em .9em;cursor:pointer}
+.obs-part-label{display:inline-block;letter-spacing:.12em;text-transform:uppercase;font-size:.72em;font-weight:700;border:1px solid var(--gold2,#c9a227);color:var(--gold2,#c9a227);border-radius:999px;padding:.25em 1em;margin:1.2rem 0 .4rem}
+.obs-story-part{border:1px solid var(--border,#8884);border-radius:20px;padding:1.2rem 1.4rem;background:var(--surface,transparent)}
+.obs-end{text-align:center;letter-spacing:.2em;opacity:.75;margin:1.4rem 0 .2rem}
+.obs-divider{border:0;border-top:3px double var(--gold2,#c9a227);margin:2.6rem 0 0}
+.obs-cover{margin:1.2rem 0}.obs-cover img{width:100%;height:auto;display:block;border-radius:16px}
+.obs-cover figcaption{font-size:.8em;opacity:.8;margin-top:.45rem;text-align:center}
+.cehub-thumb{display:block}.cehub-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
+.obs-print-head{display:none}
+@media print{
+ @page{margin:18mm 16mm}
+ body *{visibility:hidden}
+ .obs-story-part,.obs-story-part *{visibility:visible}
+ .obs-story-part{position:absolute;inset:0 auto auto 0;width:100%;border:0;border-radius:0;padding:0;background:#fff;color:#111;font-size:12pt;line-height:1.65}
+ .obs-story-part a{color:#111;text-decoration:none}
+ .obs-print-head{display:block;visibility:visible;margin-bottom:1.2rem}
+ .obs-print-head h1{font-size:20pt;margin:.2em 0}
+ .obs-print-head p{font-size:10pt;color:#444;margin:.2em 0}
+ .obs-cover img{max-height:82mm;object-fit:cover;border-radius:0}
+ .obs-cover figcaption{font-size:9pt;color:#444}
+ .obs-no-print{display:none!important}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "La facture de la gentillesse", "description": "Un orage détruit la serre et les graines précieuses de l'oncle Henri, le jardinier le plus gentil — histoire 05, la dernière de la série Chance – Malchance : faire le bien garantit-il le bien en retour ?", "inLanguage": "fr", "url": "https://carboevera.com/fr/observatory/the-bill-of-kindness/", "isPartOf": {"@type": "CollectionPage", "url": "https://carboevera.com/fr/observatory/"}, "image": "https://carboevera.com/observatory/assets/the-bill-of-kindness.jpg"}</script></head>
+<body data-era="brand">
+<a class="skip-link" href="#main">Aller au contenu principal</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/fr/">Carbo<span>Evera</span></a>
+<nav aria-label="Navigation principale">
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Bibliothèque ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Bibliothèque"><div class="mega-head"><span class="t">📚 Bibliothèque</span><span class="s">10 livres · 30 sagas · 4,54 milliards d’années</span><button class="x" id="megaClose" aria-label="Fermer le menu de la bibliothèque">✕</button></div><div class="mega-grid"><a class="mega-preface" href="/fr/preface/">📖 Préface — à lire d’abord</a><div class="mega-vol" style="--era:#7C5CFF"><a href="/fr/ages/vol-000/"><img class="vic" data-icon="vol-000" alt="" width="76" height="76"><span><span class="vn">Livre 1 · Avant la Terre</span><span class="vw">Il y a 4,6 milliards d’années</span></span></a><ul><li><a href="/fr/sagas/saga-001/"><b>1</b>L’étoile qui nous a faits</a></li><li><a href="/fr/sagas/saga-002/"><b>2</b>La poussière qui se rassemble</a></li><li><a href="/fr/sagas/saga-003/"><b>3</b>Un jeune Soleil doré</a></li></ul></div><div class="mega-vol" style="--era:#E4572E"><a href="/fr/ages/vol-001/"><img class="vic" data-icon="vol-001" alt="" width="76" height="76"><span><span class="vn">Livre 2 · Hadéen</span><span class="vw">Il y a 4,54 à 4,0 milliards d’années</span></span></a><ul><li><a href="/fr/sagas/saga-004/"><b>4</b>Le monde en fusion</a></li><li><a href="/fr/sagas/saga-005/"><b>5</b>Quand les océans sont tombés</a></li><li><a href="/fr/sagas/saga-006/"><b>6</b>Le premier rivage tranquille</a></li></ul></div><div class="mega-vol" style="--era:#2EA6C9"><a href="/fr/ages/vol-002/"><img class="vic" data-icon="vol-002" alt="" width="76" height="76"><span><span class="vn">Livre 3 · Archéen</span><span class="vw">Il y a 4,0 à 2,5 milliards d’années</span></span></a><ul><li><a href="/fr/sagas/saga-007/"><b>7</b>La mer chaude et peu profonde</a></li><li><a href="/fr/sagas/saga-008/"><b>8</b>La première copie</a></li><li><a href="/fr/sagas/saga-009/"><b>9</b>Les tapis verts</a></li></ul></div><div class="mega-vol" style="--era:#5B8DEF"><a href="/fr/ages/vol-003/"><img class="vic" data-icon="vol-003" alt="" width="76" height="76"><span><span class="vn">Livre 4 · Protérozoïque</span><span class="vw">Il y a 2,5 milliards à 541 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-010/"><b>10</b>Le grand souffle</a></li><li><a href="/fr/sagas/saga-011/"><b>11</b>Des cellules dans les cellules</a></li><li><a href="/fr/sagas/saga-012/"><b>12</b>Le monde gelé</a></li></ul></div><div class="mega-vol" style="--era:#4CAF7D"><a href="/fr/ages/vol-004/"><img class="vic" data-icon="vol-004" alt="" width="76" height="76"><span><span class="vn">Livre 5 · Paléozoïque</span><span class="vw">Il y a 541 à 252 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-013/"><b>13</b>Coquilles et yeux</a></li><li><a href="/fr/sagas/saga-014/"><b>14</b>Les premières forêts</a></li><li><a href="/fr/sagas/saga-015/"><b>15</b>Des pieds sur le rivage</a></li></ul></div><div class="mega-vol" style="--era:#D9A441"><a href="/fr/ages/vol-005/"><img class="vic" data-icon="vol-005" alt="" width="76" height="76"><span><span class="vn">Livre 6 · Mésozoïque</span><span class="vw">Il y a 252 à 66 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-016/"><b>16</b>L’âge des géants</a></li><li><a href="/fr/sagas/saga-017/"><b>17</b>Des ailes</a></li><li><a href="/fr/sagas/saga-018/"><b>18</b>Le jour où le ciel est tombé</a></li></ul></div><div class="mega-vol" style="--era:#E07B39"><a href="/fr/ages/vol-006/"><img class="vic" data-icon="vol-006" alt="" width="76" height="76"><span><span class="vn">Livre 7 · Paléogène</span><span class="vw">Il y a 66 à 23 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-019/"><b>19</b>Petits et chauds</a></li><li><a href="/fr/sagas/saga-020/"><b>20</b>Le retour des forêts</a></li><li><a href="/fr/sagas/saga-021/"><b>21</b>Les premiers primates</a></li></ul></div><div class="mega-vol" style="--era:#B59A5B"><a href="/fr/ages/vol-007/"><img class="vic" data-icon="vol-007" alt="" width="76" height="76"><span><span class="vn">Livre 8 · Néogène</span><span class="vw">Il y a 23 à 2,6 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-022/"><b>22</b>L’herbe qui s’étend</a></li><li><a href="/fr/sagas/saga-023/"><b>23</b>Se tenir debout</a></li><li><a href="/fr/sagas/saga-024/"><b>24</b>Le singe curieux</a></li></ul></div><div class="mega-vol" style="--era:#4E9BD8"><a href="/fr/ages/vol-008/"><img class="vic" data-icon="vol-008" alt="" width="76" height="76"><span><span class="vn">Livre 9 · Quaternaire</span><span class="vw">Il y a 2,6 millions d’années à aujourd’hui</span></span></a><ul><li><a href="/fr/sagas/saga-025/"><b>25</b>Le feu et la glace</a></li><li><a href="/fr/sagas/saga-026/"><b>26</b>Les conteurs</a></li><li><a href="/fr/sagas/saga-027/"><b>27</b>L’Enfant des étoiles</a></li></ul></div><div class="mega-vol" style="--era:#6C7BFF"><a href="/fr/ages/vol-009/"><img class="vic" data-icon="vol-009" alt="" width="76" height="76"><span><span class="vn">Livre 10 · L’humanité et au-delà</span><span class="vw">Aujourd’hui – demain</span></span></a><ul><li><a href="/fr/sagas/saga-028/"><b>28</b>Le monde tissé</a></li><li><a href="/fr/sagas/saga-029/"><b>29</b>Les gardiens</a></li><li><a href="/fr/sagas/saga-030/"><b>30</b>Plus loin</a></li></ul></div></div></div></span>
+<a class="desk" href="/fr/read/">Lire</a><a class="desk" href="/fr/learn/">Apprendre</a><a class="desk" href="/fr/adventure/">Jouer et découvrir</a><a class="desk" href="/fr/feedback/">Avis</a><a class="desk" href="/fr/about/">À propos</a>
+<a data-knowledge-review class="desk" href="/fr/wiki/">Encyclopédie</a><a class="desk" href="/fr/observatory/">Observatoire</a><span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choisir le thème">🎨 <span class="tlabel">Thème</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Choisir le thème">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Bleu classique<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>Blanc<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Sombre<span class="check" aria-hidden="true"></span></button>
+</span></span>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Langue"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> FR <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Choisir la langue">
+<a href="/en/observatory/the-bill-of-kindness/" data-ce-lang="en"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/observatory/the-bill-of-kindness/" data-ce-lang="vi"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/observatory/the-bill-of-kindness/" data-ce-lang="fr" aria-current="true"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<hr class="lang-div">
+<div class="lang-soon-label">Bientôt disponible</div>
+<span class="lang-soon">🇨🇳 简体中文</span>
+<span class="lang-soon">🇯🇵 日本語</span>
+<a class="lang-vote" href="/fr/feedback/">Votez pour la prochaine langue →</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+</nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Fermer le menu">✕</button>
+<h3 style="margin-top:0">CarboEvera</h3>
+<a href="/fr/">Accueil de la bibliothèque</a><a href="/fr/preface/">📖 Préface — à lire d’abord</a><a href="/fr/read/">Salle de lecture</a><a href="/fr/adventure/">Jouer et découvrir</a><a href="/fr/dashboard/">🌱 Mon voyage</a><a href="/fr/about/">À propos</a><h3><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Livre 1 — Avant la Terre</h3><a href="/fr/ages/vol-000/">Page du livre</a><a class="saga" href="/fr/sagas/saga-001/">1. L’étoile qui nous a faits</a><a class="saga" href="/fr/sagas/saga-002/">2. La poussière qui se rassemble</a><a class="saga" href="/fr/sagas/saga-003/">3. Un jeune Soleil doré</a><h3><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Livre 2 — Hadéen</h3><a href="/fr/ages/vol-001/">Page du livre</a><a class="saga" href="/fr/sagas/saga-004/">4. Le monde en fusion</a><a class="saga" href="/fr/sagas/saga-005/">5. Quand les océans sont tombés</a><a class="saga" href="/fr/sagas/saga-006/">6. Le premier rivage tranquille</a><h3><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Livre 3 — Archéen</h3><a href="/fr/ages/vol-002/">Page du livre</a><a class="saga" href="/fr/sagas/saga-007/">7. La mer chaude et peu profonde</a><a class="saga" href="/fr/sagas/saga-008/">8. La première copie</a><a class="saga" href="/fr/sagas/saga-009/">9. Les tapis verts</a><h3><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Livre 4 — Protérozoïque</h3><a href="/fr/ages/vol-003/">Page du livre</a><a class="saga" href="/fr/sagas/saga-010/">10. Le grand souffle</a><a class="saga" href="/fr/sagas/saga-011/">11. Des cellules dans les cellules</a><a class="saga" href="/fr/sagas/saga-012/">12. Le monde gelé</a><h3><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Livre 5 — Paléozoïque</h3><a href="/fr/ages/vol-004/">Page du livre</a><a class="saga" href="/fr/sagas/saga-013/">13. Coquilles et yeux</a><a class="saga" href="/fr/sagas/saga-014/">14. Les premières forêts</a><a class="saga" href="/fr/sagas/saga-015/">15. Des pieds sur le rivage</a><h3><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Livre 6 — Mésozoïque</h3><a href="/fr/ages/vol-005/">Page du livre</a><a class="saga" href="/fr/sagas/saga-016/">16. L’âge des géants</a><a class="saga" href="/fr/sagas/saga-017/">17. Des ailes</a><a class="saga" href="/fr/sagas/saga-018/">18. Le jour où le ciel est tombé</a><h3><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Livre 7 — Paléogène</h3><a href="/fr/ages/vol-006/">Page du livre</a><a class="saga" href="/fr/sagas/saga-019/">19. Petits et chauds</a><a class="saga" href="/fr/sagas/saga-020/">20. Le retour des forêts</a><a class="saga" href="/fr/sagas/saga-021/">21. Les premiers primates</a><h3><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Livre 8 — Néogène</h3><a href="/fr/ages/vol-007/">Page du livre</a><a class="saga" href="/fr/sagas/saga-022/">22. L’herbe qui s’étend</a><a class="saga" href="/fr/sagas/saga-023/">23. Se tenir debout</a><a class="saga" href="/fr/sagas/saga-024/">24. Le singe curieux</a><h3><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Livre 9 — Quaternaire</h3><a href="/fr/ages/vol-008/">Page du livre</a><a class="saga" href="/fr/sagas/saga-025/">25. Le feu et la glace</a><a class="saga" href="/fr/sagas/saga-026/">26. Les conteurs</a><a class="saga" href="/fr/sagas/saga-027/">27. L’Enfant des étoiles</a><h3><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Livre 10 — L’humanité et au-delà</h3><a href="/fr/ages/vol-009/">Page du livre</a><a class="saga" href="/fr/sagas/saga-028/">28. Le monde tissé</a><a class="saga" href="/fr/sagas/saga-029/">29. Les gardiens</a><a class="saga" href="/fr/sagas/saga-030/">30. Plus loin</a>
+</aside>
+
+<main id="main"><div class="obs-wrap obs-article" id="obsArticle">
+<p class="obs-meta"><a href="/fr/observatory/">Observatoire</a> · OBS-000028 ·
+Valeurs &amp; jugement · 10 min de lecture
+</p>
+<h1>La facture de la gentillesse</h1>
+<p><button class="obs-fontbtn" type="button" onclick="obsFont(-1)">A−</button>
+<button class="obs-fontbtn" type="button" onclick="obsFont(1)">A+</button></p><p><span class="obs-part-label">Partie I · L&#x27;histoire</span> <button class="obs-fontbtn obs-no-print" type="button" onclick="window.print()">⎙ Imprimer / Télécharger l&#x27;histoire en PDF</button></p><section class="obs-story-part"><div class="obs-print-head"><p>Observatoire CarboEvera · OBS-000028</p><h1>La facture de la gentillesse</h1><p>https://carboevera.com/fr/observatory/the-bill-of-kindness/ · 2026-12-16</p></div><h2>01 · L&#x27;histoire</h2>
+<p><em>Qui fait le bien reçoit le bien — la gentillesse est-elle une facture en attente de paiement ?</em></p>
+<p>Ce matin-là, le jardin derrière l&#x27;observatoire sentait la terre humide et les jeunes feuilles.</p>
+<p>Carbo était accroupi près d&#x27;un parterre, en train de poser soigneusement une petite étiquette à côté d&#x27;une plante qui venait de pousser. Sur l&#x27;étiquette, on lisait : <strong>Jeune plant numéro 27 – nom inconnu</strong>.</p>
+<p>Nitro se tenait à côté de lui, un arrosoir plus grand que son bras à la main.</p>
+<p>« Tu vas donner un nom à toutes les plantes d&#x27;ici ? »</p>
+<p>« Non. Je les numérote seulement pour ne pas les confondre. »</p>
+<p>« Alors si la plante numéro 27 pousse une feuille de plus, elle devient la numéro 28 ? »</p>
+<p>Carbo leva les yeux vers Nitro.</p>
+<p>« Non. Elle reste la numéro 27, avec simplement une feuille de plus. »</p>
+<p>Nitro hocha la tête, l&#x27;air d&#x27;avoir découvert un grand secret.</p>
+<p>« Tant mieux. Sinon ce jardin manquerait très vite de numéros. »</p>
+<p>Oxy éclata de rire. Byte continuait d&#x27;écrire, mais une nouvelle ligne était apparue sur l&#x27;écran : <em>Nitro : capable de perturber les activités de jardinage par des questions inutiles.</em></p>
+<p>De l&#x27;autre côté du jardin, l&#x27;oncle Henri réparait le toit de la serre. Il s&#x27;occupait du jardin depuis de nombreuses années. Il gardait toujours des graines pour ceux qui voulaient planter, montrait aux enfants comment reconnaître une terre sèche d&#x27;une terre humide, et ne se plaignait jamais quand ils renversaient un pot par accident.</p>
+<p>Carbo lui avait un jour demandé pourquoi il ne fermait pas l&#x27;armoire à graines à clé.</p>
+<p>Il avait seulement souri :</p>
+<p>« Les graines sont faites pour être plantées. Les laisser pour toujours dans une armoire serait du gâchis. »</p>
+<p>Ce jour-là, l&#x27;oncle Henri avait aussi promis d&#x27;emmener le groupe, l&#x27;après-midi, au site d&#x27;observation sur la colline. Un nouveau télescope y avait été installé, et ils pourraient voir un amas d&#x27;étoiles que Carbo attendait depuis des semaines.</p>
+<p>« Souvenez-vous, personne en retard cet après-midi ! » rappela Carbo à Nitro.</p>
+<p>« Je ne suis jamais en retard. »</p>
+<p>Oxy regarda Nitro.</p>
+<p>« La semaine dernière, tu es arrivé après toute la séance. »</p>
+<p>« Parce qu&#x27;elle a commencé plus tôt que prévu. »</p>
+<p>« L&#x27;horaire était écrit clairement la veille. »</p>
+<p>« Alors j&#x27;étais en retard par rapport à l&#x27;horaire, pas par rapport à ma propre prévision. »</p>
+<p>Byte arrêta d&#x27;écrire un instant.</p>
+<p>« Je recommande de ne pas utiliser Nitro comme horloge de référence. »</p>
+<p>Tout le groupe éclata de rire.</p>
+<p>Mais vers midi, le ciel changea soudain de couleur.</p>
+<p>Des nuages noirs arrivèrent très vite. Le vent balaya le jardin, faisant trembler les panneaux du toit. L&#x27;oncle Henri courut dans la serre pour fermer les fenêtres. Carbo et Oxy l&#x27;aidèrent à rentrer les petits plateaux de plantes.</p>
+<p>Une forte rafale siffla.</p>
+<p>Puis la pluie tomba à verse.</p>
+<p>L&#x27;orage ne dura pas longtemps, mais quand tout le monde ressortit, le jardin avait complètement changé. Une partie du toit de la serre avait été arrachée. De nombreux plateaux de plantes s&#x27;étaient renversés, la terre se répandant sur l&#x27;allée. Un jeune arbre planté depuis longtemps s&#x27;était cassé en deux. L&#x27;armoire en bois des graines était trempée d&#x27;eau de pluie.</p>
+<p>L&#x27;oncle Henri se tint immobile devant l&#x27;armoire.</p>
+<p>« Les vieilles graines… » dit-il doucement.</p>
+<p>Il ouvrit les tiroirs un à un. Certains sachets étaient encore intacts, mais beaucoup étaient complètement trempés. Parmi eux se trouvaient des graines qu&#x27;il avait gardées d&#x27;une plante qui ne poussait plus dans ce jardin depuis de nombreuses années.</p>
+<p>Carbo regarda l&#x27;arbre cassé à côté d&#x27;eux.</p>
+<p>« On peut le redresser, oncle Henri ? »</p>
+<p>L&#x27;oncle Henri secoua la tête.</p>
+<p>« Cet arbre ne peut plus être sauvé. Je m&#x27;en occupe depuis qu&#x27;il était tout petit. »</p>
+<p>Personne ne dit rien pendant un moment.</p>
+<p>Nitro se pencha et ramassa un plateau cassé.</p>
+<p>« Mais vous vous occupez de ce jardin pour tout le monde depuis si longtemps. Pourquoi le malheur devait-il tomber sur vous ? »</p>
+<p>L&#x27;oncle Henri sourit, mais son sourire semblait fatigué.</p>
+<p>« Le temps ne sait pas qui prend bien soin d&#x27;un jardin. »</p>
+<p>À ce moment-là, quelqu&#x27;un qui travaillait à proximité passa, regarda les dégâts et lâcha :</p>
+<p>« Une bonne personne, et ça lui arrive quand même ? Je croyais que qui fait le bien reçoit le bien ! »</p>
+<p>Cette remarque fit se retourner Carbo.</p>
+<p>« Mais l&#x27;oncle Henri n&#x27;a rien fait de mal. »</p>
+<p>La personne eut l&#x27;air un peu gênée.</p>
+<p>« Je répétais seulement ce que les gens disent. »</p>
+<p>Oxy regarda le toit arraché de la serre, puis les sachets de graines trempés.</p>
+<p>« Si un orage abîme un jardin, ce n&#x27;est pas parce que le jardinier n&#x27;était pas assez bon. »</p>
+<p>Nitro posa le plateau.</p>
+<p>« Alors, &quot;qui fait le bien reçoit le bien&quot;, c&#x27;est vrai ou pas ? »</p>
+<p>Carbo réfléchit un moment.</p>
+<p>« Je ne sais pas. Mais si être gentil garantissait vraiment la chance, l&#x27;oncle Henri devrait être la personne la plus chanceuse d&#x27;ici. »</p>
+<p>L&#x27;oncle Henri entendit cela et rit doucement.</p>
+<p>« Moi aussi, j&#x27;espérais autrefois que les choses fonctionnaient ainsi. »</p>
+<p>Puis il commença à dégager ce qui pouvait encore être sauvé.</p>
+<p>Carbo retroussa aussitôt ses manches.</p>
+<p>« On va vous aider ! »</p>
+<p>L&#x27;oncle Henri le regarda :</p>
+<p>« Merci. Mais ne forcez pas trop. Aidez pour ce que vous pouvez ; laissez le travail dangereux aux adultes. »</p><figure class="obs-cover"><img src="/observatory/assets/the-bill-of-kindness.webp" srcset="/observatory/assets/the-bill-of-kindness-thumb.webp 640w, /observatory/assets/the-bill-of-kindness.webp 1024w" sizes="(max-width:700px) 92vw, 1088px" alt="Illustration en noir et blanc : après l&#x27;orage, la serre en verre derrière eux, l&#x27;oncle Henri remettant un sachet de graines à Carbo près de l&#x27;armoire en bois, Nitro portant un plateau de jeunes plants, Oxy et Byte regardant." width="1024" height="768" loading="lazy" decoding="async"><figcaption>Après l&#x27;orage, le groupe reconstruit ensemble le jardin de l&#x27;oncle Henri — la gentillesse n&#x27;est pas une facture en attente de paiement.</figcaption></figure><p>Le groupe se répartit le travail. Oxy vérifia les plateaux encore intacts. Byte nota combien de graines pouvaient être sauvées. Nitro et Carbo déplacèrent les planches tombées hors de l&#x27;allée.</p>
+<p>Mais tout le monde ne pouvait pas rester.</p>
+<p>Certains devaient rentrer chez eux à cause du travail. Un autre dit qu&#x27;il ne savait pas réparer un toit, donc qu&#x27;il ne pouvait pas aider. Quelqu&#x27;un d&#x27;autre passa seulement prendre des nouvelles, puis partit.</p>
+<p>Nitro les regarda partir, fronçant un peu les sourcils.</p>
+<p>« L&#x27;oncle Henri a aidé tant de gens, et quand il a besoin d&#x27;aide, tout le monde ne reste pas. »</p>
+<p>Oxy ramassait les étiquettes de plantes tombées.</p>
+<p>« Ils ont peut-être du travail. Tous ceux qui partent ne sont pas sans cœur. »</p>
+<p>« Mais si tout le monde a une raison, qui va l&#x27;aider ? »</p>
+<p>Carbo ne répondit pas tout de suite. Il regarda le petit télescope dans sa mallette d&#x27;outils. Cet après-midi, il avait prévu de l&#x27;emporter sur la colline pour observer le nouvel amas d&#x27;étoiles avec tout le monde.</p>
+<p>Il posa la mallette.</p>
+<p>« Je vais rester encore un moment. »</p>
+<p>Nitro le regarda.</p>
+<p>« Tu ne montes pas sur la colline ? Tu attends cette séance d&#x27;observation depuis si longtemps. »</p>
+<p>« Je sais. »</p>
+<p>« Tu ne vas pas le regretter ? »</p>
+<p>Carbo regarda vers l&#x27;arbre cassé.</p>
+<p>« Si. Mais je veux quand même l&#x27;aider. »</p>
+<p>Nitro resta silencieux un moment, puis prit un petit marteau.</p>
+<p>« D&#x27;accord. Mais je te préviens, je ne suis pas doué pour réparer les toits. »</p>
+<p>« Tu dois seulement tenir la planche fermement. »</p>
+<p>« Ça, je peux. Je suis très doué pour tenir les choses. »</p>
+<p>Byte regarda la planche qui penchait dans les mains de Nitro.</p>
+<p>« Confirmé : la capacité actuelle à tenir la planche est instable. »</p>
+<p>« Byte ! Tu ne peux pas m&#x27;encourager une seule fois ? »</p>
+<p>« Je fournis des données véridiques. »</p>
+<p>Cette fois, même l&#x27;oncle Henri rit.</p>
+<p>En fin d&#x27;après-midi, ils avaient reconstruit une partie du toit. Les plateaux survivants avaient été déplacés dans un endroit sec. Certaines graines furent séchées avec soin, mais beaucoup de sachets ne pouvaient plus être utilisés.</p>
+<p>L&#x27;oncle Henri regarda l&#x27;armoire en bois déformée.</p>
+<p>« Je devrai peut-être recommencer depuis le début pour certaines variétés de graines. »</p>
+<p>Carbo demanda :</p>
+<p>« Vous êtes triste ? »</p>
+<p>« Oui. Certaines choses, une fois perdues, ne peuvent pas revenir exactement comme avant. Mais j&#x27;ai encore d&#x27;autres graines, et demain on pourra encore prendre soin du jardin. »</p>
+<p>Il regarda les enfants qui se reposaient près du seuil.</p>
+<p>« Aujourd&#x27;hui, j&#x27;ai reçu votre aide. Je vous en suis très reconnaissant. »</p>
+<p>Nitro s&#x27;assit d&#x27;un coup et essuya la terre de ses mains.</p>
+<p>« Alors, vous allez nous payer pour notre travail ? »</p>
+<p>Carbo se tourna vers lui :</p>
+<p>« Nitro ! »</p>
+<p>« Je demande sérieusement. On a travaillé tout l&#x27;après-midi. »</p>
+<p>L&#x27;oncle Henri rit :</p>
+<p>« Je peux vous offrir du gâteau à tous. »</p>
+<p>Nitro se redressa aussitôt.</p>
+<p>« Je retire ma question. J&#x27;ai travaillé entièrement par amour de la nature ! »</p>
+<p>Byte ajouta une note :</p>
+<p>« Nouvelle découverte : l&#x27;amour de la nature de Nitro peut augmenter en proportion de la quantité de gâteau. »</p>
+<p>Oxy rit si fort qu&#x27;elle faillit lâcher un plateau de plantes.</p>
+<p>Avant leur départ, l&#x27;oncle Henri donna à Carbo un petit sachet de graines.</p>
+<p>« Ce sont les graines de la plante à fleurs que je cultive toujours dans le coin du jardin. Emporte-les chez toi et essaie de les planter. »</p>
+<p>Carbo prit le sachet, puis regarda de nouveau l&#x27;armoire à graines abîmée.</p>
+<p>« Vous me donnez des graines, mais aujourd&#x27;hui vous avez perdu tant de choses. Je ne comprends toujours pas très bien. »</p>
+<p>L&#x27;oncle Henri réfléchit un moment.</p>
+<p>« Tu connais le dicton &quot;qui fait le bien reçoit le bien&quot;, n&#x27;est-ce pas ? »</p>
+<p>« Oui. Tout le monde l&#x27;a mentionné plusieurs fois aujourd&#x27;hui. »</p>
+<p>« Peut-être que les gens le disent parce qu&#x27;ils espèrent que de bonnes choses arriveront à ceux qui vivent avec gentillesse. Et quand quelqu&#x27;un est en difficulté, nous espérons aussi que quelqu&#x27;un viendra l&#x27;aider. Mais je ne pense pas que la gentillesse soit un billet garantissant que la vie se déroulera toujours sans encombre. »</p>
+<p>Carbo regarda le sachet de graines dans sa main.</p>
+<p>« Alors, si l&#x27;on fait quelque chose de bien et qu&#x27;on ne reçoit rien en retour ? »</p>
+<p>L&#x27;oncle Henri sourit.</p>
+<p>« Certaines bonnes actions n&#x27;apportent aucune récompense immédiate. Certaines ne sont jamais remboursées comme on l&#x27;attend. Mais cela ne les rend pas inutiles. »</p>
+<p>Sur le chemin du retour, Nitro réfléchissait encore.</p>
+<p>« Ça me semble toujours un peu injuste. »</p>
+<p>Oxy hocha la tête.</p>
+<p>« Moi aussi. L&#x27;oncle Henri a perdu quelque chose de très précieux. »</p>
+<p>Carbo tourna le sachet de graines dans sa main.</p>
+<p>« Peut-être qu&#x27;on ne peut pas rendre tout juste simplement en s&#x27;aidant les uns les autres. »</p>
+<p>Byte prit la parole :</p>
+<p>« Les données d&#x27;aujourd&#x27;hui montrent que le jardin a été partiellement restauré. Mais les graines abîmées ne peuvent toujours pas être récupérées. »</p>
+<p>Nitro regarda Byte.</p>
+<p>« Tu ne peux pas éviter de transformer une journée triste en rapport ? »</p>
+<p>« Je peux essayer. »</p>
+<p>Un moment plus tard, Byte continua :</p>
+<p>« Mais si on ne le note pas, la prochaine fois on risque d&#x27;oublier de ranger les graines dans un endroit étanche. »</p>
+<p>Nitro hocha la tête.</p>
+<p>« D&#x27;accord. Celle-là était utile. »</p>
+<p>Carbo regarda le ciel qui s&#x27;éclaircissait après l&#x27;orage.</p>
+<p>« On revient demain pour planter ? »</p>
+<p>« Oui ! » répondit Oxy.</p>
+<p>« Je viens aussi. Mais cette fois, j&#x27;apporterai du gâteau. » dit Nitro.</p>
+<p>Carbo rit :</p>
+<p>« Pour aider l&#x27;oncle Henri, ou pour t&#x27;aider toi-même ? »</p>
+<p>« Les deux. La gentillesse a aussi besoin d&#x27;énergie ! »</p>
+<p>Byte ajouta aussitôt une nouvelle ligne.</p>
+<p>« Hypothèse : le gâteau peut augmenter le temps de participation aux activités bénévoles. »</p>
+<p>Personne ne s&#x27;y opposa.</p>
+<p>Le sachet de graines dans la main de Carbo était très petit. Il ne pouvait pas ramener l&#x27;arbre cassé à la vie, ni remplacer les graines abîmées. Mais demain, il pourrait commencer quelque chose de nouveau.</p>
+<p>Et Carbo pensa soudain : peut-être que la gentillesse n&#x27;est pas une marchandise que l&#x27;on remet en attendant d&#x27;en recevoir une équivalente en retour.</p>
+<p>Mais sans gentillesse, après un orage, y aurait-il encore quelqu&#x27;un prêt à reconstruire le jardin ensemble ?</p><p class="obs-end">— Fin de l&#x27;histoire —</p></section><hr class="obs-divider"><p><span class="obs-part-label">Partie II · Explication et exploration</span></p><section class="obs-explain-part"><h2>02 · La question centrale</h2>
+<p>Faire le bien garantit-il que nous recevrons toujours de bons résultats en retour ? Et si une bonne personne rencontre le malheur, cela signifie-t-il qu&#x27;elle a fait quelque chose de mal ?</p>
+<h2>03 · Ce que dit — et ne dit pas — « qui fait le bien reçoit le bien »</h2>
+<p>Le dicton exprime une croyance et un espoir anciens : les personnes qui vivent avec gentillesse devraient être traitées avec gentillesse. Mais compris comme une loi certaine de la nature, il est faux : un orage se forme à partir des conditions atmosphériques, ne distingue pas les bonnes personnes des mauvaises, et les dégâts dépendent aussi du terrain, des bâtiments et de la préparation. Que l&#x27;oncle Henri perde des graines précieuses ne prouve ni qu&#x27;il manquait de gentillesse, ni qu&#x27;il méritait ce malheur. C&#x27;est l&#x27;histoire 05, la dernière des cinq histoires Chance – Malchance.</p>
+<h2>04 · Trois choses à distinguer</h2>
+<ul><li><strong>La chance morale (moral luck) :</strong> les résultats, et la façon dont les autres jugent une personne, sont parfois façonnés par des facteurs hors de son contrôle. Il faut séparer l&#x27;intention, l&#x27;action, les conditions et le résultat — ne jamais juger la valeur d&#x27;un acte ou d&#x27;une personne au seul résultat.</li><li><strong>La croyance en un monde juste :</strong> la tendance à croire que chacun reçoit ce qu&#x27;il mérite peut nous pousser à blâmer la victime au lieu de chercher les vraies causes. Quelqu&#x27;un qui ne peut pas rester aider n&#x27;est pas forcément sans cœur ; quelqu&#x27;un frappé par le malheur n&#x27;a pas forcément mal agi.</li><li><strong>La gentillesse n&#x27;est pas une transaction :</strong> l&#x27;entraide crée la confiance et des réseaux de soutien, mais ce n&#x27;est pas un contrat garantissant un remboursement. La gentillesse demande aussi de la lucidité et des limites — aider les autres ne signifie pas se sacrifier sans limite.</li></ul>
+<h2>05 · La limite</h2>
+<p>La gentillesse ne peut pas contrôler chaque événement, ramener l&#x27;arbre cassé à la vie ni restaurer les graines abîmées. Mais elle change la façon dont les gens affrontent les événements, se soutiennent et se relèvent : sauver les plantes vivantes, noter les dégâts, ranger les graines à l&#x27;abri de l&#x27;eau pour la prochaine fois. Si un acte gentil n&#x27;apporte ni chance ni remboursement, il peut encore avoir de la valeur — dans la façon dont nous choisissons de nous traiter les uns les autres dans un monde qui n&#x27;est pas toujours juste.</p>
+<h2>06 · Explorer plus loin</h2>
+<p>Lis davantage sur <a href="/fr/wiki/good-luck/">La chance</a>, <a href="/fr/wiki/bad-luck/">La malchance</a>, <a href="/fr/wiki/good/">Le bien</a> et <a href="/fr/wiki/relative/">Relatif</a> dans le Wiki CarboEvera. La série Chance – Malchance : histoire 01 <a href="/fr/observatory/story-001/">Nitro et le jour où l&#x27;univers s&#x27;est fâché</a>, histoire 02 <a href="/fr/observatory/story-002/">Carbo et le vaisseau qui s&#x27;est égaré</a>, histoire 03 <a href="/fr/observatory/an-unexpected-victory/">Une victoire inattendue</a>, histoire 04 <a href="/fr/observatory/nitros-perfect-plan/">Le plan parfait de Nitro</a>. La chance morale, l&#x27;équité, la responsabilité, les relations sociales et le biais d&#x27;attribution sont prévus comme futurs articles du Wiki.</p>
+</section><h3>Histoires liées</h3><ul><li><a href="/fr/observatory/story-001/">Nitro et le jour où l’univers s’est fâché</a></li><li><a href="/fr/observatory/story-002/">Carbo et le vaisseau qui s’est égaré</a></li><li><a href="/fr/observatory/the-strange-shadow-in-the-garden/">L&#x27;ombre étrange dans le jardin</a></li></ul>
+<nav class="obs-nav"><a href="/fr/observatory/nitros-perfect-plan/">← Histoire précédente: Le plan parfait de Nitro</a></nav></div></main><script>let obsScale=parseFloat(localStorage.getItem('ce-obs-scale')||'1');
+function obsFont(d){obsScale=Math.min(1.6,Math.max(.8,obsScale+d*.1));
+localStorage.setItem('ce-obs-scale',obsScale);applyObs();}
+function applyObs(){document.getElementById('obsArticle').style.fontSize=
+'calc(var(--ce-body-size) * '+obsScale+')';}applyObs();</script><footer class="site"><div class="wrap foot">
+<div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · L’Enfant des étoiles · Lecture gratuite · Tous droits réservés.</div>
+<div><a href="/fr/dashboard/">Mon voyage</a> · <a href="/fr/stats/">📊 Statistiques du site</a> · <a href="/fr/about/">À propos et confidentialité</a> · <a href="/fr/adventure/">Jouer et découvrir</a> · <a href="/fr/feedback/">Avis des lecteurs</a></div>
+</div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
+<script src="/icons-data.js" defer></script>
+<script src="/reader.js" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
+</body></html>
