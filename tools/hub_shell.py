@@ -49,6 +49,22 @@ CSS = """
 .wiki-meta ul{margin:6px 0;padding-left:1.2em}
 [hidden]{display:none!important}
 @media(max-width:640px){.cehub-grid,.wiki-grid,.cehub-disc,.wiki-disc,.cehub-paths,.wiki-paths{grid-template-columns:1fr}}
+/* Wiki hub grid standard (2026-12-16, Tho: same as Observatory):
+   desktop exactly 3 cards/row in the 78% frame, equal-height cards,
+   long text clamped with ellipsis, meta + Open link anchored to bottom. */
+.wiki-grid.wiki-grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.wiki-grid3 .wiki-card{height:100%;box-sizing:border-box}
+.wiki-grid3 .wiki-badges{align-content:flex-start;min-height:3.4em;max-height:3.4em;overflow:hidden}
+.wiki-grid3 .wiki-card h3,.wiki-grid3 .wiki-card>p:nth-of-type(1){display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+.wiki-grid3 .wiki-card h3{-webkit-line-clamp:2;line-clamp:2;line-height:1.3;min-height:2.6em}
+.wiki-grid3 .wiki-card>p:nth-of-type(1){-webkit-line-clamp:4;line-clamp:4;min-height:6.6em}
+.wiki-grid3 .wiki-card>p.wiki-badge{margin-top:auto}
+.wiki-grid3 .wiki-card .go{margin-top:0}
+@media(max-width:1024px){.wiki-grid.wiki-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.wiki-grid.wiki-grid3{grid-template-columns:1fr}
+.wiki-grid3 .wiki-badges{min-height:0;max-height:none}
+.wiki-grid3 .wiki-card h3,.wiki-grid3 .wiki-card>p:nth-of-type(1){min-height:0}}
+
 """
 
 # Diacritic-insensitive normaliser shared by every hub search.
