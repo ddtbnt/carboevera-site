@@ -83,8 +83,8 @@ CSS = """<style>
 .lx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .lx-card{border:1px solid var(--border,#334155);border-radius:18px;padding:20px;background:var(--surface,transparent)}
 .lx-icon{font-size:2em;font-weight:800}.lx select{width:100%;padding:10px;border-radius:10px;margin:4px 0 12px;font:inherit}
-.lx-chip{display:inline-block;border:1px solid var(--border,#334155);border-radius:999px;padding:4px 12px;margin:3px}
-.lx button{font:inherit;border-radius:12px;padding:8px 16px;cursor:pointer}
+.lx-chip{display:inline-block;text-decoration:none;color:inherit;background:transparent;cursor:pointer;font:inherit}border:1px solid var(--border,#334155);border-radius:999px;padding:4px 12px;margin:3px}
+.lx .lx-on{outline:2px solid currentColor;font-weight:700}.lx-dash p{margin:.35em 0}.lx button{font:inherit;border-radius:12px;padding:8px 16px;cursor:pointer}
 .lx .lx-big{font-size:1.6em;font-weight:800}.lx progress{width:100%;height:18px}
 .lx table{border-collapse:collapse;width:100%}.lx td,.lx th{border:1px solid var(--border,#334155);padding:8px;text-align:left}
 @media(max-width:640px){.lx h1{font-size:1.7em}}
@@ -94,8 +94,15 @@ JS = """<script>
 (function(){var K='ce-language-explorer.v1';
 function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
-var s=Object.assign({learning:'en',support:document.documentElement.lang,mode:'assisted',age:'9-11',done:{}},load());
-function apply(){['learning','support','mode','age'].forEach(function(f){var el=document.getElementById('lx-'+f);if(el)el.value=s[f];});
+var ui=document.documentElement.lang||'en';
+var s=Object.assign({learning:'en',mode:'assisted',done:{}},load());
+s.support=ui; /* support language follows the user's site language choice, no config table */
+var pageLearning=document.querySelector('[data-lx-learning]');if(pageLearning)s.learning=pageLearning.dataset.lxLearning;
+else if(!s.learning||s.learning===ui)s.learning=(ui==='en'?'fr':'en');
+function apply(){document.querySelectorAll('[data-lx-mode-btn]').forEach(function(b){
+  var on=b.dataset.lxModeBtn===s.mode;b.setAttribute('aria-pressed',on);b.classList.toggle('lx-on',on);});
+ document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){
+  b.classList.toggle('lx-on',b.dataset.lxLearningChip===s.learning);});
  document.querySelectorAll('[data-lx-mode-note]').forEach(function(el){el.style.display=el.dataset.lxModeNote===s.mode?'':'none';});
  document.querySelectorAll('[data-lx-expr]').forEach(function(el){var c=el.dataset.lxExpr;
   el.style.display=(s.mode==='comparative'||c===s.learning||(s.mode!=='immersion'&&c===s.support))?'':'none';});
@@ -104,8 +111,10 @@ function apply(){['learning','support','mode','age'].forEach(function(f){var el=
   b.textContent=on?b.dataset.doneLabel:b.dataset.todoLabel;b.setAttribute('aria-pressed',on);});
  var bar=document.getElementById('lx-progress');if(bar){bar.max=Math.max(total,1);bar.value=done;}
  var txt=document.getElementById('lx-progress-text');if(txt)txt.textContent=done+' / '+total;}
-['learning','support','mode','age'].forEach(function(f){var el=document.getElementById('lx-'+f);
- if(el)el.addEventListener('change',function(){s[f]=el.value;save(s);apply();});});
+document.querySelectorAll('[data-lx-mode-btn]').forEach(function(b){b.addEventListener('click',function(){
+ s.mode=b.dataset.lxModeBtn;save(s);apply();});});
+document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){b.addEventListener('click',function(){
+ s.learning=b.dataset.lxLearningChip;save(s);});});
 document.querySelectorAll('[data-lx-complete]').forEach(function(b){b.addEventListener('click',function(){
  s.done[b.dataset.lxComplete]=!s.done[b.dataset.lxComplete];save(s);apply();});});
 document.querySelectorAll('[data-lx-speak]').forEach(function(b){b.addEventListener('click',function(){
@@ -117,19 +126,24 @@ document.querySelectorAll('[data-lx-quiz]').forEach(function(q){q.querySelectorA
 apply();})();
 </script>"""
 
-def config_html(ui):
+def dashboard_html(ui, learning=None):
+    """Compact dashboard only: no configuration table. Interface + support
+    language follow the user's site language (route locale) automatically;
+    learning language is chosen by opening a language card/engine."""
     u = UI[ui]
-    def opts(vals, labels):
-        return "".join(f'<option value="{v}">{E(l)}</option>' for v, l in zip(vals, labels))
-    return f"""<section class="lx-card" aria-label="{E(u['config'])}"><h2>{E(u['config'])}</h2>
-<p>{E(u['ui'])}: <strong>{NAMES[ui]}</strong> · {E(u['learning'])} ≠ {E(u['support'])} ≠ {E(u['ui'])}</p>
-<label>{E(u['learning'])}<select id="lx-learning">{opts(['en','fr','vi'],[NAMES[c] for c in ('en','fr','vi')])}</select></label>
-<label>{E(u['support'])}<select id="lx-support">{opts(['en','fr','vi'],[NAMES[c] for c in ('en','fr','vi')])}</select></label>
-<label>{E(u['mode'])}<select id="lx-mode">{opts(REGISTRY['modes'],[u['modes'][m] for m in REGISTRY['modes']])}</select></label>
-<label>{E(u['age'])}<select id="lx-age">{opts(['3-5','6-8','9-11','12-14','15-18','18+'],u['ages'])}</select></label>
+    chips = "".join(
+        f'<a class="lx-chip" data-lx-learning-chip="{c}" href="/{ui}/learn/languages/{r}/">{NAMES[c]}</a>'
+        for c, r in (("en", "english"), ("fr", "french"), ("vi", "vietnamese")))
+    modes = "".join(
+        f'<button type="button" class="lx-chip" data-lx-mode-btn="{m}" aria-pressed="false">{E(u["modes"][m])}</button>'
+        for m in REGISTRY["modes"])
+    attr = f' data-lx-learning="{learning}"' if learning else ""
+    return f"""<section class="lx-card lx-dash" aria-label="{E(u['dashboard'])}"{attr}>
+<p class="lx-dash-row"><strong>{E(u['learning'])}:</strong> {chips}</p>
+<p class="lx-dash-row"><strong>{E(u['mode'])}:</strong> {modes}</p>
 {''.join(f'<p data-lx-mode-note="{m}">{E(u["mode_note"][m])}</p>' for m in REGISTRY['modes'])}
-<h3>{E(u['dashboard'])} · {E(u['progress'])}</h3><progress id="lx-progress" value="0" max="1"></progress>
-<p id="lx-progress-text">0 / 0</p></section>"""
+<p class="lx-dash-row"><strong>{E(u['progress'])}:</strong> <span id="lx-progress-text">0 / 0</span></p>
+<progress id="lx-progress" value="0" max="1"></progress></section>"""
 
 def concepts_html(ui):
     u = UI[ui]; out = [f"<h2>{E(u['concepts'])}</h2>"]
@@ -176,7 +190,7 @@ def entry_main(ui):
 <p>{len(lang['domains'])} {E(u['domains'])}</p>
 <a href="/{ui}/learn/languages/{lang['route']}/">{E(u['open'])} →</a></article>""")
     return f"""<main class="lx">{CSS}<h1>{E(u['title'])}</h1><p>{E(u['lead'])}</p>
-{config_html(ui)}<h2>{E(u['learning'])}</h2><div class="lx-grid">{''.join(cards)}</div>
+{dashboard_html(ui)}<h2>{E(u['learning'])}</h2><div class="lx-grid">{''.join(cards)}</div>
 {concepts_html(ui)}<h2>{E(u['next'])}</h2><div class="lx-grid">
 {''.join(ACTIVITY[c].format(btn=complete_btn(ui, ACT_ID[c])) for c in ('en','fr','vi'))}</div>{JS}</main>"""
 
@@ -185,7 +199,7 @@ def engine_main(ui, lang):
     domains = "".join(f'<span class="lx-chip">{i+1}. {E(d)}</span>' for i, d in enumerate(lang["domains"]))
     return f"""<main class="lx">{CSS}<p><a href="/{ui}/learn/languages/">← {E(u['title'])}</a></p>
 <h1><span style="color:{lang['color']}">{lang['icon']}</span> {lang['native_name']}</h1>
-<p>{E(u['engine'][code])}</p>{config_html(ui)}
+<p>{E(u['engine'][code])}</p>{dashboard_html(ui, code)}
 <h2>{E(u['domains'])}</h2><p>{domains}</p>
 <h2>{E(u['next'])}</h2>{ACTIVITY[code].format(btn=complete_btn(ui, ACT_ID[code]))}
 {concepts_html(ui)}{JS}</main>"""

@@ -55,22 +55,19 @@
 .lx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .lx-card{border:1px solid var(--border,#334155);border-radius:18px;padding:20px;background:var(--surface,transparent)}
 .lx-icon{font-size:2em;font-weight:800}.lx select{width:100%;padding:10px;border-radius:10px;margin:4px 0 12px;font:inherit}
-.lx-chip{display:inline-block;border:1px solid var(--border,#334155);border-radius:999px;padding:4px 12px;margin:3px}
-.lx button{font:inherit;border-radius:12px;padding:8px 16px;cursor:pointer}
+.lx-chip{display:inline-block;text-decoration:none;color:inherit;background:transparent;cursor:pointer;font:inherit}border:1px solid var(--border,#334155);border-radius:999px;padding:4px 12px;margin:3px}
+.lx .lx-on{outline:2px solid currentColor;font-weight:700}.lx-dash p{margin:.35em 0}.lx button{font:inherit;border-radius:12px;padding:8px 16px;cursor:pointer}
 .lx .lx-big{font-size:1.6em;font-weight:800}.lx progress{width:100%;height:18px}
 .lx table{border-collapse:collapse;width:100%}.lx td,.lx th{border:1px solid var(--border,#334155);padding:8px;text-align:left}
 @media(max-width:640px){.lx h1{font-size:1.7em}}
 </style><p><a href="/fr/learn/languages/">← Explorateur des Langues</a></p>
 <h1><span style="color:#7C3AED">Éé</span> Français</h1>
-<p>Français — phonétique, genre, conjugaison, accord</p><section class="lx-card" aria-label="Configuration d&#x27;apprentissage"><h2>Configuration d&#x27;apprentissage</h2>
-<p>Langue d&#x27;interface: <strong>Français</strong> · Langue apprise ≠ Langue de soutien ≠ Langue d&#x27;interface</p>
-<label>Langue apprise<select id="lx-learning"><option value="en">English</option><option value="fr">Français</option><option value="vi">Tiếng Việt</option></select></label>
-<label>Langue de soutien<select id="lx-support"><option value="en">English</option><option value="fr">Français</option><option value="vi">Tiếng Việt</option></select></label>
-<label>Mode d&#x27;apprentissage<select id="lx-mode"><option value="immersion">Immersion</option><option value="bilingual">Bilingue</option><option value="assisted">Apprentissage assisté</option><option value="comparative">Linguistique comparative</option></select></label>
-<label>Parcours par âge<select id="lx-age"><option value="3-5">3–5 ans</option><option value="6-8">6–8 ans</option><option value="9-11">9–11 ans</option><option value="12-14">12–14 ans</option><option value="15-18">15–18 ans</option><option value="18+">18+</option></select></label>
+<p>Français — phonétique, genre, conjugaison, accord</p><section class="lx-card lx-dash" aria-label="Tableau de bord" data-lx-learning="fr">
+<p class="lx-dash-row"><strong>Langue apprise:</strong> <a class="lx-chip" data-lx-learning-chip="en" href="/fr/learn/languages/english/">English</a><a class="lx-chip" data-lx-learning-chip="fr" href="/fr/learn/languages/french/">Français</a><a class="lx-chip" data-lx-learning-chip="vi" href="/fr/learn/languages/vietnamese/">Tiếng Việt</a></p>
+<p class="lx-dash-row"><strong>Mode d&#x27;apprentissage:</strong> <button type="button" class="lx-chip" data-lx-mode-btn="immersion" aria-pressed="false">Immersion</button><button type="button" class="lx-chip" data-lx-mode-btn="bilingual" aria-pressed="false">Bilingue</button><button type="button" class="lx-chip" data-lx-mode-btn="assisted" aria-pressed="false">Apprentissage assisté</button><button type="button" class="lx-chip" data-lx-mode-btn="comparative" aria-pressed="false">Linguistique comparative</button></p>
 <p data-lx-mode-note="immersion">Uniquement la langue apprise, pour comprendre directement.</p><p data-lx-mode-note="bilingual">Langue apprise et langue de soutien côte à côte.</p><p data-lx-mode-note="assisted">La langue apprise d&#x27;abord ; le soutien explique les difficultés.</p><p data-lx-mode-note="comparative">Comparer 2–3 langues : mots, sons, grammaire, sens.</p>
-<h3>Tableau de bord · Progression</h3><progress id="lx-progress" value="0" max="1"></progress>
-<p id="lx-progress-text">0 / 0</p></section>
+<p class="lx-dash-row"><strong>Progression:</strong> <span id="lx-progress-text">0 / 0</span></p>
+<progress id="lx-progress" value="0" max="1"></progress></section>
 <h2>Domaines d&#x27;apprentissage</h2><p><span class="lx-chip">1. Alphabet &amp; Letter Recognition</span><span class="lx-chip">2. Phonétique</span><span class="lx-chip">3. Graphème-Phonème Relationships</span><span class="lx-chip">4. Pronunciation &amp; Listening</span><span class="lx-chip">5. Syllabification</span><span class="lx-chip">6. Word Formation</span><span class="lx-chip">7. Racines, Préfixes &amp; Suffixes</span><span class="lx-chip">8. Genre &amp; Nombre</span><span class="lx-chip">9. Conjugaison</span><span class="lx-chip">10. Accord</span><span class="lx-chip">11. Vocabulary &amp; Semantics</span><span class="lx-chip">12. Reading &amp; Writing</span><span class="lx-chip">13. Communication</span></p>
 <h2>Activité suivante recommandée</h2><section class="lx-card" data-lx-quiz data-ok="✓ Correct : nous sommes, vous êtes, ils sont." data-no="Réessaie : je suis, tu es, il est…">
 <h3>Conjugaison · être</h3><p>je suis · tu es · il/elle est · nous sommes · vous êtes · ils/elles sont.
@@ -106,8 +103,15 @@ Genre : <em>un arbre</em> (masculin), <em>une eau</em> (féminin) ; accord : <em
 (function(){var K='ce-language-explorer.v1';
 function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return{}}}
 function save(s){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
-var s=Object.assign({learning:'en',support:document.documentElement.lang,mode:'assisted',age:'9-11',done:{}},load());
-function apply(){['learning','support','mode','age'].forEach(function(f){var el=document.getElementById('lx-'+f);if(el)el.value=s[f];});
+var ui=document.documentElement.lang||'en';
+var s=Object.assign({learning:'en',mode:'assisted',done:{}},load());
+s.support=ui; /* support language follows the user's site language choice, no config table */
+var pageLearning=document.querySelector('[data-lx-learning]');if(pageLearning)s.learning=pageLearning.dataset.lxLearning;
+else if(!s.learning||s.learning===ui)s.learning=(ui==='en'?'fr':'en');
+function apply(){document.querySelectorAll('[data-lx-mode-btn]').forEach(function(b){
+  var on=b.dataset.lxModeBtn===s.mode;b.setAttribute('aria-pressed',on);b.classList.toggle('lx-on',on);});
+ document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){
+  b.classList.toggle('lx-on',b.dataset.lxLearningChip===s.learning);});
  document.querySelectorAll('[data-lx-mode-note]').forEach(function(el){el.style.display=el.dataset.lxModeNote===s.mode?'':'none';});
  document.querySelectorAll('[data-lx-expr]').forEach(function(el){var c=el.dataset.lxExpr;
   el.style.display=(s.mode==='comparative'||c===s.learning||(s.mode!=='immersion'&&c===s.support))?'':'none';});
@@ -116,8 +120,10 @@ function apply(){['learning','support','mode','age'].forEach(function(f){var el=
   b.textContent=on?b.dataset.doneLabel:b.dataset.todoLabel;b.setAttribute('aria-pressed',on);});
  var bar=document.getElementById('lx-progress');if(bar){bar.max=Math.max(total,1);bar.value=done;}
  var txt=document.getElementById('lx-progress-text');if(txt)txt.textContent=done+' / '+total;}
-['learning','support','mode','age'].forEach(function(f){var el=document.getElementById('lx-'+f);
- if(el)el.addEventListener('change',function(){s[f]=el.value;save(s);apply();});});
+document.querySelectorAll('[data-lx-mode-btn]').forEach(function(b){b.addEventListener('click',function(){
+ s.mode=b.dataset.lxModeBtn;save(s);apply();});});
+document.querySelectorAll('[data-lx-learning-chip]').forEach(function(b){b.addEventListener('click',function(){
+ s.learning=b.dataset.lxLearningChip;save(s);});});
 document.querySelectorAll('[data-lx-complete]').forEach(function(b){b.addEventListener('click',function(){
  s.done[b.dataset.lxComplete]=!s.done[b.dataset.lxComplete];save(s);apply();});});
 document.querySelectorAll('[data-lx-speak]').forEach(function(b){b.addEventListener('click',function(){

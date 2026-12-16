@@ -22,9 +22,13 @@ def main():
             p = site / ui / "learn" / slug / "index.html"
             assert p.is_file(), p
             h = p.read_text(encoding="utf-8")
-            for marker in ("lx-learning", "lx-support", "lx-mode", "ce-language-explorer.v1",
-                           "CONCEPT.TREE", "data-lx-complete", "data-lx-speak"):
+            for marker in ("data-lx-mode-btn", "data-lx-learning-chip", "ce-language-explorer.v1",
+                           "CONCEPT.TREE", "data-lx-complete", "data-lx-speak", "s.support=ui"):
                 assert marker in h, (p, marker)
+            # No learning-configuration table: support follows site locale.
+            for banned in ('id="lx-learning"', 'id="lx-support"', 'id="lx-mode"', 'id="lx-age"',
+                           "Cấu hình học", "Learning configuration", "Configuration d'apprentissage"):
+                assert banned not in h, (p, banned)
             pages += 1
         entry = (site / ui / "learn/languages/index.html").read_text(encoding="utf-8")
         for route in ("english", "french", "vietnamese"):
