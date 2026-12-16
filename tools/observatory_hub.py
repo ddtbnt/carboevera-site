@@ -1,4 +1,6 @@
 """Generate Observatory hub + story pages from observatory_registry records.
+Hub cards: equal height per row, clamped title/question/summary (ellipsis),
+meta + Read link anchored to card bottom (Tho, 2026-12-16).
 
 MANDATORY RULE (Tho, 2026-12-15) for every Observatory story: Part I
 Story / Part II concise Explanation split with labels, framed story,
