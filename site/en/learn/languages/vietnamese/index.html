@@ -72,8 +72,7 @@ function apply(){
  var total=document.querySelectorAll('[data-lx-complete]').length,done=0;
  document.querySelectorAll('[data-lx-complete]').forEach(function(b){var on=!!s.done[b.dataset.lxComplete];if(on)done++;
   b.textContent=on?b.dataset.doneLabel:b.dataset.todoLabel;b.setAttribute('aria-pressed',on);});
- var bar=document.getElementById('lx-progress');if(bar){bar.max=Math.max(total,1);bar.value=done;}
- var txt=document.getElementById('lx-progress-text');if(txt)txt.textContent=done+' / '+total;}
+}
 document.querySelectorAll('[data-lx-complete]').forEach(function(b){b.addEventListener('click',function(){
  s.done[b.dataset.lxComplete]=!s.done[b.dataset.lxComplete];save(s);apply();});});
 document.querySelectorAll('[data-lx-speak]').forEach(function(b){b.addEventListener('click',function(){

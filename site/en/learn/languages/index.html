@@ -61,9 +61,7 @@
 .lx table{border-collapse:collapse;width:100%}.lx td,.lx th{border:1px solid var(--border,#334155);padding:8px;text-align:left}
 @media(max-width:640px){.lx h1{font-size:1.7em}}
 </style><h1><span style="color:#2563EB">Aa</span> English</h1><p>English speakers learn English first — their native and school language, through its own sounds, spelling and word structure. Cross-language learning comes later, in deep lessons.</p>
-<section class="lx-card lx-dash" aria-label="Dashboard">
-<p class="lx-dash-row"><strong>Progress:</strong> <span id="lx-progress-text">0 / 0</span></p>
-<progress id="lx-progress" value="0" max="1"></progress></section><p>English — Word DNA: roots, prefixes, suffixes, word families</p>
+<p>English — Word DNA: roots, prefixes, suffixes, word families</p>
 <h2>Learning domains</h2><p><span class="lx-chip">1. Alphabet &amp; Letter Recognition</span><span class="lx-chip">2. Phonetics &amp; Phonics</span><span class="lx-chip">3. Pronunciation &amp; Listening</span><span class="lx-chip">4. Syllables &amp; Spelling Patterns</span><span class="lx-chip">5. Word Formation</span><span class="lx-chip">6. Roots, Prefixes &amp; Suffixes</span><span class="lx-chip">7. Word Families</span><span class="lx-chip">8. Parts of Speech</span><span class="lx-chip">9. Grammar &amp; Sentence Construction</span><span class="lx-chip">10. Vocabulary &amp; Semantic Relationships</span><span class="lx-chip">11. Reading Comprehension</span><span class="lx-chip">12. Writing &amp; Communication</span></p>
 <h2>Recommended next activity</h2><section class="lx-card" data-lx-quiz data-ok="✓ Correct: re- (back) + JECT (throw) = throw back / refuse." data-no="Try again: think about the prefix meaning.">
 <h3>Word DNA · JECT</h3><p>Latin <em>iacere</em> = to throw. <strong>re-</strong>ject, <strong>in-</strong>ject, <strong>e-</strong>ject, <strong>pro-</strong>ject.</p>
@@ -80,8 +78,7 @@ function apply(){
  var total=document.querySelectorAll('[data-lx-complete]').length,done=0;
  document.querySelectorAll('[data-lx-complete]').forEach(function(b){var on=!!s.done[b.dataset.lxComplete];if(on)done++;
   b.textContent=on?b.dataset.doneLabel:b.dataset.todoLabel;b.setAttribute('aria-pressed',on);});
- var bar=document.getElementById('lx-progress');if(bar){bar.max=Math.max(total,1);bar.value=done;}
- var txt=document.getElementById('lx-progress-text');if(txt)txt.textContent=done+' / '+total;}
+}
 document.querySelectorAll('[data-lx-complete]').forEach(function(b){b.addEventListener('click',function(){
  s.done[b.dataset.lxComplete]=!s.done[b.dataset.lxComplete];save(s);apply();});});
 document.querySelectorAll('[data-lx-speak]').forEach(function(b){b.addEventListener('click',function(){

@@ -62,10 +62,8 @@
 @media(max-width:640px){.lx h1{font-size:1.7em}}
 </style><p><a href="/fr/learn/languages/">← Français</a></p>
 <h1><span style="color:#7C3AED">Éé</span> Français</h1>
-<p>Français — phonétique, genre, conjugaison, accord</p><section class="lx-card lx-dash" aria-label="Tableau de bord">
-<p class="lx-dash-row"><strong>Progression:</strong> <span id="lx-progress-text">0 / 0</span></p>
-<progress id="lx-progress" value="0" max="1"></progress></section>
-<h2>Domaines d&#x27;apprentissage</h2><p><span class="lx-chip">1. Alphabet &amp; Letter Recognition</span><span class="lx-chip">2. Phonétique</span><span class="lx-chip">3. Graphème-Phonème Relationships</span><span class="lx-chip">4. Pronunciation &amp; Listening</span><span class="lx-chip">5. Syllabification</span><span class="lx-chip">6. Word Formation</span><span class="lx-chip">7. Racines, Préfixes &amp; Suffixes</span><span class="lx-chip">8. Genre &amp; Nombre</span><span class="lx-chip">9. Conjugaison</span><span class="lx-chip">10. Accord</span><span class="lx-chip">11. Vocabulary &amp; Semantics</span><span class="lx-chip">12. Reading &amp; Writing</span><span class="lx-chip">13. Communication</span></p>
+<p>Français — phonétique, genre, conjugaison, accord</p>
+<h2>Domaines d&#x27;apprentissage</h2><p><span class="lx-chip">1. Alphabet et reconnaissance des lettres</span><span class="lx-chip">2. Phonétique</span><span class="lx-chip">3. Relations graphème-phonème</span><span class="lx-chip">4. Prononciation et écoute</span><span class="lx-chip">5. Syllabification</span><span class="lx-chip">6. Formation des mots</span><span class="lx-chip">7. Racines, préfixes et suffixes</span><span class="lx-chip">8. Genre et nombre</span><span class="lx-chip">9. Conjugaison</span><span class="lx-chip">10. Accord</span><span class="lx-chip">11. Vocabulaire et sémantique</span><span class="lx-chip">12. Lecture et écriture</span><span class="lx-chip">13. Communication</span></p>
 <h2>Activité suivante recommandée</h2><section class="lx-card" data-lx-quiz data-ok="✓ Correct : nous sommes, vous êtes, ils sont." data-no="Réessaie : je suis, tu es, il est…">
 <h3>Conjugaison · être</h3><p>je suis · tu es · il/elle est · nous sommes · vous êtes · ils/elles sont.
 Genre : <em>un arbre</em> (masculin), <em>une eau</em> (féminin) ; accord : <em>une grande maison</em>.</p>
@@ -82,8 +80,7 @@ function apply(){
  var total=document.querySelectorAll('[data-lx-complete]').length,done=0;
  document.querySelectorAll('[data-lx-complete]').forEach(function(b){var on=!!s.done[b.dataset.lxComplete];if(on)done++;
   b.textContent=on?b.dataset.doneLabel:b.dataset.todoLabel;b.setAttribute('aria-pressed',on);});
- var bar=document.getElementById('lx-progress');if(bar){bar.max=Math.max(total,1);bar.value=done;}
- var txt=document.getElementById('lx-progress-text');if(txt)txt.textContent=done+' / '+total;}
+}
 document.querySelectorAll('[data-lx-complete]').forEach(function(b){b.addEventListener('click',function(){
  s.done[b.dataset.lxComplete]=!s.done[b.dataset.lxComplete];save(s);apply();});});
 document.querySelectorAll('[data-lx-speak]').forEach(function(b){b.addEventListener('click',function(){

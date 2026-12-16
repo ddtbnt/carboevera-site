@@ -20,7 +20,7 @@ REGISTRY = {
   {"language_id":"LANG.EN","code":"en","native_name":"English","writing_system":"Latin","direction":"ltr","status":"active","route":"english","color":"#2563EB","icon":"Aa",
    "domains":["Alphabet & Letter Recognition","Phonetics & Phonics","Pronunciation & Listening","Syllables & Spelling Patterns","Word Formation","Roots, Prefixes & Suffixes","Word Families","Parts of Speech","Grammar & Sentence Construction","Vocabulary & Semantic Relationships","Reading Comprehension","Writing & Communication"]},
   {"language_id":"LANG.FR","code":"fr","native_name":"Français","writing_system":"Latin","direction":"ltr","status":"active","route":"french","color":"#7C3AED","icon":"Éé",
-   "domains":["Alphabet & Letter Recognition","Phonétique","Graphème-Phonème Relationships","Pronunciation & Listening","Syllabification","Word Formation","Racines, Préfixes & Suffixes","Genre & Nombre","Conjugaison","Accord","Vocabulary & Semantics","Reading & Writing","Communication"]},
+   "domains":["Alphabet et reconnaissance des lettres","Phonétique","Relations graphème-phonème","Prononciation et écoute","Syllabification","Formation des mots","Racines, préfixes et suffixes","Genre et nombre","Conjugaison","Accord","Vocabulaire et sémantique","Lecture et écriture","Communication"]},
   {"language_id":"LANG.VI","code":"vi","native_name":"Tiếng Việt","writing_system":"Latin (chữ Quốc ngữ)","direction":"ltr","status":"active","route":"vietnamese","color":"#059669","icon":"Ăă",
    "domains":["Bảng chữ cái","Chữ hoa và chữ thường","Âm đầu và âm cuối","Nguyên âm và phụ âm","Âm đệm, âm chính, âm cuối","Thanh điệu","Ghép vần và cấu tạo âm tiết","Đọc và viết","Vốn từ và nghĩa của từ","Từ đơn và từ phức","Từ ghép và từ láy","Yếu tố Hán Việt","Từ đồng nghĩa, trái nghĩa, đa nghĩa","Từ loại và chức năng ngữ pháp","Câu và ngữ cảnh","Đọc hiểu và diễn đạt"]}],
  "phase":"native-first","cross_language":"reserved-for-later-deep-lessons",
@@ -96,8 +96,7 @@ function apply(){
  var total=document.querySelectorAll('[data-lx-complete]').length,done=0;
  document.querySelectorAll('[data-lx-complete]').forEach(function(b){var on=!!s.done[b.dataset.lxComplete];if(on)done++;
   b.textContent=on?b.dataset.doneLabel:b.dataset.todoLabel;b.setAttribute('aria-pressed',on);});
- var bar=document.getElementById('lx-progress');if(bar){bar.max=Math.max(total,1);bar.value=done;}
- var txt=document.getElementById('lx-progress-text');if(txt)txt.textContent=done+' / '+total;}
+}
 document.querySelectorAll('[data-lx-complete]').forEach(function(b){b.addEventListener('click',function(){
  s.done[b.dataset.lxComplete]=!s.done[b.dataset.lxComplete];save(s);apply();});});
 document.querySelectorAll('[data-lx-speak]').forEach(function(b){b.addEventListener('click',function(){
@@ -108,13 +107,6 @@ document.querySelectorAll('[data-lx-quiz]').forEach(function(q){q.querySelectorA
   q.querySelector('[data-lx-feedback]').textContent=ok?q.dataset.ok:q.dataset.no;});});});
 apply();})();
 </script>"""
-
-def dashboard_html(ui):
-    """Progress only. Native-first: no language choice, no modes, no config."""
-    u = UI[ui]
-    return f"""<section class="lx-card lx-dash" aria-label="{E(u['dashboard'])}">
-<p class="lx-dash-row"><strong>{E(u['progress'])}:</strong> <span id="lx-progress-text">0 / 0</span></p>
-<progress id="lx-progress" value="0" max="1"></progress></section>"""
 
 def complete_btn(ui, aid):
     u = UI[ui]
@@ -146,7 +138,7 @@ def entry_main(ui):
     lang = next(l for l in REGISTRY["languages"] if l["code"] == ui)
     domains = "".join(f'<span class="lx-chip">{i+1}. {E(d)}</span>' for i, d in enumerate(lang["domains"]))
     return f"""<main class="lx">{CSS}<h1><span style="color:{lang['color']}">{lang['icon']}</span> {E(u['title'])}</h1><p>{E(u['lead'])}</p>
-{dashboard_html(ui)}<p>{E(u['engine'][ui])}</p>
+<p>{E(u['engine'][ui])}</p>
 <h2>{E(u['domains'])}</h2><p>{domains}</p>
 <h2>{E(u['next'])}</h2>{ACTIVITY[ui].format(btn=complete_btn(ui, ACT_ID[ui]))}{JS}</main>"""
 
@@ -159,7 +151,7 @@ def engine_main(ui, lang):
     domains = "".join(f'<span class="lx-chip">{i+1}. {E(d)}</span>' for i, d in enumerate(lang["domains"]))
     return f"""<main class="lx">{CSS}<p><a href="/{ui}/learn/languages/">← {E(u['title'])}</a></p>
 <h1><span style="color:{lang['color']}">{lang['icon']}</span> {lang['native_name']}</h1>
-<p>{E(u['engine'][code])}</p>{dashboard_html(ui)}
+<p>{E(u['engine'][code])}</p>
 <h2>{E(u['domains'])}</h2><p>{domains}</p>
 <h2>{E(u['next'])}</h2>{ACTIVITY[code].format(btn=complete_btn(ui, ACT_ID[code]))}{JS}</main>"""
 
