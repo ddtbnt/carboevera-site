@@ -142,7 +142,7 @@
           </span>
         </div>
 
-        <div class="relative mx-auto max-w-4xl rounded-2xl border border-slate-100 bg-slate-50/60 p-4 sm:p-6">
+        <div class="relative mx-auto max-w-6xl rounded-3xl border border-slate-100 bg-slate-50/60 p-4 sm:p-10">
           <!-- SVG Layer for alternating U/Z rounded connectors -->
           <svg
             id="zigzag-connector-svg"
@@ -150,7 +150,7 @@
             class="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
           ></svg>
           <!-- Stepped Cards Container populated by JS -->
-          <div id="zigzag-steps-container" class="relative z-10 flex flex-col gap-6"></div>
+          <div id="zigzag-steps-container" class="relative z-10 flex flex-col gap-[4.5rem]"></div>
         </div>
       </div>
 
@@ -518,37 +518,37 @@
               type="button"
               data-step-card="${idx}"
               style="--bubble-color: ${st.primaryColor};"
-              class="step-bubble-tail group relative flex w-full cursor-pointer items-stretch overflow-visible rounded-2xl text-left text-white shadow-md transition duration-200 md:w-[76%] ${
+              class="step-bubble-tail group relative flex w-full cursor-pointer items-stretch overflow-visible rounded-3xl text-left text-white shadow-lg transition duration-200 md:w-[94%] ${
                 isSelected ? "ring-4 ring-amber-400/90 scale-[1.01]" : "opacity-95 hover:opacity-100"
               }"
             >
               <!-- Main Colored Body -->
               <div
                 style="background-color: ${st.primaryColor};"
-                class="flex w-full items-center justify-between gap-4 rounded-2xl px-4 py-4 sm:px-6"
+                class="flex min-h-[11.5rem] w-full items-center justify-between gap-6 rounded-3xl px-6 py-9 sm:px-10 sm:py-10"
               >
                 <!-- Left Ribbon Badge + Text -->
-                <div class="flex items-start gap-3.5 sm:gap-4">
+                <div class="flex flex-col items-start gap-5 sm:flex-row sm:gap-7">
                   <div
                     style="background-color: ${st.ribbonColor};"
-                    class="flex shrink-0 flex-col items-center justify-center rounded-b-xl rounded-t-md px-3 py-2.5 text-center shadow-inner"
+                    class="flex shrink-0 flex-col items-center justify-center rounded-b-2xl rounded-t-lg px-5 py-4 text-center shadow-inner"
                   >
-                    <span class="text-[10px] font-extrabold tracking-widest uppercase opacity-90">STEP</span>
-                    <span class="text-lg font-extrabold leading-none">0${idx + 1}</span>
-                    <span class="mt-1 rounded bg-white/20 px-1.5 py-0.5 text-[10px] font-bold">${st.age}</span>
+                    <span class="text-xs font-extrabold tracking-[0.22em] uppercase opacity-90">STEP</span>
+                    <span class="text-3xl font-extrabold leading-none">0${idx + 1}</span>
+                    <span class="mt-2 rounded-md bg-white/20 px-2.5 py-1 text-xs font-bold tracking-wide">${st.age}</span>
                   </div>
 
                   <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <h3 class="text-base font-extrabold tracking-tight sm:text-lg">${st.name}</h3>
-                      <span class="rounded-md bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold">
+                    <div class="flex flex-wrap items-center gap-3">
+                      <h3 class="text-xl font-extrabold tracking-wide sm:text-3xl">${st.name}</h3>
+                      <span class="rounded-lg bg-white/15 px-3 py-1 font-mono text-sm font-semibold tracking-wide">
                         ${st.code}
                       </span>
                     </div>
-                    <p class="mt-1 text-xs font-medium text-white/90 sm:text-sm">${st.purpose}</p>
-                    <div class="mt-2 flex flex-wrap gap-1">
+                    <p class="mt-3 text-base font-medium leading-relaxed tracking-wide text-white/95 sm:text-lg">${st.purpose}</p>
+                    <div class="mt-4 flex flex-wrap gap-2">
                       ${st.subjects.map(sub => `
-                        <span class="rounded-md bg-black/20 px-2 py-0.5 text-[11px] font-medium text-white">
+                        <span class="rounded-lg bg-black/20 px-3.5 py-1.5 text-sm font-medium tracking-wide text-white">
                           ${sub}
                         </span>
                       `).join("")}
@@ -557,7 +557,7 @@
                 </div>
 
                 <!-- Right White Line-Art Icon (like Image 1) -->
-                <div class="hidden shrink-0 rounded-2xl bg-white/10 p-2.5 sm:flex">
+                <div class="hidden shrink-0 scale-150 rounded-2xl bg-white/10 p-3 sm:flex">
                   ${st.iconSvg}
                 </div>
               </div>
