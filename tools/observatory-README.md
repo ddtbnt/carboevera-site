@@ -57,10 +57,14 @@ giải thích sẵn. Bốn lớp mọi bài: Quan sát → Diễn giải → Gi�
   giả thuyết/hư cấu, kết luận không rộng hơn bằng chứng.
 
 ## Hiện trạng migrate 2026-12-15
-20 truyện thật hiện có vào registry: story-001/002 bản đầy đủ VI/EN/FR
-(published; story-002 viết lại 2026-12-16, Tái ông thất mã, bác Viễn,
-ảnh giữa truyện), story-003–020 bản ngắn VI/EN (review), FR ghi rõ đang dịch.
-URL `/vi|en|fr/observatory/` và `story-001…020` giữ nguyên tương thích ngược.
+Registry hiện 8 truyện (2026-12-16): loạt May mắn – Xui xẻo bài 01
+story-001 (Họa vô đơn chí), bài 02 story-002 (Tái ông thất mã, bác Viễn),
+bài 03 an-unexpected-victory OBS-000026 (Chó ngáp phải ruồi); loạt
+Tương đối – Tuyệt đối 5 bài OBS-000021–025. Thọ chốt xóa 18 truyện cũ
+story-003–020 của chủ đề may mắn (2026-12-16) — không tái sinh:
+build_records chỉ lấy story-001/002, apply_knowledge_review cắt
+D["stories"][:2] (JSON giữ làm archive). Bài 04 May hơn khôn, bài 05
+Ở hiền gặp lành viết tiếp sau.
 
 ## Hub shell dùng chung với Wiki (2026-12-15)
 Hub theo đúng pattern Wiki: hero+popular → search & filters trên cùng

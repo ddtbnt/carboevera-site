@@ -468,4 +468,4 @@ We should not use “maybe you'll be lucky later” to brush aside someone else'
 
 ## 06 · Explore Further
 
-Read more about [Good Luck](/en/wiki/good-luck/), [Bad Luck](/en/wiki/bad-luck/), and [Relative](/en/wiki/relative/) in the CarboEvera Wiki.
+Read more about [Good Luck](/en/wiki/good-luck/), [Bad Luck](/en/wiki/bad-luck/), and [Relative](/en/wiki/relative/) in the CarboEvera Wiki. Luck – Misfortune series: story 01 [Nitro and the Day the Universe Got Mad](/en/observatory/story-001/), story 03 [An Unexpected Victory](/en/observatory/an-unexpected-victory/).

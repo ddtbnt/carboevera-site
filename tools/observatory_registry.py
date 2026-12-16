@@ -26,52 +26,16 @@ DOMAINS = {
   "fr":("Systèmes & environnement","Comment conditions et structures façonnent-elles les résultats ?")},
  "ACTION": {"vi":("Quyết định & hành động","Con người lựa chọn, hành động và chịu trách nhiệm trong những giới hạn nào?"),
   "en":("Decision & Action","How do people choose, act and take responsibility within limits?"),
-  "fr":("Décision & action","Comment choisir et agir dans des limites données ?")},
+  "fr":("Décision & action","Comment choisir et agir dans des limites données ?")}
 }
 # slug -> (primary, related, themes, wiki concept ids, planned concepts)
 CLASSIFY = {
  "story-001":("SYSTEMS",["RELATIONSHIPS","ACTION"],["cause-chain","domino"],["CE-CON-000002","CE-CON-000005"],[]),
  "story-002":("PERCEPTION",["CHANGE","RELATIONSHIPS"],["detour","discovery","consequence"],["CE-CON-000001","CE-CON-000002","CE-CON-000005"],[]),
- "story-003":("RELATIONSHIPS",["VALUES","SYSTEMS"],["rain","perspective"],["CE-CON-000005","CE-CON-000001","CE-CON-000002"],[]),
- "story-004":("VALUES",["PERCEPTION"],["expectation","reward"],["CE-CON-000001","CE-CON-000003"],[]),
- "story-005":("PERCEPTION",["RELATIONSHIPS"],["idiom","language"],["CE-CON-000001"],[]),
- "story-006":("PERCEPTION",["SYSTEMS"],["coin","independence"],["CE-CON-000005"],["PROBABILITY"]),
- "story-007":("VALUES",["PERCEPTION"],["lucky-object","belief"],["CE-CON-000001"],[]),
- "story-008":("ACTION",["SYSTEMS"],["plan","uncertainty"],["CE-CON-000002","CE-CON-000006"],[]),
- "story-009":("ACTION",["CHANGE"],["persistence","trials"],["CE-CON-000001"],["PROBABILITY"]),
- "story-010":("VALUES",["PERCEPTION"],["ritual","socks"],["CE-CON-000001"],[]),
- "story-011":("VALUES",["RELATIONSHIPS"],["kindness","receipt"],["CE-CON-000003","CE-CON-000001"],[]),
- "story-012":("PERCEPTION",["VALUES"],["silver-lining","reframing"],["CE-CON-000002","CE-CON-000003"],[]),
- "story-013":("ACTION",["CHANGE"],["missed-bus","timing"],["CE-CON-000002"],[]),
- "story-014":("SYSTEMS",["PERCEPTION"],["algorithm","data"],["CE-CON-000001"],["SAMPLING_BIAS"]),
- "story-015":("ACTION",["VALUES"],["preparation","fortune"],["CE-CON-000001"],[]),
- "story-016":("RELATIONSHIPS",["VALUES"],["sharing","umbrella"],["CE-CON-000001","CE-CON-000003"],[]),
- "story-017":("SYSTEMS",["CHANGE"],["cascade","failure"],["CE-CON-000002"],[]),
- "story-018":("SYSTEMS",["VALUES","PERCEPTION"],["likes","attention"],["CE-CON-000002","CE-CON-000003"],[]),
- "story-019":("CHANGE",["ACTION"],["wish","tomorrow"],["CE-CON-000001"],[]),
- "story-020":("VALUES",["PERCEPTION","CHANGE"],["worst-day","reframing"],["CE-CON-000002","CE-CON-000003","CE-CON-000004"],[]),
 }
 QUESTIONS = {  # central question vi/en (+fr where translated)
  "story-001":("Một ngày hỏng liên tiếp là xui xẻo, hay một chuỗi nguyên nhân nối nhau?","Is a run of mishaps bad luck, or a chain of causes?","Une série d'ennuis est-elle de la malchance, ou une chaîne de causes ?"),
  "story-002":("Một chuyện không may có thể trở thành điều may mắn không — hay câu chuyện của nó chỉ chưa kết thúc?","Can an unlucky event become a lucky one — or is its story simply not finished yet?","Un événement malheureux peut-il devenir une chance — ou son histoire n'est-elle simplement pas encore terminée ?"),
- "story-003":("Cùng một cơn mưa, vì sao ba người thấy ba kết quả khác nhau?","Why does the same rain mean three different outcomes?"),
- "story-004":("Vũ trụ có nợ ta phần thưởng vì ta đã cố gắng?","Does the universe owe us a prize for trying?"),
- "story-005":("Một thành ngữ chúc may mắn hoạt động bằng ngôn ngữ hay bằng phép màu?","Does a lucky idiom work through language or magic?"),
- "story-006":("Đồng xu có nhớ những lần tung trước không?","Does a coin remember its past tosses?"),
- "story-007":("Hòn đá mang lại may mắn, hay mang lại sự tự tin?","Does the stone bring luck, or confidence?"),
- "story-008":("Kế hoạch hoàn hảo hỏng ở đâu: ở kế hoạch hay ở điều kiện?","Where does a perfect plan fail: in the plan or in the conditions?"),
- "story-009":("Thử một triệu lần thì may mắn còn là may mắn không?","After a million tries, is luck still luck?"),
- "story-010":("Đôi tất đỏ thay đổi kết quả, hay thay đổi người mang?","Do red socks change the outcome, or the wearer?"),
- "story-011":("Lòng tốt có cần hóa đơn để được ghi nhận?","Does kindness need a receipt to count?"),
- "story-012":("Viền bạc của đám mây là sự thật hay cách nhìn?","Is a silver lining a fact or a way of seeing?"),
- "story-013":("Lỡ một chuyến xe là mất mát, hay chỉ là một nhánh khác của ngày?","Is a missed bus a loss, or another branch of the day?"),
- "story-014":("Thuật toán có thể học được may mắn không?","Can an algorithm learn luck?"),
- "story-015":("Chuẩn bị tốt biến may mắn thành điều gì?","What does preparation turn luck into?"),
- "story-016":("Hai người cùng thắng dưới một chiếc ô bằng cách nào?","How can two people both win under one umbrella?"),
- "story-017":("Mọi chuyện cùng hỏng là ngẫu nhiên, hay hệ thống đã yếu sẵn?","When everything breaks at once, is it chance or a fragile system?"),
- "story-018":("Một triệu lượt thích đo giá trị gì?","What does a million likes actually measure?"),
- "story-019":("Điều ước cho ngày mai thay đổi hôm nay ra sao?","How does a wish for tomorrow change today?"),
- "story-020":("Ngày tồi tệ nhất có thể là ngày tuyệt vời theo tiêu chí nào?","By what criterion can the worst day be the best?"),
 }
 EXTRA_STORIES = [  # full Observatory articles added after the 20 migrated stories
  {"id":"OBS-000021","slug":"the-strange-shadow-in-the-garden","primary_domain":"PERCEPTION",
@@ -245,7 +209,30 @@ EXTRA_STORIES = [  # full Observatory articles added after the 20 migrated stori
      "summary":"Un atelier de menuiserie sur trois générations : le grand-père le bâtit, le père le développe puis traverse des difficultés, le fils hérite de façon sélective et renouvelle — la dernière des cinq histoires Relatif – Absolu.",
      "question":"Comment une famille maintient-elle ses réussites au fil des générations — et pourquoi richesse ou pauvreté ne sont-elles pas un destin de trois générations ?",
      "keywords":["inheritance","accumulation","adaptation","generations"],
-     "url":"/fr/observatory/three-generations-and-the-small-workshop/"}}}]
+     "url":"/fr/observatory/three-generations-and-the-small-workshop/"}}},
+ {"id":"OBS-000026","slug":"an-unexpected-victory","primary_domain":"VALUES",
+  "related_domains":["PERCEPTION","ACTION"],
+  "themes":["luck","probability","outcome-bias","skill"],
+  "wiki_concepts":["CE-CON-000001","CE-CON-000002","CE-CON-000005"],
+  "planned_concepts":["RANDOMNESS","PROBABILITY","OUTCOME_BIAS","ATTRIBUTION"],
+  "content_type":"story","status":"published","published":"2026-12-16","updated":"2026-12-16",
+  "featured":True,"reading_minutes":8,"full":True,
+  "i18n":{
+   "vi":{"title":"Một chiến thắng không ngờ tới",
+     "summary":"Carbo chọn đại một trong năm chiếc hộp và trúng mảnh thiên thạch — bài 03 loạt May mắn – Xui xẻo (Chó ngáp phải ruồi): thắng nhờ may có đồng nghĩa với giỏi, và thất bại có đồng nghĩa với kém?",
+     "question":"Một người đạt kết quả tốt nhờ may mắn thì có đồng nghĩa với việc người đó giỏi không? Và một người thất bại có nhất thiết là kém năng lực không?",
+     "keywords":["luck","probability","outcome-bias","skill"],
+     "url":"/vi/observatory/an-unexpected-victory/"},
+   "en":{"title":"An Unexpected Victory",
+     "summary":"Carbo picks one of five identical boxes at random and finds the meteorite — story 03 of the Luck – Misfortune series: does winning by luck mean being skilled, and does failing mean being incapable?",
+     "question":"Does a good result achieved by luck mean the person is skilled? And does failure necessarily mean a lack of ability?",
+     "keywords":["luck","probability","outcome-bias","skill"],
+     "url":"/en/observatory/an-unexpected-victory/"},
+   "fr":{"title":"Une victoire inattendue",
+     "summary":"Carbo choisit au hasard une des cinq boîtes identiques et trouve la météorite — histoire 03 de la série Chance – Malchance : gagner par chance signifie-t-il être doué, et échouer signifie-t-il être incapable ?",
+     "question":"Un bon résultat obtenu par chance signifie-t-il que la personne est douée ? Et un échec signifie-t-il forcément un manque de capacité ?",
+     "keywords":["luck","probability","outcome-bias","skill"],
+     "url":"/fr/observatory/an-unexpected-victory/"}}}]
 
 CONCEPT_SLUG = {"CE-CON-000001":"good-luck","CE-CON-000002":"bad-luck","CE-CON-000003":"good",
  "CE-CON-000004":"bad","CE-CON-000005":"relative","CE-CON-000006":"absolute"}
@@ -274,7 +261,7 @@ STORY_IMAGES = {  # migrated stories with a cover illustration (mid-story anchor
           "fr": "Illustration en noir et blanc : dans la salle d'observation de la petite station, Carbo montre une galaxie spirale à l'écran, Oxy tient son appareil photo, Byte prend des notes, Mère Hydra sourit et l'oncle Viên se tient près d'eux, une clé à la main."},
   "caption": {"vi": "Màn hình vùng hình thành sao tại trạm của bác Viễn: chuyến đi đã lỡ, và điều khám phá mới, cùng tồn tại.",
               "en": "The star-forming region on the screen at Uncle Vien's station: the missed trip and the new discovery, side by side.",
-              "fr": "La région de formation d'étoiles à l'écran, à la station de l'oncle Viên : le voyage manqué et la nouvelle découverte, côte à côte."}},
+              "fr": "La région de formation d'étoiles à l'écran, à la station de l'oncle Viên : le voyage manqué et la nouvelle découverte, côte à côte."}}
 }
 FULL_MD = {"story-001", "story-002"}  # migrated stories whose md carries Part I + Part II
 
@@ -283,6 +270,8 @@ def build_records(kr_stories, published_meta):
     records = []
     for i, s in enumerate(kr_stories, 1):
         slug = f"story-{i:03d}"
+        if slug not in ("story-001", "story-002"):
+            continue  # story-003..020 removed 2026-12-16 (Tho: 18 old luck-theme stories)
         primary, related, themes, concepts, planned = CLASSIFY[slug]
         full = slug in published_meta
         rec = {"id": f"OBS-{i:06d}", "slug": slug, "primary_domain": primary,
@@ -290,7 +279,7 @@ def build_records(kr_stories, published_meta):
                "planned_concepts": planned, "content_type": "story",
                "status": "published" if full else "review",
                "published": "2026-12-15", "updated": "2026-12-15",
-               "featured": slug in ("story-001","story-002","story-003"),
+               "featured": slug in ("story-001","story-002"),
                "reading_minutes": 10 if slug == "story-002" else (8 if slug in FULL_MD else (6 if full else 2)), "i18n": {}}
         if slug in FULL_MD: rec["full"] = True; rec["updated"] = "2026-12-16"
         if slug in STORY_IMAGES: rec["image"] = STORY_IMAGES[slug]

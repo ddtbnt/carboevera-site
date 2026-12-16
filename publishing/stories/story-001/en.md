@@ -242,4 +242,4 @@ Separating causes does not mean everything is under our control. The wind and th
 
 ## 06 · Explore Further
 
-Read more about [Bad Luck](/en/wiki/bad-luck/), [Good Luck](/en/wiki/good-luck/) and [Relative](/en/wiki/relative/) in the CarboEvera Wiki.
+Read more about [Bad Luck](/en/wiki/bad-luck/), [Good Luck](/en/wiki/good-luck/) and [Relative](/en/wiki/relative/) in the CarboEvera Wiki. Luck – Misfortune series: story 02 [Carbo and the Ship That Lost Its Way](/en/observatory/story-002/), story 03 [An Unexpected Victory](/en/observatory/an-unexpected-victory/).

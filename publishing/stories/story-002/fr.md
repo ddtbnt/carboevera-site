@@ -468,4 +468,4 @@ Il ne faut pas utiliser « qui sait, plus tard, ce sera peut-être une chance »
 
 ## 06 · Pour aller plus loin
 
-Lis aussi [La chance](/fr/wiki/good-luck/), [La malchance](/fr/wiki/bad-luck/) et [Le relatif](/fr/wiki/relative/) dans le Wiki CarboEvera.
+Lis aussi [La chance](/fr/wiki/good-luck/), [La malchance](/fr/wiki/bad-luck/) et [Le relatif](/fr/wiki/relative/) dans le Wiki CarboEvera. Série Chance – Malchance : histoire 01 [Nitro et le jour où l’univers s’est fâché](/fr/observatory/story-001/), histoire 03 [Une victoire inattendue](/fr/observatory/an-unexpected-victory/).

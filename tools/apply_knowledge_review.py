@@ -14,6 +14,9 @@ ROOT=Path("site")
 PUBLISHED = load_stories()
 D=json.loads(Path("publishing/knowledge-review.json").read_text(encoding="utf-8"))
 assert len(D["stories"])==20
+# 2026-12-16 Tho: delete 18 old luck-theme stories (story-003..020);
+# keep only story-001/002 (Luck series 01/02). JSON kept as archive.
+D["stories"]=D["stories"][:2]
 E=lambda s:html.escape(str(s),quote=True)
 BASE="https://carboevera.com"
 defs={
@@ -95,7 +98,7 @@ for lang,(obs,wiki) in {"en":("Observatory","Encyclopedia"),"vi":("Tản mạn",
   p.write_text(t,encoding="utf-8")
 (ROOT/"knowledge-review.css").write_text(".kr{max-width:760px;margin:0 auto;padding:24px;line-height:1.8}.kr nav{display:flex;flex-wrap:wrap;gap:12px}.kr-status{font-size:.9rem;color:inherit}.kr article{font-size:1.2rem}.kr li{margin:.7rem 0}.kr form{display:grid;gap:10px}.kr textarea,.kr select,.kr button{font:inherit;padding:10px;border:1px solid #888;border-radius:8px;max-width:100%;color:inherit;background:transparent}.kr a{text-decoration:underline}.kr button{cursor:pointer}.kr h1{line-height:1.2}",encoding="utf-8")
 publish_stories(PUBLISHED)
-assert len(routes)==56 - 2 * sum(f"story-{i:03}" in PUBLISHED for i in range(1,21))
+assert len(routes)==16  # 2 langs x (wiki hub+6 wiki+obs hub), stories 003-020 deleted
 for url in routes:
  p=ROOT/url.strip("/")/"index.html"
  assert p.is_file()

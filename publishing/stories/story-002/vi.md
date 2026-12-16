@@ -468,4 +468,4 @@ Không nên dùng “biết đâu sau này sẽ may” để gạt đi nỗi bu�
 
 ## 06 · Khám phá tiếp
 
-Đọc thêm [May mắn](/vi/wiki/good-luck/), [Xui xẻo](/vi/wiki/bad-luck/) và [Tương đối](/vi/wiki/relative/) trong Wiki CarboEvera.
+Đọc thêm [May mắn](/vi/wiki/good-luck/), [Xui xẻo](/vi/wiki/bad-luck/) và [Tương đối](/vi/wiki/relative/) trong Wiki CarboEvera. Loạt May mắn – Xui xẻo: bài 01 [Nitro và ngày vũ trụ nổi giận](/vi/observatory/story-001/), bài 03 [Một chiến thắng không ngờ tới](/vi/observatory/an-unexpected-victory/).

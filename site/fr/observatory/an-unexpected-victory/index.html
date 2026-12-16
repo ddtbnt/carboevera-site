@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="preface";window.CE_CONTENT_ID="preface";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
+<title>Une victoire inattendue | CarboEvera</title><meta name="description" content="Carbo choisit au hasard une des cinq boîtes identiques et trouve la météorite — histoire 03 de la série Chance – Malchance : gagner par chance signifie-t-il être doué, et échouer signifie-t-il être incapable ?"><link rel="canonical" href="https://carboevera.com/fr/observatory/an-unexpected-victory/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/observatory/an-unexpected-victory/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/observatory/an-unexpected-victory/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/observatory/an-unexpected-victory/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/observatory/an-unexpected-victory/"><style>
+.obs-wrap{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}
+.obs-hero{padding:2.2rem 0 1rem}.obs-hero h1{font-size:2em;line-height:1.2;margin:.3em 0}
+.obs-kicker{letter-spacing:.12em;text-transform:uppercase;font-size:.72em;opacity:.75}
+.obs-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0}
+.obs-domain,.obs-card{border:1px solid var(--border,#8884);border-radius:16px;padding:1.1rem;background:var(--surface,transparent)}
+.obs-domain button{all:unset;cursor:pointer;display:block;width:100%}
+.obs-count{font-size:.8em;opacity:.75}.obs-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.obs-toolbar input,.obs-toolbar select{font:inherit;font-size:.85em;padding:.5em .8em;border-radius:999px;border:1px solid var(--border,#8888);background:transparent;color:inherit}
+.obs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.obs-card h3{margin:.4em 0}.obs-q{font-style:italic}.obs-meta{font-size:.75em;opacity:.8}
+.obs-pill{display:inline-block;border:1px solid var(--border,#8888);border-radius:999px;padding:.05em .7em;margin:.15em;font-size:.72em}
+.obs-article p{margin:0 0 1em;overflow-wrap:anywhere}.obs-article a,.obs-article li{overflow-wrap:anywhere}.obs-layer{border-left:4px solid var(--gold2,#c9a227);padding:.4rem 1rem;margin:1rem 0}
+.obs-boundary{border:1px dashed var(--border,#8888);border-radius:16px;padding:1rem}
+.obs-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:2rem 0}
+.obs-fontbtn{font:inherit;border:1px solid var(--border,#8888);background:transparent;color:inherit;border-radius:999px;padding:.2em .9em;cursor:pointer}
+.obs-part-label{display:inline-block;letter-spacing:.12em;text-transform:uppercase;font-size:.72em;font-weight:700;border:1px solid var(--gold2,#c9a227);color:var(--gold2,#c9a227);border-radius:999px;padding:.25em 1em;margin:1.2rem 0 .4rem}
+.obs-story-part{border:1px solid var(--border,#8884);border-radius:20px;padding:1.2rem 1.4rem;background:var(--surface,transparent)}
+.obs-end{text-align:center;letter-spacing:.2em;opacity:.75;margin:1.4rem 0 .2rem}
+.obs-divider{border:0;border-top:3px double var(--gold2,#c9a227);margin:2.6rem 0 0}
+.obs-cover{margin:1.2rem 0}.obs-cover img{width:100%;height:auto;display:block;border-radius:16px}
+.obs-cover figcaption{font-size:.8em;opacity:.8;margin-top:.45rem;text-align:center}
+.cehub-thumb{display:block}.cehub-thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
+.obs-print-head{display:none}
+@media print{
+ @page{margin:18mm 16mm}
+ body *{visibility:hidden}
+ .obs-story-part,.obs-story-part *{visibility:visible}
+ .obs-story-part{position:absolute;inset:0 auto auto 0;width:100%;border:0;border-radius:0;padding:0;background:#fff;color:#111;font-size:12pt;line-height:1.65}
+ .obs-story-part a{color:#111;text-decoration:none}
+ .obs-print-head{display:block;visibility:visible;margin-bottom:1.2rem}
+ .obs-print-head h1{font-size:20pt;margin:.2em 0}
+ .obs-print-head p{font-size:10pt;color:#444;margin:.2em 0}
+ .obs-cover img{max-height:82mm;object-fit:cover;border-radius:0}
+ .obs-cover figcaption{font-size:9pt;color:#444}
+ .obs-no-print{display:none!important}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Une victoire inattendue", "description": "Carbo choisit au hasard une des cinq boîtes identiques et trouve la météorite — histoire 03 de la série Chance – Malchance : gagner par chance signifie-t-il être doué, et échouer signifie-t-il être incapable ?", "inLanguage": "fr", "url": "https://carboevera.com/fr/observatory/an-unexpected-victory/", "isPartOf": {"@type": "CollectionPage", "url": "https://carboevera.com/fr/observatory/"}}</script></head>
+<body data-era="brand">
+<a class="skip-link" href="#main">Aller au contenu principal</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/fr/">Carbo<span>Evera</span></a>
+<nav aria-label="Navigation principale">
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Bibliothèque ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Bibliothèque"><div class="mega-head"><span class="t">📚 Bibliothèque</span><span class="s">10 livres · 30 sagas · 4,54 milliards d’années</span><button class="x" id="megaClose" aria-label="Fermer le menu de la bibliothèque">✕</button></div><div class="mega-grid"><a class="mega-preface" href="/fr/preface/">📖 Préface — à lire d’abord</a><div class="mega-vol" style="--era:#7C5CFF"><a href="/fr/ages/vol-000/"><img class="vic" data-icon="vol-000" alt="" width="76" height="76"><span><span class="vn">Livre 1 · Avant la Terre</span><span class="vw">Il y a 4,6 milliards d’années</span></span></a><ul><li><a href="/fr/sagas/saga-001/"><b>1</b>L’étoile qui nous a faits</a></li><li><a href="/fr/sagas/saga-002/"><b>2</b>La poussière qui se rassemble</a></li><li><a href="/fr/sagas/saga-003/"><b>3</b>Un jeune Soleil doré</a></li></ul></div><div class="mega-vol" style="--era:#E4572E"><a href="/fr/ages/vol-001/"><img class="vic" data-icon="vol-001" alt="" width="76" height="76"><span><span class="vn">Livre 2 · Hadéen</span><span class="vw">Il y a 4,54 à 4,0 milliards d’années</span></span></a><ul><li><a href="/fr/sagas/saga-004/"><b>4</b>Le monde en fusion</a></li><li><a href="/fr/sagas/saga-005/"><b>5</b>Quand les océans sont tombés</a></li><li><a href="/fr/sagas/saga-006/"><b>6</b>Le premier rivage tranquille</a></li></ul></div><div class="mega-vol" style="--era:#2EA6C9"><a href="/fr/ages/vol-002/"><img class="vic" data-icon="vol-002" alt="" width="76" height="76"><span><span class="vn">Livre 3 · Archéen</span><span class="vw">Il y a 4,0 à 2,5 milliards d’années</span></span></a><ul><li><a href="/fr/sagas/saga-007/"><b>7</b>La mer chaude et peu profonde</a></li><li><a href="/fr/sagas/saga-008/"><b>8</b>La première copie</a></li><li><a href="/fr/sagas/saga-009/"><b>9</b>Les tapis verts</a></li></ul></div><div class="mega-vol" style="--era:#5B8DEF"><a href="/fr/ages/vol-003/"><img class="vic" data-icon="vol-003" alt="" width="76" height="76"><span><span class="vn">Livre 4 · Protérozoïque</span><span class="vw">Il y a 2,5 milliards à 541 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-010/"><b>10</b>Le grand souffle</a></li><li><a href="/fr/sagas/saga-011/"><b>11</b>Des cellules dans les cellules</a></li><li><a href="/fr/sagas/saga-012/"><b>12</b>Le monde gelé</a></li></ul></div><div class="mega-vol" style="--era:#4CAF7D"><a href="/fr/ages/vol-004/"><img class="vic" data-icon="vol-004" alt="" width="76" height="76"><span><span class="vn">Livre 5 · Paléozoïque</span><span class="vw">Il y a 541 à 252 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-013/"><b>13</b>Coquilles et yeux</a></li><li><a href="/fr/sagas/saga-014/"><b>14</b>Les premières forêts</a></li><li><a href="/fr/sagas/saga-015/"><b>15</b>Des pieds sur le rivage</a></li></ul></div><div class="mega-vol" style="--era:#D9A441"><a href="/fr/ages/vol-005/"><img class="vic" data-icon="vol-005" alt="" width="76" height="76"><span><span class="vn">Livre 6 · Mésozoïque</span><span class="vw">Il y a 252 à 66 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-016/"><b>16</b>L’âge des géants</a></li><li><a href="/fr/sagas/saga-017/"><b>17</b>Des ailes</a></li><li><a href="/fr/sagas/saga-018/"><b>18</b>Le jour où le ciel est tombé</a></li></ul></div><div class="mega-vol" style="--era:#E07B39"><a href="/fr/ages/vol-006/"><img class="vic" data-icon="vol-006" alt="" width="76" height="76"><span><span class="vn">Livre 7 · Paléogène</span><span class="vw">Il y a 66 à 23 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-019/"><b>19</b>Petits et chauds</a></li><li><a href="/fr/sagas/saga-020/"><b>20</b>Le retour des forêts</a></li><li><a href="/fr/sagas/saga-021/"><b>21</b>Les premiers primates</a></li></ul></div><div class="mega-vol" style="--era:#B59A5B"><a href="/fr/ages/vol-007/"><img class="vic" data-icon="vol-007" alt="" width="76" height="76"><span><span class="vn">Livre 8 · Néogène</span><span class="vw">Il y a 23 à 2,6 millions d’années</span></span></a><ul><li><a href="/fr/sagas/saga-022/"><b>22</b>L’herbe qui s’étend</a></li><li><a href="/fr/sagas/saga-023/"><b>23</b>Se tenir debout</a></li><li><a href="/fr/sagas/saga-024/"><b>24</b>Le singe curieux</a></li></ul></div><div class="mega-vol" style="--era:#4E9BD8"><a href="/fr/ages/vol-008/"><img class="vic" data-icon="vol-008" alt="" width="76" height="76"><span><span class="vn">Livre 9 · Quaternaire</span><span class="vw">Il y a 2,6 millions d’années à aujourd’hui</span></span></a><ul><li><a href="/fr/sagas/saga-025/"><b>25</b>Le feu et la glace</a></li><li><a href="/fr/sagas/saga-026/"><b>26</b>Les conteurs</a></li><li><a href="/fr/sagas/saga-027/"><b>27</b>L’Enfant des étoiles</a></li></ul></div><div class="mega-vol" style="--era:#6C7BFF"><a href="/fr/ages/vol-009/"><img class="vic" data-icon="vol-009" alt="" width="76" height="76"><span><span class="vn">Livre 10 · L’humanité et au-delà</span><span class="vw">Aujourd’hui – demain</span></span></a><ul><li><a href="/fr/sagas/saga-028/"><b>28</b>Le monde tissé</a></li><li><a href="/fr/sagas/saga-029/"><b>29</b>Les gardiens</a></li><li><a href="/fr/sagas/saga-030/"><b>30</b>Plus loin</a></li></ul></div></div></div></span>
+<a class="desk" href="/fr/read/">Lire</a><a class="desk" href="/fr/learn/">Apprendre</a><a class="desk" href="/fr/adventure/">Jouer et découvrir</a><a class="desk" href="/fr/feedback/">Avis</a><a class="desk" href="/fr/about/">À propos</a>
+<a data-knowledge-review class="desk" href="/fr/wiki/">Encyclopédie</a><a class="desk" href="/fr/observatory/">Observatoire</a><span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choisir le thème">🎨 <span class="tlabel">Thème</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Choisir le thème">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Bleu classique<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>Blanc<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Sombre<span class="check" aria-hidden="true"></span></button>
+</span></span>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Langue"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> FR <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Choisir la langue">
+<a href="/en/observatory/an-unexpected-victory/" data-ce-lang="en"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/observatory/an-unexpected-victory/" data-ce-lang="vi"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/observatory/an-unexpected-victory/" data-ce-lang="fr" aria-current="true"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<hr class="lang-div">
+<div class="lang-soon-label">Bientôt disponible</div>
+<span class="lang-soon">🇨🇳 简体中文</span>
+<span class="lang-soon">🇯🇵 日本語</span>
+<a class="lang-vote" href="/fr/feedback/">Votez pour la prochaine langue →</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+</nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Fermer le menu">✕</button>
+<h3 style="margin-top:0">CarboEvera</h3>
+<a href="/fr/">Accueil de la bibliothèque</a><a href="/fr/preface/">📖 Préface — à lire d’abord</a><a href="/fr/read/">Salle de lecture</a><a href="/fr/adventure/">Jouer et découvrir</a><a href="/fr/dashboard/">🌱 Mon voyage</a><a href="/fr/about/">À propos</a><h3><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Livre 1 — Avant la Terre</h3><a href="/fr/ages/vol-000/">Page du livre</a><a class="saga" href="/fr/sagas/saga-001/">1. L’étoile qui nous a faits</a><a class="saga" href="/fr/sagas/saga-002/">2. La poussière qui se rassemble</a><a class="saga" href="/fr/sagas/saga-003/">3. Un jeune Soleil doré</a><h3><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Livre 2 — Hadéen</h3><a href="/fr/ages/vol-001/">Page du livre</a><a class="saga" href="/fr/sagas/saga-004/">4. Le monde en fusion</a><a class="saga" href="/fr/sagas/saga-005/">5. Quand les océans sont tombés</a><a class="saga" href="/fr/sagas/saga-006/">6. Le premier rivage tranquille</a><h3><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Livre 3 — Archéen</h3><a href="/fr/ages/vol-002/">Page du livre</a><a class="saga" href="/fr/sagas/saga-007/">7. La mer chaude et peu profonde</a><a class="saga" href="/fr/sagas/saga-008/">8. La première copie</a><a class="saga" href="/fr/sagas/saga-009/">9. Les tapis verts</a><h3><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Livre 4 — Protérozoïque</h3><a href="/fr/ages/vol-003/">Page du livre</a><a class="saga" href="/fr/sagas/saga-010/">10. Le grand souffle</a><a class="saga" href="/fr/sagas/saga-011/">11. Des cellules dans les cellules</a><a class="saga" href="/fr/sagas/saga-012/">12. Le monde gelé</a><h3><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Livre 5 — Paléozoïque</h3><a href="/fr/ages/vol-004/">Page du livre</a><a class="saga" href="/fr/sagas/saga-013/">13. Coquilles et yeux</a><a class="saga" href="/fr/sagas/saga-014/">14. Les premières forêts</a><a class="saga" href="/fr/sagas/saga-015/">15. Des pieds sur le rivage</a><h3><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Livre 6 — Mésozoïque</h3><a href="/fr/ages/vol-005/">Page du livre</a><a class="saga" href="/fr/sagas/saga-016/">16. L’âge des géants</a><a class="saga" href="/fr/sagas/saga-017/">17. Des ailes</a><a class="saga" href="/fr/sagas/saga-018/">18. Le jour où le ciel est tombé</a><h3><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Livre 7 — Paléogène</h3><a href="/fr/ages/vol-006/">Page du livre</a><a class="saga" href="/fr/sagas/saga-019/">19. Petits et chauds</a><a class="saga" href="/fr/sagas/saga-020/">20. Le retour des forêts</a><a class="saga" href="/fr/sagas/saga-021/">21. Les premiers primates</a><h3><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Livre 8 — Néogène</h3><a href="/fr/ages/vol-007/">Page du livre</a><a class="saga" href="/fr/sagas/saga-022/">22. L’herbe qui s’étend</a><a class="saga" href="/fr/sagas/saga-023/">23. Se tenir debout</a><a class="saga" href="/fr/sagas/saga-024/">24. Le singe curieux</a><h3><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Livre 9 — Quaternaire</h3><a href="/fr/ages/vol-008/">Page du livre</a><a class="saga" href="/fr/sagas/saga-025/">25. Le feu et la glace</a><a class="saga" href="/fr/sagas/saga-026/">26. Les conteurs</a><a class="saga" href="/fr/sagas/saga-027/">27. L’Enfant des étoiles</a><h3><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Livre 10 — L’humanité et au-delà</h3><a href="/fr/ages/vol-009/">Page du livre</a><a class="saga" href="/fr/sagas/saga-028/">28. Le monde tissé</a><a class="saga" href="/fr/sagas/saga-029/">29. Les gardiens</a><a class="saga" href="/fr/sagas/saga-030/">30. Plus loin</a>
+</aside>
+
+<main id="main"><div class="obs-wrap obs-article" id="obsArticle">
+<p class="obs-meta"><a href="/fr/observatory/">Observatoire</a> · OBS-000026 ·
+Valeurs &amp; jugement · 8 min de lecture
+</p>
+<h1>Une victoire inattendue</h1>
+<p><button class="obs-fontbtn" type="button" onclick="obsFont(-1)">A−</button>
+<button class="obs-fontbtn" type="button" onclick="obsFont(1)">A+</button></p><p><span class="obs-part-label">Partie I · L&#x27;histoire</span> <button class="obs-fontbtn obs-no-print" type="button" onclick="window.print()">⎙ Imprimer / Télécharger l&#x27;histoire en PDF</button></p><section class="obs-story-part"><div class="obs-print-head"><p>Observatoire CarboEvera · OBS-000026</p><h1>Une victoire inattendue</h1><p>https://carboevera.com/fr/observatory/an-unexpected-victory/ · 2026-12-16</p></div><h2>01 · L&#x27;histoire</h2>
+<p><em>« Chó ngáp phải ruồi » — un coup de chance inattendu : une victoire inattendue.</em></p>
+<p>À la fête de la science de l&#x27;observatoire, il y avait un stand de jeu toujours plein de monde. Sur la table, cinq boîtes identiques. L&#x27;une contenait un vrai morceau de météorite, les quatre autres de simples pierres. Chaque joueur ne pouvait choisir qu&#x27;une seule boîte. Celui qui trouvait la bonne recevait un badge spécial.</p>
+<p>Le responsable du stand était l&#x27;oncle Tùng, un homme à la moustache épaisse et au sourire qui semblait toujours sur le point de raconter une histoire drôle.</p>
+<p>Nitro se tenait devant la table et examinait les boîtes l&#x27;une après l&#x27;autre.</p>
+<p>— Je n&#x27;aime pas les jeux de devinettes. Mais j&#x27;ai beau regarder, la troisième a quand même l&#x27;air... bizarre.</p>
+<p>Carbo s&#x27;approcha :</p>
+<p>— Bizarre comment ?</p>
+<p>— Je ne sais pas. C&#x27;est une impression.</p>
+<p>Oxy éclata de rire :</p>
+<p>— Et la première ?</p>
+<p>— Suspecte aussi.</p>
+<p>— Et la deuxième ?</p>
+<p>— Encore plus suspecte.</p>
+<p>Byte, qui prenait des notes, leva la tête :</p>
+<p>— Si tu te méfies des cinq, c&#x27;est comme si tu ne te méfiais d&#x27;aucune.</p>
+<p>Carbo ne prit même plus la peine d&#x27;observer. Il montra la boîte juste devant lui :</p>
+<p>— Allez, je prends celle-ci. Vite, j&#x27;ai faim.</p>
+<p>L&#x27;oncle Tùng ouvrit la boîte. Un morceau de météorite d&#x27;un noir profond reposait à l&#x27;intérieur.</p>
+<p>— Félicitations ! Tu as trouvé la bonne !</p>
+<p>Carbo resta bouche bée :</p>
+<p>— Hein... c&#x27;est vrai ?</p>
+<p>Nitro regarda la boîte, puis Carbo. Il secoua la tête :</p>
+<p>— Oh là là ! Chó ngáp phải ruồi !</p>
+<p>Carbo se retourna d&#x27;un coup :</p>
+<p>— Tu viens de me traiter de chien, là ?</p>
+<p>— Je disais un proverbe ! « Chó ngáp phải ruồi », c&#x27;est avoir un coup de chance inattendu, réussir sans rien calculer.</p>
+<p>Carbo regarda le morceau de météorite, puis essaya de bâiller encore une fois.</p>
+<p>Nitro fronça les sourcils :</p>
+<p>— Qu&#x27;est-ce que tu fais ?</p>
+<p>— Qui sait, il y en aura peut-être un autre !</p>
+<p>Oxy rit tellement qu&#x27;elle dut s&#x27;appuyer sur la table :</p>
+<p>— Tu veux transformer le bâillement en secret pour chasser les météorites ?</p>
+<p>— J&#x27;essaie juste de voir si ça marche !</p>
+<p>L&#x27;oncle Tùng lissa sa moustache :</p>
+<p>— Si bâiller permettait de trouver des météorites, j&#x27;aurais déjà ouvert un centre d&#x27;entraînement au bâillement !</p>
+<p>Byte referma son carnet :</p>
+<p>— Pas de deuxième échantillon. Pas assez de données pour conclure.</p>
+<p>— Ne jette pas une douche froide comme ça ! dit Carbo, puis il accrocha joyeusement le badge à sa chemise.</p>
+<p>L&#x27;oncle Tùng regarda le badge :</p>
+<p>— Réjouis-toi, mon petit. Mais souviens-toi : le badge dit « Explorateur chanceux », pas « Spécialiste du choix de boîtes » !</p>
+<p>Nitro éclata de rire. Carbo baissa les yeux vers son badge, le fit tourner une fois, puis seulement retira sa main.</p>
+<p>***</p>
+<p>Un moment plus tard, l&#x27;oncle Tùng apporta cinq échantillons de roche différents.</p>
+<p>— Allez, manche suivante ! Cette fois, pas de boîte à choisir au hasard. Vous devez trouver l&#x27;échantillon de météorite grâce aux informations et aux instruments de contrôle qui sont ici.</p>
+<p>Nitro tira une chaise et s&#x27;assit :</p>
+<p>— D&#x27;accord. Cette fois, c&#x27;est mon affaire.</p>
+<p>Carbo admirait toujours son badge :</p>
+<p>— Moi, je n&#x27;en ai sans doute pas besoin.</p>
+<p>Oxy le regarda :</p>
+<p>— Pourquoi ?</p>
+<p>— Je viens d&#x27;en trouver une. Qui sait, j&#x27;ai peut-être une affinité avec les météorites. Je vais choisir au hasard, on verra bien.</p>
+<p>Nitro leva un sourcil :</p>
+<p>— Tu comptes vraiment attendre, bouche ouverte, que les figues y tombent toutes seules ?</p>
+<p>Carbo regarda autour de lui :</p>
+<p>— Il y a un figuier, ici ?</p>
+<p>— Non. Mais même s&#x27;il y en avait un, je ne pense pas qu&#x27;une figue s&#x27;envolerait toute seule dans ta bouche.</p>
+<p>Carbo rit doucement :</p>
+<p>— Alors je choisirai à l&#x27;intuition.</p>
+<p>Il montra le troisième échantillon de roche.</p>
+<p>L&#x27;oncle Tùng demanda :</p>
+<p>— Pourquoi choisis-tu cet échantillon ?</p>
+<p>— Je trouve qu&#x27;il... me va bien.</p>
+<p>Nitro faillit éclater de rire :</p>
+<p>— Une pierre peut aller avec ton signe et ton destin, maintenant ?</p>
+<p>— Qui sait !</p>
+<p>L&#x27;oncle Tùng regarda Carbo, puis le badge sur sa chemise :</p>
+<p>— Je ne sais pas si cette pierre te va bien, mais la chaise, elle, a l&#x27;air de très bien te convenir. Tu es assis depuis tout à l&#x27;heure sans vouloir te lever !</p>
+<p>Tout le groupe éclata de rire. Carbo dut se lever et laisser la place à Nitro.</p>
+<p>Byte prit les cartes d&#x27;information à côté de chaque échantillon et les lut lentement.</p>
+<p>Nitro se mit aussi au travail. Il pesa chaque échantillon, observa sa surface, puis approcha un aimant.</p>
+<p>— Le deuxième échantillon contient beaucoup de grains métalliques. Le quatrième a une surface un peu étrange. Je pense qu&#x27;il faut examiner ces deux-là de près.</p>
+<p>Carbo s&#x27;approcha :</p>
+<p>— Tu veux que je bâille pour t&#x27;aider ?</p>
+<p>— Garde tes forces. On en aura peut-être besoin tout à l&#x27;heure.</p>
+<p>L&#x27;oncle Tùng rit :</p>
+<p>— Mieux vaut garder ce bâillement pour le moment du gâteau.</p>
+<p>Après un moment de contrôle, Nitro choisit le deuxième échantillon. Il expliqua que cet échantillon avait une masse et une réaction magnétique remarquables.</p>
+<p>L&#x27;oncle Tùng regarda le résultat :</p>
+<p>— Tu as une raison. Mais en es-tu sûr ?</p>
+<p>— Je pense que c&#x27;est celui-ci.</p>
+<p>— Alors continuons de vérifier.</p>
+<p>Il porta l&#x27;échantillon jusqu&#x27;à l&#x27;appareil d&#x27;analyse. Un moment plus tard, le résultat apparut : le deuxième échantillon venait de la Terre.</p>
+<p>Nitro regarda l&#x27;écran :</p>
+<p>— Oh ! Alors je me suis trompé.</p>
+<p>Carbo intervint aussitôt :</p>
+<p>— Tu vois ? Même le raisonnement peut rater, parfois !</p>
+<p>Nitro se tourna vers lui :</p>
+<p>— Réjouis-toi modérément. Moi, au moins, je sais où je me suis trompé. Et toi, tu as choisi le troisième échantillon parce qu&#x27;il te va bien, non ?</p>
+<p>Carbo regarda l&#x27;échantillon numéro trois :</p>
+<p>— Euh... dit comme ça, ça a l&#x27;air un peu absurde, en effet.</p>
+<p>L&#x27;oncle Tùng prit le deuxième échantillon et le fit tourner doucement dans sa main :</p>
+<p>— Cela me rappelle les devins qui examinent un éléphant.</p>
+<p>Carbo, curieux, demanda :</p>
+<p>— Quel rapport entre des devins qui examinent un éléphant et des pierres ?</p>
+<p>— Certains ne touchent qu&#x27;une partie de l&#x27;éléphant et affirment que l&#x27;éléphant ressemble à un éventail ; d&#x27;autres touchent un autre endroit et disent qu&#x27;il ressemble à un pilier. Chacun a une partie de l&#x27;information, mais chacun croit tout savoir.</p>
+<p>Nitro regarda l&#x27;aimant dans sa main :</p>
+<p>— Vous voulez dire que j&#x27;ai seulement vu qu&#x27;il était attiré par l&#x27;aimant, et que j&#x27;ai conclu trop vite que c&#x27;était une météorite ?</p>
+<p>— Exactement. Un indice peut nous aider à poser une question, mais il ne suffit pas pour conclure. Je ne voudrais pas que tu deviennes un devin des pierres !</p>
+<p>Carbo rit doucement :</p>
+<p>— Et s&#x27;il existait un devin des météorites ?</p>
+<p>Nitro répondit aussitôt :</p>
+<p>— Il dirait sans doute que chaque pierre a son destin !</p>
+<p>Byte leva la tête :</p>
+<p>— Mais le destin ne figure pas dans le tableau des résultats d&#x27;analyse.</p>
+<p>Cette fois, même l&#x27;oncle Tùng éclata de rire.</p>
+<p>Il conduisit tout le groupe jusqu&#x27;au quatrième échantillon. Celui-ci avait une croûte fondue, qui se forme souvent quand un objet traverse l&#x27;atmosphère. Les informations sur sa composition correspondaient aussi à un échantillon de météorite.</p>
+<p>— Voici l&#x27;échantillon qu&#x27;il fallait trouver, dit l&#x27;oncle Tùng.</p>
+<p>Nitro regarda de nouveau les cartes :</p>
+<p>— Alors, voir beaucoup de grains métalliques ne suffisait pas. J&#x27;ai conclu trop vite.</p>
+<p>L&#x27;oncle Tùng hocha la tête :</p>
+<p>— Savoir qu&#x27;il faut vérifier davantage, c&#x27;est déjà un progrès.</p>
+<p>Carbo resta silencieux un moment, puis regarda le badge sur sa chemise :</p>
+<p>— Alors, la première fois, j&#x27;ai gagné sans rien savoir... c&#x27;était vraiment juste de la chance, oncle Tùng ?</p>
+<p>Nitro rit :</p>
+<p>— Tu finis enfin par t&#x27;en rendre compte !</p>
+<p>— Mais j&#x27;ai quand même gagné !</p>
+<p>— Oui. Personne ne va te reprendre ton badge.</p>
+<p>Carbo poussa un soupir de soulagement :</p>
+<p>— Ouf ! Je croyais qu&#x27;il faudrait le rendre.</p>
+<p>Oxy le regarda :</p>
+<p>— Réjouis-toi d&#x27;avoir eu de la chance. Évite seulement de penser que, la prochaine fois, tout se passera tout seul comme la première.</p>
+<p>Carbo hocha la tête :</p>
+<p>— J&#x27;ai compris. La première fois, j&#x27;ai bien choisi sans savoir pourquoi. Cette fois, je veux savoir pourquoi je choisis.</p>
+<p>Byte referma son carnet :</p>
+<p>— Cette phrase mérite davantage d&#x27;être notée que ton bâillement.</p>
+<p>L&#x27;oncle Tùng regarda tout le groupe :</p>
+<p>— J&#x27;aime cette phrase. Seulement, si vous voulez trouver d&#x27;autres météorites, la prochaine fois, apportez des connaissances, des instruments et un peu de chance. Je ne prends pas d&#x27;assurance pour les bâillements !</p>
+<p>Nitro passa un bras autour des épaules de Carbo :</p>
+<p>— Allez, allons manger du gâteau. Qui sait, aujourd&#x27;hui tu auras encore de la chance.</p>
+<p>Carbo se leva aussitôt :</p>
+<p>— Allons-y ! Cette fois, je ne choisirai pas au hasard. Je vais observer quel gâteau est le plus gros.</p>
+<p>— Pour ça, pas besoin de faire des recherches ! éclata de rire Oxy.</p>
+<p>Byte marchait en dernier, son carnet toujours à la main :</p>
+<p>— Je pense qu&#x27;il faudrait peser avant de conclure.</p>
+<p>Carbo se retourna :</p>
+<p>— Byte ! Tu comptes peser mon gâteau aussi ?</p>
+<p>Tout le groupe quitta le stand en riant. Carbo portait toujours son badge sur sa chemise. Il n&#x27;avait pas l&#x27;intention de le rendre, mais il ne le considérait plus comme la preuve d&#x27;un talent secret.</p><p class="obs-end">— Fin de l&#x27;histoire —</p></section><hr class="obs-divider"><p><span class="obs-part-label">Partie II · Explication et exploration</span></p><section class="obs-explain-part"><h2>02 · La question centrale</h2>
+<p>Une personne qui obtient un bon résultat grâce à la chance est-elle forcément compétente ? Et une personne qui échoue manque-t-elle forcément de capacité ?</p>
+<h2>03 · Ce que dit « Chó ngáp phải ruồi »</h2>
+<p>Le proverbe désigne un bon résultat qui arrive de façon inattendue, presque sans calcul ni capacité. Carbo choisit l&#x27;une de cinq boîtes identiques : s&#x27;il choisit complètement au hasard, sa chance de tomber juste est d&#x27;une sur cinq. Réussir une fois montre que le résultat a eu lieu, mais ne montre pas encore une méthode — car Carbo ne sait pas pourquoi cette boîte était la bonne, et le choix suivant repart de zéro.</p>
+<p>C&#x27;est l&#x27;histoire 03 d&#x27;une série de cinq sur La chance – La malchance. L&#x27;histoire 01 demande pourquoi les malheurs se suivent, l&#x27;histoire 02 demande s&#x27;il faut conclure à la chance ou à la malchance dès que l&#x27;événement vient de se produire. Celle-ci pose une autre question : le résultat et la capacité sont-ils une seule et même chose ?</p>
+<h2>04 · Le résultat ne dit pas à lui seul la capacité</h2>
+<ul><li><strong>Gagner par chance ne prouve pas qu&#x27;on est compétent :</strong> le badge dit « Explorateur chanceux », pas « Spécialiste du choix de boîtes ». Pour savoir qui choisit bien les boîtes, il faut observer de nombreux choix et les raisons derrière chacun d&#x27;eux.</li><li><strong>Échouer ne prouve pas qu&#x27;on est incapable :</strong> Nitro pèse, observe, essaie l&#x27;aimant et donne une raison — mais il se trompe quand même, parce qu&#x27;un seul indice (les grains métalliques, la réaction magnétique) ne suffit pas pour conclure. La démarche peut aller dans la bonne direction alors que le résultat rate quand même.</li><li><strong>Une partie de l&#x27;information n&#x27;est pas le tout :</strong> comme les devins qui examinent un éléphant, voir un indice puis affirmer est précipité. L&#x27;indice aide à poser une question ; vérifier davantage aide à répondre.</li></ul>
+<p>Juger une personne uniquement d&#x27;après le résultat final — louer le gagnant comme compétent, blâmer le perdant comme incapable —, c&#x27;est laisser de côté la part de hasard et la part du processus. Il est plus juste de demander : que savait-elle, qu&#x27;a-t-elle fait, et le résultat peut-il se répéter ?</p>
+<h2>05 · Les limites</h2>
+<p>Reconnaître qu&#x27;on a eu de la chance ne signifie pas qu&#x27;il faille refuser la joie ni rendre le badge. La chance est une part réelle de la vie ; ce qu&#x27;il faut éviter, c&#x27;est seulement de transformer une réussite unique en preuve d&#x27;un talent qui n&#x27;existe pas, puis de s&#x27;appuyer là-dessus pour choisir au hasard la fois suivante. À l&#x27;inverse, un échec après un contrôle soigneux n&#x27;efface pas ce qui a été appris — Nitro sait où il s&#x27;est trompé, et c&#x27;est quelque chose d&#x27;utile pour la prochaine fois.</p>
+<h2>06 · Explorer plus loin</h2>
+<p>Lire aussi <a href="/fr/wiki/good-luck/">La chance</a>, <a href="/fr/wiki/bad-luck/">La malchance</a> et <a href="/fr/wiki/relative/">Relatif</a> dans le Wiki CarboEvera. La série La chance – La malchance : histoire 01 <a href="/fr/observatory/story-001/">Nitro et le jour où l&#x27;univers s&#x27;est mis en colère</a>, histoire 02 <a href="/fr/observatory/story-002/">Carbo et le bateau égaré</a>. Les concepts de hasard, de probabilité, de biais de résultat et d&#x27;attribution sont prévus comme de futurs articles du Wiki.</p>
+</section><h3>Histoires liées</h3><ul><li><a href="/fr/observatory/story-001/">Nitro et le jour où l’univers s’est fâché</a></li><li><a href="/fr/observatory/story-002/">Carbo et le vaisseau qui s’est égaré</a></li><li><a href="/fr/observatory/the-strange-shadow-in-the-garden/">L&#x27;ombre étrange dans le jardin</a></li></ul>
+<nav class="obs-nav"><a href="/fr/observatory/three-generations-and-the-small-workshop/">← Histoire précédente: Trois générations et le petit atelier</a></nav></div></main><script>let obsScale=parseFloat(localStorage.getItem('ce-obs-scale')||'1');
+function obsFont(d){obsScale=Math.min(1.6,Math.max(.8,obsScale+d*.1));
+localStorage.setItem('ce-obs-scale',obsScale);applyObs();}
+function applyObs(){document.getElementById('obsArticle').style.fontSize=
+'calc(var(--ce-body-size) * '+obsScale+')';}applyObs();</script><footer class="site"><div class="wrap foot">
+<div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · L’Enfant des étoiles · Lecture gratuite · Tous droits réservés.</div>
+<div><a href="/fr/dashboard/">Mon voyage</a> · <a href="/fr/stats/">📊 Statistiques du site</a> · <a href="/fr/about/">À propos et confidentialité</a> · <a href="/fr/adventure/">Jouer et découvrir</a> · <a href="/fr/feedback/">Avis des lecteurs</a></div>
+</div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
+<script src="/icons-data.js" defer></script>
+<script src="/reader.js" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
+</body></html>

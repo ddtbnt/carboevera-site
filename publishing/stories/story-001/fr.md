@@ -242,4 +242,4 @@ Séparer les causes ne signifie pas que tout est sous notre contrôle. Le vent e
 
 ## 06 · Explorer plus loin
 
-Lire aussi [La malchance](/fr/wiki/bad-luck/), [La chance](/fr/wiki/good-luck/) et [Relatif](/fr/wiki/relative/) dans le Wiki CarboEvera.
+Lire aussi [La malchance](/fr/wiki/bad-luck/), [La chance](/fr/wiki/good-luck/) et [Relatif](/fr/wiki/relative/) dans le Wiki CarboEvera. Série Chance – Malchance : histoire 02 [Carbo et le vaisseau égaré](/fr/observatory/story-002/), histoire 03 [Une victoire inattendue](/fr/observatory/an-unexpected-victory/).

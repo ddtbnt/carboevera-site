@@ -203,7 +203,7 @@ def hub_page(out_site, lang, records):
     by_slug = {r["slug"]: r for r in mine}
     path_defs = [("story-001", ["CE-CON-000002","CE-CON-000005"]),
                  ("story-002", ["CE-CON-000001","CE-CON-000005"]),
-                 ("story-003", ["CE-CON-000005","CE-CON-000003"])]
+                 ("an-unexpected-victory", ["CE-CON-000001","CE-CON-000005"])]
     path_html = ""
     for slug, cids in path_defs:
         if slug not in by_slug:

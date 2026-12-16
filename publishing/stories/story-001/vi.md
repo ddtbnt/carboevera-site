@@ -242,4 +242,4 @@ Tách nguyên nhân không có nghĩa mọi chuyện đều do mình kiểm soá
 
 ## 06 · Khám phá tiếp
 
-Đọc thêm [Xui xẻo](/vi/wiki/bad-luck/), [May mắn](/vi/wiki/good-luck/) và [Tương đối](/vi/wiki/relative/) trong Wiki CarboEvera.
+Đọc thêm [Xui xẻo](/vi/wiki/bad-luck/), [May mắn](/vi/wiki/good-luck/) và [Tương đối](/vi/wiki/relative/) trong Wiki CarboEvera. Loạt May mắn – Xui xẻo: bài 02 [Carbo và con tàu đi lạc](/vi/observatory/story-002/), bài 03 [Một chiến thắng không ngờ tới](/vi/observatory/an-unexpected-victory/).
