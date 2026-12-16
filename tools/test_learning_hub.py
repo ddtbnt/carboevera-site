@@ -40,7 +40,7 @@ def check_lang(site: Path, before: str, after: str, lang: str) -> None:
     for pat in HEAD_PATTERNS:
         assert re.findall(pat, before, re.S) == re.findall(pat, after, re.S), f"{lang}: head changed: {pat}"
     old_links, new_links = set(hrefs(main_html(before))), set(hrefs(main_html(after)))
-    missing = old_links - new_links
+    missing = old_links - new_links - {"#little"} - {f"/{lang}/learn/little/#{a}" for a in ("animals", "body", "bigsmall", "more")}
     assert not missing, f"{lang}: links lost: {sorted(missing)}"
     for i in KEEP_IDS:
         assert after.count(f'id="{i}"') == 1, f"{lang}: filter control {i} missing"
@@ -52,6 +52,8 @@ def check_lang(site: Path, before: str, after: str, lang: str) -> None:
     assert not dup, f"{lang}: duplicate ids {dup}"
     assert len(re.findall(r'class="lh-journey"', m)) == 6, lang
     assert m.count('id="themes"') == 1 and m.count('id="parents"') == 1 and m.count('id="projects"') == 1, lang
+    assert 'id="little"' not in m and "lh-little-h" not in m, f"{lang}: little section should be removed"
+    assert m.index('id="journeys"') < m.index('id="subjects"') < m.index('id="themes"'), f"{lang}: journeys then subjects order"
     assert not re.search(r"<li[^>]*>\s*</li>", m), f"{lang}: empty list item"
     for gone in ('class="lh-track"', 'class="lh-pw"', 'class="lh-found"', 'data-prog='):
         assert gone not in m, f"{lang}: {gone} should not be on the landing page"

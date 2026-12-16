@@ -228,7 +228,7 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
     orbit = "".join(
         f'<a class="lh-planet p{i}" href="{st.href(lang, "learn/" + s + "/")}" aria-label="{E(N[s])}" title="{E(N[s])}"><span>{SUBJECT_ICONS[s]}</span></a>'
         for i, s in enumerate(SUBJECTS))
-    dock_items = [("little", "🧸", U["d_little"]), ("journeys", "🛤️", U["d_journeys"]), ("subjects", "📚", U["d_subjects"]),
+    dock_items = [("journeys", "🛤️", U["d_journeys"]), ("subjects", "📚", U["d_subjects"]),
                   ("themes", "🌐", U["d_themes"]), ("questions", "❓", U["d_questions"]), ("parents", "💛", U["d_parent"]), ("connections", "🕸️", U["d_map"]), ("labs", "🧪", U["d_labs"]), ("integrity", "✅", U["d_int"])]
     dock = "".join(f'<li><a href="#{a}" data-lh-dock="{a}"><span aria-hidden="true">{ic}</span><b>{E(t)}</b></a></li>' for a, ic, t in dock_items)
     hero = (
@@ -236,23 +236,12 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         f'<header class="lh-hero" id="start"><div class="lh-hero-text"><p class="eyebrow lh-eyebrow">{E(T["eyebrow"])}</p>'
         f'<h1 class="lh-h1">{E(T["headline"])}</h1><p class="lh-lead">{E(T["lead"])}</p>'
         f'<p class="lh-k">{E(T["question"])}</p><div class="lh-ctas">'
-        f'<a class="lh-btn lh-btn-main" href="#little">🧸 {E(U["entry_little"])}</a>'
+        f'<a class="lh-btn lh-btn-main" href="#journeys">🛤️ {E(U["d_journeys"])}</a>'
         f'<a class="lh-btn" href="{st.href(lang, "learn/explore/")}">🌏 {E(U["entry_world"])}</a>'
         f'<a class="lh-btn" href="#subjects">📚 {E(U["entry_subject"])}</a>'
         f'<a class="lh-btn" href="#questions">❓ {E(U["entry_question"])}</a></div></div>'
         f'<div class="lh-orbit" role="group" aria-label="{E(U["orbit"])}"><div class="lh-ring"></div><div class="lh-ring r2"></div>'
         f'<div class="lh-core" aria-hidden="true">🌏</div><div class="lh-spin">{orbit}</div></div></header>')
-    little = json.loads((ROOT / "publishing" / "learn" / "little-explorers.v1.json").read_text(encoding="utf-8"))
-    groups = []
-    for sg in little["stages"]:
-        tiles = "".join(
-            f'<li><a href="{st.href(lang, "learn/little/#" + a["id"])}"><span aria-hidden="true">{a["icon"]}</span><b>{E(a["title"][lang])}</b></a></li>'
-            for a in little["activities"] if a["stage"] == sg["id"])
-        groups.append(f'<div class="lh-lgroup"><p class="lh-k">{sg["icon"]} {E(sg["title"][lang])} · {"–".join(sg["levels"])}</p><ul class="lh-ltiles">{tiles}</ul></div>')
-    kids = (
-        f'<section class="lh-sec lh-little" id="little" aria-labelledby="lh-little-h"><h2 class="lh-h2" id="lh-little-h">🧸 {E(U["little_title"])}</h2>'
-        f'<p class="lh-small">{E(U["little_lead"])}</p>{"".join(groups)}'
-        f'<a class="lh-btn lh-btn-main" href="{st.href(lang, "learn/little/")}">▶ {E(U["little_open"])}</a></section>')
     cont = (
         f'<section class="lh-continue" id="continue" hidden aria-labelledby="lh-continue-h">'
         f'<h2 class="lh-h2" id="lh-continue-h">⏯️ {E(T["continue_title"])}</h2><ul class="lh-recent" id="lhRecent"></ul>'
@@ -276,11 +265,11 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
             f'<a class="lh-btn lh-btn-main lh-start" href="{st.href(lang, j["start"])}">▶ {link_label(cfg, lessons, lang, j["start"])}</a>'
             f'<div class="lh-more lh-jnext"><span class="lh-k">{E(T["then_try"])}</span>{more}</div></div></article></li>')
     journeys = (
-        f'<section class="lh-sec" id="journeys" aria-labelledby="lh-journeys-h"><h2 class="lh-h2" id="lh-journeys-h">🛤️ {E(T["journeys_title"])}</h2>'
+        f'<section class="lh-sec" id="journeys" aria-labelledby="lh-journeys-h"><h2 class="lh-h2" id="lh-journeys-h">1. 🛤️ {E(T["journeys_title"])}</h2>'
         f'<ol class="lh-climb" id="lhClimb">{"".join(rungs)}</ol>'
         f'<div class="lh-steps"><h3 class="lh-h3">{E(T["steps_title"])}</h3><ol>{steps}</ol></div>'
         f'<p class="lh-note">{E(T["age_note"])}</p></section>')
-    return STYLE + hero + kids + cont + journeys + render_themes_parent(st, lang)
+    return STYLE + hero + cont + journeys
 
 
 def ladder_html(tr: dict, cfg: dict, st: Site, lang: str, heading: str = "h2") -> str:
@@ -460,8 +449,8 @@ def transform(page: str, cfg: dict, lessons: dict, st: Site, lang: str) -> str:
                   r'<p class="eyebrow" style="color:var\(--gold2\)">[^<]*</p>\n<h2 class="sec">[^<]*</h2><p class="sub">.*?</p>\n')
     # E. Subjects: proper heading, a lead, no "0 laboratories" counters.
     m = re.search(re.escape(H3) + r'([^<]*)</h3>\n(?=<div class="hub-subjects">)', page)
-    subj_title = m.group(1) if m else re.search(r'<h2 class="lh-h2" id="subjects">([^<]*)</h2>', page).group(1)
-    page = region(page, "subjects", f'<h2 class="lh-h2" id="subjects">{subj_title}</h2><p class="lh-small">{E(T["subjects_lead"])}</p>' + render_subjects_info(st, lang) + '\n',
+    subj_title = (m.group(1) if m else re.search(r'<h2 class="lh-h2" id="subjects">([^<]*)</h2>', page).group(1)).removeprefix("2. ")
+    page = region(page, "subjects", f'<h2 class="lh-h2" id="subjects">2. {subj_title}</h2><p class="lh-small">{E(T["subjects_lead"])}</p>' + render_subjects_info(st, lang) + '\n',
                   re.escape(H3) + r'[^<]*</h3>\n(?=<div class="hub-subjects">)')
     page = re.sub(r'(<p class="meta">[^<]*?) · 0 [^<·]*</p>', r"\1</p>", page)
     # Cross-subject links and the Computer Science bridge, then the labs heading
@@ -472,7 +461,7 @@ def transform(page: str, cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         page = page.replace(m.group(0), "<!--lh:labsold--><!--/lh:labsold-->" + m.group(2), 1)
     else:
         labs_title = re.search(r'<h2 class="lh-h2" id="labs">([^<]*)</h2>', page).group(1)
-    page = region(page, "labs", render_middle(cfg, lessons, st, lang) + render_links(cfg, st, lang)
+    page = region(page, "labs", render_themes_parent(st, lang) + render_middle(cfg, lessons, st, lang) + render_links(cfg, st, lang)
                   + f'<h2 class="lh-h2" id="labs">{labs_title}</h2>\n',
                   re.escape(H3) + r'[^<]*</h3>\n(?=<form class="hub-filters")')
     # G. Resources: heading level, and buttons that say what they open.
