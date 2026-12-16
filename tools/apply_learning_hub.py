@@ -191,7 +191,7 @@ def render_themes_parent(st: Site, lang: str) -> str:
                      f'<p class="lh-small">{E(desc)}</p><p class="lh-small">{E(discs)}<br>{E(U["stages_in"])}: {stages}</p>'
                      f'<a class="lh-btn" href="{st.href(lang, th["entry_route"])}">▶ {E(title)}</a></article>')
     points = "".join(f"<li>{E(x)}</li>" for x in U["parent_points"])
-    return (f'<section class="lh-sec" id="themes" aria-labelledby="lh-themes-h"><h2 class="lh-h2" id="lh-themes-h">🌐 {E(U["themes_title"])}</h2>'
+    return (f'<section class="lh-sec" id="themes" aria-labelledby="lh-themes-h"><h2 class="lh-h2" id="lh-themes-h">3. 🌐 {E(U["themes_title"])}</h2>'
             f'<p class="lh-small">{E(U["themes_lead"])}</p><div class="lh-doms">{"".join(cards)}</div>'
             f'<p class="lh-note">{E(U["planned_disc"])}</p></section>'
             f'<section class="lh-sec lh-little" id="parents" aria-labelledby="lh-parents-h"><h2 class="lh-h2" id="lh-parents-h">💛 {E(U["parent_title"])}</h2>'
@@ -202,7 +202,7 @@ def render_themes_parent(st: Site, lang: str) -> str:
             f'<p class="lh-small">{E(U["projects_lead"])}</p><div class="lh-ctas">'
             f'<a class="lh-btn" href="{st.href(lang, "learn/explore/")}">{E(U["explore_title"])}</a>'
             f'<a class="lh-btn" href="#labs">{E(U["d_labs"])}</a>'
-            f'<a class="lh-btn" href="{st.href(lang, "learn/roadmap/")}">{E(U["go_roadmap"])}</a></div></section>')
+            f'<a class="lh-btn" href="{st.href(lang, "learn/roadmap/")}">{E(U["go_roadmap"])}</a></div></section></div>')
 
 
 def ref_link(g, nid: str, lang: str):
@@ -229,7 +229,7 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         f'<a class="lh-planet p{i}" href="{st.href(lang, "learn/" + s + "/")}" aria-label="{E(N[s])}" title="{E(N[s])}"><span>{SUBJECT_ICONS[s]}</span></a>'
         for i, s in enumerate(SUBJECTS))
     dock_items = [("journeys", "🛤️", U["d_journeys"]), ("subjects", "📚", U["d_subjects"]),
-                  ("themes", "🌐", U["d_themes"]), ("questions", "❓", U["d_questions"]), ("parents", "💛", U["d_parent"]), ("connections", "🕸️", U["d_map"]), ("labs", "🧪", U["d_labs"]), ("integrity", "✅", U["d_int"])]
+                  ("themes", "🌐", U["d_themes"]), ("labs", "🧪", U["d_labs"]), ("parents", "💛", U["d_parent"])]
     dock = "".join(f'<li><a href="#{a}" data-lh-dock="{a}"><span aria-hidden="true">{ic}</span><b>{E(t)}</b></a></li>' for a, ic, t in dock_items)
     hero = (
         f'<nav class="lh-dock" aria-label="{E(U["dock"])}"><ul>{dock}</ul></nav>'
@@ -237,11 +237,9 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         f'<h1 class="lh-h1">{E(T["headline"])}</h1><p class="lh-lead">{E(T["lead"])}</p>'
         f'<p class="lh-k">{E(T["question"])}</p><div class="lh-ctas">'
         f'<a class="lh-btn lh-btn-main" href="#journeys">🛤️ {E(U["d_journeys"])}</a>'
-        f'<a class="lh-btn" href="{st.href(lang, "learn/explore/")}">🌏 {E(U["entry_world"])}</a>'
         f'<a class="lh-btn" href="#subjects">📚 {E(U["entry_subject"])}</a>'
-        f'<a class="lh-btn" href="#questions">❓ {E(U["entry_question"])}</a></div></div>'
-        f'<div class="lh-orbit" role="group" aria-label="{E(U["orbit"])}"><div class="lh-ring"></div><div class="lh-ring r2"></div>'
-        f'<div class="lh-core" aria-hidden="true">🌏</div><div class="lh-spin">{orbit}</div></div></header>')
+        f'<a class="lh-btn" href="#labs">🧪 {E(U["d_labs"])}</a></div></div>'
+        f'<div class="lh-hero-mark" aria-hidden="true">🌏</div></header>')
     cont = (
         f'<section class="lh-continue" id="continue" hidden aria-labelledby="lh-continue-h">'
         f'<h2 class="lh-h2" id="lh-continue-h">⏯️ {E(T["continue_title"])}</h2><ul class="lh-recent" id="lhRecent"></ul>'
@@ -691,6 +689,28 @@ html[data-theme="white"] .lh-eyebrow,html[data-theme="white"] .lh-status{color:#
 .lh-cstopics li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--surface-raised);border-radius:12px;padding:8px 12px;font-size:.9rem;color:var(--text)}
 .lh-cstopics code{color:var(--text-muted);font-size:.75rem;white-space:nowrap}
 @media(max-width:560px){.lh-info{width:100%}.lh-snode{width:26%}.lh-snode b{font-size:.58rem}.lh-info-center b{font-size:.8rem}}
+
+/* Final hub hierarchy: two primary blocks, compact supporting sections */
+.lh-dock{border:1px solid var(--border);border-radius:999px;padding:0 10px;margin-bottom:18px}
+.lh-dock ul{justify-content:center}.lh-dock a{border-color:transparent;background:transparent}
+.lh-hero{grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--border);border-radius:28px;padding:clamp(20px,4vw,38px);background:linear-gradient(135deg,color-mix(in srgb,var(--gold2) 13%,var(--surface)),var(--surface) 58%)}
+.lh-h1{font-size:clamp(2rem,4.6vw,3.25rem)}.lh-hero-text .lh-k{text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:500;line-height:1.55}.lh-lead{margin-bottom:8px}.lh-hero-mark{font-size:clamp(4rem,10vw,7rem);line-height:1;filter:drop-shadow(0 14px 24px rgba(0,0,0,.18))}
+.lh-sec{border:1px solid var(--border);border-radius:28px;background:var(--surface);padding:clamp(16px,3vw,30px);margin:18px 0}
+.lh-sec .lh-h2{margin-top:0}.lh-continue{margin-top:18px}
+#journeys,#subjects{box-shadow:0 18px 50px rgba(0,0,0,.10)}
+.lh-doms{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+article.lh-dom{display:flex;flex-direction:column;gap:4px;padding:18px}article.lh-dom .lh-btn{margin-top:auto;justify-content:center;min-height:42px}
+.lh-duo{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.lh-duo .lh-sec{margin:0}
+.lh-duo .lh-obj{grid-template-columns:1fr}.lh-go{margin:18px 0}
+.hub-filters{display:grid!important;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(130px,1fr)) auto;gap:10px;align-items:end;padding:16px;border:1px solid var(--border);border-radius:22px;background:var(--surface-raised)}
+.hub-filters label{display:grid;gap:6px;font-weight:700;color:var(--heading);font-size:.88rem}
+.hub-filters input,.hub-filters select{min-height:46px;border:1px solid var(--border);border-radius:14px;padding:0 14px;background:var(--surface);color:var(--text);font:inherit}
+.hub-reset{min-height:46px;border-radius:999px;padding:0 18px}
+.hub-labs,.hub-res{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
+.hub-lab{border:1px solid var(--border);border-radius:22px;padding:18px;background:var(--surface)}
+.lh-evidence{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+@media(max-width:900px){.hub-filters{grid-template-columns:1fr 1fr}.lh-duo{grid-template-columns:1fr}}
+@media(max-width:640px){.lh-hero{grid-template-columns:1fr}.lh-hero-mark{order:-1;font-size:4rem}.lh-dock{border-radius:22px}.lh-dock ul{justify-content:flex-start}.hub-filters{grid-template-columns:1fr}.lh-sec{border-radius:22px;padding:16px}}
 @media(prefers-reduced-motion:reduce){.lh-spin,.lh-planet span{animation:none}.lh-js .lh-reveal{transform:none;transition:none}.lh-btn,.lh-ltiles a,.lh-questions a,.hub-subj,.lh-stone,.lh-steps li span,.lh-dom summary,.lh-climb::after{transition:none}.lh-js .lh-pw[open] .lh-rail li{animation:none}.lh-questions{scroll-behavior:auto}}
 </style>
 """
