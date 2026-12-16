@@ -150,8 +150,13 @@ UI_NEW = {
            "ladders_title": "Échelles d’apprentissage : de L0 à l’expertise", "ladders_lead": "De petits pas, des premiers mots à la recherche. Un barreau allumé mène à une page qui existe déjà ; un barreau en pointillés n’est encore qu’un plan.",
            "avail": "Page disponible", "plan": "Plan", "what": "Ce que tu vas faire", "gap": "bientôt"},
 }
+UI_STAGE = {
+ "en": {"d_themes":"Themes","d_parent":"Parents","themes_title":"Explore the Great Themes","themes_lead":"Themes come before lessons: one real-world theme, many disciplines. Journey → Theme → Lesson → Activity / Quiz / Project.","stages_in":"Stages","parent_title":"A Gentle Note for Parents","parent_lead":"The world is bigger than the screen. CarboEvera helps your child explore and ask questions — but the most important classroom is home, the garden, the park, the sky and the people they love.","parent_points":["Explore together whenever possible; keep activities short and purposeful.","Talk, point, observe and play beyond the screen; encourage outdoor movement.","Protect mealtimes and bedtime; stop when your child is tired or loses interest.","Technology-supported learning here starts at age 3; under 3, no screen-dependent path.","Ages 3–4: WHO guidance is no more than 1 hour of total recreational screen time a day — less is better, and the maximum is not a target. Our 5–10 minute sessions at ages 3–5 are a CarboEvera design choice, not a WHO medical limit.","No screen duration guarantees eye safety. Breaks, distance, lighting and outdoor time matter; persistent visual symptoms belong with an eye-care professional."],"parent_age":"Choose my child's age","parent_start":"Start exploring together","projects_title":"Projects & Contributions","projects_lead":"From guided observation to independent creation: observe and document → build a model → design an experiment → analyze evidence → develop a prototype → present findings → contribute a solution.","themes_of":"Learning themes","outcomes":"Expected outcomes","planned_disc":"Planned disciplines in the registry: Computer Science and Languages — added by data record when their content is ready, never as fake links."},
+ "vi": {"d_themes":"Chủ đề","d_parent":"Phụ huynh","themes_title":"Khám phá các chủ đề lớn","themes_lead":"Chủ đề đi trước bài học: một chủ đề thế giới thật, nhiều môn học. Hành trình → Chủ đề → Bài học → Hoạt động / Quiz / Dự án.","stages_in":"Giai đoạn","parent_title":"Lời nhắn nhẹ nhàng cho bố mẹ","parent_lead":"Thế giới lớn hơn màn hình. CarboEvera giúp bé khám phá và đặt câu hỏi — nhưng lớp học quan trọng nhất vẫn là nhà, khu vườn, công viên, bầu trời và những người bé yêu thương.","parent_points":["Khám phá cùng bé khi có thể; giữ hoạt động ngắn và có mục đích.","Nói chuyện, chỉ, quan sát và chơi ngoài màn hình; khuyến khích vận động ngoài trời.","Bảo vệ bữa ăn và giờ ngủ; dừng khi bé mệt hoặc mất hứng thú.","Học có hỗ trợ công nghệ tại đây bắt đầu từ 3 tuổi; dưới 3 tuổi không có lộ trình phụ thuộc màn hình.","3–4 tuổi: hướng dẫn WHO là tối đa 1 giờ màn hình giải trí mỗi ngày tính tổng — ít hơn càng tốt, và mức tối đa không phải mục tiêu. Buổi 5–10 phút ở tuổi 3–5 là lựa chọn thiết kế của CarboEvera, không phải giới hạn y tế của WHO.","Không thời lượng màn hình nào bảo đảm an toàn cho mắt. Nghỉ, khoảng cách, ánh sáng và thời gian ngoài trời đều quan trọng; triệu chứng thị giác kéo dài cần gặp chuyên gia mắt."],"parent_age":"Chọn tuổi của bé","parent_start":"Bắt đầu khám phá cùng bé","projects_title":"Dự án & đóng góp","projects_lead":"Từ quan sát có hướng dẫn tới sáng tạo độc lập: quan sát và ghi lại → xây mô hình → thiết kế thí nghiệm → phân tích bằng chứng → phát triển nguyên mẫu → trình bày kết quả → đóng góp giải pháp.","themes_of":"Chủ đề học tập","outcomes":"Kết quả kỳ vọng","planned_disc":"Môn dự kiến trong registry: Tin học và Ngôn ngữ — thêm bằng bản ghi dữ liệu khi nội dung sẵn sàng, không bao giờ là link giả."},
+ "fr": {"d_themes":"Thèmes","d_parent":"Parents","themes_title":"Explorer les grands thèmes","themes_lead":"Les thèmes avant les leçons : un thème du monde réel, plusieurs disciplines. Parcours → Thème → Leçon → Activité / Quiz / Projet.","stages_in":"Étapes","parent_title":"Un mot doux pour les parents","parent_lead":"Le monde est plus grand que l’écran. CarboEvera aide votre enfant à explorer et questionner — mais la classe la plus importante reste la maison, le jardin, le parc, le ciel et les personnes aimées.","parent_points":["Explorez ensemble dès que possible ; gardez des activités courtes et ciblées.","Parlez, montrez, observez et jouez hors écran ; encouragez le mouvement dehors.","Protégez repas et coucher ; arrêtez quand l’enfant est fatigué ou perd l’intérêt.","L’apprentissage assisté par la technologie commence ici à 3 ans ; avant 3 ans, aucun parcours dépendant de l’écran.","3–4 ans : l’OMS recommande au plus 1 heure d’écran récréatif par jour au total — moins, c’est mieux, et le maximum n’est pas un objectif. Nos sessions de 5–10 minutes à 3–5 ans sont un choix de conception CarboEvera, pas une limite médicale de l’OMS.","Aucune durée d’écran ne garantit la sécurité des yeux. Pauses, distance, lumière et plein air comptent ; des symptômes visuels persistants relèvent d’un professionnel de la vue."],"parent_age":"Choisir l’âge de mon enfant","parent_start":"Commencer à explorer ensemble","projects_title":"Projets et contributions","projects_lead":"De l’observation guidée à la création autonome : observer et documenter → construire un modèle → concevoir une expérience → analyser les preuves → développer un prototype → présenter → contribuer une solution.","themes_of":"Thèmes d’apprentissage","outcomes":"Résultats attendus","planned_disc":"Disciplines prévues au registre : Informatique et Langues — ajoutées par enregistrement de données quand le contenu est prêt, jamais en faux liens."},
+}
 for _l in UI:
-    UI[_l].update(UI_NEW[_l])
+    UI[_l].update(UI_NEW[_l]); UI[_l].update(UI_STAGE[_l])
 
 KIND_ICON = {"activity": "🧸", "lesson": "▶", "lab": "🧪", "concept": "📖", "math_topic": "📐", "chapter": "📚", "topic": "📄", "foundation": "🧱"}
 _GRAPH = {}
@@ -168,6 +173,35 @@ def graph(site: Path):
         assert not g.errors, g.errors[:5]
         _GRAPH.update(g=g, arch=arch, prog=prog)
     return _GRAPH["g"], _GRAPH["arch"], _GRAPH["prog"]
+
+
+_STAGES = json.loads((ROOT / "publishing" / "learn" / "stages.v1.json").read_text(encoding="utf-8"))
+STAGE_BY_JOURNEY = {x["journey_id"]: x for x in _STAGES["stages"]}
+
+
+def render_themes_parent(st: Site, lang: str) -> str:
+    U, N = UI[lang], SUBJECT_NAMES[lang]
+    cards = []
+    for th in _STAGES["themes"]:
+        title, desc = th["copy"][lang]
+        discs = " · ".join(N.get(d, d) for d in th["disciplines"])
+        stages = ", ".join(x.replace("STAGE_", "") for x in th["stages"])
+        cards.append(f'<article class="lh-dom" id="theme-{th["theme_id"].lower().replace("_","-")}"><h3><span class="lh-big" aria-hidden="true">{th["icon"]}</span>{E(title)}</h3>'
+                     f'<p class="lh-small">{E(desc)}</p><p class="lh-small">{E(discs)}<br>{E(U["stages_in"])}: {stages}</p>'
+                     f'<a class="lh-btn" href="{st.href(lang, th["entry_route"])}">▶ {E(title)}</a></article>')
+    points = "".join(f"<li>{E(x)}</li>" for x in U["parent_points"])
+    return (f'<section class="lh-sec" id="themes" aria-labelledby="lh-themes-h"><h2 class="lh-h2" id="lh-themes-h">🌐 {E(U["themes_title"])}</h2>'
+            f'<p class="lh-small">{E(U["themes_lead"])}</p><div class="lh-doms">{"".join(cards)}</div>'
+            f'<p class="lh-note">{E(U["planned_disc"])}</p></section>'
+            f'<section class="lh-sec lh-little" id="parents" aria-labelledby="lh-parents-h"><h2 class="lh-h2" id="lh-parents-h">💛 {E(U["parent_title"])}</h2>'
+            f'<p class="lh-small">{E(U["parent_lead"])}</p><ul class="lh-obj">{points}</ul>'
+            f'<div class="lh-ctas"><a class="lh-btn" href="#journeys">{E(U["parent_age"])}</a>'
+            f'<a class="lh-btn lh-btn-main" href="{st.href(lang, "learn/little/")}">{E(U["parent_start"])}</a></div></section>'
+            f'<section class="lh-sec" id="projects" aria-labelledby="lh-projects-h"><h2 class="lh-h2" id="lh-projects-h">🛠️ {E(U["projects_title"])}</h2>'
+            f'<p class="lh-small">{E(U["projects_lead"])}</p><div class="lh-ctas">'
+            f'<a class="lh-btn" href="{st.href(lang, "learn/explore/")}">{E(U["explore_title"])}</a>'
+            f'<a class="lh-btn" href="#labs">{E(U["d_labs"])}</a>'
+            f'<a class="lh-btn" href="{st.href(lang, "learn/roadmap/")}">{E(U["go_roadmap"])}</a></div></section>')
 
 
 def ref_link(g, nid: str, lang: str):
@@ -194,7 +228,7 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         f'<a class="lh-planet p{i}" href="{st.href(lang, "learn/" + s + "/")}" aria-label="{E(N[s])}" title="{E(N[s])}"><span>{SUBJECT_ICONS[s]}</span></a>'
         for i, s in enumerate(SUBJECTS))
     dock_items = [("little", "🧸", U["d_little"]), ("journeys", "🛤️", U["d_journeys"]), ("subjects", "📚", U["d_subjects"]),
-                  ("questions", "❓", U["d_questions"]), ("connections", "🕸️", U["d_map"]), ("labs", "🧪", U["d_labs"]), ("integrity", "✅", U["d_int"])]
+                  ("themes", "🌐", U["d_themes"]), ("questions", "❓", U["d_questions"]), ("parents", "💛", U["d_parent"]), ("connections", "🕸️", U["d_map"]), ("labs", "🧪", U["d_labs"]), ("integrity", "✅", U["d_int"])]
     dock = "".join(f'<li><a href="#{a}" data-lh-dock="{a}"><span aria-hidden="true">{ic}</span><b>{E(t)}</b></a></li>' for a, ic, t in dock_items)
     hero = (
         f'<nav class="lh-dock" aria-label="{E(U["dock"])}"><ul>{dock}</ul></nav>'
@@ -234,7 +268,10 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
             f'<li class="lh-rungrow"><article class="lh-journey" id="journey-{j["slug"]}" data-journey="{j["id"]}">'
             f'<span class="lh-stone" aria-hidden="true">{j["icon"]}</span><div class="lh-jbody">'
             f'<p class="lh-meta"><span class="lh-num">{k + 1}</span>{E(t["stage"])} · {lv} {level_bar(cfg, j["levels"])}</p>'
-            f'<h3>{E(t["title"])}</h3>'
+            f'<h3>{E(t["title"])}</h3><p class="lh-small">{E(t["desc"])}</p>'
+            f'<details class="lh-jmore"><summary>{E(U["themes_of"])} · {E(U["outcomes"])}</summary>'
+            f'<ul class="lh-branches">{"".join(f"<li>{E(x)}</li>" for x in STAGE_BY_JOURNEY[j["id"]]["themes"][lang])}</ul>'
+            f'<ul class="lh-obj">{"".join(f"<li>{E(x)}</li>" for x in STAGE_BY_JOURNEY[j["id"]]["outcomes"][lang])}</ul></details>'
             f'<a class="lh-btn lh-btn-main lh-start" href="{st.href(lang, j["start"])}">▶ {link_label(cfg, lessons, lang, j["start"])}</a>'
             f'<div class="lh-more lh-jnext"><span class="lh-k">{E(T["then_try"])}</span>{more}</div></div></article></li>')
     journeys = (
@@ -242,7 +279,7 @@ def render_top(cfg: dict, lessons: dict, st: Site, lang: str) -> str:
         f'<ol class="lh-climb" id="lhClimb">{"".join(rungs)}</ol>'
         f'<div class="lh-steps"><h3 class="lh-h3">{E(T["steps_title"])}</h3><ol>{steps}</ol></div>'
         f'<p class="lh-note">{E(T["age_note"])}</p></section>')
-    return STYLE + hero + kids + cont + journeys
+    return STYLE + hero + kids + cont + journeys + render_themes_parent(st, lang)
 
 
 def ladder_html(tr: dict, cfg: dict, st: Site, lang: str, heading: str = "h2") -> str:
@@ -708,6 +745,9 @@ def apply(site: Path, config: Path) -> list[Path]:
     cfg = load_config(config)
     st = Site(site)
     done = []
+    arch_out = site / "learn" / "learning-architecture.v1.json"
+    arch_out.parent.mkdir(parents=True, exist_ok=True)
+    arch_out.write_text(json.dumps(_STAGES, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import publish_little_explorers as lx

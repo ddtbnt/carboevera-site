@@ -181,10 +181,10 @@
  "strings": {
   "en": {
    "eyebrow": "CarboEvera Learning Universe",
-   "headline": "One World. A Lifetime of Discovery.",
-   "lead": "See, name, understand, test, create.",
+   "headline": "From Curiosity to Discovery",
+   "lead": "Explore the world. Build knowledge. Learn to think. Create the future.",
    "motto": "From Knowing the World to Understanding the Universe.",
-   "question": "Where would you like to begin?",
+   "question": "A lifelong journey from discovering the world around us to understanding science, creating new technologies and contributing to humanity. Age is a starting point, not a limit: depth runs L0–L7.",
    "age_note": "Ages and stages are suggestions, not locks. Every subject, lesson and laboratory stays open to everyone.",
    "cta_subjects": "Explore all subjects",
    "cta_path": "Find my learning path",
@@ -222,18 +222,18 @@
    "integrity_lead": "Every learning object says what kind of knowledge it is, where it comes from and what its limits are.",
    "journey": {
     "DISCOVER_WORLD": {
-     "title": "Little Explorers",
-     "stage": "Early childhood · play with a parent",
-     "desc": "Touch, listen and play; no reading needed.",
+     "title": "Discover the World",
+     "stage": "Stage 1 · Early childhood · Ages 3–5",
+     "desc": "Recognize and name the familiar world, with a parent. The real world is the classroom; the screen only helps briefly.",
      "objectives": [
       "Name colours, shapes, animals and body parts",
       "Count 1–10 and compare big and small"
      ]
     },
     "BUILD_THINKING": {
-     "title": "Thinking Games",
-     "stage": "Early foundations",
-     "desc": "More and fewer, where things are, patterns and morning to night.",
+     "title": "Build Thinking",
+     "stage": "Stage 2 · Early foundations · Ages 6–8",
+     "desc": "Understand characteristics, relationships, sequences and simple causes.",
      "objectives": [
       "Sort and compare",
       "Spot what comes next",
@@ -241,9 +241,9 @@
      ]
     },
     "LEARN_FUNDAMENTALS": {
-     "title": "Foundations",
-     "stage": "Primary education",
-     "desc": "Measure, observe, record, and read simple maps and evidence.",
+     "title": "Understand the World",
+     "stage": "Stage 3 · Primary education · Ages 9–11",
+     "desc": "Connect concepts into structured knowledge and explanatory models.",
      "objectives": [
       "Measure with units",
       "Observe and record",
@@ -251,27 +251,27 @@
      ]
     },
     "EXPLORE_SCIENCES": {
-     "title": "Science Subjects",
-     "stage": "Secondary education",
-     "desc": "Explore the six knowledge trees and their connections.",
+     "title": "Explore Science",
+     "stage": "Stage 4 · Lower secondary · Ages 12–14",
+     "desc": "Understand disciplines, models, laws, methods and the limits of knowledge.",
      "objectives": [
       "Work through subject trees",
       "Link concepts across sciences"
      ]
     },
     "LABORATORIES": {
-     "title": "Laboratories",
-     "stage": "Hands-on exploration",
-     "desc": "Change parameters in simulations and read the results.",
+     "title": "Design & Innovate",
+     "stage": "Stage 5 · Upper secondary · Ages 15–18",
+     "desc": "Use interdisciplinary knowledge, laboratories and projects to solve practical problems.",
      "objectives": [
       "Run interactive models",
       "Compare outcomes"
      ]
     },
     "RESEARCH_CREATE": {
-     "title": "Research & Create",
-     "stage": "Advanced learners",
-     "desc": "Hypotheses, limits, sources and open questions.",
+     "title": "Research, Create & Contribute",
+     "stage": "Stage 6 · Adult learning · Ages 18+",
+     "desc": "Develop expertise and create scientific, practical or social value.",
      "objectives": [
       "Examine assumptions and evidence",
       "Create with sources"
@@ -427,15 +427,21 @@
     "learn/astronomy/hohmann-transfer-mars/": "Hohmann transfer to Mars (lab)",
     "learn/little/": "Little Explorers",
     "learn/little/#count": "Counting 1 to 10",
-    "learn/little/#stage-s2": "First thinking games"
+    "learn/little/#stage-s2": "First thinking games",
+    "learn/little/#colours": "Colours",
+    "learn/little/#where": "Where is it?",
+    "learn/little/#pattern": "What comes next?",
+    "learn/little/#order": "Morning to night",
+    "learn/explore/": "Explore across subjects",
+    "learn/roadmap/": "Learning roadmaps"
    }
   },
   "vi": {
    "eyebrow": "Vũ trụ học tập CarboEvera",
-   "headline": "Một thế giới. Cả đời khám phá.",
-   "lead": "Nhìn, gọi tên, hiểu, thử, sáng tạo.",
+   "headline": "Từ tò mò tới khám phá",
+   "lead": "Khám phá thế giới. Xây dựng tri thức. Học cách tư duy. Kiến tạo tương lai.",
    "motto": "Từ nhận biết thế giới đến thấu hiểu vũ trụ.",
-   "question": "Bạn muốn bắt đầu từ đâu?",
+   "question": "Hành trình suốt đời từ khám phá thế giới quanh ta tới hiểu khoa học, tạo công nghệ mới và đóng góp cho nhân loại. Tuổi là điểm bắt đầu, không phải giới hạn: độ sâu L0–L7.",
    "age_note": "Độ tuổi và giai đoạn chỉ là gợi ý, không phải rào chắn. Mọi môn học, bài học và phòng thí nghiệm đều mở cho tất cả mọi người.",
    "cta_subjects": "Xem tất cả môn học",
    "cta_path": "Tìm lộ trình của tôi",
@@ -473,18 +479,18 @@
    "integrity_lead": "Mỗi nội dung học tập cho biết nó thuộc loại tri thức nào, đến từ đâu và giới hạn của nó ở đâu.",
    "journey": {
     "DISCOVER_WORLD": {
-     "title": "Bé khám phá",
-     "stage": "Mầm non · chơi cùng bố mẹ",
-     "desc": "Chạm, nghe và chơi; bé chưa cần biết chữ.",
+     "title": "Khám phá thế giới",
+     "stage": "Giai đoạn 1 · Mầm non · 3–5 tuổi",
+     "desc": "Nhận biết và gọi tên thế giới quen thuộc cùng bố mẹ. Thế giới thật là lớp học; màn hình chỉ hỗ trợ ngắn.",
      "objectives": [
       "Gọi tên màu, hình, con vật, cơ thể",
       "Đếm 1–10, so sánh to–nhỏ"
      ]
     },
     "BUILD_THINKING": {
-     "title": "Trò chơi tư duy",
-     "stage": "Nền tảng sớm",
-     "desc": "Nhiều–ít, vị trí, quy luật và sáng tới tối.",
+     "title": "Hình thành tư duy",
+     "stage": "Giai đoạn 2 · Nền tảng sớm · 6–8 tuổi",
+     "desc": "Hiểu đặc điểm, quan hệ, trình tự và nguyên nhân đơn giản.",
      "objectives": [
       "Xếp nhóm và so sánh",
       "Tìm tiếp theo là gì",
@@ -492,9 +498,9 @@
      ]
     },
     "LEARN_FUNDAMENTALS": {
-     "title": "Nền tảng",
-     "stage": "Tiểu học",
-     "desc": "Đo lường, quan sát, ghi chép, bản đồ và bằng chứng đơn giản.",
+     "title": "Hiểu thế giới",
+     "stage": "Giai đoạn 3 · Tiểu học · 9–11 tuổi",
+     "desc": "Nối các khái niệm thành tri thức có hệ thống và mô hình giải thích.",
      "objectives": [
       "Đo bằng đơn vị",
       "Quan sát và ghi chép",
@@ -502,27 +508,27 @@
      ]
     },
     "EXPLORE_SCIENCES": {
-     "title": "Các môn khoa học",
-     "stage": "Trung học",
-     "desc": "Khám phá sáu cây tri thức và mối liên hệ giữa chúng.",
+     "title": "Khám phá khoa học",
+     "stage": "Giai đoạn 4 · Trung học cơ sở · 12–14 tuổi",
+     "desc": "Hiểu các ngành, mô hình, quy luật, phương pháp và giới hạn tri thức.",
      "objectives": [
       "Đi qua các cây môn học",
       "Nối khái niệm qua nhiều môn"
      ]
     },
     "LABORATORIES": {
-     "title": "Phòng thí nghiệm",
-     "stage": "Khám phá thực hành",
-     "desc": "Thay tham số mô phỏng và đọc kết quả.",
+     "title": "Thiết kế & sáng tạo",
+     "stage": "Giai đoạn 5 · Trung học phổ thông · 15–18 tuổi",
+     "desc": "Dùng tri thức liên môn, phòng thí nghiệm và dự án để giải quyết vấn đề thật.",
      "objectives": [
       "Chạy mô hình tương tác",
       "So sánh kết quả"
      ]
     },
     "RESEARCH_CREATE": {
-     "title": "Nghiên cứu & Sáng tạo",
-     "stage": "Người học nâng cao",
-     "desc": "Giả định, giới hạn, nguồn và câu hỏi mở.",
+     "title": "Nghiên cứu, sáng tạo & đóng góp",
+     "stage": "Giai đoạn 6 · Người lớn · 18+ tuổi",
+     "desc": "Phát triển chuyên môn và tạo giá trị khoa học, thực tiễn hoặc xã hội.",
      "objectives": [
       "Xem xét giả định và bằng chứng",
       "Sáng tạo có nguồn dẫn"
@@ -678,15 +684,21 @@
     "learn/astronomy/hohmann-transfer-mars/": "Quỹ đạo chuyển Hohmann tới Sao Hỏa (phòng thí nghiệm)",
     "learn/little/": "Bé khám phá",
     "learn/little/#count": "Đếm từ 1 đến 10",
-    "learn/little/#stage-s2": "Trò chơi tập tư duy"
+    "learn/little/#stage-s2": "Trò chơi tập tư duy",
+    "learn/little/#colours": "Màu sắc",
+    "learn/little/#where": "Ở đâu?",
+    "learn/little/#pattern": "Tiếp theo là gì?",
+    "learn/little/#order": "Sáng tới tối",
+    "learn/explore/": "Khám phá liên môn",
+    "learn/roadmap/": "Lộ trình học tập"
    }
   },
   "fr": {
    "eyebrow": "L’univers d’apprentissage CarboEvera",
-   "headline": "Un seul monde. Une vie de découvertes.",
-   "lead": "Voir, nommer, comprendre, tester, créer.",
+   "headline": "De la curiosité à la découverte",
+   "lead": "Explorer le monde. Construire des savoirs. Apprendre à penser. Créer l’avenir.",
    "motto": "De la connaissance du monde à la compréhension de l’Univers.",
-   "question": "Par où veux-tu commencer ?",
+   "question": "Un parcours de vie, de la découverte du monde à la compréhension des sciences, à la création de technologies et à la contribution à l’humanité. L’âge est un point de départ, pas une limite : profondeur L0–L7.",
    "age_note": "Les âges et les étapes sont des suggestions, pas des barrières. Chaque matière, leçon et laboratoire reste ouvert à tous.",
    "cta_subjects": "Voir toutes les matières",
    "cta_path": "Trouver mon parcours",
@@ -724,18 +736,18 @@
    "integrity_lead": "Chaque contenu indique quel type de savoir il présente, d’où il vient et quelles sont ses limites.",
    "journey": {
     "DISCOVER_WORLD": {
-     "title": "Petits explorateurs",
-     "stage": "Petite enfance · jouer avec un parent",
-     "desc": "Toucher, écouter et jouer, sans savoir lire.",
+     "title": "Découvrir le monde",
+     "stage": "Étape 1 · Petite enfance · 3–5 ans",
+     "desc": "Reconnaître et nommer le monde familier, avec un parent. Le monde réel est la classe ; l’écran n’aide que brièvement.",
      "objectives": [
       "Nommer couleurs, formes, animaux et corps",
       "Compter de 1 à 10, comparer grand et petit"
      ]
     },
     "BUILD_THINKING": {
-     "title": "Jeux de réflexion",
-     "stage": "Premiers apprentissages",
-     "desc": "Plus et moins, positions, motifs et du matin au soir.",
+     "title": "Construire la pensée",
+     "stage": "Étape 2 · Premiers fondements · 6–8 ans",
+     "desc": "Comprendre caractéristiques, relations, séquences et causes simples.",
      "objectives": [
       "Trier et comparer",
       "Trouver la suite",
@@ -743,9 +755,9 @@
      ]
     },
     "LEARN_FUNDAMENTALS": {
-     "title": "Fondations",
-     "stage": "École primaire",
-     "desc": "Mesurer, observer, noter, cartes et preuves simples.",
+     "title": "Comprendre le monde",
+     "stage": "Étape 3 · École primaire · 9–11 ans",
+     "desc": "Relier les notions en savoirs structurés et modèles explicatifs.",
      "objectives": [
       "Mesurer avec des unités",
       "Observer et noter",
@@ -753,27 +765,27 @@
      ]
     },
     "EXPLORE_SCIENCES": {
-     "title": "Matières scientifiques",
-     "stage": "Collège et lycée",
-     "desc": "Explorer les six arbres des savoirs et leurs liens.",
+     "title": "Explorer les sciences",
+     "stage": "Étape 4 · Collège · 12–14 ans",
+     "desc": "Comprendre disciplines, modèles, lois, méthodes et limites du savoir.",
      "objectives": [
       "Parcourir les arbres des matières",
       "Relier les notions entre sciences"
      ]
     },
     "LABORATORIES": {
-     "title": "Laboratoires",
-     "stage": "Exploration pratique",
-     "desc": "Modifier les paramètres des simulations et lire les résultats.",
+     "title": "Concevoir et innover",
+     "stage": "Étape 5 · Lycée · 15–18 ans",
+     "desc": "Utiliser savoirs interdisciplinaires, laboratoires et projets pour résoudre des problèmes réels.",
      "objectives": [
       "Utiliser des modèles interactifs",
       "Comparer les résultats"
      ]
     },
     "RESEARCH_CREATE": {
-     "title": "Chercher et créer",
-     "stage": "Apprenants avancés",
-     "desc": "Hypothèses, limites, sources et questions ouvertes.",
+     "title": "Rechercher, créer et contribuer",
+     "stage": "Étape 6 · Adultes · 18 ans et +",
+     "desc": "Développer une expertise et créer une valeur scientifique, pratique ou sociale.",
      "objectives": [
       "Examiner présupposés et preuves",
       "Créer avec des sources"
@@ -929,7 +941,13 @@
     "learn/astronomy/hohmann-transfer-mars/": "Transfert de Hohmann vers Mars (laboratoire)",
     "learn/little/": "Petits explorateurs",
     "learn/little/#count": "Compter de 1 à 10",
-    "learn/little/#stage-s2": "Premiers jeux de réflexion"
+    "learn/little/#stage-s2": "Premiers jeux de réflexion",
+    "learn/little/#colours": "Couleurs",
+    "learn/little/#where": "Où est-ce ?",
+    "learn/little/#pattern": "Et ensuite ?",
+    "learn/little/#order": "Du matin au soir",
+    "learn/explore/": "Explorer entre les matières",
+    "learn/roadmap/": "Parcours d’apprentissage"
    }
   }
  }

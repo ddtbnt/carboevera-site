@@ -51,9 +51,9 @@ def check_lang(site: Path, before: str, after: str, lang: str) -> None:
     dup = {i for i in ids if ids.count(i) > 1}
     assert not dup, f"{lang}: duplicate ids {dup}"
     assert len(re.findall(r'class="lh-journey"', m)) == 6, lang
-    assert "<details" not in m, f"{lang}: collapsed content on the landing page"
+    assert m.count('id="themes"') == 1 and m.count('id="parents"') == 1 and m.count('id="projects"') == 1, lang
     assert not re.search(r"<li[^>]*>\s*</li>", m), f"{lang}: empty list item"
-    for gone in ('class="lh-track"', 'class="lh-dom"', 'class="lh-pw"', 'class="lh-found"', 'data-prog='):
+    for gone in ('class="lh-track"', 'class="lh-pw"', 'class="lh-found"', 'data-prog='):
         assert gone not in m, f"{lang}: {gone} should not be on the landing page"
     assert " · 0 " not in "".join(re.findall(r'<p class="meta">[^<]*</p>', m)), f"{lang}: zero counter left"
     for h in new_links:

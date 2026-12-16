@@ -54,3 +54,16 @@ structures:
 
 These are proposals for the authoring repo; Phase 1 does not change the lab
 registry.
+
+## Six-stage interdisciplinary architecture (2026-12-16)
+
+`publishing/learn/stages.v1.json` is the data model: six developmental stages
+(ages 3–5, 6–8, 9–11, 12–14, 15–18, 18+) with themes/outcomes/entry routes,
+seven great themes, an eight-discipline registry (six active; Computer Science
+and Languages planned, added by record), lesson/quiz-pack/parent-guide fields,
+the screen-time policy (starts at age 3; WHO guidance distinguished from
+CarboEvera product choices; no eye-safety guarantee) and the projects
+progression. The hub renders stages, themes, parent note and projects from it
+in EN/VI/FR; the same model is published at
+`/learn/learning-architecture.v1.json`. Hierarchy: Journey → Theme → Lesson →
+Activity / Quiz / Project. Age is a starting point; depth is L0–L7.

@@ -1,0 +1,898 @@
+{
+ "schema_version": 1,
+ "note": "Data-driven Learning Hub architecture: stages, themes, discipline registry, lesson/quiz/parent/screen-time foundations. Add entities by record, not page rewrites.",
+ "stages": [
+  {
+   "stage_id": "STAGE_1",
+   "journey_id": "DISCOVER_WORLD",
+   "age_range": "3–5",
+   "icon": "🧸",
+   "entry_route": "learn/little/",
+   "themes": {
+    "en": [
+     "Living Things",
+     "Everyday Objects",
+     "Numbers & Patterns",
+     "Light & Sound",
+     "Water & Weather",
+     "Earth & Sky"
+    ],
+    "vi": [
+     "Sinh vật",
+     "Đồ vật hằng ngày",
+     "Số & quy luật",
+     "Ánh sáng & âm thanh",
+     "Nước & thời tiết",
+     "Trái Đất & bầu trời"
+    ],
+    "fr": [
+     "Êtres vivants",
+     "Objets du quotidien",
+     "Nombres et motifs",
+     "Lumière et son",
+     "Eau et météo",
+     "Terre et ciel"
+    ]
+   },
+   "outcomes": {
+    "en": [
+     "Recognize and name familiar objects",
+     "Group by visible features",
+     "Compare quantity, size and shape",
+     "Ask simple questions"
+    ],
+    "vi": [
+     "Nhận biết và gọi tên đồ vật quen thuộc",
+     "Nhóm theo đặc điểm nhìn thấy",
+     "So sánh số lượng, kích thước, hình dạng",
+     "Đặt câu hỏi đơn giản"
+    ],
+    "fr": [
+     "Reconnaître et nommer les objets familiers",
+     "Regrouper selon les traits visibles",
+     "Comparer quantité, taille et forme",
+     "Poser des questions simples"
+    ]
+   }
+  },
+  {
+   "stage_id": "STAGE_2",
+   "journey_id": "BUILD_THINKING",
+   "age_range": "6–8",
+   "icon": "🧩",
+   "entry_route": "learn/little/#stage-s2",
+   "themes": {
+    "en": [
+     "Numbers, Measurement & Geometry",
+     "Living Things & Habitats",
+     "Body & Health",
+     "Motion, Forces & Light",
+     "Earth, Maps & Weather",
+     "Sun, Moon & Solar System"
+    ],
+    "vi": [
+     "Số, đo lường & hình học",
+     "Sinh vật & môi trường sống",
+     "Cơ thể & sức khỏe",
+     "Chuyển động, lực & ánh sáng",
+     "Trái Đất, bản đồ & thời tiết",
+     "Mặt Trời, Mặt Trăng & Hệ Mặt Trời"
+    ],
+    "fr": [
+     "Nombres, mesure et géométrie",
+     "Êtres vivants et habitats",
+     "Corps et santé",
+     "Mouvement, forces et lumière",
+     "Terre, cartes et météo",
+     "Soleil, Lune et système solaire"
+    ]
+   },
+   "outcomes": {
+    "en": [
+     "Ask questions about phenomena",
+     "Compare, measure and classify",
+     "Predict and check by observing",
+     "Read simple diagrams and maps"
+    ],
+    "vi": [
+     "Đặt câu hỏi về hiện tượng",
+     "So sánh, đo và phân loại",
+     "Dự đoán và kiểm tra bằng quan sát",
+     "Đọc sơ đồ và bản đồ đơn giản"
+    ],
+    "fr": [
+     "Questionner les phénomènes",
+     "Comparer, mesurer et classer",
+     "Prédire et vérifier en observant",
+     "Lire schémas et cartes simples"
+    ]
+   }
+  },
+  {
+   "stage_id": "STAGE_3",
+   "journey_id": "LEARN_FUNDAMENTALS",
+   "age_range": "9–11",
+   "icon": "📏",
+   "entry_route": "learn/measure-classroom/",
+   "themes": {
+    "en": [
+     "Matter, Atoms & Molecules",
+     "Cells, Organisms & Heredity",
+     "Ecosystems & Biodiversity",
+     "Earth & Climate",
+     "Solar System & Stars",
+     "Fractions, Geometry & Data"
+    ],
+    "vi": [
+     "Vật chất, nguyên tử & phân tử",
+     "Tế bào, sinh vật & di truyền",
+     "Hệ sinh thái & đa dạng sinh học",
+     "Trái Đất & khí hậu",
+     "Hệ Mặt Trời & các sao",
+     "Phân số, hình học & dữ liệu"
+    ],
+    "fr": [
+     "Matière, atomes et molécules",
+     "Cellules, organismes et hérédité",
+     "Écosystèmes et biodiversité",
+     "Terre et climat",
+     "Système solaire et étoiles",
+     "Fractions, géométrie et données"
+    ]
+   },
+   "outcomes": {
+    "en": [
+     "Explain with connected concepts",
+     "Use simple scientific models",
+     "Read and interpret data",
+     "Separate observation from explanation"
+    ],
+    "vi": [
+     "Giải thích bằng khái niệm liên kết",
+     "Dùng mô hình khoa học đơn giản",
+     "Đọc và diễn giải dữ liệu",
+     "Phân biệt quan sát và giải thích"
+    ],
+    "fr": [
+     "Expliquer avec des notions reliées",
+     "Utiliser des modèles simples",
+     "Lire et interpréter des données",
+     "Distinguer observation et explication"
+    ]
+   }
+  },
+  {
+   "stage_id": "STAGE_4",
+   "journey_id": "EXPLORE_SCIENCES",
+   "age_range": "12–14",
+   "icon": "🔬",
+   "entry_route": "learn/physics/",
+   "themes": {
+    "en": [
+     "Mechanics, Energy & Waves",
+     "Chemistry & Reactions",
+     "Genetics & Evolution",
+     "Earth Systems",
+     "Astronomy & Space",
+     "Algebra, Probability & Statistics"
+    ],
+    "vi": [
+     "Cơ học, năng lượng & sóng",
+     "Hóa học & phản ứng",
+     "Di truyền & tiến hóa",
+     "Hệ thống Trái Đất",
+     "Thiên văn & vũ trụ",
+     "Đại số, xác suất & thống kê"
+    ],
+    "fr": [
+     "Mécanique, énergie et ondes",
+     "Chimie et réactions",
+     "Génétique et évolution",
+     "Systèmes terrestres",
+     "Astronomie et espace",
+     "Algèbre, probabilités et statistiques"
+    ]
+   },
+   "outcomes": {
+    "en": [
+     "Form hypotheses",
+     "Design simple investigations",
+     "Use mathematical models",
+     "Evaluate evidence and model limits"
+    ],
+    "vi": [
+     "Đặt giả thuyết",
+     "Thiết kế khảo sát đơn giản",
+     "Dùng mô hình toán học",
+     "Đánh giá bằng chứng và giới hạn mô hình"
+    ],
+    "fr": [
+     "Formuler des hypothèses",
+     "Concevoir des investigations simples",
+     "Utiliser des modèles mathématiques",
+     "Évaluer preuves et limites des modèles"
+    ]
+   }
+  },
+  {
+   "stage_id": "STAGE_5",
+   "journey_id": "LABORATORIES",
+   "age_range": "15–18",
+   "icon": "🧪",
+   "entry_route": "learn/wiki/keplers-laws/#kepler-lab",
+   "themes": {
+    "en": [
+     "Mathematical Modeling",
+     "Physics Simulation",
+     "Data & Programming",
+     "Artificial Intelligence",
+     "Engineering & Technology",
+     "Energy & Sustainability"
+    ],
+    "vi": [
+     "Mô hình hóa toán học",
+     "Mô phỏng vật lý",
+     "Dữ liệu & lập trình",
+     "Trí tuệ nhân tạo",
+     "Kỹ thuật & công nghệ",
+     "Năng lượng & bền vững"
+    ],
+    "fr": [
+     "Modélisation mathématique",
+     "Simulation physique",
+     "Données et programmation",
+     "Intelligence artificielle",
+     "Ingénierie et technologie",
+     "Énergie et durabilité"
+    ]
+   },
+   "outcomes": {
+    "en": [
+     "Define a real problem",
+     "Build and test models",
+     "Analyze results and limitations",
+     "Produce a project or prototype"
+    ],
+    "vi": [
+     "Xác định vấn đề thật",
+     "Xây và thử mô hình",
+     "Phân tích kết quả và giới hạn",
+     "Tạo dự án hoặc nguyên mẫu"
+    ],
+    "fr": [
+     "Définir un problème réel",
+     "Construire et tester des modèles",
+     "Analyser résultats et limites",
+     "Produire un projet ou prototype"
+    ]
+   }
+  },
+  {
+   "stage_id": "STAGE_6",
+   "journey_id": "RESEARCH_CREATE",
+   "age_range": "18+",
+   "icon": "🔭",
+   "entry_route": "learn/roadmap/",
+   "themes": {
+    "en": [
+     "Advanced Interdisciplinary Knowledge",
+     "Research & Development",
+     "Engineering & Technology",
+     "Scientific Communication",
+     "Innovation & Entrepreneurship",
+     "Lifelong Learning"
+    ],
+    "vi": [
+     "Tri thức liên ngành nâng cao",
+     "Nghiên cứu & phát triển",
+     "Kỹ thuật & công nghệ",
+     "Truyền thông khoa học",
+     "Đổi mới & khởi nghiệp",
+     "Học tập suốt đời"
+    ],
+    "fr": [
+     "Savoirs interdisciplinaires avancés",
+     "Recherche et développement",
+     "Ingénierie et technologie",
+     "Communication scientifique",
+     "Innovation et entrepreneuriat",
+     "Apprentissage tout au long de la vie"
+    ]
+   },
+   "outcomes": {
+    "en": [
+     "Develop independent expertise",
+     "Create knowledge or solutions",
+     "Evaluate impact and ethics",
+     "Contribute to society"
+    ],
+    "vi": [
+     "Phát triển chuyên môn độc lập",
+     "Tạo tri thức hoặc giải pháp",
+     "Đánh giá tác động và đạo đức",
+     "Đóng góp cho xã hội"
+    ],
+    "fr": [
+     "Développer une expertise autonome",
+     "Créer savoirs ou solutions",
+     "Évaluer impact et éthique",
+     "Contribuer à la société"
+    ]
+   }
+  }
+ ],
+ "themes": [
+  {
+   "theme_id": "LIVING_THINGS",
+   "icon": "🌿",
+   "entry_route": "learn/biology/",
+   "disciplines": [
+    "biology",
+    "chemistry",
+    "geography"
+   ],
+   "stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4"
+   ],
+   "copy": {
+    "en": [
+     "Living Things & Life",
+     "Organisms, cells, plants, animals, evolution and ecosystems."
+    ],
+    "vi": [
+     "Sinh vật & sự sống",
+     "Sinh vật, tế bào, cây, động vật, tiến hóa và hệ sinh thái."
+    ],
+    "fr": [
+     "Êtres vivants et vie",
+     "Organismes, cellules, plantes, animaux, évolution et écosystèmes."
+    ]
+   }
+  },
+  {
+   "theme_id": "MATTER_MATERIALS",
+   "icon": "🧪",
+   "entry_route": "learn/chemistry/",
+   "disciplines": [
+    "chemistry",
+    "physics",
+    "biology"
+   ],
+   "stages": [
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5"
+   ],
+   "copy": {
+    "en": [
+     "Matter & Materials",
+     "Matter, elements, atoms, molecules and chemical change."
+    ],
+    "vi": [
+     "Vật chất & vật liệu",
+     "Vật chất, nguyên tố, nguyên tử, phân tử và biến đổi hóa học."
+    ],
+    "fr": [
+     "Matière et matériaux",
+     "Matière, éléments, atomes, molécules et transformations chimiques."
+    ]
+   }
+  },
+  {
+   "theme_id": "MOTION_ENERGY",
+   "icon": "⚛️",
+   "entry_route": "learn/physics/",
+   "disciplines": [
+    "physics",
+    "math",
+    "astronomy"
+   ],
+   "stages": [
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5"
+   ],
+   "copy": {
+    "en": [
+     "Motion & Energy",
+     "Motion, forces, energy, electricity, waves and transformation."
+    ],
+    "vi": [
+     "Chuyển động & năng lượng",
+     "Chuyển động, lực, năng lượng, điện, sóng và biến đổi."
+    ],
+    "fr": [
+     "Mouvement et énergie",
+     "Mouvement, forces, énergie, électricité, ondes et transformations."
+    ]
+   }
+  },
+  {
+   "theme_id": "EARTH_ENVIRONMENT",
+   "icon": "🌍",
+   "entry_route": "learn/geography/",
+   "disciplines": [
+    "geography",
+    "biology",
+    "chemistry"
+   ],
+   "stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4"
+   ],
+   "copy": {
+    "en": [
+     "Earth & Environment",
+     "Earth structure, geography, climate, water and ecosystems."
+    ],
+    "vi": [
+     "Trái Đất & môi trường",
+     "Cấu trúc Trái Đất, địa lý, khí hậu, nước và hệ sinh thái."
+    ],
+    "fr": [
+     "Terre et environnement",
+     "Structure terrestre, géographie, climat, eau et écosystèmes."
+    ]
+   }
+  },
+  {
+   "theme_id": "UNIVERSE",
+   "icon": "🔭",
+   "entry_route": "learn/astronomy/",
+   "disciplines": [
+    "astronomy",
+    "physics",
+    "math"
+   ],
+   "stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4"
+   ],
+   "copy": {
+    "en": [
+     "Sun, Earth & Universe",
+     "Sun, Moon, planets, stars, galaxies and space exploration."
+    ],
+    "vi": [
+     "Mặt Trời, Trái Đất & vũ trụ",
+     "Mặt Trời, Mặt Trăng, hành tinh, sao, thiên hà và khám phá vũ trụ."
+    ],
+    "fr": [
+     "Soleil, Terre et Univers",
+     "Soleil, Lune, planètes, étoiles, galaxies et exploration spatiale."
+    ]
+   }
+  },
+  {
+   "theme_id": "NUMBERS_DATA",
+   "icon": "📐",
+   "entry_route": "learn/math/",
+   "disciplines": [
+    "math",
+    "computer-science"
+   ],
+   "stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5"
+   ],
+   "copy": {
+    "en": [
+     "Numbers, Patterns & Data",
+     "Number, geometry, measurement, probability, statistics and data."
+    ],
+    "vi": [
+     "Số, quy luật & dữ liệu",
+     "Số, hình học, đo lường, xác suất, thống kê và dữ liệu."
+    ],
+    "fr": [
+     "Nombres, motifs et données",
+     "Nombres, géométrie, mesure, probabilités, statistiques et données."
+    ]
+   }
+  },
+  {
+   "theme_id": "HUMANS_SOCIETY",
+   "icon": "🧑‍🤝‍🧑",
+   "entry_route": "learn/explore/",
+   "disciplines": [
+    "biology",
+    "geography",
+    "languages"
+   ],
+   "stages": [
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5",
+    "STAGE_6"
+   ],
+   "copy": {
+    "en": [
+     "Humans & Society",
+     "Body, development, society, technology and environment."
+    ],
+    "vi": [
+     "Con người & xã hội",
+     "Cơ thể, phát triển, xã hội, công nghệ và môi trường."
+    ],
+    "fr": [
+     "Humains et société",
+     "Corps, développement, société, technologie et environnement."
+    ]
+   }
+  }
+ ],
+ "disciplines": [
+  {
+   "discipline_id": "MATHEMATICS",
+   "slug": "math",
+   "status": "active",
+   "icon": "📐",
+   "name": {
+    "en": "Mathematics",
+    "vi": "Toán học",
+    "fr": "Mathématiques"
+   },
+   "route": "learn/math/",
+   "related_disciplines": [
+    "PHYSICS",
+    "CHEMISTRY",
+    "ASTRONOMY",
+    "BIOLOGY",
+    "GEOGRAPHY",
+    "COMPUTER_SCIENCE",
+    "LANGUAGES"
+   ],
+   "knowledge_tree": [],
+   "concepts": [],
+   "learning_themes": [],
+   "lessons": [],
+   "prerequisites": [],
+   "available_stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5",
+    "STAGE_6"
+   ]
+  },
+  {
+   "discipline_id": "PHYSICS",
+   "slug": "physics",
+   "status": "active",
+   "icon": "⚛️",
+   "name": {
+    "en": "Physics",
+    "vi": "Vật lý",
+    "fr": "Physique"
+   },
+   "route": "learn/physics/",
+   "related_disciplines": [
+    "MATHEMATICS",
+    "CHEMISTRY",
+    "ASTRONOMY",
+    "BIOLOGY",
+    "GEOGRAPHY",
+    "COMPUTER_SCIENCE",
+    "LANGUAGES"
+   ],
+   "knowledge_tree": [],
+   "concepts": [],
+   "learning_themes": [],
+   "lessons": [],
+   "prerequisites": [],
+   "available_stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5",
+    "STAGE_6"
+   ]
+  },
+  {
+   "discipline_id": "CHEMISTRY",
+   "slug": "chemistry",
+   "status": "active",
+   "icon": "🧪",
+   "name": {
+    "en": "Chemistry",
+    "vi": "Hóa học",
+    "fr": "Chimie"
+   },
+   "route": "learn/chemistry/",
+   "related_disciplines": [
+    "MATHEMATICS",
+    "PHYSICS",
+    "ASTRONOMY",
+    "BIOLOGY",
+    "GEOGRAPHY",
+    "COMPUTER_SCIENCE",
+    "LANGUAGES"
+   ],
+   "knowledge_tree": [],
+   "concepts": [],
+   "learning_themes": [],
+   "lessons": [],
+   "prerequisites": [],
+   "available_stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5",
+    "STAGE_6"
+   ]
+  },
+  {
+   "discipline_id": "ASTRONOMY",
+   "slug": "astronomy",
+   "status": "active",
+   "icon": "🔭",
+   "name": {
+    "en": "Astronomy",
+    "vi": "Thiên văn học",
+    "fr": "Astronomie"
+   },
+   "route": "learn/astronomy/",
+   "related_disciplines": [
+    "MATHEMATICS",
+    "PHYSICS",
+    "CHEMISTRY",
+    "BIOLOGY",
+    "GEOGRAPHY",
+    "COMPUTER_SCIENCE",
+    "LANGUAGES"
+   ],
+   "knowledge_tree": [],
+   "concepts": [],
+   "learning_themes": [],
+   "lessons": [],
+   "prerequisites": [],
+   "available_stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5",
+    "STAGE_6"
+   ]
+  },
+  {
+   "discipline_id": "BIOLOGY",
+   "slug": "biology",
+   "status": "active",
+   "icon": "🌿",
+   "name": {
+    "en": "Biology",
+    "vi": "Sinh học",
+    "fr": "Biologie"
+   },
+   "route": "learn/biology/",
+   "related_disciplines": [
+    "MATHEMATICS",
+    "PHYSICS",
+    "CHEMISTRY",
+    "ASTRONOMY",
+    "GEOGRAPHY",
+    "COMPUTER_SCIENCE",
+    "LANGUAGES"
+   ],
+   "knowledge_tree": [],
+   "concepts": [],
+   "learning_themes": [],
+   "lessons": [],
+   "prerequisites": [],
+   "available_stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5",
+    "STAGE_6"
+   ]
+  },
+  {
+   "discipline_id": "GEOGRAPHY",
+   "slug": "geography",
+   "status": "active",
+   "icon": "🌍",
+   "name": {
+    "en": "Geography",
+    "vi": "Địa lý",
+    "fr": "Géographie"
+   },
+   "route": "learn/geography/",
+   "related_disciplines": [
+    "MATHEMATICS",
+    "PHYSICS",
+    "CHEMISTRY",
+    "ASTRONOMY",
+    "BIOLOGY",
+    "COMPUTER_SCIENCE",
+    "LANGUAGES"
+   ],
+   "knowledge_tree": [],
+   "concepts": [],
+   "learning_themes": [],
+   "lessons": [],
+   "prerequisites": [],
+   "available_stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5",
+    "STAGE_6"
+   ]
+  },
+  {
+   "discipline_id": "COMPUTER_SCIENCE",
+   "slug": "computer-science",
+   "status": "planned",
+   "icon": "💻",
+   "name": {
+    "en": "Computer Science",
+    "vi": "Tin học",
+    "fr": "Informatique"
+   },
+   "route": null,
+   "related_disciplines": [
+    "MATHEMATICS",
+    "PHYSICS",
+    "CHEMISTRY",
+    "ASTRONOMY",
+    "BIOLOGY",
+    "GEOGRAPHY",
+    "LANGUAGES"
+   ],
+   "knowledge_tree": [],
+   "concepts": [],
+   "learning_themes": [],
+   "lessons": [],
+   "prerequisites": [],
+   "available_stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5",
+    "STAGE_6"
+   ]
+  },
+  {
+   "discipline_id": "LANGUAGES",
+   "slug": "languages",
+   "status": "planned",
+   "icon": "🗣️",
+   "name": {
+    "en": "Languages",
+    "vi": "Ngôn ngữ",
+    "fr": "Langues"
+   },
+   "route": null,
+   "related_disciplines": [
+    "MATHEMATICS",
+    "PHYSICS",
+    "CHEMISTRY",
+    "ASTRONOMY",
+    "BIOLOGY",
+    "GEOGRAPHY",
+    "COMPUTER_SCIENCE"
+   ],
+   "knowledge_tree": [],
+   "concepts": [],
+   "learning_themes": [],
+   "lessons": [],
+   "prerequisites": [],
+   "available_stages": [
+    "STAGE_1",
+    "STAGE_2",
+    "STAGE_3",
+    "STAGE_4",
+    "STAGE_5",
+    "STAGE_6"
+   ]
+  }
+ ],
+ "lesson_architecture": {
+  "stages": [
+   "DISCOVER",
+   "RECOGNIZE",
+   "UNDERSTAND",
+   "EXPLORE",
+   "EXPRESS",
+   "PLAY",
+   "CONTINUE_TOGETHER"
+  ],
+  "fields": [
+   "main_question",
+   "objectives",
+   "age_recommendation",
+   "depth_levels_L0_L7",
+   "related_concepts",
+   "related_disciplines",
+   "visual_assets",
+   "short_explanation",
+   "interactive_activity",
+   "quiz_pack",
+   "parent_guide",
+   "offline_activity",
+   "scientific_references",
+   "certainty_classification",
+   "safety_notes"
+  ]
+ },
+ "quiz_pack": {
+  "activity_types": [
+   "FIND_IT",
+   "POINT_TO_PICTURE",
+   "MATCH_PAIRS",
+   "WHICH_DIFFERENT",
+   "BIGGER_SMALLER",
+   "GUESS_SOUND",
+   "WHAT_NEXT",
+   "WHERE_IS_IT",
+   "PREDICT_DISCOVER",
+   "TELL_WHAT_YOU_SEE",
+   "BUILD_TOGETHER",
+   "TRY_AT_HOME"
+  ],
+  "young_learner_rules": [
+   "no reading or typing required",
+   "supportive feedback, never shame",
+   "hints and alternative examples",
+   "parent may guide",
+   "assess recognition/understanding, not reading"
+  ]
+ },
+ "parent_guide": {
+  "sections": [
+   "WHAT_CHILD_IS_LEARNING",
+   "WHAT_TO_SAY",
+   "WHAT_TO_OBSERVE",
+   "HOW_TO_HELP",
+   "TRY_OFFLINE",
+   "SCIENTIFIC_NOTE"
+  ],
+  "collapsed_by_default": true
+ },
+ "screen_time_policy": {
+  "starts_age": 3,
+  "under_3": "No screen-dependent learning path.",
+  "ages_3_5": {
+   "carboevera_session_minutes": "5–10 (product design choice, not a WHO medical limit)",
+   "who_3_4": "No more than 1 hour total recreational screen time; less is better.",
+   "age_5": "Use national pediatric guidance and a family media plan."
+  },
+  "principles": [
+   "Distinguish WHO guidance from CarboEvera product choices",
+   "Recommended maximum is not a target",
+   "No duration guarantees eye safety",
+   "Protect sleep, outdoor activity, movement and face-to-face interaction",
+   "Stop when tired or interest is lost",
+   "Persistent visual symptoms: consult an eye-care professional"
+  ]
+ },
+ "projects_progression": [
+  "OBSERVE_DOCUMENT",
+  "BUILD_MODEL",
+  "DESIGN_EXPERIMENT",
+  "ANALYZE_EVIDENCE",
+  "DEVELOP_PROTOTYPE",
+  "PRESENT_FINDINGS",
+  "CONTRIBUTE_SOLUTION"
+ ]
+}
