@@ -58,7 +58,8 @@ giải thích sẵn. Bốn lớp mọi bài: Quan sát → Diễn giải → Gi�
 
 ## Hiện trạng migrate 2026-12-15
 20 truyện thật hiện có vào registry: story-001/002 bản đầy đủ VI/EN/FR
-(published), story-003–020 bản ngắn VI/EN (review), FR ghi rõ đang dịch.
+(published; story-002 viết lại 2026-12-16, Tái ông thất mã, bác Viễn,
+ảnh giữa truyện), story-003–020 bản ngắn VI/EN (review), FR ghi rõ đang dịch.
 URL `/vi|en|fr/observatory/` và `story-001…020` giữ nguyên tương thích ngược.
 
 ## Hub shell dùng chung với Wiki (2026-12-15)
