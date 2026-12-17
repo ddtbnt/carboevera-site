@@ -24,8 +24,8 @@ E = lambda s: html.escape(str(s), quote=True)
 BASE = "https://carboevera.com"
 IMAGE_MARKER = "[[OBS-IMAGE]]"  # own line in story md: illustration anchor
 L = {
- "vi": dict(name="Tản mạn", hero="Những câu chuyện đời thường mở ra câu hỏi khoa học & biện chứng",
-   lead="Tản mạn kết nối câu chuyện đời thường với tư duy khoa học — kể chuyện để mở câu hỏi, không để chứng minh sẵn một kết luận.",
+ "vi": dict(name="Tản mạn", hero="Chuyện nhỏ quanh ta, muôn điều đáng ngẫm.",
+   lead="Ngắn gọn, giàu chất văn, gần gũi với độc giả mọi lứa tuổi. Không giới hạn nội dung trong khoa học hay triết học.",
    search="Tìm truyện, câu hỏi, chủ đề…", all="Tất cả", featured="Nổi bật", newest="Mới nhất", title="Tiêu đề",
    more="Xem thêm", empty="Chưa có truyện khớp bộ lọc này.", stories="truyện", question="Câu hỏi trung tâm",
    story="Câu chuyện", deeper="Nhìn sâu hơn", ideas="Tư tưởng & bằng chứng", boundary="Giới hạn",
@@ -35,8 +35,8 @@ L = {
    boundary_text="Câu chuyện này mở ra một câu hỏi; nó không tự chứng minh một quy luật phổ quát. Kết luận cần bằng chứng và bối cảnh rộng hơn một tình huống.",
    planned="khái niệm dự kiến, chưa có bài Wiki", minutes="phút đọc", review="bản ngắn đang phản biện",
    fr_note="", domains="Sáu cửa sổ khám phá đời sống", eyebrow="Tản mạn CarboEvera", popular="Phổ biến:", search_h="Tìm kiếm & bộ lọc", f_domain="Lĩnh vực", f_theme="Chủ đề", f_concept="Khái niệm Wiki", f_type="Loại", f_status="Trạng thái", f_sort="Sắp xếp", reset="Xóa bộ lọc", sort_featured="Nổi bật trước", sort_recent="Mới cập nhật trước", sort_title="Tiêu đề A–Z", explore_lead="Duyệt theo lĩnh vực. Một truyện thuộc mọi lĩnh vực nó chạm tới, với một bản ghi chuẩn duy nhất.", discovery="Lộ trình khám phá", discovery_lead="Từ câu chuyện tới khái niệm Wiki rồi tới Learn — đi theo một chuỗi kết nối.", recent="Mới cập nhật", open="Đọc truyện", updated="Cập nhật", type_story="Truyện", status_published="Đã xuất bản", status_review="Bản ngắn đang phản biện", part1="Phần I · Câu chuyện", part2="Phần II · Giải thích & khám phá", end_story="— Hết truyện —", print_story="In / Tải PDF câu chuyện", print_note="Tản mạn CarboEvera", note="Câu chuyện mở ra câu hỏi, không chứng minh sẵn kết luận: Wiki định nghĩa khái niệm, Learn và phòng thí nghiệm kiểm chứng."),
- "en": dict(name="Observatory", hero="Everyday stories that open scientific & dialectical questions",
-   lead="The Observatory connects everyday stories with scientific thinking — stories open questions; they do not prove conclusions in advance.",
+ "en": dict(name="Observatory", hero="Small moments around us, so much to ponder.",
+   lead="Short, richly written, and welcoming to readers of all ages. Not limited to science or philosophy.",
    search="Search stories, questions, themes…", all="All", featured="Featured", newest="Newest", title="Title",
    more="Show more", empty="No story matches this filter yet.", stories="stories", question="Central question",
    story="The Story", deeper="Look Deeper", ideas="Ideas & Evidence", boundary="The Boundary",
@@ -46,8 +46,8 @@ L = {
    boundary_text="This story opens a question; it does not by itself prove a universal rule. Conclusions need evidence and a wider context than one situation.",
    planned="planned concept, no Wiki article yet", minutes="min read", review="short review edition",
    fr_note="", domains="Six windows onto everyday life", eyebrow="CarboEvera Observatory", popular="Popular:", search_h="Search & filters", f_domain="Domain", f_theme="Theme", f_concept="Wiki concept", f_type="Type", f_status="Status", f_sort="Sort", reset="Reset filters", sort_featured="Featured first", sort_recent="Recently updated", sort_title="Title A–Z", explore_lead="Browse by domain. A story belongs to every domain it touches, with one canonical record.", discovery="Discovery pathways", discovery_lead="From a story to a Wiki concept to Learn — follow a chain of connections.", recent="Recently updated", open="Read story", updated="Updated", type_story="Story", status_published="Published", status_review="Short review edition", part1="Part I · The Story", part2="Part II · Explanation & Exploration", end_story="— End of story —", print_story="Print / Download story PDF", print_note="CarboEvera Observatory", note="Stories open questions; they do not prove conclusions in advance: Wiki defines concepts, Learn and laboratories test them."),
- "fr": dict(name="Observatoire", hero="Des histoires du quotidien qui ouvrent des questions scientifiques",
-   lead="L'Observatoire relie les histoires du quotidien à la pensée scientifique — raconter pour ouvrir une question, non pour prouver une conclusion.",
+ "fr": dict(name="Observatoire", hero="Petits moments du quotidien, tant de choses à méditer.",
+   lead="Des récits courts, riches en écriture, accessibles à tous les âges. Sans se limiter à la science ou à la philosophie.",
    search="Rechercher une histoire, une question…", all="Tout", featured="À la une", newest="Récents", title="Titre",
    more="Afficher plus", empty="Aucune histoire ne correspond encore à ce filtre.", stories="histoires", question="Question centrale",
    story="L'histoire", deeper="Regarder de plus près", ideas="Idées & preuves", boundary="La limite",
