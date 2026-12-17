@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache">
+<!-- geography-explorer v20261217-geo2: restore view-tree, fix JS init -->
+<script>(function(){try{var v="20261217-geo2";if(location.search.indexOf("v="+v)<0&&sessionStorage.getItem("geoExplorerV")!==v){sessionStorage.setItem("geoExplorerV",v);location.replace(location.pathname+"?v="+v+location.hash);}}catch(e){}})();</script>
 <title>CarboEvera — GEOGRAPHY · Cây Tri Thức & Cây Lịch sử Địa chất Trái Đất</title>
 <style>
   :root {
@@ -254,6 +257,26 @@
       <button class="btn-sm" data-quick-view="whyengine">Mở Why Engine →</button>
     </div>
   </div>
+
+  <!-- VIEW 1: 1. CÂY TRI THỨC (21 CHƯƠNG, EXPAND MẶC ĐỊNH) -->
+  <section id="view-tree" class="view-section active">
+    <div class="panel-card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+        <div>
+          <span class="chap-code">1. CÂY TRI THỨC ĐỊA LÝ — 21 CHƯƠNG (00–20)</span>
+          <h2 style="font-size:20px;font-weight:800;margin-top:4px;">Cây Tri Thức Địa Lý</h2>
+          <p style="font-size:13px;color:var(--muted);margin-top:3px;">Mặc định mở hết 21 chương, Chương 20 sau Chương 19. Bấm đầu chương để thu/mở.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-sm" id="expandAllBtn" type="button">Mở hết</button>
+          <button class="btn-sm" id="collapseAllBtn" type="button">Thu hết</button>
+        </div>
+      </div>
+      <div class="jump-bar" id="jumpBar"></div>
+      <div class="bento-grid" id="bentoGrid"></div>
+      <noscript><p>Bật JavaScript để xem cây tri thức 21 chương.</p></noscript>
+    </div>
+  </section>
 
 <!-- VIEW 2: 2. CÂY LỊCH SỬ ĐỊA CHẤT TRÁI ĐẤT (ICS) -->
   <section id="view-explorer" class="view-section">
@@ -788,11 +811,10 @@
     }
 
     function renderTree() {
-  GEOGRAPHY_TREE.sort((a,b)=>parseInt(a.code,10)-parseInt(b.code,10));
       const roots = RECORDS.filter(r =&gt; r.parent_id === null);
       const html = roots.map(r =&gt; renderNode(r, 0)).join(&#x27;&#x27;);
       document.getElementById(&#x27;treeRoot&#x27;).innerHTML = html || `&lt;div class=&quot;surface rounded-xl border p-8 text-center text-xs text-dim&quot;&gt;Không tìm thấy đơn vị địa chất nào khớp từ khóa.&lt;/div&gt;`;
-      lucide.createIcons();
+      (window.lucide&&lucide.createIcons());
 
       document.querySelectorAll(&#x27;[data-toggle]&#x27;).forEach(btn =&gt; {
         btn.addEventListener(&#x27;click&#x27;, (e) =&gt; {
@@ -889,7 +911,7 @@
         &lt;span&gt;Chuẩn: ${rec.chart_version}&lt;/span&gt;
         &lt;span&gt;id: &lt;code class=&quot;font-mono&quot;&gt;${rec.id}&lt;/code&gt;&lt;/span&gt;
       `;
-      lucide.createIcons();
+      (window.lucide&&lucide.createIcons());
 
       document.querySelectorAll(&#x27;[data-select-d]&#x27;).forEach(btn =&gt; {
         btn.addEventListener(&#x27;click&#x27;, () =&gt; selectUnit(btn.dataset.selectD));
@@ -1216,7 +1238,7 @@ const TM_EXPS = {
 };
 
 let state = {
-  view: "explorer",
+  view: "tree",
   depth: "L2",
   placeId: "himalaya",
   layers: new Set(["physical", "living", "human", "changing"]),
@@ -1233,7 +1255,7 @@ function switchView(v) {
   state.view = v;
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
   document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${v}`));
-  if (v === "explorer") { renderExplorerPanel(); requestAnimationFrame(drawEarthCanvas); }
+  if (v === "explorer") { /* tab 2: cây ICS trong iframe, không cần canvas cũ */ }
   if (v === "tree") renderTree();
   if (v === "profile") renderProfile();
   if (v === "timemachine") { renderTmInfo(); requestAnimationFrame(drawTmCanvas); }
@@ -1244,9 +1266,9 @@ function setActivePlace(id) {
   state.placeId = id;
   const p = PLACES.find(x => x.id === id) || PLACES[0];
   document.getElementById("activePlaceLabel").textContent = p.name;
-  document.getElementById("explorerPlaceSelect").value = p.id;
+  var _eps=document.getElementById("explorerPlaceSelect"); if(_eps) _eps.value = p.id;
   document.getElementById("profilePlaceSelect").value = p.id;
-  if (state.view === "explorer") { renderExplorerPanel(); drawEarthCanvas(); }
+  if (state.view === "explorer") { /* no-op */ }
   if (state.view === "profile") renderProfile();
 }
 
@@ -1387,6 +1409,7 @@ function drawEarthCanvas() {
 }
 
 function renderTree() {
+  GEOGRAPHY_TREE.sort((a,b)=>parseInt(a.code,10)-parseInt(b.code,10));
   const q = state.search.trim().toLowerCase();
   const jumpBar = document.getElementById("jumpBar");
   jumpBar.innerHTML = GEOGRAPHY_TREE.map(ch =>
@@ -1546,9 +1569,8 @@ function renderWhyEngine() {
 
 window.onload = function () {
   const pOpts = PLACES.map(p => `<option value="${p.id}">${p.name} (${p.region})</option>`).join("");
-  document.getElementById("explorerPlaceSelect").innerHTML = pOpts;
+  var _eps2=document.getElementById("explorerPlaceSelect"); if(_eps2){_eps2.innerHTML=pOpts;_eps2.addEventListener("change", e => setActivePlace(e.target.value));}
   document.getElementById("profilePlaceSelect").innerHTML = pOpts;
-  document.getElementById("explorerPlaceSelect").addEventListener("change", e => setActivePlace(e.target.value));
   document.getElementById("profilePlaceSelect").addEventListener("change", e => setActivePlace(e.target.value));
 
   document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
@@ -1556,7 +1578,7 @@ window.onload = function () {
   document.querySelectorAll(".depth-btn").forEach(b => b.addEventListener("click", () => {
     state.depth = b.dataset.depth;
     document.querySelectorAll(".depth-btn").forEach(x => x.classList.toggle("active", x === b));
-    if (state.view === "explorer") renderExplorerPanel();
+    if (state.view === "explorer") {}
     if (state.view === "tree") renderTree();
   }));
   document.querySelectorAll("#layerBar .layer-chip").forEach(ch => {
@@ -1564,22 +1586,22 @@ window.onload = function () {
       const l = ch.dataset.layer;
       if (state.layers.has(l)) state.layers.delete(l); else state.layers.add(l);
       ch.classList.toggle("active", state.layers.has(l));
-      renderExplorerPanel(); drawEarthCanvas();
+      /* tab2 ICS */
     });
   });
   document.querySelectorAll("#mapModeBar .mode-chip").forEach(mb => {
     mb.addEventListener("click", () => {
       state.mapMode = mb.dataset.mode;
       document.querySelectorAll("#mapModeBar .mode-chip").forEach(x => x.classList.toggle("active", x === mb));
-      document.getElementById("timeSliderWrap").style.display = state.mapMode === "time" ? "block" : "none";
-      renderExplorerPanel(); drawEarthCanvas();
+      var _tsw=document.getElementById("timeSliderWrap"); if(_tsw) _tsw.style.display = state.mapMode === "time" ? "block" : "none";
+      /* tab2 ICS */
     });
   });
-  document.getElementById("timeSliderInput").addEventListener("input", e => {
+  document.getElementById("timeSliderInput")?.addEventListener("input", e => {
     document.getElementById("timeSliderVal").textContent = `${e.target.value}% tiến trình thời gian`;
     drawEarthCanvas();
   });
-  document.getElementById("earthCanvas").addEventListener("click", e => {
+  document.getElementById("earthCanvas")?.addEventListener("click", e => {
     const rect = e.target.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width;
     const ny = (e.clientY - rect.top) / rect.height;
@@ -1628,12 +1650,11 @@ window.onload = function () {
     state.expandedChapters.clear(); renderTree();
   });
   window.addEventListener("resize", () => {
-    if (state.view === "explorer") drawEarthCanvas();
+    if (state.view === "explorer") {}
     if (state.view === "timemachine") drawTmCanvas();
   });
 
-  renderExplorerPanel();
-  drawEarthCanvas();
+  switchView("tree");
 };
 </script>
 
