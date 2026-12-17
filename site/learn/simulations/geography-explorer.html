@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CarboEvera — GEOGRAPHY · Cây Tri Thức & Cây Lịch sử Địa chất Trái Đất</title>
+<title>CarboEvera — GEOGRAPHY · Living Earth Explorer</title>
 <style>
   :root {
     --bg: #f2f6f8;
@@ -25,7 +25,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
@@ -59,7 +59,7 @@
   .search-wrap input:focus { background: #fff; border-color: var(--accent); }
   .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13px; }
 
-  .container { width: 78%; margin: 0 auto; padding: 20px 0 52px; } @media (max-width: 820px){ .container{width:92%} }
+  .container { max-width: 1460px; margin: 0 auto; padding: 20px 24px 52px; }
 
   /* Hero */
   .hero-banner {
@@ -71,7 +71,7 @@
     display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.7px;
     background: rgba(255,255,255,0.14); padding: 3px 10px; border-radius: 99px; margin-bottom: 6px;
   }
-  .hero-title { font-size: 28px; font-weight: 700; font-family: "Fraunces", Georgia, serif; } h2{font-family:"Fraunces",Georgia,serif}
+  .hero-title { font-size: 21px; font-weight: 800; }
   .hero-sub { font-size: 13.5px; color: #bae6fd; margin-top: 5px; max-width: 960px; }
 
   /* Utility Dock */
@@ -209,7 +209,7 @@
 <header>
   <div class="brand">
     <span class="brand-badge">CARBOEVERA · GEOGRAPHY</span>
-    <span>CÂY TRI THỨC ĐỊA LÝ</span>
+    <span>LIVING EARTH EXPLORER</span>
   </div>
   <div class="search-wrap">
     <span class="search-icon">🔍</span>
@@ -227,9 +227,9 @@
 <div class="container">
   <section class="hero-banner">
     <span class="hero-kicker">GEOGRAPHY — ĐỊA LÝ · KHÔNG GIAN · TỰ NHIÊN · CON NGƯỜI · BIẾN ĐỔI THEO THỜI GIAN</span>
-    <h1 class="hero-title">Cây Tri Thức Địa Lý & Cây Lịch sử Địa chất Trái Đất</h1>
+    <h1 class="hero-title">Trình Khám Phá Trái Đất Sống (Living Earth Explorer)</h1>
     <p class="hero-sub">
-      21 chương (00–20), 201 chủ đề: từ tư duy không gian tới Chương 20 — Trái Đất qua các thời kỳ. Mục 2 là Cây Lịch sử Địa chất Trái Đất theo ICS v2026/06, in được toàn bộ.
+      Mọi kiến thức địa lý gắn với vị trí, quy mô không gian, thời gian và bằng chứng. Bản đồ chỉ là một cách biểu diễn; phía sau là hệ thống dữ liệu, quan hệ địa lý, hồ sơ đối tượng, cỗ máy thời gian và chuỗi nhân quả "Vì sao?".
     </p>
   </section>
 
@@ -255,7 +255,17 @@
     </div>
   </div>
 
-<!-- VIEW 2: 2. CÂY LỊCH SỬ ĐỊA CHẤT TRÁI ĐẤT (ICS) -->
+  <!-- VIEW 2: 1. GEOGRAPHY KNOWLEDGE TREE -->
+  <section id="view-tree" class="view-section active">
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+      <button class="btn-sm" id="expandAllBtn">Mở tất cả 21 chương</button>
+      <button class="btn-sm" id="collapseAllBtn">Thu gọn tất cả</button>
+    </div>
+    <div class="jump-bar" id="jumpBar"></div>
+    <div class="bento-grid" id="bentoGrid"></div>
+  </section>
+
+  <!-- VIEW 2: 2. CÂY LỊCH SỬ ĐỊA CHẤT TRÁI ĐẤT (ICS) -->
   <section id="view-explorer" class="view-section">
     <div class="panel-card">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;">
@@ -1113,9 +1123,8 @@ const GEOGRAPHY_TREE = [
   { code: "16", title: "16. THIÊN TAI VÀ RỦI RO ĐỊA LÝ", topics: ["Động đất", "Núi lửa phun trào", "Sóng thần", "Lũ quét", "Sạt lở đất", "Bão và nước dâng", "Hạn hán", "Cháy rừng", "Nắng nóng cực đoan", "Đánh giá và giảm thiểu rủi ro"] },
   { code: "17", title: "17. LỊCH SỬ ĐỊA LÝ VÀ CỔ ĐỊA LÝ", topics: ["Siêu lục địa", "Pangaea", "Gondwana và Laurasia", "Biển cổ và đại dương cổ", "Khí hậu cổ", "Băng hà trong lịch sử Trái Đất", "Biến đổi mực nước biển", "Tái dựng cảnh quan cổ"] },
   { code: "18", title: "18. CÔNG NGHỆ ĐỊA KHÔNG GIAN", topics: ["GIS", "Viễn thám", "GPS và GNSS", "Ảnh vệ tinh", "LiDAR", "Mô hình độ cao số", "Phân tích không gian", "Bản đồ 3D", "Digital Twin Trái Đất", "AI và địa lý dữ liệu lớn"] },
+  { code: "20", title: "20. TRÁI ĐẤT QUA CÁC THỜI KỲ (EARTH THROUGH TIME)", topics: ["20.01 Nguồn gốc và sự hình thành Trái Đất","20.02 Thang thời gian địa chất quốc tế","20.03 Các liên đại và đại địa chất","20.04 Các kỷ và thế địa chất","20.05 Các kỳ địa chất và niên đại","20.06 Những bước ngoặt trong lịch sử Trái Đất","20.07 Tiến hóa của lục địa và đại dương","20.08 Lịch sử khí hậu và môi trường","20.09 Lịch sử sự sống và các cuộc tuyệt chủng","20.10 Bằng chứng và phương pháp tái dựng quá khứ","20.11 Bản đồ thời gian Trái Đất","20.12 Trái Đất qua các thời kỳ – Earth Explorer"] },
   { code: "19", title: "19. BIÊN GIỚI TRI THỨC VÀ CÂU HỎI MỞ", topics: ["Dự báo khí hậu khu vực", "Điểm tới hạn của hệ thống Trái Đất", "Tương lai các vùng ven biển", "Tương lai các siêu đô thị", "Di cư do biến đổi khí hậu", "An ninh lương thực và nước", "Tái dựng địa hình hành tinh", "Những vùng Trái Đất chưa được hiểu rõ"] }
-,
-  { code: "20", title: "20. TRÁI ĐẤT QUA CÁC THỜI KỲ — EARTH THROUGH TIME", topics: ["Nguồn gốc và sự hình thành Trái Đất", "Thang thời gian địa chất quốc tế", "Các liên đại và đại địa chất", "Các kỷ và thế địa chất", "Các kỳ địa chất và niên đại", "Những bước ngoặt trong lịch sử Trái Đất", "Tiến hóa của lục địa và đại dương", "Lịch sử khí hậu và môi trường", "Lịch sử sự sống và các cuộc tuyệt chủng", "Bằng chứng và phương pháp tái dựng quá khứ", "Bản đồ thời gian Trái Đất", "Trái Đất qua các thời kỳ – Earth Explorer"] }
 ];
 
 const PLACES = [
@@ -1218,7 +1227,7 @@ const TM_EXPS = {
 };
 
 let state = {
-  view: "explorer",
+  view: "tree",
   depth: "L2",
   placeId: "himalaya",
   layers: new Set(["physical", "living", "human", "changing"]),
@@ -1235,7 +1244,7 @@ function switchView(v) {
   state.view = v;
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
   document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${v}`));
-  if (v === "explorer") { renderExplorerPanel(); requestAnimationFrame(drawEarthCanvas); }
+  if (v === "explorer") { /* Geological History Tree */ }
   if (v === "tree") renderTree();
   if (v === "profile") renderProfile();
   if (v === "timemachine") { renderTmInfo(); requestAnimationFrame(drawTmCanvas); }
@@ -1246,9 +1255,9 @@ function setActivePlace(id) {
   state.placeId = id;
   const p = PLACES.find(x => x.id === id) || PLACES[0];
   document.getElementById("activePlaceLabel").textContent = p.name;
-  document.getElementById("explorerPlaceSelect").value = p.id;
+  var _eps=document.getElementById("explorerPlaceSelect"); if(_eps) _eps.value = p.id;
   document.getElementById("profilePlaceSelect").value = p.id;
-  if (state.view === "explorer") { renderExplorerPanel(); drawEarthCanvas(); }
+  
   if (state.view === "profile") renderProfile();
 }
 
@@ -1548,9 +1557,9 @@ function renderWhyEngine() {
 
 window.onload = function () {
   const pOpts = PLACES.map(p => `<option value="${p.id}">${p.name} (${p.region})</option>`).join("");
-  document.getElementById("explorerPlaceSelect").innerHTML = pOpts;
+  var _eps2=document.getElementById("explorerPlaceSelect"); if(_eps2) _eps2.innerHTML = pOpts;
   document.getElementById("profilePlaceSelect").innerHTML = pOpts;
-  document.getElementById("explorerPlaceSelect").addEventListener("change", e => setActivePlace(e.target.value));
+  document.getElementById("explorerPlaceSelect")?.addEventListener("change", e => setActivePlace(e.target.value));
   document.getElementById("profilePlaceSelect").addEventListener("change", e => setActivePlace(e.target.value));
 
   document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
@@ -1558,7 +1567,7 @@ window.onload = function () {
   document.querySelectorAll(".depth-btn").forEach(b => b.addEventListener("click", () => {
     state.depth = b.dataset.depth;
     document.querySelectorAll(".depth-btn").forEach(x => x.classList.toggle("active", x === b));
-    if (state.view === "explorer") renderExplorerPanel();
+    
     if (state.view === "tree") renderTree();
   }));
   document.querySelectorAll("#layerBar .layer-chip").forEach(ch => {
@@ -1577,11 +1586,11 @@ window.onload = function () {
       renderExplorerPanel(); drawEarthCanvas();
     });
   });
-  document.getElementById("timeSliderInput").addEventListener("input", e => {
+  document.getElementById("timeSliderInput")?.addEventListener("input", e => {
     document.getElementById("timeSliderVal").textContent = `${e.target.value}% tiến trình thời gian`;
     drawEarthCanvas();
   });
-  document.getElementById("earthCanvas").addEventListener("click", e => {
+  document.getElementById("earthCanvas")?.addEventListener("click", e => {
     const rect = e.target.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width;
     const ny = (e.clientY - rect.top) / rect.height;
@@ -1639,5 +1648,24 @@ window.onload = function () {
 };
 </script>
 
+<section id="living-earth-drift" style="max-width:78%;margin:32px auto;padding:24px;border:1px solid var(--border,#ccc);border-radius:22px;font-family:Inter,system-ui,sans-serif">
+<h2>🌍 Living Earth Explorer — SIM-001 Continental Drift / Trôi dạt lục địa</h2>
+<p><b>EarthState:</b> <span id="le-time">250 Ma</span> · Lớp: <label><input type="checkbox" checked onchange="leLayer(this,'paleo')"> Paleogeography</label> <label><input type="checkbox" checked onchange="leLayer(this,'tect')"> Tectonics</label> <label><input type="checkbox" onchange="leLayer(this,'modern')"> Modern Geography</label></p>
+<input id="le-slider" type="range" min="0" max="250" value="250" step="5" style="width:100%" aria-label="Geological time Ma" oninput="leDrift(this.value)">
+<div style="display:flex;justify-content:space-between"><span>250 Ma · Pangaea (phục dựng)</span><span>0 Ma · Hiện tại</span></div>
+<svg viewBox="0 0 800 360" style="width:100%;background:#0b3dcc22;border-radius:16px" role="img" aria-label="Continental drift schematic">
+<g id="le-paleo"><ellipse id="le-am" cx="330" cy="180" rx="130" ry="90" fill="#2e9e5b"/><ellipse id="le-ea" cx="470" cy="170" rx="150" ry="95" fill="#d9a441"/><ellipse id="le-au" cx="520" cy="260" rx="70" ry="45" fill="#b5654d"/></g>
+<g id="le-tect" stroke="#e33" stroke-width="3" fill="none"><path d="M400 60 Q420 180 400 320"/></g>
+<g id="le-modern" style="display:none" fill="none" stroke="#888" stroke-dasharray="5"><rect x="40" y="40" width="720" height="280"/></g>
+<text x="300" y="185" fill="#fff" font-weight="bold">Americas</text><text x="450" y="175" fill="#fff" font-weight="bold">Eurasia–Africa</text><text x="495" y="265" fill="#fff">Australia</text></svg>
+<p id="le-note">Mô hình minh họa giáo dục (model-dependent / reconstructed): vị trí lục địa là sơ đồ phục dựng, không phải dữ liệu quan sát trực tiếp hay số liệu GPlates. Nguồn chuẩn khi nạp dữ liệu thật: ICS/IUGS, GPlates — ghi provenance/license/version.</p>
+<p>Chủ đề liên quan: <a href="/vi/learn/geography/02-05-plate-tectonics/">Kiến tạo mảng</a> · <a href="/vi/learn/geography/02-07-continental-drift/">Trôi dạt lục địa</a> · <a href="/vi/learn/geography/17-02-pangaea/">Pangaea</a> · <a href="/vi/learn/geography/">Cây tri thức Địa lý 20 chương / 189 chủ đề</a></p>
+<button onclick="document.getElementById('le-slider').value=250;leDrift(250)">Reset 250 Ma</button>
+<script>
+function leDrift(ma){ma=+ma;var t=(250-ma)/250;document.getElementById('le-time').textContent=ma+' Ma';
+document.getElementById('le-am').setAttribute('cx',330-170*t);document.getElementById('le-ea').setAttribute('cx',470+90*t);
+document.getElementById('le-au').setAttribute('cx',520+130*t);document.getElementById('le-au').setAttribute('cy',260+30*t);}
+function leLayer(cb,id){document.getElementById('le-'+id).style.display=cb.checked?'':'none';}
+</script></section>
 </body>
 </html>
