@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="sans-serif">
+<rect width="900" height="520" fill="#0b1020"/>
+<text x="450" y="42" fill="#fff" font-size="26" text-anchor="middle" font-weight="bold">Terrestrial planet interior (diagram)</text>
+<circle cx="330" cy="285" r="205" fill="#8a5a3b"/>
+<circle cx="330" cy="285" r="188" fill="#c46a2d"/>
+<circle cx="330" cy="285" r="105" fill="#e8a33d"/>
+<circle cx="330" cy="285" r="52" fill="#f7d154"/>
+<path d="M330 285 L330 80 A205 205 0 0 1 475 140 Z" fill="#0b1020" opacity="0.92"/>
+<g stroke="#fff" stroke-width="1.5"><line x1="470" y1="180" x2="590" y2="130"/><line x1="455" y1="250" x2="590" y2="220"/><line x1="405" y1="330" x2="590" y2="310"/><line x1="365" y1="300" x2="590" y2="400"/></g>
+<g fill="#fff" font-size="21">
+<text x="600" y="138">Crust — thin, solid</text>
+<text x="600" y="228">Mantle — silicate rock</text>
+<text x="600" y="318">Outer core — liquid metal*</text>
+<text x="600" y="408">Inner core — solid metal*</text>
+</g>
+<text x="450" y="505" fill="#cbd5e1" font-size="15" text-anchor="middle">* Not every terrestrial planet has both core layers like Earth. Thickness not to scale.</text>
+</svg>
