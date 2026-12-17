@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CarboEvera — GEOGRAPHY · Living Earth Explorer</title>
+<title>CarboEvera — GEOGRAPHY · Cây Tri Thức & Cây Lịch sử Địa chất Trái Đất</title>
 <style>
   :root {
     --bg: #f2f6f8;
@@ -209,15 +209,15 @@
 <header>
   <div class="brand">
     <span class="brand-badge">CARBOEVERA · GEOGRAPHY</span>
-    <span>LIVING EARTH EXPLORER</span>
+    <span>CÂY TRI THỨC ĐỊA LÝ</span>
   </div>
   <div class="search-wrap">
     <span class="search-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="Tìm 20 chương, chủ đề hoặc địa danh...">
+    <input type="text" id="searchInput" placeholder="Tìm 21 chương, chủ đề hoặc địa danh...">
   </div>
   <div class="nav-tabs">
-    <button class="nav-btn active" data-view="explorer">🌍 2. Living Earth Explorer</button>
-    <button class="nav-btn" data-view="tree">🌿 1. Cây Tri Thức (20 Chương)</button>
+    <button class="nav-btn active" data-view="tree">🌿 1. Cây Tri Thức (21 Chương)</button>
+    <button class="nav-btn" data-view="explorer">🌳 2. Cây Lịch sử Địa chất Trái Đất</button>
     <button class="nav-btn" data-view="profile">📍 3. Hồ Sơ Địa Lý</button>
     <button class="nav-btn" data-view="timemachine">⏳ 4. Cỗ Máy Thời Gian</button>
     <button class="nav-btn" data-view="whyengine">❓ 5. Global Why Engine</button>
@@ -227,16 +227,16 @@
 <div class="container">
   <section class="hero-banner">
     <span class="hero-kicker">GEOGRAPHY — ĐỊA LÝ · KHÔNG GIAN · TỰ NHIÊN · CON NGƯỜI · BIẾN ĐỔI THEO THỜI GIAN</span>
-    <h1 class="hero-title">Trình Khám Phá Trái Đất Sống (Living Earth Explorer)</h1>
+    <h1 class="hero-title">Cây Tri Thức Địa Lý & Cây Lịch sử Địa chất Trái Đất</h1>
     <p class="hero-sub">
-      Mọi kiến thức địa lý gắn với vị trí, quy mô không gian, thời gian và bằng chứng. Bản đồ chỉ là một cách biểu diễn; phía sau là hệ thống dữ liệu, quan hệ địa lý, hồ sơ đối tượng, cỗ máy thời gian và chuỗi nhân quả "Vì sao?".
+      21 chương (00–20), 201 chủ đề: từ tư duy không gian tới Chương 20 — Trái Đất qua các thời kỳ. Mục 2 là Cây Lịch sử Địa chất Trái Đất theo ICS v2026/06, in được toàn bộ.
     </p>
   </section>
 
   <!-- Utility Bar -->
   <div class="utility-bar">
     <div class="stats-group">
-      <div class="stat-pill">Cây tri thức: <strong>20 Chương (00–19)</strong></div>
+      <div class="stat-pill">Cây tri thức: <strong>21 Chương (00–20)</strong></div>
       <div class="stat-pill">Địa điểm đang chọn: <strong id="activePlaceLabel">Dãy Himalaya</strong></div>
     </div>
     <div class="depth-selector">
@@ -255,67 +255,764 @@
     </div>
   </div>
 
-  <!-- VIEW 1 (DEFAULT): 2. LIVING EARTH EXPLORER -->
-  <section id="view-explorer" class="view-section active">
+<!-- VIEW 2: 2. CÂY LỊCH SỬ ĐỊA CHẤT TRÁI ĐẤT (ICS) -->
+  <section id="view-explorer" class="view-section">
     <div class="panel-card">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;">
         <div>
-          <span class="chap-code">2. LIVING EARTH EXPLORER — BẢN ĐỒ TRÁI ĐẤT TƯƠNG TÁC</span>
-          <h2 style="font-size:20px;font-weight:800;margin-top:4px;">Bốn Lớp Khám Phá &amp; Chế Độ Bản Đồ Nhiều Chiều</h2>
-          <p style="font-size:13px;color:var(--muted);margin-top:3px;">Bấm trực tiếp lên các điểm neo trên mô phỏng (Himalaya, Đồng bằng sông Mekong, Sa mạc Sahara, Rừng Amazon) hoặc bật/tắt lớp và chế độ hiển thị.</p>
+          <span class="chap-code">2. CÂY LỊCH SỬ ĐỊA CHẤT TRÁI ĐẤT — ICS v2026/06</span>
+          <h2 style="font-size:20px;font-weight:800;margin-top:4px;">Cây Lịch sử Địa chất Trái Đất</h2>
+          <p style="font-size:13px;color:var(--muted);margin-top:3px;">Cây phân cấp EON &gt; ERA &gt; PERIOD &gt; EPOCH &gt; AGE, Precambrian xử lý riêng. Bấm In để mở toàn bộ cây và in mọi thông tin trong mục này.</p>
         </div>
-        <select id="explorerPlaceSelect" class="form-ctrl"></select>
+        <button class="btn-primary" id="printGeoTreeBtn" type="button">🖨 In toàn bộ Cây Lịch sử Địa chất Trái Đất</button>
       </div>
+      <iframe id="geoTreeFrame" title="Cây Lịch sử Địa chất Trái Đất — ICS v2026/06" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;vi&quot; data-theme=&quot;green&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;Cây Địa Chất &amp;amp; Địa Tầng ICS v2026/06 · CarboEvera&lt;/title&gt;
+  &lt;script src=&quot;https://cdn.tailwindcss.com/3.4.17&quot;&gt;&lt;/script&gt;
+  &lt;script src=&quot;https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js&quot;&gt;&lt;/script&gt;
+  &lt;style&gt;
+    @import url(&#x27;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:wght@500;600;700&amp;display=swap&#x27;);
 
-      <div style="margin-top:10px;">
-        <span style="font-size:12px;font-weight:700;color:var(--muted);margin-right:6px;">2.1. Bốn lớp khám phá (chồng nhiều lớp):</span>
-        <div class="layer-bar" id="layerBar">
-          <button class="layer-chip active" data-layer="physical">Physical Earth (Địa hình, khí hậu)</button>
-          <button class="layer-chip active" data-layer="living">Living Earth (Hệ sinh thái, đất)</button>
-          <button class="layer-chip active" data-layer="human">Human Earth (Dân cư, đô thị, kinh tế)</button>
-          <button class="layer-chip active" data-layer="changing">Changing Earth (Biến đổi thời gian)</button>
-        </div>
-      </div>
+    /* 3 Chủ đề đồng bộ với CarboEvera: Xanh cổ điển · Trắng sáng · Nửa đêm */
+    :root, html[data-theme=&quot;green&quot;] {
+      --bg-app: #f1f5f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #e8efe7;
+      --bg-header: #1d3b31;
+      --text-header: #f4f7f4;
+      --text-header-muted: #b9cdc4;
+      --border-color: #cfe0d5;
+      --tree-line: #b4cbbd;
+      --text-primary: #172e26;
+      --text-secondary: #486157;
+      --text-muted: #6c847a;
+      --accent: #22543d;
+      --accent-text: #f4f8f5;
+      --accent-soft: #e2ede5;
+      --chip-border: #b8cfc0;
+    }
 
-      <div>
-        <span style="font-size:12px;font-weight:700;color:var(--muted);margin-right:6px;">2.2. Chế độ biểu diễn nhiều chiều:</span>
-        <div class="mode-bar" id="mapModeBar">
-          <button class="mode-chip active" data-mode="2d">1. 2D Map</button>
-          <button class="mode-chip" data-mode="globe">2. 3D Globe</button>
-          <button class="mode-chip" data-mode="terrain">3. Terrain View</button>
-          <button class="mode-chip" data-mode="climate">4. Climate View</button>
-          <button class="mode-chip" data-mode="population">5. Population View</button>
-          <button class="mode-chip" data-mode="time">6. Time Slider</button>
-          <button class="mode-chip" data-mode="compare">7. Comparison View</button>
-        </div>
-      </div>
+    html[data-theme=&quot;light&quot;] {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-header: #ffffff;
+      --text-header: #0f172a;
+      --text-header-muted: #64748b;
+      --border-color: #e2e8f0;
+      --tree-line: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0f172a;
+      --accent-text: #ffffff;
+      --accent-soft: #f1f5f9;
+      --chip-border: #cbd5e1;
+    }
 
-      <div class="sim-grid">
-        <div>
-          <canvas id="earthCanvas" class="geo-canvas"></canvas>
-          <div id="timeSliderWrap" style="display:none;margin-top:10px;padding:10px 14px;background:var(--surface-2);border-radius:10px;font-size:12.5px;font-weight:700;">
-            Mốc thời gian (Time Slider): <span id="timeSliderVal">70% tiến trình thời gian (Hiện tại)</span>
-            <input type="range" id="timeSliderInput" min="0" max="100" value="70" style="width:100%;margin-top:6px;">
-          </div>
-          <div class="callout-warn">
-            <strong>Lưu ý về bản đồ &amp; phép chiếu:</strong> Bản đồ là một mô hình chọn lọc của thực tại. Mỗi phép chiếu bảo toàn một số thuộc tính nhưng làm biến dạng những thuộc tính khác; không hiểu một bản đồ duy nhất là hình ảnh hoàn toàn chính xác của Trái Đất.
-          </div>
-        </div>
-        <aside class="block-card" id="explorerSidePanel"></aside>
-      </div>
+    html[data-theme=&quot;midnight&quot;] {
+      --bg-app: #0b1220;
+      --bg-surface: #121c2e;
+      --bg-subtle: #18253d;
+      --bg-header: #0f172a;
+      --text-header: #e8eef8;
+      --text-header-muted: #93a4bf;
+      --border-color: #24334f;
+      --tree-line: #33476b;
+      --text-primary: #e8eef8;
+      --text-secondary: #b7c5db;
+      --text-muted: #8496b3;
+      --accent: #5eead4;
+      --accent-text: #06211e;
+      --accent-soft: #1a2d3f;
+      --chip-border: #33476b;
+    }
+
+    body {
+      font-family: &#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .font-serif-title { font-family: &#x27;Lora&#x27;, Georgia, serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .surface { background: var(--bg-surface); border-color: var(--border-color); }
+    .subtle-bg { background: var(--bg-subtle); border-color: var(--border-color); }
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-dim { color: var(--text-muted); }
+
+    .tree-children {
+      border-left: 1.5px solid var(--tree-line);
+      margin-left: 14px;
+      padding-left: 14px;
+    }
+    .node-row {
+      transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+    }
+    .node-row:hover {
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .node-row.selected {
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .drawer { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;h-screen overflow-hidden flex flex-col&quot;&gt;
+
+  &lt;!-- Header --&gt;
+  &lt;header class=&quot;shrink-0 z-20 border-b&quot; style=&quot;background: var(--bg-header); color: var(--text-header); border-color: var(--border-color);&quot;&gt;
+    &lt;div class=&quot;px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3&quot;&gt;
+      &lt;div class=&quot;flex items-center gap-3 min-w-0&quot;&gt;
+        &lt;div class=&quot;w-9 h-9 rounded-xl flex items-center justify-center shrink-0&quot; style=&quot;background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2);&quot;&gt;
+          &lt;i data-lucide=&quot;git-branch&quot; class=&quot;w-4.5 h-4.5&quot;&gt;&lt;/i&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;min-w-0&quot;&gt;
+          &lt;div class=&quot;flex items-center gap-2 flex-wrap&quot;&gt;
+            &lt;h1 class=&quot;font-serif-title text-base sm:text-lg font-semibold leading-tight truncate&quot;&gt;Cây Lịch sử Địa chất Trái Đất&lt;/h1&gt;
+            &lt;span class=&quot;px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide whitespace-nowrap&quot; style=&quot;background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);&quot;&gt;ICS v2026/06&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;p class=&quot;text-[11px] sm:text-xs mt-0.5 truncate&quot; style=&quot;color: var(--text-header-muted);&quot;&gt;Cây phân cấp đầy đủ tới cấp Kỳ / Bậc · Mặc định hiển thị 4 Liên đại.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;flex items-center gap-2 flex-wrap shrink-0&quot;&gt;
+        &lt;!-- Search --&gt;
+        &lt;div class=&quot;relative&quot;&gt;
+          &lt;i data-lucide=&quot;search&quot; class=&quot;w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none opacity-60&quot;&gt;&lt;/i&gt;
+          &lt;input id=&quot;searchInput&quot; type=&quot;text&quot; placeholder=&quot;Tìm (vd: Carboniferous, Hettangian)...&quot;
+            class=&quot;h-8 w-52 sm:w-60 pl-8 pr-3 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-emerald-400/30&quot;
+            style=&quot;background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color);&quot; /&gt;
+        &lt;/div&gt;
+
+        &lt;!-- 3 CarboEvera Themes --&gt;
+        &lt;div class=&quot;inline-flex rounded-lg p-0.5 text-[11px] font-medium whitespace-nowrap shrink-0&quot;
+          style=&quot;background: var(--bg-subtle); border: 1px solid var(--border-color);&quot;&gt;
+          &lt;button data-set-theme=&quot;green&quot; class=&quot;theme-btn px-2.5 py-1 rounded-md transition whitespace-nowrap&quot;&gt;Xanh cổ điển&lt;/button&gt;
+          &lt;button data-set-theme=&quot;light&quot; class=&quot;theme-btn px-2.5 py-1 rounded-md transition whitespace-nowrap&quot;&gt;Trắng sáng&lt;/button&gt;
+          &lt;button data-set-theme=&quot;midnight&quot; class=&quot;theme-btn px-2.5 py-1 rounded-md transition whitespace-nowrap&quot;&gt;Nửa đêm&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Controls Bar: System Switcher + Counts + Quick Actions --&gt;
+    &lt;div class=&quot;px-4 sm:px-6 py-2 border-t flex flex-wrap items-center justify-between gap-2 text-xs&quot;
+      style=&quot;background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-color);&quot;&gt;
+      &lt;!-- Toggle Geochronology vs Chronostratigraphy --&gt;
+      &lt;div class=&quot;flex items-center gap-2 flex-wrap&quot;&gt;
+        &lt;span class=&quot;text-dim text-[11px] font-medium&quot;&gt;Hệ phân loại:&lt;/span&gt;
+        &lt;div class=&quot;inline-flex rounded-lg p-0.5 text-[11px] font-medium subtle-bg border&quot;&gt;
+          &lt;button data-system=&quot;geo&quot; class=&quot;sys-btn px-2.5 py-1 rounded-md transition whitespace-nowrap&quot;&gt;Niên đại (Liên đại → Kỳ)&lt;/button&gt;
+          &lt;button data-system=&quot;chrono&quot; class=&quot;sys-btn px-2.5 py-1 rounded-md transition whitespace-nowrap&quot;&gt;Địa tầng (Liên giới → Bậc)&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Actions --&gt;
+      &lt;div class=&quot;flex items-center gap-1.5 flex-wrap&quot;&gt;
+        &lt;button id=&quot;btnExpandAll&quot; class=&quot;h-7 px-2.5 rounded-md subtle-bg border text-[11px] font-medium text-sub hover:opacity-80 whitespace-nowrap&quot;&gt;Mở rộng hết&lt;/button&gt;
+        &lt;button id=&quot;btnCollapseRoot&quot; class=&quot;h-7 px-2.5 rounded-md subtle-bg border text-[11px] font-medium text-sub hover:opacity-80 whitespace-nowrap&quot;&gt;Thu gọn về 4 Liên đại&lt;/button&gt;
+        &lt;button id=&quot;btnJumpCarbon&quot; class=&quot;h-7 px-2.5 rounded-md text-[11px] font-medium whitespace-nowrap&quot; style=&quot;background: var(--accent-soft); color: var(--text-primary); border: 1px solid var(--chip-border);&quot;&gt;Tới Kỷ Carboniferous&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;!-- Main Workspace --&gt;
+  &lt;div class=&quot;flex-1 min-h-0 flex overflow-hidden relative&quot;&gt;
+    &lt;!-- Tree Column --&gt;
+    &lt;main id=&quot;treeScroll&quot; class=&quot;flex-1 overflow-y-auto scrollbar-thin p-4 sm:p-6&quot;&gt;
+      &lt;div class=&quot;max-w-5xl mx-auto space-y-4&quot;&gt;
+        &lt;!-- Summary Count Bar --&gt;
+        &lt;div id=&quot;countStrip&quot; class=&quot;grid grid-cols-5 gap-2 text-center&quot;&gt;&lt;/div&gt;
+
+        &lt;!-- Legend --&gt;
+        &lt;div class=&quot;flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-dim&quot;&gt;
+          &lt;div class=&quot;flex flex-wrap items-center gap-3&quot;&gt;
+            &lt;span class=&quot;inline-flex items-center gap-1&quot;&gt;&lt;span class=&quot;w-2 h-2 rounded-full bg-emerald-600&quot;&gt;&lt;/span&gt; Chính thức&lt;/span&gt;
+            &lt;span class=&quot;inline-flex items-center gap-1&quot;&gt;&lt;span class=&quot;w-2 h-2 rounded-full bg-amber-500&quot;&gt;&lt;/span&gt; Không chính thức / Phân thế&lt;/span&gt;
+            &lt;span class=&quot;inline-flex items-center gap-1&quot;&gt;&lt;span class=&quot;w-2 h-2 rounded-full bg-slate-400&quot;&gt;&lt;/span&gt; Tên giữ chỗ (chưa đặt tên)&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;span&gt;Nhấn &lt;strong&gt;▸&lt;/strong&gt; để mở nhánh · nhấn vào tên để xem Wiki&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Tree Container --&gt;
+        &lt;div id=&quot;treeRoot&quot; class=&quot;space-y-2.5 pb-8&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+
+    &lt;!-- Wiki Inspector Drawer --&gt;
+    &lt;div id=&quot;drawerBackdrop&quot; class=&quot;fixed inset-0 bg-slate-900/35 z-30 hidden lg:hidden&quot;&gt;&lt;/div&gt;
+    &lt;aside id=&quot;wikiDrawer&quot; class=&quot;drawer surface fixed lg:static inset-y-0 right-0 z-40 w-full max-w-md lg:w-[400px] border-l shadow-xl lg:shadow-none flex flex-col translate-x-full lg:translate-x-0 shrink-0&quot;&gt;
+      &lt;div class=&quot;px-5 py-4 border-b flex items-center justify-between shrink-0&quot; style=&quot;border-color: var(--border-color);&quot;&gt;
+        &lt;div class=&quot;min-w-0&quot;&gt;
+          &lt;div id=&quot;drawerRank&quot; class=&quot;text-[11px] font-semibold uppercase tracking-wider text-dim&quot;&gt;Bách khoa tri thức&lt;/div&gt;
+          &lt;h2 id=&quot;drawerTitle&quot; class=&quot;font-serif-title text-base font-semibold text-main truncate mt-0.5&quot;&gt;Chọn một đơn vị&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;button id=&quot;btnCloseDrawer&quot; class=&quot;lg:hidden p-1.5 rounded-lg text-sub hover:opacity-80&quot; aria-label=&quot;Đóng&quot;&gt;
+          &lt;i data-lucide=&quot;x&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;drawerBody&quot; class=&quot;flex-1 overflow-y-auto scrollbar-thin p-5 space-y-4 text-xs&quot;&gt;&lt;/div&gt;
+      &lt;div id=&quot;drawerFooter&quot; class=&quot;px-5 py-3 border-t subtle-bg flex items-center justify-between gap-2 shrink-0 text-[11px] text-dim&quot;&gt;&lt;/div&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    // =========================================================================
+    // DỮ LIỆU ĐẦY ĐỦ CHUẨN CÂY ICS v2026/06 (2 HỆ SONG SONG)
+    // Schema: id, name_en, name_vi, geochronologic_rank, chronostratigraphic_rank,
+    //         parent_id, child_ids, start_ma, end_ma, boundary_type,
+    //         formal_status, chart_version, color, wiki_url
+    // =========================================================================
+    const CHART_VERSION = &#x27;ICS v2026/06&#x27;;
+    const CARBO_HOME = &#x27;https://carboevera.com/vi/&#x27;;
+
+    const RANK_MAP = {
+      Eon:      { geo: &#x27;Liên đại (Eon)&#x27;,      chrono: &#x27;Liên giới (Eonothem)&#x27; },
+      Era:      { geo: &#x27;Đại (Era)&#x27;,           chrono: &#x27;Giới (Erathem)&#x27; },
+      Period:   { geo: &#x27;Kỷ (Period)&#x27;,         chrono: &#x27;Hệ (System)&#x27; },
+      Subperiod:{ geo: &#x27;Thế phụ (Subperiod)&#x27;, chrono: &#x27;Phân hệ (Subsystem)&#x27; },
+      Epoch:    { geo: &#x27;Thế (Epoch)&#x27;,         chrono: &#x27;Thống (Series)&#x27; },
+      Subepoch: { geo: &#x27;Phân thế (Subepoch)&#x27;, chrono: &#x27;Phân thống (Subseries)&#x27; },
+      Age:      { geo: &#x27;Kỳ (Age)&#x27;,            chrono: &#x27;Bậc (Stage)&#x27; }
+    };
+
+    const STATUS_MAP = {
+      formal:      { label: &#x27;Chính thức&#x27;,      dot: &#x27;bg-emerald-600&#x27; },
+      informal:    { label: &#x27;Không chính thức&#x27;, dot: &#x27;bg-amber-500&#x27; },
+      placeholder: { label: &#x27;Giữ chỗ&#x27;,         dot: &#x27;bg-slate-400&#x27; }
+    };
+
+    const RECORDS = [];
+    const BY_ID = {};
+
+    function add(obj) {
+      const rec = {
+        id: obj.id,
+        name_en: obj.en,
+        name_vi: obj.vi || obj.en,
+        geochronologic_rank: obj.rank,
+        chronostratigraphic_rank: {
+          Eon: &#x27;Eonothem&#x27;, Era: &#x27;Erathem&#x27;, Period: &#x27;System&#x27;,
+          Subperiod: &#x27;Subsystem&#x27;, Epoch: &#x27;Series&#x27;, Subepoch: &#x27;Subseries&#x27;, Age: &#x27;Stage&#x27;
+        }[obj.rank] || obj.rank,
+        parent_id: obj.parent || null,
+        child_ids: [],
+        start_ma: obj.start ?? null,
+        end_ma: obj.end ?? null,
+        uncertainty: obj.unc || null,
+        boundary_type: obj.btype || &#x27;GSSP&#x27;,
+        formal_status: obj.status || &#x27;formal&#x27;,
+        chart_version: CHART_VERSION,
+        color: obj.color || &#x27;#cbd5e1&#x27;,
+        text_color: obj.tc || &#x27;#0f172a&#x27;,
+        note: obj.note || &#x27;&#x27;,
+        carbo_book: obj.book || &#x27;&#x27;,
+        carbo_wiki_url: obj.carboUrl || CARBO_HOME,
+        wiki_en: `https://en.wikipedia.org/wiki/${encodeURIComponent((obj.wikiSlug || obj.en).replace(/ /g, &#x27;_&#x27;))}`
+      };
+      RECORDS.push(rec);
+      BY_ID[rec.id] = rec;
+      if (rec.parent_id &amp;&amp; BY_ID[rec.parent_id]) {
+        BY_ID[rec.parent_id].child_ids.push(rec.id);
+      }
+      return rec;
+    }
+
+    function addAges(parentId, color, ages, tc = &#x27;#0f172a&#x27;) {
+      ages.forEach(a =&gt; {
+        if (typeof a === &#x27;string&#x27;) {
+          add({ id: a.toLowerCase().replace(/[^a-z0-9]+/g, &#x27;-&#x27;), en: a, vi: &#x27;Kỳ &#x27; + a, rank: &#x27;Age&#x27;, parent: parentId, color, tc });
+        } else {
+          add({ id: a.id || a.en.toLowerCase().replace(/[^a-z0-9]+/g, &#x27;-&#x27;), en: a.en, vi: a.vi || (&#x27;Kỳ &#x27; + a.en), rank: a.rank || &#x27;Age&#x27;, parent: parentId, color: a.color || color, tc, status: a.status || &#x27;formal&#x27;, start: a.start, end: a.end, unc: a.unc, note: a.note || &#x27;&#x27; });
+        }
+      });
+    }
+
+    // ---------- I. HADEAN ----------
+    add({ id: &#x27;hadean&#x27;, en: &#x27;Hadean&#x27;, vi: &#x27;Liên đại Hỏa thành&#x27;, rank: &#x27;Eon&#x27;, start: 4540, end: 4000, btype: &#x27;GSSA&#x27;, status: &#x27;informal&#x27;, color: &#x27;#ae1775&#x27;, tc: &#x27;#ffffff&#x27;, book: &#x27;Tập 2 · Hadean&#x27;, note: &#x27;Liên đại không chính thức theo ICS, chưa có Đại, Kỷ, Thế, Kỳ chính thức.&#x27; });
+
+    // ---------- II. ARCHEAN ----------
+    add({ id: &#x27;archean&#x27;, en: &#x27;Archean&#x27;, vi: &#x27;Liên đại Thái cổ&#x27;, rank: &#x27;Eon&#x27;, start: 4000, end: 2500, btype: &#x27;GSSA&#x27;, color: &#x27;#f0047f&#x27;, tc: &#x27;#ffffff&#x27;, book: &#x27;Tập 3 · Archean&#x27; });
+    add({ id: &#x27;eoarchean&#x27;, en: &#x27;Eoarchean&#x27;, vi: &#x27;Đại Tiền Thái Cổ&#x27;, rank: &#x27;Era&#x27;, parent: &#x27;archean&#x27;, start: 4000, end: 3600, btype: &#x27;GSSA&#x27;, color: &#x27;#da037f&#x27;, tc: &#x27;#ffffff&#x27;, book: &#x27;Tập 3 · Archean&#x27; });
+    add({ id: &#x27;paleoarchean&#x27;, en: &#x27;Paleoarchean&#x27;, vi: &#x27;Đại Cổ Thái Cổ&#x27;, rank: &#x27;Era&#x27;, parent: &#x27;archean&#x27;, start: 3600, end: 3200, btype: &#x27;GSSA&#x27;, color: &#x27;#f4449f&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 3 · Archean&#x27; });
+    add({ id: &#x27;mesoarchean&#x27;, en: &#x27;Mesoarchean&#x27;, vi: &#x27;Đại Trung Thái Cổ&#x27;, rank: &#x27;Era&#x27;, parent: &#x27;archean&#x27;, start: 3200, end: 2800, btype: &#x27;GSSA&#x27;, color: &#x27;#f768a9&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 3 · Archean&#x27; });
+    add({ id: &#x27;neoarchean&#x27;, en: &#x27;Neoarchean&#x27;, vi: &#x27;Đại Tân Thái Cổ&#x27;, rank: &#x27;Era&#x27;, parent: &#x27;archean&#x27;, start: 2800, end: 2500, btype: &#x27;GSSA&#x27;, color: &#x27;#f99bc1&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 3 · Archean&#x27; });
+
+    // ---------- III. PROTEROZOIC ----------
+    add({ id: &#x27;proterozoic&#x27;, en: &#x27;Proterozoic&#x27;, vi: &#x27;Liên đại Nguyên sinh&#x27;, rank: &#x27;Eon&#x27;, start: 2500, end: 538.8, btype: &#x27;GSSA&#x27;, color: &#x27;#f73563&#x27;, tc: &#x27;#ffffff&#x27;, book: &#x27;Tập 4 · Proterozoic&#x27; });
+
+    add({ id: &#x27;paleoproterozoic&#x27;, en: &#x27;Paleoproterozoic&#x27;, vi: &#x27;Đại Cổ Nguyên Sinh&#x27;, rank: &#x27;Era&#x27;, parent: &#x27;proterozoic&#x27;, start: 2500, end: 1600, btype: &#x27;GSSA&#x27;, color: &#x27;#f74370&#x27;, tc: &#x27;#ffffff&#x27;, book: &#x27;Tập 4 · Proterozoic&#x27; });
+    add({ id: &#x27;siderian&#x27;, en: &#x27;Siderian&#x27;, vi: &#x27;Kỷ Siderian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;paleoproterozoic&#x27;, start: 2500, end: 2300, btype: &#x27;GSSA&#x27;, color: &#x27;#f74f7c&#x27;, tc: &#x27;#ffffff&#x27; });
+    add({ id: &#x27;rhyacian&#x27;, en: &#x27;Rhyacian&#x27;, vi: &#x27;Kỷ Rhyacian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;paleoproterozoic&#x27;, start: 2300, end: 2050, btype: &#x27;GSSA&#x27;, color: &#x27;#f75b89&#x27;, tc: &#x27;#ffffff&#x27; });
+    add({ id: &#x27;orosirian&#x27;, en: &#x27;Orosirian&#x27;, vi: &#x27;Kỷ Orosirian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;paleoproterozoic&#x27;, start: 2050, end: 1800, btype: &#x27;GSSA&#x27;, color: &#x27;#f76898&#x27;, tc: &#x27;#0f172a&#x27; });
+    add({ id: &#x27;statherian&#x27;, en: &#x27;Statherian&#x27;, vi: &#x27;Kỷ Statherian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;paleoproterozoic&#x27;, start: 1800, end: 1600, btype: &#x27;GSSA&#x27;, color: &#x27;#f875a7&#x27;, tc: &#x27;#0f172a&#x27; });
+
+    add({ id: &#x27;mesoproterozoic&#x27;, en: &#x27;Mesoproterozoic&#x27;, vi: &#x27;Đại Trung Nguyên Sinh&#x27;, rank: &#x27;Era&#x27;, parent: &#x27;proterozoic&#x27;, start: 1600, end: 1000, btype: &#x27;GSSA&#x27;, color: &#x27;#fdb462&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 4 · Proterozoic&#x27; });
+    add({ id: &#x27;calymmian&#x27;, en: &#x27;Calymmian&#x27;, vi: &#x27;Kỷ Calymmian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;mesoproterozoic&#x27;, start: 1600, end: 1400, btype: &#x27;GSSA&#x27;, color: &#x27;#fdc07a&#x27;, tc: &#x27;#0f172a&#x27; });
+    add({ id: &#x27;ectasian&#x27;, en: &#x27;Ectasian&#x27;, vi: &#x27;Kỷ Ectasian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;mesoproterozoic&#x27;, start: 1400, end: 1200, btype: &#x27;GSSA&#x27;, color: &#x27;#fdcc8a&#x27;, tc: &#x27;#0f172a&#x27; });
+    add({ id: &#x27;stenian&#x27;, en: &#x27;Stenian&#x27;, vi: &#x27;Kỷ Stenian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;mesoproterozoic&#x27;, start: 1200, end: 1000, btype: &#x27;GSSA&#x27;, color: &#x27;#fed99a&#x27;, tc: &#x27;#0f172a&#x27; });
+
+    add({ id: &#x27;neoproterozoic&#x27;, en: &#x27;Neoproterozoic&#x27;, vi: &#x27;Đại Tân Nguyên Sinh&#x27;, rank: &#x27;Era&#x27;, parent: &#x27;proterozoic&#x27;, start: 1000, end: 538.8, btype: &#x27;GSSA&#x27;, color: &#x27;#feb342&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 4 · Proterozoic&#x27; });
+    add({ id: &#x27;tonian&#x27;, en: &#x27;Tonian&#x27;, vi: &#x27;Kỷ Tonian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;neoproterozoic&#x27;, start: 1000, end: 720, btype: &#x27;GSSA&#x27;, color: &#x27;#febf4e&#x27;, tc: &#x27;#0f172a&#x27; });
+    add({ id: &#x27;cryogenian&#x27;, en: &#x27;Cryogenian&#x27;, vi: &#x27;Kỷ Cryogenian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;neoproterozoic&#x27;, start: 720, end: 635, btype: &#x27;GSSA&#x27;, color: &#x27;#fecc5c&#x27;, tc: &#x27;#0f172a&#x27; });
+    add({ id: &#x27;ediacaran&#x27;, en: &#x27;Ediacaran&#x27;, vi: &#x27;Kỷ Ediacaran&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;neoproterozoic&#x27;, start: 635, end: 538.8, btype: &#x27;GSSP&#x27;, color: &#x27;#fed96a&#x27;, tc: &#x27;#0f172a&#x27; });
+
+    // ---------- IV. PHANEROZOIC ----------
+    add({ id: &#x27;phanerozoic&#x27;, en: &#x27;Phanerozoic&#x27;, vi: &#x27;Liên đại Hiển sinh&#x27;, rank: &#x27;Eon&#x27;, start: 538.8, end: 0, unc: &#x27;± 0.6&#x27;, color: &#x27;#9ad9e8&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 5 – 9 · CarboEvera&#x27; });
+
+    // ---- A. PALEOZOIC ----
+    add({ id: &#x27;paleozoic&#x27;, en: &#x27;Paleozoic&#x27;, vi: &#x27;Đại Cổ sinh&#x27;, rank: &#x27;Era&#x27;, parent: &#x27;phanerozoic&#x27;, start: 538.8, end: 251.9, color: &#x27;#99c08d&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 5 · Paleozoic&#x27; });
+
+    // 1. Cambrian
+    add({ id: &#x27;cambrian&#x27;, en: &#x27;Cambrian&#x27;, vi: &#x27;Kỷ Cambrian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;paleozoic&#x27;, start: 538.8, end: 485.4, color: &#x27;#7fa056&#x27;, tc: &#x27;#ffffff&#x27;, book: &#x27;Tập 5 · Paleozoic&#x27; });
+    add({ id: &#x27;terreneuvian&#x27;, en: &#x27;Terreneuvian&#x27;, vi: &#x27;Thế Terreneuvian&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;cambrian&#x27;, color: &#x27;#8cb06c&#x27; });
+    addAges(&#x27;terreneuvian&#x27;, &#x27;#a6c786&#x27;, [&#x27;Fortunian&#x27;, { en: &#x27;Cambrian Stage 2&#x27;, vi: &#x27;Kỳ Cambrian Stage 2&#x27;, status: &#x27;placeholder&#x27;, note: &#x27;Tên giữ chỗ chưa được ICS thay bằng tên chính thức.&#x27; }]);
+    add({ id: &#x27;cambrian-s2&#x27;, en: &#x27;Cambrian Series 2&#x27;, vi: &#x27;Thế Cambrian Series 2&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;cambrian&#x27;, color: &#x27;#99c078&#x27;, status: &#x27;placeholder&#x27; });
+    addAges(&#x27;cambrian-s2&#x27;, &#x27;#b3d495&#x27;, [
+      { en: &#x27;Cambrian Stage 3&#x27;, vi: &#x27;Kỳ Cambrian Stage 3&#x27;, status: &#x27;placeholder&#x27;, note: &#x27;Tên giữ chỗ chưa chính thức.&#x27; },
+      { en: &#x27;Cambrian Stage 4&#x27;, vi: &#x27;Kỳ Cambrian Stage 4&#x27;, status: &#x27;placeholder&#x27;, note: &#x27;Tên giữ chỗ chưa chính thức.&#x27; }
+    ]);
+    add({ id: &#x27;miaolingian&#x27;, en: &#x27;Miaolingian&#x27;, vi: &#x27;Thế Miaolingian&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;cambrian&#x27;, color: &#x27;#a6cf82&#x27; });
+    addAges(&#x27;miaolingian&#x27;, &#x27;#bedba0&#x27;, [&#x27;Wuliuan&#x27;, &#x27;Drumian&#x27;, &#x27;Guzhangian&#x27;]);
+    add({ id: &#x27;furongian&#x27;, en: &#x27;Furongian&#x27;, vi: &#x27;Thế Furongian&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;cambrian&#x27;, color: &#x27;#b3e095&#x27; });
+    addAges(&#x27;furongian&#x27;, &#x27;#cdeab6&#x27;, [&#x27;Paibian&#x27;, &#x27;Jiangshanian&#x27;, { en: &#x27;Cambrian Stage 10&#x27;, vi: &#x27;Kỳ Cambrian Stage 10&#x27;, status: &#x27;placeholder&#x27;, note: &#x27;Tên giữ chỗ chưa chính thức.&#x27; }]);
+
+    // 2. Ordovician
+    add({ id: &#x27;ordovician&#x27;, en: &#x27;Ordovician&#x27;, vi: &#x27;Kỷ Ordovician&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;paleozoic&#x27;, start: 485.4, end: 443.8, color: &#x27;#009270&#x27;, tc: &#x27;#ffffff&#x27;, book: &#x27;Tập 5 · Paleozoic&#x27; });
+    add({ id: &#x27;ord-early&#x27;, en: &#x27;Lower Ordovician&#x27;, vi: &#x27;Thế Ordovician sớm&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;ordovician&#x27;, color: &#x27;#1a9d6f&#x27;, tc: &#x27;#ffffff&#x27; });
+    addAges(&#x27;ord-early&#x27;, &#x27;#4db48e&#x27;, [&#x27;Tremadocian&#x27;, &#x27;Floian&#x27;]);
+    add({ id: &#x27;ord-mid&#x27;, en: &#x27;Middle Ordovician&#x27;, vi: &#x27;Thế Ordovician giữa&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;ordovician&#x27;, color: &#x27;#4db47e&#x27; });
+    addAges(&#x27;ord-mid&#x27;, &#x27;#78c99d&#x27;, [&#x27;Dapingian&#x27;, &#x27;Darriwilian&#x27;]);
+    add({ id: &#x27;ord-late&#x27;, en: &#x27;Upper Ordovician&#x27;, vi: &#x27;Thế Ordovician muộn&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;ordovician&#x27;, color: &#x27;#7fc69c&#x27; });
+    addAges(&#x27;ord-late&#x27;, &#x27;#a2d9b8&#x27;, [&#x27;Sandbian&#x27;, &#x27;Katian&#x27;, &#x27;Hirnantian&#x27;]);
+
+    // 3. Silurian
+    add({ id: &#x27;silurian&#x27;, en: &#x27;Silurian&#x27;, vi: &#x27;Kỷ Silurian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;paleozoic&#x27;, start: 443.8, end: 419.2, color: &#x27;#b3e1b6&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 5 · Paleozoic&#x27; });
+    add({ id: &#x27;llandovery&#x27;, en: &#x27;Llandovery&#x27;, vi: &#x27;Thế Llandovery&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;silurian&#x27;, color: &#x27;#99d7b3&#x27; });
+    addAges(&#x27;llandovery&#x27;, &#x27;#b8e4cb&#x27;, [&#x27;Rhuddanian&#x27;, &#x27;Aeronian&#x27;, &#x27;Telychian&#x27;]);
+    add({ id: &#x27;wenlock&#x27;, en: &#x27;Wenlock&#x27;, vi: &#x27;Thế Wenlock&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;silurian&#x27;, color: &#x27;#b3e1c2&#x27; });
+    addAges(&#x27;wenlock&#x27;, &#x27;#ccebd6&#x27;, [&#x27;Sheinwoodian&#x27;, &#x27;Homerian&#x27;]);
+    add({ id: &#x27;ludlow&#x27;, en: &#x27;Ludlow&#x27;, vi: &#x27;Thế Ludlow&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;silurian&#x27;, color: &#x27;#bfe6cf&#x27; });
+    addAges(&#x27;ludlow&#x27;, &#x27;#d7f0e1&#x27;, [&#x27;Gorstian&#x27;, &#x27;Ludfordian&#x27;]);
+    add({ id: &#x27;pridoli&#x27;, en: &#x27;Pridoli&#x27;, vi: &#x27;Thế Pridoli&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;silurian&#x27;, color: &#x27;#e6f5e1&#x27;, note: &#x27;Thế Pridoli hiện không được chia thành các Kỳ (Stage) trong biểu đồ ICS.&#x27; });
+
+    // 4. Devonian
+    add({ id: &#x27;devonian&#x27;, en: &#x27;Devonian&#x27;, vi: &#x27;Kỷ Devonian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;paleozoic&#x27;, start: 419.2, end: 358.9, color: &#x27;#cb8c37&#x27;, tc: &#x27;#ffffff&#x27;, book: &#x27;Tập 5 · Paleozoic&#x27; });
+    add({ id: &#x27;dev-early&#x27;, en: &#x27;Lower Devonian&#x27;, vi: &#x27;Thế Devonian sớm&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;devonian&#x27;, color: &#x27;#e5ac4d&#x27; });
+    addAges(&#x27;dev-early&#x27;, &#x27;#ecc074&#x27;, [&#x27;Lochkovian&#x27;, &#x27;Pragian&#x27;, &#x27;Emsian&#x27;]);
+    add({ id: &#x27;dev-mid&#x27;, en: &#x27;Middle Devonian&#x27;, vi: &#x27;Thế Devonian giữa&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;devonian&#x27;, color: &#x27;#f1c868&#x27; });
+    addAges(&#x27;dev-mid&#x27;, &#x27;#f4d58b&#x27;, [&#x27;Eifelian&#x27;, &#x27;Givetian&#x27;]);
+    add({ id: &#x27;dev-late&#x27;, en: &#x27;Upper Devonian&#x27;, vi: &#x27;Thế Devonian muộn&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;devonian&#x27;, color: &#x27;#f1e19d&#x27; });
+    addAges(&#x27;dev-late&#x27;, &#x27;#f5e9b5&#x27;, [&#x27;Frasnian&#x27;, &#x27;Famennian&#x27;]);
+
+    // 5. Carboniferous (với 2 Thế phụ: Mississippian &amp; Pennsylvanian)
+    add({ id: &#x27;carboniferous&#x27;, en: &#x27;Carboniferous&#x27;, vi: &#x27;Kỷ Carboniferous (Than đá)&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;paleozoic&#x27;, start: 358.9, end: 298.9, color: &#x27;#67a599&#x27;, tc: &#x27;#ffffff&#x27;, book: &#x27;Tập 5 · Paleozoic&#x27;, note: &#x27;Nổi tiếng với rừng đầm lầy khổng lồ tạo trữ lượng than đá lớn nhất lịch sử Trái Đất; gồm 2 thế phụ Mississippian và Pennsylvanian.&#x27; });
+    add({ id: &#x27;mississippian&#x27;, en: &#x27;Mississippian&#x27;, vi: &#x27;Thế phụ Mississippian&#x27;, rank: &#x27;Subperiod&#x27;, parent: &#x27;carboniferous&#x27;, start: 358.9, end: 323.2, color: &#x27;#678f66&#x27;, tc: &#x27;#ffffff&#x27;, note: &#x27;Phân chia cấp dưới Kỷ Carboniferous; không phải là một Kỷ độc lập.&#x27; });
+    add({ id: &#x27;miss-early&#x27;, en: &#x27;Lower Mississippian&#x27;, vi: &#x27;Thế Mississippian sớm&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;mississippian&#x27;, color: &#x27;#8cb06c&#x27; });
+    addAges(&#x27;miss-early&#x27;, &#x27;#a6c48a&#x27;, [&#x27;Tournaisian&#x27;]);
+    add({ id: &#x27;miss-mid&#x27;, en: &#x27;Middle Mississippian&#x27;, vi: &#x27;Thế Mississippian giữa&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;mississippian&#x27;, color: &#x27;#99b46c&#x27; });
+    addAges(&#x27;miss-mid&#x27;, &#x27;#b2c88d&#x27;, [&#x27;Visean&#x27;]);
+    add({ id: &#x27;miss-late&#x27;, en: &#x27;Upper Mississippian&#x27;, vi: &#x27;Thế Mississippian muộn&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;mississippian&#x27;, color: &#x27;#b3be6c&#x27; });
+    addAges(&#x27;miss-late&#x27;, &#x27;#c5cf8d&#x27;, [&#x27;Serpukhovian&#x27;]);
+
+    add({ id: &#x27;pennsylvanian&#x27;, en: &#x27;Pennsylvanian&#x27;, vi: &#x27;Thế phụ Pennsylvanian&#x27;, rank: &#x27;Subperiod&#x27;, parent: &#x27;carboniferous&#x27;, start: 323.2, end: 298.9, color: &#x27;#99c2b5&#x27;, tc: &#x27;#0f172a&#x27;, note: &#x27;Phân chia cấp dưới Kỷ Carboniferous; không phải là một Kỷ độc lập.&#x27; });
+    add({ id: &#x27;penn-early&#x27;, en: &#x27;Lower Pennsylvanian&#x27;, vi: &#x27;Thế Pennsylvanian sớm&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;pennsylvanian&#x27;, color: &#x27;#a6c7b7&#x27; });
+    addAges(&#x27;penn-early&#x27;, &#x27;#bdd6ca&#x27;, [&#x27;Bashkirian&#x27;]);
+    add({ id: &#x27;penn-mid&#x27;, en: &#x27;Middle Pennsylvanian&#x27;, vi: &#x27;Thế Pennsylvanian giữa&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;pennsylvanian&#x27;, color: &#x27;#b3c9b7&#x27; });
+    addAges(&#x27;penn-mid&#x27;, &#x27;#c7d8ca&#x27;, [&#x27;Moscovian&#x27;]);
+    add({ id: &#x27;penn-late&#x27;, en: &#x27;Upper Pennsylvanian&#x27;, vi: &#x27;Thế Pennsylvanian muộn&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;pennsylvanian&#x27;, color: &#x27;#bfd0c5&#x27; });
+    addAges(&#x27;penn-late&#x27;, &#x27;#d2ded6&#x27;, [&#x27;Kasimovian&#x27;, &#x27;Gzhelian&#x27;]);
+
+    // 6. Permian
+    add({ id: &#x27;permian&#x27;, en: &#x27;Permian&#x27;, vi: &#x27;Kỷ Permian&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;paleozoic&#x27;, start: 298.9, end: 251.9, color: &#x27;#f04028&#x27;, tc: &#x27;#ffffff&#x27;, book: &#x27;Tập 5 · Paleozoic&#x27; });
+    add({ id: &#x27;cisuralian&#x27;, en: &#x27;Cisuralian&#x27;, vi: &#x27;Thế Cisuralian&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;permian&#x27;, color: &#x27;#ef5845&#x27;, tc: &#x27;#ffffff&#x27; });
+    addAges(&#x27;cisuralian&#x27;, &#x27;#f37c6d&#x27;, [&#x27;Asselian&#x27;, &#x27;Sakmarian&#x27;, &#x27;Artinskian&#x27;, &#x27;Kungurian&#x27;]);
+    add({ id: &#x27;guadalupian&#x27;, en: &#x27;Guadalupian&#x27;, vi: &#x27;Thế Guadalupian&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;permian&#x27;, color: &#x27;#fb745c&#x27; });
+    addAges(&#x27;guadalupian&#x27;, &#x27;#fc9a88&#x27;, [&#x27;Roadian&#x27;, &#x27;Wordian&#x27;, &#x27;Capitanian&#x27;]);
+    add({ id: &#x27;lopingian&#x27;, en: &#x27;Lopingian&#x27;, vi: &#x27;Thế Lopingian&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;permian&#x27;, color: &#x27;#fba794&#x27; });
+    addAges(&#x27;lopingian&#x27;, &#x27;#fcc3b5&#x27;, [{ en: &#x27;Wuchiapingian&#x27;, start: 259.857, unc: &#x27;± 0.084&#x27;, note: &#x27;Cập nhật ICS v2026/06: mốc 259.857 ± 0.084 Ma.&#x27; }, &#x27;Changhsingian&#x27;]);
+
+    // ---- B. MESOZOIC ----
+    add({ id: &#x27;mesozoic&#x27;, en: &#x27;Mesozoic&#x27;, vi: &#x27;Đại Trung sinh&#x27;, rank: &#x27;Era&#x27;, parent: &#x27;phanerozoic&#x27;, start: 251.9, end: 66.0, color: &#x27;#67c5ca&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 6 · Mesozoic&#x27; });
+
+    // 1. Triassic
+    add({ id: &#x27;triassic&#x27;, en: &#x27;Triassic&#x27;, vi: &#x27;Kỷ Triassic&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;mesozoic&#x27;, start: 251.9, end: 201.4, color: &#x27;#812b92&#x27;, tc: &#x27;#ffffff&#x27;, book: &#x27;Tập 6 · Mesozoic&#x27; });
+    add({ id: &#x27;tri-early&#x27;, en: &#x27;Lower Triassic&#x27;, vi: &#x27;Thế Triassic sớm&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;triassic&#x27;, color: &#x27;#983999&#x27;, tc: &#x27;#ffffff&#x27; });
+    addAges(&#x27;tri-early&#x27;, &#x27;#b162b2&#x27;, [&#x27;Induan&#x27;, { en: &#x27;Olenekian&#x27;, start: 250.8, note: &#x27;Cập nhật ICS v2026/06: mốc 250.8 Ma.&#x27; }]);
+    add({ id: &#x27;tri-mid&#x27;, en: &#x27;Middle Triassic&#x27;, vi: &#x27;Thế Triassic giữa&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;triassic&#x27;, color: &#x27;#b168b1&#x27;, tc: &#x27;#ffffff&#x27; });
+    addAges(&#x27;tri-mid&#x27;, &#x27;#c78ec7&#x27;, [{ en: &#x27;Anisian&#x27;, start: 247.0, note: &#x27;Cập nhật ICS v2026/06: mốc 247.0 Ma.&#x27; }, &#x27;Ladinian&#x27;]);
+    add({ id: &#x27;tri-late&#x27;, en: &#x27;Upper Triassic&#x27;, vi: &#x27;Thế Triassic muộn&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;triassic&#x27;, color: &#x27;#bd8cc3&#x27; });
+    addAges(&#x27;tri-late&#x27;, &#x27;#d3b0d7&#x27;, [&#x27;Carnian&#x27;, &#x27;Norian&#x27;, &#x27;Rhaetian&#x27;]);
+
+    // 2. Jurassic
+    add({ id: &#x27;jurassic&#x27;, en: &#x27;Jurassic&#x27;, vi: &#x27;Kỷ Jurassic (Jura)&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;mesozoic&#x27;, start: 201.4, end: 143.1, color: &#x27;#34b2c9&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 6 · Mesozoic&#x27; });
+    add({ id: &#x27;jur-early&#x27;, en: &#x27;Lower Jurassic&#x27;, vi: &#x27;Thế Jurassic sớm&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;jurassic&#x27;, color: &#x27;#42aed0&#x27; });
+    addAges(&#x27;jur-early&#x27;, &#x27;#73c4dc&#x27;, [&#x27;Hettangian&#x27;, &#x27;Sinemurian&#x27;, &#x27;Pliensbachian&#x27;, &#x27;Toarcian&#x27;]);
+    add({ id: &#x27;jur-mid&#x27;, en: &#x27;Middle Jurassic&#x27;, vi: &#x27;Thế Jurassic giữa&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;jurassic&#x27;, color: &#x27;#80cfd8&#x27; });
+    addAges(&#x27;jur-mid&#x27;, &#x27;#a4dce3&#x27;, [&#x27;Aalenian&#x27;, &#x27;Bajocian&#x27;, &#x27;Bathonian&#x27;, &#x27;Callovian&#x27;]);
+    add({ id: &#x27;jur-late&#x27;, en: &#x27;Upper Jurassic&#x27;, vi: &#x27;Thế Jurassic muộn&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;jurassic&#x27;, color: &#x27;#b3e3ee&#x27; });
+    addAges(&#x27;jur-late&#x27;, &#x27;#c9ebf3&#x27;, [&#x27;Oxfordian&#x27;, &#x27;Kimmeridgian&#x27;, &#x27;Tithonian&#x27;]);
+
+    // 3. Cretaceous
+    add({ id: &#x27;cretaceous&#x27;, en: &#x27;Cretaceous&#x27;, vi: &#x27;Kỷ Cretaceous (Phấn trắng)&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;mesozoic&#x27;, start: 143.1, end: 66.0, color: &#x27;#7fc64e&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 6 · Mesozoic&#x27; });
+    add({ id: &#x27;cre-early&#x27;, en: &#x27;Lower Cretaceous&#x27;, vi: &#x27;Thế Cretaceous sớm&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;cretaceous&#x27;, color: &#x27;#8ccd57&#x27; });
+    addAges(&#x27;cre-early&#x27;, &#x27;#aadc80&#x27;, [&#x27;Berriasian&#x27;, &#x27;Valanginian&#x27;, &#x27;Hauterivian&#x27;, &#x27;Barremian&#x27;, &#x27;Aptian&#x27;, &#x27;Albian&#x27;]);
+    add({ id: &#x27;cre-late&#x27;, en: &#x27;Upper Cretaceous&#x27;, vi: &#x27;Thế Cretaceous muộn&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;cretaceous&#x27;, color: &#x27;#a6d84a&#x27; });
+    addAges(&#x27;cre-late&#x27;, &#x27;#bee379&#x27;, [&#x27;Cenomanian&#x27;, &#x27;Turonian&#x27;, &#x27;Coniacian&#x27;, &#x27;Santonian&#x27;, &#x27;Campanian&#x27;, &#x27;Maastrichtian&#x27;]);
+
+    // ---- C. CENOZOIC ----
+    add({ id: &#x27;cenozoic&#x27;, en: &#x27;Cenozoic&#x27;, vi: &#x27;Đại Tân sinh&#x27;, rank: &#x27;Era&#x27;, parent: &#x27;phanerozoic&#x27;, start: 66.0, end: 0, color: &#x27;#f2f91d&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 7 – 9 · CarboEvera&#x27; });
+
+    // 1. Paleogene
+    add({ id: &#x27;paleogene&#x27;, en: &#x27;Paleogene&#x27;, vi: &#x27;Kỷ Paleogene&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;cenozoic&#x27;, start: 66.0, end: 23.03, color: &#x27;#fd9a52&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 7 · Paleogene&#x27; });
+    add({ id: &#x27;paleocene&#x27;, en: &#x27;Paleocene&#x27;, vi: &#x27;Thế Paleocene&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;paleogene&#x27;, color: &#x27;#fda75f&#x27; });
+    addAges(&#x27;paleocene&#x27;, &#x27;#fdbd89&#x27;, [&#x27;Danian&#x27;, &#x27;Selandian&#x27;, &#x27;Thanetian&#x27;]);
+    add({ id: &#x27;eocene&#x27;, en: &#x27;Eocene&#x27;, vi: &#x27;Thế Eocene&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;paleogene&#x27;, color: &#x27;#fdb46c&#x27; });
+    addAges(&#x27;eocene&#x27;, &#x27;#fec893&#x27;, [&#x27;Ypresian&#x27;, &#x27;Lutetian&#x27;, &#x27;Bartonian&#x27;, &#x27;Priabonian&#x27;]);
+    add({ id: &#x27;oligocene&#x27;, en: &#x27;Oligocene&#x27;, vi: &#x27;Thế Oligocene&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;paleogene&#x27;, color: &#x27;#fdc07a&#x27; });
+    addAges(&#x27;oligocene&#x27;, &#x27;#fed3a1&#x27;, [&#x27;Rupelian&#x27;, &#x27;Chattian&#x27;]);
+
+    // 2. Neogene
+    add({ id: &#x27;neogene&#x27;, en: &#x27;Neogene&#x27;, vi: &#x27;Kỷ Neogene&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;cenozoic&#x27;, start: 23.03, end: 2.58, color: &#x27;#ffe619&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 8 · Neogene&#x27; });
+    add({ id: &#x27;miocene&#x27;, en: &#x27;Miocene&#x27;, vi: &#x27;Thế Miocene&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;neogene&#x27;, color: &#x27;#ffea00&#x27; });
+    addAges(&#x27;miocene&#x27;, &#x27;#fff04d&#x27;, [&#x27;Aquitanian&#x27;, &#x27;Burdigalian&#x27;, &#x27;Langhian&#x27;, &#x27;Serravallian&#x27;, &#x27;Tortonian&#x27;, &#x27;Messinian&#x27;]);
+    add({ id: &#x27;pliocene&#x27;, en: &#x27;Pliocene&#x27;, vi: &#x27;Thế Pliocene&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;neogene&#x27;, color: &#x27;#fff799&#x27; });
+    addAges(&#x27;pliocene&#x27;, &#x27;#fffab8&#x27;, [&#x27;Zanclean&#x27;, &#x27;Piacenzian&#x27;]);
+
+    // 3. Quaternary
+    add({ id: &#x27;quaternary&#x27;, en: &#x27;Quaternary&#x27;, vi: &#x27;Kỷ Quaternary (Đệ tứ)&#x27;, rank: &#x27;Period&#x27;, parent: &#x27;cenozoic&#x27;, start: 2.58, end: 0, color: &#x27;#f9f97f&#x27;, tc: &#x27;#0f172a&#x27;, book: &#x27;Tập 9 · Quaternary&#x27; });
+    add({ id: &#x27;pleistocene&#x27;, en: &#x27;Pleistocene&#x27;, vi: &#x27;Thế Pleistocene&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;quaternary&#x27;, start: 2.58, end: 0.0117, color: &#x27;#fff2ae&#x27; });
+    addAges(&#x27;pleistocene&#x27;, &#x27;#fff5c4&#x27;, [
+      { en: &#x27;Gelasian&#x27;, start: 2.58, end: 1.80 },
+      { en: &#x27;Calabrian&#x27;, start: 1.80, end: 0.774 },
+      { en: &#x27;Chibanian&#x27;, start: 0.774, end: 0.129 },
+      { id: &#x27;upper-pleistocene&#x27;, en: &#x27;Upper Pleistocene&#x27;, vi: &#x27;Phân thế Upper Pleistocene&#x27;, rank: &#x27;Subepoch&#x27;, status: &#x27;informal&#x27;, start: 0.129, end: 0.0117, note: &#x27;Phân thế (Subseries/Subepoch); hiện chưa có Kỳ chính thức được đặt tên.&#x27; }
+    ]);
+    add({ id: &#x27;holocene&#x27;, en: &#x27;Holocene&#x27;, vi: &#x27;Thế Holocene&#x27;, rank: &#x27;Epoch&#x27;, parent: &#x27;quaternary&#x27;, start: 0.0117, end: 0, color: &#x27;#feead2&#x27; });
+    addAges(&#x27;holocene&#x27;, &#x27;#fef2e0&#x27;, [
+      { en: &#x27;Greenlandian&#x27;, start: 0.0117, end: 0.0082 },
+      { en: &#x27;Northgrippian&#x27;, start: 0.0082, end: 0.0042 },
+      { en: &#x27;Meghalayan&#x27;, start: 0.0042, end: 0 }
+    ]);
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let savedTheme = &#x27;green&#x27;;
+    try { savedTheme = localStorage.getItem(&#x27;carbo_atlas_theme&#x27;) || &#x27;green&#x27;; } catch (e) {}
+
+    const state = {
+      theme: [&#x27;green&#x27;, &#x27;light&#x27;, &#x27;midnight&#x27;].includes(savedTheme) ? savedTheme : &#x27;green&#x27;,
+      system: &#x27;geo&#x27;, // geo | chrono
+      search: &#x27;&#x27;,
+      expanded: new Set(), // Mặc định rỗng -&gt; hiển thị 4 Liên đại
+      selectedId: &#x27;carboniferous&#x27;
+    };
+
+    function applyTheme(t) {
+      state.theme = t;
+      document.documentElement.setAttribute(&#x27;data-theme&#x27;, t);
+      try { localStorage.setItem(&#x27;carbo_atlas_theme&#x27;, t); } catch (e) {}
+      document.querySelectorAll(&#x27;.theme-btn&#x27;).forEach(btn =&gt; {
+        const active = btn.dataset.setTheme === t;
+        btn.style.background = active ? &#x27;var(--accent)&#x27; : &#x27;transparent&#x27;;
+        btn.style.color = active ? &#x27;var(--accent-text)&#x27; : &#x27;var(--text-secondary)&#x27;;
+      });
+    }
+
+    function formatAgeRange(r) {
+      const fmt = v =&gt; {
+        if (v === null || v === undefined) return &#x27;&#x27;;
+        if (v === 0) return &#x27;Hiện tại&#x27;;
+        if (v &gt;= 1000) return `${(v / 1000).toFixed(2).replace(/\.?0+$/, &#x27;&#x27;)} Ga`;
+        return `${v} Ma`;
+      };
+      if (r.start_ma !== null &amp;&amp; r.end_ma !== null) return `${fmt(r.start_ma)} → ${fmt(r.end_ma)}`;
+      if (r.start_ma !== null) return `Bắt đầu ~${fmt(r.start_ma)}`;
+      return &#x27;&#x27;;
+    }
+
+    function matchesSelf(r) {
+      if (!state.search.trim()) return true;
+      const q = state.search.trim().toLowerCase();
+      return (r.name_vi + &#x27; &#x27; + r.name_en + &#x27; &#x27; + r.id).toLowerCase().includes(q);
+    }
+
+    function matchesSubtree(r) {
+      if (matchesSelf(r)) return true;
+      return r.child_ids.some(cid =&gt; matchesSubtree(BY_ID[cid]));
+    }
+
+    function renderCounts() {
+      const counts = { Eon: 0, Era: 0, Period: 0, Epoch: 0, Age: 0 };
+      RECORDS.forEach(r =&gt; { if (counts[r.geochronologic_rank] !== undefined) counts[r.geochronologic_rank]++; });
+      const labels = state.system === &#x27;geo&#x27;
+        ? [[&#x27;Eon&#x27;, &#x27;Liên đại&#x27;], [&#x27;Era&#x27;, &#x27;Đại&#x27;], [&#x27;Period&#x27;, &#x27;Kỷ&#x27;], [&#x27;Epoch&#x27;, &#x27;Thế&#x27;], [&#x27;Age&#x27;, &#x27;Kỳ / Age&#x27;]]
+        : [[&#x27;Eon&#x27;, &#x27;Liên giới&#x27;], [&#x27;Era&#x27;, &#x27;Giới&#x27;], [&#x27;Period&#x27;, &#x27;Hệ&#x27;], [&#x27;Epoch&#x27;, &#x27;Thống&#x27;], [&#x27;Age&#x27;, &#x27;Bậc / Stage&#x27;]];
+
+      document.getElementById(&#x27;countStrip&#x27;).innerHTML = labels.map(([k, lbl]) =&gt; `
+        &lt;div class=&quot;surface rounded-xl border py-2 px-1&quot;&gt;
+          &lt;div class=&quot;text-base sm:text-lg font-bold text-main tabular-nums&quot;&gt;${counts[k]}&lt;/div&gt;
+          &lt;div class=&quot;text-[10px] sm:text-[11px] text-dim truncate&quot;&gt;${lbl}&lt;/div&gt;
+        &lt;/div&gt;
+      `).join(&#x27;&#x27;);
+    }
+
+    function renderNode(rec, depth = 0) {
+      if (!matchesSubtree(rec)) return &#x27;&#x27;;
+      const hasChildren = rec.child_ids.length &gt; 0;
+      const forceOpen = state.search.trim().length &gt; 0;
+      const isOpen = hasChildren &amp;&amp; (forceOpen || state.expanded.has(rec.id));
+      const rankInfo = RANK_MAP[rec.geochronologic_rank] || { geo: rec.geochronologic_rank, chrono: rec.chronostratigraphic_rank };
+      const rankText = state.system === &#x27;geo&#x27; ? rankInfo.geo : rankInfo.chrono;
+      const st = STATUS_MAP[rec.formal_status] || STATUS_MAP.formal;
+      const isSelected = state.selectedId === rec.id;
+      const ageStr = formatAgeRange(rec);
+      const dimmed = state.search.trim() &amp;&amp; !matchesSelf(rec) ? &#x27;opacity-65&#x27; : &#x27;&#x27;;
+
+      return `
+        &lt;div class=&quot;select-none&quot;&gt;
+          &lt;div class=&quot;node-row surface rounded-xl border px-3 py-2 flex items-center gap-2.5 ${isSelected ? &#x27;selected&#x27; : &#x27;&#x27;} ${dimmed}&quot;&gt;
+            &lt;!-- Expand/Collapse Toggle --&gt;
+            ${hasChildren ? `
+              &lt;button data-toggle=&quot;${rec.id}&quot; class=&quot;w-6 h-6 rounded-md subtle-bg flex items-center justify-center shrink-0 text-sub hover:opacity-80&quot; aria-label=&quot;Mở hoặc đóng nhánh&quot;&gt;
+                &lt;i data-lucide=&quot;${isOpen ? &#x27;chevron-down&#x27; : &#x27;chevron-right&#x27;}&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+              &lt;/button&gt;
+            ` : `
+              &lt;span class=&quot;w-6 h-6 flex items-center justify-center shrink-0&quot;&gt;&lt;span class=&quot;w-1.5 h-1.5 rounded-full opacity-40&quot; style=&quot;background: var(--text-muted)&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+            `}
+
+            &lt;!-- ICS Color Swatch --&gt;
+            &lt;span class=&quot;w-3.5 h-7 rounded-md border border-black/15 shrink-0&quot; style=&quot;background:${rec.color}&quot; title=&quot;Màu chuẩn ICS&quot;&gt;&lt;/span&gt;
+
+            &lt;!-- Clickable Label --&gt;
+            &lt;button data-select=&quot;${rec.id}&quot; class=&quot;flex-1 min-w-0 text-left&quot;&gt;
+              &lt;div class=&quot;flex items-center gap-2 flex-wrap&quot;&gt;
+                &lt;span class=&quot;${depth === 0 ? &#x27;font-serif-title text-sm font-bold&#x27; : &#x27;text-xs font-semibold&#x27;} text-main&quot;&gt;${rec.name_vi}&lt;/span&gt;
+                ${rec.name_vi !== rec.name_en &amp;&amp; !rec.name_vi.includes(rec.name_en) ? `&lt;span class=&quot;text-[11px] text-dim&quot;&gt;${rec.name_en}&lt;/span&gt;` : &#x27;&#x27;}
+                &lt;span class=&quot;inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium subtle-bg text-sub&quot;&gt;
+                  &lt;span class=&quot;w-1.5 h-1.5 rounded-full ${st.dot}&quot;&gt;&lt;/span&gt; ${st.label}
+                &lt;/span&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;text-[11px] text-dim mt-0.5 flex flex-wrap items-center gap-x-2 tabular-nums&quot;&gt;
+                &lt;span&gt;${rankText}&lt;/span&gt;
+                ${ageStr ? `&lt;span&gt;· ${ageStr}&lt;/span&gt;` : &#x27;&#x27;}
+              &lt;/div&gt;
+            &lt;/button&gt;
+
+            &lt;!-- Child count pill --&gt;
+            ${hasChildren ? `
+              &lt;span class=&quot;px-2 py-0.5 rounded-full text-[10px] font-semibold subtle-bg text-sub tabular-nums shrink-0&quot; title=&quot;Số đơn vị con trực tiếp&quot;&gt;${rec.child_ids.length}&lt;/span&gt;
+            ` : &#x27;&#x27;}
+          &lt;/div&gt;
+
+          ${isOpen ? `
+            &lt;div class=&quot;tree-children mt-1.5 space-y-1.5&quot;&gt;
+              ${rec.child_ids.map(cid =&gt; renderNode(BY_ID[cid], depth + 1)).join(&#x27;&#x27;)}
+            &lt;/div&gt;
+          ` : &#x27;&#x27;}
+        &lt;/div&gt;
+      `;
+    }
+
+    function renderTree() {
+      const roots = RECORDS.filter(r =&gt; r.parent_id === null);
+      const html = roots.map(r =&gt; renderNode(r, 0)).join(&#x27;&#x27;);
+      document.getElementById(&#x27;treeRoot&#x27;).innerHTML = html || `&lt;div class=&quot;surface rounded-xl border p-8 text-center text-xs text-dim&quot;&gt;Không tìm thấy đơn vị địa chất nào khớp từ khóa.&lt;/div&gt;`;
+      lucide.createIcons();
+
+      document.querySelectorAll(&#x27;[data-toggle]&#x27;).forEach(btn =&gt; {
+        btn.addEventListener(&#x27;click&#x27;, (e) =&gt; {
+          e.stopPropagation();
+          const id = btn.dataset.toggle;
+          if (state.expanded.has(id)) state.expanded.delete(id);
+          else state.expanded.add(id);
+          renderTree();
+        });
+      });
+      document.querySelectorAll(&#x27;[data-select]&#x27;).forEach(btn =&gt; {
+        btn.addEventListener(&#x27;click&#x27;, () =&gt; selectUnit(btn.dataset.select));
+      });
+    }
+
+    function getBreadcrumb(rec) {
+      const list = [];
+      let cur = rec.parent_id ? BY_ID[rec.parent_id] : null;
+      while (cur) { list.unshift(cur); cur = cur.parent_id ? BY_ID[cur.parent_id] : null; }
+      return list;
+    }
+
+    function renderDrawer() {
+      const rec = BY_ID[state.selectedId] || BY_ID[&#x27;carboniferous&#x27;];
+      const rankInfo = RANK_MAP[rec.geochronologic_rank] || { geo: rec.geochronologic_rank, chrono: rec.chronostratigraphic_rank };
+      const st = STATUS_MAP[rec.formal_status] || STATUS_MAP.formal;
+      const trail = getBreadcrumb(rec);
+      const ageStr = formatAgeRange(rec);
+
+      document.getElementById(&#x27;drawerRank&#x27;).textContent = state.system === &#x27;geo&#x27; ? rankInfo.geo : rankInfo.chrono;
+      document.getElementById(&#x27;drawerTitle&#x27;).textContent = rec.name_vi;
+
+      document.getElementById(&#x27;drawerBody&#x27;).innerHTML = `
+        &lt;div class=&quot;rounded-xl p-4 border border-black/15&quot; style=&quot;background:${rec.color}; color:${rec.text_color}&quot;&gt;
+          &lt;div class=&quot;text-[10px] font-semibold uppercase tracking-wider opacity-80&quot;&gt;${rec.name_en}&lt;/div&gt;
+          &lt;div class=&quot;text-sm font-bold tabular-nums mt-1&quot;&gt;${ageStr || &#x27;Theo phân loại địa tầng ICS&#x27;}&lt;/div&gt;
+          ${rec.uncertainty ? `&lt;div class=&quot;text-[11px] opacity-85 tabular-nums mt-0.5&quot;&gt;Sai số: ${rec.uncertainty} Ma&lt;/div&gt;` : &#x27;&#x27;}
+        &lt;/div&gt;
+
+        ${trail.length ? `
+          &lt;div class=&quot;flex flex-wrap items-center gap-1 text-[11px] text-dim&quot;&gt;
+            ${trail.map(t =&gt; `&lt;button data-select-d=&quot;${t.id}&quot; class=&quot;hover:underline text-sub&quot;&gt;${t.name_vi}&lt;/button&gt;&lt;span&gt;›&lt;/span&gt;`).join(&#x27;&#x27;)}
+            &lt;span class=&quot;font-semibold text-main&quot;&gt;${rec.name_vi}&lt;/span&gt;
+          &lt;/div&gt;
+        ` : &#x27;&#x27;}
+
+        &lt;dl class=&quot;grid grid-cols-2 gap-2.5 text-[11px]&quot;&gt;
+          &lt;div class=&quot;subtle-bg rounded-lg border p-2.5&quot;&gt;
+            &lt;dt class=&quot;text-dim&quot;&gt;Niên đại (Geochron)&lt;/dt&gt;
+            &lt;dd class=&quot;font-semibold text-main mt-0.5&quot;&gt;${rec.geochronologic_rank}&lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;subtle-bg rounded-lg border p-2.5&quot;&gt;
+            &lt;dt class=&quot;text-dim&quot;&gt;Địa tầng (Chronostrat)&lt;/dt&gt;
+            &lt;dd class=&quot;font-semibold text-main mt-0.5&quot;&gt;${rec.chronostratigraphic_rank}&lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;subtle-bg rounded-lg border p-2.5&quot;&gt;
+            &lt;dt class=&quot;text-dim&quot;&gt;Trạng thái ICS&lt;/dt&gt;
+            &lt;dd class=&quot;font-semibold text-main mt-0.5 inline-flex items-center gap-1&quot;&gt;&lt;span class=&quot;w-1.5 h-1.5 rounded-full ${st.dot}&quot;&gt;&lt;/span&gt;${st.label}&lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;subtle-bg rounded-lg border p-2.5&quot;&gt;
+            &lt;dt class=&quot;text-dim&quot;&gt;Ranh giới / Đơn vị con&lt;/dt&gt;
+            &lt;dd class=&quot;font-semibold text-main mt-0.5 tabular-nums&quot;&gt;${rec.boundary_type} · ${rec.child_ids.length} con&lt;/dd&gt;
+          &lt;/div&gt;
+        &lt;/dl&gt;
+
+        ${rec.carbo_book ? `
+          &lt;div class=&quot;subtle-bg rounded-lg border px-3 py-2 flex items-center gap-2 text-[11px] text-sub&quot;&gt;
+            &lt;i data-lucide=&quot;book-open&quot; class=&quot;w-3.5 h-3.5 shrink-0&quot;&gt;&lt;/i&gt;
+            &lt;span&gt;Thuộc bộ truyện: &lt;strong class=&quot;text-main&quot;&gt;${rec.carbo_book}&lt;/strong&gt;&lt;/span&gt;
+          &lt;/div&gt;
+        ` : &#x27;&#x27;}
+
+        ${rec.note ? `
+          &lt;div class=&quot;rounded-lg border p-3 text-sub leading-relaxed&quot; style=&quot;border-color: var(--border-color);&quot;&gt;
+            &lt;div class=&quot;font-semibold text-main mb-1&quot;&gt;Ghi chú phân loại &amp;amp; cập nhật&lt;/div&gt;
+            ${rec.note}
+          &lt;/div&gt;
+        ` : &#x27;&#x27;}
+
+        &lt;div class=&quot;space-y-2 pt-1&quot;&gt;
+          &lt;a href=&quot;${rec.carbo_wiki_url}&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;
+            class=&quot;w-full h-9 px-3 rounded-lg font-medium inline-flex items-center justify-center gap-1.5 transition&quot;
+            style=&quot;background: var(--accent); color: var(--accent-text);&quot;&gt;
+            Mở Wiki trên CarboEvera &lt;i data-lucide=&quot;external-link&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt;
+          &lt;/a&gt;
+          &lt;a href=&quot;${rec.wiki_en}&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;
+            class=&quot;w-full h-8 px-3 rounded-lg subtle-bg border text-sub font-medium inline-flex items-center justify-center gap-1.5 hover:opacity-85&quot;&gt;
+            Wikipedia (EN): ${rec.name_en} &lt;i data-lucide=&quot;external-link&quot; class=&quot;w-3 h-3&quot;&gt;&lt;/i&gt;
+          &lt;/a&gt;
+        &lt;/div&gt;
+      `;
+
+      document.getElementById(&#x27;drawerFooter&#x27;).innerHTML = `
+        &lt;span&gt;Chuẩn: ${rec.chart_version}&lt;/span&gt;
+        &lt;span&gt;id: &lt;code class=&quot;font-mono&quot;&gt;${rec.id}&lt;/code&gt;&lt;/span&gt;
+      `;
+      lucide.createIcons();
+
+      document.querySelectorAll(&#x27;[data-select-d]&#x27;).forEach(btn =&gt; {
+        btn.addEventListener(&#x27;click&#x27;, () =&gt; selectUnit(btn.dataset.selectD));
+      });
+    }
+
+    function expandPathTo(id) {
+      let cur = BY_ID[id];
+      while (cur &amp;&amp; cur.parent_id) {
+        state.expanded.add(cur.parent_id);
+        cur = BY_ID[cur.parent_id];
+      }
+    }
+
+    function selectUnit(id) {
+      state.selectedId = id;
+      renderTree();
+      renderDrawer();
+      if (window.innerWidth &lt; 1024) {
+        document.getElementById(&#x27;wikiDrawer&#x27;).classList.remove(&#x27;translate-x-full&#x27;);
+        document.getElementById(&#x27;drawerBackdrop&#x27;).classList.remove(&#x27;hidden&#x27;);
+      }
+    }
+
+    function renderSystemButtons() {
+      document.querySelectorAll(&#x27;.sys-btn&#x27;).forEach(btn =&gt; {
+        const active = btn.dataset.system === state.system;
+        btn.style.background = active ? &#x27;var(--accent)&#x27; : &#x27;transparent&#x27;;
+        btn.style.color = active ? &#x27;var(--accent-text)&#x27; : &#x27;var(--text-secondary)&#x27;;
+      });
+    }
+
+    function renderAll() {
+      renderSystemButtons();
+      renderCounts();
+      renderTree();
+      renderDrawer();
+    }
+
+    // Events
+    document.querySelectorAll(&#x27;.theme-btn&#x27;).forEach(btn =&gt; btn.addEventListener(&#x27;click&#x27;, () =&gt; applyTheme(btn.dataset.setTheme)));
+    document.querySelectorAll(&#x27;.sys-btn&#x27;).forEach(btn =&gt; btn.addEventListener(&#x27;click&#x27;, () =&gt; { state.system = btn.dataset.system; renderAll(); }));
+    document.getElementById(&#x27;searchInput&#x27;).addEventListener(&#x27;input&#x27;, e =&gt; { state.search = e.target.value; renderTree(); });
+    document.getElementById(&#x27;btnExpandAll&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+      RECORDS.forEach(r =&gt; { if (r.child_ids.length) state.expanded.add(r.id); });
+      renderTree();
+    });
+    document.getElementById(&#x27;btnCollapseRoot&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+      state.expanded.clear();
+      renderTree();
+    });
+    document.getElementById(&#x27;btnJumpCarbon&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+      expandPathTo(&#x27;carboniferous&#x27;);
+      state.expanded.add(&#x27;carboniferous&#x27;);
+      state.expanded.add(&#x27;mississippian&#x27;);
+      state.expanded.add(&#x27;pennsylvanian&#x27;);
+      selectUnit(&#x27;carboniferous&#x27;);
+    });
+    document.getElementById(&#x27;btnCloseDrawer&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+      document.getElementById(&#x27;wikiDrawer&#x27;).classList.add(&#x27;translate-x-full&#x27;);
+      document.getElementById(&#x27;drawerBackdrop&#x27;).classList.add(&#x27;hidden&#x27;);
+    });
+    document.getElementById(&#x27;drawerBackdrop&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+      document.getElementById(&#x27;wikiDrawer&#x27;).classList.add(&#x27;translate-x-full&#x27;);
+      document.getElementById(&#x27;drawerBackdrop&#x27;).classList.add(&#x27;hidden&#x27;);
+    });
+
+    applyTheme(state.theme);
+    renderAll();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" style="width:100%;height:82vh;border:1px solid var(--border);border-radius:14px;margin-top:14px;background:#fff"></iframe>
+      <h3 style="margin:22px 0 8px;">Chương 20 — Trái Đất qua các thời kỳ (Earth Through Time)</h3>
+      <p style="font-size:13px;color:var(--muted);">20.06–20.09 là bốn trục phân tích khác nhau của cùng lịch sử; một sự kiện chỉ có một hồ sơ chuẩn, các trục tham chiếu từ góc nhìn riêng. Cây thời gian là dữ liệu: mỗi đơn vị có id, rank, name_vi/name_en, parent_id, start_ma/end_ma, uncertainty, boundary_definition (GSSP/GSSA), definition_status, characteristics, event_ids, source_ids, chart_version, confidence.</p>
+      <div style="overflow-x:auto;margin-top:10px;"><table class="geo-table"><thead><tr><th>Mã</th><th>Chủ đề</th><th>Nội dung chịu trách nhiệm chính</th></tr></thead><tbody><tr><td><strong>20.01</strong></td><td>Nguồn gốc và sự hình thành Trái Đất</td><td>Từ vật chất tiền hành tinh đến hành tinh sơ khai; phân biệt tuổi Trái Đất, tuổi vật chất cổ nhất và thời điểm hình thành các hệ thống.</td></tr><tr><td><strong>20.02</strong></td><td>Thang thời gian địa chất quốc tế</td><td>Thời gian tương đối, tuổi số học, địa thời học, địa tầng thời học, GSSP, GSSA, cách đọc chart và độ bất định.</td></tr><tr><td><strong>20.03</strong></td><td>Các liên đại và đại địa chất</td><td>Cây phân cấp toàn cục; đặc trưng từng liên đại/đại; giới hạn phân chia tiền Cambri.</td></tr><tr><td><strong>20.04</strong></td><td>Các kỷ và thế địa chất</td><td>Cây Kỷ–Thế, đặc trưng môi trường, địa chất và sinh học tổng quan.</td></tr><tr><td><strong>20.05</strong></td><td>Các kỳ địa chất và niên đại</td><td>Danh mục Age chính thức; ranh giới, tuổi, GSSP/GSSA, tình trạng định nghĩa.</td></tr><tr><td><strong>20.06</strong></td><td>Những bước ngoặt trong lịch sử Trái Đất</td><td>Trục sự kiện: điều gì làm lịch sử Trái Đất chuyển trạng thái — lõi, đại dương, oxy hóa, kiến tạo, băng hà, tuyệt chủng.</td></tr><tr><td><strong>20.07</strong></td><td>Tiến hóa của lục địa và đại dương</td><td>Trục cấu hình: bề mặt lục địa – đại dương, siêu lục địa, chu kỳ đóng–mở đại dương thay đổi ra sao.</td></tr><tr><td><strong>20.08</strong></td><td>Lịch sử khí hậu và môi trường</td><td>Trục khí hậu: nhà kính/băng giá, khí quyển, đại dương, mực nước biển; liên kết Chương 04–06.</td></tr><tr><td><strong>20.09</strong></td><td>Lịch sử sự sống và các cuộc tuyệt chủng</td><td>Trục sự sống: xuất hiện, đa dạng hóa, suy giảm, tái tổ chức; liên kết Sinh học.</td></tr><tr><td><strong>20.10</strong></td><td>Bằng chứng và phương pháp tái dựng quá khứ</td><td>Địa tầng, hóa thạch, đồng vị, cổ từ, địa hóa, trầm tích, mô hình và giới hạn suy luận.</td></tr><tr><td><strong>20.11</strong></td><td>Bản đồ thời gian Trái Đất</td><td>Đồng bộ địa chất, địa lý, khí hậu, đại dương và sự sống theo thời gian.</td></tr><tr><td><strong>20.12</strong></td><td>Trái Đất qua các thời kỳ – Earth Explorer</td><td>Khám phá tương tác, nhiệm vụ học tập, so sánh và liên kết mô phỏng.</td></tr></tbody></table></div>
     </div>
   </section>
+  <script>
+  document.getElementById('printGeoTreeBtn').addEventListener('click', function() {
+    var f = document.getElementById('geoTreeFrame'), w = f.contentWindow, d = w.document;
+    var expand = d.getElementById('btnExpandAll'); if (expand) expand.click();
+    var st = d.createElement('style');
+    st.textContent = '@media print { body{height:auto!important;overflow:visible!important} header{position:static!important} .drawer,#drawerBackdrop{display:none!important} main,section,div{overflow:visible!important;max-height:none!important} }';
+    d.head.appendChild(st);
+    setTimeout(function() { w.focus(); w.print(); }, 600);
+  });
+  </script>
 
-  <!-- VIEW 2: 1. GEOGRAPHY KNOWLEDGE TREE -->
-  <section id="view-tree" class="view-section">
-    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-      <button class="btn-sm" id="expandAllBtn">Mở tất cả 20 chương</button>
-      <button class="btn-sm" id="collapseAllBtn">Thu gọn tất cả</button>
-    </div>
-    <div class="jump-bar" id="jumpBar"></div>
-    <div class="bento-grid" id="bentoGrid"></div>
-  </section>
-
+  
   <!-- VIEW 3: 3. GEOGRAPHIC ENTITY PROFILE -->
   <section id="view-profile" class="view-section">
     <div class="panel-card">
@@ -452,6 +1149,8 @@ const GEOGRAPHY_TREE = [
   { code: "17", title: "17. LỊCH SỬ ĐỊA LÝ VÀ CỔ ĐỊA LÝ", topics: ["Siêu lục địa", "Pangaea", "Gondwana và Laurasia", "Biển cổ và đại dương cổ", "Khí hậu cổ", "Băng hà trong lịch sử Trái Đất", "Biến đổi mực nước biển", "Tái dựng cảnh quan cổ"] },
   { code: "18", title: "18. CÔNG NGHỆ ĐỊA KHÔNG GIAN", topics: ["GIS", "Viễn thám", "GPS và GNSS", "Ảnh vệ tinh", "LiDAR", "Mô hình độ cao số", "Phân tích không gian", "Bản đồ 3D", "Digital Twin Trái Đất", "AI và địa lý dữ liệu lớn"] },
   { code: "19", title: "19. BIÊN GIỚI TRI THỨC VÀ CÂU HỎI MỞ", topics: ["Dự báo khí hậu khu vực", "Điểm tới hạn của hệ thống Trái Đất", "Tương lai các vùng ven biển", "Tương lai các siêu đô thị", "Di cư do biến đổi khí hậu", "An ninh lương thực và nước", "Tái dựng địa hình hành tinh", "Những vùng Trái Đất chưa được hiểu rõ"] }
+,
+  { code: "20", title: "20. TRÁI ĐẤT QUA CÁC THỜI KỲ — EARTH THROUGH TIME", topics: ["Nguồn gốc và sự hình thành Trái Đất", "Thang thời gian địa chất quốc tế", "Các liên đại và đại địa chất", "Các kỷ và thế địa chất", "Các kỳ địa chất và niên đại", "Những bước ngoặt trong lịch sử Trái Đất", "Tiến hóa của lục địa và đại dương", "Lịch sử khí hậu và môi trường", "Lịch sử sự sống và các cuộc tuyệt chủng", "Bằng chứng và phương pháp tái dựng quá khứ", "Bản đồ thời gian Trái Đất", "Trái Đất qua các thời kỳ – Earth Explorer"] }
 ];
 
 const PLACES = [
