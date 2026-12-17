@@ -203,7 +203,7 @@
     font-family: inherit; font-size: 13px; background: #fff;
   }
 </style>
-</head>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta property="og:title" content="CarboEvera — GEOGRAPHY · Living Earth Explorer"><meta property="og:type" content="website"><meta property="og:site_name" content="CarboEvera"><meta property="og:url" content="https://carboevera.com/learn/simulations/geography-explorer.html"><meta property="og:image" content="https://carboevera.com/og-carbo.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Carbo, đứa trẻ của những vì sao màu xanh đội mũ phi hành gia, bay cạnh hố đen"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CarboEvera — GEOGRAPHY · Living Earth Explorer"><meta name="twitter:description" content=""><meta name="twitter:image" content="https://carboevera.com/og-carbo.jpg"><meta name="twitter:image:alt" content="Carbo, đứa trẻ của những vì sao màu xanh đội mũ phi hành gia, bay cạnh hố đen"></head>
 <body>
 
 <header>
@@ -1648,24 +1648,5 @@ window.onload = function () {
 };
 </script>
 
-<section id="living-earth-drift" style="max-width:78%;margin:32px auto;padding:24px;border:1px solid var(--border,#ccc);border-radius:22px;font-family:Inter,system-ui,sans-serif">
-<h2>🌍 Living Earth Explorer — SIM-001 Continental Drift / Trôi dạt lục địa</h2>
-<p><b>EarthState:</b> <span id="le-time">250 Ma</span> · Lớp: <label><input type="checkbox" checked onchange="leLayer(this,'paleo')"> Paleogeography</label> <label><input type="checkbox" checked onchange="leLayer(this,'tect')"> Tectonics</label> <label><input type="checkbox" onchange="leLayer(this,'modern')"> Modern Geography</label></p>
-<input id="le-slider" type="range" min="0" max="250" value="250" step="5" style="width:100%" aria-label="Geological time Ma" oninput="leDrift(this.value)">
-<div style="display:flex;justify-content:space-between"><span>250 Ma · Pangaea (phục dựng)</span><span>0 Ma · Hiện tại</span></div>
-<svg viewBox="0 0 800 360" style="width:100%;background:#0b3dcc22;border-radius:16px" role="img" aria-label="Continental drift schematic">
-<g id="le-paleo"><ellipse id="le-am" cx="330" cy="180" rx="130" ry="90" fill="#2e9e5b"/><ellipse id="le-ea" cx="470" cy="170" rx="150" ry="95" fill="#d9a441"/><ellipse id="le-au" cx="520" cy="260" rx="70" ry="45" fill="#b5654d"/></g>
-<g id="le-tect" stroke="#e33" stroke-width="3" fill="none"><path d="M400 60 Q420 180 400 320"/></g>
-<g id="le-modern" style="display:none" fill="none" stroke="#888" stroke-dasharray="5"><rect x="40" y="40" width="720" height="280"/></g>
-<text x="300" y="185" fill="#fff" font-weight="bold">Americas</text><text x="450" y="175" fill="#fff" font-weight="bold">Eurasia–Africa</text><text x="495" y="265" fill="#fff">Australia</text></svg>
-<p id="le-note">Mô hình minh họa giáo dục (model-dependent / reconstructed): vị trí lục địa là sơ đồ phục dựng, không phải dữ liệu quan sát trực tiếp hay số liệu GPlates. Nguồn chuẩn khi nạp dữ liệu thật: ICS/IUGS, GPlates — ghi provenance/license/version.</p>
-<p>Chủ đề liên quan: <a href="/vi/learn/geography/02-05-plate-tectonics/">Kiến tạo mảng</a> · <a href="/vi/learn/geography/02-07-continental-drift/">Trôi dạt lục địa</a> · <a href="/vi/learn/geography/17-02-pangaea/">Pangaea</a> · <a href="/vi/learn/geography/">Cây tri thức Địa lý 20 chương / 189 chủ đề</a></p>
-<button onclick="document.getElementById('le-slider').value=250;leDrift(250)">Reset 250 Ma</button>
-<script>
-function leDrift(ma){ma=+ma;var t=(250-ma)/250;document.getElementById('le-time').textContent=ma+' Ma';
-document.getElementById('le-am').setAttribute('cx',330-170*t);document.getElementById('le-ea').setAttribute('cx',470+90*t);
-document.getElementById('le-au').setAttribute('cx',520+130*t);document.getElementById('le-au').setAttribute('cy',260+30*t);}
-function leLayer(cb,id){document.getElementById('le-'+id).style.display=cb.checked?'':'none';}
-</script></section>
 </body>
 </html>
