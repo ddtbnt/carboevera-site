@@ -461,3 +461,29 @@ main .topic-code,main .chap-meta,main .meta,main .crumbs{font-size:.82em}
 main table{display:block;overflow-x:auto}
 @media(max-width:640px){.bento{grid-template-columns:1fr}}
 
+/* ===== White theme polish (Tho 2026-12-17, layout principles learned
+   from a clean light landing page: airy whitespace, white rounded cards,
+   soft blue-grey shadows, pill CTAs, even section rhythm. White only;
+   Classic Blue/Dark untouched, frame 78%/92% untouched. ===== */
+html[data-theme="white"]{--canvas:#F6F9FC;--surface-raised:#EFF6FB;--border:#E3EDF5;
+  --header-bg:rgba(255,255,255,.92);--action-bg:#0277BD;--hero-a:#EAF6FE;--hero-b:#F7FBFE;
+  --hero-card:rgba(255,255,255,.92);--hero-line:#DCEBF5;--radius:22px;
+  --shadow:0 18px 44px rgba(2,80,120,.13)}
+html[data-theme="white"] body{background:radial-gradient(1100px 520px at 85% -10%,#E3F2FD 0%,transparent 55%),linear-gradient(180deg,#FBFDFE 0%,var(--canvas) 340px)}
+html[data-theme="white"] header.site{backdrop-filter:blur(12px);border-bottom:1px solid rgba(227,237,245,.8);box-shadow:0 6px 24px rgba(2,80,120,.06)}
+html[data-theme="white"] h1,html[data-theme="white"] h2,html[data-theme="white"] h3{letter-spacing:-.02em}
+html[data-theme="white"] section.block{padding:clamp(56px,8vw,96px) 0}
+html[data-theme="white"] .card,html[data-theme="white"] .panel,html[data-theme="white"] .spot-card,
+html[data-theme="white"] .learn-item,html[data-theme="white"] .chap-card,html[data-theme="white"] .subj-hero,
+html[data-theme="white"] .continue-box,html[data-theme="white"] .login-card,html[data-theme="white"] .settings-panel,
+html[data-theme="white"] .game-card,html[data-theme="white"] .learn-subj-card{border-color:var(--border);box-shadow:0 10px 30px rgba(2,80,120,.07)}
+html[data-theme="white"] .card:hover,html[data-theme="white"] .spot-card:hover,html[data-theme="white"] .game-card:hover{box-shadow:0 20px 44px rgba(2,80,120,.14)}
+html[data-theme="white"] .btn{padding:.85rem 1.6rem}
+html[data-theme="white"] .btn-ink{background:linear-gradient(135deg,#0288D1,#059669);box-shadow:0 12px 26px rgba(2,119,189,.28)}
+html[data-theme="white"] .btn-ghost{background:#FFFFFF;border-color:#CFE3F2;color:#075985;box-shadow:0 8px 20px rgba(2,80,120,.08)}
+html[data-theme="white"] input,html[data-theme="white"] select,html[data-theme="white"] textarea{background:#FFFFFF;border:1px solid #CFE3F2;border-radius:14px;padding:.72rem 1rem;color:var(--text)}
+html[data-theme="white"] input:focus,html[data-theme="white"] select:focus,html[data-theme="white"] textarea:focus{outline:none;border-color:#0288D1;box-shadow:0 0 0 4px rgba(2,136,209,.16)}
+html[data-theme="white"] .theme-menu{background:#FFFFFF;box-shadow:0 22px 48px rgba(2,80,120,.16)}
+html[data-theme="white"] footer.site{background:#FFFFFF;box-shadow:0 -8px 28px rgba(2,80,120,.05)}
+html[data-theme="white"] .stat{box-shadow:0 10px 26px rgba(2,80,120,.08)}
+@media(max-width:640px){html[data-theme="white"] section.block{padding:44px 0}}
