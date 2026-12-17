@@ -1239,6 +1239,7 @@ If the requested conclusion cannot be established from available evidence, the A
 - Đúng một `<h1>` (tiêu đề bài) và h1 là heading đầu tiên của trang — menu/drawer/lightbox không dùng h2/h3 giả.
 - 15 thành phần = `<h2 id="sec-1..15">` đánh số 1–15 tuần tự đúng thứ tự xuất hiện; mục lục anchor `sec-1..sec-15` cùng thứ tự.
 - Mục con = `<h3>` đánh số `<mục>.<thứ tự>.` tuần tự trong đúng mục cha (vd 4.1, 4.2…), id bắt đầu bằng `<mục>-<thứ tự>-`. Cấm chèn khối bổ sung cuối bài giữ số mục cũ (lỗi Cosmology 2026-12-17: 3.3/4.3/6.11… dồn sau mục 12) — nội dung bổ sung phải đặt vào đúng mục và đánh số lại.
+- **Cấm mục con lẻ `x.1` không có `x.2`** (chốt 2026-12-17): chỉ một mục con thì gộp nội dung vào mục cha, bỏ heading con. Cấm cấu trúc mục chính tóm tắt rồi mục con lặp lại chi tiết cùng nội dung — gộp thành một bản duy nhất (giữ bản chi tiết + câu mở đầu duy nhất của bản tóm tắt). Ảnh phải nằm đúng mục nó minh họa, không chen giữa danh sách/mục không liên quan (lỗi ảnh Abell 370/CMB ở mục 9 Cosmology). Công cụ: `tools/wiki_dedup_sections.py` (idempotent) + validator bắt mục con lẻ.
 - Kiểm chứng bắt buộc: `tools/wiki_heading_order.py <file...>` phải OK cho cả VI/EN/FR trước khi deploy. Không nhảy cấp h2→h4, không dùng heading để làm chữ to.
 
 ### 21.3. SEO metadata bắt buộc

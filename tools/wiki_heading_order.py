@@ -28,6 +28,14 @@ def check(path):
             a, b = int(m.group(1)), int(m.group(2)); sub += 1
             if a != sec: errs.append(f'h3 in wrong section {sec}: "{txt}"')
             if b != sub: errs.append(f'h3 out of order in section {sec}: expected {sec}.{sub}, got "{txt}"')
+    # lone x.1 without x.2 is not allowed - merge into parent section
+    import collections
+    subs = collections.Counter()
+    for lvl, hid, txt in heads:
+        mm = re.match(r'(\d+)\.\d+\.\s', txt)
+        if lvl == 3 and mm: subs[int(mm.group(1))] += 1
+    for n, c in subs.items():
+        if c == 1: errs.append(f'lone subsection {n}.1 without {n}.2 - merge into section {n}')
     if sec != 15: errs.append(f'expected 15 numbered h2 sections, found {sec}')
     toc = re.findall(r'href="#(sec-\d+)"', h)
     first15 = []
