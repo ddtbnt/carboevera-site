@@ -49,13 +49,14 @@
   --reader-scale:1; --reader-lh:1.75; --reader-width:var(--ce-content-width);
   --read-size:calc(var(--reader-base) * var(--reader-scale));
 }
-/* Classic Blue = expert cosmic palette (Science Exploration Universe V2) */
+/* Classic Blue = royal blue (Tho 2026-12-17 reference: royal gradient,
+   cyan/white text, white blob cards, pill CTA) — clearly not Dark. */
 :root,html[data-theme="blue"]{color-scheme:dark;
-  --canvas:#090D16; --surface:#111827; --surface-raised:#182236; --text:#F3F4F6; --text-muted:#CBD5E1; --heading:#FFFFFF;
-  --link:#38BDF8; --border:#1F2937; --header-bg:#090D16; --header-text:#F3F4F6; --action-bg:#38BDF8; --action-text:#090D16;
-  --focus-ring:#38BDF8; --selection-bg:rgba(56,189,248,.3); --selection-text:#E0F2FE; --overlay:rgba(9,13,22,.7);
-  --reader-bg:#111827; --reader-text:#F3F4F6; --success:#34D399; --warning:#F59E0B; --error:#FB7185;
-  --hero-a:#090D16; --hero-b:#182236; --hero-text:#FFFFFF; --hero-muted:#CBD5E1; --hero-card:rgba(24,34,54,.75); --hero-line:#1F2937; --hero-accent:#F59E0B;}
+  --canvas:#0A2A8F; --surface:#123B9E; --surface-raised:#1B4BC0; --text:#FFFFFF; --text-muted:#D6E6FF; --heading:#FFFFFF;
+  --link:#2DD4EE; --border:#3B6FE0; --header-bg:rgba(8,38,130,.94); --header-text:#FFFFFF; --action-bg:#2DD4EE; --action-text:#06215E;
+  --focus-ring:#2DD4EE; --selection-bg:rgba(45,212,238,.35); --selection-text:#FFFFFF; --overlay:rgba(4,20,80,.72);
+  --reader-bg:#0E3499; --reader-text:#FFFFFF; --success:#34D399; --warning:#FBBF24; --error:#FDA4AF;
+  --hero-a:#0A2A8F; --hero-b:#0B3DCC; --hero-text:#FFFFFF; --hero-muted:#D6E6FF; --hero-card:rgba(255,255,255,.96); --hero-line:rgba(255,255,255,.55); --hero-accent:#2DD4EE;}
 /* White = expert palette (Physics Knowledge Tree V2.5): bg #f8fafc, surface #ffffff, accent #0284c7, accent-2 #059669 */
 html[data-theme="white"]{color-scheme:light;
   --canvas:#F8FAFC; --surface:#FFFFFF; --surface-raised:#F1F5F9; --text:#0F172A; --text-muted:#475569; --heading:#0F172A;
@@ -63,12 +64,13 @@ html[data-theme="white"]{color-scheme:light;
   --focus-ring:#0284C7; --selection-bg:#BAE6FD; --selection-text:#0F172A; --overlay:rgba(15,23,42,.5);
   --reader-bg:#FFFFFF; --reader-text:#0F172A; --success:#15803D; --warning:#D97706; --error:#B91C1C;
   --hero-a:#F0F9FF; --hero-b:#F8FAFC; --hero-text:#0F172A; --hero-muted:#475569; --hero-card:rgba(255,255,255,.85); --hero-line:#E2E8F0; --hero-accent:#059669;}
+/* Dark = true black/charcoal (Tho 2026-12-17), no navy cast. */
 html[data-theme="dark"]{color-scheme:dark;
-  --canvas:#111827; --surface:#1E293B; --surface-raised:#263449; --text:#E4EAF2; --text-muted:#B6C2D2; --heading:#E4EAF2;
-  --link:#8CC5FF; --border:#45556B; --header-bg:#182234; --header-text:#E4EAF2; --action-bg:#8CC5FF; --action-text:#102033;
-  --focus-ring:#8CC5FF; --selection-bg:#2C4A73; --selection-text:#E4EAF2; --overlay:rgba(0,0,0,.65);
-  --reader-bg:#1E293B; --reader-text:#E4EAF2; --success:#5FC98B; --warning:#E8B34B; --error:#FF9A94;
-  --hero-a:#0B1026; --hero-b:#1D2A5E; --hero-text:#E4EAF2; --hero-muted:#B6C2D2; --hero-card:rgba(255,255,255,.06); --hero-line:#45556B; --hero-accent:#FFD98A;}
+  --canvas:#05070B; --surface:#0B0F14; --surface-raised:#151A21; --text:#F2F4F7; --text-muted:#B8C0CC; --heading:#FFFFFF;
+  --link:#E8B34B; --border:#2A313B; --header-bg:rgba(5,7,11,.94); --header-text:#F2F4F7; --action-bg:#E8B34B; --action-text:#171106;
+  --focus-ring:#E8B34B; --selection-bg:rgba(232,179,75,.32); --selection-text:#FFFFFF; --overlay:rgba(0,0,0,.78);
+  --reader-bg:#0B0F14; --reader-text:#F2F4F7; --success:#5FC98B; --warning:#E8B34B; --error:#FF9A94;
+  --hero-a:#05070B; --hero-b:#10141B; --hero-text:#FFFFFF; --hero-muted:#B8C0CC; --hero-card:rgba(255,255,255,.05); --hero-line:#2A313B; --hero-accent:#E8B34B;}
 /* Legacy variable mapping (existing components keep working) */
 :root{--paper:var(--canvas); --paper2:var(--surface); --card:var(--surface); --line:var(--border); --muted:var(--text-muted)}
 *{box-sizing:border-box}
@@ -487,3 +489,29 @@ html[data-theme="white"] .theme-menu{background:#FFFFFF;box-shadow:0 22px 48px r
 html[data-theme="white"] footer.site{background:#FFFFFF;box-shadow:0 -8px 28px rgba(2,80,120,.05)}
 html[data-theme="white"] .stat{box-shadow:0 10px 26px rgba(2,80,120,.08)}
 @media(max-width:640px){html[data-theme="white"] section.block{padding:44px 0}}
+
+/* ===== Blue royal + Dark true-black polish (Tho 2026-12-17) ===== */
+html[data-theme="blue"] body{background:radial-gradient(1000px 520px at 88% -8%,rgba(45,212,238,.28) 0%,transparent 55%),linear-gradient(160deg,#0B3DCC 0%,#0A2A8F 46%,#082272 100%);background-attachment:fixed}
+html[data-theme="blue"] header.site{backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.22);box-shadow:0 8px 28px rgba(2,16,70,.35)}
+html[data-theme="blue"] .hero{background:radial-gradient(760px 460px at 86% 18%,rgba(255,255,255,.20) 0%,transparent 60%),radial-gradient(520px 320px at 8% 96%,rgba(45,212,238,.22) 0%,transparent 60%),linear-gradient(135deg,#0B3DCC 0%,#0A2A8F 58%,#082272 100%)}
+html[data-theme="blue"] .hero::after{content:"";position:absolute;right:-7%;top:6%;width:min(46vw,620px);aspect-ratio:1;background:rgba(255,255,255,.94);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;opacity:.16;pointer-events:none}
+html[data-theme="blue"] .hero-inner{z-index:1}
+html[data-theme="blue"] .eyebrow,html[data-theme="blue"] h1.display em{color:#2DD4EE}
+html[data-theme="blue"] .stat{background:rgba(255,255,255,.96);border-color:rgba(255,255,255,.7);box-shadow:0 16px 36px rgba(2,16,70,.28)}
+html[data-theme="blue"] .stat b{color:#0A2A8F}html[data-theme="blue"] .stat span{color:#33549E}
+html[data-theme="blue"] .btn-gold{background:linear-gradient(135deg,#2DD4EE,#38BDF8);color:#06215E;box-shadow:0 12px 28px rgba(45,212,238,.35)}
+html[data-theme="blue"] .btn-ghost{background:transparent;border-color:rgba(255,255,255,.85);color:#FFFFFF}
+html[data-theme="blue"] .btn-ghost:hover{background:rgba(255,255,255,.14)}
+html[data-theme="blue"] .card,html[data-theme="blue"] .panel,html[data-theme="blue"] .spot-card,html[data-theme="blue"] .learn-item,html[data-theme="blue"] .chap-card,html[data-theme="blue"] .subj-hero,html[data-theme="blue"] .continue-box,html[data-theme="blue"] .login-card,html[data-theme="blue"] .settings-panel,html[data-theme="blue"] .game-card,html[data-theme="blue"] .learn-subj-card{box-shadow:0 14px 34px rgba(2,16,70,.30)}
+html[data-theme="blue"] input,html[data-theme="blue"] select,html[data-theme="blue"] textarea{background:#0E3499;border:1px solid #5B8DEF;border-radius:14px;padding:.72rem 1rem;color:#FFFFFF}
+html[data-theme="blue"] input:focus,html[data-theme="blue"] select:focus,html[data-theme="blue"] textarea:focus{outline:none;border-color:#2DD4EE;box-shadow:0 0 0 4px rgba(45,212,238,.25)}
+html[data-theme="blue"] .theme-menu{background:#0E3499;box-shadow:0 22px 48px rgba(2,16,70,.5)}
+html[data-theme="blue"] footer.site{background:#082272;border-top:1px solid rgba(255,255,255,.2)}
+html[data-theme="dark"] body{background:radial-gradient(900px 460px at 85% -10%,rgba(232,179,75,.07) 0%,transparent 55%),linear-gradient(180deg,#05070B 0%,#05070B 100%)}
+html[data-theme="dark"] header.site{backdrop-filter:blur(12px);border-bottom:1px solid #232A34;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+html[data-theme="dark"] .hero{background:radial-gradient(760px 440px at 86% 10%,rgba(232,179,75,.10) 0%,transparent 58%),linear-gradient(150deg,#05070B 0%,#10141B 100%)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .spot-card,html[data-theme="dark"] .learn-item,html[data-theme="dark"] .chap-card,html[data-theme="dark"] .subj-hero,html[data-theme="dark"] .continue-box,html[data-theme="dark"] .login-card,html[data-theme="dark"] .settings-panel,html[data-theme="dark"] .game-card,html[data-theme="dark"] .learn-subj-card{box-shadow:0 14px 34px rgba(0,0,0,.5)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0B0F14;border:1px solid #2A313B;border-radius:14px;padding:.72rem 1rem;color:#F2F4F7}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{outline:none;border-color:#E8B34B;box-shadow:0 0 0 4px rgba(232,179,75,.22)}
+html[data-theme="dark"] .theme-menu{background:#10141B;box-shadow:0 22px 48px rgba(0,0,0,.65)}
+html[data-theme="dark"] footer.site{background:#05070B;border-top:1px solid #232A34}
