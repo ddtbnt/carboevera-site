@@ -65,7 +65,7 @@ def drawer(lang, books, active_id):
     tr = LANG[lang]
     parts = [f'<aside class="drawer" id="drawer" aria-label="{tr["home"]}">',
              f'<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="{tr["close"]}">✕</button>',
-             '<h3 style="margin-top:0">CarboEvera</h3>',
+             '<p class="ce-chrome-title" style="margin-top:0;font-weight:700;font-size:1.17em">CarboEvera</p>',
              f'<a href="/{lang}/">{tr["home"]}</a><a href="/{lang}/preface/">📖 {tr["preface"]}</a>',
              f'<a href="/{lang}/read/">{tr["reading"]}</a><a href="/{lang}/adventure/">{tr["play"]}</a>',
              f'<a href="/{lang}/dashboard/">🌱 {tr["journey"]}</a><a href="/{lang}/about/">{tr["about"]}</a>',
