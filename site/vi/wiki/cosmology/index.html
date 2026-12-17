@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+<title>Vũ trụ học | CarboEvera</title>
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Lời tựa — Một câu chuyện nhỏ giữa vũ trụ bao la"><meta name="twitter:description" content="Lời tựa của Đứa trẻ của những vì sao — một câu chuyện nhỏ giữa vũ trụ bao la. Hãy đọc trước Tập 1."><meta name="twitter:image" content="https://carboevera.com/og-carbo.jpg"><meta name="twitter:image:alt" content="Carbo, đứa trẻ của những vì sao màu xanh đội mũ phi hành gia, bay cạnh hố đen">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="knowledge_review";window.CE_CONTENT_ID="wiki/cosmology";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
+<link rel="canonical" href="https://carboevera.com/vi/wiki/cosmology/"><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/knowledge-review.css"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/wiki/cosmology/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/wiki/cosmology/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/wiki/cosmology/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/wiki/cosmology/"><meta name="ce:depth-classification" content="L0 L1 L2 L3 L4 L5"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTerm", "@id": "https://carboevera.com/vi/wiki/cosmology/#CE-SCI-000001", "name": "Vũ trụ học", "description": "Hiện thực là toàn bộ những gì thực sự tồn tại và những gì thực sự diễn ra, bao gồm các thực thể, thuộc tính, trạng thái, sự kiện và quá trình, cùng những mối quan hệ, sự tương tác và tác động qua lại giữa chúng.", "inDefinedTermSet": "https://carboevera.com/vi/wiki/", "termCode": "CE-SCI-000001", "version": "1.2"}</script><meta name="keywords" content="vũ trụ học, cosmology, vũ trụ, Big Bang, ΛCDM, vật chất tối, năng lượng tối"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CarboEvera", "item": "https://carboevera.com/vi/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://carboevera.com/vi/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Vũ trụ học", "item": "https://carboevera.com/vi/wiki/cosmology/"}]}</script><meta property="og:title" content="Vũ trụ học | CarboEvera"><meta property="og:description" content="Vũ trụ học là lĩnh vực nghiên cứu vũ trụ xét như một toàn thể: bản chất, cấu trúc, thành phần, nguồn gốc, lịch sử, vận động và vị trí của con người trong vũ trụ."><meta property="og:image" content="https://carboevera.com/wiki/assets/reality.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:url" content="https://carboevera.com/vi/wiki/cosmology/"><meta property="og:type" content="article"></head>
+<body class="knowledge-page" data-era="brand">
+<a class="skip-link" href="#main">Bỏ qua, đến phần nội dung</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/vi/">Carbo<span>Evera</span></a>
+<nav aria-label="Điều hướng chính">
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Thư viện ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Thư viện"><div class="mega-head"><span class="t">📚 Thư viện</span><span class="s">10 tập · 30 hồi · 4,54 tỷ năm</span><button class="x" id="megaClose" aria-label="Đóng menu thư viện">✕</button></div><div class="mega-grid"><a class="mega-preface" href="/vi/preface/">📖 Lời tựa — đọc trước</a><div class="mega-vol" style="--era:#7C5CFF"><a href="/vi/ages/vol-000/"><img class="vic" data-icon="vol-000" alt="" width="76" height="76"><span><span class="vn">Tập 1 · Trước Trái Đất</span><span class="vw">4,6 tỷ năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-001/"><b>1</b>Ngôi sao đã tạo nên chúng ta</a></li><li><a href="/vi/sagas/saga-002/"><b>2</b>Bụi tụ lại</a></li><li><a href="/vi/sagas/saga-003/"><b>3</b>Mặt Trời vàng non trẻ</a></li></ul></div><div class="mega-vol" style="--era:#E4572E"><a href="/vi/ages/vol-001/"><img class="vic" data-icon="vol-001" alt="" width="76" height="76"><span><span class="vn">Tập 2 · Hỏa Thành (Hadean)</span><span class="vw">4,6 – 4,0 tỷ năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-004/"><b>4</b>Thế giới nóng chảy</a></li><li><a href="/vi/sagas/saga-005/"><b>5</b>Khi đại dương rơi xuống</a></li><li><a href="/vi/sagas/saga-006/"><b>6</b>Bờ biển yên tĩnh đầu tiên</a></li></ul></div><div class="mega-vol" style="--era:#2EA6C9"><a href="/vi/ages/vol-002/"><img class="vic" data-icon="vol-002" alt="" width="76" height="76"><span><span class="vn">Tập 3 · Thái Cổ (Archean)</span><span class="vw">4,0 – 2,5 tỷ năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-007/"><b>7</b>Biển nông ấm áp</a></li><li><a href="/vi/sagas/saga-008/"><b>8</b>Bản sao đầu tiên</a></li><li><a href="/vi/sagas/saga-009/"><b>9</b>Thảm xanh</a></li></ul></div><div class="mega-vol" style="--era:#5B8DEF"><a href="/vi/ages/vol-003/"><img class="vic" data-icon="vol-003" alt="" width="76" height="76"><span><span class="vn">Tập 4 · Nguyên Sinh (Proterozoic)</span><span class="vw">2,5 tỷ – 541 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-010/"><b>10</b>Hơi thở vĩ đại</a></li><li><a href="/vi/sagas/saga-011/"><b>11</b>Tế bào trong tế bào</a></li><li><a href="/vi/sagas/saga-012/"><b>12</b>Thế giới đóng băng</a></li></ul></div><div class="mega-vol" style="--era:#4CAF7D"><a href="/vi/ages/vol-004/"><img class="vic" data-icon="vol-004" alt="" width="76" height="76"><span><span class="vn">Tập 5 · Cổ Sinh (Paleozoic)</span><span class="vw">541 – 252 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-013/"><b>13</b>Vỏ và đôi mắt đầu tiên</a></li><li><a href="/vi/sagas/saga-014/"><b>14</b>Những khu rừng đầu tiên</a></li><li><a href="/vi/sagas/saga-015/"><b>15</b>Bàn chân trên bờ</a></li></ul></div><div class="mega-vol" style="--era:#D9A441"><a href="/vi/ages/vol-005/"><img class="vic" data-icon="vol-005" alt="" width="76" height="76"><span><span class="vn">Tập 6 · Trung Sinh (Mesozoic)</span><span class="vw">252 – 66 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-016/"><b>16</b>Thời của những người khổng lồ</a></li><li><a href="/vi/sagas/saga-017/"><b>17</b>Đôi cánh</a></li><li><a href="/vi/sagas/saga-018/"><b>18</b>Ngày bầu trời sụp xuống</a></li></ul></div><div class="mega-vol" style="--era:#E07B39"><a href="/vi/ages/vol-006/"><img class="vic" data-icon="vol-006" alt="" width="76" height="76"><span><span class="vn">Tập 7 · kỷ Paleogen</span><span class="vw">66 – 23 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-019/"><b>19</b>Nhỏ bé và ấm áp</a></li><li><a href="/vi/sagas/saga-020/"><b>20</b>Rừng trở lại</a></li><li><a href="/vi/sagas/saga-021/"><b>21</b>Những loài linh trưởng đầu tiên</a></li></ul></div><div class="mega-vol" style="--era:#B59A5B"><a href="/vi/ages/vol-007/"><img class="vic" data-icon="vol-007" alt="" width="76" height="76"><span><span class="vn">Tập 8 · kỷ Neogen</span><span class="vw">23 – 2,6 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-022/"><b>22</b>Đồng cỏ lan rộng</a></li><li><a href="/vi/sagas/saga-023/"><b>23</b>Đứng thẳng dậy</a></li><li><a href="/vi/sagas/saga-024/"><b>24</b>Loài vượn tò mò</a></li></ul></div><div class="mega-vol" style="--era:#4E9BD8"><a href="/vi/ages/vol-008/"><img class="vic" data-icon="vol-008" alt="" width="76" height="76"><span><span class="vn">Tập 9 · kỷ Đệ Tứ</span><span class="vw">2,6 triệu năm trước – hôm nay</span></span></a><ul><li><a href="/vi/sagas/saga-025/"><b>25</b>Lửa và băng</a></li><li><a href="/vi/sagas/saga-026/"><b>26</b>Những người kể chuyện</a></li><li><a href="/vi/sagas/saga-027/"><b>27</b>Đứa trẻ của những vì sao</a></li></ul></div><div class="mega-vol" style="--era:#6C7BFF"><a href="/vi/ages/vol-009/"><img class="vic" data-icon="vol-009" alt="" width="76" height="76"><span><span class="vn">Tập 10 · Loài người và những chân trời xa</span><span class="vw">Hôm nay – ngày mai</span></span></a><ul><li><a href="/vi/sagas/saga-028/"><b>28</b>Thế giới đan dệt</a></li><li><a href="/vi/sagas/saga-029/"><b>29</b>Những người gìn giữ</a></li><li><a href="/vi/sagas/saga-030/"><b>30</b>Xa hơn nữa</a></li></ul></div></div></div></span>
+<a class="desk" href="/vi/read/">Đọc</a><a class="desk" href="/vi/learn/">Học</a><a class="desk" href="/vi/adventure/">Chơi &amp; Khám phá</a><a class="desk" href="/vi/feedback/">Góp ý</a><a class="desk" href="/vi/about/">Giới thiệu</a>
+<a data-knowledge-review class="desk" href="/vi/wiki/">Bách khoa tri thức</a><a class="desk" href="/vi/observatory/">Tản mạn</a><span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Chọn chủ đề">🎨 <span class="tlabel">Chủ đề</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Chọn chủ đề">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Xanh cổ điển<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>Trắng<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Tối<span class="check" aria-hidden="true"></span></button>
+</span></span>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> VI <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Chọn ngôn ngữ">
+<a href="/en/wiki/cosmology/" data-ce-lang="en"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/wiki/cosmology/" data-ce-lang="vi" aria-current="true"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/wiki/cosmology/" data-ce-lang="fr"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<hr class="lang-div">
+<div class="lang-soon-label">Sắp ra mắt</div>
+<span class="lang-soon">🇨🇳 简体中文</span>
+<span class="lang-soon">🇯🇵 日本語</span>
+<a class="lang-vote" href="/vi/feedback/">Bình chọn ngôn ngữ tiếp theo →</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Mở menu" aria-expanded="false">☰</button>
+</nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Đóng menu">✕</button>
+<h3 style="margin-top:0">CarboEvera</h3><a href="/vi/wiki/">Bách khoa tri thức</a><a href="/vi/observatory/">Tản mạn</a>
+<a href="/vi/">Trang chủ thư viện</a><a href="/vi/preface/">📖 Lời tựa — đọc trước</a><a href="/vi/read/">Phòng đọc</a><a href="/vi/adventure/">Chơi &amp; Khám phá</a><a href="/vi/dashboard/">🌱 Hành trình của tôi</a><a href="/vi/about/">Giới thiệu</a><h3><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Tập 1 — Trước Trái Đất</h3><a href="/vi/ages/vol-000/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-001/">1. Ngôi sao đã tạo nên chúng ta</a><a class="saga" href="/vi/sagas/saga-002/">2. Bụi tụ lại</a><a class="saga" href="/vi/sagas/saga-003/">3. Mặt Trời vàng non trẻ</a><h3><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Tập 2 — Hỏa Thành (Hadean)</h3><a href="/vi/ages/vol-001/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-004/">4. Thế giới nóng chảy</a><a class="saga" href="/vi/sagas/saga-005/">5. Khi đại dương rơi xuống</a><a class="saga" href="/vi/sagas/saga-006/">6. Bờ biển yên tĩnh đầu tiên</a><h3><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Tập 3 — Thái Cổ (Archean)</h3><a href="/vi/ages/vol-002/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-007/">7. Biển nông ấm áp</a><a class="saga" href="/vi/sagas/saga-008/">8. Bản sao đầu tiên</a><a class="saga" href="/vi/sagas/saga-009/">9. Thảm xanh</a><h3><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Tập 4 — Nguyên Sinh (Proterozoic)</h3><a href="/vi/ages/vol-003/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-010/">10. Hơi thở vĩ đại</a><a class="saga" href="/vi/sagas/saga-011/">11. Tế bào trong tế bào</a><a class="saga" href="/vi/sagas/saga-012/">12. Thế giới đóng băng</a><h3><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Tập 5 — Cổ Sinh (Paleozoic)</h3><a href="/vi/ages/vol-004/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-013/">13. Vỏ và đôi mắt đầu tiên</a><a class="saga" href="/vi/sagas/saga-014/">14. Những khu rừng đầu tiên</a><a class="saga" href="/vi/sagas/saga-015/">15. Bàn chân trên bờ</a><h3><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Tập 6 — Trung Sinh (Mesozoic)</h3><a href="/vi/ages/vol-005/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-016/">16. Thời của những người khổng lồ</a><a class="saga" href="/vi/sagas/saga-017/">17. Đôi cánh</a><a class="saga" href="/vi/sagas/saga-018/">18. Ngày bầu trời sụp xuống</a><h3><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Tập 7 — kỷ Paleogen</h3><a href="/vi/ages/vol-006/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-019/">19. Nhỏ bé và ấm áp</a><a class="saga" href="/vi/sagas/saga-020/">20. Rừng trở lại</a><a class="saga" href="/vi/sagas/saga-021/">21. Những loài linh trưởng đầu tiên</a><h3><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Tập 8 — kỷ Neogen</h3><a href="/vi/ages/vol-007/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-022/">22. Đồng cỏ lan rộng</a><a class="saga" href="/vi/sagas/saga-023/">23. Đứng thẳng dậy</a><a class="saga" href="/vi/sagas/saga-024/">24. Loài vượn tò mò</a><h3><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Tập 9 — kỷ Đệ Tứ</h3><a href="/vi/ages/vol-008/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-025/">25. Lửa và băng</a><a class="saga" href="/vi/sagas/saga-026/">26. Những người kể chuyện</a><a class="saga" href="/vi/sagas/saga-027/">27. Đứa trẻ của những vì sao</a><h3><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Tập 10 — Loài người và những chân trời xa</h3><a href="/vi/ages/vol-009/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-028/">28. Thế giới đan dệt</a><a class="saga" href="/vi/sagas/saga-029/">29. Những người gìn giữ</a><a class="saga" href="/vi/sagas/saga-030/">30. Xa hơn nữa</a>
+</aside>
+<!-- Preface source sync: version 2.1.0; source commit 1e8902c97b647c02572158aaf932d75061e7d951; EN blob 271bc890e8e09abb13eeb8ddbb625226b7509c3c; VI blob 6c4c36dd1a808160e9c62b7dc92123dd5d52cc28; translation status: owner-committed V2.1; FR localization V2.0 (source commit 5567dbc6bc0d821e329079e9cc8b519106eca68a); native human review pending -->
+<main id="main"><section class="block"><div class="wrap"><p><a href="/vi/wiki/">Encyclopedia</a> · <a href="/vi/observatory/">Observatory</a> · <a href="/en/wiki/cosmology/">English</a></p><p class="eyebrow knowledge-kicker">Bản phản biện · 1.2</p><h1 class="sec knowledge-title">Vũ trụ học</h1><div class="resume-banner" id="resumeBanner" hidden><span id="resumeText"></span><button class="btn btn-gold" id="resumeBtn" type="button">Đọc tiếp</button><button class="btn btn-ink" id="resumeDismiss" type="button">Đọc từ đầu</button></div>
+<div class="controls" role="group" aria-label="Cài đặt đọc">
+<span class="mode-switch" role="group" aria-label="Chế độ đọc">
+<button data-mode="continuous" aria-pressed="true">📜 Cuộn</button>
+<button data-mode="page" aria-pressed="false">📖 Trang</button>
+<button data-mode="comic" aria-pressed="false">🗨️ Tranh</button>
+</span>
+<button id="focusBtn" aria-pressed="false">🎯 Tập trung</button>
+<button id="bookmarkBtn" aria-pressed="false">🔖 Đánh dấu</button>
+<button id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">Aa Cài đặt</button>
+</div>
+<div class="settings-panel" id="settingsPanel" hidden>
+<div class="row"><span class="lbl">Chủ đề</span><button data-set-theme="blue">Xanh cổ điển</button><button data-set-theme="white">Trắng</button><button data-set-theme="dark">Tối</button></div>
+<div class="row"><span class="lbl">Cỡ chữ</span><button data-size="-1" aria-label="Chữ nhỏ hơn">A−</button><span id="scaleVal">100%</span><button data-size="1" aria-label="Chữ lớn hơn">A+</button><button data-rset="scale" data-rval="auto">Tự động</button></div>
+<div class="row"><span class="lbl">Giãn dòng</span><button data-rset="lineHeight" data-rval="compact">Hẹp</button><button data-rset="lineHeight" data-rval="comfortable">Vừa</button><button data-rset="lineHeight" data-rval="relaxed">Rộng</button></div>
+<div class="row"><span class="lbl">Độ rộng đọc</span><button data-rset="width" data-rval="narrow">Hẹp</button><button data-rset="width" data-rval="comfortable">Vừa</button><button data-rset="width" data-rval="wide">Rộng</button></div>
+<div class="row"><span class="lbl">Kiểu chữ</span><button data-rset="fontFamily" data-rval="serif">Serif</button><button data-rset="fontFamily" data-rval="sans">Sans</button></div>
+<div class="row"><span class="lbl">Đặt lại</span><button data-reset="reading">Đặt lại cài đặt đọc</button><button data-reset="theme">Đặt lại chủ đề</button><button data-reset="all">Đặt lại toàn bộ giao diện</button></div>
+</div>
+<button class="btn btn-gold focus-exit" id="focusExit" type="button">Thoát chế độ tập trung (Esc)</button>
+<div class="progress" aria-hidden="true"><i id="readProgress"></i></div>
+<div id="pagedWrap" hidden>
+<div class="book-stage" id="bookStage"><div class="book" id="bookEl"></div></div>
+<div class="comic-stage" id="comicStage" hidden>
+<button class="tapzone left" id="tapPrev" aria-label="Trang trước"></button>
+<div class="comic-page" id="comicPage"></div>
+<button class="tapzone right" id="tapNext" aria-label="Trang sau"></button>
+</div>
+<div class="read-nav">
+<button id="prevPage">← Trước</button>
+<span id="pageInfo" role="status">Trang 1</span>
+<button id="nextPage">Tiếp →</button>
+</div>
+</div>
+<article class="reader" id="scrollReader">
+<p>Mã thuật ngữ: CE-SCI-000001 · Lĩnh vực: Vũ trụ học · Thiên văn học · Vật lý lý thuyết · Triết học · Lịch sử khoa học · Tôn giáo học · Nhân học · Phiên bản V4.2, theo CarboEvera Scientific Knowledge Standard v1.0.</p>
+<p><strong>Trạng thái nhận thức: ESTABLISHED đối với định nghĩa ngành khoa học; WELL_SUPPORTED đối với mô hình vũ trụ học chuẩn trong phạm vi quan sát hiện có; nhiều vấn đề nền tảng vẫn DEBATED, HYPOTHESIS hoặc UNRESOLVED.</strong> Phạm vi: vũ trụ, nguồn gốc, lịch sử, cấu trúc, thành phần, vận động, tiến hóa và số phận có thể có; đồng thời khảo sát cách các nền văn minh nhận thức về vũ trụ.</p>
+<h2 id="sec-1">1. Định nghĩa gốc CarboEvera</h2>
+<p id="definition">Vũ trụ học là lĩnh vực nghiên cứu và hệ thống hóa tri thức về vũ trụ xét như một toàn thể, nhằm tìm hiểu bản chất, cấu trúc, thành phần, nguồn gốc, lịch sử, sự vận động, các quy luật chi phối và những khả năng tiến hóa của nó; đồng thời xem xét cách con người hình thành, kiểm chứng và điều chỉnh những quan niệm về vị trí của mình trong vũ trụ.</p>
+<p>Vũ trụ học hỏi: vũ trụ là gì và phạm vi của nó được hiểu thế nào? Nó có nguồn gốc hay lịch sử ra sao? Không gian, thời gian, vật chất và năng lượng liên hệ thế nào? Nó hữu hạn hay vô hạn, một hay nhiều miền tồn tại? Sự sống và con người xuất hiện ở đâu trong lịch sử ấy? Con người có thể biết đến đâu về thực tại rộng lớn hơn khả năng quan sát của mình?</p>
+<p>Trong khoa học hiện đại, vũ trụ học dùng quan sát thiên văn, vật lý, toán học, mô phỏng và kiểm chứng. Trong lịch sử tư tưởng, nó còn gồm các hệ thống triết học, tôn giáo, thần thoại và văn hóa về nguồn gốc, trật tự, ý nghĩa của vũ trụ. Nguyên tắc CarboEvera: một hiện thực khách quan có thể được tiếp cận qua nhiều hệ thống nhận thức; chúng khác nhau về câu hỏi, phương pháp, ngôn ngữ và mục đích, cần được nghiên cứu trong bối cảnh lịch sử, đối chiếu bằng chứng khi có thể, và không bị ép đi đến cùng một kết luận.</p>
+<h2 id="sec-2">2. Giải thích đơn giản</h2>
+<p>Vũ trụ học là ngành tìm hiểu toàn bộ vũ trụ: nó có những gì, hình thành và thay đổi ra sao, vận hành theo quy luật nào, và con người hiểu được bao nhiêu về nó. Thiên văn học nghiên cứu sao, hành tinh, thiên hà; vật lý nghiên cứu quy luật của vật chất, năng lượng, không gian và thời gian; vũ trụ học kết nối chúng thành bức tranh lớn nhất. Như thiên văn học nghiên cứu từng thành phố, vũ trụ học cố hiểu cả đất nước hình thành, tổ chức và thay đổi thế nào — chỉ là phép so sánh, vì vũ trụ không nhất thiết có ranh giới như một quốc gia.</p>
+<h2 id="sec-3">3. Phân tích khái niệm</h2>
+<h3>3.1. Vũ trụ</h3><p>Vũ trụ thường được hiểu là toàn bộ không gian, thời gian, vật chất, năng lượng và các cấu trúc, hiện tượng vật lý của thực tại vũ trụ. Cần phân biệt <strong>vũ trụ quan sát được</strong> — vùng tín hiệu đã kịp truyền đến chúng ta — với <strong>toàn bộ vũ trụ</strong>, có thể rộng hơn rất nhiều, kích thước và cấu trúc toàn thể chưa xác định đầy đủ. Không đồng nhất giới hạn quan sát với giới hạn tồn tại.</p>
+<h3>3.2. Nguồn gốc từ nguyên</h3><p><em>Cosmology</em> từ Hy Lạp <em>kosmos</em> (trật tự, thế giới, vũ trụ) và <em>logos</em> (lý giải, nghiên cứu có hệ thống). Không áp đặt hoàn toàn nghĩa hiện đại của Universe lên mọi cách dùng Kosmos cổ đại.</p>
+<h3>3.3. Phân biệt khái niệm liên quan</h3>
+<div class="ce-table-wrap"><table><thead><tr><th>Khái niệm</th><th>Phạm vi</th></tr></thead><tbody>
+<tr><td>Vũ trụ học — Cosmology</td><td>Vũ trụ xét như một toàn thể</td></tr>
+<tr><td>Cosmogony</td><td>Quan niệm/mô hình về sự hình thành vũ trụ</td></tr>
+<tr><td>Thiên văn học</td><td>Thiên thể, bức xạ, hiện tượng thiên văn</td></tr>
+<tr><td>Vật lý thiên văn</td><td>Quá trình vật lý trong thiên thể và môi trường vũ trụ</td></tr>
+<tr><td>Khoa học hành tinh</td><td>Hành tinh, vệ tinh, thiên thể nhỏ</td></tr>
+<tr><td>Bản thể luận / Nhận thức luận</td><td>Tồn tại / tri thức và giới hạn nhận thức</td></tr></tbody></table></div>
+<p>Cosmology và Cosmogony liên hệ chặt chẽ nhưng không đồng nghĩa: một hệ thống có thể giải thích cấu trúc vũ trụ mà không đưa ra lý thuyết nguồn gốc.</p>
+<h2 id="sec-4">4. Góc nhìn khoa học</h2>
+<p>Vũ trụ học hiện đại nghiên cứu vũ trụ quy mô lớn dựa trên thuyết tương đối rộng, vật lý hạt, đo đạc thiên văn và mô hình toán học: giãn nở, lịch sử nhiệt–mật độ sơ khai, bức xạ nền vi sóng (CMB), tổng hợp nguyên tố nhẹ, hình thành sao–thiên hà–cấu trúc lớn, vật chất tối, năng lượng tối, hình học không-thời gian, lạm phát và số phận dài hạn.</p>
+<h3>Mô hình Big Bang</h3><p>Big Bang là mô hình chủ đạo mô tả tiến hóa từ trạng thái sơ khai rất nóng, đậm đặc đến vũ trụ giãn nở, hình thành cấu trúc ngày nay; tuổi vũ trụ khoảng 13,8 tỷ năm theo ước tính hiện hành (NASA). Đây không phải vụ nổ vật chất vào khoảng không trống có sẵn, mà là sự giãn nở của chính không gian cùng thay đổi nhiệt độ, mật độ, trạng thái vật chất–năng lượng. Mô hình không tự giải đáp điều gì ở giới hạn thời gian sớm nhất, có gì trước đó không, hay vì sao vũ trụ tồn tại.</p>
+<div class="ce-table-wrap"><table><thead><tr><th>Giai đoạn</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Vũ trụ sơ khai</td><td>Cực nóng, đậm đặc; vật lý hiện tại chưa mô tả hoàn chỉnh giới hạn cực sớm</td></tr>
+<tr><td>Lạm phát</td><td>Giãn nở cực nhanh được đề xuất giải thích đặc điểm quy mô lớn</td></tr>
+<tr><td>Tổng hợp hạt nhân sơ khai</td><td>Phần lớn hydrogen, helium và ít hạt nhân nhẹ khác</td></tr>
+<tr><td>Tái kết hợp</td><td>Khoảng 380.000 năm sau Big Bang, electron kết hợp hạt nhân, vũ trụ trong suốt với bức xạ; CMB được giải phóng</td></tr>
+<tr><td>Thời kỳ tối, sao và thiên hà đầu tiên</td><td>Vật chất kết tụ thành sao, rồi cấu trúc thiên hà</td></tr>
+<tr><td>Vũ trụ hiện đại</td><td>Thiên hà, cụm thiên hà, mạng lưới vũ trụ tiếp tục biến đổi</td></tr></tbody></table></div>
+<h3>Mô hình chuẩn ΛCDM</h3><p>ΛCDM (Lambda Cold Dark Matter) mô tả tốt nhiều quan sát. Phân bố mật độ khối lượng–năng lượng tham chiếu gần đúng (NASA/JPL, không phải đo trực tiếp từng thành phần): vật chất thông thường ~4,9%, vật chất tối ~26,5%, năng lượng tối ~68,6%. Vật chất tối chưa xác định bản chất vi mô, suy ra từ tác động hấp dẫn và cấu trúc; năng lượng tối là tên gọi cho thành phần/cơ chế mô tả giãn nở gia tốc trong mô hình hiện hành — không phải chất đã tìm thấy trong phòng thí nghiệm.</p>
+<h3>Sổ bằng chứng (claim–evidence)</h3>
+<div class="ce-table-wrap"><table><thead><tr><th>Mệnh đề</th><th>Bằng chứng</th><th>Giới hạn</th><th>Trạng thái</th></tr></thead><tbody>
+<tr><td>Vũ trụ đang giãn nở</td><td>Dịch chuyển đỏ thiên hà, đo khoảng cách</td><td>—</td><td>ESTABLISHED</td></tr>
+<tr><td>Lịch sử nóng, đậm đặc; CMB ~380.000 năm</td><td>CMB (COBE/WMAP/Planck), tổng hợp nguyên tố nhẹ</td><td>Giới hạn cực sớm chưa mô tả đầy đủ</td><td>ESTABLISHED / WELL_SUPPORTED</td></tr>
+<tr><td>Tuổi ~13,8 tỷ năm; ΛCDM mô tả tốt nhiều quan sát</td><td>CMB, siêu tân tinh, dao động âm baryon</td><td>Phụ thuộc mô hình</td><td>WELL_SUPPORTED</td></tr>
+<tr><td>Năng lượng tối có thể biến đổi theo thời gian</td><td>DESI 2025 kết hợp dữ liệu khác gợi ý</td><td>Chưa xác nhận; ΛCDM vẫn phù hợp nhiều quan sát</td><td>DEBATED</td></tr>
+<tr><td>Bản chất vật chất tối / năng lượng tối; đa vũ trụ</td><td>Tác động hấp dẫn; giãn nở gia tốc</td><td>Chưa xác định cơ chế</td><td>UNRESOLVED / SPECULATIVE</td></tr></tbody></table></div>
+<h2 id="sec-5">5. Định nghĩa và cách tiếp cận trong lịch sử</h2>
+<p>Ba cách tiếp cận lớn, không thay thế hoàn toàn nhau: vũ trụ như một <strong>trật tự</strong> có nguyên lý tổ chức; vũ trụ như <strong>quá trình</strong> hình thành–biến đổi–chu kỳ; vũ trụ như <strong>đối tượng khoa học</strong> mô tả bằng mô hình toán học, quan sát định lượng, kiểm chứng. Chúng khác nhau về mục đích và tiêu chuẩn xác lập tri thức.</p>
+<h2 id="sec-6">6. Lịch sử tư tưởng vũ trụ</h2>
+<p>Không kể lịch sử này như một đường duy nhất từ thần thoại đến Hy Lạp rồi châu Âu: các nền văn minh quan sát bầu trời, làm lịch, dự đoán thiên tượng và suy tư độc lập, rồi giao lưu, tiếp biến.</p>
+<ul>
+<li><strong>Lưỡng Hà/Babylon:</strong> ghi chép Mặt Trời, Mặt Trăng, hành tinh; tính chu kỳ, dự đoán nguyệt/nhật thực bằng phương pháp định lượng có nền tảng thực nghiệm, gắn lịch pháp, nghi lễ, nông nghiệp, quyền lực.</li>
+<li><strong>Ai Cập:</strong> Nut (bầu trời), Geb (mặt đất), Shu (không khí), Ra (Mặt Trời); nhiều trung tâm Heliopolis, Memphis, Thebes, Hermopolis với hệ thống khác nhau, không một mô hình sáng thế duy nhất.</li>
+<li><strong>Ấn Độ:</strong> Vệ Đà/Upanishad, Nasadiya Sukta (Rigveda 10.129) hoài nghi về nguồn gốc tồn tại; Jain giáo vũ trụ không do đấng sáng tạo toàn năng; Phật giáo nhiều thế giới, chu kỳ thành–trụ–hoại–không; thiên văn toán học Aryabhata, Brahmagupta, truyền thống Siddhānta — phân biệt vũ trụ luận tôn giáo với mô hình thiên văn toán học.</li>
+<li><strong>Trung Hoa:</strong> Gaitian (trời như mái vòm), Huntian (thiên cầu), Xuanye (không gian rộng, trống); quan sát, ghi chép, dự đoán thiên tượng; Đạo gia, Nho gia Thiên–Địa–Nhân, âm dương–Ngũ hành. Không giản lược thành lý thuyết vật lý hiện đại.</li>
+<li><strong>Hy Lạp:</strong> Thales, Anaximander (apeiron), Pythagoras, Heraclitus, Parmenides, Plato, Aristotle, Aristarchus (nhật tâm cổ đại), Ptolemy (địa tâm toán học). Người Hy Lạp không đồng loạt tin Trái Đất phẳng.</li>
+<li><strong>Abrahamic:</strong> Do Thái giáo, Kitô giáo (Augustine, Aquinas về thời gian, sáng tạo), Hồi giáo (Al-Battani, Al-Biruni, Ibn al-Haytham, Nasir al-Din al-Tusi đóng góp thiên văn, toán, địa lý). Thần học sáng tạo và mô hình khoa học trả lời loại câu hỏi khác nhau.</li>
+<li><strong>Maya/Aztec, châu Phi, châu Đại Dương:</strong> Popol Vuh, các kỷ nguyên Mặt Trời; Yoruba, Akan, Dogon, Maasai, Bambara mỗi hệ thống riêng, không một “vũ trụ luận châu Phi” duy nhất; Māori Ranginui–Papatūānuku. Đây là tư liệu văn hóa–nhân học đúng bối cảnh, không chuyển thành lý thuyết vật lý.</li>
+<li><strong>Cách mạng khoa học đến hiện đại:</strong> Copernicus, Galileo, Kepler, Newton, Einstein, Hubble, Penzias–Wilson (CMB), COBE/WMAP/Planck/Hubble/JWST/DESI. Vũ trụ học thành ngành định lượng, kiểm tra mô hình bằng nhiều nguồn dữ liệu độc lập.</li></ul>
+<h2 id="sec-7">7. Phân tích theo Hiện thực</h2>
+<p><strong>Trật tự và hỗn độn</strong> không loại trừ nhau: chu kỳ, quy luật ổn định cùng tồn tại với nhiễu loạn, sụp đổ hấp dẫn, nổ sao, va chạm thiên hà. <strong>Hữu hạn/vô hạn:</strong> vùng quan sát hữu hạn không chứng minh toàn thể hữu hạn; vũ trụ có thể hữu hạn thể tích mà không có biên thông thường, hoặc vô hạn không gian. <strong>Tĩnh/động:</strong> vũ trụ có lịch sử và đang biến đổi. <strong>Tất yếu/ngẫu nhiên:</strong> quy luật tạo giới hạn dự đoán được, điều kiện ban đầu và biến động ảnh hưởng kết quả cụ thể; ngẫu nhiên không đồng nghĩa không có quy luật. <strong>Thực tại/nhận thức:</strong> hiện thực khách quan → quan sát → dữ liệu → mô hình → kiểm chứng, điều chỉnh → tri thức mới; mô hình thành công trong phạm vi áp dụng vẫn chưa phải mô tả đầy đủ toàn bộ thực tại.</p>
+<h2 id="sec-8">8. Triết học, tôn giáo và văn hóa</h2>
+<p>Phân biệt ba loại câu hỏi: thực tại (vũ trụ tồn tại thế nào), nhận thức (biết được gì), ý nghĩa (tồn tại có ý nghĩa gì). Hy Lạp đi từ thần thoại đến nguyên lý tự nhiên; Đạo gia đặt Đạo, vô vi, tự nhiên — không tuyên bố Đạo gia dự đoán vật lý hiện nay; Nho gia Thiên–Địa–Nhân gắn trách nhiệm con người; Phật giáo duyên khởi, vô thường — không đồng nhất với Big Bang; Hindu giáo Brahman/Atman, chu kỳ Yuga/Kalpa, nhiều trường phái khác nhau; Jain giáo Loka/Aloka, jiva/ajiva, không đấng sáng tạo; Kitô giáo creatio ex nihilo, Augustine về thời gian; Hồi giáo vũ trụ như dấu hiệu trật tự sáng tạo cùng đóng góp khoa học. Con người dần bỏ vị trí trung tâm vật lý nhưng không vì thế vô nghĩa: một hành tinh nhỏ vẫn là nơi có sự sống, nhận thức, văn hóa và trách nhiệm.</p>
+<h2 id="sec-9">9. Tổng hợp và phê bình</h2>
+<p>Nhiều nền văn minh cùng hỏi nguồn gốc, quan hệ trời–đất, nguyên lý vận động, thời gian tuyến tính hay tuần hoàn, vị trí con người, giới hạn hiểu biết — tương đồng câu hỏi không chứng minh cùng hệ tư tưởng hay cùng chân lý khoa học. Tránh: coi mọi truyền thống cổ là khoa học hiện đại; coi tri thức cổ là mê tín; lấy tương đồng ngôn từ khẳng định hai học thuyết giống nhau; tuyên bố nền văn minh biết trước phát hiện hiện đại không bằng chứng; lấy triết học/tôn giáo thay bằng chứng thực nghiệm; tuyệt đối hóa mô hình hiện tại; tạo cân bằng giả giữa lý thuyết bằng chứng mạnh và giả thuyết yếu. Nguyên tắc: <strong>một hiện thực khách quan – nhiều góc nhìn – một hệ thống tri thức thống nhất</strong>, phân biệt bản chất, phạm vi, giá trị từng loại nhận thức.</p>
+<h2 id="sec-10">10. Ví dụ và phản ví dụ</h2>
+<div class="ce-table-wrap"><table><thead><tr><th>Tuyên bố</th><th>Đánh giá</th><th>Lý do</th></tr></thead><tbody>
+<tr><td>Vũ trụ quan sát được là toàn bộ vũ trụ</td><td>Sai</td><td>Phạm vi quan sát ≠ phạm vi tồn tại</td></tr>
+<tr><td>Big Bang là vụ nổ vào khoảng không trống</td><td>Sai</td><td>Mô hình mô tả giãn nở của không gian</td></tr>
+<tr><td>Vũ trụ học chỉ nghiên cứu sao</td><td>Sai</td><td>Rộng hơn thiên văn học thiên thể riêng lẻ</td></tr>
+<tr><td>ΛCDM đã giải thích đầy đủ bản chất vũ trụ</td><td>Sai</td><td>Nhiều thành phần, cơ chế chưa hiểu đầy đủ</td></tr>
+<tr><td>Thần thoại giúp hiểu lịch sử tư tưởng vũ trụ</td><td>Đúng</td><td>Tư liệu lịch sử–văn hóa</td></tr>
+<tr><td>Quan sát và vật lý kiểm tra mô hình vũ trụ học</td><td>Đúng</td><td>Nền tảng phương pháp khoa học hiện đại</td></tr></tbody></table></div>
+<h2 id="sec-11">11. Điều chưa biết</h2>
+<p>“Trước Big Bang” có ý nghĩa vật lý không? Đa vũ trụ? Toàn thể hữu hạn hay vô hạn? Không-thời gian liên tục hay rời rạc ở quy mô Planck? Vật chất tối là hạt, trường hay cơ chế hấp dẫn khác? Năng lượng tối là hằng số hay biến đổi? Lạm phát có thật xảy ra? Thống nhất hấp dẫn–lượng tử? Sự sống ngoài Trái Đất phổ biến không? Trạng thái: giãn nở ESTABLISHED; lịch sử nóng đậm đặc ESTABLISHED; tuổi 13,8 tỷ năm và ΛCDM WELL_SUPPORTED; lạm phát SUPPORTED chưa rõ cơ chế; bản chất vật chất/năng lượng tối UNRESOLVED; năng lượng tối biến đổi DEBATED; đa vũ trụ SPECULATIVE; sự sống ngoài Trái Đất UNRESOLVED.</p>
+<h2 id="sec-12">12. Kiến thức liên quan</h2>
+<p>Nền tảng: Universe · Cosmos · <a href="/vi/wiki/reality/">Hiện thực</a> · Space · Time · Spacetime · Matter · Energy. Nguồn gốc: Big Bang · Inflation · Nucleosynthesis · Recombination · Dark Ages · Reionization. Cấu trúc: Observable Universe · Galaxy · Cosmic Web. Thành phần: Dark Matter · Dark Energy · CMB. Động lực: Expansion · Hubble Constant · General Relativity. Chưa giải quyết: Hubble Tension · Quantum Gravity · Multiverse. Con người: Anthropic Principle · Astrobiology · Philosophy of Cosmology. Cosmology bao quát nhưng không biến mọi ngành thành nhánh trực thuộc; đây là hệ thống nhiều liên hệ, không cây phân cấp đơn tuyến.</p>
+<h2 id="sec-13">13. Tài liệu tham khảo</h2><ul>
+<li><a href="https://science.nasa.gov/universe/overview/">NASA Science — Universe Overview</a></li>
+<li><a href="https://science.nasa.gov/dark-energy/">NASA Science — Dark Energy</a></li>
+<li><a href="https://science.nasa.gov/universe/overview/building-blocks/">NASA Science — The Universe's Building Blocks</a></li>
+<li><a href="https://www.esa.int/Science_Exploration/Space_Science/Planck">ESA — Planck and the Cosmic Microwave Background</a></li>
+<li><a href="https://www.desi.lbl.gov/">DESI — Dark Energy Spectroscopic Instrument</a></li>
+<li><a href="https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/">Berkeley Lab — New DESI Results Strengthen Hints That Dark Energy May Evolve (2025)</a></li>
+<li>Rigveda 10.129 (Nasadiya Sukta); Upanishads; Popol Vuh; Đạo Đức Kinh; Kinh Dịch; Sáng Thế Ký; Qur'an; kinh điển Phật giáo và Jain — nghiên cứu qua bản dịch có chú giải, đối chiếu niên đại và bối cảnh.</li></ul>
+<p>Đưa nguồn vào danh mục không có nghĩa mọi mệnh đề trong nguồn đều được khoa học hiện đại xác nhận.</p>
+<h2 id="sec-14">14. Thảo luận</h2>
+<p>Quan sát nào quyết định nhất cho bản chất năng lượng tối? Giả định nào khác nhau giữa các mô hình lạm phát? Dữ liệu có độc lập không? Phần nào đã thống nhất dù cơ chế còn tranh luận? Gửi phản ví dụ, sửa nguồn qua khung góp ý dưới bài.</p>
+<h2 id="sec-15">15. Lịch sử định nghĩa và quản trị</h2>
+<p>CE-SCI-000001 · V4.2 (2026-12-17) · Scientific Knowledge Standard v1.0 · Editorial status: published, chờ phản biện khoa học. Định nghĩa ngành ESTABLISHED; mô hình chuẩn WELL_SUPPORTED trong phạm vi quan sát; vấn đề mở ghi đúng trạng thái. Mọi thay đổi định nghĩa phải ghi phiên bản, lý do, bằng chứng. CarboEvera không tuyên bố định nghĩa gốc của mình là chuẩn khoa học bên ngoài.</p>
+</article><div class="controls"><button type="button" onclick="window.print()">In / Lưu PDF</button></div><div class="rv-wrap" id="wiki-discussion" data-title="Vũ trụ học · V4.2" data-path="/vi/wiki/cosmology/" data-lang="vi" data-sending="Đang gửi…" data-copy="Sao chép góp ý" data-copied="Đã sao chép!" data-limit-left="Hôm nay bạn còn {n}/3 lượt gửi góp ý" data-limit-reached="Bạn đã gửi 3 góp ý hôm nay — cảm ơn bạn! Hẹn bạn ngày mai nhé.">
+<button class="btn btn-ink rv-toggle" type="button" aria-expanded="false" aria-controls="rvPanel">✏️ Góp ý sửa trang này</button>
+<div class="rv-panel" id="rvPanel" hidden>
+<p class="rv-intro">Bạn thấy chỗ nào sai khoa học, câu chữ chưa tự nhiên, hoặc khó hiểu? Hãy chỉ đúng đoạn đó — góp ý của bạn đến thẳng tác giả. Mẹo: bôi chọn đoạn văn trên trang trước, rồi mở khung này, đoạn văn sẽ tự được điền sẵn.</p>
+<form class="rv-form" novalidate><p>Không gửi thông tin cá nhân.</p>
+
+<input class="rv-input rv-name" id="rvName" type="hidden">
+<label class="rv-label" for="rvPassage">Đoạn văn</label>
+<textarea class="rv-input rv-passage" id="rvPassage" rows="3" required placeholder="Dán nguyên văn câu hoặc đoạn cần sửa"></textarea>
+<label class="rv-label" for="rvProblem">Có vấn đề gì?</label>
+<textarea class="rv-input rv-problem" id="rvProblem" rows="3" required placeholder="Chỗ nào sai, chưa rõ, hoặc có thể tốt hơn?"></textarea>
+<label class="rv-label" for="rvRewrite">Câu viết lại gợi ý (không bắt buộc)</label>
+<textarea class="rv-input rv-rewrite" id="rvRewrite" rows="3" placeholder="Bạn sẽ viết lại thế nào?"></textarea>
+<div class="rv-grid">
+<div><label class="rv-label" for="rvSeverity">Mức độ</label>
+<select class="rv-input rv-severity" id="rvSeverity"><option value="Critical">Nghiêm trọng</option><option value="Important">Quan trọng</option><option value="Minor">Nhỏ</option></select></div>
+<div><label class="rv-label" for="rvCategory">Nhóm góp ý</label>
+<select class="rv-input rv-category" id="rvCategory"><option value="Science accuracy">Độ đúng khoa học</option><option value="Wording & language">Câu chữ & ngôn ngữ</option><option value="Story & clarity">Câu chuyện & độ rõ</option><option value="Other">Khác</option></select></div>
+</div>
+<input class="rv-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="rv-note">Đoạn văn và mục “Có vấn đề gì?” là bắt buộc.</p>
+<div class="rv-actions"><button class="btn btn-gold rv-send" type="submit">Gửi góp ý</button><span class="rv-note rv-limit" aria-live="polite" style="margin-top:0"></span></div>
+</form>
+<div class="rv-success" hidden tabindex="-1"><strong>Cảm ơn bạn — góp ý đã được gửi.</strong><br>Tác giả đọc mọi góp ý. Những sửa chữa được chấp nhận sẽ được áp dụng vào bản đọc.<br><button class="btn btn-ink rv-another" type="button" style="margin-top:10px">Gửi góp ý khác</button></div>
+<div class="rv-error" hidden><strong>Đã xảy ra lỗi và góp ý chưa được gửi.</strong><br><button class="btn btn-ink rv-copy" type="button" style="margin-top:10px">Sao chép góp ý</button> <a href="/vi/feedback/">hoặc dùng biểu mẫu góp ý</a></div>
+</div>
+</div>
+
+<script>
+(function(){
+var root=document.querySelector('.rv-wrap');if(!root)return;
+var toggle=root.querySelector('.rv-toggle'),panel=root.querySelector('.rv-panel'),form=root.querySelector('.rv-form');
+var passage=root.querySelector('.rv-passage'),problem=root.querySelector('.rv-problem');
+var sendBtn=root.querySelector('.rv-send'),successBox=root.querySelector('.rv-success'),errorBox=root.querySelector('.rv-error');
+var limitNote=root.querySelector('.rv-limit');
+var capturedSel='';
+var RV_TOK=[];
+function rvToken(){try{return RV_TOK.map(function(c){return atob(c.split('').reverse().join(''));}).join('');}catch(e){return '';}}
+function todayStr(){var d=new Date();function p(x){return (x<10?'0':'')+x;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function readLimit(){try{var o=JSON.parse(localStorage.getItem('ce-review-limit')||'{}');if(o&&o.date===todayStr()&&typeof o.count==='number')return o.count;}catch(e){}return 0;}
+function writeLimit(n){try{localStorage.setItem('ce-review-limit',JSON.stringify({date:todayStr(),count:n}));}catch(e){}}
+function updateLimitUI(){
+  var left=3-readLimit();
+  if(left<=0){sendBtn.disabled=true;limitNote.textContent=root.dataset.limitReached;}
+  else{sendBtn.disabled=false;limitNote.textContent=root.dataset.limitLeft.replace('{n}',String(left));}
+}
+function captureSel(){try{var s=window.getSelection?String(window.getSelection()):'';if(s&&s.trim())capturedSel=s.trim();}catch(e){}}
+toggle.addEventListener('mousedown',captureSel);
+toggle.addEventListener('touchstart',captureSel,{passive:true});
+toggle.addEventListener('click',function(){
+  var open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(open){try{if(window.CEAnalytics){var _p=root.dataset.path||'';var _cid;var _m=_p.match(/sagas\/(saga-\d{3})/);if(_m)_cid=_m[1];else if(/\/preface\//.test(_p))_cid='preface';else if(/\/read\//.test(_p))_cid=(root.dataset.lang==='en')?'preview-vol-000':'ch-000-001';var _pl={feedback_kind:'passage_review',surface:'review_panel'};if(_cid)_pl.content_id=_cid;CEAnalytics.track('feedback_open',_pl);}}catch(e){}captureSel();if(capturedSel&&!passage.value.trim()){passage.value=capturedSel;}updateLimitUI();passage.focus();}
+});
+function fields(){
+  return {
+    name:root.querySelector('.rv-name').value.trim()||'(not given)',
+    cat:root.querySelector('.rv-category').value,
+    sev:root.querySelector('.rv-severity').value,
+    rewrite:root.querySelector('.rv-rewrite').value.trim()||'(none)',
+    ts:new Date().toISOString()
+  };
+}
+function buildMessage(){
+  var f=fields();
+  return 'Reviewer: '+f.name+'\nPage: '+root.dataset.title+' ('+root.dataset.path+')\nURL: https://carboevera.com'+root.dataset.path+'\nLanguage: '+root.dataset.lang+'\nCategory: '+f.cat+'\nSeverity: '+f.sev+'\nTimestamp: '+f.ts+'\n\nPassage:\n'+passage.value.trim()+'\n\nWhat is wrong:\n'+problem.value.trim()+'\n\nSuggested rewrite:\n'+f.rewrite;
+}
+function buildIssueBody(){
+  var f=fields();
+  var quoted=passage.value.trim().split('\n').map(function(l){return '> '+l;}).join('\n');
+  return '**Reviewer:** '+f.name+'\n**Page:** '+root.dataset.title+' ('+root.dataset.path+')\n**URL:** https://carboevera.com'+root.dataset.path+'\n**Language:** '+root.dataset.lang+'\n**Category:** '+f.cat+'\n**Severity:** '+f.sev+'\n**Timestamp:** '+f.ts+'\n\n## Passage\n\n'+quoted+'\n\n## What is wrong\n\n'+problem.value.trim()+'\n\n## Suggested rewrite\n\n'+f.rewrite+'\n\n---\nSubmitted from the in-page review form on carboevera.com.';
+}
+function tryGitHub(){
+  var tok=rvToken();if(!tok)return Promise.reject(new Error('no token'));
+  return fetch('https://api.github.com/repos/ddtbnt/carboevera-site/issues',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({title:'Review: '+root.dataset.title+' ('+root.dataset.path+')',labels:['review','site-review'],body:buildIssueBody()})})
+  .then(function(res){if(res.status===201)return true;throw new Error('gh '+res.status);});
+}
+function tryEmail(){
+  var payload={_subject:'CarboEvera review: '+root.dataset.title+' ('+root.dataset.path+')',message:buildMessage()};
+  return fetch('https://formsubmit.co/ajax/ddtbnt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  .then(function(res){return res.json().catch(function(){return {};}).then(function(data){return {ok:res.ok,data:data};});})
+  .then(function(r){if(r.ok&&(r.data.success===true||r.data.success==='true'))return true;throw new Error('mail');});
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(root.querySelector('.rv-honey').value){form.hidden=true;successBox.hidden=false;return;}
+  if(!passage.value.trim()){passage.focus();return;}
+  if(!problem.value.trim()){problem.focus();return;}
+  if(readLimit()>=3){updateLimitUI();return;}
+  errorBox.hidden=true;
+  sendBtn.disabled=true;var oldLabel=sendBtn.textContent;sendBtn.textContent=root.dataset.sending;
+  function done(ok){
+    sendBtn.textContent=oldLabel;
+    if(ok){writeLimit(readLimit()+1);form.hidden=true;successBox.hidden=false;successBox.focus&&successBox.focus();updateLimitUI();}
+    else{sendBtn.disabled=false;errorBox.hidden=false;updateLimitUI();}
+  }
+  tryGitHub().then(function(){done(true);}).catch(function(){tryEmail().then(function(){done(true);}).catch(function(){done(false);});});
+});
+root.querySelector('.rv-copy').addEventListener('click',function(){
+  var btn=this,txt=buildMessage();
+  function done(){btn.textContent=root.dataset.copied;setTimeout(function(){btn.textContent=root.dataset.copy;},2500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+});
+root.querySelector('.rv-another').addEventListener('click',function(){
+  form.reset();form.hidden=false;successBox.hidden=true;errorBox.hidden=true;updateLimitUI();passage.focus();
+});
+updateLimitUI();
+})();
+</script>
+
+
+</div></section></main><script>
+(function(){
+var reader=document.getElementById('scrollReader');
+var paras=Array.prototype.slice.call(reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap')).map(function(p){return p.outerHTML;});
+/* V3.8: modes continuous/page/comic from shared preferences; Continuous is the default everywhere */
+var mode='continuous';
+try{var _p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(_p&&_p.reader&&['continuous','page','comic'].indexOf(_p.reader.mode)>=0)mode=_p.reader.mode;else{var _l=localStorage.getItem('ce-read-mode');if(_l==='book')mode='page';else if(_l==='comic')mode='comic';}}catch(e){}
+var userChoseMode=true;
+function deviceDefaultMode(){return 'continuous';}
+var anchorIdx=0;
+function currentAnchor(){
+  if(mode!=='continuous'){var flat=0;for(var i=0;i<pageIdx&&i<pages.length;i++)flat+=pages[i].length;return flat;}
+  var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');var y=window.scrollY+120;
+  for(var j=0;j<ps.length;j++){if(ps[j].getBoundingClientRect().top+window.scrollY>=y-40)return j;}
+  return ps.length-1;
+}
+function gotoAnchor(idx){
+  anchorIdx=Math.max(0,Math.min(paras.length-1,idx||0));
+  if(mode==='continuous'){var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');if(ps[anchorIdx])window.scrollTo(0,ps[anchorIdx].getBoundingClientRect().top+window.scrollY-90);}
+  else{paginate();var flat=0;pageIdx=0;for(var i=0;i<pages.length;i++){if(anchorIdx<flat+pages[i].length){pageIdx=i;break;}flat+=pages[i].length;}render();}
+}
+/* Bookmarks + reading position (separate from preferences; never erased by appearance resets) */
+var RKEY='carboevera.reading.v1';
+function loadReading(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){return {}}}
+var _ceT0=window.__CE_T0||Date.now();var _ceFired={};
+function ceTrack(n,p){try{if(!window.CEAnalytics){document.addEventListener("DOMContentLoaded",function(){try{if(window.CEAnalytics)CEAnalytics.track(n,p);}catch(e){}});return;}CEAnalytics.track(n,p);}catch(e){}}
+function ceMode(){return document.body.classList.contains("focus-mode")?"focus":mode;}
+function ceComplete(){try{if(_ceFired.done)return;_ceFired.done=1;var dur=Date.now()-_ceT0;if(window.CE_ROUTE_TYPE==="preface")ceTrack("preface_complete",{duration_ms:dur});else ceTrack("chapter_complete",{content_id:window.CE_CONTENT_ID||undefined,duration_ms:dur,reading_mode:ceMode()});}catch(e){}}
+function ceProgress(ratio){try{if(!(ratio>=0))return;ratio=Math.min(1,ratio);if(window.CE_ROUTE_TYPE!=="preface"){[25,50,75].forEach(function(b){if(ratio>=b/100&&!_ceFired["p"+b]){_ceFired["p"+b]=1;ceTrack("chapter_progress",{content_id:window.CE_CONTENT_ID||undefined,progress_bucket:String(b),reading_mode:ceMode()});}});}if(ratio>=0.95)ceComplete();}catch(e){}}
+function ceScrollRatio(){try{var r=reader.getBoundingClientRect();var vh=window.innerHeight||1;if(r.height<=0)return 0;return Math.max(0,Math.min(1,(vh-r.top)/r.height));}catch(e){return 0;}}
+try{var _cePs=reader.querySelectorAll("p");var _ceLast=_cePs[_cePs.length-1];if(_ceLast&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&mode==="continuous")ceComplete();});},{threshold:0.5}).observe(_ceLast);}}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}});
+var _actDone=false;
+function saveReading(){var all=loadReading();var h=document.documentElement;all[location.pathname]={chapterId:location.pathname,locale:document.documentElement.lang,anchor:currentAnchor(),ratio:h.scrollTop/((h.scrollHeight-h.clientHeight)||1),bookmarked:bookmarked,ts:Date.now()};try{localStorage.setItem(RKEY,JSON.stringify(all))}catch(e){}if(!_actDone&&window.CE_act){_actDone=true;try{CE_act('read');}catch(e){}}}
+var savedPos=loadReading()[location.pathname];
+var bookmarked=!!(savedPos&&savedPos.bookmarked);
+var bmBtn=document.getElementById('bookmarkBtn');
+function paintBookmark(){if(bmBtn){bmBtn.setAttribute('aria-pressed',String(bookmarked));bmBtn.textContent=bookmarked?'🔖 Đã đánh dấu':'🔖 Đánh dấu';}}
+if(bmBtn)bmBtn.addEventListener('click',function(){bookmarked=!bookmarked;paintBookmark();saveReading();});
+paintBookmark();
+if(savedPos&&savedPos.anchor>0){var rb=document.getElementById('resumeBanner');if(rb){rb.hidden=false;document.getElementById('resumeText').textContent='Chào mừng bạn quay lại — đọc tiếp chỗ cũ nhé?';
+document.getElementById('resumeBtn').addEventListener('click',function(){rb.hidden=true;gotoAnchor(savedPos.anchor);});
+document.getElementById('resumeDismiss').addEventListener('click',function(){rb.hidden=true;});}}
+var saveT;addEventListener('scroll',function(){clearTimeout(saveT);saveT=setTimeout(saveReading,400);try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveReading();});
+/* Focus overlay (independent of theme/mode; session-scoped) */
+var focusBtn=document.getElementById('focusBtn'),focusExit=document.getElementById('focusExit'),lastFocusEl=null;
+function setFocus(on){var _was=document.body.classList.contains("focus-mode");document.body.classList.toggle('focus-mode',on);if(focusBtn)focusBtn.setAttribute('aria-pressed',String(on));if(on){lastFocusEl=document.activeElement;if(focusExit)focusExit.focus();}else if(lastFocusEl)lastFocusEl.focus();if(_was!==on)ceTrack("reading_mode_change",{from_mode:on?mode:"focus",to_mode:on?"focus":mode,content_id:window.CE_CONTENT_ID||undefined});}
+if(focusBtn)focusBtn.addEventListener('click',function(){setFocus(!document.body.classList.contains('focus-mode'));});
+if(focusExit)focusExit.addEventListener('click',function(){setFocus(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('focus-mode'))setFocus(false);});
+/* Settings panel */
+var sBtn=document.getElementById('settingsBtn'),sPanel=document.getElementById('settingsPanel');
+if(sBtn)sBtn.addEventListener('click',function(){var open=sPanel.hidden;sPanel.hidden=!open;sBtn.setAttribute('aria-expanded',String(open));});
+window.CE_reflow=function(){var a=currentAnchor();if(mode!=='continuous'){paginate();gotoAnchor(a);}else gotoAnchor(a);};
+window.CE_applyMode=function(m){if(m&&m!==mode)setMode(m,false);};
+var pages=[],pageIdx=0;
+function isSpread(){return window.innerWidth>=900 && (window.innerWidth/window.innerHeight)>=1.05;}
+function pageHeight(){return Math.max(320, Math.min(window.innerHeight*0.62, 760));}
+function paginate(){
+  var meas=document.createElement('div');
+  meas.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;';
+  var w = mode==='page' ? (isSpread()? Math.min(1020,window.innerWidth-32)/2-70 : Math.min(1020,window.innerWidth-32)-70) : Math.min(760,window.innerWidth-32)-70;
+  meas.style.width=Math.max(240,w)+'px';
+  var cs=getComputedStyle(document.documentElement);
+  meas.style.fontFamily=cs.getPropertyValue('--font-read')||'Georgia,serif';
+  meas.style.lineHeight=cs.getPropertyValue('--reader-lh')||'1.75';
+  var size=parseFloat(getComputedStyle(reader).fontSize)||20;
+  meas.style.fontSize=size+'px';
+  document.body.appendChild(meas);
+  pages=[]; var cur=[],h=0,limit=pageHeight()-90;
+  paras.forEach(function(html){meas.innerHTML=html;var ph=meas.offsetHeight+size*1.2;if(h+ph>limit&&cur.length){pages.push(cur);cur=[];h=0;}cur.push(html);h+=ph;});
+  if(cur.length)pages.push(cur);
+  document.body.removeChild(meas);
+  if(pageIdx>=pages.length)pageIdx=pages.length-1; if(pageIdx<0)pageIdx=0;
+}
+function step(){return (mode==='page'&&isSpread())?2:1;}
+function render(anim){
+  var pagedWrap=document.getElementById('pagedWrap'),bookStage=document.getElementById('bookStage'),comicStage=document.getElementById('comicStage');
+  if(mode==='continuous'){reader.hidden=false;pagedWrap.hidden=true;return;}
+  reader.hidden=true;pagedWrap.hidden=false;
+  paginate();
+  var info=document.getElementById('pageInfo');
+  if(mode==='page'){
+    bookStage.hidden=false;comicStage.hidden=true;
+    var book=document.getElementById('bookEl');var spread=isSpread();
+    book.className='book'+(spread?' spread':'')+(anim==='next'?' flip-next':anim==='prev'?' flip-prev':'');
+    var html='<div class="page">'+pages[pageIdx].join('')+'<span class="pageno">'+(pageIdx+1)+'</span></div>';
+    if(spread&&pages[pageIdx+1])html+='<div class="page">'+pages[pageIdx+1].join('')+'<span class="pageno">'+(pageIdx+2)+'</span></div>';
+    book.innerHTML=html;
+    info.textContent=spread&&pages[pageIdx+1]?('Trang '+(pageIdx+1)+'–'+(pageIdx+2)+' / '+pages.length):('Trang '+(pageIdx+1)+' / '+pages.length);
+  }else{
+    bookStage.hidden=true;comicStage.hidden=false;
+    var cp=document.getElementById('comicPage');
+    cp.innerHTML=pages[pageIdx].join('');
+    if(anim){cp.classList.add(anim==='next'?'slide-r':'slide-l');setTimeout(function(){cp.classList.remove('slide-r','slide-l');},60);}
+    info.textContent='Trang '+(pageIdx+1)+' / '+pages.length;
+  }
+  document.getElementById('prevPage').disabled=pageIdx<=0;
+  document.getElementById('nextPage').disabled=pageIdx+step()>=pages.length;
+  var bar=document.getElementById('readProgress'); if(bar)bar.style.width=((pageIdx+1)/pages.length*100)+'%';
+  try{ceProgress(Math.min(1,(pageIdx+step())/pages.length));}catch(e){}
+}
+function go(dir){var n=pageIdx+dir*step();if(n<0||n>=pages.length)return;pageIdx=n;render(dir>0?'next':'prev');}
+document.getElementById('nextPage').addEventListener('click',function(){go(1);});
+document.getElementById('prevPage').addEventListener('click',function(){go(-1);});
+document.getElementById('tapNext').addEventListener('click',function(){go(1);});
+document.getElementById('tapPrev').addEventListener('click',function(){go(-1);});
+document.addEventListener('keydown',function(e){if(mode==='continuous')return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+var tx=null;
+document.getElementById('pagedWrap').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('pagedWrap').addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)go(dx<0?1:-1);tx=null;},{passive:true});
+function setMode(m,save){var _from=mode;var a=currentAnchor();mode=m;if(save&&window.CE_prefs)CE_prefs.setMode(m);document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});gotoAnchor(a);saveReading();if(save&&_from!==m)ceTrack("reading_mode_change",{from_mode:_from,to_mode:m,content_id:window.CE_CONTENT_ID||undefined});}
+document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true);});});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var a=currentAnchor();if(mode!=='continuous')render();gotoAnchor(a);},180);});
+document.addEventListener('click',function(e){if(e.target.closest('[data-size]')){setTimeout(function(){if(mode!=='continuous')render();},30);}});
+setMode(mode,false);
+})();
+</script>
+
+<footer class="site"><div class="wrap foot">
+<div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Đọc miễn phí · Mọi quyền được bảo lưu.</div>
+<div><a href="/vi/dashboard/">Hành trình của tôi</a> · <a href="/vi/stats/">📊 Thống kê trang web</a> · <a href="/vi/about/">Giới thiệu &amp; riêng tư</a> · <a href="/vi/adventure/">Chơi &amp; Khám phá</a> · <a href="/vi/feedback/">Góp ý độc giả</a></div>
+</div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
+<script src="/icons-data.js" defer></script>
+<script src="/reader.js" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
+</body></html>
