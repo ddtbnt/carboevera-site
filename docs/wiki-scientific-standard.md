@@ -1247,6 +1247,11 @@ If the requested conclusion cannot be established from available evidence, the A
 - `canonical` tự thân + `hreflang` vi/en/fr/x-default đủ bộ, mỗi ngôn ngữ canonical về chính nó.
 - JSON-LD DefinedTerm/Breadcrumb khớp mã thuật ngữ, tên và description của bài.
 
+### 21.5. Link tên nước và tổ chức quốc tế (chốt 2026-12-17)
+- Tên **nước/nền văn minh** và **tổ chức quốc tế** (NASA, ESA, IAU, UNESCO, Liên Hợp Quốc…) ở **lần xuất hiện đầu tiên** trong thân bài phải link tới đúng trang **Wikipedia tiếng Anh** (`en.wikipedia.org/wiki/…`), mở tab mới, `rel="noopener"`.
+- Mỗi thực thể chỉ link **một lần** trên một trang — không link lặp dày; không gắn link trong heading, menu, caption ảnh, metadata hay bên trong link sẵn có. Tên người trùng tên chương trình/tổ chức (vd Copernicus) không tự động link.
+- Công cụ chuẩn: `tools/wiki_entity_links.py` (idempotent); chạy sau mỗi lần generate, kiểm tra URL đích tồn tại.
+
 ### 21.4. Kiểm chứng trước khi báo xong
 - Kiểm DOM live (không chỉ file local): đếm h1/h2/h3, đoạn dài nhất, số list/table, robots/description/canonical/hreflang.
 - Công cụ chuẩn: `tools/wiki_seo_fix.py` (idempotent) trong repo carboevera-site; chạy sau mỗi lần generate bài Wiki khoa học.

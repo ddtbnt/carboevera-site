@@ -93,7 +93,7 @@ Khi sửa bài: giữ bản cũ, ghi claim nào đổi + vì sao, cập nhật b
 - [ ] Không trộn hệ phân loại; đơn vị thời gian ≠ đơn vị đá ≠ tuổi mẫu đo; formal/informal đúng; ranh giới địa lý nêu tiêu chí; bản đồ/ảnh có metadata; đã xét bằng chứng khu vực.
 - [ ] URL nguồn mở được đúng tài liệu; tác giả/viện rõ; ngày/version ghi; nguồn đỡ đúng câu; kết luận quan trọng không dựa một nguồn thứ cấp.
 - [ ] Đủ 15 thành phần; ngôn ngữ chính xác dễ hiểu; link bài liên quan; câu hỏi thảo luận cụ thể; version/review metadata đầy đủ.
-- [ ] Tách đoạn/SEO (§21): không đoạn >450 ký tự, liệt kê thành list/table thật, 1 h1 đầu trang, h2 sec-1..15 + h3 có id, robots index,follow, description/og/twitter khớp bài, canonical + hreflang đủ, đã chạy wiki_seo_fix.py và kiểm DOM live; mọi mục `<li>` viết hoa chữ đầu (trừ pH/mRNA/e.g./i.e.).
+- [ ] Tách đoạn/SEO (§21): không đoạn >450 ký tự, liệt kê thành list/table thật, 1 h1 đầu trang, h2 sec-1..15 + h3 có id, robots index,follow, description/og/twitter khớp bài, canonical + hreflang đủ, đã chạy wiki_seo_fix.py và kiểm DOM live; mọi mục `<li>` viết hoa chữ đầu (trừ pH/mRNA/e.g./i.e.); tên nước/tổ chức quốc tế lần đầu xuất hiện link Wikipedia tiếng Anh, mỗi thực thể 1 link/trang (wiki_entity_links.py).
 
 Check tới hạn thất bại phải xử lý hoặc ghi rõ trước khi publish.
 
