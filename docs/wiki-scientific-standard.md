@@ -1232,6 +1232,7 @@ If the requested conclusion cannot be established from available evidence, the A
 - Liệt kê ngăn bằng dấu chấm phẩy (≥3 mục) phải thành danh sách thật `<ul>/<ol><li>`, không để trong một đoạn văn.
 - Bảng so sánh/phân loại dùng `<table>` có `<th scope>`, không viết thành đoạn văn ngăn bằng dấu chấm phẩy.
 - Không dùng `<br>` để giả lập đoạn; mỗi ý một `<p>`, mỗi mục một `<li>`.
+- **Mỗi mục gạch đầu dòng/chấm tròn/số thứ tự (`<li>`) phải viết hoa chữ cái đầu tiên** (chốt 2026-12-17); chỉ giữ ngoại lệ casing có nghĩa khoa học như `pH`, `mRNA`, `e.g.`, `i.e.`.
 - Bài chỉ chứa nội dung bài + menu mục lớn (Đầu/Mục lục/Giữa/Cuối); kho/liên quan trải dài không gắn dưới thân bài.
 
 ### 21.2. Heading hierarchy

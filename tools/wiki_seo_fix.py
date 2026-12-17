@@ -7,6 +7,9 @@ Idempotent post-processor for generated article HTML:
 - h3 subsections get stable anchor ids.
 - Long wall paragraphs split into short <p> chunks; semicolon enumerations
   become real <ul> lists. Article region only; figures/nav untouched.
+- Every bullet/numbered list item (<li>) starts with a capital letter
+  (chốt Thọ 2026-12-17), except terms whose casing is meaningful
+  (pH, mRNA, e.g., i.e.).
 Run: python3 tools/wiki_seo_fix.py
 """
 import re
@@ -16,7 +19,7 @@ import unicodedata
 
 BASE = Path(__file__).resolve().parents[1]
 HOST = "https://carboevera.com"
-SLUGS = ("astronomy", "cosmology", "planetary-science")
+SLUGS = ("astronomy", "cosmology", "planetary-science", "geography")
 LOCALES = ("vi", "en", "fr")
 OG_LOCALE = {"vi": "vi_VN", "en": "en_US", "fr": "fr_FR"}
 
@@ -72,6 +75,27 @@ def split_paragraph(attrs, inner):
                    for i, c in enumerate(chunks))
 
 
+# Terms whose initial casing is meaningful; never force-capitalise these.
+KEEP_CASE = ("pH", "mRNA", "tRNA", "rRNA", "e.g.", "i.e.", "etc.")
+
+
+def capitalise_li(match):
+    """Bullet/numbered item must start with a capital letter (§21.1)."""
+    attrs, inner = match.group(1), match.group(2)
+    # Walk past leading tags/entities/quotes to the first real character.
+    pos = 0
+    while True:
+        tag = re.match(r"\s*(?:<[^>]+>|&[a-zA-Z#0-9]+;|[\s\"“«'(\u2018])", inner[pos:])
+        if not tag:
+            break
+        pos += tag.end()
+    if pos >= len(inner) or not inner[pos].isalpha():
+        return match.group(0)  # starts with a digit/symbol: leave as is
+    if inner[pos:].startswith(KEEP_CASE):
+        return match.group(0)
+    return f"<li{attrs}>{inner[:pos]}{inner[pos].upper()}{inner[pos+1:]}</li>"
+
+
 def fix_article(html):
     m = re.search(r'(<article class="reader" id="scrollReader">)(.*?)(</article>)',
                   html, re.S)
@@ -96,6 +120,7 @@ def fix_article(html):
     art = re.sub(r"<p([^>]*)>(.*?)</p>",
                  lambda mm: split_paragraph(mm.group(1), mm.group(2)),
                  art, flags=re.S)
+    art = re.sub(r"<li([^>]*)>(.*?)</li>", capitalise_li, art, flags=re.S)
     return html[:m.start(2)] + art + html[m.end(2):]
 
 
