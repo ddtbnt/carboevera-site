@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- geography-explorer v20261217-geo2: restore view-tree, fix JS init -->
-<script>(function(){try{var v="20261217-geo2";if(location.search.indexOf("v="+v)<0&&sessionStorage.getItem("geoExplorerV")!==v){sessionStorage.setItem("geoExplorerV",v);location.replace(location.pathname+"?v="+v+location.hash);}}catch(e){}})();</script>
+<!-- geography-explorer v20261217-geo3: restore view-tree, fix JS init -->
+<script>(function(){try{var v="20261217-geo3";if(location.search.indexOf("v="+v)<0&&sessionStorage.getItem("geoExplorerV")!==v){sessionStorage.setItem("geoExplorerV",v);location.replace(location.pathname+"?v="+v+location.hash);}}catch(e){}})();</script>
 <title>CarboEvera — GEOGRAPHY · Cây Tri Thức & Cây Lịch sử Địa chất Trái Đất</title>
 <style>
   :root {
@@ -318,6 +318,7 @@
       --text-primary:#F2F4F7; --text-secondary:#B8C0CC; --text-muted:#8496B3;
       --accent:#E8B34B; --accent-text:#171106; --accent-soft:#151A21; --chip-border:#2A313B;
     }
+    html,body{height:auto!important;overflow:visible!important}
     body{font-family:&quot;Inter&quot;,system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;font-size:16px;line-height:1.6}
     .font-serif-title,h1,h2,h3{font-family:&quot;Fraunces&quot;,Georgia,serif}
     body {
@@ -353,7 +354,7 @@
     .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
   &lt;/style&gt;
 &lt;/head&gt;
-&lt;body class=&quot;h-screen overflow-hidden flex flex-col&quot;&gt;
+&lt;body class=&quot;flex flex-col&quot;&gt;
 
   &lt;!-- Header --&gt;
   &lt;header class=&quot;shrink-0 z-20 border-b&quot; style=&quot;background: var(--bg-header); color: var(--text-header); border-color: var(--border-color);&quot;&gt;
@@ -367,7 +368,7 @@
             &lt;h1 class=&quot;font-serif-title text-base sm:text-lg font-semibold leading-tight truncate&quot;&gt;Cây Lịch sử Địa chất Trái Đất&lt;/h1&gt;
             &lt;span class=&quot;px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide whitespace-nowrap&quot; style=&quot;background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);&quot;&gt;ICS v2026/06&lt;/span&gt;
           &lt;/div&gt;
-          &lt;p class=&quot;text-[11px] sm:text-xs mt-0.5 truncate&quot; style=&quot;color: var(--text-header-muted);&quot;&gt;Cây phân cấp đầy đủ tới cấp Kỳ / Bậc · Mặc định hiển thị 4 Liên đại.&lt;/p&gt;
+          &lt;p class=&quot;text-[11px] sm:text-xs mt-0.5 truncate&quot; style=&quot;color: var(--text-header-muted);&quot;&gt;Cây phân cấp đầy đủ tới cấp Kỳ / Bậc · Mặc định mở rộng toàn bộ cây.&lt;/p&gt;
         &lt;/div&gt;
       &lt;/div&gt;
 
@@ -412,9 +413,9 @@
   &lt;/header&gt;
 
   &lt;!-- Main Workspace --&gt;
-  &lt;div class=&quot;flex-1 min-h-0 flex overflow-hidden relative&quot;&gt;
+  &lt;div class=&quot;flex items-start relative&quot;&gt;
     &lt;!-- Tree Column --&gt;
-    &lt;main id=&quot;treeScroll&quot; class=&quot;flex-1 overflow-y-auto scrollbar-thin p-4 sm:p-6&quot;&gt;
+    &lt;main id=&quot;treeScroll&quot; class=&quot;flex-1 min-w-0 p-4 sm:p-6&quot;&gt;
       &lt;div class=&quot;max-w-5xl mx-auto space-y-4&quot;&gt;
         &lt;!-- Summary Count Bar --&gt;
         &lt;div id=&quot;countStrip&quot; class=&quot;grid grid-cols-5 gap-2 text-center&quot;&gt;&lt;/div&gt;
@@ -436,7 +437,7 @@
 
     &lt;!-- Wiki Inspector Drawer --&gt;
     &lt;div id=&quot;drawerBackdrop&quot; class=&quot;fixed inset-0 bg-slate-900/35 z-30 hidden lg:hidden&quot;&gt;&lt;/div&gt;
-    &lt;aside id=&quot;wikiDrawer&quot; class=&quot;drawer surface fixed lg:static inset-y-0 right-0 z-40 w-full max-w-md lg:w-[400px] border-l shadow-xl lg:shadow-none flex flex-col translate-x-full lg:translate-x-0 shrink-0&quot;&gt;
+    &lt;aside id=&quot;wikiDrawer&quot; class=&quot;drawer surface fixed lg:sticky lg:top-0 inset-y-0 right-0 z-40 w-full max-w-md lg:w-[400px] border-l shadow-xl lg:shadow-none flex flex-col translate-x-full lg:translate-x-0 shrink-0 self-start&quot;&gt;
       &lt;div class=&quot;px-5 py-4 border-b flex items-center justify-between shrink-0&quot; style=&quot;border-color: var(--border-color);&quot;&gt;
         &lt;div class=&quot;min-w-0&quot;&gt;
           &lt;div id=&quot;drawerRank&quot; class=&quot;text-[11px] font-semibold uppercase tracking-wider text-dim&quot;&gt;Bách khoa tri thức&lt;/div&gt;
@@ -446,7 +447,7 @@
           &lt;i data-lucide=&quot;x&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;
         &lt;/button&gt;
       &lt;/div&gt;
-      &lt;div id=&quot;drawerBody&quot; class=&quot;flex-1 overflow-y-auto scrollbar-thin p-5 space-y-4 text-xs&quot;&gt;&lt;/div&gt;
+      &lt;div id=&quot;drawerBody&quot; class=&quot;p-5 space-y-4 text-xs&quot;&gt;&lt;/div&gt;
       &lt;div id=&quot;drawerFooter&quot; class=&quot;px-5 py-3 border-t subtle-bg flex items-center justify-between gap-2 shrink-0 text-[11px] text-dim&quot;&gt;&lt;/div&gt;
     &lt;/aside&gt;
   &lt;/div&gt;
@@ -700,7 +701,7 @@
       theme: [&#x27;blue&#x27;, &#x27;light&#x27;, &#x27;midnight&#x27;].includes(savedTheme) ? savedTheme : &#x27;blue&#x27;,
       system: &#x27;geo&#x27;, // geo | chrono
       search: &#x27;&#x27;,
-      expanded: new Set(), // Mặc định rỗng -&gt; hiển thị 4 Liên đại
+      expanded: new Set(), // Mặc định mở rộng hết (nạp ở init)
       selectedId: &#x27;carboniferous&#x27;
     };
 
@@ -814,7 +815,7 @@
       const roots = RECORDS.filter(r =&gt; r.parent_id === null);
       const html = roots.map(r =&gt; renderNode(r, 0)).join(&#x27;&#x27;);
       document.getElementById(&#x27;treeRoot&#x27;).innerHTML = html || `&lt;div class=&quot;surface rounded-xl border p-8 text-center text-xs text-dim&quot;&gt;Không tìm thấy đơn vị địa chất nào khớp từ khóa.&lt;/div&gt;`;
-      (window.lucide&&lucide.createIcons());
+      (window.lucide&amp;&amp;lucide.createIcons());
 
       document.querySelectorAll(&#x27;[data-toggle]&#x27;).forEach(btn =&gt; {
         btn.addEventListener(&#x27;click&#x27;, (e) =&gt; {
@@ -911,7 +912,7 @@
         &lt;span&gt;Chuẩn: ${rec.chart_version}&lt;/span&gt;
         &lt;span&gt;id: &lt;code class=&quot;font-mono&quot;&gt;${rec.id}&lt;/code&gt;&lt;/span&gt;
       `;
-      (window.lucide&&lucide.createIcons());
+      (window.lucide&amp;&amp;lucide.createIcons());
 
       document.querySelectorAll(&#x27;[data-select-d]&#x27;).forEach(btn =&gt; {
         btn.addEventListener(&#x27;click&#x27;, () =&gt; selectUnit(btn.dataset.selectD));
@@ -979,11 +980,12 @@
       document.getElementById(&#x27;drawerBackdrop&#x27;).classList.add(&#x27;hidden&#x27;);
     });
 
+    RECORDS.forEach(r =&gt; { if (r.child_ids.length) state.expanded.add(r.id); }); // expand hết mặc định
     applyTheme(state.theme);
     renderAll();
   &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;" style="width:100%;height:82vh;border:1px solid var(--border);border-radius:14px;margin-top:14px;background:#fff"></iframe>
+&lt;/html&gt;" style="width:100%;height:600px;border:1px solid var(--border);border-radius:14px;margin-top:14px;background:#fff;display:block;overflow:hidden" scrolling="no"></iframe>
     </div>
   </section>
   <script>
@@ -995,6 +997,23 @@
     d.head.appendChild(st);
     setTimeout(function() { w.focus(); w.print(); }, 600);
   });
+  // Khung cây ICS tự cao theo nội dung — không scroll nội bộ
+  (function(){
+    var f=document.getElementById('geoTreeFrame');
+    function fit(){
+      try{
+        var sec=document.getElementById('view-explorer');
+        if(!sec||sec.offsetParent===null&&getComputedStyle(sec).display==='none')return;
+        var d=f.contentDocument; if(!d||!d.body)return;
+        var h=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight,d.body.offsetHeight);
+        if(h>100&&Math.abs(f.offsetHeight-h)>2)f.style.height=h+'px';
+      }catch(e){}
+    }
+    f.addEventListener('load',function(){fit();setTimeout(fit,300);setTimeout(fit,1000);});
+    document.querySelectorAll('[data-view="explorer"]').forEach(function(b){b.addEventListener('click',function(){setTimeout(fit,50);setTimeout(fit,400);});});
+    window.addEventListener('resize',fit);
+    setInterval(fit,700);
+  })();
   </script>
 
   
