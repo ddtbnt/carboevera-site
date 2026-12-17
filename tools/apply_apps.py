@@ -205,7 +205,7 @@ def catalog_page(lang, catalog, base, preview):
     structured = {'@context':'https://schema.org','@type':'CollectionPage','name':d['title']+' | CarboEvera','description':d['intro'],'url':canonical,'inLanguage':lang,'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i,'name':app['name'],'url':base+'/'+lang+'/apps/'+app['id']+'/'} for i,app in enumerate(catalog['apps'],1)]}}
     schema = '' if preview else '<script type="application/ld+json">'+json.dumps(structured,ensure_ascii=False).replace('<','\\u003c')+'</script>'
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{d['title']} | CarboEvera</title><meta name="description" content="{E(d['intro'])}"><meta name="robots" content="{'noindex' if preview else 'index'},follow">
+<title>{d['title']} | CarboEvera</title><meta name="description" content="{E(d['intro'])}"><meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="{E(canonical)}">{alts}<link rel="alternate" hreflang="x-default" href="{E(base)}/en/apps/">
 <meta property="og:title" content="{d['title']} | CarboEvera"><meta property="og:description" content="{E(d['intro'])}">
 <link rel="stylesheet" href="/app-directory.css">{schema}</head><body>
@@ -443,7 +443,7 @@ def integrate(root, out, base='https://carboevera.com', preview=False, catalog_p
             detail = out/lang/'apps'/app['id']/'index.html'
             detail.parent.mkdir(parents=True, exist_ok=True)
             detail.write_text(shared_app_layout(app_page(lang, app, base, preview), shell, lang, app['id']+'/'), encoding='utf-8')
-    if not preview:
+    if False:  # SHOW_APPS=False (Tho 2026-12-17): keep apps out of sitemap/llms until ready
         routes = [base+'/'+lang+'/apps/'+suffix for lang in COPY for suffix in ['']+[app['id']+'/' for app in catalog['apps']]]
         sitemap = out/'sitemap.xml'
         if sitemap.exists():
