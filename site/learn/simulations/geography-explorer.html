@@ -25,7 +25,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
@@ -59,7 +59,7 @@
   .search-wrap input:focus { background: #fff; border-color: var(--accent); }
   .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13px; }
 
-  .container { max-width: 1460px; margin: 0 auto; padding: 20px 24px 52px; }
+  .container { width: 78%; margin: 0 auto; padding: 20px 0 52px; } @media (max-width: 820px){ .container{width:92%} }
 
   /* Hero */
   .hero-banner {
@@ -71,7 +71,7 @@
     display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.7px;
     background: rgba(255,255,255,0.14); padding: 3px 10px; border-radius: 99px; margin-bottom: 6px;
   }
-  .hero-title { font-size: 21px; font-weight: 800; }
+  .hero-title { font-size: 28px; font-weight: 700; font-family: "Fraunces", Georgia, serif; } h2{font-family:"Fraunces",Georgia,serif}
   .hero-sub { font-size: 13.5px; color: #bae6fd; margin-top: 5px; max-width: 960px; }
 
   /* Utility Dock */
@@ -267,7 +267,7 @@
         <button class="btn-primary" id="printGeoTreeBtn" type="button">🖨 In toàn bộ Cây Lịch sử Địa chất Trái Đất</button>
       </div>
       <iframe id="geoTreeFrame" title="Cây Lịch sử Địa chất Trái Đất — ICS v2026/06" srcdoc="&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;vi&quot; data-theme=&quot;green&quot;&gt;
+&lt;html lang=&quot;vi&quot; data-theme=&quot;blue&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;UTF-8&quot; /&gt;
   &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
@@ -275,70 +275,35 @@
   &lt;script src=&quot;https://cdn.tailwindcss.com/3.4.17&quot;&gt;&lt;/script&gt;
   &lt;script src=&quot;https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js&quot;&gt;&lt;/script&gt;
   &lt;style&gt;
-    @import url(&#x27;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:wght@500;600;700&amp;display=swap&#x27;);
-
-    /* 3 Chủ đề đồng bộ với CarboEvera: Xanh cổ điển · Trắng sáng · Nửa đêm */
-    :root, html[data-theme=&quot;green&quot;] {
-      --bg-app: #f1f5f0;
-      --bg-surface: #ffffff;
-      --bg-subtle: #e8efe7;
-      --bg-header: #1d3b31;
-      --text-header: #f4f7f4;
-      --text-header-muted: #b9cdc4;
-      --border-color: #cfe0d5;
-      --tree-line: #b4cbbd;
-      --text-primary: #172e26;
-      --text-secondary: #486157;
-      --text-muted: #6c847a;
-      --accent: #22543d;
-      --accent-text: #f4f8f5;
-      --accent-soft: #e2ede5;
-      --chip-border: #b8cfc0;
+    
+    /* CarboEvera standard: Classic Blue / White / Dark, Inter + Fraunces */
+    :root, html[data-theme=&quot;blue&quot;] {
+      --bg-app:#0A2A8F; --bg-surface:#123B9E; --bg-subtle:#1B4BC0; --bg-header:#082272;
+      --text-header:#FFFFFF; --text-header-muted:#D6E6FF; --border-color:#3B6FE0; --tree-line:#3B6FE0;
+      --text-primary:#FFFFFF; --text-secondary:#D6E6FF; --text-muted:#B9D2FF;
+      --accent:#2DD4EE; --accent-text:#06215E; --accent-soft:#1B4BC0; --chip-border:#3B6FE0;
     }
-
-    html[data-theme=&quot;light&quot;] {
-      --bg-app: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --bg-header: #ffffff;
-      --text-header: #0f172a;
-      --text-header-muted: #64748b;
-      --border-color: #e2e8f0;
-      --tree-line: #cbd5e1;
-      --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
-      --accent: #0f172a;
-      --accent-text: #ffffff;
-      --accent-soft: #f1f5f9;
-      --chip-border: #cbd5e1;
+    html[data-theme=&quot;white&quot;] {
+      --bg-app:#F6F9FC; --bg-surface:#FFFFFF; --bg-subtle:#EFF6FB; --bg-header:#FFFFFF;
+      --text-header:#0F172A; --text-header-muted:#475569; --border-color:#E3EDF5; --tree-line:#CBD5E1;
+      --text-primary:#0F172A; --text-secondary:#334155; --text-muted:#64748B;
+      --accent:#0277BD; --accent-text:#FFFFFF; --accent-soft:#EAF6FE; --chip-border:#E3EDF5;
     }
-
-    html[data-theme=&quot;midnight&quot;] {
-      --bg-app: #0b1220;
-      --bg-surface: #121c2e;
-      --bg-subtle: #18253d;
-      --bg-header: #0f172a;
-      --text-header: #e8eef8;
-      --text-header-muted: #93a4bf;
-      --border-color: #24334f;
-      --tree-line: #33476b;
-      --text-primary: #e8eef8;
-      --text-secondary: #b7c5db;
-      --text-muted: #8496b3;
-      --accent: #5eead4;
-      --accent-text: #06211e;
-      --accent-soft: #1a2d3f;
-      --chip-border: #33476b;
+    html[data-theme=&quot;dark&quot;] {
+      --bg-app:#05070B; --bg-surface:#0B0F14; --bg-subtle:#151A21; --bg-header:#05070B;
+      --text-header:#F2F4F7; --text-header-muted:#B8C0CC; --border-color:#2A313B; --tree-line:#2A313B;
+      --text-primary:#F2F4F7; --text-secondary:#B8C0CC; --text-muted:#8496B3;
+      --accent:#E8B34B; --accent-text:#171106; --accent-soft:#151A21; --chip-border:#2A313B;
     }
-
+    body{font-family:&quot;Inter&quot;,system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;font-size:16px;line-height:1.6}
+    .font-serif-title,h1,h2,h3{font-family:&quot;Fraunces&quot;,Georgia,serif}
     body {
-      font-family: &#x27;Inter&#x27;, -apple-system, BlinkMacSystemFont, sans-serif;
+      
       background: var(--bg-app);
       color: var(--text-primary);
       transition: background 180ms ease, color 180ms ease;
     }
-    .font-serif-title { font-family: &#x27;Lora&#x27;, Georgia, serif; }
+    
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .surface { background: var(--bg-surface); border-color: var(--border-color); }
     .subtle-bg { background: var(--bg-subtle); border-color: var(--border-color); }
@@ -395,9 +360,9 @@
         &lt;!-- 3 CarboEvera Themes --&gt;
         &lt;div class=&quot;inline-flex rounded-lg p-0.5 text-[11px] font-medium whitespace-nowrap shrink-0&quot;
           style=&quot;background: var(--bg-subtle); border: 1px solid var(--border-color);&quot;&gt;
-          &lt;button data-set-theme=&quot;green&quot; class=&quot;theme-btn px-2.5 py-1 rounded-md transition whitespace-nowrap&quot;&gt;Xanh cổ điển&lt;/button&gt;
-          &lt;button data-set-theme=&quot;light&quot; class=&quot;theme-btn px-2.5 py-1 rounded-md transition whitespace-nowrap&quot;&gt;Trắng sáng&lt;/button&gt;
-          &lt;button data-set-theme=&quot;midnight&quot; class=&quot;theme-btn px-2.5 py-1 rounded-md transition whitespace-nowrap&quot;&gt;Nửa đêm&lt;/button&gt;
+          &lt;button data-set-theme=&quot;blue&quot; class=&quot;theme-btn px-2.5 py-1 rounded-md transition whitespace-nowrap&quot;&gt;Classic Blue&lt;/button&gt;
+          &lt;button data-set-theme=&quot;white&quot; class=&quot;theme-btn px-2.5 py-1 rounded-md transition whitespace-nowrap&quot;&gt;White&lt;/button&gt;
+          &lt;button data-set-theme=&quot;dark&quot; class=&quot;theme-btn px-2.5 py-1 rounded-md transition whitespace-nowrap&quot;&gt;Dark&lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -705,11 +670,11 @@
     // =========================================================================
     // STATE
     // =========================================================================
-    let savedTheme = &#x27;green&#x27;;
-    try { savedTheme = localStorage.getItem(&#x27;carbo_atlas_theme&#x27;) || &#x27;green&#x27;; } catch (e) {}
+    let savedTheme = &#x27;blue&#x27;;
+    try { savedTheme = localStorage.getItem(&#x27;carbo_atlas_theme&#x27;) || &#x27;blue&#x27;; } catch (e) {}
 
     const state = {
-      theme: [&#x27;green&#x27;, &#x27;light&#x27;, &#x27;midnight&#x27;].includes(savedTheme) ? savedTheme : &#x27;green&#x27;,
+      theme: [&#x27;blue&#x27;, &#x27;light&#x27;, &#x27;midnight&#x27;].includes(savedTheme) ? savedTheme : &#x27;blue&#x27;,
       system: &#x27;geo&#x27;, // geo | chrono
       search: &#x27;&#x27;,
       expanded: new Set(), // Mặc định rỗng -&gt; hiển thị 4 Liên đại
@@ -1674,24 +1639,5 @@ window.onload = function () {
 };
 </script>
 
-<section id="living-earth-drift" style="max-width:78%;margin:32px auto;padding:24px;border:1px solid var(--border,#ccc);border-radius:22px;font-family:Inter,system-ui,sans-serif">
-<h2>🌍 Living Earth Explorer — SIM-001 Continental Drift / Trôi dạt lục địa</h2>
-<p><b>EarthState:</b> <span id="le-time">250 Ma</span> · Lớp: <label><input type="checkbox" checked onchange="leLayer(this,'paleo')"> Paleogeography</label> <label><input type="checkbox" checked onchange="leLayer(this,'tect')"> Tectonics</label> <label><input type="checkbox" onchange="leLayer(this,'modern')"> Modern Geography</label></p>
-<input id="le-slider" type="range" min="0" max="250" value="250" step="5" style="width:100%" aria-label="Geological time Ma" oninput="leDrift(this.value)">
-<div style="display:flex;justify-content:space-between"><span>250 Ma · Pangaea (phục dựng)</span><span>0 Ma · Hiện tại</span></div>
-<svg viewBox="0 0 800 360" style="width:100%;background:#0b3dcc22;border-radius:16px" role="img" aria-label="Continental drift schematic">
-<g id="le-paleo"><ellipse id="le-am" cx="330" cy="180" rx="130" ry="90" fill="#2e9e5b"/><ellipse id="le-ea" cx="470" cy="170" rx="150" ry="95" fill="#d9a441"/><ellipse id="le-au" cx="520" cy="260" rx="70" ry="45" fill="#b5654d"/></g>
-<g id="le-tect" stroke="#e33" stroke-width="3" fill="none"><path d="M400 60 Q420 180 400 320"/></g>
-<g id="le-modern" style="display:none" fill="none" stroke="#888" stroke-dasharray="5"><rect x="40" y="40" width="720" height="280"/></g>
-<text x="300" y="185" fill="#fff" font-weight="bold">Americas</text><text x="450" y="175" fill="#fff" font-weight="bold">Eurasia–Africa</text><text x="495" y="265" fill="#fff">Australia</text></svg>
-<p id="le-note">Mô hình minh họa giáo dục (model-dependent / reconstructed): vị trí lục địa là sơ đồ phục dựng, không phải dữ liệu quan sát trực tiếp hay số liệu GPlates. Nguồn chuẩn khi nạp dữ liệu thật: ICS/IUGS, GPlates — ghi provenance/license/version.</p>
-<p>Chủ đề liên quan: <a href="/vi/learn/geography/02-05-plate-tectonics/">Kiến tạo mảng</a> · <a href="/vi/learn/geography/02-07-continental-drift/">Trôi dạt lục địa</a> · <a href="/vi/learn/geography/17-02-pangaea/">Pangaea</a> · <a href="/vi/learn/geography/">Cây tri thức Địa lý 20 chương / 189 chủ đề</a></p>
-<button onclick="document.getElementById('le-slider').value=250;leDrift(250)">Reset 250 Ma</button>
-<script>
-function leDrift(ma){ma=+ma;var t=(250-ma)/250;document.getElementById('le-time').textContent=ma+' Ma';
-document.getElementById('le-am').setAttribute('cx',330-170*t);document.getElementById('le-ea').setAttribute('cx',470+90*t);
-document.getElementById('le-au').setAttribute('cx',520+130*t);document.getElementById('le-au').setAttribute('cy',260+30*t);}
-function leLayer(cb,id){document.getElementById('le-'+id).style.display=cb.checked?'':'none';}
-</script></section>
 </body>
 </html>
