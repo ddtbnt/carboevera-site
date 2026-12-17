@@ -399,5 +399,17 @@ function close(){if(d.open)d.close();}
 document.getElementById('wikiLightboxClose').addEventListener('click',close);
 d.addEventListener('click',function(e){if(e.target===d)close();});
 d.addEventListener('close',function(){document.body.style.overflow='';if(last)last.focus();});})();</script>
-</body></html>
+<!-- ce-wiki-nav:start --><style id="ce-wiki-nav-css">
+.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:900;display:flex;gap:6px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 8px;box-shadow:0 8px 28px rgba(10,40,90,.18);font:600 14px Inter,system-ui,sans-serif}
+.ce-wiki-nav a,.ce-wiki-nav summary{color:var(--text,#123);text-decoration:none;padding:6px 12px;border-radius:999px;cursor:pointer;list-style:none;white-space:nowrap}
+.ce-wiki-nav a:hover,.ce-wiki-nav summary:hover{background:var(--surface-muted,#eaf3fc)}
+.ce-wiki-nav details{position:relative}
+.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}
+.ce-wiki-nav details li{margin:2px 0}
+.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}
+html{scroll-behavior:smooth}
+.reader h2[id]{scroll-margin-top:90px}
+@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}
+@media print{.ce-wiki-nav{display:none}}
+</style><nav class="ce-wiki-nav" aria-label="Mục lục"><a href="#scrollReader">↑ Đầu trang</a><details><summary>☰ Mục lục</summary><ul><li><a href="#sec-1">1. Định nghĩa gốc CarboEvera</a></li><li><a href="#sec-2">2. Giải thích dễ hiểu</a></li><li><a href="#sec-3">3. Phân tích khái niệm</a></li><li><a href="#sec-4">4. Góc nhìn khoa học</a></li><li><a href="#sec-5">5. Định nghĩa và quy ước chuyên ngành</a></li><li><a href="#sec-6">6. Lịch sử hình thành và phát triển</a></li><li><a href="#sec-7">7. Phân tích theo triết lý Hiện thực</a></li><li><a href="#sec-8">8. Triết học và văn hóa</a></li><li><a href="#sec-9">9. Tổng hợp và phản biện</a></li><li><a href="#sec-10">10. Ví dụ và phản ví dụ</a></li><li><a href="#sec-11">11. Câu hỏi mở</a></li><li><a href="#sec-12">12. Tri thức liên quan</a></li><li><a href="#sec-13">13. Tài liệu tham khảo</a></li><li><a href="#sec-14">14. Thảo luận</a></li><li><a href="#sec-15">15. Lịch sử định nghĩa và quản trị</a></li></ul></details><a href="#sec-8">Giữa bài</a><a href="#sec-15">↓ Cuối bài</a></nav><!-- ce-wiki-nav:end --></body></html>
 </body></html>

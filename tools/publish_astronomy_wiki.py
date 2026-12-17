@@ -198,19 +198,11 @@ def publish(root=BASE):
         target = path(site, route(loc))
         target.parent.mkdir(parents=True, exist_ok=True)
         catalog_html = catalog_page(shell, original, loc, articles, True)
-        # CE-SCI-000002 Astronomy article owns this route (2026-12-17);
-        # keep it and append the Astronomy Library below the article.
+        # CE-SCI-000002 article owns this route; article = content only
+        # (Thọ 2026-12-17): never append the library below it.
         if target.exists() and "CE-SCI-000002" in target.read_text("utf-8"):
-            article = target.read_text("utf-8")
-            if "ce-astro-editorial" not in article:
-                library = catalog_html.split('<main class="ce-astro-wrap" id="main">', 1)[1].split("</main>", 1)[0]
-                library = library.split("</p>", 2)[-1]
-                if "library.v1.css" not in article:
-                    article = article.replace("</head>", f'<link rel="stylesheet" href="{ASSETS}library.v1.css"><script defer src="{ASSETS}library.v1.js"></script></head>', 1)
-                marker = '<div class="controls"><button type="button" onclick="window.print()">'
-                article = article.replace(marker, '<section class="ce-astro-library-below"><h2>'
-                    + t("Astronomy Library", "Kho thiên văn") + "</h2>" + library + "</section>" + marker, 1)
-                target.write_text(article, "utf-8")
+            from wiki_reading_nav import inject
+            target.write_text(inject(target.read_text("utf-8"), loc, "astronomy"), "utf-8")
         else:
             target.write_text(catalog_html, "utf-8")
         legacy_path.write_text(catalog_page(shell, original, loc, articles, False), "utf-8")

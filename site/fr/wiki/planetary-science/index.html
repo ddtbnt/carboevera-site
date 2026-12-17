@@ -344,7 +344,19 @@ function close(){if(d.open)d.close();}
 document.getElementById('wikiLightboxClose').addEventListener('click',close);
 d.addEventListener('click',function(e){if(e.target===d)close();});
 d.addEventListener('close',function(){document.body.style.overflow='';if(last)last.focus();});})();</script>
-</body></html>
+<!-- ce-wiki-nav:start --><style id="ce-wiki-nav-css">
+.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:900;display:flex;gap:6px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 8px;box-shadow:0 8px 28px rgba(10,40,90,.18);font:600 14px Inter,system-ui,sans-serif}
+.ce-wiki-nav a,.ce-wiki-nav summary{color:var(--text,#123);text-decoration:none;padding:6px 12px;border-radius:999px;cursor:pointer;list-style:none;white-space:nowrap}
+.ce-wiki-nav a:hover,.ce-wiki-nav summary:hover{background:var(--surface-muted,#eaf3fc)}
+.ce-wiki-nav details{position:relative}
+.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}
+.ce-wiki-nav details li{margin:2px 0}
+.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}
+html{scroll-behavior:smooth}
+.reader h2[id]{scroll-margin-top:90px}
+@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}
+@media print{.ce-wiki-nav{display:none}}
+</style><nav class="ce-wiki-nav" aria-label="Sommaire"><a href="#scrollReader">↑ Haut</a><details><summary>☰ Sommaire</summary><ul><li><a href="#sec-1">1. Définition originale</a></li><li><a href="#sec-2">2. En mots simples</a></li><li><a href="#sec-3">3. Analyse du concept</a></li><li><a href="#sec-4">4. Perspective scientifique</a></li><li><a href="#sec-5">5. Définitions établies</a></li><li><a href="#sec-6">6. Développement historique</a></li><li><a href="#sec-7">7. Analyse selon la Réalité</a></li><li><a href="#sec-8">8. Perspectives philosophiques et culturelles</a></li><li><a href="#sec-9">9. Synthèse et critique</a></li><li><a href="#sec-10">10. Exemples et contre-exemples</a></li><li><a href="#sec-11">11. Questions ouvertes</a></li><li><a href="#sec-12">12. Connaissances liées</a></li><li><a href="#sec-13">13. Références</a></li><li><a href="#sec-14">14. Discussion</a></li><li><a href="#sec-15">15. Histoire de la définition et gouvernance</a></li></ul></details><a href="#sec-8">Milieu</a><a href="#sec-15">↓ Fin</a></nav><!-- ce-wiki-nav:end --></body></html>
 </body></html>
 
 
