@@ -1237,7 +1237,9 @@ If the requested conclusion cannot be established from available evidence, the A
 
 ### 21.2. Heading hierarchy
 - Đúng một `<h1>` (tiêu đề bài) và h1 là heading đầu tiên của trang — menu/drawer/lightbox không dùng h2/h3 giả.
-- 15 thành phần = `<h2 id="sec-1..15">`; mục con = `<h3 id="slug-on-dinh">`. Không nhảy cấp h2→h4, không dùng heading để làm chữ to.
+- 15 thành phần = `<h2 id="sec-1..15">` đánh số 1–15 tuần tự đúng thứ tự xuất hiện; mục lục anchor `sec-1..sec-15` cùng thứ tự.
+- Mục con = `<h3>` đánh số `<mục>.<thứ tự>.` tuần tự trong đúng mục cha (vd 4.1, 4.2…), id bắt đầu bằng `<mục>-<thứ tự>-`. Cấm chèn khối bổ sung cuối bài giữ số mục cũ (lỗi Cosmology 2026-12-17: 3.3/4.3/6.11… dồn sau mục 12) — nội dung bổ sung phải đặt vào đúng mục và đánh số lại.
+- Kiểm chứng bắt buộc: `tools/wiki_heading_order.py <file...>` phải OK cho cả VI/EN/FR trước khi deploy. Không nhảy cấp h2→h4, không dùng heading để làm chữ to.
 
 ### 21.3. SEO metadata bắt buộc
 - `robots: index,follow` (cấm để `noindex` sót từ template shell).
