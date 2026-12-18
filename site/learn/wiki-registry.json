@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "count": 24,
+ "count": 25,
  "disciplines": [
   "mathematics",
   "physics",
@@ -2487,6 +2487,91 @@
     }
    ],
    "revision_note": "2026-12-16: canonical registry record; original CarboEvera definition V1.0 (draft code CE-CON-000002 already Bad Luck, assigned CE-CON-000008).",
+   "version": "1.0",
+   "backlinks": []
+  },
+  {
+   "id": "CE-CON-000009",
+   "slug": "objectivity",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-18",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": {
+    "vi": "Khách quan",
+    "en": "Objectivity",
+    "fr": "Objectivité"
+   },
+   "short_definition": {
+    "vi": "Tính độc lập của sự tồn tại đối với ý muốn của chủ thể và phẩm chất của nhận thức được ràng buộc bởi đối tượng, bằng chứng, kiểm chứng.",
+    "en": "The independence of existence from a subject’s wishes and the quality of cognition bound by its object, evidence and checking.",
+    "fr": "L’indépendance de l’existence à l’égard des souhaits du sujet et la qualité d’une connaissance liée à son objet, aux preuves et à la vérification."
+   },
+   "synonyms": {
+    "vi": [
+     "khách quan",
+     "tính khách quan"
+    ],
+    "en": [
+     "objectivity",
+     "objective"
+    ],
+    "fr": [
+     "objectivité",
+     "objectif"
+    ]
+   },
+   "article_url": {
+    "vi": "/vi/wiki/objectivity/",
+    "en": "/en/wiki/objectivity/",
+    "fr": "/fr/wiki/objectivity/"
+   },
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "reality",
+     "target_id": "CE-CON-000007"
+    },
+    {
+     "type": "related_to",
+     "target": "subject",
+     "target_id": "CE-CON-000008"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": {
+      "vi": "/vi/wiki/",
+      "en": "/en/wiki/",
+      "fr": "/fr/wiki/"
+     }
+    }
+   ],
+   "revision_note": "2026-12-18: canonical registry record; original CarboEvera definition V1.0, official code CE-CON-000009 assigned 2026-12-18 (proposed, under review).",
    "version": "1.0",
    "backlinks": []
   }

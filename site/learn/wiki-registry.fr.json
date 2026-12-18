@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "fr",
- "count": 24,
+ "count": 25,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -1697,6 +1697,65 @@
     }
    ],
    "revision_note": "2026-12-16: canonical registry record; original CarboEvera definition V1.0 (draft code CE-CON-000002 already Bad Luck, assigned CE-CON-000008).",
+   "version": "1.0",
+   "backlinks": []
+  },
+  {
+   "id": "CE-CON-000009",
+   "slug": "objectivity",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-18",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Objectivité",
+   "short_definition": "L’indépendance de l’existence à l’égard des souhaits du sujet et la qualité d’une connaissance liée à son objet, aux preuves et à la vérification.",
+   "synonyms": [
+    "objectivité",
+    "objectif"
+   ],
+   "article_url": "/fr/wiki/objectivity/",
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "reality",
+     "target_id": "CE-CON-000007"
+    },
+    {
+     "type": "related_to",
+     "target": "subject",
+     "target_id": "CE-CON-000008"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": "/fr/wiki/"
+    }
+   ],
+   "revision_note": "2026-12-18: canonical registry record; original CarboEvera definition V1.0, official code CE-CON-000009 assigned 2026-12-18 (proposed, under review).",
    "version": "1.0",
    "backlinks": []
   }

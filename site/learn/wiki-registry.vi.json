@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "lang": "vi",
- "count": 24,
+ "count": 25,
  "concepts": [
   {
    "id": "CE-AST-000001",
@@ -1704,6 +1704,65 @@
     }
    ],
    "revision_note": "2026-12-16: canonical registry record; original CarboEvera definition V1.0 (draft code CE-CON-000002 already Bad Luck, assigned CE-CON-000008).",
+   "version": "1.0",
+   "backlinks": []
+  },
+  {
+   "id": "CE-CON-000009",
+   "slug": "objectivity",
+   "type": "concept",
+   "category": "original-definition",
+   "status": "proposed",
+   "disciplines": [
+    "philosophy"
+   ],
+   "featured": true,
+   "updated_date": "2026-12-18",
+   "depth": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "title": "Khách quan",
+   "short_definition": "Tính độc lập của sự tồn tại đối với ý muốn của chủ thể và phẩm chất của nhận thức được ràng buộc bởi đối tượng, bằng chứng, kiểm chứng.",
+   "synonyms": [
+    "khách quan",
+    "tính khách quan"
+   ],
+   "article_url": "/vi/wiki/objectivity/",
+   "relations": [
+    {
+     "type": "related_to",
+     "target": "reality",
+     "target_id": "CE-CON-000007"
+    },
+    {
+     "type": "related_to",
+     "target": "subject",
+     "target_id": "CE-CON-000008"
+    },
+    {
+     "type": "related_to",
+     "target": "absolute",
+     "target_id": "CE-CON-000006"
+    },
+    {
+     "type": "contrasts_with",
+     "target": "relative",
+     "target_id": "CE-CON-000005"
+    }
+   ],
+   "resource_links": [
+    {
+     "kind": "wiki",
+     "slug": "",
+     "url": "/vi/wiki/"
+    }
+   ],
+   "revision_note": "2026-12-18: canonical registry record; original CarboEvera definition V1.0, official code CE-CON-000009 assigned 2026-12-18 (proposed, under review).",
    "version": "1.0",
    "backlinks": []
   }
