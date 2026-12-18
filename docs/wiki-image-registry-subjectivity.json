@@ -1,0 +1,27 @@
+{
+  "article_id": "CE-CON-000010",
+  "slug": "subjectivity",
+  "images": [
+    {
+      "image_id": "SUBJ-IMG-001",
+      "status": "verified",
+      "section": "2",
+      "position": "end of section 2, before section 3",
+      "image_url": "/wiki-assets/subj-img-001-subjectivity.webp",
+      "og_url": "https://carboevera.com/wiki-assets/subj-img-001-subjectivity.jpg",
+      "source_name": "CarboEvera illustration provided by Thọ",
+      "creator_or_credit": "Thọ / CarboEvera",
+      "license": "CarboEvera original",
+      "alt": {
+        "vi": "Tranh màu nước: bốn người cùng nhìn một ngọn núi, mỗi người thấy một khung cảnh khác nhau trong bong bóng suy nghĩ của mình",
+        "en": "Watercolor: four people looking at the same mountain, each seeing a different scene in their own thought bubble",
+        "fr": "Aquarelle : quatre personnes regardent la même montagne, chacune voyant une scène différente dans sa bulle de pensée"
+      },
+      "caption": {
+        "vi": "Một ngọn núi, bốn góc nhìn",
+        "en": "One mountain, four perspectives",
+        "fr": "Une montagne, quatre regards"
+      }
+    }
+  ]
+}
