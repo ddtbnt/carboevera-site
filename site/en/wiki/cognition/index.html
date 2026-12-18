@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+<title>Cognition | CarboEvera</title>
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cognition | CarboEvera"><meta name="twitter:description" content="Cognition is the process and capacity by which a subject receives, selects, processes, organises, stores, interprets and uses information about itself, its environment and the relations between them."><meta name="twitter:image" content="https://carboevera.com/wiki-assets/cog-img-001-cognition.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css?v=27c3c86ecbc9"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="knowledge_review";window.CE_CONTENT_ID="wiki/cognition";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/knowledge-review.css"><meta name="ce:depth-classification" content="L0 L1 L2 L3 L4 L5"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTerm", "@id": "https://carboevera.com/en/wiki/cognition/#CE-CON-000013", "name": "Cognition", "description": "Cognition is the process and capacity by which a subject receives, selects, processes, organises, stores, interprets and uses information about itself, its environment and the relations between them.", "inDefinedTermSet": "https://carboevera.com/en/wiki/", "termCode": "CE-CON-000013", "version": "1.0"}</script><meta name="keywords" content="cognition, nhận thức, epistemology, cognitive science, CarboEvera"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CarboEvera", "item": "https://carboevera.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://carboevera.com/en/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Cognition", "item": "https://carboevera.com/en/wiki/cognition/"}]}</script><meta property="og:title" content="Cognition | CarboEvera"><meta property="og:description" content="Cognition is the process and capacity by which a subject receives, selects, processes, organises, stores, interprets and uses information about itself, its environment and the relations between them."><meta property="og:image" content="https://carboevera.com/wiki-assets/cog-img-001-cognition.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1344"><meta property="og:image:height" content="756"><meta property="og:image:alt" content="Watercolour: a bright Moon over a night lake, a whale and octopus underwater with jellyfish and bacteria, a bee by flowers, a deer and crow in the forest, a child holding a lantern sitting by the water"><meta property="og:url" content="https://carboevera.com/en/wiki/cognition/"><meta property="og:type" content="article"><meta name="description" content="Cognition is the process and capacity by which a subject receives, selects, processes, organises, stores, interprets and uses information about itself, its environment and the relations between them."><meta property="og:locale" content="en_US"><style>.reader .ce-wiki-list{margin:.4em 0 1em 1.2em;padding:0;list-style:disc}.reader .ce-wiki-list li{margin:.35em 0;line-height:1.65}</style><link rel="canonical" href="https://carboevera.com/en/wiki/cognition/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/wiki/cognition/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/wiki/cognition/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/wiki/cognition/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/wiki/cognition/"></head>
+<body class="knowledge-page" data-era="brand">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/en/">Carbo<span>Evera</span></a>
+<nav aria-label="Main">
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Library ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Library"><div class="mega-head"><span class="t">📚 Library</span><span class="s">10 books · 30 sagas · 4.54 billion years</span><button class="x" id="megaClose" aria-label="Close library menu">✕</button></div><div class="mega-grid"><a class="mega-preface" href="/en/preface/">📖 Preface — read first</a><div class="mega-vol" style="--era:#7C5CFF"><a href="/en/ages/vol-000/"><img class="vic" data-icon="vol-000" alt="" width="76" height="76"><span><span class="vn">Book 1 · Before Earth</span><span class="vw">4.6 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-001/"><b>1</b>The Star That Made Us</a></li><li><a href="/en/sagas/saga-002/"><b>2</b>The Gathering Dust</a></li><li><a href="/en/sagas/saga-003/"><b>3</b>A Young Yellow Sun</a></li></ul></div><div class="mega-vol" style="--era:#E4572E"><a href="/en/ages/vol-001/"><img class="vic" data-icon="vol-001" alt="" width="76" height="76"><span><span class="vn">Book 2 · Hadean</span><span class="vw">4.6 – 4.0 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-004/"><b>4</b>The Molten World</a></li><li><a href="/en/sagas/saga-005/"><b>5</b>When Oceans Fell</a></li><li><a href="/en/sagas/saga-006/"><b>6</b>The First Quiet Shore</a></li></ul></div><div class="mega-vol" style="--era:#2EA6C9"><a href="/en/ages/vol-002/"><img class="vic" data-icon="vol-002" alt="" width="76" height="76"><span><span class="vn">Book 3 · Archean</span><span class="vw">4.0 – 2.5 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-007/"><b>7</b>The Warm Shallow Sea</a></li><li><a href="/en/sagas/saga-008/"><b>8</b>The First Copy</a></li><li><a href="/en/sagas/saga-009/"><b>9</b>Mats of Green</a></li></ul></div><div class="mega-vol" style="--era:#5B8DEF"><a href="/en/ages/vol-003/"><img class="vic" data-icon="vol-003" alt="" width="76" height="76"><span><span class="vn">Book 4 · Proterozoic</span><span class="vw">2.5 billion – 541 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-010/"><b>10</b>The Great Breath</a></li><li><a href="/en/sagas/saga-011/"><b>11</b>Cells Within Cells</a></li><li><a href="/en/sagas/saga-012/"><b>12</b>The Frozen World</a></li></ul></div><div class="mega-vol" style="--era:#4CAF7D"><a href="/en/ages/vol-004/"><img class="vic" data-icon="vol-004" alt="" width="76" height="76"><span><span class="vn">Book 5 · Paleozoic</span><span class="vw">541 – 252 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-013/"><b>13</b>Shells and Eyes</a></li><li><a href="/en/sagas/saga-014/"><b>14</b>The First Forests</a></li><li><a href="/en/sagas/saga-015/"><b>15</b>Feet on the Shore</a></li></ul></div><div class="mega-vol" style="--era:#D9A441"><a href="/en/ages/vol-005/"><img class="vic" data-icon="vol-005" alt="" width="76" height="76"><span><span class="vn">Book 6 · Mesozoic</span><span class="vw">252 – 66 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-016/"><b>16</b>The Age of Giants</a></li><li><a href="/en/sagas/saga-017/"><b>17</b>Wings</a></li><li><a href="/en/sagas/saga-018/"><b>18</b>The Day the Sky Fell</a></li></ul></div><div class="mega-vol" style="--era:#E07B39"><a href="/en/ages/vol-006/"><img class="vic" data-icon="vol-006" alt="" width="76" height="76"><span><span class="vn">Book 7 · Paleogene</span><span class="vw">66 – 23 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-019/"><b>19</b>Small and Warm</a></li><li><a href="/en/sagas/saga-020/"><b>20</b>Forests Return</a></li><li><a href="/en/sagas/saga-021/"><b>21</b>The First Primates</a></li></ul></div><div class="mega-vol" style="--era:#B59A5B"><a href="/en/ages/vol-007/"><img class="vic" data-icon="vol-007" alt="" width="76" height="76"><span><span class="vn">Book 8 · Neogene</span><span class="vw">23 – 2.6 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-022/"><b>22</b>The Spreading Grass</a></li><li><a href="/en/sagas/saga-023/"><b>23</b>Standing Up</a></li><li><a href="/en/sagas/saga-024/"><b>24</b>The Curious Ape</a></li></ul></div><div class="mega-vol" style="--era:#4E9BD8"><a href="/en/ages/vol-008/"><img class="vic" data-icon="vol-008" alt="" width="76" height="76"><span><span class="vn">Book 9 · Quaternary</span><span class="vw">2.6 million years ago – today</span></span></a><ul><li><a href="/en/sagas/saga-025/"><b>25</b>Fire and Ice</a></li><li><a href="/en/sagas/saga-026/"><b>26</b>The Storytellers</a></li><li><a href="/en/sagas/saga-027/"><b>27</b>The Child of Stars</a></li></ul></div><div class="mega-vol" style="--era:#6C7BFF"><a href="/en/ages/vol-009/"><img class="vic" data-icon="vol-009" alt="" width="76" height="76"><span><span class="vn">Book 10 · Humanity & Beyond</span><span class="vw">Today – tomorrow</span></span></a><ul><li><a href="/en/sagas/saga-028/"><b>28</b>The Woven World</a></li><li><a href="/en/sagas/saga-029/"><b>29</b>Guardians</a></li><li><a href="/en/sagas/saga-030/"><b>30</b>Beyond</a></li></ul></div></div></div></span>
+<a class="desk" href="/en/read/">Read</a><a class="desk" href="/en/learn/">Learn</a><a class="desk" href="/adventure/">Play &amp; Discover</a><a class="desk" href="/en/feedback/">Feedback</a><a class="desk" href="/en/about/">About</a>
+<a data-knowledge-review class="desk" href="/en/wiki/">Encyclopedia</a><a class="desk" href="/en/observatory/">Observatory</a><span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose theme">🎨 <span class="tlabel">Theme</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Choose theme">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Classic Blue<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>White<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Dark<span class="check" aria-hidden="true"></span></button>
+</span></span>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> EN <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Choose language">
+<a href="/en/wiki/cognition/" data-ce-lang="en" aria-current="true"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/wiki/cognition/" data-ce-lang="vi"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/wiki/cognition/" data-ce-lang="fr"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<hr class="lang-div">
+<div class="lang-soon-label">Coming soon</div>
+<span class="lang-soon">🇨🇳 简体中文</span>
+<span class="lang-soon">🇯🇵 日本語</span>
+<a class="lang-vote" href="/en/feedback/">Vote for the next language →</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+</nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Close menu">✕</button>
+<p class="ce-chrome-title" style="margin-top:0">CarboEvera</p><a href="/en/wiki/">Encyclopedia</a><a href="/en/observatory/">Observatory</a>
+<a href="/en/">Library home</a><a href="/en/preface/">📖 Preface — read first</a><a href="/en/read/">Reading room</a><a href="/adventure/">Play &amp; Discover</a><a href="/en/dashboard/">🌱 My Journey</a><a href="/en/about/">About</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Book 1 — Before Earth</p><a href="/en/ages/vol-000/">Book page</a><a class="saga" href="/en/sagas/saga-001/">1. The Star That Made Us</a><a class="saga" href="/en/sagas/saga-002/">2. The Gathering Dust</a><a class="saga" href="/en/sagas/saga-003/">3. A Young Yellow Sun</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Book 2 — Hadean</p><a href="/en/ages/vol-001/">Book page</a><a class="saga" href="/en/sagas/saga-004/">4. The Molten World</a><a class="saga" href="/en/sagas/saga-005/">5. When Oceans Fell</a><a class="saga" href="/en/sagas/saga-006/">6. The First Quiet Shore</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Book 3 — Archean</p><a href="/en/ages/vol-002/">Book page</a><a class="saga" href="/en/sagas/saga-007/">7. The Warm Shallow Sea</a><a class="saga" href="/en/sagas/saga-008/">8. The First Copy</a><a class="saga" href="/en/sagas/saga-009/">9. Mats of Green</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Book 4 — Proterozoic</p><a href="/en/ages/vol-003/">Book page</a><a class="saga" href="/en/sagas/saga-010/">10. The Great Breath</a><a class="saga" href="/en/sagas/saga-011/">11. Cells Within Cells</a><a class="saga" href="/en/sagas/saga-012/">12. The Frozen World</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Book 5 — Paleozoic</p><a href="/en/ages/vol-004/">Book page</a><a class="saga" href="/en/sagas/saga-013/">13. Shells and Eyes</a><a class="saga" href="/en/sagas/saga-014/">14. The First Forests</a><a class="saga" href="/en/sagas/saga-015/">15. Feet on the Shore</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Book 6 — Mesozoic</p><a href="/en/ages/vol-005/">Book page</a><a class="saga" href="/en/sagas/saga-016/">16. The Age of Giants</a><a class="saga" href="/en/sagas/saga-017/">17. Wings</a><a class="saga" href="/en/sagas/saga-018/">18. The Day the Sky Fell</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Book 7 — Paleogene</p><a href="/en/ages/vol-006/">Book page</a><a class="saga" href="/en/sagas/saga-019/">19. Small and Warm</a><a class="saga" href="/en/sagas/saga-020/">20. Forests Return</a><a class="saga" href="/en/sagas/saga-021/">21. The First Primates</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Book 8 — Neogene</p><a href="/en/ages/vol-007/">Book page</a><a class="saga" href="/en/sagas/saga-022/">22. The Spreading Grass</a><a class="saga" href="/en/sagas/saga-023/">23. Standing Up</a><a class="saga" href="/en/sagas/saga-024/">24. The Curious Ape</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Book 9 — Quaternary</p><a href="/en/ages/vol-008/">Book page</a><a class="saga" href="/en/sagas/saga-025/">25. Fire and Ice</a><a class="saga" href="/en/sagas/saga-026/">26. The Storytellers</a><a class="saga" href="/en/sagas/saga-027/">27. The Child of Stars</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Book 10 — Humanity & Beyond</p><a href="/en/ages/vol-009/">Book page</a><a class="saga" href="/en/sagas/saga-028/">28. The Woven World</a><a class="saga" href="/en/sagas/saga-029/">29. Guardians</a><a class="saga" href="/en/sagas/saga-030/">30. Beyond</a>
+</aside>
+
+<main id="main"><section class="block"><div class="wrap"><p><a href="/en/wiki/">Encyclopedia</a> · <a href="/en/observatory/">Observatory</a> · <a href="/vi/wiki/cognition/">Tiếng Việt</a></p><p class="eyebrow knowledge-kicker">Proposed original definition · 1.0</p><h1 class="sec knowledge-title">Cognition</h1><div class="resume-banner" id="resumeBanner" hidden><span id="resumeText"></span><button class="btn btn-gold" id="resumeBtn" type="button">Continue reading</button><button class="btn btn-ink" id="resumeDismiss" type="button">Start over</button></div>
+<div class="controls" role="group" aria-label="Reading settings">
+<span class="mode-switch" role="group" aria-label="Reading mode">
+<button data-mode="continuous" aria-pressed="true">📜 Continuous</button>
+<button data-mode="page" aria-pressed="false">📖 Page</button>
+<button data-mode="comic" aria-pressed="false">🗨️ Comic</button>
+</span>
+<button id="focusBtn" aria-pressed="false">🎯 Focus</button>
+<button id="bookmarkBtn" aria-pressed="false">🔖 Bookmark</button>
+<button id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">Aa Settings</button>
+</div>
+<div class="settings-panel" id="settingsPanel" hidden>
+<div class="row"><span class="lbl">Theme</span><button data-set-theme="blue">Classic Blue</button><button data-set-theme="white">White</button><button data-set-theme="dark">Dark</button></div>
+<div class="row"><span class="lbl">Text size</span><button data-size="-1" aria-label="Smaller text">A−</button><span id="scaleVal">100%</span><button data-size="1" aria-label="Larger text">A+</button><button data-rset="scale" data-rval="auto">Auto</button></div>
+<div class="row"><span class="lbl">Line spacing</span><button data-rset="lineHeight" data-rval="compact">Compact</button><button data-rset="lineHeight" data-rval="comfortable">Comfortable</button><button data-rset="lineHeight" data-rval="relaxed">Relaxed</button></div>
+<div class="row"><span class="lbl">Reading width</span><button data-rset="width" data-rval="narrow">Narrow</button><button data-rset="width" data-rval="comfortable">Comfortable</button><button data-rset="width" data-rval="wide">Wide</button></div>
+<div class="row"><span class="lbl">Font</span><button data-rset="fontFamily" data-rval="serif">Serif</button><button data-rset="fontFamily" data-rval="sans">Sans</button></div>
+<div class="row"><span class="lbl">Reset</span><button data-reset="reading">Reset reading settings</button><button data-reset="theme">Reset theme</button><button data-reset="all">Reset all appearance</button></div>
+</div>
+<button class="btn btn-gold focus-exit" id="focusExit" type="button">Exit focus (Esc)</button>
+<div class="progress" aria-hidden="true"><i id="readProgress"></i></div>
+<div id="pagedWrap" hidden>
+<div class="book-stage" id="bookStage"><div class="book" id="bookEl"></div></div>
+<div class="comic-stage" id="comicStage" hidden>
+<button class="tapzone left" id="tapPrev" aria-label="Previous page"></button>
+<div class="comic-page" id="comicPage"></div>
+<button class="tapzone right" id="tapNext" aria-label="Next page"></button>
+</div>
+<div class="read-nav">
+<button id="prevPage">← Prev</button>
+<span id="pageInfo" role="status">Page 1</span>
+<button id="nextPage">Next →</button>
+</div>
+</div>
+<article class="reader" id="scrollReader">
+<p><strong>Term code:</strong> CE-CON-000013 <em>(official code issued on 18 December 2026)</em>
+<strong>Version:</strong> 1.0 – Proposed original CarboEvera definition
+<strong>Fields:</strong> Philosophy · Epistemology · Ontology · Evolutionary biology · Psychology · Neuroscience · Cognitive science · Linguistics · Artificial intelligence</p>
+<p><strong>Epistemic status:</strong> A synthetic definition proposed by CarboEvera, based on a comparison of philosophical traditions and modern scientific research. The concept of Cognition has different scopes and definitions across different schools of thought. This article distinguishes information-processing capacity, cognition, subjective experience and consciousness; it does not assume that they appear simultaneously or to the same degree in every subject.</p>
+<hr>
+<h2 id="sec-1">1. Original CarboEvera definition</h2>
+<p><strong>Cognition is the process and capacity by which a <a href="/en/wiki/subject/">subject</a> receives, selects, processes, organizes, retains, interprets and uses information about itself, its environment and the relationships between them, thereby forming or adjusting its understanding and orienting its behaviour and activity under particular conditions of <a href="/en/wiki/existence/">existence</a>.</strong></p>
+<p>Cognition can manifest at many different levels and in many different modes, from simple biological mechanisms of sensing and regulation to perception, learning, memory, reasoning, imagination, abstract thinking, language and self-awareness.</p>
+<p>Not every form of cognition requires a nervous system, language or consciousness in the human sense. However, the fact that a system receives signals or responds to its environment does not automatically prove that it has subjective experience.</p>
+<p>In human beings, cognition develops into a complex system of capacities that allows the subject not only to recognize the world but also to ask questions, form concepts, build knowledge, test beliefs, become aware of itself and actively transform its living environment.</p>
+<p><strong>Core principle:</strong> Cognition is the way in which a subject approaches and forms an understanding of <a href="/en/wiki/reality/">reality</a>; it is not identical with the reality toward which it is directed, nor does it guarantee that the understanding formed is always correct.</p>
+<h2 id="sec-2">2. A simple explanation</h2>
+<p>A living organism in an environment must constantly face changes: temperature, light, humidity, nutrients, toxins, other organisms and conditions that affect its ability to exist.</p>
+<p>To sustain life, an organism needs mechanisms that allow it to receive signals, respond and adjust its activity.</p>
+<p>In simple living systems, these mechanisms can take place through biochemical reactions and networks of molecular signals.</p>
+<p>In organisms with a more complex organization, signals are received through sense organs, processed in the nervous system, and combined with memory and experience to adjust behaviour.</p>
+<p>In human beings, cognition develops to the point where they can:</p>
+<ul><li>Observe a thing and ask questions about it.</li><li>Remember what has happened.</li><li>Compare the present with past experience.</li><li>Predict possibilities that may occur.</li><li>Form concepts and language.</li><li>Reason about things that have not been directly observed.</li><li>Imagine worlds that do not yet exist.</li><li>Become aware of and evaluate their own thinking.</li><li>Build science in order to investigate reality systematically.</li></ul>
+<p>Take the example of the Moon.</p>
+<p>An organism with vision can receive light from the Moon. A human being can observe its shape and movement, remember the lunar cycle, ask questions about the cause of the phases of the Moon, build a model of its orbit and test it with mathematics.</p>
+<p>The Moon does not change its existence simply because subjects have different levels of understanding of it.</p>
+<p>What changes is the cognitive capacity, the approach and the level of knowledge that the subject forms about it.</p>
+<!-- WIKI_IMAGE:COG-IMG-001 --><figure class="wiki-fig" data-image-id="COG-IMG-001"><button type="button" class="wiki-fig-btn" data-lightbox="COG-IMG-001" aria-label="Enlarge image: Many forms of cognition in one scene"><img src="/wiki-assets/cog-img-001-cognition.webp" alt="Watercolour: a bright Moon over a night lake, a whale and octopus underwater with jellyfish and bacteria, a bee by flowers, a deer and crow in the forest, a child holding a lantern sitting by the water" loading="lazy" title="Many forms of cognition in one scene" width="1344" height="756"></button><figcaption><strong>Many forms of cognition in one scene.</strong> Bacteria and jellyfish beneath the surface suggest the earliest signal-receiving mechanisms; the octopus, whale, bee, deer, crow and the child holding a lantern show cognition developing in many different ways across the living world, under the same Moon that each subject approaches in its own way. CarboEvera illustration provided by Thọ.</figcaption></figure><h2 id="sec-3">3. Cognition, reality and the subject</h2>
+<p>Cognition does not take place in a vacuum. It requires a subject, a basis of existence, conditions of access and that toward which the subject is directed.</p>
+<p>Its basic components can be distinguished as follows:</p>
+<table><thead><tr><th>Component</th><th>Meaning</th></tr></thead><tbody><tr><td><a href="/en/wiki/reality/">Reality</a></td><td>The existing world and what actually happens</td></tr><tr><td><a href="/en/wiki/entity/">Entity</a></td><td>That which exists and can be distinguished within a defined scope</td></tr><tr><td><a href="/en/wiki/subject/">Subject</a></td><td>An entity that takes on the role of experiencing, recognizing, cognizing or acting</td></tr><tr><td>Object</td><td>That toward which a relation or activity is directed</td></tr><tr><td>Cognition</td><td>The process and capacity of receiving, processing, organizing and using information</td></tr><tr><td>Knowledge</td><td>The content of understanding formed, maintained and evaluated through cognition</td></tr></tbody></table>
+<p>In the cognitive relation:</p>
+<ul><li>The subject is the party that carries out the cognitive activity.</li><li>The object is that toward which the cognitive activity is directed.</li><li>Cognition is the process by which the subject accesses and processes information about the object.</li><li>Knowledge is the resulting understanding that is formed, but not every result of cognition becomes correct knowledge.</li></ul>
+<p>For example, an astronomer observes a planet:</p>
+<ol><li>The astronomer is the subject.</li><li>The planet is the object of cognition.</li><li>Light and observational signals are the source of information.</li><li>The telescope and measuring instruments are means of extending the capacity for access.</li><li>The activities of analysis, comparison and reasoning are components of cognition.</li><li>Conclusions that are tested and corrected contribute to the formation of scientific knowledge.</li></ol>
+<p>It must be emphasized: the object is not given its own existence by cognition. The subject forms an understanding of the object through the process of cognition.</p>
+<h2 id="sec-4">4. Where does cognition come from?</h2>
+<p>To understand cognition, it is necessary to look back at the history of life.</p>
+<p>Before human beings appeared, before there were eyes, ears, brains, language or abstract thinking, the Earth already had living systems capable of interacting with their environment.</p>
+<p>However, two issues need to be distinguished:</p>
+<ul><li>The origin of life.</li><li>The origin and evolution of cognitive capacities.</li></ul>
+<p>Science has not yet fully determined exactly by what path the first life appeared. Geological and molecular biological evidence shows that life existed at least about 3.5 billion years ago, but reconstructing the earliest stages still faces many limits.</p>
+<p>It cannot be asserted that the first life had cognition in the sense of experience or consciousness.</p>
+<p>What can be studied is the evolution of mechanisms for receiving signals, biological regulation, adaptive response, learning and information processing.</p>
+<h3>4.1. Before life: a world with no evidence of a biological subject</h3>
+<p>Before life appeared, the Earth underwent complex geological, chemical and physical processes.</p>
+<p>Molecules interacted, chemical reactions took place, and matter exchanged energy and transformed under natural conditions.</p>
+<p>Those processes could create complex structures, but not every chemical reaction should be called cognition.</p>
+<p>A molecule reacting with another substance does not mean that it is recognizing that substance in a biological or psychological sense.</p>
+<p>This distinction is very important: <strong>not every interaction with the environment is cognition.</strong></p>
+<h3>4.2. Early life: systems capable of maintaining and regulating themselves</h3>
+<p>When living systems appeared, an important characteristic was formed: they were capable of maintaining their own organization through the exchange of matter and energy and through internal regulatory processes.</p>
+<p>Life does not merely passively undergo the effects of the environment. Living systems can receive certain signals, adjust their activity and maintain the conditions necessary for their existence.</p>
+<p>This is the basis for studying the emergence of biological cognitive capacities at a rudimentary level.</p>
+<p>However, sensation, thought or consciousness should not be attributed to the first living systems without evidence.</p>
+<h3>4.3. Unicellular organisms: receiving signals and responding to the environment</h3>
+<p>Bacteria are an important example.</p>
+<p>Some bacteria are capable of <a href="https://en.wikipedia.org/wiki/Chemotaxis">chemotaxis</a>: changing their pattern of movement in response to changes in the concentration of chemical substances in the environment.</p>
+<p>They can respond in ways that favour approaching a source of nutrients or avoiding unfavourable conditions.</p>
+<p>This process uses molecular receptors, signal-transduction networks and mechanisms controlling the activity of the cell.</p>
+<p>What is noteworthy is that biological signal-processing capacities do not require a brain or a nervous system as in animals.</p>
+<p>However, chemotaxis does not prove that bacteria feel hunger, see food or experience the world from a subjective point of view.</p>
+<p>This is an example of the difference between biological signal processing and conscious experience.</p>
+<h3>4.4. Multicellular organisms and coordination among cells</h3>
+<p>When multicellular organisms appeared, cells no longer existed only in isolation but also coordinated through systems of signalling and regulation.</p>
+<p>Cells receive signals from the environment and from other cells; their activity is adjusted according to the needs of the whole body.</p>
+<p>In the course of evolution, these signalling and coordination mechanisms became increasingly diverse.</p>
+<p>In plants, for example, chemical, electrical and hydraulic signals take part in regulating growth and in responding to light, gravity, damage and environmental conditions.</p>
+<p>Some studies have recorded adaptive capacity and simple forms of learning in organisms without a nervous system. However, interpretations of these phenomena under the term cognition still differ among researchers.</p>
+<p>It should not be inferred that plants have emotions or subjective experience like animals merely from the fact that they are capable of complex responses.</p>
+<h3>4.5. The nervous system: a turning point in the capacity to receive and coordinate information</h3>
+<p>In the evolutionary history of animals, the nervous system created a new mode of coordinating signals.</p>
+<p>Nerve cells are capable of transmitting signals rapidly, connecting into networks and coordinating the activities of the body.</p>
+<p>The development of the nervous system helped to create conditions for:</p>
+<ul><li>Receiving many forms of stimulation.</li><li>Coordinating information from the sense organs.</li><li>Controlling movement.</li><li>Forming complex responses.</li><li>Memory and learning.</li><li>Adjusting behaviour according to experience.</li></ul>
+<p>The nervous system did not appear solely so that human beings could think. It developed in the evolutionary history of animals, in connection with the demands of survival, movement, searching for food, avoiding danger and interacting with the environment.</p>
+<p>The exact time at which the first nervous system appeared is still being studied. Fossil evidence and molecular data give different time limits, among which the Ediacaran period and the early Cambrian stage are often discussed.</p>
+<h3>4.6. Animals: perception, learning and flexible behaviour</h3>
+<p>In many groups of animals, cognition develops through the coordination of the sensory system, the nervous system, memory, movement and mechanisms for adjusting behaviour.</p>
+<p>Animals can:</p>
+<ul><li>Recognize sources of food.</li><li>Distinguish danger signals.</li><li>Remember locations and routes.</li><li>Learn from experience.</li><li>Recognize individuals of the same species.</li><li>Solve certain problems in their environment.</li><li>Adjust their behaviour according to circumstances.</li></ul>
+<p>These capacities are highly diverse.</p>
+<p>A bee can learn how to find a source of flowers; a crow can use tools in certain tasks; an octopus can solve complex problems with a nervous system whose structure is very different from that of vertebrates.</p>
+<p>No single criterion can be used to rank every form of cognition in the animal world.</p>
+<h3>4.7. Human beings: cognition develops into symbolic thinking and self-reflection</h3>
+<p>In the evolutionary history of humankind, many cognitive capacities developed and combined in distinctive ways.</p>
+<p>Human beings do not only recognize the environment immediately before them; they can also:</p>
+<ul><li>Think about things that are not present.</li><li>Form symbols and abstract concepts.</li><li>Use complex language.</li><li>Share experience through communication.</li><li>Store knowledge outside the brain through writing and tools.</li><li>Accumulate culture over many generations.</li><li>Build systems of mathematics and logic.</li><li>Ask questions about the origin of the universe and of life.</li><li>Examine their own beliefs, emotions and thought processes.</li></ul>
+<p>Human cognition is not formed by the brain alone. It develops in the relationship among the body, the environment, social interaction, language, labour, culture and history.</p>
+<p>A newborn child does not already possess the whole of human knowledge. It receives, learns and develops cognition through experience, interaction and education.</p>
+<p>Over many generations, knowledge is preserved and transmitted, creating a system of collective cognition that far exceeds the capacity of each individual alone.</p>
+<p><strong>Human beings are not the endpoint of evolution, but they are a form of subject that has developed the capacities for cognition, self-reflection and the accumulation of knowledge to a particularly high degree, as far as science currently knows.</strong></p>
+<h2 id="sec-5">5. The constituent dimensions of cognition</h2>
+<p>Cognition is not a single act. It includes many interrelated capacities and processes.</p>
+<p>For purposes of analysis, CarboEvera proposes the following dimensions.</p>
+<h3>5.1. Information reception</h3>
+<p>The capacity to receive signals from the environment or from the internal state of the system.</p>
+<p>In organisms, signals can be chemical, light, temperature, pressure, sound or physiological changes.</p>
+<p>In human beings, information is also received through language, symbols, images, texts, measuring instruments and technological means.</p>
+<h3>5.2. Sensation</h3>
+<p>The process by which sense organs or sensory mechanisms receive stimuli and convert them into signals that the system can process.</p>
+<p>For example:</p>
+<ul><li>The retina receives light.</li><li>Receptor cells in the ear receive sound vibrations.</li><li>Receptors in the skin respond to temperature and pressure.</li></ul>
+<p>Sensation is an important component of cognition in many animals, but not every system that receives signals has feeling in the sense of subjective experience.</p>
+<h3>5.3. <a href="https://plato.stanford.edu/entries/perception-problem/">Perception</a></h3>
+<p>The process of organizing and interpreting sensory information so that the subject recognizes things, phenomena and features of the environment.</p>
+<p>For example, human beings do not only receive points of light; they also perceive them as a star, a planet or a structure in the sky.</p>
+<p>Perception is influenced by experience, attention, memory, bodily state and context.</p>
+<p>Therefore, two subjects can receive similar signals but form different ways of perceiving them.</p>
+<h3>5.4. <a href="https://plato.stanford.edu/entries/attention/">Attention</a></h3>
+<p>The process of giving priority to certain information or processing activities while other information is given a lower priority.</p>
+<p>When observing the sky, an astronomer can focus on a very small region in order to detect a faint celestial body, while disregarding many other signals.</p>
+<p>Attention helps to allocate limited processing resources.</p>
+<h3>5.5. <a href="https://plato.stanford.edu/entries/memory/">Memory</a></h3>
+<p>The capacity to retain and retrieve information, or changes that affect later activity.</p>
+<p>Memory helps the subject to:</p>
+<ul><li>Recognize something it has encountered before.</li><li>Relate old experience to a new situation.</li><li>Learn from the results of action.</li><li>Predict situations that may occur.</li></ul>
+<p>Memory has many different forms and mechanisms. It should not be assumed that every system capable of retaining a state has memory in the psychological sense of human beings.</p>
+<h3>5.6. Learning</h3>
+<p>The process of forming or changing capacities, behaviour or information-processing structures on the basis of experience and interaction.</p>
+<p>Learning can manifest at many levels:</p>
+<ul><li>Adjusting responses according to conditions.</li><li>Habituation to, or increased sensitivity to, stimuli.</li><li>Associative learning.</li><li>Learning from rewards and consequences.</li><li>Observational learning.</li><li>Learning through language and education.</li></ul>
+<p>Learning is not found only in human beings. Many animals and some biological systems without a nervous system also exhibit simple forms of learning.</p>
+<h3>5.7. Reasoning</h3>
+<p>The process of using information, experience, premises and rules to form conclusions or evaluations.</p>
+<p>Reasoning can include:</p>
+<ul><li>Deduction.</li><li>Induction.</li><li>Analogical reasoning.</li><li>Causal reasoning.</li><li>Probabilistic reasoning.</li></ul>
+<p>Reasoning does not guarantee that the conclusion is always correct. The result depends on the quality of the premises, the structure of the argument, the data and cognitive limits.</p>
+<h3>5.8. <a href="https://plato.stanford.edu/entries/imagination/">Imagination</a></h3>
+<p>The capacity to create or manipulate mental images, situations, possibilities and structures that are not necessarily present to the senses.</p>
+<p>Imagination helps human beings to:</p>
+<ul><li>Envision future possibilities.</li><li>Build hypotheses.</li><li>Simulate a situation that has not yet happened.</li><li>Create works of art.</li><li>Design constructions and technologies.</li></ul>
+<p>Imagination can create new content, but not every imagined content corresponds to something that exists in reality.</p>
+<h3>5.9. Abstract thinking</h3>
+<p>The capacity to recognize and manipulate features, structures, relations or laws that go beyond a specific case.</p>
+<p>For example:</p>
+<p>Human beings can observe an apple, a planet and a drop of water, and then form general concepts such as object, mass, motion and force.</p>
+<p>Abstract thinking helps the subject to recognize common structures among different things.</p>
+<h3>5.10. Self-awareness</h3>
+<p>The capacity to recognize or examine oneself as an object of cognitive activity.</p>
+<p>At different levels, it can include:</p>
+<ul><li>Recognizing one&#x27;s own body.</li><li>Recognizing one&#x27;s own states and emotions.</li><li>Recognizing that one is thinking.</li><li>Recognizing the limits of one&#x27;s understanding.</li><li>Examining one&#x27;s motives and beliefs.</li><li>Evaluating one&#x27;s own behaviour.</li></ul>
+<p>Self-awareness is not a single capacity. The forms of bodily self-recognition, psychological self-recognition and self-reflection can have different mechanisms and levels of development.</p>
+<h2 id="sec-6">6. Cognition, awareness, perception, consciousness and intelligence</h2>
+<p>This is the group of terms most easily confused with one another.</p>
+<p>CarboEvera needs to distinguish them:</p>
+<table><thead><tr><th>Term</th><th>Main content</th></tr></thead><tbody><tr><td>Sensing</td><td>Receiving stimuli through a sensory mechanism</td></tr><tr><td>Awareness</td><td>Being able to recognize or distinguish a signal, state or content</td></tr><tr><td>Perception</td><td>Organizing and interpreting sensory information</td></tr><tr><td>Cognition</td><td>The processes of receiving, processing, retaining, organizing and using information</td></tr><tr><td>Consciousness</td><td>The states and dimensions of consciousness; the meaning in use needs to be clearly specified</td></tr><tr><td>Phenomenal consciousness</td><td>Having subjective experience, having a dimension of “what it is like” to undergo it</td></tr><tr><td>Self-awareness</td><td>Recognizing or examining oneself</td></tr><tr><td>Intelligence</td><td>The capacity to solve problems, learn, adapt and perform cognitive tasks</td></tr><tr><td>Knowledge</td><td>The content of understanding that is formed and evaluated</td></tr></tbody></table>
+<p>These concepts are closely related but are not synonymous.</p>
+<p>A system can process information without there being evidence that it has subjective experience.</p>
+<p>An animal can have sensory experience without having the capacity for abstract thinking like a human being.</p>
+<p>A person can carry out certain cognitive activities without being clearly conscious of all the processes taking place in the brain.</p>
+<p><strong>Cognition is broader than conscious reasoning, but it should not be extended to the point where every physical reaction becomes cognition.</strong></p>
+<h2 id="sec-7">7. Forms of cognition in the living world</h2>
+<p>Cognition should not be seen as a single linear ladder of evolution in which every organism gradually progresses toward the human being.</p>
+<p>Each group of organisms develops capacities suited to its bodily structure, living environment and particular evolutionary history.</p>
+<p>CarboEvera proposes analysing them according to groups of capacities:</p>
+<h3>7.1. Primary biological cognition</h3>
+<p>The mechanisms of receiving signals, transmitting information, regulating and responding adaptively in simple living systems.</p>
+<p>For example: bacteria responding to a chemical gradient.</p>
+<h3>7.2. Cognition without a nervous system</h3>
+<p>Some organisms, such as plants, fungi and unicellular organisms, exhibit mechanisms of signal processing, adaptation and learning in different forms.</p>
+<p>Phenomena that have been experimentally confirmed need to be distinguished from broader interpretations of cognition.</p>
+<h3>7.3. Neural cognition</h3>
+<p>Nervous systems create conditions for the coordination of sensation, movement, memory, learning and flexible behaviour.</p>
+<h3>7.4. Complex animal cognition</h3>
+<p>Some animals exhibit capacities for learning, problem-solving, tool use, spatial memory, communication and forms of social recognition.</p>
+<p>The capacities of each species need to be studied on the basis of specific evidence.</p>
+<h3>7.5. Human cognition</h3>
+<p>Human beings develop capacities for symbolic thinking, language, abstract reasoning, self-reflection, long-term planning and the accumulation of knowledge through culture.</p>
+<h3>7.6. Collective cognition and distributed cognition</h3>
+<p>Human knowledge does not lie only in the individual brain.</p>
+<p>It is also stored and operated through:</p>
+<ul><li>Language.</li><li>Writing.</li><li>Education.</li><li>Social organization.</li><li>Tools.</li><li>Libraries.</li><li>Databases.</li><li>Scientific networks.</li><li>Technological systems.</li></ul>
+<p>A scientist can understand a problem by using data collected by thousands of other people, instruments developed by many generations of engineers and theories accumulated over history.</p>
+<p>This is the basis for studying cognition in social environments and distributed systems. However, knowledge being distributed in a community does not mean that the community has a unified subjective experience like an individual.</p>
+<h2 id="sec-8">8. Human cognition: from sensation to scientific thinking</h2>
+<p>Human cognition can be studied at many levels.</p>
+<h3>8.1. Sensory cognition</h3>
+<p>The form of approaching the world through the senses and perceptual activity.</p>
+<p>Human beings recognize colours, sounds, shapes, movement, temperature and other features of the environment.</p>
+<p>Sensory cognition helps human beings come into direct contact with many dimensions of reality, but it is also subject to the limits of the senses.</p>
+<h3>8.2. Experiential cognition</h3>
+<p>Human beings accumulate understanding through repeated experiences and interactions.</p>
+<p>For example:</p>
+<p>A person notices a dark sky, strong wind and changing pressure before rain. Through many observations, that person forms experience for predicting the weather.</p>
+<p>Experience is very useful but can be limited by the number of observations, biases and unrecognized factors.</p>
+<h3>8.3. Rational cognition</h3>
+<p>The process of using concepts, judgements, reasoning and structures of thought to understand relationships and laws that cannot always be directly observed.</p>
+<p>For example:</p>
+<p>Human beings do not need to see gravity directly as an object in order to build a theory explaining the motion of celestial bodies.</p>
+<h3>8.4. Scientific cognition</h3>
+<p>A systematic cognitive activity that uses methods, evidence, argument, measurement and testing to build knowledge capable of being evaluated and corrected.</p>
+<p>Scientific cognition does not rely only on observation; it also uses:</p>
+<ul><li>Research questions.</li><li>Hypotheses.</li><li>Experimental design.</li><li>Data collection.</li><li>Analysis.</li><li>Modelling.</li><li>Critique.</li><li>Replication and verification where appropriate.</li></ul>
+<h3>8.5. Reflective cognition</h3>
+<p>The capacity to examine one&#x27;s own cognitive process.</p>
+<p>Human beings can ask themselves:</p>
+<ul><li>Why do I believe this?</li><li>What evidence supports the conclusion?</li><li>Am I confusing correlation with causation?</li><li>Is there information that I do not yet know?</li><li>Where might the present way of seeing things be wrong?</li><li>Do I need to change my view when there is new evidence?</li></ul>
+<p>This is a particularly important capacity for scientific thinking and intellectual responsibility.</p>
+<h2 id="sec-9">9. Cognition in philosophical traditions</h2>
+<p>Philosophical traditions have raised different questions about the origin, capacity and limits of cognition.</p>
+<p>No single school resolves the whole problem.</p>
+<h3>9.1. Plato: knowledge and the sensible world</h3>
+<p><a href="https://plato.stanford.edu/entries/plato/">Plato</a> distinguishes between cognition through sensation and knowledge associated with reason, especially in the theory of Forms.</p>
+<p>He asks whether what human beings sense fully reflects the nature of things.</p>
+<p>An important contribution is the problem of distinguishing changeable appearances from the structures regarded as more stable in knowledge.</p>
+<p>It should be noted: Plato&#x27;s theory of Forms is a metaphysical and epistemological position, not a conclusion of modern science.</p>
+<h3>9.2. Aristotle: sensation, memory, experience and intellect</h3>
+<p><a href="https://plato.stanford.edu/entries/aristotle/">Aristotle</a> analyses cognition through the capacities of living beings, from sensation, desire and memory to thinking.</p>
+<p>He regards sensation as an important foundation of understanding; experience is formed when similar memories accumulate.</p>
+<p>This approach is valuable for distinguishing the levels of capacity of living beings and the role of experience in cognition.</p>
+<h3>9.3. Descartes: thinking and the cognitive subject</h3>
+<p><a href="https://plato.stanford.edu/entries/descartes/">Descartes</a> places the activity of thinking at the centre of the philosophy of the subject.</p>
+<p>The famous proposition “Cogito, ergo sum” – I think, therefore I am – expresses the subject&#x27;s search for a certain foundation through the very activity of thinking.</p>
+<p>Descartes&#x27;s philosophy also raises the problem of the relationship between mind and body, between the thinking subject and the physical world.</p>
+<h3>9.4. Locke and Hume: experience and the limits of cognition</h3>
+<p><a href="https://plato.stanford.edu/entries/locke/">Locke</a> emphasizes the role of experience in the formation of knowledge.</p>
+<p><a href="https://plato.stanford.edu/entries/hume/">Hume</a> analyses impressions and ideas, and at the same time questions the basis of belief in causal relations.</p>
+<p>These analyses help to clarify the limits of reasoning beyond what experience provides.</p>
+<h3>9.5. Kant: the subject participates in constituting experience</h3>
+<p><a href="https://plato.stanford.edu/entries/kant/">Kant</a> holds that cognition is not simply a matter of the mind passively receiving a world that has already been arranged.</p>
+<p>Human experience is formed through the forms of intuition and the categories of cognition.</p>
+<p>This does not mean that the subject arbitrarily creates external reality. Kant analyses the conditions under which human beings can experience and recognize the world.</p>
+<h3>9.6. Hegel: cognition and the development of consciousness</h3>
+<p><a href="https://plato.stanford.edu/entries/hegel/">Hegel</a> examines the development of consciousness through different forms of experience, self-consciousness and social relations.</p>
+<p>Cognition is not only the activity of an isolated individual; it is also bound up with history, culture and the process by which relations among human beings are formed.</p>
+<h3>9.7. Marx: practice and cognition of reality</h3>
+<p>In the philosophy of <a href="https://plato.stanford.edu/entries/marx/">Marx</a>, practice plays an important role in human beings&#x27; approach to and transformation of the world.</p>
+<p>Human beings cognize reality under specific material and social conditions, through labour, production, communication and historical activity.</p>
+<p>Cognition is not separate from practical life; knowledge needs to be considered in relation to activity and practical results.</p>
+<h3>9.8. Phenomenology: experience and intentionality</h3>
+<p><a href="https://plato.stanford.edu/entries/husserl/">Husserl</a> emphasizes the intentionality of consciousness: consciousness is always directed toward something.</p>
+<p>Cognition is not only a collection of discrete data; it is also the way in which the subject experiences and is directed toward the world.</p>
+<p><a href="https://plato.stanford.edu/entries/merleau-ponty/">Merleau-Ponty</a> emphasizes the role of the body in perception, showing that the subject does not cognize the world as a mind separated from the body and the environment.</p>
+<h3>9.9. Buddhism: cognition in relation to dependent origination</h3>
+<p>In many Buddhist traditions, cognition is analysed through the operation of the sense bases, their objects and consciousness.</p>
+<p>The model of the six sense bases – six objects – six consciousnesses analyses the dimensions of contact and recognition:</p>
+<ul><li>Eye and visible form.</li><li>Ear and sound.</li><li>Nose and odour.</li><li>Tongue and taste.</li><li>Body and touch.</li><li>Mind and mental phenomena.</li></ul>
+<p>In the analysis of the Five Aggregates, Feeling, Perception, Mental Formations and Consciousness help to clarify dimensions of experience and mental activity.</p>
+<p>The idea of Dependent Origination emphasizes formation dependent on conditions and relations; Non-self raises questions about a permanent, independent and unchanging subject.</p>
+<p>The different interpretations among Buddhist traditions need to be distinguished; they cannot all be merged into a single doctrine of cognition.</p>
+<h3>9.10. Daoism: the limits of names and distinctions</h3>
+<p>In the thought of Laozi and Zhuangzi, names, language and the distinctions established by human beings need to be considered in relation to the movement of the world.</p>
+<p>What human beings name and divide does not necessarily encompass the whole of reality.</p>
+<p>This is an important suggestion for CarboEvera: cognition needs to be humble before what lies beyond the subject&#x27;s scope of understanding and modes of expression.</p>
+<h3>9.11. Confucianism: cognition bound up with learning and practice</h3>
+<p>In the Confucian tradition, learning, reflection, self-cultivation and practice are closely related.</p>
+<p>Cognition is not aimed only at accumulating information; it is also directed toward the capacity to understand moral principles, distinguish right from wrong and act appropriately in personal and social life.</p>
+<p>This is a moral and practical dimension of cognition, and it should not be directly identified with modern cognitive science.</p>
+<h2 id="sec-10">10. Cognition and objectivity and subjectivity</h2>
+<p>This is an important connection with two terms already developed by CarboEvera: <a href="/en/wiki/objectivity/">Objectivity</a> and <a href="/en/wiki/subjectivity/">Subjectivity</a>.</p>
+<p><strong>Objectivity</strong> relates to the independence of existence from the will of the subject, and at the same time to the requirement that knowledge be constrained by the object, evidence and testing.</p>
+<p><strong>Subjectivity</strong> relates to the dimension in which reality is experienced, cognized and interpreted from the position of a specific subject.</p>
+<p>Cognition always takes place from a particular position of the subject. Each subject has a different body, senses, capacities, experience, language and conditions of access.</p>
+<p>Therefore, cognition can be subjective in point of view, but that does not mean that every conclusion is merely a personal opinion.</p>
+<p>For example:</p>
+<p>Two scientists can use different instruments to observe the same planet. They may have different initial data, but if they use appropriate methods of measurement, calibration and testing, the results can be compared and can move toward agreement.</p>
+<p>This is how cognition moves toward objectivity through method and evidence.</p>
+<p>A distinction needs to be made:</p>
+<ul><li><strong>Objective reality:</strong> That which exists independently of the will of the subject.</li><li><strong>Subjective experience:</strong> The way in which a subject undergoes the world.</li><li><strong>Objective knowledge:</strong> Knowledge that can be tested, criticized and compared by appropriate intersubjective criteria.</li></ul>
+<p>The objectivity of knowledge does not mean that human beings can attain an absolute, unlimited and infallible point of view.</p>
+<h2 id="sec-11">11. The limits of cognition</h2>
+<p>Cognition is not a perfect mirror reflecting reality.</p>
+<p>Every subject has limits.</p>
+<h3>11.1. Biological limits</h3>
+<p>The senses and the nervous system receive and process only a part of the signals from the environment.</p>
+<p>Human beings do not see the whole electromagnetic spectrum, do not hear every frequency of sound and do not directly sense many microscopic processes.</p>
+<p>Scientific instruments extend the capacity for observation but also have limits in precision and range of measurement.</p>
+<h3>11.2. Informational limits</h3>
+<p>The subject never has complete information about every dimension of an object.</p>
+<p>A study may lack data, contain measurement error or overlook important factors.</p>
+<h3>11.3. Cognitive limits and biases</h3>
+<p>Memory, emotions, expectations, experience and beliefs can affect the way human beings receive and interpret information.</p>
+<p>Cognitive biases can lead the subject to pay excessive attention to evidence consistent with pre-existing beliefs and to overlook contrary evidence.</p>
+<h3>11.4. Limits of language and concepts</h3>
+<p>Language helps human beings organize and transmit knowledge, but existing concepts and classifications do not necessarily encompass the whole of reality.</p>
+<p>When a new phenomenon appears, human beings may have to adjust their language, concepts and definitions.</p>
+<h3>11.5. Methodological limits</h3>
+<p>A method may be suitable for one question but not for another.</p>
+<p>Models in physics, biology, sociology and economics have different assumptions and scopes of application.</p>
+<h3>11.6. Limits of understanding of cognition itself</h3>
+<p>Human beings do not yet fully understand how subjective experience is formed from the activity of the body and the brain.</p>
+<p>Problems concerning consciousness, the nature of experience and the relationship between neural activity and subjective feeling remain important topics of research.</p>
+<p><strong>Principle:</strong> Cognition can progress, but it should not declare itself to have attained absolute understanding of the whole of reality.</p>
+<h2 id="sec-12">12. Cognition and action: the subject does not only observe the world</h2>
+<p>The subject does not only receive information; it also uses understanding to orient action.</p>
+<p>Cognition can contribute to:</p>
+<ul><li>Searching for resources.</li><li>Avoiding danger.</li><li>Choosing behaviour.</li><li>Adjusting activity.</li><li>Predicting consequences.</li><li>Cooperating with other subjects.</li><li>Affecting and transforming the environment.</li></ul>
+<p>In human beings, this relationship develops with particular strength.</p>
+<p>Human beings cognize nature, and then use knowledge to build tools, housing, vehicles, production systems and technologies.</p>
+<p>The changes created by human beings in turn change the living environment, opening up new conditions and problems, and thereby creating new needs for cognition.</p>
+<p>The feedback loop can be described as follows:</p>
+<p><strong>Reality → Cognition → Knowledge → Action → Transformation of reality → New conditions of cognition.</strong></p>
+<p>This is not a closed linear chain but a system of continuous interaction.</p>
+<h2 id="sec-13">13. Cognition in science and technology</h2>
+<h3>13.1. Science</h3>
+<p>Science is an organized form of cognition, directed toward building well-founded knowledge about reality.</p>
+<p>It uses observation, experiment, measurement, modelling, mathematics, reasoning and critique.</p>
+<p>A scientific conclusion does not become correct merely because someone states it or because many people believe it. It needs to be evaluated on the basis of appropriate evidence and methods.</p>
+<h3>13.2. Cognitive tools and technologies</h3>
+<p>Human beings extend their cognitive capacity through tools.</p>
+<p>For example:</p>
+<ul><li>The microscope extends the capacity to observe the microscopic world.</li><li>The telescope extends the capacity to observe the universe.</li><li>Measuring instruments help to quantify features that are difficult to recognize through the senses.</li><li>Computers support simulation and data analysis.</li><li>Databases help to store and retrieve knowledge.</li><li>Artificial intelligence supports pattern recognition, analysis and prediction.</li></ul>
+</article><div class="controls"><button type="button" onclick="window.print()">Print / Save PDF</button></div><div class="rv-wrap" id="wiki-discussion" data-title="Cognition · 1.0" data-path="/en/wiki/cognition/" data-lang="en" data-sending="Sending…" data-copy="Copy your review" data-copied="Copied!" data-limit-left="{n} of 3 reviews left today" data-limit-reached="You've sent 3 reviews today — thank you! Please come back tomorrow.">
+<button class="btn btn-ink rv-toggle" type="button" aria-expanded="false" aria-controls="rvPanel">✏️ Review this page — suggest a fix</button>
+<div class="rv-panel" id="rvPanel" hidden>
+<p class="rv-intro">Spotted a science error, an awkward sentence, or something unclear? Point to the exact passage — your review goes straight to the author. Tip: select the text on the page first, then open this panel and it will be filled in for you.</p>
+<form class="rv-form" novalidate><p>Do not share personal information.</p>
+
+<input class="rv-input rv-name" id="rvName" type="hidden">
+<label class="rv-label" for="rvPassage">Passage</label>
+<textarea class="rv-input rv-passage" id="rvPassage" rows="3" required placeholder="Paste the exact sentence or passage"></textarea>
+<label class="rv-label" for="rvProblem">What's wrong?</label>
+<textarea class="rv-input rv-problem" id="rvProblem" rows="3" required placeholder="What is wrong, unclear, or could be better?"></textarea>
+<label class="rv-label" for="rvRewrite">Suggested rewrite (optional)</label>
+<textarea class="rv-input rv-rewrite" id="rvRewrite" rows="3" placeholder="How would you write it instead?"></textarea>
+<div class="rv-grid">
+<div><label class="rv-label" for="rvSeverity">Severity</label>
+<select class="rv-input rv-severity" id="rvSeverity"><option value="Critical">Critical</option><option value="Important">Important</option><option value="Minor">Minor</option></select></div>
+<div><label class="rv-label" for="rvCategory">Category</label>
+<select class="rv-input rv-category" id="rvCategory"><option value="Science accuracy">Science accuracy</option><option value="Wording & language">Wording & language</option><option value="Story & clarity">Story & clarity</option><option value="Other">Other</option></select></div>
+</div>
+<input class="rv-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="rv-note">Passage and “What's wrong?” are required.</p>
+<div class="rv-actions"><button class="btn btn-gold rv-send" type="submit">Send review</button><span class="rv-note rv-limit" aria-live="polite" style="margin-top:0"></span></div>
+</form>
+<div class="rv-success" hidden tabindex="-1"><strong>Thank you — your review was sent.</strong><br>The author reads every review. Accepted fixes are applied to the live text.<br><button class="btn btn-ink rv-another" type="button" style="margin-top:10px">Send another review</button></div>
+<div class="rv-error" hidden><strong>Something went wrong and your review was not sent.</strong><br><button class="btn btn-ink rv-copy" type="button" style="margin-top:10px">Copy your review</button> <a href="/en/feedback/">or use the feedback form</a></div>
+</div>
+</div>
+
+<script>
+(function(){
+var root=document.querySelector('.rv-wrap');if(!root)return;
+var toggle=root.querySelector('.rv-toggle'),panel=root.querySelector('.rv-panel'),form=root.querySelector('.rv-form');
+var passage=root.querySelector('.rv-passage'),problem=root.querySelector('.rv-problem');
+var sendBtn=root.querySelector('.rv-send'),successBox=root.querySelector('.rv-success'),errorBox=root.querySelector('.rv-error');
+var limitNote=root.querySelector('.rv-limit');
+var capturedSel='';
+var RV_TOK=[];
+function rvToken(){try{return RV_TOK.map(function(c){return atob(c.split('').reverse().join(''));}).join('');}catch(e){return '';}}
+function todayStr(){var d=new Date();function p(x){return (x<10?'0':'')+x;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function readLimit(){try{var o=JSON.parse(localStorage.getItem('ce-review-limit')||'{}');if(o&&o.date===todayStr()&&typeof o.count==='number')return o.count;}catch(e){}return 0;}
+function writeLimit(n){try{localStorage.setItem('ce-review-limit',JSON.stringify({date:todayStr(),count:n}));}catch(e){}}
+function updateLimitUI(){
+  var left=3-readLimit();
+  if(left<=0){sendBtn.disabled=true;limitNote.textContent=root.dataset.limitReached;}
+  else{sendBtn.disabled=false;limitNote.textContent=root.dataset.limitLeft.replace('{n}',String(left));}
+}
+function captureSel(){try{var s=window.getSelection?String(window.getSelection()):'';if(s&&s.trim())capturedSel=s.trim();}catch(e){}}
+toggle.addEventListener('mousedown',captureSel);
+toggle.addEventListener('touchstart',captureSel,{passive:true});
+toggle.addEventListener('click',function(){
+  var open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(open){try{if(window.CEAnalytics){var _p=root.dataset.path||'';var _cid;var _m=_p.match(/sagas\/(saga-\d{3})/);if(_m)_cid=_m[1];else if(/\/preface\//.test(_p))_cid='preface';else if(/\/read\//.test(_p))_cid=(root.dataset.lang==='en')?'preview-vol-000':'ch-000-001';var _pl={feedback_kind:'passage_review',surface:'review_panel'};if(_cid)_pl.content_id=_cid;CEAnalytics.track('feedback_open',_pl);}}catch(e){}captureSel();if(capturedSel&&!passage.value.trim()){passage.value=capturedSel;}updateLimitUI();passage.focus();}
+});
+function fields(){
+  return {
+    name:root.querySelector('.rv-name').value.trim()||'(not given)',
+    cat:root.querySelector('.rv-category').value,
+    sev:root.querySelector('.rv-severity').value,
+    rewrite:root.querySelector('.rv-rewrite').value.trim()||'(none)',
+    ts:new Date().toISOString()
+  };
+}
+function buildMessage(){
+  var f=fields();
+  return 'Reviewer: '+f.name+'\nPage: '+root.dataset.title+' ('+root.dataset.path+')\nURL: https://carboevera.com'+root.dataset.path+'\nLanguage: '+root.dataset.lang+'\nCategory: '+f.cat+'\nSeverity: '+f.sev+'\nTimestamp: '+f.ts+'\n\nPassage:\n'+passage.value.trim()+'\n\nWhat is wrong:\n'+problem.value.trim()+'\n\nSuggested rewrite:\n'+f.rewrite;
+}
+function buildIssueBody(){
+  var f=fields();
+  var quoted=passage.value.trim().split('\n').map(function(l){return '> '+l;}).join('\n');
+  return '**Reviewer:** '+f.name+'\n**Page:** '+root.dataset.title+' ('+root.dataset.path+')\n**URL:** https://carboevera.com'+root.dataset.path+'\n**Language:** '+root.dataset.lang+'\n**Category:** '+f.cat+'\n**Severity:** '+f.sev+'\n**Timestamp:** '+f.ts+'\n\n## Passage\n\n'+quoted+'\n\n## What is wrong\n\n'+problem.value.trim()+'\n\n## Suggested rewrite\n\n'+f.rewrite+'\n\n---\nSubmitted from the in-page review form on carboevera.com.';
+}
+function tryGitHub(){
+  var tok=rvToken();if(!tok)return Promise.reject(new Error('no token'));
+  return fetch('https://api.github.com/repos/ddtbnt/carboevera-site/issues',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({title:'Review: '+root.dataset.title+' ('+root.dataset.path+')',labels:['review','site-review'],body:buildIssueBody()})})
+  .then(function(res){if(res.status===201)return true;throw new Error('gh '+res.status);});
+}
+function tryEmail(){
+  var payload={_subject:'CarboEvera review: '+root.dataset.title+' ('+root.dataset.path+')',message:buildMessage()};
+  return fetch('https://formsubmit.co/ajax/ddtbnt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  .then(function(res){return res.json().catch(function(){return {};}).then(function(data){return {ok:res.ok,data:data};});})
+  .then(function(r){if(r.ok&&(r.data.success===true||r.data.success==='true'))return true;throw new Error('mail');});
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(root.querySelector('.rv-honey').value){form.hidden=true;successBox.hidden=false;return;}
+  if(!passage.value.trim()){passage.focus();return;}
+  if(!problem.value.trim()){problem.focus();return;}
+  if(readLimit()>=3){updateLimitUI();return;}
+  errorBox.hidden=true;
+  sendBtn.disabled=true;var oldLabel=sendBtn.textContent;sendBtn.textContent=root.dataset.sending;
+  function done(ok){
+    sendBtn.textContent=oldLabel;
+    if(ok){writeLimit(readLimit()+1);form.hidden=true;successBox.hidden=false;successBox.focus&&successBox.focus();updateLimitUI();}
+    else{sendBtn.disabled=false;errorBox.hidden=false;updateLimitUI();}
+  }
+  tryGitHub().then(function(){done(true);}).catch(function(){tryEmail().then(function(){done(true);}).catch(function(){done(false);});});
+});
+root.querySelector('.rv-copy').addEventListener('click',function(){
+  var btn=this,txt=buildMessage();
+  function done(){btn.textContent=root.dataset.copied;setTimeout(function(){btn.textContent=root.dataset.copy;},2500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+});
+root.querySelector('.rv-another').addEventListener('click',function(){
+  form.reset();form.hidden=false;successBox.hidden=true;errorBox.hidden=true;updateLimitUI();passage.focus();
+});
+updateLimitUI();
+})();
+</script>
+
+
+</div></section></main><script>
+(function(){
+var reader=document.getElementById('scrollReader');
+var paras=Array.prototype.slice.call(reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap')).map(function(p){return p.outerHTML;});
+/* V3.8: modes continuous/page/comic from shared preferences; Continuous is the default everywhere */
+var mode='continuous';
+try{var _p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(_p&&_p.reader&&['continuous','page','comic'].indexOf(_p.reader.mode)>=0)mode=_p.reader.mode;else{var _l=localStorage.getItem('ce-read-mode');if(_l==='book')mode='page';else if(_l==='comic')mode='comic';}}catch(e){}
+var userChoseMode=true;
+function deviceDefaultMode(){return 'continuous';}
+var anchorIdx=0;
+function currentAnchor(){
+  if(mode!=='continuous'){var flat=0;for(var i=0;i<pageIdx&&i<pages.length;i++)flat+=pages[i].length;return flat;}
+  var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');var y=window.scrollY+120;
+  for(var j=0;j<ps.length;j++){if(ps[j].getBoundingClientRect().top+window.scrollY>=y-40)return j;}
+  return ps.length-1;
+}
+function gotoAnchor(idx){
+  anchorIdx=Math.max(0,Math.min(paras.length-1,idx||0));
+  if(mode==='continuous'){var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');if(ps[anchorIdx])window.scrollTo(0,ps[anchorIdx].getBoundingClientRect().top+window.scrollY-90);}
+  else{paginate();var flat=0;pageIdx=0;for(var i=0;i<pages.length;i++){if(anchorIdx<flat+pages[i].length){pageIdx=i;break;}flat+=pages[i].length;}render();}
+}
+/* Bookmarks + reading position (separate from preferences; never erased by appearance resets) */
+var RKEY='carboevera.reading.v1';
+function loadReading(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){return {}}}
+var _ceT0=window.__CE_T0||Date.now();var _ceFired={};
+function ceTrack(n,p){try{if(!window.CEAnalytics){document.addEventListener("DOMContentLoaded",function(){try{if(window.CEAnalytics)CEAnalytics.track(n,p);}catch(e){}});return;}CEAnalytics.track(n,p);}catch(e){}}
+function ceMode(){return document.body.classList.contains("focus-mode")?"focus":mode;}
+function ceComplete(){try{if(_ceFired.done)return;_ceFired.done=1;var dur=Date.now()-_ceT0;if(window.CE_ROUTE_TYPE==="preface")ceTrack("preface_complete",{duration_ms:dur});else ceTrack("chapter_complete",{content_id:window.CE_CONTENT_ID||undefined,duration_ms:dur,reading_mode:ceMode()});}catch(e){}}
+function ceProgress(ratio){try{if(!(ratio>=0))return;ratio=Math.min(1,ratio);if(window.CE_ROUTE_TYPE!=="preface"){[25,50,75].forEach(function(b){if(ratio>=b/100&&!_ceFired["p"+b]){_ceFired["p"+b]=1;ceTrack("chapter_progress",{content_id:window.CE_CONTENT_ID||undefined,progress_bucket:String(b),reading_mode:ceMode()});}});}if(ratio>=0.95)ceComplete();}catch(e){}}
+function ceScrollRatio(){try{var r=reader.getBoundingClientRect();var vh=window.innerHeight||1;if(r.height<=0)return 0;return Math.max(0,Math.min(1,(vh-r.top)/r.height));}catch(e){return 0;}}
+try{var _cePs=reader.querySelectorAll("p");var _ceLast=_cePs[_cePs.length-1];if(_ceLast&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&mode==="continuous")ceComplete();});},{threshold:0.5}).observe(_ceLast);}}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}});
+var _actDone=false;
+function saveReading(){var all=loadReading();var h=document.documentElement;all[location.pathname]={chapterId:location.pathname,locale:document.documentElement.lang,anchor:currentAnchor(),ratio:h.scrollTop/((h.scrollHeight-h.clientHeight)||1),bookmarked:bookmarked,ts:Date.now()};try{localStorage.setItem(RKEY,JSON.stringify(all))}catch(e){}if(!_actDone&&window.CE_act){_actDone=true;try{CE_act('read');}catch(e){}}}
+var savedPos=loadReading()[location.pathname];
+var bookmarked=!!(savedPos&&savedPos.bookmarked);
+var bmBtn=document.getElementById('bookmarkBtn');
+function paintBookmark(){if(bmBtn){bmBtn.setAttribute('aria-pressed',String(bookmarked));bmBtn.textContent=bookmarked?'🔖 Bookmarked':'🔖 Bookmark';}}
+if(bmBtn)bmBtn.addEventListener('click',function(){bookmarked=!bookmarked;paintBookmark();saveReading();});
+paintBookmark();
+if(savedPos&&savedPos.anchor>0){var rb=document.getElementById('resumeBanner');if(rb){rb.hidden=false;document.getElementById('resumeText').textContent='Welcome back — continue where you left off?';
+document.getElementById('resumeBtn').addEventListener('click',function(){rb.hidden=true;gotoAnchor(savedPos.anchor);});
+document.getElementById('resumeDismiss').addEventListener('click',function(){rb.hidden=true;});}}
+var saveT;addEventListener('scroll',function(){clearTimeout(saveT);saveT=setTimeout(saveReading,400);try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveReading();});
+/* Focus overlay (independent of theme/mode; session-scoped) */
+var focusBtn=document.getElementById('focusBtn'),focusExit=document.getElementById('focusExit'),lastFocusEl=null;
+function setFocus(on){var _was=document.body.classList.contains("focus-mode");document.body.classList.toggle('focus-mode',on);if(focusBtn)focusBtn.setAttribute('aria-pressed',String(on));if(on){lastFocusEl=document.activeElement;if(focusExit)focusExit.focus();}else if(lastFocusEl)lastFocusEl.focus();if(_was!==on)ceTrack("reading_mode_change",{from_mode:on?mode:"focus",to_mode:on?"focus":mode,content_id:window.CE_CONTENT_ID||undefined});}
+if(focusBtn)focusBtn.addEventListener('click',function(){setFocus(!document.body.classList.contains('focus-mode'));});
+if(focusExit)focusExit.addEventListener('click',function(){setFocus(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('focus-mode'))setFocus(false);});
+/* Settings panel */
+var sBtn=document.getElementById('settingsBtn'),sPanel=document.getElementById('settingsPanel');
+if(sBtn)sBtn.addEventListener('click',function(){var open=sPanel.hidden;sPanel.hidden=!open;sBtn.setAttribute('aria-expanded',String(open));});
+window.CE_reflow=function(){var a=currentAnchor();if(mode!=='continuous'){paginate();gotoAnchor(a);}else gotoAnchor(a);};
+window.CE_applyMode=function(m){if(m&&m!==mode)setMode(m,false);};
+var pages=[],pageIdx=0;
+function isSpread(){return window.innerWidth>=900 && (window.innerWidth/window.innerHeight)>=1.05;}
+function pageHeight(){return Math.max(320, Math.min(window.innerHeight*0.62, 760));}
+function paginate(){
+  var meas=document.createElement('div');
+  meas.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;';
+  var w = mode==='page' ? (isSpread()? Math.min(1020,window.innerWidth-32)/2-70 : Math.min(1020,window.innerWidth-32)-70) : Math.min(760,window.innerWidth-32)-70;
+  meas.style.width=Math.max(240,w)+'px';
+  var cs=getComputedStyle(document.documentElement);
+  meas.style.fontFamily=cs.getPropertyValue('--font-read')||'Georgia,serif';
+  meas.style.lineHeight=cs.getPropertyValue('--reader-lh')||'1.75';
+  var size=parseFloat(getComputedStyle(reader).fontSize)||20;
+  meas.style.fontSize=size+'px';
+  document.body.appendChild(meas);
+  pages=[]; var cur=[],h=0,limit=pageHeight()-90;
+  paras.forEach(function(html){meas.innerHTML=html;var ph=meas.offsetHeight+size*1.2;if(h+ph>limit&&cur.length){pages.push(cur);cur=[];h=0;}cur.push(html);h+=ph;});
+  if(cur.length)pages.push(cur);
+  document.body.removeChild(meas);
+  if(pageIdx>=pages.length)pageIdx=pages.length-1; if(pageIdx<0)pageIdx=0;
+}
+function step(){return (mode==='page'&&isSpread())?2:1;}
+function render(anim){
+  var pagedWrap=document.getElementById('pagedWrap'),bookStage=document.getElementById('bookStage'),comicStage=document.getElementById('comicStage');
+  if(mode==='continuous'){reader.hidden=false;pagedWrap.hidden=true;return;}
+  reader.hidden=true;pagedWrap.hidden=false;
+  paginate();
+  var info=document.getElementById('pageInfo');
+  if(mode==='page'){
+    bookStage.hidden=false;comicStage.hidden=true;
+    var book=document.getElementById('bookEl');var spread=isSpread();
+    book.className='book'+(spread?' spread':'')+(anim==='next'?' flip-next':anim==='prev'?' flip-prev':'');
+    var html='<div class="page">'+pages[pageIdx].join('')+'<span class="pageno">'+(pageIdx+1)+'</span></div>';
+    if(spread&&pages[pageIdx+1])html+='<div class="page">'+pages[pageIdx+1].join('')+'<span class="pageno">'+(pageIdx+2)+'</span></div>';
+    book.innerHTML=html;
+    info.textContent=spread&&pages[pageIdx+1]?('Pages '+(pageIdx+1)+'–'+(pageIdx+2)+' of '+pages.length):('Page '+(pageIdx+1)+' of '+pages.length);
+  }else{
+    bookStage.hidden=true;comicStage.hidden=false;
+    var cp=document.getElementById('comicPage');
+    cp.innerHTML=pages[pageIdx].join('');
+    if(anim){cp.classList.add(anim==='next'?'slide-r':'slide-l');setTimeout(function(){cp.classList.remove('slide-r','slide-l');},60);}
+    info.textContent='Page '+(pageIdx+1)+' of '+pages.length;
+  }
+  document.getElementById('prevPage').disabled=pageIdx<=0;
+  document.getElementById('nextPage').disabled=pageIdx+step()>=pages.length;
+  var bar=document.getElementById('readProgress'); if(bar)bar.style.width=((pageIdx+1)/pages.length*100)+'%';
+  try{ceProgress(Math.min(1,(pageIdx+step())/pages.length));}catch(e){}
+}
+function go(dir){var n=pageIdx+dir*step();if(n<0||n>=pages.length)return;pageIdx=n;render(dir>0?'next':'prev');}
+document.getElementById('nextPage').addEventListener('click',function(){go(1);});
+document.getElementById('prevPage').addEventListener('click',function(){go(-1);});
+document.getElementById('tapNext').addEventListener('click',function(){go(1);});
+document.getElementById('tapPrev').addEventListener('click',function(){go(-1);});
+document.addEventListener('keydown',function(e){if(mode==='continuous')return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+var tx=null;
+document.getElementById('pagedWrap').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('pagedWrap').addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)go(dx<0?1:-1);tx=null;},{passive:true});
+function setMode(m,save){var _from=mode;var a=currentAnchor();mode=m;if(save&&window.CE_prefs)CE_prefs.setMode(m);document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});gotoAnchor(a);saveReading();if(save&&_from!==m)ceTrack("reading_mode_change",{from_mode:_from,to_mode:m,content_id:window.CE_CONTENT_ID||undefined});}
+document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true);});});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var a=currentAnchor();if(mode!=='continuous')render();gotoAnchor(a);},180);});
+document.addEventListener('click',function(e){if(e.target.closest('[data-size]')){setTimeout(function(){if(mode!=='continuous')render();},30);}});
+setMode(mode,false);
+})();
+</script>
+
+<footer class="site"><div class="wrap foot">
+<div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Free to read · All rights reserved.</div>
+<div><a href="/en/dashboard/">My Journey</a> · <a href="/en/stats/">📊 Site statistics</a> · <a href="/en/about/">About &amp; privacy</a> · <a href="/adventure/">Play &amp; Discover</a> · <a href="/en/feedback/">Reader feedback</a></div>
+</div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
+<script src="/icons-data.js" defer></script>
+<script src="/reader.js?v=6ab0bd9cd859" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
+<style>.wiki-fig{margin:1.4em auto;max-width:920px}.wiki-fig-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}.wiki-fig-btn:focus-visible{outline:3px solid var(--accent,#2DD4EE);outline-offset:3px}.wiki-fig img{width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:14px;display:block;background:#05070b}.wiki-fig-btn::after{content:"⤢";position:absolute;right:.6em;bottom:.6em;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:.15em .5em;font-size:1rem}.wiki-fig figcaption{font-size:.92em;opacity:.88;margin-top:.55em;line-height:1.55}dialog.wiki-lightbox{border:0;border-radius:16px;max-width:min(1100px,94vw);max-height:92vh;overflow:auto;padding:1em;background:var(--surface,#fff);color:var(--text,#111)}dialog.wiki-lightbox::backdrop{background:rgba(0,0,0,.78)}dialog.wiki-lightbox img{max-width:100%;height:auto;border-radius:10px}</style>
+<dialog class="wiki-lightbox" id="wikiLightbox" aria-label="Image viewer"><button type="button" id="wikiLightboxClose" style="float:right">✕ Close</button><p id="wikiLightboxTitle"></p><img id="wikiLightboxImg" alt=""><p id="wikiLightboxCap"></p><p><a id="wikiLightboxSrc" href="#" target="_blank" rel="noopener">View original source</a></p></dialog>
+
+<!-- ce-wiki-nav:start --><style id="ce-wiki-nav-css">
+.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:900;display:flex;gap:6px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 8px;box-shadow:0 8px 28px rgba(10,40,90,.18);font:600 14px Inter,system-ui,sans-serif}
+.ce-wiki-nav a,.ce-wiki-nav summary{color:var(--text,#123);text-decoration:none;padding:6px 12px;border-radius:999px;cursor:pointer;list-style:none;white-space:nowrap}
+.ce-wiki-nav a:hover,.ce-wiki-nav summary:hover{background:var(--surface-muted,#eaf3fc)}
+.ce-wiki-nav details{position:relative}
+.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}
+.ce-wiki-nav details li{margin:2px 0}
+.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}
+html{scroll-behavior:smooth}
+.reader h2[id]{scroll-margin-top:90px}
+@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}
+@media print{.ce-wiki-nav{display:none}}
+</style><nav class="ce-wiki-nav" aria-label="Contents"><a href="#scrollReader">↑ Top</a><details><summary>☰ Contents</summary><ul><li><a href="#sec-1">1. Original CarboEvera definition</a></li><li><a href="#sec-2">2. A simple explanation</a></li><li><a href="#sec-3">3. Cognition, reality and the subject</a></li><li><a href="#sec-4">4. Where does cognition come from?</a></li><li><a href="#sec-5">5. The constituent dimensions of cognition</a></li><li><a href="#sec-6">6. Cognition, awareness, perception, consciousness and intelligence</a></li><li><a href="#sec-7">7. Forms of cognition in the living world</a></li><li><a href="#sec-7">8. Human cognition: from sensation to scientific thinking</a></li><li><a href="#sec-9">9. Cognition in philosophical traditions</a></li><li><a href="#sec-10">10. Cognition and objectivity and subjectivity</a></li><li><a href="#sec-11">11. The limits of cognition</a></li><li><a href="#sec-12">12. Cognition and action: the subject does not only observe the world</a></li><li><a href="#sec-13">13. Cognition in science and technology</a></li></ul></details><a href="#sec-7">Middle</a><a href="#sec-13">↓ End</a></nav><style>.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:4px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 10px;box-shadow:0 10px 30px rgba(10,40,90,.22);font-size:14px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:6px 10px;border-radius:999px;font-weight:600;cursor:pointer;list-style:none}.ce-wiki-nav details{position:relative}.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}.ce-wiki-nav details li{margin:2px 0}.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}html{scroll-behavior:smooth}.reader h2[id]{scroll-margin-top:90px}@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}@media print{.ce-wiki-nav{display:none}}</style><nav class="ce-wiki-nav" aria-label="Contents"><a href="#scrollReader">↑ Top</a><details><summary>☰ Contents</summary><ul><li><a href="#sec-1">1. Original CarboEvera definition</a></li><li><a href="#sec-2">2. A simple explanation</a></li><li><a href="#sec-3">3. Cognition, reality and the subject</a></li><li><a href="#sec-4">4. Where does cognition come from?</a></li><li><a href="#sec-5">5. The constituent dimensions of cognition</a></li><li><a href="#sec-6">6. Cognition, awareness, perception, consciousness and intelligence</a></li><li><a href="#sec-7">7. Forms of cognition in the living world</a></li><li><a href="#sec-7">8. Human cognition: from sensation to scientific thinking</a></li><li><a href="#sec-9">9. Cognition in philosophical traditions</a></li><li><a href="#sec-10">10. Cognition and objectivity and subjectivity</a></li><li><a href="#sec-11">11. The limits of cognition</a></li><li><a href="#sec-12">12. Cognition and action: the subject does not only observe the world</a></li><li><a href="#sec-13">13. Cognition in science and technology</a></li></ul></details><a href="#sec-7">Middle</a><a href="#sec-13">↓ End</a></nav></body></html>
+
+
+
+
+
+
+

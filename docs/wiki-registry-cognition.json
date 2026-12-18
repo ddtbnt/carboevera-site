@@ -1,0 +1,30 @@
+{
+ "id": "CE-CON-000013",
+ "slug": "cognition",
+ "status": "PROPOSED",
+ "version": "1.0",
+ "domain": "PHILOSOPHY",
+ "disciplines": [
+  "philosophy"
+ ],
+ "titles": {
+  "vi": "Nhận thức",
+  "en": "Cognition",
+  "fr": "Cognition"
+ },
+ "urls": {
+  "vi": "https://carboevera.com/vi/wiki/cognition/",
+  "en": "https://carboevera.com/en/wiki/cognition/",
+  "fr": "https://carboevera.com/fr/wiki/cognition/"
+ },
+ "related": [
+  "reality",
+  "entity",
+  "subject",
+  "existence",
+  "objectivity",
+  "subjectivity"
+ ],
+ "updated": "2026-12-18",
+ "note": "Original CarboEvera definition, proposed, official code CE-CON-000013 assigned 2026-12-18, under review. Full original content preserved; only internal and authoritative external links and the illustration provided by Thọ added."
+}
