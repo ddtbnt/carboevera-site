@@ -1,0 +1,27 @@
+{
+ "article_id": "CE-CON-00000X",
+ "standard": "CarboEvera Wiki Image Management & Viewer Standard v1.0",
+ "images": [
+  {
+   "image_id": "OBJ-IMG-001",
+   "article_id": "CE-CON-00000X",
+   "title": "Nhiều góc nhìn, một Trái Đất",
+   "title_en": "Many viewpoints, one Earth",
+   "title_fr": "Plusieurs points de vue, une seule Terre",
+   "image_url": "/wiki-assets/obj-img-001-objectivity.webp",
+   "og_image_url": "https://carboevera.com/wiki-assets/obj-img-001-objectivity.jpg",
+   "source_url": "",
+   "source_name": "CarboEvera illustration provided by Thọ (2026-12-18)",
+   "creator_or_credit": "CarboEvera",
+   "license": "CarboEvera original illustration",
+   "alt": "Tranh đen trắng: Carbo, Mẹ Hydra và các bạn nhỏ có cánh cùng quan sát Trái Đất từ không gian, mỗi người một góc nhìn",
+   "alt_en": "Black-and-white illustration: Carbo, Mother Hydra and winged friends observing Earth from space, each from a different viewpoint",
+   "alt_fr": "Illustration en noir et blanc : Carbo, Mère Hydra et leurs amis ailés observent la Terre depuis l’espace, chacun sous un angle différent",
+   "caption": "Carbo, Mẹ Hydra và các bạn cùng quan sát một hành tinh từ những vị trí khác nhau — mỗi chủ thể có góc nhìn riêng, nhưng đối tượng được quan sát vẫn là một.",
+   "section": "sec-2",
+   "anchor": "sec-3",
+   "position": "end-of-section-2-before-section-3",
+   "status": "verified"
+  }
+ ]
+}
