@@ -6,9 +6,9 @@
       "image_id": "SUBJECT-IMG-001",
       "status": "verified",
       "section": "1",
-      "position": "hero figure after the original definition, before the table of contents (replaces the previous subject.webp illustration)",
-      "image_url": "/wiki-assets/subject-img-001-subject.webp",
-      "og_url": "https://carboevera.com/wiki-assets/subject-img-001-subject.jpg",
+      "position": "hero figure after the original definition, before the table of contents (replaces the previous subject.webp illustration; generated VI/EN via tools/subject.py, FR via publishing/wiki-subject/fr.html)",
+      "image_url": "/wiki/assets/subject.webp",
+      "og_url": "https://carboevera.com/wiki/assets/subject.jpg",
       "source_name": "CarboEvera illustration provided by Thọ",
       "creator_or_credit": "Thọ / CarboEvera",
       "license": "CarboEvera original",
@@ -22,7 +22,13 @@
         "vi": "Chủ thể hướng về đối tượng nhận thức",
         "en": "The subject reaching toward the object of cognition",
         "fr": "Le sujet tendant la main vers l’objet de connaissance"
-      }
+      },
+      "source_files": [
+        "publishing/wiki-subject/subject.webp",
+        "publishing/wiki-subject/subject.jpg",
+        "site/wiki-assets/subject-img-001-subject.webp",
+        "site/wiki-assets/subject-img-001-subject.jpg"
+      ]
     }
   ]
 }

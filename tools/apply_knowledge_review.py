@@ -162,6 +162,11 @@ for lang in defs:
   prefix=re.sub(r'<meta (?:name="description"|property="og:[^"]+")[^>]*>','',prefix)
   if url in (f"/{lang}/wiki/reality/",f"/{lang}/wiki/subject/"):
    prefix=prefix.replace("</head>",f'<meta property="og:title" content="{E(title)} | CarboEvera"><meta property="og:description" content="{E(defs[lang][14 if url.endswith("/reality/") else 15])}"><meta property="og:image" content="{BASE}/wiki/assets/{url.strip(chr(47)).split(chr(47))[-1]}.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:url" content="{BASE}{url}"><meta property="og:type" content="article"></head>',1)
+  if url==f"/{lang}/wiki/subject/":  # SUBJECT-IMG-001: og/twitter alt + twitter image
+   _salt={"vi":"Tranh màu nước: một đứa trẻ có cánh trắng, mặc trang phục lá, bay giữa bầu trời sao và vươn tay về phía một thiên hà xoắn ốc rực sáng, bên cạnh là hành tinh có vành đai và Trái Đất","en":"Watercolor: a child with white wings, dressed in leaves, flying through a starry sky and reaching toward a bright spiral galaxy, with a ringed planet and Earth nearby"}[lang]
+   prefix=prefix.replace('<meta property="og:image:type" content="image/jpeg">',f'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1344"><meta property="og:image:height" content="756"><meta property="og:image:alt" content="{E(_salt)}">',1)
+   prefix=re.sub(r'<meta name="twitter:image" content="[^"]*">',f'<meta name="twitter:image" content="{BASE}/wiki/assets/subject.jpg">',prefix,count=1)
+   prefix=re.sub(r'<meta name="twitter:image:alt" content="[^"]*">',f'<meta name="twitter:image:alt" content="{E(_salt)}">',prefix,count=1)
   prefix=re.sub(r'window.CE_ROUTE_TYPE="[^"]+"','window.CE_ROUTE_TYPE="knowledge_review"',prefix)
   prefix=re.sub(r'window.CE_CONTENT_ID=[^;]+',lambda m:"window.CE_CONTENT_ID="+json.dumps(url.strip("/").split("/",1)[1]),prefix)
   other="en" if vi else "vi"
@@ -413,3 +418,4 @@ for _name in ("subject.webp", "subject.jpg"):
         _dst.parent.mkdir(parents=True, exist_ok=True)
         _shutil.copyfile(_src, _dst)
         print(f"Subject asset {_name} published")
+
