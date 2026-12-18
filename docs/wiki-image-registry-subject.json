@@ -1,0 +1,28 @@
+{
+  "article_id": "CE-CON-000008",
+  "slug": "subject",
+  "images": [
+    {
+      "image_id": "SUBJECT-IMG-001",
+      "status": "verified",
+      "section": "1",
+      "position": "hero figure after the original definition, before the table of contents (replaces the previous subject.webp illustration)",
+      "image_url": "/wiki-assets/subject-img-001-subject.webp",
+      "og_url": "https://carboevera.com/wiki-assets/subject-img-001-subject.jpg",
+      "source_name": "CarboEvera illustration provided by Thọ",
+      "creator_or_credit": "Thọ / CarboEvera",
+      "license": "CarboEvera original",
+      "provided_date": "2026-12-18",
+      "alt": {
+        "vi": "Tranh màu nước: một đứa trẻ có cánh trắng, mặc trang phục lá, bay giữa bầu trời sao và vươn tay về phía một thiên hà xoắn ốc rực sáng, bên cạnh là hành tinh có vành đai và Trái Đất",
+        "en": "Watercolor: a child with white wings, dressed in leaves, flying through a starry sky and reaching toward a bright spiral galaxy, with a ringed planet and Earth nearby",
+        "fr": "Aquarelle : un enfant aux ailes blanches, vêtu de feuilles, volant dans un ciel étoilé et tendant la main vers une galaxie spirale lumineuse, près d’une planète à anneaux et de la Terre"
+      },
+      "caption": {
+        "vi": "Chủ thể hướng về đối tượng nhận thức",
+        "en": "The subject reaching toward the object of cognition",
+        "fr": "Le sujet tendant la main vers l’objet de connaissance"
+      }
+    }
+  ]
+}
