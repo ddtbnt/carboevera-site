@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+<title>Objectivity | CarboEvera</title>
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Objectivity | CarboEvera"><meta name="twitter:description" content="Objectivity is the independence of existence from a subject’s wishes, and the quality of cognition bound by its object, evidence and public checking."><meta name="twitter:image" content="https://carboevera.com/og-carbo.jpg"><meta name="twitter:image:alt" content="Carbo, the blue astronaut Child of Stars, flying beside a black hole">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css?v=27c3c86ecbc9"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="knowledge_review";window.CE_CONTENT_ID="wiki/objectivity";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/knowledge-review.css"><meta name="ce:depth-classification" content="L0 L1 L2 L3 L4 L5"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTerm", "@id": "https://carboevera.com/en/wiki/objectivity/#CE-CON-00000X", "name": "Objectivity", "description": "Objectivity is the independence of existence from a subject’s wishes, and the quality of cognition bound by its object, evidence and public checking.", "inDefinedTermSet": "https://carboevera.com/en/wiki/", "termCode": "CE-CON-00000X", "version": "1.0"}</script><meta name="keywords" content="objectivity, khách quan, objectivité, epistemology, ontology, philosophy of science, CarboEvera"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CarboEvera", "item": "https://carboevera.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://carboevera.com/en/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Objectivity", "item": "https://carboevera.com/en/wiki/objectivity/"}]}</script><meta property="og:title" content="Objectivity | CarboEvera"><meta property="og:description" content="Objectivity is the independence of existence from a subject’s wishes, and the quality of cognition bound by its object, evidence and public checking."><meta property="og:image" content="https://carboevera.com/og-carbo.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:url" content="https://carboevera.com/en/wiki/objectivity/"><meta property="og:type" content="article"><meta name="description" content="Objectivity is the independence of existence from a subject’s wishes, and the quality of cognition bound by its object, evidence and public checking."><meta property="og:locale" content="en_US"><style>.reader .ce-wiki-list{margin:.4em 0 1em 1.2em;padding:0;list-style:disc}.reader .ce-wiki-list li{margin:.35em 0;line-height:1.65}</style><link rel="canonical" href="https://carboevera.com/en/wiki/objectivity/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/wiki/objectivity/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/wiki/objectivity/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/wiki/objectivity/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/wiki/objectivity/"></head>
+<body class="knowledge-page" data-era="brand">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/en/">Carbo<span>Evera</span></a>
+<nav aria-label="Main">
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Library ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Library"><div class="mega-head"><span class="t">📚 Library</span><span class="s">10 books · 30 sagas · 4.54 billion years</span><button class="x" id="megaClose" aria-label="Close library menu">✕</button></div><div class="mega-grid"><a class="mega-preface" href="/en/preface/">📖 Preface — read first</a><div class="mega-vol" style="--era:#7C5CFF"><a href="/en/ages/vol-000/"><img class="vic" data-icon="vol-000" alt="" width="76" height="76"><span><span class="vn">Book 1 · Before Earth</span><span class="vw">4.6 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-001/"><b>1</b>The Star That Made Us</a></li><li><a href="/en/sagas/saga-002/"><b>2</b>The Gathering Dust</a></li><li><a href="/en/sagas/saga-003/"><b>3</b>A Young Yellow Sun</a></li></ul></div><div class="mega-vol" style="--era:#E4572E"><a href="/en/ages/vol-001/"><img class="vic" data-icon="vol-001" alt="" width="76" height="76"><span><span class="vn">Book 2 · Hadean</span><span class="vw">4.6 – 4.0 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-004/"><b>4</b>The Molten World</a></li><li><a href="/en/sagas/saga-005/"><b>5</b>When Oceans Fell</a></li><li><a href="/en/sagas/saga-006/"><b>6</b>The First Quiet Shore</a></li></ul></div><div class="mega-vol" style="--era:#2EA6C9"><a href="/en/ages/vol-002/"><img class="vic" data-icon="vol-002" alt="" width="76" height="76"><span><span class="vn">Book 3 · Archean</span><span class="vw">4.0 – 2.5 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-007/"><b>7</b>The Warm Shallow Sea</a></li><li><a href="/en/sagas/saga-008/"><b>8</b>The First Copy</a></li><li><a href="/en/sagas/saga-009/"><b>9</b>Mats of Green</a></li></ul></div><div class="mega-vol" style="--era:#5B8DEF"><a href="/en/ages/vol-003/"><img class="vic" data-icon="vol-003" alt="" width="76" height="76"><span><span class="vn">Book 4 · Proterozoic</span><span class="vw">2.5 billion – 541 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-010/"><b>10</b>The Great Breath</a></li><li><a href="/en/sagas/saga-011/"><b>11</b>Cells Within Cells</a></li><li><a href="/en/sagas/saga-012/"><b>12</b>The Frozen World</a></li></ul></div><div class="mega-vol" style="--era:#4CAF7D"><a href="/en/ages/vol-004/"><img class="vic" data-icon="vol-004" alt="" width="76" height="76"><span><span class="vn">Book 5 · Paleozoic</span><span class="vw">541 – 252 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-013/"><b>13</b>Shells and Eyes</a></li><li><a href="/en/sagas/saga-014/"><b>14</b>The First Forests</a></li><li><a href="/en/sagas/saga-015/"><b>15</b>Feet on the Shore</a></li></ul></div><div class="mega-vol" style="--era:#D9A441"><a href="/en/ages/vol-005/"><img class="vic" data-icon="vol-005" alt="" width="76" height="76"><span><span class="vn">Book 6 · Mesozoic</span><span class="vw">252 – 66 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-016/"><b>16</b>The Age of Giants</a></li><li><a href="/en/sagas/saga-017/"><b>17</b>Wings</a></li><li><a href="/en/sagas/saga-018/"><b>18</b>The Day the Sky Fell</a></li></ul></div><div class="mega-vol" style="--era:#E07B39"><a href="/en/ages/vol-006/"><img class="vic" data-icon="vol-006" alt="" width="76" height="76"><span><span class="vn">Book 7 · Paleogene</span><span class="vw">66 – 23 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-019/"><b>19</b>Small and Warm</a></li><li><a href="/en/sagas/saga-020/"><b>20</b>Forests Return</a></li><li><a href="/en/sagas/saga-021/"><b>21</b>The First Primates</a></li></ul></div><div class="mega-vol" style="--era:#B59A5B"><a href="/en/ages/vol-007/"><img class="vic" data-icon="vol-007" alt="" width="76" height="76"><span><span class="vn">Book 8 · Neogene</span><span class="vw">23 – 2.6 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-022/"><b>22</b>The Spreading Grass</a></li><li><a href="/en/sagas/saga-023/"><b>23</b>Standing Up</a></li><li><a href="/en/sagas/saga-024/"><b>24</b>The Curious Ape</a></li></ul></div><div class="mega-vol" style="--era:#4E9BD8"><a href="/en/ages/vol-008/"><img class="vic" data-icon="vol-008" alt="" width="76" height="76"><span><span class="vn">Book 9 · Quaternary</span><span class="vw">2.6 million years ago – today</span></span></a><ul><li><a href="/en/sagas/saga-025/"><b>25</b>Fire and Ice</a></li><li><a href="/en/sagas/saga-026/"><b>26</b>The Storytellers</a></li><li><a href="/en/sagas/saga-027/"><b>27</b>The Child of Stars</a></li></ul></div><div class="mega-vol" style="--era:#6C7BFF"><a href="/en/ages/vol-009/"><img class="vic" data-icon="vol-009" alt="" width="76" height="76"><span><span class="vn">Book 10 · Humanity & Beyond</span><span class="vw">Today – tomorrow</span></span></a><ul><li><a href="/en/sagas/saga-028/"><b>28</b>The Woven World</a></li><li><a href="/en/sagas/saga-029/"><b>29</b>Guardians</a></li><li><a href="/en/sagas/saga-030/"><b>30</b>Beyond</a></li></ul></div></div></div></span>
+<a class="desk" href="/en/read/">Read</a><a class="desk" href="/en/learn/">Learn</a><a class="desk" href="/adventure/">Play &amp; Discover</a><a class="desk" href="/en/feedback/">Feedback</a><a class="desk" href="/en/about/">About</a>
+<a data-knowledge-review class="desk" href="/en/wiki/">Encyclopedia</a><a class="desk" href="/en/observatory/">Observatory</a><span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose theme">🎨 <span class="tlabel">Theme</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Choose theme">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Classic Blue<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>White<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Dark<span class="check" aria-hidden="true"></span></button>
+</span></span>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> EN <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Choose language">
+<a href="/en/wiki/objectivity/" data-ce-lang="en" aria-current="true"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/wiki/objectivity/" data-ce-lang="vi"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/wiki/objectivity/" data-ce-lang="fr"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<hr class="lang-div">
+<div class="lang-soon-label">Coming soon</div>
+<span class="lang-soon">🇨🇳 简体中文</span>
+<span class="lang-soon">🇯🇵 日本語</span>
+<a class="lang-vote" href="/en/feedback/">Vote for the next language →</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+</nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Close menu">✕</button>
+<p class="ce-chrome-title" style="margin-top:0">CarboEvera</p><a href="/en/wiki/">Encyclopedia</a><a href="/en/observatory/">Observatory</a>
+<a href="/en/">Library home</a><a href="/en/preface/">📖 Preface — read first</a><a href="/en/read/">Reading room</a><a href="/adventure/">Play &amp; Discover</a><a href="/en/dashboard/">🌱 My Journey</a><a href="/en/about/">About</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Book 1 — Before Earth</p><a href="/en/ages/vol-000/">Book page</a><a class="saga" href="/en/sagas/saga-001/">1. The Star That Made Us</a><a class="saga" href="/en/sagas/saga-002/">2. The Gathering Dust</a><a class="saga" href="/en/sagas/saga-003/">3. A Young Yellow Sun</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Book 2 — Hadean</p><a href="/en/ages/vol-001/">Book page</a><a class="saga" href="/en/sagas/saga-004/">4. The Molten World</a><a class="saga" href="/en/sagas/saga-005/">5. When Oceans Fell</a><a class="saga" href="/en/sagas/saga-006/">6. The First Quiet Shore</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Book 3 — Archean</p><a href="/en/ages/vol-002/">Book page</a><a class="saga" href="/en/sagas/saga-007/">7. The Warm Shallow Sea</a><a class="saga" href="/en/sagas/saga-008/">8. The First Copy</a><a class="saga" href="/en/sagas/saga-009/">9. Mats of Green</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Book 4 — Proterozoic</p><a href="/en/ages/vol-003/">Book page</a><a class="saga" href="/en/sagas/saga-010/">10. The Great Breath</a><a class="saga" href="/en/sagas/saga-011/">11. Cells Within Cells</a><a class="saga" href="/en/sagas/saga-012/">12. The Frozen World</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Book 5 — Paleozoic</p><a href="/en/ages/vol-004/">Book page</a><a class="saga" href="/en/sagas/saga-013/">13. Shells and Eyes</a><a class="saga" href="/en/sagas/saga-014/">14. The First Forests</a><a class="saga" href="/en/sagas/saga-015/">15. Feet on the Shore</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Book 6 — Mesozoic</p><a href="/en/ages/vol-005/">Book page</a><a class="saga" href="/en/sagas/saga-016/">16. The Age of Giants</a><a class="saga" href="/en/sagas/saga-017/">17. Wings</a><a class="saga" href="/en/sagas/saga-018/">18. The Day the Sky Fell</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Book 7 — Paleogene</p><a href="/en/ages/vol-006/">Book page</a><a class="saga" href="/en/sagas/saga-019/">19. Small and Warm</a><a class="saga" href="/en/sagas/saga-020/">20. Forests Return</a><a class="saga" href="/en/sagas/saga-021/">21. The First Primates</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Book 8 — Neogene</p><a href="/en/ages/vol-007/">Book page</a><a class="saga" href="/en/sagas/saga-022/">22. The Spreading Grass</a><a class="saga" href="/en/sagas/saga-023/">23. Standing Up</a><a class="saga" href="/en/sagas/saga-024/">24. The Curious Ape</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Book 9 — Quaternary</p><a href="/en/ages/vol-008/">Book page</a><a class="saga" href="/en/sagas/saga-025/">25. Fire and Ice</a><a class="saga" href="/en/sagas/saga-026/">26. The Storytellers</a><a class="saga" href="/en/sagas/saga-027/">27. The Child of Stars</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Book 10 — Humanity & Beyond</p><a href="/en/ages/vol-009/">Book page</a><a class="saga" href="/en/sagas/saga-028/">28. The Woven World</a><a class="saga" href="/en/sagas/saga-029/">29. Guardians</a><a class="saga" href="/en/sagas/saga-030/">30. Beyond</a>
+</aside>
+
+<main id="main"><section class="block"><div class="wrap"><p><a href="/en/wiki/">Encyclopedia</a> · <a href="/en/observatory/">Observatory</a> · <a href="/vi/wiki/objectivity/">Tiếng Việt</a></p><p class="eyebrow knowledge-kicker">Proposed original definition · 1.0</p><h1 class="sec knowledge-title">Objectivity</h1><div class="resume-banner" id="resumeBanner" hidden><span id="resumeText"></span><button class="btn btn-gold" id="resumeBtn" type="button">Continue reading</button><button class="btn btn-ink" id="resumeDismiss" type="button">Start over</button></div>
+<div class="controls" role="group" aria-label="Reading settings">
+<span class="mode-switch" role="group" aria-label="Reading mode">
+<button data-mode="continuous" aria-pressed="true">📜 Continuous</button>
+<button data-mode="page" aria-pressed="false">📖 Page</button>
+<button data-mode="comic" aria-pressed="false">🗨️ Comic</button>
+</span>
+<button id="focusBtn" aria-pressed="false">🎯 Focus</button>
+<button id="bookmarkBtn" aria-pressed="false">🔖 Bookmark</button>
+<button id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">Aa Settings</button>
+</div>
+<div class="settings-panel" id="settingsPanel" hidden>
+<div class="row"><span class="lbl">Theme</span><button data-set-theme="blue">Classic Blue</button><button data-set-theme="white">White</button><button data-set-theme="dark">Dark</button></div>
+<div class="row"><span class="lbl">Text size</span><button data-size="-1" aria-label="Smaller text">A−</button><span id="scaleVal">100%</span><button data-size="1" aria-label="Larger text">A+</button><button data-rset="scale" data-rval="auto">Auto</button></div>
+<div class="row"><span class="lbl">Line spacing</span><button data-rset="lineHeight" data-rval="compact">Compact</button><button data-rset="lineHeight" data-rval="comfortable">Comfortable</button><button data-rset="lineHeight" data-rval="relaxed">Relaxed</button></div>
+<div class="row"><span class="lbl">Reading width</span><button data-rset="width" data-rval="narrow">Narrow</button><button data-rset="width" data-rval="comfortable">Comfortable</button><button data-rset="width" data-rval="wide">Wide</button></div>
+<div class="row"><span class="lbl">Font</span><button data-rset="fontFamily" data-rval="serif">Serif</button><button data-rset="fontFamily" data-rval="sans">Sans</button></div>
+<div class="row"><span class="lbl">Reset</span><button data-reset="reading">Reset reading settings</button><button data-reset="theme">Reset theme</button><button data-reset="all">Reset all appearance</button></div>
+</div>
+<button class="btn btn-gold focus-exit" id="focusExit" type="button">Exit focus (Esc)</button>
+<div class="progress" aria-hidden="true"><i id="readProgress"></i></div>
+<div id="pagedWrap" hidden>
+<div class="book-stage" id="bookStage"><div class="book" id="bookEl"></div></div>
+<div class="comic-stage" id="comicStage" hidden>
+<button class="tapzone left" id="tapPrev" aria-label="Previous page"></button>
+<div class="comic-page" id="comicPage"></div>
+<button class="tapzone right" id="tapNext" aria-label="Next page"></button>
+</div>
+<div class="read-nav">
+<button id="prevPage">← Prev</button>
+<span id="pageInfo" role="status">Page 1</span>
+<button id="nextPage">Next →</button>
+</div>
+</div>
+<article class="reader" id="scrollReader">
+<p><strong>Term code:</strong> CE-CON-00000X <em>(proposed – awaiting assignment of the official code)</em> <strong>Version:</strong> 1.0 – Proposed original CarboEvera definition <strong>Fields:</strong> Philosophy · Ontology · Epistemology · Philosophy of science · Methodology · Ethics <strong>Epistemic status:</strong> A synthetic definition proposed by CarboEvera; currently in the stage of critical review. <strong>Scope:</strong> Objectivity in existence, cognition, scientific research and evaluation.</p>
+<h2 id="sec-1">1. Original CarboEvera Definition</h2>
+<h3>1.1. Definition</h3>
+<p><strong>Objectivity is the property of an existence, characteristic, state, event or relationship when they are not decided solely by the perception, belief or will of a specific subject; at the same time, it is the quality of cognition, judgment and method when they are constrained by the object, by evidence and by procedures of checking that can be made public, compared and corrected, rather than being arbitrarily governed by the subject&#x27;s bias or private interest.</strong></p>
+<p>In the CarboEvera system of thought, objectivity is considered on two planes that are closely related but not identical:</p>
+<ul class="ce-wiki-list"><li><strong>The ontological plane:</strong> The independence of what exists and occurs from the cognition or will of a specific subject.</li><li><strong>The epistemological and methodological plane:</strong> The degree to which cognition, judgment and research method respect the object, the evidence, the limits of verification and the possibility of critical review.</li></ul>
+<p>These two planes must not be conflated. A phenomenon may exist objectively while human beings have not yet come to know it; conversely, a claim may be presented as an objective truth and still be wrong because it lacks evidence or uses an unsuitable method.</p>
+<h3>1.2. Core Principles</h3>
+<ol class="ce-wiki-list"><li>The existence of an object does not depend on whether a specific subject recognizes or acknowledges it.</li><li>Cognition of an object is not identical with the object itself.</li><li>A claim has objective value only when it has a basis appropriate to the object and can withstand checking and critical review.</li><li>The consensus of many subjects does not automatically make a claim true.</li><li>A subject has its own perspective and conditions of cognition; that does not make all of the subject&#x27;s cognition distorted.</li><li>The objectivity of cognition and method can be strengthened, but it should not be declared absolute or incapable of error.</li></ol>
+<h2 id="sec-2">2. Explanation in Plain Terms</h2>
+<p>Objectivity is when we try to recognize and evaluate a matter on the basis of what is itself relevant to that matter, instead of letting private desire, emotion, belief or interest decide the conclusion.</p>
+<p>Imagine a mountain existing in nature.</p>
+<p>Before human beings appeared, the mountain already had its <a href="/en/wiki/geology/">geological</a> structure, mass, position and its own process of change. When human beings arrived, they observed it, named it, measured its height, classified its geology and built maps.</p>
+<p>Those activities changed human understanding of the mountain; they were not the condition that made the mountain begin to exist.</p>
+<p>If two people give the mountain two different names, the names may differ, but that does not turn the mountain into two different mountains.</p>
+<p>However, not every case is that simple.</p>
+<p>A coin, a border or a social title may depend on the recognition and shared rules of a community. They do not exist in the way a mountain exists, but they can still produce real effects that an individual cannot arbitrarily deny.</p>
+<p>Therefore, objectivity is not only a story about things existing outside human beings. It is also the way human beings recognize, check and evaluate what exists.</p>
+<p><strong>In short: Objectivity requires us to respect what is, instead of seeing only what we want it to be.</strong></p>
+<h2 id="sec-3">3. Analysis of the Concept</h2>
+<h3>3.1. Objectivity in Ontology</h3>
+<p>Ontology studies the nature of existence and what really is present.</p>
+<p>On this plane, objectivity refers to the independence of existence from whether a specific <a href="/en/wiki/subject/">subject</a> recognizes, thinks about, desires or acknowledges it.</p>
+<p>Examples:</p>
+<ul class="ce-wiki-list"><li>The Earth existed before humankind appeared.</li><li>Stars form, change and end their life cycles before human beings developed <a href="/en/wiki/astronomy/">astronomy</a>.</li><li>A geological process can unfold over millions of years without human beings directly observing it.</li><li>A microorganism can still exist even though human beings have not yet discovered it.</li></ul>
+<p>These examples express a principle: <strong>human recognition of a thing is not the condition for that thing to begin to exist.</strong></p>
+<p>However, independence from an individual must be distinguished from independence from subjects as a whole.</p>
+<p>There are phenomena that do not depend on a single individual but do depend on the activity and recognition of a community.</p>
+<p>Examples:</p>
+<ul class="ce-wiki-list"><li>Currency depends on the economic and legal system and on social trust.</li><li>Ownership rights depend on social rules and institutions.</li><li>National borders depend on history, law, political relations and recognition among the relevant subjects.</li></ul>
+<p>An individual cannot arbitrarily change these structures by private thought alone. When they are established and maintained, they create real conditions and consequences.</p>
+<p>Therefore, CarboEvera distinguishes:</p>
+<p><strong>A. Independence from the individual subject</strong></p>
+<p>A phenomenon is not decided solely by the cognition or will of a specific individual.</p>
+<p><strong>B. Independence from human cognition in general</strong></p>
+<p>A phenomenon can exist and occur without human beings recognizing, describing or acknowledging it.</p>
+<p><strong>C. Dependence on an intersubjective structure</strong></p>
+<p>A phenomenon exists through conventions, relationships, rules or institutions formed and maintained among many subjects.</p>
+<p>These three cases cannot be merged into a simple understanding of independence.</p>
+<h3>3.2. Objectivity in Epistemology</h3>
+<p>Epistemology studies the nature, origin, limits and value of knowledge.</p>
+<p>If ontology asks about what exists, epistemology asks:</p>
+<p><strong>How can we know whether what we cognize corresponds to what really exists?</strong></p>
+<p>Human beings do not receive <a href="/en/wiki/reality/">reality</a> as a complete copy. Cognition is formed through:</p>
+<ul class="ce-wiki-list"><li>The senses and capacities for perception.</li><li>Experience and memory.</li><li>Language and systems of concepts.</li><li>Accumulated knowledge.</li><li>Methods of observation, measurement and inference.</li><li>Cultural, social and historical context.</li></ul>
+<p>Therefore, the same object can be observed and interpreted in different ways by different subjects.</p>
+<p>Example:</p>
+<p>Two people observe the same mountain:</p>
+<ul class="ce-wiki-list"><li>A mountaineer is interested in slope, terrain and the possibility of moving across it.</li><li>A geologist is interested in rock composition, stratigraphic structure and history of formation.</li><li>An ecologist is interested in the ecosystem and biodiversity.</li><li>Local people may be interested in the history, beliefs and cultural value of the mountain.</li></ul>
+<p>Each perspective can provide valuable information. No single perspective necessarily encompasses the whole object.</p>
+<p>Objectivity in cognition does not require the subject to erase its perspective completely. What matters is that the subject identify its perspective, distinguish observation from interpretation, and allow evidence from the object to adjust the conclusion.</p>
+<p>Cognition with objective value needs to meet the following requirements:</p>
+<ol class="ce-wiki-list"><li>It has a clear object or scope of research.</li><li>It has an appropriate evidential basis.</li><li>It distinguishes facts from inferences and hypotheses.</li><li>It makes important assumptions public.</li><li>It can be compared with other evidence.</li><li>It can be adjusted when new evidence appears.</li></ol>
+<h3>3.3. Objectivity in Science and Research Method</h3>
+<p>Science does not achieve objectivity by removing human beings completely from the research process.</p>
+<p>On the contrary, science needs human beings to observe, ask questions, construct hypotheses, design measurements, collect data, analyse and interpret results.</p>
+<p>The problem is not how to have no subject, but how to prevent the conclusion from being arbitrarily decided by the subject&#x27;s private will.</p>
+<p>Scientific methods contribute to strengthening objectivity through:</p>
+<p><strong>A. Measurement and standardisation</strong></p>
+<p>Defining the quantity, unit, measurement procedure, conditions of performance and calibration method.</p>
+<p><strong>B. Control of error</strong></p>
+<p>Identifying instrument error, sampling error, systematic error and confounding factors.</p>
+<p><strong>C. Checking and reproducibility</strong></p>
+<p>Allowing others to check the data and method and to carry out research in order to assess the consistency of the result.</p>
+<p><strong>D. Independent critical review</strong></p>
+<p>Allowing people who did not directly produce the result to check the argument, evidence and limits of the research.</p>
+<p><strong>E. Making method and appropriate data public</strong></p>
+<p>Creating conditions for others to evaluate how the conclusion was formed, within the requirements of ethics, law and data protection.</p>
+<p><strong>F. Comparison of multiple methods</strong></p>
+<p>When methods with different principles and sources of error together support a conclusion, the level of confidence can be strengthened.</p>
+<p>However, scientific method does not guarantee that every result is correct.</p>
+<p>A measurement can be performed accurately but measure the wrong quantity for the research. A model can calculate consistently but rest on unsuitable assumptions. A data set can be very large but not representative of the whole.</p>
+<p>Therefore, the following must be distinguished:</p>
+<ul class="ce-wiki-list"><li>The data collected.</li><li>The method that produced the data.</li><li>The way the data are analysed.</li><li>The way the result is interpreted.</li><li>The conclusion drawn.</li></ul>
+<p>A conclusion is persuasive only when this whole chain is evaluated within its proper scope and limits.</p>
+<h3>3.4. Intersubjective Objectivity</h3>
+<p>Intersubjective objectivity is the aspect in which a cognitive result can be checked, compared and evaluated by many different subjects.</p>
+<p>This is an important mechanism for limiting dependence on a single individual.</p>
+<p>Example:</p>
+<p>A researcher presents a measurement result for a physical quantity. Other researchers can:</p>
+<ul class="ce-wiki-list"><li>Check the instrument.</li><li>Examine the procedure.</li><li>Compare the data.</li><li>Re-analyse the result.</li><li>Carry out an independent measurement.</li><li>Propose another explanation.</li></ul>
+<p>If the result still stands up to appropriate checks, its reliability is strengthened.</p>
+<p>However, consensus must be distinguished from objectivity.</p>
+<p>A community can share a belief and still be wrong. The history of science has shown many times that widely accepted views may have to change when new evidence appears.</p>
+<p>Therefore:</p>
+<p><strong>Consensus is a supporting source for evaluating knowledge, not the final standard that decides reality.</strong></p>
+<h3>3.5. Objectivity in Evaluation</h3>
+<p>In social life, objectivity is also used to speak about the way a person, a matter or a decision is evaluated.</p>
+<p>An evaluation with objectivity needs to limit arbitrary domination by:</p>
+<ul class="ce-wiki-list"><li>Personal relationships.</li><li>Prejudice.</li><li>Momentary emotion.</li><li>Private interest.</li><li>Bias concerning social groups.</li><li>Power and position.</li><li>Unverified information.</li></ul>
+<p>Example:</p>
+<p>When evaluating an employee&#x27;s competence, one should not rely only on personal liking or impression. The criteria of the work, the actual results, the conditions of performance and the relevant evidence need to be considered.</p>
+<p>However, objectivity in evaluation does not mean having no values or standards.</p>
+<p>A decision may need to rest on moral principles, law or specific goals. What matters is that those standards be clearly defined, consistently applied and capable of being explained.</p>
+<h2 id="sec-4">4. Independence and Verifiability</h2>
+<h3>4.1. Independence Does Not Mean Having No Relation to the Subject</h3>
+<p>One common confusion is to hold that only what exists completely outside human beings can be considered objective.</p>
+<p>This understanding is incomplete.</p>
+<p>Consider three cases:</p>
+<p><strong>Case 1: A natural phenomenon</strong></p>
+<p>An earthquake can occur without human beings knowing about it. It has its own physical causes, mechanisms and consequences.</p>
+<p><strong>Case 2: A social phenomenon</strong></p>
+<p>A legal regulation exists thanks to the activity of institutions and social recognition. However, when the regulation is in force, it can produce real consequences for individuals.</p>
+<p><strong>Case 3: A subjective experience</strong></p>
+<p>A person feels pain. The feeling of pain is tied to the experiencing subject itself, but the fact that that person is experiencing pain is still a real event.</p>
+<p>The three cases show that a single criterion — “does it depend on human beings or not” — cannot be used to classify the whole of reality.</p>
+<h3>4.2. Verifiability</h3>
+<p>Verifiability is the possibility of evaluating a claim by appropriate methods, data or evidence.</p>
+<p>Depending on the type of object and field, the way of verifying may differ:</p>
+<ul class="ce-wiki-list"><li>Physical phenomena: observation, measurement, experiment.</li><li>Astronomical phenomena: observation, spectral analysis, modelling and comparison of data from many instruments.</li><li>Historical phenomena: texts, artefacts, archaeology and comparison of source materials.</li><li>Social phenomena: surveys, statistics, interviews, analysis of records and qualitative methods.</li><li>Personal experience: accounts, behavioural expression, physiological data and other appropriate evidence.</li></ul>
+<p>Not every event can be verified by direct experiment.</p>
+<p>A past historical event cannot be recreated in its original state. However, it can still be studied by comparing materials, independent sources, artefacts and remaining traces.</p>
+<p>Therefore, <strong>verifiability must be understood in a way appropriate to the nature of the object of research</strong>; it should not be limited to the possibility of repeating an experiment in a laboratory.</p>
+<h3>4.3. Objectivity Has Degrees</h3>
+<p>Cognition should not be divided into two absolute groups: completely objective and completely subjective.</p>
+<p>One claim can have a higher degree of objectivity than another when it:</p>
+<ul class="ce-wiki-list"><li>Has fuller evidence.</li><li>Uses a more appropriate method.</li><li>Controls error better.</li><li>Makes assumptions public more clearly.</li><li>Is independently checked.</li><li>Has a better capacity for critical review and correction.</li></ul>
+<p>The objectivity of a result depends not only on the person who presents the conclusion, but also on the way the conclusion is formed and checked.</p>
+<h2 id="sec-5">5. Comparison of Eastern and Western Philosophy</h2>
+<p>Objectivity in the modern sense is a concept with its own history of development. It should not be assumed that every ancient philosophy already used or constructed an equivalent concept.</p>
+<p>However, many traditions raised questions directly related to objectivity: what really exists, whether truth depends on the person who cognizes it, how to distinguish knowledge from opinion, and where the limits of an individual perspective lie?</p>
+<h3>5.1. Western Philosophy</h3>
+<h4><a href="https://en.wikipedia.org/wiki/Plato">Plato</a> (c. 427–347 BCE)</h4>
+<p>In the <em>Republic</em> and <em>Theaetetus</em>, Plato distinguishes knowledge from opinion and raises the problem of the difference between what is stable and can be known by reason and the changing appearances in sensory experience.</p>
+<p>Contribution to the topic of objectivity:</p>
+<p>Plato lays the foundation for the question of whether knowledge can be directed toward what rises above the momentary perception of each individual.</p>
+<p>Limit of the comparison:</p>
+<p>Plato&#x27;s doctrine of Ideas should not be identified with scientific realism or the modern definition of objectivity.</p>
+<h4><a href="https://en.wikipedia.org/wiki/Aristotle">Aristotle</a> (384–322 BCE)</h4>
+<p>In the <em>Metaphysics</em>, Aristotle discusses truth and the relationship between what is asserted and what really is.</p>
+<p>His thought is often interpreted through the principle: to say of what is that it is, and of what is not that it is not.</p>
+<p>Contribution to the topic of objectivity:</p>
+<p>Truth is not simply decided by the will of the person making the statement. Judgment needs to be considered in relation to the object.</p>
+<p>Limit of the comparison:</p>
+<p>Truth and objectivity are related but not identical. Aristotle&#x27;s theory of truth is not a complete definition of objectivity.</p>
+<h4><a href="https://en.wikipedia.org/wiki/Ren%C3%A9_Descartes">René Descartes</a> (1596–1650)</h4>
+<p>In <em>Meditations on First Philosophy</em>, Descartes distinguishes the <em>formal reality</em> and the <em>objective reality</em> of an idea.</p>
+<p>In Descartes&#x27; use of terminology, <em>objective reality</em> refers to an aspect of reality represented in the content of an idea, not the concept of objectivity in the modern sense.</p>
+<p>Contribution to the topic of objectivity:</p>
+<p>This distinction reminds us to separate the act of cognition taking place in the mind from the content and object toward which that act is directed.</p>
+<p>Limit of the comparison:</p>
+<p>Descartes&#x27; <em>objective reality</em> should not be mechanically translated as objectivity in today&#x27;s sense.</p>
+<h4><a href="https://en.wikipedia.org/wiki/Immanuel_Kant">Immanuel Kant</a> (1724–1804)</h4>
+<p>In the <em>Critique of Pure Reason</em>, Kant studies the conditions that make experience and judgment have objective validity.</p>
+<p>Human beings do not receive the world as a completely passive mirror. Space, time and the categories of cognition participate in the way experience is structured.</p>
+<p>Contribution to the topic of objectivity:</p>
+<p>Kant helps to clarify that human cognition always takes place under certain conditions. Objectivity does not necessarily mean that the subject can stand outside all conditions of cognition in order to look at the world from an absolute position.</p>
+<p>Limit of the comparison:</p>
+<p>Kant should not be interpreted as someone who denies the external world or holds that everything is created only by the mind.</p>
+<h3>5.2. Eastern Philosophy</h3>
+<h4>Buddhism – <a href="https://en.wikipedia.org/wiki/Nagarjuna">Nāgārjuna</a> and Madhyamaka</h4>
+<p>In the <em>Mūlamadhyamakakārikā</em> (Fundamental Verses on the Middle Way), Nāgārjuna develops the thought of the two truths:</p>
+<ul class="ce-wiki-list"><li>Conventional truth (<em>saṃvṛti-satya</em>).</li><li>Ultimate truth (<em>paramārtha-satya</em>).</li></ul>
+<p>Madhyamaka analyses phenomena in relations of dependent origination and denies attributing to them an independent, unchanging intrinsic nature.</p>
+<p>Contribution to the topic of objectivity:</p>
+<p>This tradition reminds us that the names, concepts and divisions human beings use do not necessarily reflect an unchanging essence lying independently within all relations.</p>
+<p>Limit of the comparison:</p>
+<p>Emptiness must not be interpreted as nihilism, nor must ultimate truth be identified with scientific objectivity.</p>
+<h4>Daoism – <a href="https://en.wikipedia.org/wiki/Laozi">Laozi</a> and <a href="https://en.wikipedia.org/wiki/Zhuangzi">Zhuangzi</a></h4>
+<p>In the <em>Daodejing</em> and the <em>Zhuangzi</em>, especially the chapter “Discussion on Making All Things Equal” (Qiwulun), the authors examine the limits of distinctions such as right – wrong, this – that, and the human perspective.</p>
+<p>Zhuangzi raises the question of the possibility that a subject regards its own perspective as absolute.</p>
+<p>Contribution to the topic of objectivity:</p>
+<p>A claim needs to be considered in relation to the position, experience and frame of reference of the person making it. Awareness of another person&#x27;s perspective can help a subject recognize its own limits.</p>
+<p>Limit of the comparison:</p>
+<p>It should not be concluded that all viewpoints are equally correct or that truth does not exist.</p>
+<h4><a href="https://en.wikipedia.org/wiki/Nyaya">Nyāya</a> – Indian Philosophy</h4>
+<p>The Nyāya tradition studies the sources that form correct knowledge (<em>pramāṇa</em>), including:</p>
+<ul class="ce-wiki-list"><li>Perception.</li><li>Inference.</li><li>Comparison.</li><li>Reliable testimony.</li></ul>
+<p>Nyāya defends a form of realism, according to which cognition is directed toward objects that have their own existence.</p>
+<p>Contribution to the topic of objectivity:</p>
+<p>This is an important comparison concerning how to distinguish correct cognition from incorrect cognition, and the role of evidence, inference and checking in philosophical debate.</p>
+<p>Limit of the comparison:</p>
+<p>The <em>pramāṇa</em> system should not be regarded as a copy of the modern scientific method. Nyāya has its own metaphysical and epistemological foundations.</p>
+<h4>Jainism – <a href="https://en.wikipedia.org/wiki/Anekantavada">Anekāntavāda</a></h4>
+<p>Anekāntavāda is the thought of the many-sidedness of reality in <a href="https://en.wikipedia.org/wiki/Jainism">Jain</a> philosophy.</p>
+<p>According to this tradition, an object has many aspects and a finite claim may reflect only part of the object.</p>
+<p>Contribution to the topic of objectivity:</p>
+<p>A single perspective should not claim to represent the whole object fully. Considering many aspects helps to limit one-sidedness in cognition.</p>
+<p>Limit of the comparison:</p>
+<p>Many-sidedness does not mean that all contradictory propositions are true under the same conditions. The subject, aspect and conditions of each claim need to be considered.</p>
+<h4>Confucianism – Rectification of Names and Standards of Judgment</h4>
+<p>In the <a href="https://en.wikipedia.org/wiki/Confucianism">Confucian</a> tradition, especially through the thought of the rectification of names, language and names need to correspond to the roles, things and order they express.</p>
+<p>Contribution to the topic of objectivity:</p>
+<p>The use of concepts and names cannot be arbitrarily separated from the object, function and real relations.</p>
+<p>Limit of the comparison:</p>
+<p>The rectification of names is not a doctrine of objectivity in the ontological sense or in the sense of modern philosophy of science. It is more appropriate when used to discuss language, norms and responsibility in social life.</p>
+<h3>5.3. Synthetic Remarks</h3>
+<p>The above traditions do not give a single answer concerning objectivity.</p>
+<p>However, some common issues can be recognized:</p>
+<ol class="ce-wiki-list"><li>Distinguishing the object from the way human beings cognize the object.</li><li>Recognizing the limits of sensation, language and perspective.</li><li>Seeking standards to distinguish reliable knowledge from unfounded opinion.</li><li>Acknowledging that a single description does not necessarily encompass the whole object.</li><li>Placing cognition in relation to evidence, reasoning and specific conditions.</li></ol>
+<p>CarboEvera inherits these questions and contributions, but does not claim that the different traditions together built a unified doctrine of objectivity.</p>
+<h2 id="sec-6">6. Comparison of Religious Traditions</h2>
+<p>Religion often discusses truth, justice, testimony, wisdom and the limits of human beings. These contents can provide an important perspective for understanding objectivity, but they should not be identified with the concept of objectivity in modern science.</p>
+<h3>6.1. Buddhism</h3>
+<p>Madhyamaka distinguishes conventional truth from ultimate truth, while also emphasising dependent origination and emptiness.</p>
+<p>Reference value:</p>
+<ul class="ce-wiki-list"><li>Not absolutising names and concepts.</li><li>Recognizing the limits of conventional cognition.</li><li>Considering the object in its relations and conditions of formation.</li></ul>
+<p>Buddhism should not be presented as a doctrine asserting that every claim is relative or that all reality is only a product of the mind.</p>
+<h3>6.2. Christianity</h3>
+<p>In the <a href="https://en.wikipedia.org/wiki/Christianity">Christian</a> philosophical tradition, <a href="https://en.wikipedia.org/wiki/Augustine_of_Hippo">Augustine</a> and <a href="https://en.wikipedia.org/wiki/Thomas_Aquinas">Thomas Aquinas</a> discuss in depth truth, intellect and the relationship between cognition and things.</p>
+<p>Aquinas, in the <em>Summa Theologiae</em>, Part I, Question 16, analyses truth in the relationship between intellect and thing (<em>adaequatio intellectus et rei</em>).</p>
+<p>Reference value:</p>
+<ul class="ce-wiki-list"><li>Truth does not simply depend on the momentary will of an individual.</li><li>Human cognition can be correct or incorrect depending on its correspondence with the object.</li><li>The limits of the human intellect need to be distinguished from theological assertions about absolute intellect.</li></ul>
+<p>Limit of the comparison:</p>
+<p>This is a theory of truth located within the Christian theological-philosophical system, not a scientific definition of objectivity.</p>
+<h3>6.3. Islam</h3>
+<p>Qur’an 4:135 requires believers to stand firm in justice and bear witness even when that is disadvantageous to themselves or to their relatives.</p>
+<p>Qur’an 5:8 emphasises that hatred toward a group of people must not become a reason to abandon fairness.</p>
+<p>Reference value:</p>
+<ul class="ce-wiki-list"><li>Not letting private interest decide testimony.</li><li>Not letting emotions of hatred distort judgment.</li><li>Maintaining a standard of fairness even when the result is disadvantageous to oneself.</li></ul>
+<p>Limit of the comparison:</p>
+<p>These are moral principles concerning justice and testimony, not an ontological definition of objectivity.</p>
+<h3>6.4. Principle of Synthesis</h3>
+<p>CarboEvera distinguishes:</p>
+<ul class="ce-wiki-list"><li>Truth within a religious system.</li><li>The moral principles of a tradition.</li><li>A metaphysical or theological assertion.</li><li>Empirical evidence and scientific knowledge.</li></ul>
+<p>These contents can dialogue with and supplement one another&#x27;s perspectives, but they must not be used as substitutes for one another.</p>
+<h2 id="sec-7">7. Objectivity in Modern Science</h2>
+<h3>7.1. There Is No Perspective Completely Without Conditions</h3>
+<p>Human beings always observe from a certain position, using senses, instruments, language and systems of concepts.</p>
+<p>Even a physical measurement depends on:</p>
+<ul class="ce-wiki-list"><li>The measuring instrument.</li><li>The unit of measurement.</li><li>The calibration procedure.</li><li>Environmental conditions.</li><li>A theoretical model.</li><li>The method of processing data.</li></ul>
+<p>That does not make measurement arbitrary.</p>
+<p>A measurement can still be reliable when the conditions are defined, controlled and checked appropriately.</p>
+<p><strong>Having conditions of cognition does not mean lacking objectivity.</strong></p>
+<h3>7.2. Measurement Does Not Automatically Guarantee Objectivity</h3>
+<p>A number does not naturally become truth merely because it is expressed as a number.</p>
+<p>Example:</p>
+<p>A survey may collect millions of answers, but if the way of selecting the sample is not representative, the result can still be distorted.</p>
+<p>An economic indicator may be calculated accurately, but the choice of variables, reference group and way of interpreting it still contains assumptions.</p>
+<p>Therefore, the following need to be distinguished:</p>
+<ul class="ce-wiki-list"><li>The accuracy of the calculation.</li><li>The accuracy of the measurement.</li><li>The representativeness of the data.</li><li>The appropriateness of the model.</li><li>The value of the conclusion.</li></ul>
+<h3>7.3. Reproducibility and Replicability</h3>
+<p>Reproducibility and replicability are important mechanisms for checking the reliability of scientific results.</p>
+<p>However, the following need to be distinguished:</p>
+<ul class="ce-wiki-list"><li><strong>Reproducibility:</strong> The possibility of obtaining a consistent result when re-analysing data with the same data and a defined method of analysis.</li><li><strong>Replicability:</strong> The possibility of obtaining a similar result when a new study is carried out to check the same question with new data.</li></ul>
+<p>The use of the two terms may differ between fields. Therefore, an article needs to state clearly the convention it is using.</p>
+<p>Not every study can be repeated in the same way. Historical, <a href="/en/wiki/astronomy/">astronomical</a>, <a href="/en/wiki/geology/">geological</a> studies or rare phenomena may need other methods of verification.</p>
+<h3>7.4. Critical Review and the Capacity for Self-Correction</h3>
+<p>Science is not a system in which every conclusion is correct from the start.</p>
+<p>A research result may be adjusted when:</p>
+<ul class="ce-wiki-list"><li>New data appear.</li><li>An error is discovered.</li><li>There is a better method of measurement.</li><li>The explanatory model is no longer appropriate.</li><li>Independent research does not confirm the previous result.</li></ul>
+<p>The capacity for self-correction is one of the important strengths of science.</p>
+<p>Objectivity does not lie in a conclusion never changing, but in the conclusion being able to be checked and changed when evidence requires it.</p>
+<h2 id="sec-8">8. Limits of Objective Cognition</h2>
+<p>Human beings cannot automatically regard their cognition as a complete copy of reality.</p>
+<p>There are at least six important limits.</p>
+<h3>8.1. Limits of the Senses</h3>
+<p>The senses receive only part of what is occurring.</p>
+<p>Human beings cannot directly see the whole electromagnetic spectrum, observe every microorganism with the naked eye or directly perceive every physical process.</p>
+<p>Scientific instruments extend the capacity for observation, but the instruments themselves also have limits.</p>
+<h3>8.2. Limits of Language and Concepts</h3>
+<p>Human beings need language and concepts to describe reality.</p>
+<p>However, each system of concepts selects certain characteristics in order to distinguish and organise objects.</p>
+<p>An object can be described by many different systems of classification depending on the purpose of the research.</p>
+<p>Changing a name or a way of classifying does not necessarily change the object being studied.</p>
+<h3>8.3. Limits of Models</h3>
+<p>A model is a selective representation of an object, phenomenon or system.</p>
+<p>A good model does not need to recreate the whole of reality. It needs to retain the characteristics appropriate to the research question.</p>
+<p>Therefore, a model is not identical with reality.</p>
+<p>A model can be very useful within a certain range but no longer appropriate when conditions change.</p>
+<h3>8.4. Limits of Method</h3>
+<p>Every research method has a range of application.</p>
+<p>A method may be appropriate for one type of object but not appropriate for another type of object.</p>
+<p>Examples:</p>
+<ul class="ce-wiki-list"><li>A controlled experiment is appropriate for many questions in the natural sciences.</li><li>Analysis of materials is appropriate for many historical problems.</li><li>Interviews and observation may be necessary in social research.</li><li>Mathematical modelling can help to study complex systems but depends on input assumptions.</li></ul>
+<p>Objectivity should not be evaluated by only a single standard applied to every discipline.</p>
+<h3>8.5. Historical and Communal Limits</h3>
+<p>Human knowledge, instruments, standards and methods change over time.</p>
+<p>A conclusion regarded as reasonable at one stage may have to be adjusted when new evidence or tools appear.</p>
+<p>This does not mean that all knowledge is relative or without value.</p>
+<p>It shows that human knowledge always has a scope and a history of development.</p>
+<h3>8.6. Limits of Values and Interests</h3>
+<p>The choice of research question, scope of survey and purpose of using the result is often related to certain values.</p>
+<p>In social, medical, economic and public-policy research, these choices can affect the way data are collected and interpreted.</p>
+<p>Therefore, objectivity does not require pretending that the researcher has no values or interests.</p>
+<p>What matters is to identify, make public and control the factors that can cause distortion.</p>
+<h2 id="sec-9">9. Common Misunderstandings</h2>
+<h3>Misunderstanding 1: Objectivity Is Something Unrelated to Human Beings</h3>
+<p>Not accurate.</p>
+<p>A social phenomenon can be formed by human beings but still have characteristics and consequences that do not depend on the will of a single individual.</p>
+<h3>Misunderstanding 2: Objectivity Means <a href="/en/wiki/absolute/">Absolute</a> Correctness</h3>
+<p>Not accurate.</p>
+<p>A claim can have a good objective basis but still need adjustment when new evidence appears.</p>
+<h3>Misunderstanding 3: Subjectivity Means Error</h3>
+<p>Not accurate.</p>
+<p>A subjective experience can still be real data. A person really feels pain, anxiety or joy.</p>
+<p>The issue lies in not automatically extending one individual&#x27;s experience into a conclusion representative of everyone.</p>
+<h3>Misunderstanding 4: If the Majority Agrees, That Is Objectivity</h3>
+<p>Not accurate.</p>
+<p>Consensus can be the result of good evidence, but it can also arise from lack of information, social pressure or collective error.</p>
+<h3>Misunderstanding 5: Data Are Always Objective</h3>
+<p>Not accurate.</p>
+<p>Data are produced by a specific method and are affected by sample choice, way of measuring, model and assumptions.</p>
+<h3>Misunderstanding 6: Objectivity Is Having No Emotions or Viewpoint</h3>
+<p>Not accurate.</p>
+<p>A person can have emotions and a viewpoint but still present an evaluation with an objective basis if they identify their own influence and respect the evidence.</p>
+<h3>Misunderstanding 7: Objectivity and Neutrality Are One and the Same</h3>
+<p>Not accurate.</p>
+<p>Neutrality usually refers to not taking a side or not being biased in a situation.</p>
+<p>Objectivity is related to correspondence with the object, evidence and method.</p>
+<p>A person can have a clear stance but still evaluate objectively; conversely, a person who declares neutrality can still present an unfounded claim.</p>
+<h3>Misunderstanding 8: Whatever Cannot Be Directly Verified Does Not Exist</h3>
+<p>Not accurate.</p>
+<p>Many historical, astronomical and geological events cannot be directly recreated but can still be studied through traces, data and indirect evidence.</p>
+<p>Verifiability must be appropriate to the nature of the object.</p>
+<h2 id="sec-10">10. Examples and Counterexamples</h2>
+<div class="ce-table-wrap" style="overflow-x:auto"><table><tr><th>Situation</th><th>Analysis</th></tr><tr><td>The Earth existed before human beings appeared.</td><td>Illustrates existence independent of human cognition.</td></tr><tr><td>Two people perceive the same temperature differently.</td><td>Experience can differ while a measurement result according to a standard can still be compared.</td></tr><tr><td>Two laboratories obtain close results with calibrated instruments.</td><td>Increases reliability, but does not guarantee that the result is absolutely correct.</td></tr><tr><td>A person believes that they are not biased.</td><td>A belief about one&#x27;s own objectivity is not evidence proving objectivity.</td></tr><tr><td>A survey takes the opinions of only a small group and then draws a conclusion for the whole society.</td><td>It may involve sampling bias and a lack of representativeness.</td></tr><tr><td>A currency loses value when the economic system changes.</td><td>Shows the dependence of a social phenomenon on shared structure and conventions.</td></tr><tr><td>A community together believes a claim but there is no evidence.</td><td>Consensus does not automatically make the claim true.</td></tr><tr><td>A person is experiencing pain.</td><td>The experience is subjective but is still a real event.</td></tr><tr><td>A forecasting model is accurate in one period but fails when conditions change.</td><td>A model has a range of application and limits; it is not identical with reality.</td></tr></table></div>
+<p>Two principles to remember:</p>
+<p><strong>Objectivity is not what the majority together believes.</strong></p>
+<p><strong>Subjectivity is not what is unreal.</strong></p>
+<h2 id="sec-11">11. Distinguishing Related Concepts</h2>
+<div class="ce-table-wrap" style="overflow-x:auto"><table><tr><th>Concept</th><th>Content</th><th>Relation to Objectivity</th></tr><tr><td><a href="/en/wiki/reality/">Reality</a> (Reality)</td><td>The whole of what really exists and occurs.</td><td>It is the scope toward which objective cognition is directed.</td></tr><tr><td>Existence (Existence)</td><td>The fact that something is present or exists in reality.</td><td>Objectivity can refer to the independence of existence.</td></tr><tr><td>Entity (Entity)</td><td>A concrete existing thing in reality.</td><td>It is an object that can be considered from the aspect of objectivity.</td></tr><tr><td><a href="/en/wiki/subject/">Subject</a> (Subject)</td><td>An entity in the role of experiencing, recognizing or acting.</td><td>It is the subject that cognizes and evaluates reality.</td></tr><tr><td>Subjectivity (Subjectivity)</td><td>The aspect tied to the experience, state and perspective of the subject.</td><td>It has a contrasting relation but is not the absolute opposite of objectivity.</td></tr><tr><td>Cognition (Cognition)</td><td>The process by which a subject receives, processes and understands reality.</td><td>It is a process that can attain different degrees of objectivity.</td></tr><tr><td>Truth (Truth)</td><td>The correctness of a proposition or claim according to the theory of truth under consideration.</td><td>It is related to objectivity but is not synonymous with objectivity.</td></tr><tr><td>Evidence (Evidence)</td><td>Information or data that supports or refutes a claim.</td><td>It is an important basis for evaluating objective cognition.</td></tr><tr><td>Intersubjectivity (Intersubjectivity)</td><td>Sharing, comparison or formation among many subjects.</td><td>It is a mechanism that strengthens the possibility of checking and reduces individual bias.</td></tr><tr><td>Neutrality (Neutrality)</td><td>Not taking a side or not being biased in a situation.</td><td>It can support objective evaluation but is not synonymous with objectivity.</td></tr><tr><td>Impartiality (Impartiality)</td><td>Evaluation without unjustified bias.</td><td>It is an important principle in evaluation and social action.</td></tr><tr><td>Model (Model)</td><td>A selective representation of an object or system.</td><td>It is a tool of cognition, not reality itself.</td></tr></table></div>
+<h2 id="sec-12">12. Principles of Objectivity According to CarboEvera</h2>
+<p>From the above analyses, CarboEvera proposes the following principles:</p>
+<h3>Principle 1. Respect Existence</h3>
+<p>The fact that a subject has not yet recognized, named or acknowledged a phenomenon must not be regarded as evidence that the phenomenon does not exist.</p>
+<h3>Principle 2. Distinguish the Object from Its Representation</h3>
+<p>A thing is not identical with the name, concept, definition, classification or model that human beings use to describe it.</p>
+<h3>Principle 3. Let Evidence Test Belief</h3>
+<p>Belief, desire and consensus must not replace appropriate evidence.</p>
+<h3>Principle 4. Recognize the Limits of the Subject</h3>
+<p>Each subject cognizes from a certain position and under certain conditions. One should not regard one&#x27;s own perspective as the whole of reality.</p>
+<h3>Principle 5. Make the Conditions of Cognition Public</h3>
+<p>The method, assumptions, scope, data and limits need to be made clear when presenting a conclusion.</p>
+<h3>Principle 6. Accept Critical Review and Correction</h3>
+<p>A claim needs to be reconsidered when there is reliable evidence showing that it is no longer appropriate.</p>
+<h3>Principle 7. Do Not Absolutise Consensus</h3>
+<p>Consensus among many subjects is an important basis for reference, but reality and evidence can still refute a view accepted by many people.</p>
+<h3>Principle 8. Do Not Identify Objectivity with Insensitivity</h3>
+<p>Emotions and experience are real aspects of the life of the subject. What needs to be avoided is letting them replace evidence when presenting conclusions that go beyond the scope of experience.</p>
+<h2 id="sec-13">13. Open Issues</h2>
+<p>Objectivity is a philosophical issue with much debate. CarboEvera should not present a final conclusion on issues on which there is not yet consensus.</p>
+<p>Questions that need further research:</p>
+<ol class="ce-wiki-list"><li>Can human beings cognize reality completely independently of all conditions of cognition?</li><li>Does moral truth exist independently of human perception and conventions?</li><li>To what extent can intersubjective consensus ensure objectivity?</li><li>To what extent can a researcher&#x27;s values and interests be controlled?</li><li>To what extent can a scientific model describe reality without losing important characteristics of the object?</li><li>How should phenomena dependent on social structure be understood in the relationship between objectivity and subjectivity?</li><li>Can a common standard of objectivity be built for all fields of research, or are separate standards needed for each type of object?</li></ol>
+<p>These issues need to be considered in each specific philosophical, scientific and social context.</p>
+<h2 id="sec-14">14. CarboEvera Knowledge Links</h2>
+<h3>14.1. Foundational Concepts</h3>
+<ul class="ce-wiki-list"><li><strong><a href="/en/wiki/reality/">Reality</a> (Reality):</strong> The scope of the whole of what really exists and occurs.</li><li><strong>Existence (Existence):</strong> The fact that something is present.</li><li><strong>Entity (Entity):</strong> A concrete existing thing.</li><li><strong><a href="/en/wiki/subject/">Subject</a> (Subject):</strong> An entity in the role of experiencing, recognizing or acting.</li><li><strong>Subjectivity (Subjectivity):</strong> The aspect tied to the experience and perspective of the subject.</li></ul>
+<h3>14.2. Subsequent Concepts</h3>
+<ul class="ce-wiki-list"><li><strong>Object (Object)</strong></li><li><strong>Relation (Relation)</strong></li><li><strong>Cognition (Cognition)</strong></li><li><strong>Concept (Concept)</strong></li><li><strong>Definition (Definition)</strong></li><li><strong>Classification (Classification)</strong></li><li><strong>Model (Model)</strong></li><li><strong>Truth (Truth)</strong></li><li><strong>Evidence (Evidence)</strong></li></ul>
+<h3>14.3. Relation to Subjectivity</h3>
+<p>Objectivity and Subjectivity need to be read together.</p>
+<p>Objectivity helps to consider the independence of the object and the degree of correspondence of cognition with evidence.</p>
+<p>Subjectivity helps to consider the experiences, conditions and perspectives tied to the subject.</p>
+<p>These two concepts are not two separate worlds. A phenomenon can be considered simultaneously from both aspects.</p>
+<h2 id="sec-15">15. References and Governance of the Definition</h2>
+<h3>15.1. Philosophical and Scholarly Materials</h3>
+<p><strong>A. The concept of objectivity and philosophy of science</strong></p>
+<ol class="ce-wiki-list"><li>Internet Encyclopedia of Philosophy – <a href="https://iep.utm.edu/objectiv/">Objectivity</a>. Use: the modern meanings of objectivity and subjectivity; the relationship between subject, object, reality and cognition.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/scientific-objectivity/">Scientific Objectivity</a>. Use: scientific objectivity, measurement, quantification, bias, method and the limits of cognition.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/scientific-pluralism/">Scientific Pluralism</a>. Use: the historical and methodological diversity of the concept of objectivity in science.</li><li>Oxford Bibliographies – <a href="https://academic.oup.com/reference/62401/reference-article-abstract/571534078">Objectivity</a>. Use: distinguishing objectivity in the metaphysical sense and objectivity in the methodological sense.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/scientific-method/">Scientific Method</a>. Use: distinguishing scientific method, research goals and methodological values.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/feminism-epistemology/">Feminist Epistemology and Philosophy of Science</a>. Use: criticism of the notion of an absolute perspective, the separation of subject – object and value neutrality.</li></ol>
+<p><strong>B. Western philosophy</strong></p>
+<ol class="ce-wiki-list"><li>Plato – <em>Republic</em>; <em>Theaetetus</em>. Use: distinguishing knowledge and opinion, the object of cognition and appearance.</li><li>Aristotle – <em>Metaphysics</em>, Book IV. Use: the relationship between truth and what really is.</li><li>René Descartes – <em>Meditations on First Philosophy</em>, Meditation III. Use: distinguishing the content of an idea and the act of cognition.</li><li>Immanuel Kant – <em>Critique of Pure Reason</em> (1781/1787). Use: conditions of cognition and the objective validity of experience.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/kant-metaphysics/">Kant’s Critique of Metaphysics</a>. Use: the role of the categories of cognition in the possibility of experience.</li></ol>
+<p><strong>C. Eastern philosophy</strong></p>
+<ol class="ce-wiki-list"><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/twotruths-india/">The Theory of Two Truths in India</a>. Use: the two truths in Indian philosophical traditions, especially Madhyamaka.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/nagarjuna/">Nāgārjuna</a>. Use: dependent origination, emptiness and the limits of an approach to truth independent of the context of cognition.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/zhuangzi/">Zhuangzi</a>. Use: perspective, awareness of another person&#x27;s viewpoint and the limits of judgment.</li><li>Internet Encyclopedia of Philosophy – <a href="https://iep.utm.edu/nyaya/">Nyāya</a>. Use: sources of knowledge, correct cognition, inference and realism.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/jaina-philosophy/">Jaina Philosophy</a>. Use: the many-sidedness of reality and cognition.</li><li><em>Lunyu</em> (Analects) and <em>Xunzi</em> (Xunzi). Use: comparison concerning the rectification of names, language, standards and responsibility in judgment; not used as a direct definition of objectivity.</li></ol>
+<p><strong>D. Religion and theology</strong></p>
+<ol class="ce-wiki-list"><li>Thomas Aquinas – <a href="https://www.newadvent.org/summa/1016.htm">Summa Theologiae, Prima Pars, Question 16: Truth</a>. Use: truth and the relationship between intellect and thing in Christian theological philosophy.</li><li>Qur’an – <a href="https://quran.com/an-nisa/135">Surah An-Nisa 4:135</a>. Use: the principle of bearing witness fairly, not letting private interest govern.</li><li>Qur’an – <a href="https://quran.com/al-maidah/8">Surah Al-Ma&#x27;idah 5:8</a>. Use: the principle of not letting hatred distort fairness.</li></ol>
+<p><strong>E. Science and research method</strong></p>
+<ol class="ce-wiki-list"><li>National Academies of Sciences, Engineering, and Medicine (2019) – <a href="https://doi.org/10.17226/25303">Reproducibility and Replicability in Science</a>. Use: reproducibility, replicability, reliability and the capacity of science for self-correction.</li></ol>
+<h3>15.2. Principles for Using Materials</h3>
+<ul class="ce-wiki-list"><li>Original texts are used to determine the thought of the author or tradition.</li><li>Scholarly works are used to explain, compare and evaluate interpretations.</li><li>Scientific sources are used for assertions about research method and empirical evidence.</li><li>Religious sources are used to reflect the moral, theological and philosophical viewpoint of the corresponding tradition.</li><li>A religious or philosophical viewpoint is not used to replace empirical evidence.</li><li>Modern concepts that a scholar or tradition did not directly construct are not attributed to them.</li><li>Every translation needs to state clearly the translator, edition and original language when these can be determined.</li></ul>
+<h3>15.3. Version History</h3>
+<div class="ce-table-wrap" style="overflow-x:auto"><table><tr><th>Version</th><th>Content</th><th>Status</th></tr><tr><td>1.0</td><td>Proposed original definition, analysis of the ontological, epistemological and methodological aspects and East – West comparison.</td><td>Awaiting critical review</td></tr></table></div>
+<h2 id="sec-16">CarboEvera Conclusion</h2>
+<p>Objectivity is not the ability to see everything from an absolute position, nor is it a state in which human beings have absolutely no emotions, viewpoints or conditions of cognition.</p>
+<p>Objectivity first requires the distinction between what exists and the way a subject cognizes what exists.</p>
+<p>A thing does not begin to exist merely because human beings recognize it. A name does not change the nature of an object merely because human beings use that name. A belief does not become truth merely because many people together believe it. And a conclusion does not become reliable merely because it is presented in numbers.</p>
+<p>Human beings cognize reality from certain positions, capacities and conditions. Therefore, cognition always has limits. But limits do not mean powerlessness. Through observation, reasoning, measurement, comparison, critical review and correction, human beings can gradually raise the degree of correspondence between cognition and the object.</p>
+<p><strong>According to CarboEvera, objectivity does not require the subject to disappear from the process of cognition; objectivity requires the subject not to arbitrarily place its will above the object, the evidence and what really occurs.</strong></p>
+<p>That is the principle by which human beings do not confuse what they believe with what is, a model with reality, and their own perspective with the whole world.</p>
+</article><div class="controls"><button type="button" onclick="window.print()">Print / Save PDF</button></div><div class="rv-wrap" id="wiki-discussion" data-title="Objectivity · 1.0" data-path="/en/wiki/objectivity/" data-lang="en" data-sending="Sending…" data-copy="Copy your review" data-copied="Copied!" data-limit-left="{n} of 3 reviews left today" data-limit-reached="You've sent 3 reviews today — thank you! Please come back tomorrow.">
+<button class="btn btn-ink rv-toggle" type="button" aria-expanded="false" aria-controls="rvPanel">✏️ Review this page — suggest a fix</button>
+<div class="rv-panel" id="rvPanel" hidden>
+<p class="rv-intro">Spotted a science error, an awkward sentence, or something unclear? Point to the exact passage — your review goes straight to the author. Tip: select the text on the page first, then open this panel and it will be filled in for you.</p>
+<form class="rv-form" novalidate><p>Do not share personal information.</p>
+
+<input class="rv-input rv-name" id="rvName" type="hidden">
+<label class="rv-label" for="rvPassage">Passage</label>
+<textarea class="rv-input rv-passage" id="rvPassage" rows="3" required placeholder="Paste the exact sentence or passage"></textarea>
+<label class="rv-label" for="rvProblem">What's wrong?</label>
+<textarea class="rv-input rv-problem" id="rvProblem" rows="3" required placeholder="What is wrong, unclear, or could be better?"></textarea>
+<label class="rv-label" for="rvRewrite">Suggested rewrite (optional)</label>
+<textarea class="rv-input rv-rewrite" id="rvRewrite" rows="3" placeholder="How would you write it instead?"></textarea>
+<div class="rv-grid">
+<div><label class="rv-label" for="rvSeverity">Severity</label>
+<select class="rv-input rv-severity" id="rvSeverity"><option value="Critical">Critical</option><option value="Important">Important</option><option value="Minor">Minor</option></select></div>
+<div><label class="rv-label" for="rvCategory">Category</label>
+<select class="rv-input rv-category" id="rvCategory"><option value="Science accuracy">Science accuracy</option><option value="Wording & language">Wording & language</option><option value="Story & clarity">Story & clarity</option><option value="Other">Other</option></select></div>
+</div>
+<input class="rv-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="rv-note">Passage and “What's wrong?” are required.</p>
+<div class="rv-actions"><button class="btn btn-gold rv-send" type="submit">Send review</button><span class="rv-note rv-limit" aria-live="polite" style="margin-top:0"></span></div>
+</form>
+<div class="rv-success" hidden tabindex="-1"><strong>Thank you — your review was sent.</strong><br>The author reads every review. Accepted fixes are applied to the live text.<br><button class="btn btn-ink rv-another" type="button" style="margin-top:10px">Send another review</button></div>
+<div class="rv-error" hidden><strong>Something went wrong and your review was not sent.</strong><br><button class="btn btn-ink rv-copy" type="button" style="margin-top:10px">Copy your review</button> <a href="/en/feedback/">or use the feedback form</a></div>
+</div>
+</div>
+
+<script>
+(function(){
+var root=document.querySelector('.rv-wrap');if(!root)return;
+var toggle=root.querySelector('.rv-toggle'),panel=root.querySelector('.rv-panel'),form=root.querySelector('.rv-form');
+var passage=root.querySelector('.rv-passage'),problem=root.querySelector('.rv-problem');
+var sendBtn=root.querySelector('.rv-send'),successBox=root.querySelector('.rv-success'),errorBox=root.querySelector('.rv-error');
+var limitNote=root.querySelector('.rv-limit');
+var capturedSel='';
+var RV_TOK=[];
+function rvToken(){try{return RV_TOK.map(function(c){return atob(c.split('').reverse().join(''));}).join('');}catch(e){return '';}}
+function todayStr(){var d=new Date();function p(x){return (x<10?'0':'')+x;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function readLimit(){try{var o=JSON.parse(localStorage.getItem('ce-review-limit')||'{}');if(o&&o.date===todayStr()&&typeof o.count==='number')return o.count;}catch(e){}return 0;}
+function writeLimit(n){try{localStorage.setItem('ce-review-limit',JSON.stringify({date:todayStr(),count:n}));}catch(e){}}
+function updateLimitUI(){
+  var left=3-readLimit();
+  if(left<=0){sendBtn.disabled=true;limitNote.textContent=root.dataset.limitReached;}
+  else{sendBtn.disabled=false;limitNote.textContent=root.dataset.limitLeft.replace('{n}',String(left));}
+}
+function captureSel(){try{var s=window.getSelection?String(window.getSelection()):'';if(s&&s.trim())capturedSel=s.trim();}catch(e){}}
+toggle.addEventListener('mousedown',captureSel);
+toggle.addEventListener('touchstart',captureSel,{passive:true});
+toggle.addEventListener('click',function(){
+  var open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(open){try{if(window.CEAnalytics){var _p=root.dataset.path||'';var _cid;var _m=_p.match(/sagas\/(saga-\d{3})/);if(_m)_cid=_m[1];else if(/\/preface\//.test(_p))_cid='preface';else if(/\/read\//.test(_p))_cid=(root.dataset.lang==='en')?'preview-vol-000':'ch-000-001';var _pl={feedback_kind:'passage_review',surface:'review_panel'};if(_cid)_pl.content_id=_cid;CEAnalytics.track('feedback_open',_pl);}}catch(e){}captureSel();if(capturedSel&&!passage.value.trim()){passage.value=capturedSel;}updateLimitUI();passage.focus();}
+});
+function fields(){
+  return {
+    name:root.querySelector('.rv-name').value.trim()||'(not given)',
+    cat:root.querySelector('.rv-category').value,
+    sev:root.querySelector('.rv-severity').value,
+    rewrite:root.querySelector('.rv-rewrite').value.trim()||'(none)',
+    ts:new Date().toISOString()
+  };
+}
+function buildMessage(){
+  var f=fields();
+  return 'Reviewer: '+f.name+'\nPage: '+root.dataset.title+' ('+root.dataset.path+')\nURL: https://carboevera.com'+root.dataset.path+'\nLanguage: '+root.dataset.lang+'\nCategory: '+f.cat+'\nSeverity: '+f.sev+'\nTimestamp: '+f.ts+'\n\nPassage:\n'+passage.value.trim()+'\n\nWhat is wrong:\n'+problem.value.trim()+'\n\nSuggested rewrite:\n'+f.rewrite;
+}
+function buildIssueBody(){
+  var f=fields();
+  var quoted=passage.value.trim().split('\n').map(function(l){return '> '+l;}).join('\n');
+  return '**Reviewer:** '+f.name+'\n**Page:** '+root.dataset.title+' ('+root.dataset.path+')\n**URL:** https://carboevera.com'+root.dataset.path+'\n**Language:** '+root.dataset.lang+'\n**Category:** '+f.cat+'\n**Severity:** '+f.sev+'\n**Timestamp:** '+f.ts+'\n\n## Passage\n\n'+quoted+'\n\n## What is wrong\n\n'+problem.value.trim()+'\n\n## Suggested rewrite\n\n'+f.rewrite+'\n\n---\nSubmitted from the in-page review form on carboevera.com.';
+}
+function tryGitHub(){
+  var tok=rvToken();if(!tok)return Promise.reject(new Error('no token'));
+  return fetch('https://api.github.com/repos/ddtbnt/carboevera-site/issues',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({title:'Review: '+root.dataset.title+' ('+root.dataset.path+')',labels:['review','site-review'],body:buildIssueBody()})})
+  .then(function(res){if(res.status===201)return true;throw new Error('gh '+res.status);});
+}
+function tryEmail(){
+  var payload={_subject:'CarboEvera review: '+root.dataset.title+' ('+root.dataset.path+')',message:buildMessage()};
+  return fetch('https://formsubmit.co/ajax/ddtbnt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  .then(function(res){return res.json().catch(function(){return {};}).then(function(data){return {ok:res.ok,data:data};});})
+  .then(function(r){if(r.ok&&(r.data.success===true||r.data.success==='true'))return true;throw new Error('mail');});
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(root.querySelector('.rv-honey').value){form.hidden=true;successBox.hidden=false;return;}
+  if(!passage.value.trim()){passage.focus();return;}
+  if(!problem.value.trim()){problem.focus();return;}
+  if(readLimit()>=3){updateLimitUI();return;}
+  errorBox.hidden=true;
+  sendBtn.disabled=true;var oldLabel=sendBtn.textContent;sendBtn.textContent=root.dataset.sending;
+  function done(ok){
+    sendBtn.textContent=oldLabel;
+    if(ok){writeLimit(readLimit()+1);form.hidden=true;successBox.hidden=false;successBox.focus&&successBox.focus();updateLimitUI();}
+    else{sendBtn.disabled=false;errorBox.hidden=false;updateLimitUI();}
+  }
+  tryGitHub().then(function(){done(true);}).catch(function(){tryEmail().then(function(){done(true);}).catch(function(){done(false);});});
+});
+root.querySelector('.rv-copy').addEventListener('click',function(){
+  var btn=this,txt=buildMessage();
+  function done(){btn.textContent=root.dataset.copied;setTimeout(function(){btn.textContent=root.dataset.copy;},2500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+});
+root.querySelector('.rv-another').addEventListener('click',function(){
+  form.reset();form.hidden=false;successBox.hidden=true;errorBox.hidden=true;updateLimitUI();passage.focus();
+});
+updateLimitUI();
+})();
+</script>
+
+
+</div></section></main><script>
+(function(){
+var reader=document.getElementById('scrollReader');
+var paras=Array.prototype.slice.call(reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap')).map(function(p){return p.outerHTML;});
+/* V3.8: modes continuous/page/comic from shared preferences; Continuous is the default everywhere */
+var mode='continuous';
+try{var _p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(_p&&_p.reader&&['continuous','page','comic'].indexOf(_p.reader.mode)>=0)mode=_p.reader.mode;else{var _l=localStorage.getItem('ce-read-mode');if(_l==='book')mode='page';else if(_l==='comic')mode='comic';}}catch(e){}
+var userChoseMode=true;
+function deviceDefaultMode(){return 'continuous';}
+var anchorIdx=0;
+function currentAnchor(){
+  if(mode!=='continuous'){var flat=0;for(var i=0;i<pageIdx&&i<pages.length;i++)flat+=pages[i].length;return flat;}
+  var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');var y=window.scrollY+120;
+  for(var j=0;j<ps.length;j++){if(ps[j].getBoundingClientRect().top+window.scrollY>=y-40)return j;}
+  return ps.length-1;
+}
+function gotoAnchor(idx){
+  anchorIdx=Math.max(0,Math.min(paras.length-1,idx||0));
+  if(mode==='continuous'){var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');if(ps[anchorIdx])window.scrollTo(0,ps[anchorIdx].getBoundingClientRect().top+window.scrollY-90);}
+  else{paginate();var flat=0;pageIdx=0;for(var i=0;i<pages.length;i++){if(anchorIdx<flat+pages[i].length){pageIdx=i;break;}flat+=pages[i].length;}render();}
+}
+/* Bookmarks + reading position (separate from preferences; never erased by appearance resets) */
+var RKEY='carboevera.reading.v1';
+function loadReading(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){return {}}}
+var _ceT0=window.__CE_T0||Date.now();var _ceFired={};
+function ceTrack(n,p){try{if(!window.CEAnalytics){document.addEventListener("DOMContentLoaded",function(){try{if(window.CEAnalytics)CEAnalytics.track(n,p);}catch(e){}});return;}CEAnalytics.track(n,p);}catch(e){}}
+function ceMode(){return document.body.classList.contains("focus-mode")?"focus":mode;}
+function ceComplete(){try{if(_ceFired.done)return;_ceFired.done=1;var dur=Date.now()-_ceT0;if(window.CE_ROUTE_TYPE==="preface")ceTrack("preface_complete",{duration_ms:dur});else ceTrack("chapter_complete",{content_id:window.CE_CONTENT_ID||undefined,duration_ms:dur,reading_mode:ceMode()});}catch(e){}}
+function ceProgress(ratio){try{if(!(ratio>=0))return;ratio=Math.min(1,ratio);if(window.CE_ROUTE_TYPE!=="preface"){[25,50,75].forEach(function(b){if(ratio>=b/100&&!_ceFired["p"+b]){_ceFired["p"+b]=1;ceTrack("chapter_progress",{content_id:window.CE_CONTENT_ID||undefined,progress_bucket:String(b),reading_mode:ceMode()});}});}if(ratio>=0.95)ceComplete();}catch(e){}}
+function ceScrollRatio(){try{var r=reader.getBoundingClientRect();var vh=window.innerHeight||1;if(r.height<=0)return 0;return Math.max(0,Math.min(1,(vh-r.top)/r.height));}catch(e){return 0;}}
+try{var _cePs=reader.querySelectorAll("p");var _ceLast=_cePs[_cePs.length-1];if(_ceLast&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&mode==="continuous")ceComplete();});},{threshold:0.5}).observe(_ceLast);}}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}});
+var _actDone=false;
+function saveReading(){var all=loadReading();var h=document.documentElement;all[location.pathname]={chapterId:location.pathname,locale:document.documentElement.lang,anchor:currentAnchor(),ratio:h.scrollTop/((h.scrollHeight-h.clientHeight)||1),bookmarked:bookmarked,ts:Date.now()};try{localStorage.setItem(RKEY,JSON.stringify(all))}catch(e){}if(!_actDone&&window.CE_act){_actDone=true;try{CE_act('read');}catch(e){}}}
+var savedPos=loadReading()[location.pathname];
+var bookmarked=!!(savedPos&&savedPos.bookmarked);
+var bmBtn=document.getElementById('bookmarkBtn');
+function paintBookmark(){if(bmBtn){bmBtn.setAttribute('aria-pressed',String(bookmarked));bmBtn.textContent=bookmarked?'🔖 Bookmarked':'🔖 Bookmark';}}
+if(bmBtn)bmBtn.addEventListener('click',function(){bookmarked=!bookmarked;paintBookmark();saveReading();});
+paintBookmark();
+if(savedPos&&savedPos.anchor>0){var rb=document.getElementById('resumeBanner');if(rb){rb.hidden=false;document.getElementById('resumeText').textContent='Welcome back — continue where you left off?';
+document.getElementById('resumeBtn').addEventListener('click',function(){rb.hidden=true;gotoAnchor(savedPos.anchor);});
+document.getElementById('resumeDismiss').addEventListener('click',function(){rb.hidden=true;});}}
+var saveT;addEventListener('scroll',function(){clearTimeout(saveT);saveT=setTimeout(saveReading,400);try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveReading();});
+/* Focus overlay (independent of theme/mode; session-scoped) */
+var focusBtn=document.getElementById('focusBtn'),focusExit=document.getElementById('focusExit'),lastFocusEl=null;
+function setFocus(on){var _was=document.body.classList.contains("focus-mode");document.body.classList.toggle('focus-mode',on);if(focusBtn)focusBtn.setAttribute('aria-pressed',String(on));if(on){lastFocusEl=document.activeElement;if(focusExit)focusExit.focus();}else if(lastFocusEl)lastFocusEl.focus();if(_was!==on)ceTrack("reading_mode_change",{from_mode:on?mode:"focus",to_mode:on?"focus":mode,content_id:window.CE_CONTENT_ID||undefined});}
+if(focusBtn)focusBtn.addEventListener('click',function(){setFocus(!document.body.classList.contains('focus-mode'));});
+if(focusExit)focusExit.addEventListener('click',function(){setFocus(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('focus-mode'))setFocus(false);});
+/* Settings panel */
+var sBtn=document.getElementById('settingsBtn'),sPanel=document.getElementById('settingsPanel');
+if(sBtn)sBtn.addEventListener('click',function(){var open=sPanel.hidden;sPanel.hidden=!open;sBtn.setAttribute('aria-expanded',String(open));});
+window.CE_reflow=function(){var a=currentAnchor();if(mode!=='continuous'){paginate();gotoAnchor(a);}else gotoAnchor(a);};
+window.CE_applyMode=function(m){if(m&&m!==mode)setMode(m,false);};
+var pages=[],pageIdx=0;
+function isSpread(){return window.innerWidth>=900 && (window.innerWidth/window.innerHeight)>=1.05;}
+function pageHeight(){return Math.max(320, Math.min(window.innerHeight*0.62, 760));}
+function paginate(){
+  var meas=document.createElement('div');
+  meas.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;';
+  var w = mode==='page' ? (isSpread()? Math.min(1020,window.innerWidth-32)/2-70 : Math.min(1020,window.innerWidth-32)-70) : Math.min(760,window.innerWidth-32)-70;
+  meas.style.width=Math.max(240,w)+'px';
+  var cs=getComputedStyle(document.documentElement);
+  meas.style.fontFamily=cs.getPropertyValue('--font-read')||'Georgia,serif';
+  meas.style.lineHeight=cs.getPropertyValue('--reader-lh')||'1.75';
+  var size=parseFloat(getComputedStyle(reader).fontSize)||20;
+  meas.style.fontSize=size+'px';
+  document.body.appendChild(meas);
+  pages=[]; var cur=[],h=0,limit=pageHeight()-90;
+  paras.forEach(function(html){meas.innerHTML=html;var ph=meas.offsetHeight+size*1.2;if(h+ph>limit&&cur.length){pages.push(cur);cur=[];h=0;}cur.push(html);h+=ph;});
+  if(cur.length)pages.push(cur);
+  document.body.removeChild(meas);
+  if(pageIdx>=pages.length)pageIdx=pages.length-1; if(pageIdx<0)pageIdx=0;
+}
+function step(){return (mode==='page'&&isSpread())?2:1;}
+function render(anim){
+  var pagedWrap=document.getElementById('pagedWrap'),bookStage=document.getElementById('bookStage'),comicStage=document.getElementById('comicStage');
+  if(mode==='continuous'){reader.hidden=false;pagedWrap.hidden=true;return;}
+  reader.hidden=true;pagedWrap.hidden=false;
+  paginate();
+  var info=document.getElementById('pageInfo');
+  if(mode==='page'){
+    bookStage.hidden=false;comicStage.hidden=true;
+    var book=document.getElementById('bookEl');var spread=isSpread();
+    book.className='book'+(spread?' spread':'')+(anim==='next'?' flip-next':anim==='prev'?' flip-prev':'');
+    var html='<div class="page">'+pages[pageIdx].join('')+'<span class="pageno">'+(pageIdx+1)+'</span></div>';
+    if(spread&&pages[pageIdx+1])html+='<div class="page">'+pages[pageIdx+1].join('')+'<span class="pageno">'+(pageIdx+2)+'</span></div>';
+    book.innerHTML=html;
+    info.textContent=spread&&pages[pageIdx+1]?('Pages '+(pageIdx+1)+'–'+(pageIdx+2)+' of '+pages.length):('Page '+(pageIdx+1)+' of '+pages.length);
+  }else{
+    bookStage.hidden=true;comicStage.hidden=false;
+    var cp=document.getElementById('comicPage');
+    cp.innerHTML=pages[pageIdx].join('');
+    if(anim){cp.classList.add(anim==='next'?'slide-r':'slide-l');setTimeout(function(){cp.classList.remove('slide-r','slide-l');},60);}
+    info.textContent='Page '+(pageIdx+1)+' of '+pages.length;
+  }
+  document.getElementById('prevPage').disabled=pageIdx<=0;
+  document.getElementById('nextPage').disabled=pageIdx+step()>=pages.length;
+  var bar=document.getElementById('readProgress'); if(bar)bar.style.width=((pageIdx+1)/pages.length*100)+'%';
+  try{ceProgress(Math.min(1,(pageIdx+step())/pages.length));}catch(e){}
+}
+function go(dir){var n=pageIdx+dir*step();if(n<0||n>=pages.length)return;pageIdx=n;render(dir>0?'next':'prev');}
+document.getElementById('nextPage').addEventListener('click',function(){go(1);});
+document.getElementById('prevPage').addEventListener('click',function(){go(-1);});
+document.getElementById('tapNext').addEventListener('click',function(){go(1);});
+document.getElementById('tapPrev').addEventListener('click',function(){go(-1);});
+document.addEventListener('keydown',function(e){if(mode==='continuous')return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+var tx=null;
+document.getElementById('pagedWrap').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('pagedWrap').addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)go(dx<0?1:-1);tx=null;},{passive:true});
+function setMode(m,save){var _from=mode;var a=currentAnchor();mode=m;if(save&&window.CE_prefs)CE_prefs.setMode(m);document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});gotoAnchor(a);saveReading();if(save&&_from!==m)ceTrack("reading_mode_change",{from_mode:_from,to_mode:m,content_id:window.CE_CONTENT_ID||undefined});}
+document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true);});});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var a=currentAnchor();if(mode!=='continuous')render();gotoAnchor(a);},180);});
+document.addEventListener('click',function(e){if(e.target.closest('[data-size]')){setTimeout(function(){if(mode!=='continuous')render();},30);}});
+setMode(mode,false);
+})();
+</script>
+
+<footer class="site"><div class="wrap foot">
+<div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Free to read · All rights reserved.</div>
+<div><a href="/en/dashboard/">My Journey</a> · <a href="/en/stats/">📊 Site statistics</a> · <a href="/en/about/">About &amp; privacy</a> · <a href="/adventure/">Play &amp; Discover</a> · <a href="/en/feedback/">Reader feedback</a></div>
+</div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
+<script src="/icons-data.js" defer></script>
+<script src="/reader.js?v=6ab0bd9cd859" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
+<style>.wiki-fig{margin:1.4em auto;max-width:920px}.wiki-fig-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}.wiki-fig-btn:focus-visible{outline:3px solid var(--accent,#2DD4EE);outline-offset:3px}.wiki-fig img{width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:14px;display:block;background:#05070b}.wiki-fig-btn::after{content:"⤢";position:absolute;right:.6em;bottom:.6em;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:.15em .5em;font-size:1rem}.wiki-fig figcaption{font-size:.92em;opacity:.88;margin-top:.55em;line-height:1.55}dialog.wiki-lightbox{border:0;border-radius:16px;max-width:min(1100px,94vw);max-height:92vh;overflow:auto;padding:1em;background:var(--surface,#fff);color:var(--text,#111)}dialog.wiki-lightbox::backdrop{background:rgba(0,0,0,.78)}dialog.wiki-lightbox img{max-width:100%;height:auto;border-radius:10px}</style>
+<dialog class="wiki-lightbox" id="wikiLightbox" aria-label="Image viewer"><button type="button" id="wikiLightboxClose" style="float:right">✕ Close</button><p id="wikiLightboxTitle"></p><img id="wikiLightboxImg" alt=""><p id="wikiLightboxCap"></p><p><a id="wikiLightboxSrc" href="#" target="_blank" rel="noopener">View original source</a></p></dialog>
+<script>(function(){var d=document.getElementById('wikiLightbox');if(!d||!d.showModal)return;var last=null;document.querySelectorAll('[data-lightbox]').forEach(function(b){b.addEventListener('click',function(){last=b;var f=b.closest('figure'),im=f.querySelector('img');document.getElementById('wikiLightboxImg').src=im.src;document.getElementById('wikiLightboxImg').alt=im.alt;document.getElementById('wikiLightboxTitle').textContent=im.title;var cap=f.querySelector('figcaption');document.getElementById('wikiLightboxCap').textContent=cap?cap.textContent:'';var a=cap?cap.querySelector('a'):null;var s=document.getElementById('wikiLightboxSrc');if(a){s.href=a.href;s.style.display='';}else s.style.display='none';document.body.style.overflow='hidden';d.showModal();});});function close(){if(d.open)d.close();}document.getElementById('wikiLightboxClose').addEventListener('click',close);d.addEventListener('click',function(e){if(e.target===d)close();});d.addEventListener('close',function(){document.body.style.overflow='';if(last)last.focus();});})();</script>
+<!-- ce-wiki-nav:start --><style id="ce-wiki-nav-css">
+.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:900;display:flex;gap:6px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 8px;box-shadow:0 8px 28px rgba(10,40,90,.18);font:600 14px Inter,system-ui,sans-serif}
+.ce-wiki-nav a,.ce-wiki-nav summary{color:var(--text,#123);text-decoration:none;padding:6px 12px;border-radius:999px;cursor:pointer;list-style:none;white-space:nowrap}
+.ce-wiki-nav a:hover,.ce-wiki-nav summary:hover{background:var(--surface-muted,#eaf3fc)}
+.ce-wiki-nav details{position:relative}
+.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}
+.ce-wiki-nav details li{margin:2px 0}
+.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}
+html{scroll-behavior:smooth}
+.reader h2[id]{scroll-margin-top:90px}
+@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}
+@media print{.ce-wiki-nav{display:none}}
+</style><nav class="ce-wiki-nav" aria-label="Contents"><a href="#scrollReader">↑ Top</a><details><summary>☰ Contents</summary><ul><li><a href="#sec-1">1. CarboEvera Original Definition</a></li><li><a href="#sec-2">2. In Simple Words</a></li><li><a href="#sec-3">3. Concept Analysis</a></li><li><a href="#sec-4">4. Scientific Perspective</a></li><li><a href="#sec-5">5. Established Definitions and Approaches</a></li><li><a href="#sec-6">6. Historical Development</a></li><li><a href="#sec-7">7. Reality-Based Analysis</a></li><li><a href="#sec-8">8. Philosophical, Religious and Cultural Perspectives</a></li><li><a href="#sec-9">9. Synthesis and Critical Review</a></li><li><a href="#sec-10">10. Examples and Counterexamples</a></li><li><a href="#sec-11">11. Open Questions</a></li><li><a href="#sec-12">12. Related Knowledge</a></li><li><a href="#sec-13">13. References</a></li><li><a href="#sec-14">14. Discussion</a></li><li><a href="#sec-15">15. Definition History and Governance</a></li></ul></details><a href="#sec-8">Middle</a><a href="#sec-15">↓ End</a></nav><!-- ce-wiki-nav:end --><style>.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:4px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 10px;box-shadow:0 10px 30px rgba(10,40,90,.22);font-size:14px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:6px 10px;border-radius:999px;font-weight:600;cursor:pointer;list-style:none}.ce-wiki-nav details{position:relative}.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}.ce-wiki-nav details li{margin:2px 0}.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}html{scroll-behavior:smooth}.reader h2[id]{scroll-margin-top:90px}@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}@media print{.ce-wiki-nav{display:none}}</style><nav class="ce-wiki-nav" aria-label="Mục lục"><a href="#scrollReader">↑ Top</a><details><summary>☰ Contents</summary><ul><li><a href="#sec-1">1. Original CarboEvera Definition</a></li><li><a href="#sec-2">2. Explanation in Plain Terms</a></li><li><a href="#sec-3">3. Analysis of the Concept</a></li><li><a href="#sec-4">4. Independence and Verifiability</a></li><li><a href="#sec-5">5. Comparison of Eastern and Western Philosophy</a></li><li><a href="#sec-6">6. Comparison of Religious Traditions</a></li><li><a href="#sec-7">7. Objectivity in Modern Science</a></li><li><a href="#sec-8">8. Limits of Objective Cognition</a></li><li><a href="#sec-9">9. Common Misunderstandings</a></li><li><a href="#sec-10">10. Examples and Counterexamples</a></li><li><a href="#sec-11">11. Distinguishing Related Concepts</a></li><li><a href="#sec-12">12. Principles of Objectivity According to CarboEvera</a></li><li><a href="#sec-13">13. Open Issues</a></li><li><a href="#sec-14">14. CarboEvera Knowledge Links</a></li><li><a href="#sec-15">15. References and Governance of the Definition</a></li><li><a href="#sec-16">CarboEvera Conclusion</a></li></ul></details><a href="#sec-9">Middle</a><a href="#sec-16">↓ End</a></nav></body></html>
