@@ -1,0 +1,28 @@
+{
+  "article_id": "CE-CON-000011",
+  "slug": "existence",
+  "images": [
+    {
+      "image_id": "EXIST-IMG-001",
+      "status": "verified",
+      "section": "2",
+      "position": "end of section 2, before section 3",
+      "image_url": "/wiki-assets/exist-img-001-existence.webp",
+      "og_url": "https://carboevera.com/wiki-assets/exist-img-001-existence.jpg",
+      "source_name": "CarboEvera illustration provided by Thọ",
+      "creator_or_credit": "Thọ / CarboEvera",
+      "license": "CarboEvera original",
+      "provided_date": "2026-12-18",
+      "alt": {
+        "vi": "Tranh màu nước: cây cổ thụ với bộ rễ lộ dưới lòng đất, nai uống nước bên sông, ngôi làng xa, một người ngồi suy tư bên cuốn sách mở dưới bầu trời đầy sao và thiên hà",
+        "en": "Watercolor: an old tree with roots exposed underground, a deer by a river, a distant village, a person thinking beside an open book under a starry sky with a galaxy",
+        "fr": "Aquarelle : un vieil arbre aux racines visibles sous terre, un cerf au bord d’une rivière, un village lointain, une personne qui réfléchit près d’un livre ouvert sous un ciel étoilé avec une galaxie"
+      },
+      "caption": {
+        "vi": "Nhiều phương thức tồn tại trong một khung cảnh",
+        "en": "Many modes of existence in one scene",
+        "fr": "Plusieurs modes d’existence dans une même scène"
+      }
+    }
+  ]
+}
