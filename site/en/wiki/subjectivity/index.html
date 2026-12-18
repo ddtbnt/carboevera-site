@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+<title>Subjectivity | CarboEvera</title>
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Subjectivity | CarboEvera"><meta name="twitter:description" content="Subjectivity is the aspect of reality as experienced, known and interpreted from the position of a particular subject, shaped by experience and values."><meta name="twitter:image" content="https://carboevera.com/og-carbo.jpg"><meta name="twitter:image:alt" content="Subjectivity | CarboEvera">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css?v=27c3c86ecbc9"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="knowledge_review";window.CE_CONTENT_ID="wiki/subjectivity";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/knowledge-review.css"><meta name="ce:depth-classification" content="L0 L1 L2 L3 L4 L5"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTerm", "@id": "https://carboevera.com/en/wiki/subjectivity/#CE-CON-000010", "name": "Subjectivity", "description": "Subjectivity is the aspect of reality as experienced, known and interpreted from the position of a particular subject, shaped by experience and values.", "inDefinedTermSet": "https://carboevera.com/en/wiki/", "termCode": "CE-CON-000010", "version": "1.0"}</script><meta name="keywords" content="subjectivity, chủ quan, subjectivité, phenomenology, consciousness, epistemology, ontology, CarboEvera"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CarboEvera", "item": "https://carboevera.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://carboevera.com/en/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Subjectivity", "item": "https://carboevera.com/en/wiki/subjectivity/"}]}</script><meta property="og:title" content="Subjectivity | CarboEvera"><meta property="og:description" content="Subjectivity is the aspect of reality as experienced, known and interpreted from the position of a particular subject, shaped by experience and values."><meta property="og:image" content="https://carboevera.com/og-carbo.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1344"><meta property="og:image:height" content="756"><meta property="og:url" content="https://carboevera.com/en/wiki/subjectivity/"><meta property="og:type" content="article"><meta name="description" content="Subjectivity is the aspect of reality as experienced, known and interpreted from the position of a particular subject, shaped by experience and values."><meta property="og:locale" content="en_US"><style>.reader .ce-wiki-list{margin:.4em 0 1em 1.2em;padding:0;list-style:disc}.reader .ce-wiki-list li{margin:.35em 0;line-height:1.65}</style><link rel="canonical" href="https://carboevera.com/en/wiki/subjectivity/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/wiki/subjectivity/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/wiki/subjectivity/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/wiki/subjectivity/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/wiki/subjectivity/"></head>
+<body class="knowledge-page" data-era="brand">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/en/">Carbo<span>Evera</span></a>
+<nav aria-label="Main">
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Library ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Library"><div class="mega-head"><span class="t">📚 Library</span><span class="s">10 books · 30 sagas · 4.54 billion years</span><button class="x" id="megaClose" aria-label="Close library menu">✕</button></div><div class="mega-grid"><a class="mega-preface" href="/en/preface/">📖 Preface — read first</a><div class="mega-vol" style="--era:#7C5CFF"><a href="/en/ages/vol-000/"><img class="vic" data-icon="vol-000" alt="" width="76" height="76"><span><span class="vn">Book 1 · Before Earth</span><span class="vw">4.6 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-001/"><b>1</b>The Star That Made Us</a></li><li><a href="/en/sagas/saga-002/"><b>2</b>The Gathering Dust</a></li><li><a href="/en/sagas/saga-003/"><b>3</b>A Young Yellow Sun</a></li></ul></div><div class="mega-vol" style="--era:#E4572E"><a href="/en/ages/vol-001/"><img class="vic" data-icon="vol-001" alt="" width="76" height="76"><span><span class="vn">Book 2 · Hadean</span><span class="vw">4.6 – 4.0 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-004/"><b>4</b>The Molten World</a></li><li><a href="/en/sagas/saga-005/"><b>5</b>When Oceans Fell</a></li><li><a href="/en/sagas/saga-006/"><b>6</b>The First Quiet Shore</a></li></ul></div><div class="mega-vol" style="--era:#2EA6C9"><a href="/en/ages/vol-002/"><img class="vic" data-icon="vol-002" alt="" width="76" height="76"><span><span class="vn">Book 3 · Archean</span><span class="vw">4.0 – 2.5 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-007/"><b>7</b>The Warm Shallow Sea</a></li><li><a href="/en/sagas/saga-008/"><b>8</b>The First Copy</a></li><li><a href="/en/sagas/saga-009/"><b>9</b>Mats of Green</a></li></ul></div><div class="mega-vol" style="--era:#5B8DEF"><a href="/en/ages/vol-003/"><img class="vic" data-icon="vol-003" alt="" width="76" height="76"><span><span class="vn">Book 4 · Proterozoic</span><span class="vw">2.5 billion – 541 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-010/"><b>10</b>The Great Breath</a></li><li><a href="/en/sagas/saga-011/"><b>11</b>Cells Within Cells</a></li><li><a href="/en/sagas/saga-012/"><b>12</b>The Frozen World</a></li></ul></div><div class="mega-vol" style="--era:#4CAF7D"><a href="/en/ages/vol-004/"><img class="vic" data-icon="vol-004" alt="" width="76" height="76"><span><span class="vn">Book 5 · Paleozoic</span><span class="vw">541 – 252 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-013/"><b>13</b>Shells and Eyes</a></li><li><a href="/en/sagas/saga-014/"><b>14</b>The First Forests</a></li><li><a href="/en/sagas/saga-015/"><b>15</b>Feet on the Shore</a></li></ul></div><div class="mega-vol" style="--era:#D9A441"><a href="/en/ages/vol-005/"><img class="vic" data-icon="vol-005" alt="" width="76" height="76"><span><span class="vn">Book 6 · Mesozoic</span><span class="vw">252 – 66 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-016/"><b>16</b>The Age of Giants</a></li><li><a href="/en/sagas/saga-017/"><b>17</b>Wings</a></li><li><a href="/en/sagas/saga-018/"><b>18</b>The Day the Sky Fell</a></li></ul></div><div class="mega-vol" style="--era:#E07B39"><a href="/en/ages/vol-006/"><img class="vic" data-icon="vol-006" alt="" width="76" height="76"><span><span class="vn">Book 7 · Paleogene</span><span class="vw">66 – 23 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-019/"><b>19</b>Small and Warm</a></li><li><a href="/en/sagas/saga-020/"><b>20</b>Forests Return</a></li><li><a href="/en/sagas/saga-021/"><b>21</b>The First Primates</a></li></ul></div><div class="mega-vol" style="--era:#B59A5B"><a href="/en/ages/vol-007/"><img class="vic" data-icon="vol-007" alt="" width="76" height="76"><span><span class="vn">Book 8 · Neogene</span><span class="vw">23 – 2.6 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-022/"><b>22</b>The Spreading Grass</a></li><li><a href="/en/sagas/saga-023/"><b>23</b>Standing Up</a></li><li><a href="/en/sagas/saga-024/"><b>24</b>The Curious Ape</a></li></ul></div><div class="mega-vol" style="--era:#4E9BD8"><a href="/en/ages/vol-008/"><img class="vic" data-icon="vol-008" alt="" width="76" height="76"><span><span class="vn">Book 9 · Quaternary</span><span class="vw">2.6 million years ago – today</span></span></a><ul><li><a href="/en/sagas/saga-025/"><b>25</b>Fire and Ice</a></li><li><a href="/en/sagas/saga-026/"><b>26</b>The Storytellers</a></li><li><a href="/en/sagas/saga-027/"><b>27</b>The Child of Stars</a></li></ul></div><div class="mega-vol" style="--era:#6C7BFF"><a href="/en/ages/vol-009/"><img class="vic" data-icon="vol-009" alt="" width="76" height="76"><span><span class="vn">Book 10 · Humanity & Beyond</span><span class="vw">Today – tomorrow</span></span></a><ul><li><a href="/en/sagas/saga-028/"><b>28</b>The Woven World</a></li><li><a href="/en/sagas/saga-029/"><b>29</b>Guardians</a></li><li><a href="/en/sagas/saga-030/"><b>30</b>Beyond</a></li></ul></div></div></div></span>
+<a class="desk" href="/en/read/">Read</a><a class="desk" href="/en/learn/">Learn</a><a class="desk" href="/adventure/">Play &amp; Discover</a><a class="desk" href="/en/feedback/">Feedback</a><a class="desk" href="/en/about/">About</a>
+<a data-knowledge-review class="desk" href="/en/wiki/">Encyclopedia</a><a class="desk" href="/en/observatory/">Observatory</a><span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose theme">🎨 <span class="tlabel">Theme</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Choose theme">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Classic Blue<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>White<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Dark<span class="check" aria-hidden="true"></span></button>
+</span></span>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> EN <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Choose language">
+<a href="/en/wiki/subjectivity/" data-ce-lang="en" aria-current="true"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/wiki/subjectivity/" data-ce-lang="vi"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/wiki/subjectivity/" data-ce-lang="fr"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<hr class="lang-div">
+<div class="lang-soon-label">Coming soon</div>
+<span class="lang-soon">🇨🇳 简体中文</span>
+<span class="lang-soon">🇯🇵 日本語</span>
+<a class="lang-vote" href="/en/feedback/">Vote for the next language →</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+</nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Close menu">✕</button>
+<p class="ce-chrome-title" style="margin-top:0">CarboEvera</p><a href="/en/wiki/">Encyclopedia</a><a href="/en/observatory/">Observatory</a>
+<a href="/en/">Library home</a><a href="/en/preface/">📖 Preface — read first</a><a href="/en/read/">Reading room</a><a href="/adventure/">Play &amp; Discover</a><a href="/en/dashboard/">🌱 My Journey</a><a href="/en/about/">About</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Book 1 — Before Earth</p><a href="/en/ages/vol-000/">Book page</a><a class="saga" href="/en/sagas/saga-001/">1. The Star That Made Us</a><a class="saga" href="/en/sagas/saga-002/">2. The Gathering Dust</a><a class="saga" href="/en/sagas/saga-003/">3. A Young Yellow Sun</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Book 2 — Hadean</p><a href="/en/ages/vol-001/">Book page</a><a class="saga" href="/en/sagas/saga-004/">4. The Molten World</a><a class="saga" href="/en/sagas/saga-005/">5. When Oceans Fell</a><a class="saga" href="/en/sagas/saga-006/">6. The First Quiet Shore</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Book 3 — Archean</p><a href="/en/ages/vol-002/">Book page</a><a class="saga" href="/en/sagas/saga-007/">7. The Warm Shallow Sea</a><a class="saga" href="/en/sagas/saga-008/">8. The First Copy</a><a class="saga" href="/en/sagas/saga-009/">9. Mats of Green</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Book 4 — Proterozoic</p><a href="/en/ages/vol-003/">Book page</a><a class="saga" href="/en/sagas/saga-010/">10. The Great Breath</a><a class="saga" href="/en/sagas/saga-011/">11. Cells Within Cells</a><a class="saga" href="/en/sagas/saga-012/">12. The Frozen World</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Book 5 — Paleozoic</p><a href="/en/ages/vol-004/">Book page</a><a class="saga" href="/en/sagas/saga-013/">13. Shells and Eyes</a><a class="saga" href="/en/sagas/saga-014/">14. The First Forests</a><a class="saga" href="/en/sagas/saga-015/">15. Feet on the Shore</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Book 6 — Mesozoic</p><a href="/en/ages/vol-005/">Book page</a><a class="saga" href="/en/sagas/saga-016/">16. The Age of Giants</a><a class="saga" href="/en/sagas/saga-017/">17. Wings</a><a class="saga" href="/en/sagas/saga-018/">18. The Day the Sky Fell</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Book 7 — Paleogene</p><a href="/en/ages/vol-006/">Book page</a><a class="saga" href="/en/sagas/saga-019/">19. Small and Warm</a><a class="saga" href="/en/sagas/saga-020/">20. Forests Return</a><a class="saga" href="/en/sagas/saga-021/">21. The First Primates</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Book 8 — Neogene</p><a href="/en/ages/vol-007/">Book page</a><a class="saga" href="/en/sagas/saga-022/">22. The Spreading Grass</a><a class="saga" href="/en/sagas/saga-023/">23. Standing Up</a><a class="saga" href="/en/sagas/saga-024/">24. The Curious Ape</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Book 9 — Quaternary</p><a href="/en/ages/vol-008/">Book page</a><a class="saga" href="/en/sagas/saga-025/">25. Fire and Ice</a><a class="saga" href="/en/sagas/saga-026/">26. The Storytellers</a><a class="saga" href="/en/sagas/saga-027/">27. The Child of Stars</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Book 10 — Humanity & Beyond</p><a href="/en/ages/vol-009/">Book page</a><a class="saga" href="/en/sagas/saga-028/">28. The Woven World</a><a class="saga" href="/en/sagas/saga-029/">29. Guardians</a><a class="saga" href="/en/sagas/saga-030/">30. Beyond</a>
+</aside>
+
+<main id="main"><section class="block"><div class="wrap"><p><a href="/en/wiki/">Encyclopedia</a> · <a href="/en/observatory/">Observatory</a> · <a href="/vi/wiki/subjectivity/">Tiếng Việt</a></p><p class="eyebrow knowledge-kicker">Proposed original definition · 1.0</p><h1 class="sec knowledge-title">Subjectivity</h1><div class="resume-banner" id="resumeBanner" hidden><span id="resumeText"></span><button class="btn btn-gold" id="resumeBtn" type="button">Continue reading</button><button class="btn btn-ink" id="resumeDismiss" type="button">Start over</button></div>
+<div class="controls" role="group" aria-label="Reading settings">
+<span class="mode-switch" role="group" aria-label="Reading mode">
+<button data-mode="continuous" aria-pressed="true">📜 Continuous</button>
+<button data-mode="page" aria-pressed="false">📖 Page</button>
+<button data-mode="comic" aria-pressed="false">🗨️ Comic</button>
+</span>
+<button id="focusBtn" aria-pressed="false">🎯 Focus</button>
+<button id="bookmarkBtn" aria-pressed="false">🔖 Bookmark</button>
+<button id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">Aa Settings</button>
+</div>
+<div class="settings-panel" id="settingsPanel" hidden>
+<div class="row"><span class="lbl">Theme</span><button data-set-theme="blue">Classic Blue</button><button data-set-theme="white">White</button><button data-set-theme="dark">Dark</button></div>
+<div class="row"><span class="lbl">Text size</span><button data-size="-1" aria-label="Smaller text">A−</button><span id="scaleVal">100%</span><button data-size="1" aria-label="Larger text">A+</button><button data-rset="scale" data-rval="auto">Auto</button></div>
+<div class="row"><span class="lbl">Line spacing</span><button data-rset="lineHeight" data-rval="compact">Compact</button><button data-rset="lineHeight" data-rval="comfortable">Comfortable</button><button data-rset="lineHeight" data-rval="relaxed">Relaxed</button></div>
+<div class="row"><span class="lbl">Reading width</span><button data-rset="width" data-rval="narrow">Narrow</button><button data-rset="width" data-rval="comfortable">Comfortable</button><button data-rset="width" data-rval="wide">Wide</button></div>
+<div class="row"><span class="lbl">Font</span><button data-rset="fontFamily" data-rval="serif">Serif</button><button data-rset="fontFamily" data-rval="sans">Sans</button></div>
+<div class="row"><span class="lbl">Reset</span><button data-reset="reading">Reset reading settings</button><button data-reset="theme">Reset theme</button><button data-reset="all">Reset all appearance</button></div>
+</div>
+<button class="btn btn-gold focus-exit" id="focusExit" type="button">Exit focus (Esc)</button>
+<div class="progress" aria-hidden="true"><i id="readProgress"></i></div>
+<div id="pagedWrap" hidden>
+<div class="book-stage" id="bookStage"><div class="book" id="bookEl"></div></div>
+<div class="comic-stage" id="comicStage" hidden>
+<button class="tapzone left" id="tapPrev" aria-label="Previous page"></button>
+<div class="comic-page" id="comicPage"></div>
+<button class="tapzone right" id="tapNext" aria-label="Next page"></button>
+</div>
+<div class="read-nav">
+<button id="prevPage">← Prev</button>
+<span id="pageInfo" role="status">Page 1</span>
+<button id="nextPage">Next →</button>
+</div>
+</div>
+<article class="reader" id="scrollReader">
+<p><strong>Term code:</strong> CE-CON-000010 <strong>Version:</strong> 1.0 – Proposed original CarboEvera definition <strong>Fields:</strong> Philosophy · Ontology · Epistemology · Psychology · Cognitive Science · Phenomenology · Ethics</p>
+<p><strong>Epistemic status:</strong> A synthetic definition and proposed original concept of CarboEvera. The article refers to relevant philosophical and scientific schools; it does not identify CarboEvera&#x27;s understanding with any single doctrine.</p>
+<h2 id="sec-1">1. Original CarboEvera Definition</h2>
+<p><strong>Subjectivity is the aspect of experience, cognition, emotion, volition, and judgment as they are formed or expressed from the position of a specific <a href="/en/wiki/subject/">subject</a>, bound up with that subject&#x27;s cognitive structure, psychological state, lived experience, system of values, and conditions of existence.</strong></p>
+<p>Subjectivity expresses how a subject experiences the world, receives information, constructs meaning, interprets things, and forms judgments. Therefore, the same thing, event, or circumstance can be experienced and understood in different ways by different subjects.</p>
+<p>However, subjectivity does not mean that what is experienced or perceived exists only in the subject&#x27;s thoughts. A subjective experience can still be a real event; a personal perception can still reflect a real aspect of things; and a subjective judgment can still be correct if it is supported by appropriate evidence.</p>
+<p><strong>According to CarboEvera, subjectivity is not the absolute opposite of <a href="/en/wiki/reality/">reality</a>, but rather the aspect of reality as it is experienced, perceived, and interpreted from the position of a subject.</strong></p>
+<h2 id="sec-2">2. A Simple Explanation</h2>
+<p>Imagine two people standing before the same mountain.</p>
+<ul class="ce-wiki-list"><li>The first person finds the mountain majestic and beautiful.</li><li>The second person finds the mountain frightening because they once had an accident while climbing a mountain.</li><li>A <a href="/en/wiki/geology/">geologist</a> sees the mountain as a geological structure formed through natural processes.</li><li>A local resident sees the mountain as part of the community&#x27;s history and life.</li></ul>
+<p>They are encountering the same mountain, but their experiences and interpretations are not the same.</p>
+<p>The mountain does not need to change according to each person&#x27;s perception. What changes is the position of observation, the experience, purpose, emotions, and system of meaning that each person brings with them.</p>
+<p>That is an expression of subjectivity.</p>
+<p>Another example: when a person says that they are in pain, the feeling of pain is experienced by that very subject. Others cannot directly live through that experience in their place, but they can observe its manifestations, record the person&#x27;s account, and investigate the related physiological mechanisms.</p>
+<p>It is therefore necessary to distinguish:</p>
+<ul class="ce-wiki-list"><li><strong>Subjective experience:</strong> What a subject actually feels or undergoes.</li><li><strong>Subjective interpretation:</strong> The meaning that the subject assigns to an experience or a thing.</li><li><strong>Subjective judgment:</strong> A conclusion influenced by the subject&#x27;s viewpoint and system of values.</li></ul>
+<p>These three aspects are related but not identical.</p>
+<h2 id="sec-3">3. Analysis of the Nature of Subjectivity</h2>
+<h3>3.1. Subjectivity in Ontology</h3>
+<p>In ontology, the important question is: Is subjectivity merely a product of the mind, or is subjective experience itself also part of reality?</p>
+<p>CarboEvera distinguishes two issues.</p>
+<p><strong>First: The subject and the subject&#x27;s experiences are things that can exist in reality.</strong></p>
+<p>A person who is happy, sad, in pain, thinking, or remembering is a person in specific states. Those states do not lose their reality merely because others do not directly experience them.</p>
+<p><strong>Second: The content that the subject experiences does not necessarily reflect the external object accurately.</strong></p>
+<p>A person may see an object in weak light and think that it is an animal. That person&#x27;s experience of fear is real, but the object they identify may not correspond to reality.</p>
+<p>It is therefore necessary to distinguish:</p>
+<ul class="ce-wiki-list"><li>The existence of the experience.</li><li>The content experienced.</li><li>The object toward which the experience is directed.</li><li>The accuracy of the perception of the object.</li></ul>
+<p>An experience cannot be denied merely because the subject&#x27;s interpretation is not yet accurate.</p>
+<h3>3.2. Subjectivity in Epistemology</h3>
+<p>In epistemology, subjectivity concerns how a subject receives, organizes, and interprets information in order to form knowledge.</p>
+<p>Human beings do not receive the world like a completely neutral recording device. Cognition is influenced by many factors:</p>
+<ul class="ce-wiki-list"><li>The senses and biological limits.</li><li>Neural structure and cognitive activity.</li><li>Memory and prior experience.</li><li>Language and conceptual systems.</li><li>Education and cultural environment.</li><li>Beliefs, emotions, and expectations.</li><li>Goals, interests, and social position.</li></ul>
+<p>This does not mean that all cognition is arbitrary or that reliable knowledge cannot be attained.</p>
+<p>A subject can test their judgments through observation, reasoning, evidence, comparison with others, and adjustment when new information appears.</p>
+<p><strong>Subjectivity is the starting point of many cognitive activities; but it does not necessarily have to be the final limit of cognition.</strong></p>
+<h3>3.3. Subjectivity in Experience and Consciousness</h3>
+<p>An important characteristic of conscious experience is that it is experienced in the first person.</p>
+<p>When a person sees the color blue, hears a piece of music, feels pain, or recalls a memory, those experiences take place for that very subject.</p>
+<p>Philosophy of mind often addresses this characteristic through the concept of the <em>first-person perspective</em>.</p>
+<p><a href="https://plato.stanford.edu/entries/phenomenology/">Phenomenology</a> studies the structure of conscious experience from this very perspective, including perception, imagination, thought, emotion, desire, and action.</p>
+<p>First-personhood does not mean that every experience is fully recognized by the subject. People may not clearly understand the causes of their emotions, may not recognize the assumptions governing their thoughts, or may be unable to express exactly what they are experiencing.</p>
+<h3>3.4. Subjectivity in Language and Interpretation</h3>
+<p>Language does not only convey information; it also helps shape how human beings classify and interpret the world.</p>
+<p>Faced with the same event, subjects may choose different words to describe it, emphasize different aspects, or place the event within different frames of reference.</p>
+<p>For example:</p>
+<ul class="ce-wiki-list"><li>One person calls a decision courageous.</li><li>Another person calls that very decision reckless.</li></ul>
+<p>The two descriptions reflect different systems of values and standards of evaluation.</p>
+<p>However, a difference in language does not prove that the event itself is not real. The event, the way it is described, and the standard of evaluation need to be considered separately.</p>
+<h3>3.5. Subjectivity in Value and Ethics</h3>
+<p>In ethics and the philosophy of value, subjectivity concerns the human role in feeling, choosing, and evaluating what is <a href="/en/wiki/good/">good</a>, <a href="/en/wiki/bad/">bad</a>, beautiful, ugly, just, or unjust.</p>
+<p>Some values are closely tied to personal feeling and experience. Others are formed and maintained within a community through traditions, rules, and social institutions.</p>
+<p>It should not be assumed that all values are merely personal preferences. Nor should it be assumed that all value judgments exist independently of human beings.</p>
+<p>At least three levels need to be distinguished:</p>
+<ol class="ce-wiki-list"><li><strong>Personal preference:</strong> What a subject likes or dislikes.</li><li><strong>Intersubjective value:</strong> What is shared by many subjects and maintained within a community.</li><li><strong>Normative standard:</strong> Standards used to evaluate and regulate behavior.</li></ol>
+<p>The distinction between these levels helps avoid conflating ethics, preferences, and social consensus.</p>
+<h2 id="sec-4">4. The Subject and the Subjective Viewpoint</h2>
+<p>Subjectivity is always bound up with a subject or a specific position of experience.</p>
+<p>The subject may be a human being, and in appropriate research, may be a living creature capable of experience or a system presumed to have cognitive states.</p>
+<p>However, it should not be assumed that every information-processing system has subjective experience. The ability to compute, classify data, or produce answers does not by itself prove the existence of consciousness.</p>
+<p>The subjective viewpoint has several characteristics:</p>
+<ul class="ce-wiki-list"><li><strong>Positionality:</strong> Experience arises from a specific position in space, time, and circumstance.</li><li><strong>Individuality:</strong> Experience is bound up with the history and state of a subject.</li><li><strong>Selectivity:</strong> The subject attends to some information and overlooks other information.</li><li><strong>Interpretiveness:</strong> Information is received through cognitive structures and systems of meaning.</li><li><strong>Changeability:</strong> The viewpoint can change with the subject&#x27;s experience, knowledge, and state.</li></ul>
+<p>This does not mean that each subject is locked forever within their own viewpoint. Human beings can learn, engage in dialogue, observe from many positions, and change their understanding.</p>
+<h2 id="sec-5">5. Subjectivity and Objectivity</h2>
+<p>Subjectivity and <a href="/en/wiki/objectivity/">objectivity</a> are two closely related concepts, but they should not be regarded as two states that absolutely exclude each other.</p>
+<div class="ce-table-wrap" style="overflow-x:auto"><table><tr><th>Aspect</th><th>Subjective</th><th>Objective</th></tr><tr><td>Point of reference</td><td>The position of the subject</td><td>The object, evidence, and conditions of testing</td></tr><tr><td>Experience</td><td>First person</td><td>Can be studied from the third person</td></tr><tr><td>Cognition</td><td>Bound up with viewpoint and context</td><td>Aims to limit the arbitrary dominance of a viewpoint</td></tr><tr><td>Evaluation</td><td>May depend on a personal system of values</td><td>Based on standards that can be made public and compared</td></tr><tr><td>Limits</td><td>May lack information or be biased</td><td>Also subject to the limits of methods and existing knowledge</td></tr></table></div>
+<h3>5.1. Subjective Does Not Mean Wrong</h3>
+<p>A person may make a subjective judgment, yet that judgment may still be correct.</p>
+<p>For example: “I feel that it is cold today.”</p>
+<p>This is a statement arising from personal experience. It may be true of the speaker&#x27;s feeling. However, if one wants to determine the air temperature, an appropriate measurement must be used.</p>
+<p>The two approaches answer two different questions:</p>
+<ul class="ce-wiki-list"><li>How does the subject feel?</li><li>What is the measured temperature?</li></ul>
+<p>The answer to the first question should not be used as a substitute for the answer to the second question.</p>
+<h3>5.2. Objective Does Not Mean Without a Subject</h3>
+<p>Scientific research is still designed, carried out, interpreted, and checked by human beings.</p>
+<p>The objectivity of research does not come from the researcher disappearing from the research process, but from assumptions, methods, data, and conclusions being placed under appropriate procedures of scrutiny.</p>
+<h3>5.3. An Event Can Be Experienced Subjectively and Studied Objectively</h3>
+<p>Pain is a typical example.</p>
+<ul class="ce-wiki-list"><li>The feeling of pain is experienced in the first person.</li><li>An account of pain is self-report data.</li><li>Some physiological signs can be measured.</li><li>The causes and mechanisms of pain can be studied by scientific methods.</li></ul>
+<p>None of those methods automatically replaces all the others completely.</p>
+<p><strong>Subjectivity and objectivity can complement each other in the process of understanding reality.</strong></p>
+<h2 id="sec-6">6. Subjectivity and Bias</h2>
+<p>One of the most important issues is distinguishing subjectivity from bias.</p>
+<p><strong>Subjectivity</strong> is the characteristic of experience and cognition when they are bound up with the position of a subject.</p>
+<p><strong>Bias</strong> is a cognitive or evaluative tendency that can skew the reception and processing of information in a particular direction.</p>
+<p>A person can have subjective experience without displaying clear bias. Conversely, bias can influence how that person interprets data and draws conclusions.</p>
+<p>Some common forms of bias:</p>
+<ul class="ce-wiki-list"><li>Confirmation bias: prioritizing information that reinforces existing beliefs.</li><li>Availability bias: judging the likelihood of something based on easily remembered examples.</li><li>Anchoring bias: being excessively influenced by initial information.</li><li>Self-serving bias: interpreting outcomes in a way that protects one&#x27;s interests or self-image.</li><li>In-group bias: favoring the viewpoint of the group to which one belongs.</li></ul>
+<p>These biases do not prove that subjectivity is always negative. They show why cognition needs to be tested and corrected.</p>
+<h2 id="sec-7">7. Subjectivity in Science and Research</h2>
+<p>Science cannot completely eliminate the position of the subject, but it can build methods to identify, control, and evaluate its influence.</p>
+<p>Subjectivity appears at many stages of research:</p>
+<p><strong>Choosing the problem:</strong> The researcher decides which problem is worth investigating.</p>
+<p><strong>Formulating the hypothesis:</strong> The researcher proposes an initial explanation based on existing knowledge and assumptions.</p>
+<p><strong>Designing the method:</strong> The choice of sample, variables, measurement tools, and mode of analysis can influence the results.</p>
+<p><strong>Interpreting the data:</strong> Data need to be placed within a theoretical context and the limits of the method.</p>
+<p><strong>Publishing the results:</strong> The manner of presentation can highlight or obscure certain aspects.</p>
+<p>Measures for limiting bias include:</p>
+<ul class="ce-wiki-list"><li>Making methods and assumptions public.</li><li>Specifying criteria for analysis in advance where appropriate.</li><li>Using control groups and blinding when the research design permits.</li><li>Testing the sensitivity of the results.</li><li>Independent evaluation.</li><li>Sharing data and analysis code where possible.</li><li>Scientific critique and re-examination.</li></ul>
+<p>However, these measures should not be turned into a formula guaranteeing absolutely that the research has become completely objective.</p>
+<p>Reliable science is not reliable because scientists have no viewpoint, but because conclusions can be tested, criticized, and corrected.</p>
+<h2 id="sec-8">8. Subjectivity in Eastern and Western Philosophy</h2>
+<p>Philosophical traditions do not use a unified concept of subjectivity as the modern term is usually understood. However, many schools have studied related issues: experience, consciousness, perception, the self, viewpoint, and the limits of cognition.</p>
+<h3>8.1. Western Philosophy</h3>
+<p><strong><a href="https://plato.stanford.edu/entries/descartes/">Descartes</a> – The Thinking Subject</strong></p>
+<p>Descartes placed the activity of thinking and the subject&#x27;s self-awareness at the center of the search for a secure foundation of knowledge.</p>
+<p>The proposition “I think, therefore I am” (<em>Cogito, ergo sum</em>) expresses the special role of the subject in establishing certainty about their own activity of thinking.</p>
+<p>However, Descartes&#x27;s philosophy should not be reduced to the view that all reality exists only in consciousness.</p>
+<p><strong><a href="https://plato.stanford.edu/entries/kant/">Kant</a> – The Subject and the Conditions of Experience</strong></p>
+<p>Kant held that human experience is not simply the passive reception of the world. Cognition has forms and categories that help structure how human beings experience objects.</p>
+<p>This does not mean that the subject arbitrarily creates everything in the world. Kant was concerned with the conditions that make human experience and knowledge possible.</p>
+<p><strong><a href="https://plato.stanford.edu/entries/husserl/">Husserl</a> – Phenomenology</strong></p>
+<p>Husserl studied the structure of consciousness and how objects appear in experience.</p>
+<p>The concept of intentionality (<em>intentionality</em>) emphasizes that consciousness is always directed toward something: an object, a memory, a thought, an emotion, or a meaning.</p>
+<p>Phenomenology does not only ask what the world contains, but also asks how the world is experienced and how it appears to the subject.</p>
+<p><strong><a href="https://plato.stanford.edu/entries/merleau-ponty/">Merleau-Ponty</a> – The Embodied Subject</strong></p>
+<p>Merleau-Ponty emphasized the role of the body in perception and experience.</p>
+<p>Human beings do not observe the world from a viewpoint completely separate from the body. Sensing space, movement, and the environment is bound up with the body&#x27;s capacities for existence and action.</p>
+<p><strong><a href="https://en.wikipedia.org/wiki/What_Is_It_Like_to_Be_a_Bat%3F">Thomas Nagel</a> – The First-Person Perspective</strong></p>
+<p>In his famous article <em>What Is It Like to Be a Bat?</em>, Nagel raised the issue of the subjective experiential aspect of consciousness.</p>
+<p>An objective description of an organism&#x27;s structure and activity may not fully convey what it is to experience the world from that organism&#x27;s own viewpoint.</p>
+<p>This is an important contribution to the modern debate about consciousness.</p>
+<h3>8.2. Eastern Philosophy</h3>
+<p><strong><a href="https://plato.stanford.edu/entries/zhuangzi/">Zhuangzi</a> – The Limits of Viewpoint</strong></p>
+<p>In Zhuangzi&#x27;s thought, stories and dialogues about differences between viewpoints raise the issue of the limits in how human beings distinguish, evaluate, and assert their own standpoint.</p>
+<p>This thought can be connected with the idea that human beings should not absolutize their personal viewpoint into the sole standard for evaluating the world.</p>
+<p>However, Zhuangzi&#x27;s thought should not be identified with modern subjectivism.</p>
+<p><strong><a href="https://plato.stanford.edu/entries/mind-indian-buddhism/">Buddhism</a> – Experience and Non-Self</strong></p>
+<p>Buddhism analyzes lived experience through factors such as form, feeling, perception, mental formations, and consciousness.</p>
+<p>These factors continuously change and depend on conditions. Human clinging to a permanent, independent self can lead to mistaken cognition and suffering.</p>
+<p>The teaching of non-self is not simply a denial of all personal experience. It raises the question of whether there is an unchanging self standing behind the stream of experience.</p>
+<p><strong>Yogācāra – The Role of Consciousness in Experience</strong></p>
+<p>Yogācāra is a complex Buddhist philosophical tradition that studies the role of consciousness in experience and how objects are cognized.</p>
+<p>This tradition can be used to broaden discussion of the relationship between the cognizing subject and the experienced world. However, Yogācāra should not be simplistically interpreted as the claim that the material world is merely personal imagination.</p>
+<p><strong>Confucianism – Self-Cultivation and Self-Examination</strong></p>
+<p>In Confucian thought, self-examination, self-correction, and awareness of one&#x27;s own limits play an important role in the process of self-cultivation.</p>
+<p>This suggests a practical aspect: the subject needs to recognize the motives, emotions, and prejudices that can influence their judgment.</p>
+<h2 id="sec-9">9. Subjectivity in Religious Traditions</h2>
+<p>Religious traditions often concern themselves with inner experience, faith, volition, awakening, and the transformation of the human being.</p>
+<p>These contents can be compared with subjectivity, but the whole of religious doctrine should not be identified with a philosophical theory of subjectivity.</p>
+<p><strong>Buddhism:</strong> Observing feelings, recognizing the mind, and practicing mindfulness help human beings become aware of the states taking place in their own experience. At the same time, the teachings of impermanence and non-self raise the question of identifying oneself with those states.</p>
+<p><strong>Christianity:</strong> Conscience, faith, repentance, and the inner life express the role of personal experience in the relationship between human beings, God, and the community.</p>
+<p><strong>Islam:</strong> Intention (<em>niyyah</em>) plays an important role in evaluating human action. Intention shows that an action is not considered only through its outward manifestation but is also related to inner motivation.</p>
+<p><strong>Hinduism:</strong> Some Vedānta traditions study the relationship between consciousness, the self, and ultimate reality. Different schools offer different explanations of the nature of the subject and consciousness.</p>
+<p>A common point that can be drawn at the level of comparison is that inner life and the human position of experience hold important significance in many traditions of thought. However, each tradition has its own metaphysical foundation and practical goal.</p>
+<h2 id="sec-10">10. The Limits of Subjectivity</h2>
+<p>Subjectivity is an important aspect of experience, but subjective cognition has limits that need to be recognized.</p>
+<h3>10.1. Limits of the Senses</h3>
+<p>The senses receive only part of the information from the environment and have biological limits.</p>
+<p>Human beings do not see the entire electromagnetic spectrum, do not hear every frequency of sound, and do not directly perceive every physical process.</p>
+<h3>10.2. Limits of Memory</h3>
+<p>Memory is not a perfect record. Recalling can be influenced by emotions, new information, expectations, and present interpretations.</p>
+<h3>10.3. Limits of Emotion</h3>
+<p>Emotions can influence the assessment of risk, the selection of information, and the interpretation of other people&#x27;s behavior.</p>
+<p>An angry person may perceive a neutral action as an insult.</p>
+<h3>10.4. Limits of Language</h3>
+<p>Not every experience can be fully expressed in language.</p>
+<p>A person may feel a state very clearly but have difficulty finding words to describe it to others.</p>
+<h3>10.5. Limits of Social and Cultural Position</h3>
+<p>Living environment, education, history, status, and culture can influence what the subject regards as normal, important, or trustworthy.</p>
+<p>Recognizing these conditions helps broaden the viewpoint, but it does not mean that every judgment is merely a product of culture.</p>
+<h2 id="sec-11">11. Common Misunderstandings</h2>
+<p><strong>Misunderstanding 1: Subjectivity is error.</strong></p>
+<p>Not correct. A subjective experience can be entirely real, and a subjective judgment can still be correct.</p>
+<p><strong>Misunderstanding 2: Subjectivity is only emotion.</strong></p>
+<p>Not correct. Subjectivity also includes perception, thought, memory, belief, volition, interpretation, and judgment.</p>
+<p><strong>Misunderstanding 3: Subjectivity is synonymous with selfishness.</strong></p>
+<p>Not correct. Selfishness is a behavioral tendency or motive that places one&#x27;s own interests above other considerations. Subjectivity is a broader concept, relating to the position of experience and cognition.</p>
+<p><strong>Misunderstanding 4: Everything is subjective, so there is no truth.</strong></p>
+<p>Not correct. The fact that human beings approach the world through specific viewpoints does not prove that there is no reality independent of each viewpoint.</p>
+<p><strong>Misunderstanding 5: To be objective, subjectivity must be completely eliminated.</strong></p>
+<p>Not realistic. Human beings still have to use their senses, thinking, language, and research methods. What matters is recognizing and controlling influences that can distort conclusions.</p>
+<p><strong>Misunderstanding 6: If many people agree, a judgment becomes objective.</strong></p>
+<p>Not necessarily. Consensus can support the testing of cognition, but a community can still share a mistaken belief.</p>
+<p><strong>Misunderstanding 7: Each person has their own truth.</strong></p>
+<p>This way of speaking easily confuses personal experience with the truth about an object. Each person may have different experiences, memories, and interpretations; but not every claim about the same event is equally correct.</p>
+<h2 id="sec-12">12. Examples and Counterexamples</h2>
+<div class="ce-table-wrap" style="overflow-x:auto"><table><tr><th>Situation</th><th>Analysis</th></tr><tr><td>A person finds a dish very delicious</td><td>Gustatory experience and personal evaluation</td></tr><tr><td>A person remembers childhood with a feeling of happiness</td><td>Subjective experience and memory</td></tr><tr><td>Two people evaluate the same work of art differently</td><td>Differences in experience and systems of values</td></tr><tr><td>A person thinks a colleague hates them merely because the colleague says little</td><td>Subjective interpretation with insufficient evidence</td></tr><tr><td>A person says they are in pain</td><td>A report of a real subjective experience that needs to be considered</td></tr><tr><td>A researcher chooses a model that fits a pre-existing hypothesis without testing other models</td><td>Risk of bias in research</td></tr><tr><td>Two scientists test the same result by independent methods</td><td>A mechanism for reducing the influence of personal error</td></tr></table></div>
+<p><strong>A counterexample to note:</strong></p>
+<p>The statement “I feel that the Earth revolves around the Sun” has a subjective linguistic structure because it is uttered from a person&#x27;s viewpoint. But the <a href="/en/wiki/astronomy/">astronomical</a> content of the judgment can be tested by scientific evidence.</p>
+<p>The first-person form of utterance should not be confused with the truth or falsity of the content uttered.</p>
+<h2 id="sec-13">13. Related Concepts</h2>
+<div class="ce-table-wrap" style="overflow-x:auto"><table><tr><th>Term</th><th>Content</th><th>Relation to Subjectivity</th></tr><tr><td><a href="/en/wiki/subject/">Subject</a></td><td>An entity in the role of experiencing, cognizing, or acting</td><td>The point of reference of subjectivity</td></tr><tr><td>Experience</td><td>A process or state that is undergone</td><td>A form of expression of subjectivity</td></tr><tr><td>Consciousness</td><td>Conscious states and activities</td><td>Has a first-person experiential aspect</td></tr><tr><td>Cognition</td><td>The process of receiving and processing information</td><td>Can be influenced by the subject&#x27;s viewpoint</td></tr><tr><td>Perspective</td><td>A position or frame of reference for observing and interpreting</td><td>The structure that creates differences between subjects</td></tr><tr><td>Bias</td><td>A tendency that skews the process of cognition or evaluation</td><td>A risk that can arise in subjective cognition</td></tr><tr><td>Intersubjectivity</td><td>The interaction and sharing of meaning between subjects</td><td>A bridge between separate experiences</td></tr><tr><td><a href="/en/wiki/objectivity/">Objectivity</a></td><td>Independence from a particular viewpoint, or the quality of a method that respects evidence</td><td>A contrasting and complementary concept</td></tr></table></div>
+<h2 id="sec-14">14. CarboEvera&#x27;s Principles for Approaching Subjectivity</h2>
+<p>CarboEvera proposes the following principles:</p>
+<p><strong>1. Acknowledge subjective experience</strong></p>
+<p>Do not deny a subject&#x27;s experience merely because others cannot directly undergo it.</p>
+<p><strong>2. Distinguish experience from interpretation</strong></p>
+<p>What a person feels is one issue; the cause and meaning they assign to that feeling are another issue.</p>
+<p><strong>3. Do not absolutize the personal viewpoint</strong></p>
+<p>A viewpoint may contain valuable information but does not by default encompass the whole of reality.</p>
+<p><strong>4. Respect differences between subjects</strong></p>
+<p>Differences in experience do not necessarily mean a contradiction about the facts. It is necessary to determine whether the subjects are describing the same object, the same aspect, and the same conditions.</p>
+<p><strong>5. Test judgments against evidence</strong></p>
+<p>When making claims about the external world, evidence, methods, and alternative explanations need to be considered.</p>
+<p><strong>6. Distinguish subjectivity from bias</strong></p>
+<p>Do not regard every personal experience as a distortion; at the same time, do not take personal experience as sufficient evidence to assert everything about the world.</p>
+<p><strong>7. Maintain the capacity for correction</strong></p>
+<p>The subject needs to be ready to change a judgment when new evidence appears or when they recognize the limits of their own understanding.</p>
+<p><strong>8. Connect viewpoints</strong></p>
+<p>Dialogue and exchange between subjects help broaden the scope of cognition, recognize blind spots, and build better-grounded understanding.</p>
+<h2 id="sec-15">15. CarboEvera Conclusion</h2>
+<p>Human beings do not experience the world from a completely indeterminate position. Every experience is bound up with a subject, a body, a moment, a circumstance, and a particular history.</p>
+<p>We see the world with our own eyes, listen with our own capacities, think with the cognitive structures that have been formed, and interpret things through the systems of meaning that we receive or construct.</p>
+<p>But the world is not thereby limited to what each person perceives.</p>
+<p>A mountain does not exist only when someone looks at it. An event does not have meaning only when someone witnesses it. And a truth does not necessarily change merely because different people interpret it in different ways.</p>
+<p>Subjectivity gives human beings experience of the world; objectivity helps human beings test what they perceive about the world.</p>
+<p><strong>To understand subjectivity is to understand the position from which human beings experience reality. Recognizing the limits of subjectivity is a necessary step toward expanding cognition beyond each person&#x27;s own viewpoint.</strong></p>
+<h2 id="sec-16">16. References and Further Reading</h2>
+<h3>Philosophy and Cognitive Science</h3>
+<ol class="ce-wiki-list"><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/phenomenology/">Phenomenology</a>. Foundations concerning conscious experience and the first-person perspective.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/consciousness/">Consciousness</a>. On consciousness, the structure of experience, and the perspectival character of the subject.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/husserl/">Edmund Husserl</a>. Phenomenology, intentionality, and intersubjectivity.</li><li>John Perry – <a href="https://doi.org/10.1093/oxfordhb/9780199262618.003.0013">Subjectivity, The Oxford Handbook of Philosophy of Mind</a>. A discussion of personal consciousness, thought, and experience.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/understanding/">Understanding</a>. The first-person perspective and the problem of understanding other people&#x27;s experience.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/epistemology-social/">Social Epistemology</a>. The role of social interaction and practice in the formation of knowledge.</li></ol>
+<h3>Eastern Philosophy and Religion</h3>
+<ol class="ce-wiki-list"><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/mind-indian-buddhism/">Mind in Indian Buddhist Philosophy</a>. Mind, experience, non-self, and cognition.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/buddha/">The Buddha</a>. The teaching of non-self and the analysis of the human being.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/zhuangzi/">Zhuangzi</a>. Viewpoint, the limits of cognition, and differences in evaluation.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/religious-experience/">Religious Experience</a>. Religious experience and philosophical approaches to it.</li></ol>
+<h3>Linked Concepts in CarboEvera</h3>
+<ul class="ce-wiki-list"><li><a href="/en/wiki/reality/">REALITY</a></li><li>EXISTENCE</li><li>ENTITY</li><li><a href="/en/wiki/subject/">SUBJECT</a></li><li>OBJECT</li><li>CONSCIOUSNESS</li><li>COGNITION</li><li>EXPERIENCE</li><li><a href="/en/wiki/objectivity/">OBJECTIVITY</a></li><li>TRUTH</li><li>KNOWLEDGE</li><li>INTERSUBJECTIVITY</li></ul>
+<p><strong>Editorial note:</strong> Term code CE-CON-000010 is the official code issued on December 18, 2026. Internal Wiki links have been checked against the term catalog and actual URLs before publication. The comparative philosophical and religious contents are comparative interpretations, not a claim that these traditions all use one modern definition of subjectivity.</p>
+<p><strong>Version:</strong> 1.0 – Proposed original CarboEvera definition.</p>
+</article><div class="controls"><button type="button" onclick="window.print()">Print / Save PDF</button></div><div class="rv-wrap" id="wiki-discussion" data-title="Subjectivity · 1.0" data-path="/en/wiki/subjectivity/" data-lang="en" data-sending="Sending…" data-copy="Copy your review" data-copied="Copied!" data-limit-left="{n} of 3 reviews left today" data-limit-reached="You've sent 3 reviews today — thank you! Please come back tomorrow.">
+<button class="btn btn-ink rv-toggle" type="button" aria-expanded="false" aria-controls="rvPanel">✏️ Review this page — suggest a fix</button>
+<div class="rv-panel" id="rvPanel" hidden>
+<p class="rv-intro">Spotted a science error, an awkward sentence, or something unclear? Point to the exact passage — your review goes straight to the author. Tip: select the text on the page first, then open this panel and it will be filled in for you.</p>
+<form class="rv-form" novalidate><p>Do not share personal information.</p>
+
+<input class="rv-input rv-name" id="rvName" type="hidden">
+<label class="rv-label" for="rvPassage">Passage</label>
+<textarea class="rv-input rv-passage" id="rvPassage" rows="3" required placeholder="Paste the exact sentence or passage"></textarea>
+<label class="rv-label" for="rvProblem">What's wrong?</label>
+<textarea class="rv-input rv-problem" id="rvProblem" rows="3" required placeholder="What is wrong, unclear, or could be better?"></textarea>
+<label class="rv-label" for="rvRewrite">Suggested rewrite (optional)</label>
+<textarea class="rv-input rv-rewrite" id="rvRewrite" rows="3" placeholder="How would you write it instead?"></textarea>
+<div class="rv-grid">
+<div><label class="rv-label" for="rvSeverity">Severity</label>
+<select class="rv-input rv-severity" id="rvSeverity"><option value="Critical">Critical</option><option value="Important">Important</option><option value="Minor">Minor</option></select></div>
+<div><label class="rv-label" for="rvCategory">Category</label>
+<select class="rv-input rv-category" id="rvCategory"><option value="Science accuracy">Science accuracy</option><option value="Wording & language">Wording & language</option><option value="Story & clarity">Story & clarity</option><option value="Other">Other</option></select></div>
+</div>
+<input class="rv-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="rv-note">Passage and “What's wrong?” are required.</p>
+<div class="rv-actions"><button class="btn btn-gold rv-send" type="submit">Send review</button><span class="rv-note rv-limit" aria-live="polite" style="margin-top:0"></span></div>
+</form>
+<div class="rv-success" hidden tabindex="-1"><strong>Thank you — your review was sent.</strong><br>The author reads every review. Accepted fixes are applied to the live text.<br><button class="btn btn-ink rv-another" type="button" style="margin-top:10px">Send another review</button></div>
+<div class="rv-error" hidden><strong>Something went wrong and your review was not sent.</strong><br><button class="btn btn-ink rv-copy" type="button" style="margin-top:10px">Copy your review</button> <a href="/en/feedback/">or use the feedback form</a></div>
+</div>
+</div>
+
+<script>
+(function(){
+var root=document.querySelector('.rv-wrap');if(!root)return;
+var toggle=root.querySelector('.rv-toggle'),panel=root.querySelector('.rv-panel'),form=root.querySelector('.rv-form');
+var passage=root.querySelector('.rv-passage'),problem=root.querySelector('.rv-problem');
+var sendBtn=root.querySelector('.rv-send'),successBox=root.querySelector('.rv-success'),errorBox=root.querySelector('.rv-error');
+var limitNote=root.querySelector('.rv-limit');
+var capturedSel='';
+var RV_TOK=[];
+function rvToken(){try{return RV_TOK.map(function(c){return atob(c.split('').reverse().join(''));}).join('');}catch(e){return '';}}
+function todayStr(){var d=new Date();function p(x){return (x<10?'0':'')+x;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function readLimit(){try{var o=JSON.parse(localStorage.getItem('ce-review-limit')||'{}');if(o&&o.date===todayStr()&&typeof o.count==='number')return o.count;}catch(e){}return 0;}
+function writeLimit(n){try{localStorage.setItem('ce-review-limit',JSON.stringify({date:todayStr(),count:n}));}catch(e){}}
+function updateLimitUI(){
+  var left=3-readLimit();
+  if(left<=0){sendBtn.disabled=true;limitNote.textContent=root.dataset.limitReached;}
+  else{sendBtn.disabled=false;limitNote.textContent=root.dataset.limitLeft.replace('{n}',String(left));}
+}
+function captureSel(){try{var s=window.getSelection?String(window.getSelection()):'';if(s&&s.trim())capturedSel=s.trim();}catch(e){}}
+toggle.addEventListener('mousedown',captureSel);
+toggle.addEventListener('touchstart',captureSel,{passive:true});
+toggle.addEventListener('click',function(){
+  var open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(open){try{if(window.CEAnalytics){var _p=root.dataset.path||'';var _cid;var _m=_p.match(/sagas\/(saga-\d{3})/);if(_m)_cid=_m[1];else if(/\/preface\//.test(_p))_cid='preface';else if(/\/read\//.test(_p))_cid=(root.dataset.lang==='en')?'preview-vol-000':'ch-000-001';var _pl={feedback_kind:'passage_review',surface:'review_panel'};if(_cid)_pl.content_id=_cid;CEAnalytics.track('feedback_open',_pl);}}catch(e){}captureSel();if(capturedSel&&!passage.value.trim()){passage.value=capturedSel;}updateLimitUI();passage.focus();}
+});
+function fields(){
+  return {
+    name:root.querySelector('.rv-name').value.trim()||'(not given)',
+    cat:root.querySelector('.rv-category').value,
+    sev:root.querySelector('.rv-severity').value,
+    rewrite:root.querySelector('.rv-rewrite').value.trim()||'(none)',
+    ts:new Date().toISOString()
+  };
+}
+function buildMessage(){
+  var f=fields();
+  return 'Reviewer: '+f.name+'\nPage: '+root.dataset.title+' ('+root.dataset.path+')\nURL: https://carboevera.com'+root.dataset.path+'\nLanguage: '+root.dataset.lang+'\nCategory: '+f.cat+'\nSeverity: '+f.sev+'\nTimestamp: '+f.ts+'\n\nPassage:\n'+passage.value.trim()+'\n\nWhat is wrong:\n'+problem.value.trim()+'\n\nSuggested rewrite:\n'+f.rewrite;
+}
+function buildIssueBody(){
+  var f=fields();
+  var quoted=passage.value.trim().split('\n').map(function(l){return '> '+l;}).join('\n');
+  return '**Reviewer:** '+f.name+'\n**Page:** '+root.dataset.title+' ('+root.dataset.path+')\n**URL:** https://carboevera.com'+root.dataset.path+'\n**Language:** '+root.dataset.lang+'\n**Category:** '+f.cat+'\n**Severity:** '+f.sev+'\n**Timestamp:** '+f.ts+'\n\n## Passage\n\n'+quoted+'\n\n## What is wrong\n\n'+problem.value.trim()+'\n\n## Suggested rewrite\n\n'+f.rewrite+'\n\n---\nSubmitted from the in-page review form on carboevera.com.';
+}
+function tryGitHub(){
+  var tok=rvToken();if(!tok)return Promise.reject(new Error('no token'));
+  return fetch('https://api.github.com/repos/ddtbnt/carboevera-site/issues',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({title:'Review: '+root.dataset.title+' ('+root.dataset.path+')',labels:['review','site-review'],body:buildIssueBody()})})
+  .then(function(res){if(res.status===201)return true;throw new Error('gh '+res.status);});
+}
+function tryEmail(){
+  var payload={_subject:'CarboEvera review: '+root.dataset.title+' ('+root.dataset.path+')',message:buildMessage()};
+  return fetch('https://formsubmit.co/ajax/ddtbnt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  .then(function(res){return res.json().catch(function(){return {};}).then(function(data){return {ok:res.ok,data:data};});})
+  .then(function(r){if(r.ok&&(r.data.success===true||r.data.success==='true'))return true;throw new Error('mail');});
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(root.querySelector('.rv-honey').value){form.hidden=true;successBox.hidden=false;return;}
+  if(!passage.value.trim()){passage.focus();return;}
+  if(!problem.value.trim()){problem.focus();return;}
+  if(readLimit()>=3){updateLimitUI();return;}
+  errorBox.hidden=true;
+  sendBtn.disabled=true;var oldLabel=sendBtn.textContent;sendBtn.textContent=root.dataset.sending;
+  function done(ok){
+    sendBtn.textContent=oldLabel;
+    if(ok){writeLimit(readLimit()+1);form.hidden=true;successBox.hidden=false;successBox.focus&&successBox.focus();updateLimitUI();}
+    else{sendBtn.disabled=false;errorBox.hidden=false;updateLimitUI();}
+  }
+  tryGitHub().then(function(){done(true);}).catch(function(){tryEmail().then(function(){done(true);}).catch(function(){done(false);});});
+});
+root.querySelector('.rv-copy').addEventListener('click',function(){
+  var btn=this,txt=buildMessage();
+  function done(){btn.textContent=root.dataset.copied;setTimeout(function(){btn.textContent=root.dataset.copy;},2500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+});
+root.querySelector('.rv-another').addEventListener('click',function(){
+  form.reset();form.hidden=false;successBox.hidden=true;errorBox.hidden=true;updateLimitUI();passage.focus();
+});
+updateLimitUI();
+})();
+</script>
+
+
+</div></section></main><script>
+(function(){
+var reader=document.getElementById('scrollReader');
+var paras=Array.prototype.slice.call(reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap')).map(function(p){return p.outerHTML;});
+/* V3.8: modes continuous/page/comic from shared preferences; Continuous is the default everywhere */
+var mode='continuous';
+try{var _p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(_p&&_p.reader&&['continuous','page','comic'].indexOf(_p.reader.mode)>=0)mode=_p.reader.mode;else{var _l=localStorage.getItem('ce-read-mode');if(_l==='book')mode='page';else if(_l==='comic')mode='comic';}}catch(e){}
+var userChoseMode=true;
+function deviceDefaultMode(){return 'continuous';}
+var anchorIdx=0;
+function currentAnchor(){
+  if(mode!=='continuous'){var flat=0;for(var i=0;i<pageIdx&&i<pages.length;i++)flat+=pages[i].length;return flat;}
+  var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');var y=window.scrollY+120;
+  for(var j=0;j<ps.length;j++){if(ps[j].getBoundingClientRect().top+window.scrollY>=y-40)return j;}
+  return ps.length-1;
+}
+function gotoAnchor(idx){
+  anchorIdx=Math.max(0,Math.min(paras.length-1,idx||0));
+  if(mode==='continuous'){var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');if(ps[anchorIdx])window.scrollTo(0,ps[anchorIdx].getBoundingClientRect().top+window.scrollY-90);}
+  else{paginate();var flat=0;pageIdx=0;for(var i=0;i<pages.length;i++){if(anchorIdx<flat+pages[i].length){pageIdx=i;break;}flat+=pages[i].length;}render();}
+}
+/* Bookmarks + reading position (separate from preferences; never erased by appearance resets) */
+var RKEY='carboevera.reading.v1';
+function loadReading(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){return {}}}
+var _ceT0=window.__CE_T0||Date.now();var _ceFired={};
+function ceTrack(n,p){try{if(!window.CEAnalytics){document.addEventListener("DOMContentLoaded",function(){try{if(window.CEAnalytics)CEAnalytics.track(n,p);}catch(e){}});return;}CEAnalytics.track(n,p);}catch(e){}}
+function ceMode(){return document.body.classList.contains("focus-mode")?"focus":mode;}
+function ceComplete(){try{if(_ceFired.done)return;_ceFired.done=1;var dur=Date.now()-_ceT0;if(window.CE_ROUTE_TYPE==="preface")ceTrack("preface_complete",{duration_ms:dur});else ceTrack("chapter_complete",{content_id:window.CE_CONTENT_ID||undefined,duration_ms:dur,reading_mode:ceMode()});}catch(e){}}
+function ceProgress(ratio){try{if(!(ratio>=0))return;ratio=Math.min(1,ratio);if(window.CE_ROUTE_TYPE!=="preface"){[25,50,75].forEach(function(b){if(ratio>=b/100&&!_ceFired["p"+b]){_ceFired["p"+b]=1;ceTrack("chapter_progress",{content_id:window.CE_CONTENT_ID||undefined,progress_bucket:String(b),reading_mode:ceMode()});}});}if(ratio>=0.95)ceComplete();}catch(e){}}
+function ceScrollRatio(){try{var r=reader.getBoundingClientRect();var vh=window.innerHeight||1;if(r.height<=0)return 0;return Math.max(0,Math.min(1,(vh-r.top)/r.height));}catch(e){return 0;}}
+try{var _cePs=reader.querySelectorAll("p");var _ceLast=_cePs[_cePs.length-1];if(_ceLast&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&mode==="continuous")ceComplete();});},{threshold:0.5}).observe(_ceLast);}}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}});
+var _actDone=false;
+function saveReading(){var all=loadReading();var h=document.documentElement;all[location.pathname]={chapterId:location.pathname,locale:document.documentElement.lang,anchor:currentAnchor(),ratio:h.scrollTop/((h.scrollHeight-h.clientHeight)||1),bookmarked:bookmarked,ts:Date.now()};try{localStorage.setItem(RKEY,JSON.stringify(all))}catch(e){}if(!_actDone&&window.CE_act){_actDone=true;try{CE_act('read');}catch(e){}}}
+var savedPos=loadReading()[location.pathname];
+var bookmarked=!!(savedPos&&savedPos.bookmarked);
+var bmBtn=document.getElementById('bookmarkBtn');
+function paintBookmark(){if(bmBtn){bmBtn.setAttribute('aria-pressed',String(bookmarked));bmBtn.textContent=bookmarked?'🔖 Bookmarked':'🔖 Bookmark';}}
+if(bmBtn)bmBtn.addEventListener('click',function(){bookmarked=!bookmarked;paintBookmark();saveReading();});
+paintBookmark();
+if(savedPos&&savedPos.anchor>0){var rb=document.getElementById('resumeBanner');if(rb){rb.hidden=false;document.getElementById('resumeText').textContent='Welcome back — continue where you left off?';
+document.getElementById('resumeBtn').addEventListener('click',function(){rb.hidden=true;gotoAnchor(savedPos.anchor);});
+document.getElementById('resumeDismiss').addEventListener('click',function(){rb.hidden=true;});}}
+var saveT;addEventListener('scroll',function(){clearTimeout(saveT);saveT=setTimeout(saveReading,400);try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveReading();});
+/* Focus overlay (independent of theme/mode; session-scoped) */
+var focusBtn=document.getElementById('focusBtn'),focusExit=document.getElementById('focusExit'),lastFocusEl=null;
+function setFocus(on){var _was=document.body.classList.contains("focus-mode");document.body.classList.toggle('focus-mode',on);if(focusBtn)focusBtn.setAttribute('aria-pressed',String(on));if(on){lastFocusEl=document.activeElement;if(focusExit)focusExit.focus();}else if(lastFocusEl)lastFocusEl.focus();if(_was!==on)ceTrack("reading_mode_change",{from_mode:on?mode:"focus",to_mode:on?"focus":mode,content_id:window.CE_CONTENT_ID||undefined});}
+if(focusBtn)focusBtn.addEventListener('click',function(){setFocus(!document.body.classList.contains('focus-mode'));});
+if(focusExit)focusExit.addEventListener('click',function(){setFocus(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('focus-mode'))setFocus(false);});
+/* Settings panel */
+var sBtn=document.getElementById('settingsBtn'),sPanel=document.getElementById('settingsPanel');
+if(sBtn)sBtn.addEventListener('click',function(){var open=sPanel.hidden;sPanel.hidden=!open;sBtn.setAttribute('aria-expanded',String(open));});
+window.CE_reflow=function(){var a=currentAnchor();if(mode!=='continuous'){paginate();gotoAnchor(a);}else gotoAnchor(a);};
+window.CE_applyMode=function(m){if(m&&m!==mode)setMode(m,false);};
+var pages=[],pageIdx=0;
+function isSpread(){return window.innerWidth>=900 && (window.innerWidth/window.innerHeight)>=1.05;}
+function pageHeight(){return Math.max(320, Math.min(window.innerHeight*0.62, 760));}
+function paginate(){
+  var meas=document.createElement('div');
+  meas.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;';
+  var w = mode==='page' ? (isSpread()? Math.min(1020,window.innerWidth-32)/2-70 : Math.min(1020,window.innerWidth-32)-70) : Math.min(760,window.innerWidth-32)-70;
+  meas.style.width=Math.max(240,w)+'px';
+  var cs=getComputedStyle(document.documentElement);
+  meas.style.fontFamily=cs.getPropertyValue('--font-read')||'Georgia,serif';
+  meas.style.lineHeight=cs.getPropertyValue('--reader-lh')||'1.75';
+  var size=parseFloat(getComputedStyle(reader).fontSize)||20;
+  meas.style.fontSize=size+'px';
+  document.body.appendChild(meas);
+  pages=[]; var cur=[],h=0,limit=pageHeight()-90;
+  paras.forEach(function(html){meas.innerHTML=html;var ph=meas.offsetHeight+size*1.2;if(h+ph>limit&&cur.length){pages.push(cur);cur=[];h=0;}cur.push(html);h+=ph;});
+  if(cur.length)pages.push(cur);
+  document.body.removeChild(meas);
+  if(pageIdx>=pages.length)pageIdx=pages.length-1; if(pageIdx<0)pageIdx=0;
+}
+function step(){return (mode==='page'&&isSpread())?2:1;}
+function render(anim){
+  var pagedWrap=document.getElementById('pagedWrap'),bookStage=document.getElementById('bookStage'),comicStage=document.getElementById('comicStage');
+  if(mode==='continuous'){reader.hidden=false;pagedWrap.hidden=true;return;}
+  reader.hidden=true;pagedWrap.hidden=false;
+  paginate();
+  var info=document.getElementById('pageInfo');
+  if(mode==='page'){
+    bookStage.hidden=false;comicStage.hidden=true;
+    var book=document.getElementById('bookEl');var spread=isSpread();
+    book.className='book'+(spread?' spread':'')+(anim==='next'?' flip-next':anim==='prev'?' flip-prev':'');
+    var html='<div class="page">'+pages[pageIdx].join('')+'<span class="pageno">'+(pageIdx+1)+'</span></div>';
+    if(spread&&pages[pageIdx+1])html+='<div class="page">'+pages[pageIdx+1].join('')+'<span class="pageno">'+(pageIdx+2)+'</span></div>';
+    book.innerHTML=html;
+    info.textContent=spread&&pages[pageIdx+1]?('Pages '+(pageIdx+1)+'–'+(pageIdx+2)+' of '+pages.length):('Page '+(pageIdx+1)+' of '+pages.length);
+  }else{
+    bookStage.hidden=true;comicStage.hidden=false;
+    var cp=document.getElementById('comicPage');
+    cp.innerHTML=pages[pageIdx].join('');
+    if(anim){cp.classList.add(anim==='next'?'slide-r':'slide-l');setTimeout(function(){cp.classList.remove('slide-r','slide-l');},60);}
+    info.textContent='Page '+(pageIdx+1)+' of '+pages.length;
+  }
+  document.getElementById('prevPage').disabled=pageIdx<=0;
+  document.getElementById('nextPage').disabled=pageIdx+step()>=pages.length;
+  var bar=document.getElementById('readProgress'); if(bar)bar.style.width=((pageIdx+1)/pages.length*100)+'%';
+  try{ceProgress(Math.min(1,(pageIdx+step())/pages.length));}catch(e){}
+}
+function go(dir){var n=pageIdx+dir*step();if(n<0||n>=pages.length)return;pageIdx=n;render(dir>0?'next':'prev');}
+document.getElementById('nextPage').addEventListener('click',function(){go(1);});
+document.getElementById('prevPage').addEventListener('click',function(){go(-1);});
+document.getElementById('tapNext').addEventListener('click',function(){go(1);});
+document.getElementById('tapPrev').addEventListener('click',function(){go(-1);});
+document.addEventListener('keydown',function(e){if(mode==='continuous')return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+var tx=null;
+document.getElementById('pagedWrap').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('pagedWrap').addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)go(dx<0?1:-1);tx=null;},{passive:true});
+function setMode(m,save){var _from=mode;var a=currentAnchor();mode=m;if(save&&window.CE_prefs)CE_prefs.setMode(m);document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});gotoAnchor(a);saveReading();if(save&&_from!==m)ceTrack("reading_mode_change",{from_mode:_from,to_mode:m,content_id:window.CE_CONTENT_ID||undefined});}
+document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true);});});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var a=currentAnchor();if(mode!=='continuous')render();gotoAnchor(a);},180);});
+document.addEventListener('click',function(e){if(e.target.closest('[data-size]')){setTimeout(function(){if(mode!=='continuous')render();},30);}});
+setMode(mode,false);
+})();
+</script>
+
+<footer class="site"><div class="wrap foot">
+<div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Free to read · All rights reserved.</div>
+<div><a href="/en/dashboard/">My Journey</a> · <a href="/en/stats/">📊 Site statistics</a> · <a href="/en/about/">About &amp; privacy</a> · <a href="/adventure/">Play &amp; Discover</a> · <a href="/en/feedback/">Reader feedback</a></div>
+</div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
+<script src="/icons-data.js" defer></script>
+<script src="/reader.js?v=6ab0bd9cd859" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
+<style>.wiki-fig{margin:1.4em auto;max-width:920px}.wiki-fig-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}.wiki-fig-btn:focus-visible{outline:3px solid var(--accent,#2DD4EE);outline-offset:3px}.wiki-fig img{width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:14px;display:block;background:#05070b}.wiki-fig-btn::after{content:"⤢";position:absolute;right:.6em;bottom:.6em;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:.15em .5em;font-size:1rem}.wiki-fig figcaption{font-size:.92em;opacity:.88;margin-top:.55em;line-height:1.55}dialog.wiki-lightbox{border:0;border-radius:16px;max-width:min(1100px,94vw);max-height:92vh;overflow:auto;padding:1em;background:var(--surface,#fff);color:var(--text,#111)}dialog.wiki-lightbox::backdrop{background:rgba(0,0,0,.78)}dialog.wiki-lightbox img{max-width:100%;height:auto;border-radius:10px}</style>
+<dialog class="wiki-lightbox" id="wikiLightbox" aria-label="Image viewer"><button type="button" id="wikiLightboxClose" style="float:right">✕ Close</button><p id="wikiLightboxTitle"></p><img id="wikiLightboxImg" alt=""><p id="wikiLightboxCap"></p><p><a id="wikiLightboxSrc" href="#" target="_blank" rel="noopener">View original source</a></p></dialog>
+<script>(function(){var d=document.getElementById('wikiLightbox');if(!d||!d.showModal)return;var last=null;document.querySelectorAll('[data-lightbox]').forEach(function(b){b.addEventListener('click',function(){last=b;var f=b.closest('figure'),im=f.querySelector('img');document.getElementById('wikiLightboxImg').src=im.src;document.getElementById('wikiLightboxImg').alt=im.alt;document.getElementById('wikiLightboxTitle').textContent=im.title;var cap=f.querySelector('figcaption');document.getElementById('wikiLightboxCap').textContent=cap?cap.textContent:'';var a=cap?cap.querySelector('a'):null;var s=document.getElementById('wikiLightboxSrc');if(a){s.href=a.href;s.style.display='';}else s.style.display='none';document.body.style.overflow='hidden';d.showModal();});});function close(){if(d.open)d.close();}document.getElementById('wikiLightboxClose').addEventListener('click',close);d.addEventListener('click',function(e){if(e.target===d)close();});d.addEventListener('close',function(){document.body.style.overflow='';if(last)last.focus();});})();</script>
+<!-- ce-wiki-nav:start --><style id="ce-wiki-nav-css">
+.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:900;display:flex;gap:6px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 8px;box-shadow:0 8px 28px rgba(10,40,90,.18);font:600 14px Inter,system-ui,sans-serif}
+.ce-wiki-nav a,.ce-wiki-nav summary{color:var(--text,#123);text-decoration:none;padding:6px 12px;border-radius:999px;cursor:pointer;list-style:none;white-space:nowrap}
+.ce-wiki-nav a:hover,.ce-wiki-nav summary:hover{background:var(--surface-muted,#eaf3fc)}
+.ce-wiki-nav details{position:relative}
+.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}
+.ce-wiki-nav details li{margin:2px 0}
+.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}
+html{scroll-behavior:smooth}
+.reader h2[id]{scroll-margin-top:90px}
+@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}
+@media print{.ce-wiki-nav{display:none}}
+</style><nav class="ce-wiki-nav" aria-label="Contents"><a href="#scrollReader">↑ Top</a><details><summary>☰ Contents</summary><ul><li><a href="#sec-1">1. Original CarboEvera Definition</a></li><li><a href="#sec-2">2. A Simple Explanation</a></li><li><a href="#sec-3">3. Analysis of the Nature of Subjectivity</a></li><li><a href="#sec-4">4. The Subject and the Subjective Viewpoint</a></li><li><a href="#sec-5">5. Subjectivity and Objectivity</a></li><li><a href="#sec-6">6. Subjectivity and Bias</a></li><li><a href="#sec-7">7. Subjectivity in Science and Research</a></li><li><a href="#sec-8">8. Subjectivity in Eastern and Western Philosophy</a></li><li><a href="#sec-9">9. Subjectivity in Religious Traditions</a></li><li><a href="#sec-10">10. The Limits of Subjectivity</a></li><li><a href="#sec-11">11. Common Misunderstandings</a></li><li><a href="#sec-12">12. Examples and Counterexamples</a></li><li><a href="#sec-13">13. Related Concepts</a></li><li><a href="#sec-14">14. CarboEvera&#x27;s Principles for Approaching Subjectivity</a></li><li><a href="#sec-15">15. CarboEvera Conclusion</a></li><li><a href="#sec-16">16. References and Further Reading</a></li></ul></details><a href="#sec-9">Middle</a><a href="#sec-16">↓ End</a></nav><style>.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:4px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 10px;box-shadow:0 10px 30px rgba(10,40,90,.22);font-size:14px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:6px 10px;border-radius:999px;font-weight:600;cursor:pointer;list-style:none}.ce-wiki-nav details{position:relative}.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}.ce-wiki-nav details li{margin:2px 0}.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}html{scroll-behavior:smooth}.reader h2[id]{scroll-margin-top:90px}@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}@media print{.ce-wiki-nav{display:none}}</style><nav class="ce-wiki-nav" aria-label="Contents"><a href="#scrollReader">↑ Top</a><details><summary>☰ Contents</summary><ul><li><a href="#sec-1">1. Original CarboEvera Definition</a></li><li><a href="#sec-2">2. A Simple Explanation</a></li><li><a href="#sec-3">3. Analysis of the Nature of Subjectivity</a></li><li><a href="#sec-4">4. The Subject and the Subjective Viewpoint</a></li><li><a href="#sec-5">5. Subjectivity and Objectivity</a></li><li><a href="#sec-6">6. Subjectivity and Bias</a></li><li><a href="#sec-7">7. Subjectivity in Science and Research</a></li><li><a href="#sec-8">8. Subjectivity in Eastern and Western Philosophy</a></li><li><a href="#sec-9">9. Subjectivity in Religious Traditions</a></li><li><a href="#sec-10">10. The Limits of Subjectivity</a></li><li><a href="#sec-11">11. Common Misunderstandings</a></li><li><a href="#sec-12">12. Examples and Counterexamples</a></li><li><a href="#sec-13">13. Related Concepts</a></li><li><a href="#sec-14">14. CarboEvera&#x27;s Principles for Approaching Subjectivity</a></li><li><a href="#sec-15">15. CarboEvera Conclusion</a></li><li><a href="#sec-16">16. References and Further Reading</a></li></ul></details><a href="#sec-9">Middle</a><a href="#sec-16">↓ End</a></nav></body></html>
+
+

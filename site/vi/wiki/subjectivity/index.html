@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+<title>Chủ quan | CarboEvera</title>
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chủ quan | CarboEvera"><meta name="twitter:description" content="Chủ quan là phương diện hiện thực được trải nghiệm, nhận thức và diễn giải từ vị trí của một chủ thể cụ thể, gắn với kinh nghiệm và hệ giá trị."><meta name="twitter:image" content="https://carboevera.com/og-carbo.jpg"><meta name="twitter:image:alt" content="Chủ quan | CarboEvera">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css?v=27c3c86ecbc9"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="knowledge_review";window.CE_CONTENT_ID="wiki/subjectivity";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/knowledge-review.css"><meta name="ce:depth-classification" content="L0 L1 L2 L3 L4 L5"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTerm", "@id": "https://carboevera.com/vi/wiki/subjectivity/#CE-CON-000010", "name": "Chủ quan", "description": "Chủ quan là phương diện hiện thực được trải nghiệm, nhận thức và diễn giải từ vị trí của một chủ thể cụ thể, gắn với kinh nghiệm và hệ giá trị.", "inDefinedTermSet": "https://carboevera.com/vi/wiki/", "termCode": "CE-CON-000010", "version": "1.0"}</script><meta name="keywords" content="subjectivity, chủ quan, subjectivité, phenomenology, consciousness, epistemology, ontology, CarboEvera"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CarboEvera", "item": "https://carboevera.com/vi/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://carboevera.com/vi/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Chủ quan", "item": "https://carboevera.com/vi/wiki/subjectivity/"}]}</script><meta property="og:title" content="Chủ quan | CarboEvera"><meta property="og:description" content="Chủ quan là phương diện hiện thực được trải nghiệm, nhận thức và diễn giải từ vị trí của một chủ thể cụ thể, gắn với kinh nghiệm và hệ giá trị."><meta property="og:image" content="https://carboevera.com/og-carbo.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1344"><meta property="og:image:height" content="756"><meta property="og:url" content="https://carboevera.com/vi/wiki/subjectivity/"><meta property="og:type" content="article"><meta name="description" content="Chủ quan là phương diện hiện thực được trải nghiệm, nhận thức và diễn giải từ vị trí của một chủ thể cụ thể, gắn với kinh nghiệm và hệ giá trị."><meta property="og:locale" content="vi_VN"><style>.reader .ce-wiki-list{margin:.4em 0 1em 1.2em;padding:0;list-style:disc}.reader .ce-wiki-list li{margin:.35em 0;line-height:1.65}</style><link rel="canonical" href="https://carboevera.com/vi/wiki/subjectivity/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/wiki/subjectivity/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/wiki/subjectivity/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/wiki/subjectivity/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/wiki/subjectivity/"></head>
+<body class="knowledge-page" data-era="brand">
+<a class="skip-link" href="#main">Bỏ qua, đến phần nội dung</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/vi/">Carbo<span>Evera</span></a>
+<nav aria-label="Điều hướng chính">
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Thư viện ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Thư viện"><div class="mega-head"><span class="t">📚 Thư viện</span><span class="s">10 tập · 30 hồi · 4,54 tỷ năm</span><button class="x" id="megaClose" aria-label="Đóng menu thư viện">✕</button></div><div class="mega-grid"><a class="mega-preface" href="/vi/preface/">📖 Lời tựa — đọc trước</a><div class="mega-vol" style="--era:#7C5CFF"><a href="/vi/ages/vol-000/"><img class="vic" data-icon="vol-000" alt="" width="76" height="76"><span><span class="vn">Tập 1 · Trước Trái Đất</span><span class="vw">4,6 tỷ năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-001/"><b>1</b>Ngôi sao đã tạo nên chúng ta</a></li><li><a href="/vi/sagas/saga-002/"><b>2</b>Bụi tụ lại</a></li><li><a href="/vi/sagas/saga-003/"><b>3</b>Mặt Trời vàng non trẻ</a></li></ul></div><div class="mega-vol" style="--era:#E4572E"><a href="/vi/ages/vol-001/"><img class="vic" data-icon="vol-001" alt="" width="76" height="76"><span><span class="vn">Tập 2 · Hỏa Thành (Hadean)</span><span class="vw">4,6 – 4,0 tỷ năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-004/"><b>4</b>Thế giới nóng chảy</a></li><li><a href="/vi/sagas/saga-005/"><b>5</b>Khi đại dương rơi xuống</a></li><li><a href="/vi/sagas/saga-006/"><b>6</b>Bờ biển yên tĩnh đầu tiên</a></li></ul></div><div class="mega-vol" style="--era:#2EA6C9"><a href="/vi/ages/vol-002/"><img class="vic" data-icon="vol-002" alt="" width="76" height="76"><span><span class="vn">Tập 3 · Thái Cổ (Archean)</span><span class="vw">4,0 – 2,5 tỷ năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-007/"><b>7</b>Biển nông ấm áp</a></li><li><a href="/vi/sagas/saga-008/"><b>8</b>Bản sao đầu tiên</a></li><li><a href="/vi/sagas/saga-009/"><b>9</b>Thảm xanh</a></li></ul></div><div class="mega-vol" style="--era:#5B8DEF"><a href="/vi/ages/vol-003/"><img class="vic" data-icon="vol-003" alt="" width="76" height="76"><span><span class="vn">Tập 4 · Nguyên Sinh (Proterozoic)</span><span class="vw">2,5 tỷ – 541 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-010/"><b>10</b>Hơi thở vĩ đại</a></li><li><a href="/vi/sagas/saga-011/"><b>11</b>Tế bào trong tế bào</a></li><li><a href="/vi/sagas/saga-012/"><b>12</b>Thế giới đóng băng</a></li></ul></div><div class="mega-vol" style="--era:#4CAF7D"><a href="/vi/ages/vol-004/"><img class="vic" data-icon="vol-004" alt="" width="76" height="76"><span><span class="vn">Tập 5 · Cổ Sinh (Paleozoic)</span><span class="vw">541 – 252 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-013/"><b>13</b>Vỏ và đôi mắt đầu tiên</a></li><li><a href="/vi/sagas/saga-014/"><b>14</b>Những khu rừng đầu tiên</a></li><li><a href="/vi/sagas/saga-015/"><b>15</b>Bàn chân trên bờ</a></li></ul></div><div class="mega-vol" style="--era:#D9A441"><a href="/vi/ages/vol-005/"><img class="vic" data-icon="vol-005" alt="" width="76" height="76"><span><span class="vn">Tập 6 · Trung Sinh (Mesozoic)</span><span class="vw">252 – 66 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-016/"><b>16</b>Thời của những người khổng lồ</a></li><li><a href="/vi/sagas/saga-017/"><b>17</b>Đôi cánh</a></li><li><a href="/vi/sagas/saga-018/"><b>18</b>Ngày bầu trời sụp xuống</a></li></ul></div><div class="mega-vol" style="--era:#E07B39"><a href="/vi/ages/vol-006/"><img class="vic" data-icon="vol-006" alt="" width="76" height="76"><span><span class="vn">Tập 7 · kỷ Paleogen</span><span class="vw">66 – 23 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-019/"><b>19</b>Nhỏ bé và ấm áp</a></li><li><a href="/vi/sagas/saga-020/"><b>20</b>Rừng trở lại</a></li><li><a href="/vi/sagas/saga-021/"><b>21</b>Những loài linh trưởng đầu tiên</a></li></ul></div><div class="mega-vol" style="--era:#B59A5B"><a href="/vi/ages/vol-007/"><img class="vic" data-icon="vol-007" alt="" width="76" height="76"><span><span class="vn">Tập 8 · kỷ Neogen</span><span class="vw">23 – 2,6 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-022/"><b>22</b>Đồng cỏ lan rộng</a></li><li><a href="/vi/sagas/saga-023/"><b>23</b>Đứng thẳng dậy</a></li><li><a href="/vi/sagas/saga-024/"><b>24</b>Loài vượn tò mò</a></li></ul></div><div class="mega-vol" style="--era:#4E9BD8"><a href="/vi/ages/vol-008/"><img class="vic" data-icon="vol-008" alt="" width="76" height="76"><span><span class="vn">Tập 9 · kỷ Đệ Tứ</span><span class="vw">2,6 triệu năm trước – hôm nay</span></span></a><ul><li><a href="/vi/sagas/saga-025/"><b>25</b>Lửa và băng</a></li><li><a href="/vi/sagas/saga-026/"><b>26</b>Những người kể chuyện</a></li><li><a href="/vi/sagas/saga-027/"><b>27</b>Đứa trẻ của những vì sao</a></li></ul></div><div class="mega-vol" style="--era:#6C7BFF"><a href="/vi/ages/vol-009/"><img class="vic" data-icon="vol-009" alt="" width="76" height="76"><span><span class="vn">Tập 10 · Loài người và những chân trời xa</span><span class="vw">Hôm nay – ngày mai</span></span></a><ul><li><a href="/vi/sagas/saga-028/"><b>28</b>Thế giới đan dệt</a></li><li><a href="/vi/sagas/saga-029/"><b>29</b>Những người gìn giữ</a></li><li><a href="/vi/sagas/saga-030/"><b>30</b>Xa hơn nữa</a></li></ul></div></div></div></span>
+<a class="desk" href="/vi/read/">Đọc</a><a class="desk" href="/vi/learn/">Học</a><a class="desk" href="/vi/adventure/">Chơi &amp; Khám phá</a><a class="desk" href="/vi/feedback/">Góp ý</a><a class="desk" href="/vi/about/">Giới thiệu</a>
+<a data-knowledge-review class="desk" href="/vi/wiki/">Bách khoa tri thức</a><a class="desk" href="/vi/observatory/">Tản mạn</a><span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Chọn chủ đề">🎨 <span class="tlabel">Chủ đề</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Chọn chủ đề">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Xanh cổ điển<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>Trắng<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Tối<span class="check" aria-hidden="true"></span></button>
+</span></span>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> VI <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Chọn ngôn ngữ">
+<a href="/en/wiki/subjectivity/" data-ce-lang="en"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/wiki/subjectivity/" data-ce-lang="vi" aria-current="true"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/wiki/subjectivity/" data-ce-lang="fr"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<hr class="lang-div">
+<div class="lang-soon-label">Sắp ra mắt</div>
+<span class="lang-soon">🇨🇳 简体中文</span>
+<span class="lang-soon">🇯🇵 日本語</span>
+<a class="lang-vote" href="/vi/feedback/">Bình chọn ngôn ngữ tiếp theo →</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Mở menu" aria-expanded="false">☰</button>
+</nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Đóng menu">✕</button>
+<p class="ce-chrome-title" style="margin-top:0">CarboEvera</p><a href="/vi/wiki/">Bách khoa tri thức</a><a href="/vi/observatory/">Tản mạn</a>
+<a href="/vi/">Trang chủ thư viện</a><a href="/vi/preface/">📖 Lời tựa — đọc trước</a><a href="/vi/read/">Phòng đọc</a><a href="/vi/adventure/">Chơi &amp; Khám phá</a><a href="/vi/dashboard/">🌱 Hành trình của tôi</a><a href="/vi/about/">Giới thiệu</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Tập 1 — Trước Trái Đất</p><a href="/vi/ages/vol-000/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-001/">1. Ngôi sao đã tạo nên chúng ta</a><a class="saga" href="/vi/sagas/saga-002/">2. Bụi tụ lại</a><a class="saga" href="/vi/sagas/saga-003/">3. Mặt Trời vàng non trẻ</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Tập 2 — Hỏa Thành (Hadean)</p><a href="/vi/ages/vol-001/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-004/">4. Thế giới nóng chảy</a><a class="saga" href="/vi/sagas/saga-005/">5. Khi đại dương rơi xuống</a><a class="saga" href="/vi/sagas/saga-006/">6. Bờ biển yên tĩnh đầu tiên</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Tập 3 — Thái Cổ (Archean)</p><a href="/vi/ages/vol-002/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-007/">7. Biển nông ấm áp</a><a class="saga" href="/vi/sagas/saga-008/">8. Bản sao đầu tiên</a><a class="saga" href="/vi/sagas/saga-009/">9. Thảm xanh</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Tập 4 — Nguyên Sinh (Proterozoic)</p><a href="/vi/ages/vol-003/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-010/">10. Hơi thở vĩ đại</a><a class="saga" href="/vi/sagas/saga-011/">11. Tế bào trong tế bào</a><a class="saga" href="/vi/sagas/saga-012/">12. Thế giới đóng băng</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Tập 5 — Cổ Sinh (Paleozoic)</p><a href="/vi/ages/vol-004/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-013/">13. Vỏ và đôi mắt đầu tiên</a><a class="saga" href="/vi/sagas/saga-014/">14. Những khu rừng đầu tiên</a><a class="saga" href="/vi/sagas/saga-015/">15. Bàn chân trên bờ</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Tập 6 — Trung Sinh (Mesozoic)</p><a href="/vi/ages/vol-005/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-016/">16. Thời của những người khổng lồ</a><a class="saga" href="/vi/sagas/saga-017/">17. Đôi cánh</a><a class="saga" href="/vi/sagas/saga-018/">18. Ngày bầu trời sụp xuống</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Tập 7 — kỷ Paleogen</p><a href="/vi/ages/vol-006/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-019/">19. Nhỏ bé và ấm áp</a><a class="saga" href="/vi/sagas/saga-020/">20. Rừng trở lại</a><a class="saga" href="/vi/sagas/saga-021/">21. Những loài linh trưởng đầu tiên</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Tập 8 — kỷ Neogen</p><a href="/vi/ages/vol-007/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-022/">22. Đồng cỏ lan rộng</a><a class="saga" href="/vi/sagas/saga-023/">23. Đứng thẳng dậy</a><a class="saga" href="/vi/sagas/saga-024/">24. Loài vượn tò mò</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Tập 9 — kỷ Đệ Tứ</p><a href="/vi/ages/vol-008/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-025/">25. Lửa và băng</a><a class="saga" href="/vi/sagas/saga-026/">26. Những người kể chuyện</a><a class="saga" href="/vi/sagas/saga-027/">27. Đứa trẻ của những vì sao</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Tập 10 — Loài người và những chân trời xa</p><a href="/vi/ages/vol-009/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-028/">28. Thế giới đan dệt</a><a class="saga" href="/vi/sagas/saga-029/">29. Những người gìn giữ</a><a class="saga" href="/vi/sagas/saga-030/">30. Xa hơn nữa</a>
+</aside>
+
+<main id="main"><section class="block"><div class="wrap"><p><a href="/vi/wiki/">Encyclopedia</a> · <a href="/vi/observatory/">Observatory</a> · <a href="/en/wiki/subjectivity/">English</a></p><p class="eyebrow knowledge-kicker">Đề xuất định nghĩa gốc · 1.0</p><h1 class="sec knowledge-title">Chủ quan</h1><div class="resume-banner" id="resumeBanner" hidden><span id="resumeText"></span><button class="btn btn-gold" id="resumeBtn" type="button">Đọc tiếp</button><button class="btn btn-ink" id="resumeDismiss" type="button">Đọc từ đầu</button></div>
+<div class="controls" role="group" aria-label="Cài đặt đọc">
+<span class="mode-switch" role="group" aria-label="Chế độ đọc">
+<button data-mode="continuous" aria-pressed="true">📜 Cuộn</button>
+<button data-mode="page" aria-pressed="false">📖 Trang</button>
+<button data-mode="comic" aria-pressed="false">🗨️ Tranh</button>
+</span>
+<button id="focusBtn" aria-pressed="false">🎯 Tập trung</button>
+<button id="bookmarkBtn" aria-pressed="false">🔖 Đánh dấu</button>
+<button id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">Aa Cài đặt</button>
+</div>
+<div class="settings-panel" id="settingsPanel" hidden>
+<div class="row"><span class="lbl">Chủ đề</span><button data-set-theme="blue">Xanh cổ điển</button><button data-set-theme="white">Trắng</button><button data-set-theme="dark">Tối</button></div>
+<div class="row"><span class="lbl">Cỡ chữ</span><button data-size="-1" aria-label="Chữ nhỏ hơn">A−</button><span id="scaleVal">100%</span><button data-size="1" aria-label="Chữ lớn hơn">A+</button><button data-rset="scale" data-rval="auto">Tự động</button></div>
+<div class="row"><span class="lbl">Giãn dòng</span><button data-rset="lineHeight" data-rval="compact">Hẹp</button><button data-rset="lineHeight" data-rval="comfortable">Vừa</button><button data-rset="lineHeight" data-rval="relaxed">Rộng</button></div>
+<div class="row"><span class="lbl">Độ rộng đọc</span><button data-rset="width" data-rval="narrow">Hẹp</button><button data-rset="width" data-rval="comfortable">Vừa</button><button data-rset="width" data-rval="wide">Rộng</button></div>
+<div class="row"><span class="lbl">Kiểu chữ</span><button data-rset="fontFamily" data-rval="serif">Serif</button><button data-rset="fontFamily" data-rval="sans">Sans</button></div>
+<div class="row"><span class="lbl">Đặt lại</span><button data-reset="reading">Đặt lại cài đặt đọc</button><button data-reset="theme">Đặt lại chủ đề</button><button data-reset="all">Đặt lại toàn bộ giao diện</button></div>
+</div>
+<button class="btn btn-gold focus-exit" id="focusExit" type="button">Thoát chế độ tập trung (Esc)</button>
+<div class="progress" aria-hidden="true"><i id="readProgress"></i></div>
+<div id="pagedWrap" hidden>
+<div class="book-stage" id="bookStage"><div class="book" id="bookEl"></div></div>
+<div class="comic-stage" id="comicStage" hidden>
+<button class="tapzone left" id="tapPrev" aria-label="Trang trước"></button>
+<div class="comic-page" id="comicPage"></div>
+<button class="tapzone right" id="tapNext" aria-label="Trang sau"></button>
+</div>
+<div class="read-nav">
+<button id="prevPage">← Trước</button>
+<span id="pageInfo" role="status">Trang 1</span>
+<button id="nextPage">Tiếp →</button>
+</div>
+</div>
+<article class="reader" id="scrollReader">
+<p><strong>Mã thuật ngữ:</strong> CE-CON-000010 <strong>Phiên bản:</strong> 1.0 – Đề xuất định nghĩa gốc CarboEvera <strong>Lĩnh vực:</strong> Triết học · Bản thể luận · Nhận thức luận · Tâm lý học · Khoa học nhận thức · Hiện tượng học · Đạo đức học</p>
+<p><strong>Trạng thái nhận thức:</strong> Định nghĩa tổng hợp và đề xuất khái niệm gốc của CarboEvera. Bài viết tham chiếu các trường phái triết học và khoa học có liên quan; không đồng nhất cách hiểu của CarboEvera với bất kỳ học thuyết riêng lẻ nào.</p>
+<h2 id="sec-1">1. Định nghĩa gốc CarboEvera</h2>
+<p><strong>Chủ quan là phương diện của trải nghiệm, nhận thức, cảm xúc, ý chí và phán đoán khi chúng được hình thành hoặc biểu hiện từ vị trí của một <a href="/vi/wiki/subject/">chủ thể</a> cụ thể, gắn với cấu trúc nhận thức, trạng thái tâm lý, kinh nghiệm sống, hệ giá trị và điều kiện tồn tại của chủ thể đó.</strong></p>
+<p>Chủ quan thể hiện cách một chủ thể trải nghiệm thế giới, tiếp nhận thông tin, kiến tạo ý nghĩa, diễn giải sự vật và đưa ra nhận định. Vì vậy, cùng một sự vật, sự kiện hoặc hoàn cảnh có thể được những chủ thể khác nhau trải nghiệm và hiểu theo những cách khác nhau.</p>
+<p>Tuy nhiên, tính chủ quan không đồng nghĩa với việc điều được trải nghiệm hoặc nhận thức chỉ tồn tại trong suy nghĩ của chủ thể. Một trải nghiệm chủ quan vẫn có thể là một sự kiện có thật; một cảm nhận riêng vẫn có thể phản ánh một khía cạnh thực tế; và một phán đoán chủ quan vẫn có thể đúng nếu được hỗ trợ bởi bằng chứng phù hợp.</p>
+<p><strong>Theo CarboEvera, chủ quan không phải là sự đối lập tuyệt đối với <a href="/vi/wiki/reality/">hiện thực</a>, mà là phương diện hiện thực được trải nghiệm, nhận thức và diễn giải từ vị trí của một chủ thể.</strong></p>
+<h2 id="sec-2">2. Giải thích dễ hiểu</h2>
+<p>Hãy hình dung hai người cùng đứng trước một ngọn núi.</p>
+<ul class="ce-wiki-list"><li>Người thứ nhất cảm thấy ngọn núi hùng vĩ và đẹp đẽ.</li><li>Người thứ hai cảm thấy ngọn núi đáng sợ vì từng gặp tai nạn khi leo núi.</li><li>Một nhà <a href="/vi/wiki/geology/">địa chất</a> nhìn ngọn núi như một cấu trúc địa chất hình thành qua những quá trình tự nhiên.</li><li>Một người dân địa phương nhìn ngọn núi như một phần của lịch sử và đời sống cộng đồng.</li></ul>
+<p>Họ đang tiếp xúc với cùng một ngọn núi, nhưng trải nghiệm và cách diễn giải không giống nhau.</p>
+<p>Ngọn núi không cần thay đổi theo cảm nhận của từng người. Điều thay đổi là vị trí quan sát, kinh nghiệm, mục đích, cảm xúc và hệ thống ý nghĩa mà mỗi người mang theo.</p>
+<p>Đó là một biểu hiện của tính chủ quan.</p>
+<p>Một ví dụ khác: khi một người nói rằng họ đang đau, cảm giác đau được trải nghiệm từ chính chủ thể đó. Người khác không thể trực tiếp sống thay trải nghiệm ấy, nhưng có thể quan sát biểu hiện, ghi nhận lời kể và khảo sát những cơ chế sinh lý liên quan.</p>
+<p>Do đó, cần phân biệt:</p>
+<ul class="ce-wiki-list"><li><strong>Trải nghiệm chủ quan:</strong> Điều một chủ thể thực sự cảm nhận hoặc trải qua.</li><li><strong>Diễn giải chủ quan:</strong> Ý nghĩa mà chủ thể gán cho trải nghiệm hoặc sự vật.</li><li><strong>Phán đoán chủ quan:</strong> Kết luận chịu ảnh hưởng từ góc nhìn và hệ giá trị của chủ thể.</li></ul>
+<p>Ba khía cạnh này có liên quan nhưng không đồng nhất.</p>
+<h2 id="sec-3">3. Phân tích bản chất của chủ quan</h2>
+<h3>3.1. Chủ quan trong bản thể luận</h3>
+<p>Trong bản thể luận, câu hỏi quan trọng là: Chủ quan có phải chỉ là một sản phẩm của tâm trí, hay bản thân trải nghiệm chủ quan cũng là một phần của hiện thực?</p>
+<p>CarboEvera phân biệt hai vấn đề.</p>
+<p><strong>Thứ nhất: Chủ thể và trải nghiệm của chủ thể là những gì có thể tồn tại trong hiện thực.</strong></p>
+<p>Một con người đang vui, buồn, đau đớn, suy nghĩ hoặc ghi nhớ là một con người đang ở trong những trạng thái cụ thể. Những trạng thái ấy không mất đi tính hiện thực chỉ vì người khác không trực tiếp trải nghiệm chúng.</p>
+<p><strong>Thứ hai: Nội dung mà chủ thể trải nghiệm không nhất thiết phản ánh chính xác đối tượng bên ngoài.</strong></p>
+<p>Một người có thể nhìn thấy một vật trong điều kiện ánh sáng yếu và tưởng rằng đó là một con vật. Trải nghiệm sợ hãi của người ấy là có thật, nhưng đối tượng mà họ nhận diện có thể không đúng với thực tế.</p>
+<p>Vì vậy, cần phân biệt:</p>
+<ul class="ce-wiki-list"><li>Sự tồn tại của trải nghiệm.</li><li>Nội dung được trải nghiệm.</li><li>Đối tượng mà trải nghiệm hướng tới.</li><li>Tính chính xác của nhận thức về đối tượng.</li></ul>
+<p>Không thể phủ nhận một trải nghiệm chỉ vì cách diễn giải của chủ thể chưa chính xác.</p>
+<h3>3.2. Chủ quan trong nhận thức luận</h3>
+<p>Trong nhận thức luận, chủ quan liên quan đến cách một chủ thể tiếp nhận, tổ chức và diễn giải thông tin để hình thành tri thức.</p>
+<p>Con người không tiếp nhận thế giới như một thiết bị ghi hình hoàn toàn trung tính. Nhận thức chịu ảnh hưởng từ nhiều yếu tố:</p>
+<ul class="ce-wiki-list"><li>Giác quan và giới hạn sinh học.</li><li>Cấu trúc thần kinh và hoạt động nhận thức.</li><li>Ký ức và kinh nghiệm trước đó.</li><li>Ngôn ngữ và hệ thống khái niệm.</li><li>Giáo dục và môi trường văn hóa.</li><li>Niềm tin, cảm xúc và kỳ vọng.</li><li>Mục tiêu, lợi ích và vị trí xã hội.</li></ul>
+<p>Điều này không có nghĩa là mọi nhận thức đều tùy tiện hoặc không thể đạt đến tri thức đáng tin cậy.</p>
+<p>Chủ thể có thể kiểm tra nhận định của mình bằng quan sát, lập luận, bằng chứng, đối chiếu với người khác và điều chỉnh khi xuất hiện thông tin mới.</p>
+<p><strong>Chủ quan là điểm xuất phát của nhiều hoạt động nhận thức; nhưng không nhất thiết phải là giới hạn cuối cùng của nhận thức.</strong></p>
+<h3>3.3. Chủ quan trong trải nghiệm và ý thức</h3>
+<p>Một đặc điểm quan trọng của trải nghiệm có ý thức là nó được trải nghiệm từ ngôi thứ nhất.</p>
+<p>Khi một người nhìn thấy màu xanh, nghe một bản nhạc, cảm nhận cơn đau hoặc nhớ lại một kỷ niệm, những trải nghiệm đó diễn ra đối với chính chủ thể ấy.</p>
+<p>Triết học tâm trí thường quan tâm đến đặc tính này thông qua khái niệm <em>first-person perspective</em> – góc nhìn ngôi thứ nhất.</p>
+<p><a href="https://plato.stanford.edu/entries/phenomenology/">Hiện tượng học</a> nghiên cứu cấu trúc của trải nghiệm có ý thức từ chính góc nhìn này, bao gồm tri giác, tưởng tượng, suy nghĩ, cảm xúc, ham muốn và hành động.</p>
+<p>Tính ngôi thứ nhất không đồng nghĩa với việc mọi trải nghiệm đều được chủ thể nhận biết đầy đủ. Con người có thể không hiểu rõ nguyên nhân cảm xúc của mình, không nhận ra những giả định đang chi phối suy nghĩ, hoặc không thể diễn đạt chính xác điều mình đang trải qua.</p>
+<h3>3.4. Chủ quan trong ngôn ngữ và diễn giải</h3>
+<p>Ngôn ngữ không chỉ truyền đạt thông tin mà còn tham gia định hình cách con người phân loại và diễn giải thế giới.</p>
+<p>Cùng một sự kiện, các chủ thể có thể lựa chọn những từ ngữ khác nhau để mô tả, nhấn mạnh những khía cạnh khác nhau hoặc đặt sự kiện vào những hệ quy chiếu khác nhau.</p>
+<p>Ví dụ:</p>
+<ul class="ce-wiki-list"><li>Một người gọi một quyết định là dũng cảm.</li><li>Người khác gọi chính quyết định đó là liều lĩnh.</li></ul>
+<p>Hai cách gọi phản ánh những hệ giá trị và tiêu chuẩn đánh giá khác nhau.</p>
+<p>Tuy nhiên, sự khác biệt trong ngôn ngữ không chứng minh rằng bản thân sự kiện không có thực. Cần xem xét riêng sự kiện, cách mô tả và tiêu chuẩn đánh giá.</p>
+<h3>3.5. Chủ quan trong giá trị và đạo đức</h3>
+<p>Trong đạo đức học và triết học giá trị, chủ quan liên quan đến vai trò của con người trong việc cảm nhận, lựa chọn và đánh giá điều gì là <a href="/vi/wiki/good/">tốt</a>, <a href="/vi/wiki/bad/">xấu</a>, đẹp, xấu xí, công bằng hoặc bất công.</p>
+<p>Một số giá trị gắn chặt với cảm nhận và trải nghiệm cá nhân. Một số khác được hình thành và duy trì trong cộng đồng thông qua truyền thống, quy tắc và thiết chế xã hội.</p>
+<p>Không nên mặc định rằng mọi giá trị đều chỉ là sở thích cá nhân. Cũng không nên mặc định rằng mọi đánh giá giá trị đều tồn tại độc lập với con người.</p>
+<p>Cần phân biệt ít nhất ba cấp độ:</p>
+<ol class="ce-wiki-list"><li><strong>Sở thích cá nhân:</strong> Điều một chủ thể yêu thích hoặc không yêu thích.</li><li><strong>Giá trị liên chủ thể:</strong> Điều được nhiều chủ thể chia sẻ và duy trì trong một cộng đồng.</li><li><strong>Chuẩn mực có tính quy phạm:</strong> Những tiêu chuẩn được sử dụng để đánh giá và điều chỉnh hành vi.</li></ol>
+<p>Sự khác biệt giữa các cấp độ này giúp tránh đồng nhất đạo đức, sở thích và sự đồng thuận xã hội.</p>
+<h2 id="sec-4">4. Chủ thể và góc nhìn chủ quan</h2>
+<p>Chủ quan luôn gắn với một chủ thể hoặc một vị trí trải nghiệm cụ thể.</p>
+<p>Chủ thể có thể là con người, và trong những nghiên cứu phù hợp, có thể là một sinh vật có khả năng trải nghiệm hoặc một hệ thống được giả định có trạng thái nhận thức.</p>
+<p>Tuy nhiên, không nên mặc định rằng mọi hệ thống xử lý thông tin đều có trải nghiệm chủ quan. Khả năng tính toán, phân loại dữ liệu hoặc tạo ra câu trả lời không tự nó chứng minh sự tồn tại của ý thức.</p>
+<p>Góc nhìn chủ quan có một số đặc điểm:</p>
+<ul class="ce-wiki-list"><li><strong>Tính vị trí:</strong> Trải nghiệm xuất phát từ một vị trí cụ thể trong không gian, thời gian và hoàn cảnh.</li><li><strong>Tính cá thể:</strong> Trải nghiệm gắn với lịch sử và trạng thái của một chủ thể.</li><li><strong>Tính chọn lọc:</strong> Chủ thể chú ý đến một số thông tin và bỏ qua những thông tin khác.</li><li><strong>Tính diễn giải:</strong> Thông tin được tiếp nhận thông qua các cấu trúc nhận thức và hệ thống ý nghĩa.</li><li><strong>Tính biến đổi:</strong> Góc nhìn có thể thay đổi theo kinh nghiệm, tri thức và trạng thái của chủ thể.</li></ul>
+<p>Không có nghĩa là mỗi chủ thể bị khóa vĩnh viễn trong góc nhìn riêng. Con người có thể học hỏi, đối thoại, quan sát từ nhiều vị trí và thay đổi cách hiểu.</p>
+<h2 id="sec-5">5. Chủ quan và khách quan</h2>
+<p>Chủ quan và <a href="/vi/wiki/objectivity/">khách quan</a> là hai khái niệm có quan hệ chặt chẽ nhưng không nên được xem là hai trạng thái loại trừ tuyệt đối nhau.</p>
+<div class="ce-table-wrap" style="overflow-x:auto"><table><tr><th>Khía cạnh</th><th>Chủ quan</th><th>Khách quan</th></tr><tr><td>Điểm quy chiếu</td><td>Vị trí của chủ thể</td><td>Đối tượng, bằng chứng và điều kiện kiểm tra</td></tr><tr><td>Trải nghiệm</td><td>Ngôi thứ nhất</td><td>Có thể được nghiên cứu từ ngôi thứ ba</td></tr><tr><td>Nhận thức</td><td>Gắn với góc nhìn và bối cảnh</td><td>Hướng tới hạn chế sự chi phối tùy tiện của góc nhìn</td></tr><tr><td>Đánh giá</td><td>Có thể phụ thuộc hệ giá trị cá nhân</td><td>Dựa trên tiêu chuẩn có thể công khai và đối chiếu</td></tr><tr><td>Giới hạn</td><td>Có thể thiếu thông tin hoặc thiên lệch</td><td>Cũng chịu giới hạn của phương pháp và tri thức hiện có</td></tr></table></div>
+<h3>5.1. Chủ quan không đồng nghĩa với sai</h3>
+<p>Một người có thể đưa ra nhận định chủ quan nhưng nhận định ấy vẫn đúng.</p>
+<p>Ví dụ: “Tôi cảm thấy hôm nay trời lạnh.”</p>
+<p>Đây là một phát biểu xuất phát từ trải nghiệm cá nhân. Nó có thể đúng với cảm nhận của người nói. Tuy nhiên, nếu muốn xác định nhiệt độ không khí, cần sử dụng phép đo phù hợp.</p>
+<p>Hai cách tiếp cận đang trả lời hai câu hỏi khác nhau:</p>
+<ul class="ce-wiki-list"><li>Chủ thể cảm thấy thế nào?</li><li>Điều kiện nhiệt độ được đo là bao nhiêu?</li></ul>
+<p>Không nên dùng câu trả lời cho câu hỏi thứ nhất để thay thế câu trả lời cho câu hỏi thứ hai.</p>
+<h3>5.2. Khách quan không đồng nghĩa với không có chủ thể</h3>
+<p>Một nghiên cứu khoa học vẫn do con người thiết kế, thực hiện, diễn giải và kiểm tra.</p>
+<p>Tính khách quan của nghiên cứu không đến từ việc nhà nghiên cứu biến mất khỏi quá trình nghiên cứu, mà đến từ việc các giả định, phương pháp, dữ liệu và kết luận được đặt dưới những quy trình kiểm tra phù hợp.</p>
+<h3>5.3. Một sự kiện có thể được trải nghiệm chủ quan và nghiên cứu khách quan</h3>
+<p>Một cơn đau là ví dụ điển hình.</p>
+<ul class="ce-wiki-list"><li>Cảm giác đau được trải nghiệm từ ngôi thứ nhất.</li><li>Lời kể về cơn đau là dữ liệu tự báo cáo.</li><li>Một số dấu hiệu sinh lý có thể được đo lường.</li><li>Nguyên nhân và cơ chế của cơn đau có thể được nghiên cứu bằng phương pháp khoa học.</li></ul>
+<p>Không phương pháp nào trong số đó tự động thay thế hoàn toàn những phương pháp còn lại.</p>
+<p><strong>Chủ quan và khách quan có thể bổ sung cho nhau trong quá trình hiểu biết hiện thực.</strong></p>
+<h2 id="sec-6">6. Tính chủ quan và thiên kiến</h2>
+<p>Một trong những vấn đề quan trọng nhất là phân biệt tính chủ quan với thiên kiến.</p>
+<p><strong>Tính chủ quan</strong> là đặc điểm của trải nghiệm và nhận thức khi chúng gắn với vị trí của một chủ thể.</p>
+<p><strong>Thiên kiến</strong> là khuynh hướng nhận thức hoặc đánh giá có thể làm cho việc tiếp nhận và xử lý thông tin bị lệch theo một hướng nhất định.</p>
+<p>Một người có thể có trải nghiệm chủ quan mà không biểu hiện thiên kiến rõ rệt. Ngược lại, thiên kiến có thể ảnh hưởng đến cách người đó diễn giải dữ liệu và đưa ra kết luận.</p>
+<p>Một số dạng thiên kiến thường gặp:</p>
+<ul class="ce-wiki-list"><li>Thiên kiến xác nhận: ưu tiên thông tin củng cố niềm tin sẵn có.</li><li>Thiên kiến sẵn có: đánh giá khả năng xảy ra dựa trên những ví dụ dễ nhớ.</li><li>Thiên kiến neo: bị ảnh hưởng quá mức bởi thông tin ban đầu.</li><li>Thiên kiến tự phục vụ: diễn giải kết quả theo hướng bảo vệ lợi ích hoặc hình ảnh bản thân.</li><li>Thiên kiến nhóm: ưu tiên cách nhìn của nhóm mà mình thuộc về.</li></ul>
+<p>Những thiên kiến này không chứng minh rằng chủ quan luôn tiêu cực. Chúng cho thấy vì sao nhận thức cần được kiểm tra và hiệu chỉnh.</p>
+<h2 id="sec-7">7. Chủ quan trong khoa học và nghiên cứu</h2>
+<p>Khoa học không thể loại bỏ hoàn toàn vị trí của chủ thể, nhưng có thể xây dựng phương pháp để nhận diện, kiểm soát và đánh giá ảnh hưởng của nó.</p>
+<p>Chủ quan xuất hiện ở nhiều giai đoạn nghiên cứu:</p>
+<p><strong>Lựa chọn vấn đề:</strong> Nhà nghiên cứu quyết định vấn đề nào đáng được khảo sát.</p>
+<p><strong>Xây dựng giả thuyết:</strong> Nhà nghiên cứu đưa ra cách giải thích ban đầu dựa trên tri thức và giả định hiện có.</p>
+<p><strong>Thiết kế phương pháp:</strong> Việc chọn mẫu, biến số, công cụ đo lường và cách phân tích có thể ảnh hưởng đến kết quả.</p>
+<p><strong>Diễn giải dữ liệu:</strong> Dữ liệu cần được đặt trong bối cảnh lý thuyết và giới hạn của phương pháp.</p>
+<p><strong>Công bố kết quả:</strong> Cách trình bày có thể làm nổi bật hoặc làm mờ những khía cạnh nhất định.</p>
+<p>Các biện pháp hạn chế thiên kiến gồm:</p>
+<ul class="ce-wiki-list"><li>Công khai phương pháp và giả định.</li><li>Xác định trước tiêu chí phân tích khi phù hợp.</li><li>Sử dụng nhóm đối chứng và làm mù khi thiết kế nghiên cứu cho phép.</li><li>Kiểm tra độ nhạy của kết quả.</li><li>Đánh giá độc lập.</li><li>Chia sẻ dữ liệu và mã phân tích khi có thể.</li><li>Phản biện khoa học và tái kiểm tra.</li></ul>
+<p>Tuy nhiên, không nên biến những biện pháp này thành một công thức bảo đảm tuyệt đối rằng nghiên cứu đã hoàn toàn khách quan.</p>
+<p>Khoa học đáng tin cậy không phải vì nhà khoa học không có góc nhìn, mà vì các kết luận có thể được kiểm tra, phản biện và hiệu chỉnh.</p>
+<h2 id="sec-8">8. Chủ quan trong triết học Đông và Tây</h2>
+<p>Các truyền thống triết học không sử dụng một khái niệm chủ quan thống nhất như cách thuật ngữ hiện đại thường được hiểu. Tuy nhiên, nhiều trường phái đã nghiên cứu những vấn đề có liên quan: trải nghiệm, ý thức, tri giác, bản ngã, góc nhìn và giới hạn của nhận thức.</p>
+<h3>8.1. Triết học phương Tây</h3>
+<p><strong><a href="https://plato.stanford.edu/entries/descartes/">Descartes</a> – Chủ thể tư duy</strong></p>
+<p>Descartes đặt hoạt động tư duy và sự tự nhận biết của chủ thể vào vị trí trung tâm trong hành trình tìm kiếm nền tảng chắc chắn của tri thức.</p>
+<p>Mệnh đề “Tôi tư duy, nên tôi tồn tại” (<em>Cogito, ergo sum</em>) thể hiện vai trò đặc biệt của chủ thể trong việc xác lập sự chắc chắn về hoạt động tư duy của chính mình.</p>
+<p>Tuy nhiên, không nên giản lược triết học Descartes thành quan điểm cho rằng mọi hiện thực chỉ tồn tại trong ý thức.</p>
+<p><strong><a href="https://plato.stanford.edu/entries/kant/">Kant</a> – Chủ thể và điều kiện của kinh nghiệm</strong></p>
+<p>Kant cho rằng kinh nghiệm của con người không đơn giản là sự tiếp nhận thụ động thế giới. Nhận thức có những hình thức và phạm trù góp phần cấu trúc cách con người trải nghiệm đối tượng.</p>
+<p>Điều này không có nghĩa chủ thể tùy ý tạo ra mọi thứ trong thế giới. Kant quan tâm đến điều kiện khiến kinh nghiệm và tri thức của con người có thể hình thành.</p>
+<p><strong><a href="https://plato.stanford.edu/entries/husserl/">Husserl</a> – Hiện tượng học</strong></p>
+<p>Husserl nghiên cứu cấu trúc của ý thức và cách đối tượng xuất hiện trong trải nghiệm.</p>
+<p>Khái niệm tính hướng đích (<em>intentionality</em>) nhấn mạnh rằng ý thức luôn hướng tới một điều gì đó: một vật thể, ký ức, suy nghĩ, cảm xúc hoặc ý nghĩa.</p>
+<p>Hiện tượng học không chỉ hỏi thế giới có những gì, mà còn hỏi thế giới được trải nghiệm và xuất hiện như thế nào đối với chủ thể.</p>
+<p><strong><a href="https://plato.stanford.edu/entries/merleau-ponty/">Merleau-Ponty</a> – Chủ thể có thân thể</strong></p>
+<p>Merleau-Ponty nhấn mạnh vai trò của thân thể trong tri giác và trải nghiệm.</p>
+<p>Con người không quan sát thế giới từ một điểm nhìn hoàn toàn tách biệt với thân thể. Việc cảm nhận không gian, chuyển động và môi trường gắn với khả năng tồn tại và hành động của cơ thể.</p>
+<p><strong><a href="https://en.wikipedia.org/wiki/What_Is_It_Like_to_Be_a_Bat%3F">Thomas Nagel</a> – Góc nhìn ngôi thứ nhất</strong></p>
+<p>Trong bài viết nổi tiếng <em>What Is It Like to Be a Bat?</em>, Nagel đặt ra vấn đề về khía cạnh trải nghiệm chủ quan của ý thức.</p>
+<p>Một mô tả khách quan về cấu trúc và hoạt động của sinh vật chưa chắc đã truyền tải đầy đủ việc trải nghiệm thế giới từ góc nhìn của chính sinh vật đó.</p>
+<p>Đây là một đóng góp quan trọng cho tranh luận hiện đại về ý thức.</p>
+<h3>8.2. Triết học phương Đông</h3>
+<p><strong><a href="https://plato.stanford.edu/entries/zhuangzi/">Trang Tử</a> – Giới hạn của góc nhìn</strong></p>
+<p>Trong tư tưởng Trang Tử, những câu chuyện và đối thoại về sự khác biệt giữa các góc nhìn đặt ra vấn đề về giới hạn trong cách con người phân biệt, đánh giá và khẳng định quan điểm của mình.</p>
+<p>Có thể liên hệ tư tưởng này với việc con người không nên tuyệt đối hóa góc nhìn cá nhân thành tiêu chuẩn duy nhất để đánh giá thế giới.</p>
+<p>Tuy nhiên, không nên đồng nhất tư tưởng Trang Tử với chủ nghĩa chủ quan hiện đại.</p>
+<p><strong><a href="https://plato.stanford.edu/entries/mind-indian-buddhism/">Phật giáo</a> – Trải nghiệm và vô ngã</strong></p>
+<p>Phật giáo phân tích kinh nghiệm sống thông qua các yếu tố như sắc, thọ, tưởng, hành và thức.</p>
+<p>Những yếu tố này liên tục biến đổi và phụ thuộc vào điều kiện. Việc con người bám chấp vào một cái tôi thường hằng, độc lập có thể dẫn đến nhận thức sai lầm và khổ đau.</p>
+<p>Giáo lý vô ngã không đơn giản là phủ nhận mọi trải nghiệm cá nhân. Nó đặt vấn đề về việc có hay không một bản ngã bất biến đứng sau dòng trải nghiệm.</p>
+<p><strong>Duy thức học – Vai trò của thức trong kinh nghiệm</strong></p>
+<p>Duy thức học là một truyền thống triết học Phật giáo phức tạp, nghiên cứu vai trò của thức trong kinh nghiệm và cách các đối tượng được nhận biết.</p>
+<p>Có thể sử dụng truyền thống này để mở rộng thảo luận về quan hệ giữa chủ thể nhận thức và thế giới được trải nghiệm. Tuy nhiên, không nên diễn giải giản lược Duy thức thành khẳng định rằng thế giới vật chất chỉ là tưởng tượng cá nhân.</p>
+<p><strong>Nho gia – Tu dưỡng và tự xét</strong></p>
+<p>Trong tư tưởng Nho gia, việc tự xét, sửa mình và nhận thức những giới hạn của bản thân có vai trò quan trọng trong quá trình tu dưỡng.</p>
+<p>Điều này gợi mở một phương diện thực tiễn: chủ thể cần nhận diện những động cơ, cảm xúc và định kiến có thể ảnh hưởng đến phán đoán của mình.</p>
+<h2 id="sec-9">9. Chủ quan trong các truyền thống tôn giáo</h2>
+<p>Các truyền thống tôn giáo thường quan tâm đến trải nghiệm nội tâm, niềm tin, ý chí, sự tỉnh thức và quá trình chuyển hóa con người.</p>
+<p>Những nội dung này có thể được đối chiếu với chủ quan, nhưng không nên đồng nhất toàn bộ giáo lý tôn giáo với một lý thuyết triết học về subjectivity.</p>
+<p><strong>Phật giáo:</strong> Quan sát cảm thọ, nhận diện tâm và thực hành tỉnh thức giúp con người nhận biết những trạng thái đang diễn ra trong trải nghiệm của chính mình. Đồng thời, giáo lý vô thường và vô ngã đặt vấn đề về việc đồng nhất bản thân với những trạng thái ấy.</p>
+<p><strong>Kitô giáo:</strong> Lương tâm, đức tin, sự ăn năn và đời sống nội tâm thể hiện vai trò của trải nghiệm cá nhân trong quan hệ giữa con người với Thiên Chúa và cộng đồng.</p>
+<p><strong>Hồi giáo:</strong> Ý định (<em>niyyah</em>) có vai trò quan trọng trong đánh giá hành động của con người. Ý định cho thấy hành động không chỉ được xem xét qua biểu hiện bên ngoài mà còn liên quan đến động cơ bên trong.</p>
+<p><strong>Ấn Độ giáo:</strong> Một số truyền thống Vedānta nghiên cứu quan hệ giữa ý thức, bản ngã và thực tại tối hậu. Các trường phái khác nhau đưa ra những cách lý giải khác nhau về bản chất của chủ thể và ý thức.</p>
+<p>Điểm chung có thể rút ra ở cấp độ so sánh là: đời sống nội tâm và vị trí trải nghiệm của con người có ý nghĩa quan trọng trong nhiều truyền thống tư tưởng. Tuy nhiên, mỗi truyền thống có nền tảng siêu hình và mục tiêu thực hành riêng.</p>
+<h2 id="sec-10">10. Giới hạn của chủ quan</h2>
+<p>Chủ quan là một phương diện quan trọng của trải nghiệm, nhưng nhận thức chủ quan có những giới hạn cần được nhận diện.</p>
+<h3>10.1. Giới hạn của giác quan</h3>
+<p>Giác quan chỉ tiếp nhận một phần thông tin từ môi trường và có những giới hạn sinh học.</p>
+<p>Con người không nhìn thấy toàn bộ phổ điện từ, không nghe được mọi tần số âm thanh và không trực tiếp cảm nhận mọi quá trình vật lý.</p>
+<h3>10.2. Giới hạn của trí nhớ</h3>
+<p>Ký ức không phải một bản ghi hoàn hảo. Việc nhớ lại có thể chịu ảnh hưởng từ cảm xúc, thông tin mới, kỳ vọng và cách diễn giải hiện tại.</p>
+<h3>10.3. Giới hạn của cảm xúc</h3>
+<p>Cảm xúc có thể ảnh hưởng đến việc đánh giá nguy cơ, lựa chọn thông tin và diễn giải hành vi của người khác.</p>
+<p>Một người đang tức giận có thể nhìn nhận một hành động trung tính như một sự xúc phạm.</p>
+<h3>10.4. Giới hạn của ngôn ngữ</h3>
+<p>Không phải mọi trải nghiệm đều có thể được diễn đạt đầy đủ bằng ngôn ngữ.</p>
+<p>Một người có thể cảm nhận rất rõ một trạng thái nhưng gặp khó khăn khi tìm từ ngữ để mô tả nó cho người khác.</p>
+<h3>10.5. Giới hạn của vị trí xã hội và văn hóa</h3>
+<p>Môi trường sống, giáo dục, lịch sử, địa vị và văn hóa có thể ảnh hưởng đến những gì chủ thể xem là bình thường, quan trọng hoặc đáng tin cậy.</p>
+<p>Nhận diện những điều kiện này giúp mở rộng góc nhìn, nhưng không có nghĩa rằng mọi nhận định đều chỉ là sản phẩm của văn hóa.</p>
+<h2 id="sec-11">11. Những hiểu lầm phổ biến</h2>
+<p><strong>Hiểu lầm 1: Chủ quan là sai lầm.</strong></p>
+<p>Không đúng. Một trải nghiệm chủ quan có thể hoàn toàn có thật và một nhận định chủ quan vẫn có thể đúng.</p>
+<p><strong>Hiểu lầm 2: Chủ quan chỉ là cảm xúc.</strong></p>
+<p>Không đúng. Chủ quan còn bao gồm tri giác, suy nghĩ, ký ức, niềm tin, ý chí, diễn giải và phán đoán.</p>
+<p><strong>Hiểu lầm 3: Chủ quan đồng nghĩa với ích kỷ.</strong></p>
+<p>Không đúng. Ích kỷ là một khuynh hướng hành vi hoặc động cơ đặt lợi ích bản thân lên trên những cân nhắc khác. Chủ quan là một khái niệm rộng hơn, liên quan đến vị trí trải nghiệm và nhận thức.</p>
+<p><strong>Hiểu lầm 4: Mọi thứ đều chủ quan nên không có sự thật.</strong></p>
+<p>Không đúng. Việc con người tiếp cận thế giới thông qua những góc nhìn cụ thể không chứng minh rằng không có hiện thực độc lập với từng góc nhìn.</p>
+<p><strong>Hiểu lầm 5: Muốn khách quan thì phải loại bỏ hoàn toàn chủ quan.</strong></p>
+<p>Không thực tế. Con người vẫn phải sử dụng giác quan, tư duy, ngôn ngữ và phương pháp nghiên cứu. Điều quan trọng là nhận diện và kiểm soát những ảnh hưởng có thể làm sai lệch kết luận.</p>
+<p><strong>Hiểu lầm 6: Nhiều người đồng ý thì một nhận định trở thành khách quan.</strong></p>
+<p>Không nhất thiết. Sự đồng thuận có thể hỗ trợ kiểm tra nhận thức, nhưng một cộng đồng vẫn có thể cùng chia sẻ một niềm tin sai lầm.</p>
+<p><strong>Hiểu lầm 7: Mỗi người có một sự thật riêng.</strong></p>
+<p>Cách nói này dễ gây nhầm lẫn giữa trải nghiệm cá nhân và sự thật về đối tượng. Mỗi người có thể có trải nghiệm, ký ức và cách diễn giải khác nhau; nhưng không phải mọi khẳng định về cùng một sự kiện đều đúng như nhau.</p>
+<h2 id="sec-12">12. Ví dụ và phản ví dụ</h2>
+<div class="ce-table-wrap" style="overflow-x:auto"><table><tr><th>Tình huống</th><th>Phân tích</th></tr><tr><td>Một người cảm thấy món ăn rất ngon</td><td>Trải nghiệm vị giác và đánh giá cá nhân</td></tr><tr><td>Một người nhớ về tuổi thơ với cảm giác hạnh phúc</td><td>Trải nghiệm và ký ức chủ quan</td></tr><tr><td>Hai người đánh giá cùng một tác phẩm nghệ thuật khác nhau</td><td>Khác biệt về kinh nghiệm và hệ giá trị</td></tr><tr><td>Một người cho rằng đồng nghiệp ghét mình chỉ vì họ ít nói</td><td>Diễn giải chủ quan chưa đủ bằng chứng</td></tr><tr><td>Một người nói mình đang đau</td><td>Báo cáo về trải nghiệm chủ quan có thật cần được xem xét</td></tr><tr><td>Một nhà nghiên cứu lựa chọn mô hình phù hợp với giả thuyết có sẵn mà không kiểm tra mô hình khác</td><td>Nguy cơ thiên kiến trong nghiên cứu</td></tr><tr><td>Hai nhà khoa học cùng kiểm tra một kết quả bằng phương pháp độc lập</td><td>Cơ chế giảm ảnh hưởng của sai lệch cá nhân</td></tr></table></div>
+<p><strong>Phản ví dụ cần lưu ý:</strong></p>
+<p>Câu nói “Tôi cảm thấy Trái Đất quay quanh Mặt Trời” có cấu trúc ngôn ngữ mang tính chủ quan vì nó được phát biểu từ góc nhìn của một người. Nhưng nội dung <a href="/vi/wiki/astronomy/">thiên văn học</a> của nhận định có thể được kiểm tra bằng bằng chứng khoa học.</p>
+<p>Không nên nhầm lẫn giữa hình thức phát biểu ở ngôi thứ nhất và tính đúng sai của nội dung được phát biểu.</p>
+<h2 id="sec-13">13. Các khái niệm liên quan</h2>
+<div class="ce-table-wrap" style="overflow-x:auto"><table><tr><th>Thuật ngữ</th><th>Nội dung</th><th>Quan hệ với chủ quan</th></tr><tr><td><a href="/vi/wiki/subject/">Chủ thể (Subject)</a></td><td>Thực thể trong vai trò trải nghiệm, nhận thức hoặc hành động</td><td>Điểm quy chiếu của chủ quan</td></tr><tr><td>Trải nghiệm (Experience)</td><td>Quá trình hoặc trạng thái được trải qua</td><td>Một hình thức biểu hiện của chủ quan</td></tr><tr><td>Ý thức (Consciousness)</td><td>Những trạng thái và hoạt động có ý thức</td><td>Có phương diện trải nghiệm ngôi thứ nhất</td></tr><tr><td>Nhận thức (Cognition)</td><td>Quá trình tiếp nhận và xử lý thông tin</td><td>Có thể chịu ảnh hưởng từ góc nhìn chủ thể</td></tr><tr><td>Góc nhìn (Perspective)</td><td>Vị trí hoặc hệ quy chiếu để quan sát và diễn giải</td><td>Cấu trúc tạo nên sự khác biệt giữa các chủ thể</td></tr><tr><td>Thiên kiến (Bias)</td><td>Khuynh hướng làm lệch quá trình nhận thức hoặc đánh giá</td><td>Một nguy cơ có thể xuất hiện trong nhận thức chủ quan</td></tr><tr><td>Liên chủ thể (Intersubjectivity)</td><td>Sự tương tác và chia sẻ ý nghĩa giữa các chủ thể</td><td>Cầu nối giữa những trải nghiệm riêng</td></tr><tr><td><a href="/vi/wiki/objectivity/">Khách quan (Objectivity)</a></td><td>Tính độc lập với góc nhìn riêng hoặc phẩm chất của phương pháp tôn trọng bằng chứng</td><td>Khái niệm đối chiếu và bổ sung</td></tr></table></div>
+<h2 id="sec-14">14. Nguyên tắc tiếp cận chủ quan của CarboEvera</h2>
+<p>CarboEvera đề xuất những nguyên tắc sau:</p>
+<p><strong>1. Thừa nhận trải nghiệm chủ quan</strong></p>
+<p>Không phủ nhận trải nghiệm của một chủ thể chỉ vì người khác không thể trực tiếp trải qua nó.</p>
+<p><strong>2. Phân biệt trải nghiệm và diễn giải</strong></p>
+<p>Điều một người cảm nhận là một vấn đề; nguyên nhân và ý nghĩa mà họ gán cho cảm nhận ấy là vấn đề khác.</p>
+<p><strong>3. Không tuyệt đối hóa góc nhìn cá nhân</strong></p>
+<p>Một góc nhìn có thể chứa đựng thông tin giá trị nhưng không mặc nhiên bao quát toàn bộ hiện thực.</p>
+<p><strong>4. Tôn trọng sự khác biệt giữa các chủ thể</strong></p>
+<p>Khác biệt trong trải nghiệm không nhất thiết đồng nghĩa với mâu thuẫn về sự kiện. Cần xác định các chủ thể đang mô tả cùng một đối tượng, cùng một khía cạnh và cùng một điều kiện hay không.</p>
+<p><strong>5. Kiểm tra nhận định bằng bằng chứng</strong></p>
+<p>Khi đưa ra khẳng định về thế giới bên ngoài, cần xem xét bằng chứng, phương pháp và những cách giải thích thay thế.</p>
+<p><strong>6. Phân biệt tính chủ quan với thiên kiến</strong></p>
+<p>Không xem mọi trải nghiệm cá nhân là sai lệch; đồng thời không lấy trải nghiệm cá nhân làm bằng chứng đủ để khẳng định mọi điều về thế giới.</p>
+<p><strong>7. Duy trì khả năng hiệu chỉnh</strong></p>
+<p>Chủ thể cần sẵn sàng thay đổi nhận định khi xuất hiện bằng chứng mới hoặc khi nhận ra giới hạn trong cách hiểu của mình.</p>
+<p><strong>8. Kết nối các góc nhìn</strong></p>
+<p>Đối thoại và trao đổi giữa các chủ thể giúp mở rộng phạm vi nhận thức, nhận diện những điểm mù và xây dựng hiểu biết có cơ sở hơn.</p>
+<h2 id="sec-15">15. Kết luận CarboEvera</h2>
+<p>Con người không trải nghiệm thế giới từ một vị trí hoàn toàn vô định. Mỗi trải nghiệm đều gắn với một chủ thể, một thân thể, một thời điểm, một hoàn cảnh và một lịch sử nhất định.</p>
+<p>Chúng ta nhìn thế giới bằng đôi mắt của mình, lắng nghe bằng khả năng của mình, suy nghĩ bằng những cấu trúc nhận thức đã hình thành và diễn giải sự vật thông qua những hệ thống ý nghĩa mà mình tiếp nhận hoặc xây dựng.</p>
+<p>Nhưng thế giới không vì thế mà bị giới hạn trong những gì mỗi người cảm nhận.</p>
+<p>Một ngọn núi không chỉ tồn tại khi có người ngắm nhìn. Một sự kiện không chỉ có ý nghĩa khi có người chứng kiến. Và một sự thật không nhất thiết thay đổi chỉ vì những người khác nhau diễn giải nó theo những cách khác nhau.</p>
+<p>Chủ quan giúp con người có trải nghiệm về thế giới; khách quan giúp con người kiểm tra những gì mình nhận thức về thế giới.</p>
+<p><strong>Hiểu chủ quan là hiểu vị trí mà từ đó con người trải nghiệm hiện thực. Nhận diện giới hạn của chủ quan là bước cần thiết để mở rộng nhận thức vượt ra ngoài góc nhìn riêng của mỗi người.</strong></p>
+<h2 id="sec-16">16. Tài liệu tham khảo và đọc thêm</h2>
+<h3>Triết học và khoa học nhận thức</h3>
+<ol class="ce-wiki-list"><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/phenomenology/">Phenomenology</a>. Nền tảng về trải nghiệm có ý thức và góc nhìn ngôi thứ nhất.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/consciousness/">Consciousness</a>. Bàn về ý thức, cấu trúc trải nghiệm và tính góc nhìn của chủ thể.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/husserl/">Edmund Husserl</a>. Hiện tượng học, tính hướng đích và liên chủ thể.</li><li>John Perry – <a href="https://doi.org/10.1093/oxfordhb/9780199262618.003.0013">Subjectivity, The Oxford Handbook of Philosophy of Mind</a>. Thảo luận về ý thức cá nhân, suy nghĩ và trải nghiệm.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/understanding/">Understanding</a>. Góc nhìn ngôi thứ nhất và vấn đề thấu hiểu trải nghiệm của người khác.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/epistemology-social/">Social Epistemology</a>. Vai trò của tương tác và thực hành xã hội trong việc hình thành tri thức.</li></ol>
+<h3>Triết học phương Đông và tôn giáo</h3>
+<ol class="ce-wiki-list"><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/mind-indian-buddhism/">Mind in Indian Buddhist Philosophy</a>. Tâm, kinh nghiệm, vô ngã và nhận thức.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/buddha/">The Buddha</a>. Giáo lý vô ngã và phân tích về con người.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/zhuangzi/">Zhuangzi</a>. Góc nhìn, giới hạn nhận thức và sự khác biệt trong cách đánh giá.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/religious-experience/">Religious Experience</a>. Trải nghiệm tôn giáo và các cách tiếp cận triết học.</li></ol>
+<h3>Các khái niệm liên kết trong CarboEvera</h3>
+<ul class="ce-wiki-list"><li><a href="/vi/wiki/reality/">HIỆN THỰC (REALITY)</a></li><li>TỒN TẠI (EXISTENCE)</li><li>THỰC THỂ (ENTITY)</li><li><a href="/vi/wiki/subject/">CHỦ THỂ (SUBJECT)</a></li><li>ĐỐI TƯỢNG (OBJECT)</li><li>Ý THỨC (CONSCIOUSNESS)</li><li>NHẬN THỨC (COGNITION)</li><li>TRẢI NGHIỆM (EXPERIENCE)</li><li><a href="/vi/wiki/objectivity/">KHÁCH QUAN (OBJECTIVITY)</a></li><li>SỰ THẬT (TRUTH)</li><li>TRI THỨC (KNOWLEDGE)</li><li>LIÊN CHỦ THỂ (INTERSUBJECTIVITY)</li></ul>
+<p><strong>Lưu ý biên tập:</strong> Mã thuật ngữ CE-CON-000010 là mã chính thức được cấp ngày 18/12/2026. Các liên kết Wiki nội bộ đã được đối chiếu với danh mục thuật ngữ và URL thực tế trước khi xuất bản. Các nội dung đối chiếu triết học và tôn giáo là diễn giải so sánh, không phải tuyên bố rằng những truyền thống này cùng sử dụng một định nghĩa hiện đại về chủ quan.</p>
+<p><strong>Phiên bản:</strong> 1.0 – Đề xuất định nghĩa gốc CarboEvera.</p>
+</article><div class="controls"><button type="button" onclick="window.print()">In / Lưu PDF</button></div><div class="rv-wrap" id="wiki-discussion" data-title="Chủ quan · 1.0" data-path="/vi/wiki/subjectivity/" data-lang="vi" data-sending="Đang gửi…" data-copy="Sao chép góp ý" data-copied="Đã sao chép!" data-limit-left="Hôm nay bạn còn {n}/3 lượt gửi góp ý" data-limit-reached="Bạn đã gửi 3 góp ý hôm nay — cảm ơn bạn! Hẹn bạn ngày mai nhé.">
+<button class="btn btn-ink rv-toggle" type="button" aria-expanded="false" aria-controls="rvPanel">✏️ Góp ý sửa trang này</button>
+<div class="rv-panel" id="rvPanel" hidden>
+<p class="rv-intro">Bạn thấy chỗ nào sai khoa học, câu chữ chưa tự nhiên, hoặc khó hiểu? Hãy chỉ đúng đoạn đó — góp ý của bạn đến thẳng tác giả. Mẹo: bôi chọn đoạn văn trên trang trước, rồi mở khung này, đoạn văn sẽ tự được điền sẵn.</p>
+<form class="rv-form" novalidate><p>Không gửi thông tin cá nhân.</p>
+
+<input class="rv-input rv-name" id="rvName" type="hidden">
+<label class="rv-label" for="rvPassage">Đoạn văn</label>
+<textarea class="rv-input rv-passage" id="rvPassage" rows="3" required placeholder="Dán nguyên văn câu hoặc đoạn cần sửa"></textarea>
+<label class="rv-label" for="rvProblem">Có vấn đề gì?</label>
+<textarea class="rv-input rv-problem" id="rvProblem" rows="3" required placeholder="Chỗ nào sai, chưa rõ, hoặc có thể tốt hơn?"></textarea>
+<label class="rv-label" for="rvRewrite">Câu viết lại gợi ý (không bắt buộc)</label>
+<textarea class="rv-input rv-rewrite" id="rvRewrite" rows="3" placeholder="Bạn sẽ viết lại thế nào?"></textarea>
+<div class="rv-grid">
+<div><label class="rv-label" for="rvSeverity">Mức độ</label>
+<select class="rv-input rv-severity" id="rvSeverity"><option value="Critical">Nghiêm trọng</option><option value="Important">Quan trọng</option><option value="Minor">Nhỏ</option></select></div>
+<div><label class="rv-label" for="rvCategory">Nhóm góp ý</label>
+<select class="rv-input rv-category" id="rvCategory"><option value="Science accuracy">Độ đúng khoa học</option><option value="Wording & language">Câu chữ & ngôn ngữ</option><option value="Story & clarity">Câu chuyện & độ rõ</option><option value="Other">Khác</option></select></div>
+</div>
+<input class="rv-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="rv-note">Đoạn văn và mục “Có vấn đề gì?” là bắt buộc.</p>
+<div class="rv-actions"><button class="btn btn-gold rv-send" type="submit">Gửi góp ý</button><span class="rv-note rv-limit" aria-live="polite" style="margin-top:0"></span></div>
+</form>
+<div class="rv-success" hidden tabindex="-1"><strong>Cảm ơn bạn — góp ý đã được gửi.</strong><br>Tác giả đọc mọi góp ý. Những sửa chữa được chấp nhận sẽ được áp dụng vào bản đọc.<br><button class="btn btn-ink rv-another" type="button" style="margin-top:10px">Gửi góp ý khác</button></div>
+<div class="rv-error" hidden><strong>Đã xảy ra lỗi và góp ý chưa được gửi.</strong><br><button class="btn btn-ink rv-copy" type="button" style="margin-top:10px">Sao chép góp ý</button> <a href="/vi/feedback/">hoặc dùng biểu mẫu góp ý</a></div>
+</div>
+</div>
+
+<script>
+(function(){
+var root=document.querySelector('.rv-wrap');if(!root)return;
+var toggle=root.querySelector('.rv-toggle'),panel=root.querySelector('.rv-panel'),form=root.querySelector('.rv-form');
+var passage=root.querySelector('.rv-passage'),problem=root.querySelector('.rv-problem');
+var sendBtn=root.querySelector('.rv-send'),successBox=root.querySelector('.rv-success'),errorBox=root.querySelector('.rv-error');
+var limitNote=root.querySelector('.rv-limit');
+var capturedSel='';
+var RV_TOK=[];
+function rvToken(){try{return RV_TOK.map(function(c){return atob(c.split('').reverse().join(''));}).join('');}catch(e){return '';}}
+function todayStr(){var d=new Date();function p(x){return (x<10?'0':'')+x;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function readLimit(){try{var o=JSON.parse(localStorage.getItem('ce-review-limit')||'{}');if(o&&o.date===todayStr()&&typeof o.count==='number')return o.count;}catch(e){}return 0;}
+function writeLimit(n){try{localStorage.setItem('ce-review-limit',JSON.stringify({date:todayStr(),count:n}));}catch(e){}}
+function updateLimitUI(){
+  var left=3-readLimit();
+  if(left<=0){sendBtn.disabled=true;limitNote.textContent=root.dataset.limitReached;}
+  else{sendBtn.disabled=false;limitNote.textContent=root.dataset.limitLeft.replace('{n}',String(left));}
+}
+function captureSel(){try{var s=window.getSelection?String(window.getSelection()):'';if(s&&s.trim())capturedSel=s.trim();}catch(e){}}
+toggle.addEventListener('mousedown',captureSel);
+toggle.addEventListener('touchstart',captureSel,{passive:true});
+toggle.addEventListener('click',function(){
+  var open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(open){try{if(window.CEAnalytics){var _p=root.dataset.path||'';var _cid;var _m=_p.match(/sagas\/(saga-\d{3})/);if(_m)_cid=_m[1];else if(/\/preface\//.test(_p))_cid='preface';else if(/\/read\//.test(_p))_cid=(root.dataset.lang==='en')?'preview-vol-000':'ch-000-001';var _pl={feedback_kind:'passage_review',surface:'review_panel'};if(_cid)_pl.content_id=_cid;CEAnalytics.track('feedback_open',_pl);}}catch(e){}captureSel();if(capturedSel&&!passage.value.trim()){passage.value=capturedSel;}updateLimitUI();passage.focus();}
+});
+function fields(){
+  return {
+    name:root.querySelector('.rv-name').value.trim()||'(not given)',
+    cat:root.querySelector('.rv-category').value,
+    sev:root.querySelector('.rv-severity').value,
+    rewrite:root.querySelector('.rv-rewrite').value.trim()||'(none)',
+    ts:new Date().toISOString()
+  };
+}
+function buildMessage(){
+  var f=fields();
+  return 'Reviewer: '+f.name+'\nPage: '+root.dataset.title+' ('+root.dataset.path+')\nURL: https://carboevera.com'+root.dataset.path+'\nLanguage: '+root.dataset.lang+'\nCategory: '+f.cat+'\nSeverity: '+f.sev+'\nTimestamp: '+f.ts+'\n\nPassage:\n'+passage.value.trim()+'\n\nWhat is wrong:\n'+problem.value.trim()+'\n\nSuggested rewrite:\n'+f.rewrite;
+}
+function buildIssueBody(){
+  var f=fields();
+  var quoted=passage.value.trim().split('\n').map(function(l){return '> '+l;}).join('\n');
+  return '**Reviewer:** '+f.name+'\n**Page:** '+root.dataset.title+' ('+root.dataset.path+')\n**URL:** https://carboevera.com'+root.dataset.path+'\n**Language:** '+root.dataset.lang+'\n**Category:** '+f.cat+'\n**Severity:** '+f.sev+'\n**Timestamp:** '+f.ts+'\n\n## Passage\n\n'+quoted+'\n\n## What is wrong\n\n'+problem.value.trim()+'\n\n## Suggested rewrite\n\n'+f.rewrite+'\n\n---\nSubmitted from the in-page review form on carboevera.com.';
+}
+function tryGitHub(){
+  var tok=rvToken();if(!tok)return Promise.reject(new Error('no token'));
+  return fetch('https://api.github.com/repos/ddtbnt/carboevera-site/issues',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({title:'Review: '+root.dataset.title+' ('+root.dataset.path+')',labels:['review','site-review'],body:buildIssueBody()})})
+  .then(function(res){if(res.status===201)return true;throw new Error('gh '+res.status);});
+}
+function tryEmail(){
+  var payload={_subject:'CarboEvera review: '+root.dataset.title+' ('+root.dataset.path+')',message:buildMessage()};
+  return fetch('https://formsubmit.co/ajax/ddtbnt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  .then(function(res){return res.json().catch(function(){return {};}).then(function(data){return {ok:res.ok,data:data};});})
+  .then(function(r){if(r.ok&&(r.data.success===true||r.data.success==='true'))return true;throw new Error('mail');});
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(root.querySelector('.rv-honey').value){form.hidden=true;successBox.hidden=false;return;}
+  if(!passage.value.trim()){passage.focus();return;}
+  if(!problem.value.trim()){problem.focus();return;}
+  if(readLimit()>=3){updateLimitUI();return;}
+  errorBox.hidden=true;
+  sendBtn.disabled=true;var oldLabel=sendBtn.textContent;sendBtn.textContent=root.dataset.sending;
+  function done(ok){
+    sendBtn.textContent=oldLabel;
+    if(ok){writeLimit(readLimit()+1);form.hidden=true;successBox.hidden=false;successBox.focus&&successBox.focus();updateLimitUI();}
+    else{sendBtn.disabled=false;errorBox.hidden=false;updateLimitUI();}
+  }
+  tryGitHub().then(function(){done(true);}).catch(function(){tryEmail().then(function(){done(true);}).catch(function(){done(false);});});
+});
+root.querySelector('.rv-copy').addEventListener('click',function(){
+  var btn=this,txt=buildMessage();
+  function done(){btn.textContent=root.dataset.copied;setTimeout(function(){btn.textContent=root.dataset.copy;},2500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+});
+root.querySelector('.rv-another').addEventListener('click',function(){
+  form.reset();form.hidden=false;successBox.hidden=true;errorBox.hidden=true;updateLimitUI();passage.focus();
+});
+updateLimitUI();
+})();
+</script>
+
+
+</div></section></main><script>
+(function(){
+var reader=document.getElementById('scrollReader');
+var paras=Array.prototype.slice.call(reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap')).map(function(p){return p.outerHTML;});
+/* V3.8: modes continuous/page/comic from shared preferences; Continuous is the default everywhere */
+var mode='continuous';
+try{var _p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(_p&&_p.reader&&['continuous','page','comic'].indexOf(_p.reader.mode)>=0)mode=_p.reader.mode;else{var _l=localStorage.getItem('ce-read-mode');if(_l==='book')mode='page';else if(_l==='comic')mode='comic';}}catch(e){}
+var userChoseMode=true;
+function deviceDefaultMode(){return 'continuous';}
+var anchorIdx=0;
+function currentAnchor(){
+  if(mode!=='continuous'){var flat=0;for(var i=0;i<pageIdx&&i<pages.length;i++)flat+=pages[i].length;return flat;}
+  var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');var y=window.scrollY+120;
+  for(var j=0;j<ps.length;j++){if(ps[j].getBoundingClientRect().top+window.scrollY>=y-40)return j;}
+  return ps.length-1;
+}
+function gotoAnchor(idx){
+  anchorIdx=Math.max(0,Math.min(paras.length-1,idx||0));
+  if(mode==='continuous'){var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');if(ps[anchorIdx])window.scrollTo(0,ps[anchorIdx].getBoundingClientRect().top+window.scrollY-90);}
+  else{paginate();var flat=0;pageIdx=0;for(var i=0;i<pages.length;i++){if(anchorIdx<flat+pages[i].length){pageIdx=i;break;}flat+=pages[i].length;}render();}
+}
+/* Bookmarks + reading position (separate from preferences; never erased by appearance resets) */
+var RKEY='carboevera.reading.v1';
+function loadReading(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){return {}}}
+var _ceT0=window.__CE_T0||Date.now();var _ceFired={};
+function ceTrack(n,p){try{if(!window.CEAnalytics){document.addEventListener("DOMContentLoaded",function(){try{if(window.CEAnalytics)CEAnalytics.track(n,p);}catch(e){}});return;}CEAnalytics.track(n,p);}catch(e){}}
+function ceMode(){return document.body.classList.contains("focus-mode")?"focus":mode;}
+function ceComplete(){try{if(_ceFired.done)return;_ceFired.done=1;var dur=Date.now()-_ceT0;if(window.CE_ROUTE_TYPE==="preface")ceTrack("preface_complete",{duration_ms:dur});else ceTrack("chapter_complete",{content_id:window.CE_CONTENT_ID||undefined,duration_ms:dur,reading_mode:ceMode()});}catch(e){}}
+function ceProgress(ratio){try{if(!(ratio>=0))return;ratio=Math.min(1,ratio);if(window.CE_ROUTE_TYPE!=="preface"){[25,50,75].forEach(function(b){if(ratio>=b/100&&!_ceFired["p"+b]){_ceFired["p"+b]=1;ceTrack("chapter_progress",{content_id:window.CE_CONTENT_ID||undefined,progress_bucket:String(b),reading_mode:ceMode()});}});}if(ratio>=0.95)ceComplete();}catch(e){}}
+function ceScrollRatio(){try{var r=reader.getBoundingClientRect();var vh=window.innerHeight||1;if(r.height<=0)return 0;return Math.max(0,Math.min(1,(vh-r.top)/r.height));}catch(e){return 0;}}
+try{var _cePs=reader.querySelectorAll("p");var _ceLast=_cePs[_cePs.length-1];if(_ceLast&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&mode==="continuous")ceComplete();});},{threshold:0.5}).observe(_ceLast);}}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}});
+var _actDone=false;
+function saveReading(){var all=loadReading();var h=document.documentElement;all[location.pathname]={chapterId:location.pathname,locale:document.documentElement.lang,anchor:currentAnchor(),ratio:h.scrollTop/((h.scrollHeight-h.clientHeight)||1),bookmarked:bookmarked,ts:Date.now()};try{localStorage.setItem(RKEY,JSON.stringify(all))}catch(e){}if(!_actDone&&window.CE_act){_actDone=true;try{CE_act('read');}catch(e){}}}
+var savedPos=loadReading()[location.pathname];
+var bookmarked=!!(savedPos&&savedPos.bookmarked);
+var bmBtn=document.getElementById('bookmarkBtn');
+function paintBookmark(){if(bmBtn){bmBtn.setAttribute('aria-pressed',String(bookmarked));bmBtn.textContent=bookmarked?'🔖 Đã đánh dấu':'🔖 Đánh dấu';}}
+if(bmBtn)bmBtn.addEventListener('click',function(){bookmarked=!bookmarked;paintBookmark();saveReading();});
+paintBookmark();
+if(savedPos&&savedPos.anchor>0){var rb=document.getElementById('resumeBanner');if(rb){rb.hidden=false;document.getElementById('resumeText').textContent='Chào mừng bạn quay lại — đọc tiếp chỗ cũ nhé?';
+document.getElementById('resumeBtn').addEventListener('click',function(){rb.hidden=true;gotoAnchor(savedPos.anchor);});
+document.getElementById('resumeDismiss').addEventListener('click',function(){rb.hidden=true;});}}
+var saveT;addEventListener('scroll',function(){clearTimeout(saveT);saveT=setTimeout(saveReading,400);try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveReading();});
+/* Focus overlay (independent of theme/mode; session-scoped) */
+var focusBtn=document.getElementById('focusBtn'),focusExit=document.getElementById('focusExit'),lastFocusEl=null;
+function setFocus(on){var _was=document.body.classList.contains("focus-mode");document.body.classList.toggle('focus-mode',on);if(focusBtn)focusBtn.setAttribute('aria-pressed',String(on));if(on){lastFocusEl=document.activeElement;if(focusExit)focusExit.focus();}else if(lastFocusEl)lastFocusEl.focus();if(_was!==on)ceTrack("reading_mode_change",{from_mode:on?mode:"focus",to_mode:on?"focus":mode,content_id:window.CE_CONTENT_ID||undefined});}
+if(focusBtn)focusBtn.addEventListener('click',function(){setFocus(!document.body.classList.contains('focus-mode'));});
+if(focusExit)focusExit.addEventListener('click',function(){setFocus(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('focus-mode'))setFocus(false);});
+/* Settings panel */
+var sBtn=document.getElementById('settingsBtn'),sPanel=document.getElementById('settingsPanel');
+if(sBtn)sBtn.addEventListener('click',function(){var open=sPanel.hidden;sPanel.hidden=!open;sBtn.setAttribute('aria-expanded',String(open));});
+window.CE_reflow=function(){var a=currentAnchor();if(mode!=='continuous'){paginate();gotoAnchor(a);}else gotoAnchor(a);};
+window.CE_applyMode=function(m){if(m&&m!==mode)setMode(m,false);};
+var pages=[],pageIdx=0;
+function isSpread(){return window.innerWidth>=900 && (window.innerWidth/window.innerHeight)>=1.05;}
+function pageHeight(){return Math.max(320, Math.min(window.innerHeight*0.62, 760));}
+function paginate(){
+  var meas=document.createElement('div');
+  meas.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;';
+  var w = mode==='page' ? (isSpread()? Math.min(1020,window.innerWidth-32)/2-70 : Math.min(1020,window.innerWidth-32)-70) : Math.min(760,window.innerWidth-32)-70;
+  meas.style.width=Math.max(240,w)+'px';
+  var cs=getComputedStyle(document.documentElement);
+  meas.style.fontFamily=cs.getPropertyValue('--font-read')||'Georgia,serif';
+  meas.style.lineHeight=cs.getPropertyValue('--reader-lh')||'1.75';
+  var size=parseFloat(getComputedStyle(reader).fontSize)||20;
+  meas.style.fontSize=size+'px';
+  document.body.appendChild(meas);
+  pages=[]; var cur=[],h=0,limit=pageHeight()-90;
+  paras.forEach(function(html){meas.innerHTML=html;var ph=meas.offsetHeight+size*1.2;if(h+ph>limit&&cur.length){pages.push(cur);cur=[];h=0;}cur.push(html);h+=ph;});
+  if(cur.length)pages.push(cur);
+  document.body.removeChild(meas);
+  if(pageIdx>=pages.length)pageIdx=pages.length-1; if(pageIdx<0)pageIdx=0;
+}
+function step(){return (mode==='page'&&isSpread())?2:1;}
+function render(anim){
+  var pagedWrap=document.getElementById('pagedWrap'),bookStage=document.getElementById('bookStage'),comicStage=document.getElementById('comicStage');
+  if(mode==='continuous'){reader.hidden=false;pagedWrap.hidden=true;return;}
+  reader.hidden=true;pagedWrap.hidden=false;
+  paginate();
+  var info=document.getElementById('pageInfo');
+  if(mode==='page'){
+    bookStage.hidden=false;comicStage.hidden=true;
+    var book=document.getElementById('bookEl');var spread=isSpread();
+    book.className='book'+(spread?' spread':'')+(anim==='next'?' flip-next':anim==='prev'?' flip-prev':'');
+    var html='<div class="page">'+pages[pageIdx].join('')+'<span class="pageno">'+(pageIdx+1)+'</span></div>';
+    if(spread&&pages[pageIdx+1])html+='<div class="page">'+pages[pageIdx+1].join('')+'<span class="pageno">'+(pageIdx+2)+'</span></div>';
+    book.innerHTML=html;
+    info.textContent=spread&&pages[pageIdx+1]?('Trang '+(pageIdx+1)+'–'+(pageIdx+2)+' / '+pages.length):('Trang '+(pageIdx+1)+' / '+pages.length);
+  }else{
+    bookStage.hidden=true;comicStage.hidden=false;
+    var cp=document.getElementById('comicPage');
+    cp.innerHTML=pages[pageIdx].join('');
+    if(anim){cp.classList.add(anim==='next'?'slide-r':'slide-l');setTimeout(function(){cp.classList.remove('slide-r','slide-l');},60);}
+    info.textContent='Trang '+(pageIdx+1)+' / '+pages.length;
+  }
+  document.getElementById('prevPage').disabled=pageIdx<=0;
+  document.getElementById('nextPage').disabled=pageIdx+step()>=pages.length;
+  var bar=document.getElementById('readProgress'); if(bar)bar.style.width=((pageIdx+1)/pages.length*100)+'%';
+  try{ceProgress(Math.min(1,(pageIdx+step())/pages.length));}catch(e){}
+}
+function go(dir){var n=pageIdx+dir*step();if(n<0||n>=pages.length)return;pageIdx=n;render(dir>0?'next':'prev');}
+document.getElementById('nextPage').addEventListener('click',function(){go(1);});
+document.getElementById('prevPage').addEventListener('click',function(){go(-1);});
+document.getElementById('tapNext').addEventListener('click',function(){go(1);});
+document.getElementById('tapPrev').addEventListener('click',function(){go(-1);});
+document.addEventListener('keydown',function(e){if(mode==='continuous')return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+var tx=null;
+document.getElementById('pagedWrap').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('pagedWrap').addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)go(dx<0?1:-1);tx=null;},{passive:true});
+function setMode(m,save){var _from=mode;var a=currentAnchor();mode=m;if(save&&window.CE_prefs)CE_prefs.setMode(m);document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});gotoAnchor(a);saveReading();if(save&&_from!==m)ceTrack("reading_mode_change",{from_mode:_from,to_mode:m,content_id:window.CE_CONTENT_ID||undefined});}
+document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true);});});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var a=currentAnchor();if(mode!=='continuous')render();gotoAnchor(a);},180);});
+document.addEventListener('click',function(e){if(e.target.closest('[data-size]')){setTimeout(function(){if(mode!=='continuous')render();},30);}});
+setMode(mode,false);
+})();
+</script>
+
+<footer class="site"><div class="wrap foot">
+<div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Đọc miễn phí · Mọi quyền được bảo lưu.</div>
+<div><a href="/vi/dashboard/">Hành trình của tôi</a> · <a href="/vi/stats/">📊 Thống kê trang web</a> · <a href="/vi/about/">Giới thiệu &amp; riêng tư</a> · <a href="/vi/adventure/">Chơi &amp; Khám phá</a> · <a href="/vi/feedback/">Góp ý độc giả</a></div>
+</div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
+<script src="/icons-data.js" defer></script>
+<script src="/reader.js?v=6ab0bd9cd859" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
+<style>.wiki-fig{margin:1.4em auto;max-width:920px}.wiki-fig-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}.wiki-fig-btn:focus-visible{outline:3px solid var(--accent,#2DD4EE);outline-offset:3px}.wiki-fig img{width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:14px;display:block;background:#05070b}.wiki-fig-btn::after{content:"⤢";position:absolute;right:.6em;bottom:.6em;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:.15em .5em;font-size:1rem}.wiki-fig figcaption{font-size:.92em;opacity:.88;margin-top:.55em;line-height:1.55}dialog.wiki-lightbox{border:0;border-radius:16px;max-width:min(1100px,94vw);max-height:92vh;overflow:auto;padding:1em;background:var(--surface,#fff);color:var(--text,#111)}dialog.wiki-lightbox::backdrop{background:rgba(0,0,0,.78)}dialog.wiki-lightbox img{max-width:100%;height:auto;border-radius:10px}</style>
+<dialog class="wiki-lightbox" id="wikiLightbox" aria-label="Image viewer"><button type="button" id="wikiLightboxClose" style="float:right">✕ Đóng</button><p id="wikiLightboxTitle"></p><img id="wikiLightboxImg" alt=""><p id="wikiLightboxCap"></p><p><a id="wikiLightboxSrc" href="#" target="_blank" rel="noopener">Xem nguồn gốc</a></p></dialog>
+<script>(function(){var d=document.getElementById('wikiLightbox');if(!d||!d.showModal)return;var last=null;document.querySelectorAll('[data-lightbox]').forEach(function(b){b.addEventListener('click',function(){last=b;var f=b.closest('figure'),im=f.querySelector('img');document.getElementById('wikiLightboxImg').src=im.src;document.getElementById('wikiLightboxImg').alt=im.alt;document.getElementById('wikiLightboxTitle').textContent=im.title;var cap=f.querySelector('figcaption');document.getElementById('wikiLightboxCap').textContent=cap?cap.textContent:'';var a=cap?cap.querySelector('a'):null;var s=document.getElementById('wikiLightboxSrc');if(a){s.href=a.href;s.style.display='';}else s.style.display='none';document.body.style.overflow='hidden';d.showModal();});});function close(){if(d.open)d.close();}document.getElementById('wikiLightboxClose').addEventListener('click',close);d.addEventListener('click',function(e){if(e.target===d)close();});d.addEventListener('close',function(){document.body.style.overflow='';if(last)last.focus();});})();</script>
+<!-- ce-wiki-nav:start --><style id="ce-wiki-nav-css">
+.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:900;display:flex;gap:6px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 8px;box-shadow:0 8px 28px rgba(10,40,90,.18);font:600 14px Inter,system-ui,sans-serif}
+.ce-wiki-nav a,.ce-wiki-nav summary{color:var(--text,#123);text-decoration:none;padding:6px 12px;border-radius:999px;cursor:pointer;list-style:none;white-space:nowrap}
+.ce-wiki-nav a:hover,.ce-wiki-nav summary:hover{background:var(--surface-muted,#eaf3fc)}
+.ce-wiki-nav details{position:relative}
+.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}
+.ce-wiki-nav details li{margin:2px 0}
+.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}
+html{scroll-behavior:smooth}
+.reader h2[id]{scroll-margin-top:90px}
+@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}
+@media print{.ce-wiki-nav{display:none}}
+</style><nav class="ce-wiki-nav" aria-label="Mục lục"><a href="#scrollReader">↑ Đầu trang</a><details><summary>☰ Mục lục</summary><ul><li><a href="#sec-1">1. Định nghĩa gốc CarboEvera</a></li><li><a href="#sec-2">2. Giải thích dễ hiểu</a></li><li><a href="#sec-3">3. Phân tích bản chất của chủ quan</a></li><li><a href="#sec-4">4. Chủ thể và góc nhìn chủ quan</a></li><li><a href="#sec-5">5. Chủ quan và khách quan</a></li><li><a href="#sec-6">6. Tính chủ quan và thiên kiến</a></li><li><a href="#sec-7">7. Chủ quan trong khoa học và nghiên cứu</a></li><li><a href="#sec-8">8. Chủ quan trong triết học Đông và Tây</a></li><li><a href="#sec-9">9. Chủ quan trong các truyền thống tôn giáo</a></li><li><a href="#sec-10">10. Giới hạn của chủ quan</a></li><li><a href="#sec-11">11. Những hiểu lầm phổ biến</a></li><li><a href="#sec-12">12. Ví dụ và phản ví dụ</a></li><li><a href="#sec-13">13. Các khái niệm liên quan</a></li><li><a href="#sec-14">14. Nguyên tắc tiếp cận chủ quan của CarboEvera</a></li><li><a href="#sec-15">15. Kết luận CarboEvera</a></li><li><a href="#sec-16">16. Tài liệu tham khảo và đọc thêm</a></li></ul></details><a href="#sec-9">Giữa bài</a><a href="#sec-16">↓ Cuối bài</a></nav><style>.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:4px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 10px;box-shadow:0 10px 30px rgba(10,40,90,.22);font-size:14px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:6px 10px;border-radius:999px;font-weight:600;cursor:pointer;list-style:none}.ce-wiki-nav details{position:relative}.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}.ce-wiki-nav details li{margin:2px 0}.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}html{scroll-behavior:smooth}.reader h2[id]{scroll-margin-top:90px}@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}@media print{.ce-wiki-nav{display:none}}</style><nav class="ce-wiki-nav" aria-label="Mục lục"><a href="#scrollReader">↑ Đầu trang</a><details><summary>☰ Mục lục</summary><ul><li><a href="#sec-1">1. Định nghĩa gốc CarboEvera</a></li><li><a href="#sec-2">2. Giải thích dễ hiểu</a></li><li><a href="#sec-3">3. Phân tích bản chất của chủ quan</a></li><li><a href="#sec-4">4. Chủ thể và góc nhìn chủ quan</a></li><li><a href="#sec-5">5. Chủ quan và khách quan</a></li><li><a href="#sec-6">6. Tính chủ quan và thiên kiến</a></li><li><a href="#sec-7">7. Chủ quan trong khoa học và nghiên cứu</a></li><li><a href="#sec-8">8. Chủ quan trong triết học Đông và Tây</a></li><li><a href="#sec-9">9. Chủ quan trong các truyền thống tôn giáo</a></li><li><a href="#sec-10">10. Giới hạn của chủ quan</a></li><li><a href="#sec-11">11. Những hiểu lầm phổ biến</a></li><li><a href="#sec-12">12. Ví dụ và phản ví dụ</a></li><li><a href="#sec-13">13. Các khái niệm liên quan</a></li><li><a href="#sec-14">14. Nguyên tắc tiếp cận chủ quan của CarboEvera</a></li><li><a href="#sec-15">15. Kết luận CarboEvera</a></li><li><a href="#sec-16">16. Tài liệu tham khảo và đọc thêm</a></li></ul></details><a href="#sec-9">Giữa bài</a><a href="#sec-16">↓ Cuối bài</a></nav></body></html>
+
+
