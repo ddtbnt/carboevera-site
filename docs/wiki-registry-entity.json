@@ -1,0 +1,27 @@
+{
+ "id": "CE-CON-000012",
+ "slug": "entity",
+ "status": "PROPOSED",
+ "version": "1.0",
+ "domain": "PHILOSOPHY",
+ "disciplines": [
+  "philosophy"
+ ],
+ "titles": {
+  "vi": "Thực thể",
+  "en": "Entity",
+  "fr": "Entité"
+ },
+ "urls": {
+  "vi": "https://carboevera.com/vi/wiki/entity/",
+  "en": "https://carboevera.com/en/wiki/entity/",
+  "fr": "https://carboevera.com/fr/wiki/entity/"
+ },
+ "related": [
+  "reality",
+  "existence",
+  "subject"
+ ],
+ "updated": "2026-12-18",
+ "note": "Original CarboEvera definition, proposed, official code CE-CON-000012 assigned 2026-12-18, under review. Full original content preserved; only internal and authoritative external links added."
+}

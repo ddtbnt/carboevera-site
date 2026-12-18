@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+<title>Entity | CarboEvera</title>
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Entity | CarboEvera"><meta name="twitter:description" content="An entity is something that exists and can be distinguished as a definite unit or object within reality, with the features, states, conditions and relations that constitute its identity."><meta name="twitter:image" content="https://carboevera.com/og-carbo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css?v=27c3c86ecbc9"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="knowledge_review";window.CE_CONTENT_ID="wiki/entity";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/knowledge-review.css"><meta name="ce:depth-classification" content="L0 L1 L2 L3 L4 L5"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTerm", "@id": "https://carboevera.com/en/wiki/entity/#CE-CON-000012", "name": "Entity", "description": "Existence is the reality of a thing, entity, state, event, process or relation within a particular mode and conditions of existence.", "inDefinedTermSet": "https://carboevera.com/en/wiki/", "termCode": "CE-CON-000012", "version": "1.0"}</script><meta name="keywords" content="entity, thực thể, entité, ontology, metaphysics, CarboEvera"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CarboEvera", "item": "https://carboevera.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://carboevera.com/en/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Existence", "item": "https://carboevera.com/en/wiki/entity/"}]}</script><meta property="og:title" content="Entity | CarboEvera"><meta property="og:description" content="An entity is something that exists and can be distinguished as a definite unit or object within reality, with the features, states, conditions and relations that constitute its identity."><meta property="og:image" content="https://carboevera.com/og-carbo.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1344"><meta property="og:image:height" content="756"><meta property="og:url" content="https://carboevera.com/en/wiki/entity/"><meta property="og:type" content="article"><meta name="description" content="An entity is something that exists and can be distinguished as a definite unit or object within reality, with the features, states, conditions and relations that constitute its identity."><meta property="og:locale" content="en_US"><style>.reader .ce-wiki-list{margin:.4em 0 1em 1.2em;padding:0;list-style:disc}.reader .ce-wiki-list li{margin:.35em 0;line-height:1.65}</style><link rel="canonical" href="https://carboevera.com/en/wiki/entity/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/wiki/entity/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/wiki/entity/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/wiki/entity/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/wiki/entity/"></head>
+<body class="knowledge-page" data-era="brand">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/en/">Carbo<span>Evera</span></a>
+<nav aria-label="Main">
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Library ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Library"><div class="mega-head"><span class="t">📚 Library</span><span class="s">10 books · 30 sagas · 4.54 billion years</span><button class="x" id="megaClose" aria-label="Close library menu">✕</button></div><div class="mega-grid"><a class="mega-preface" href="/en/preface/">📖 Preface — read first</a><div class="mega-vol" style="--era:#7C5CFF"><a href="/en/ages/vol-000/"><img class="vic" data-icon="vol-000" alt="" width="76" height="76"><span><span class="vn">Book 1 · Before Earth</span><span class="vw">4.6 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-001/"><b>1</b>The Star That Made Us</a></li><li><a href="/en/sagas/saga-002/"><b>2</b>The Gathering Dust</a></li><li><a href="/en/sagas/saga-003/"><b>3</b>A Young Yellow Sun</a></li></ul></div><div class="mega-vol" style="--era:#E4572E"><a href="/en/ages/vol-001/"><img class="vic" data-icon="vol-001" alt="" width="76" height="76"><span><span class="vn">Book 2 · Hadean</span><span class="vw">4.6 – 4.0 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-004/"><b>4</b>The Molten World</a></li><li><a href="/en/sagas/saga-005/"><b>5</b>When Oceans Fell</a></li><li><a href="/en/sagas/saga-006/"><b>6</b>The First Quiet Shore</a></li></ul></div><div class="mega-vol" style="--era:#2EA6C9"><a href="/en/ages/vol-002/"><img class="vic" data-icon="vol-002" alt="" width="76" height="76"><span><span class="vn">Book 3 · Archean</span><span class="vw">4.0 – 2.5 billion years ago</span></span></a><ul><li><a href="/en/sagas/saga-007/"><b>7</b>The Warm Shallow Sea</a></li><li><a href="/en/sagas/saga-008/"><b>8</b>The First Copy</a></li><li><a href="/en/sagas/saga-009/"><b>9</b>Mats of Green</a></li></ul></div><div class="mega-vol" style="--era:#5B8DEF"><a href="/en/ages/vol-003/"><img class="vic" data-icon="vol-003" alt="" width="76" height="76"><span><span class="vn">Book 4 · Proterozoic</span><span class="vw">2.5 billion – 541 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-010/"><b>10</b>The Great Breath</a></li><li><a href="/en/sagas/saga-011/"><b>11</b>Cells Within Cells</a></li><li><a href="/en/sagas/saga-012/"><b>12</b>The Frozen World</a></li></ul></div><div class="mega-vol" style="--era:#4CAF7D"><a href="/en/ages/vol-004/"><img class="vic" data-icon="vol-004" alt="" width="76" height="76"><span><span class="vn">Book 5 · Paleozoic</span><span class="vw">541 – 252 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-013/"><b>13</b>Shells and Eyes</a></li><li><a href="/en/sagas/saga-014/"><b>14</b>The First Forests</a></li><li><a href="/en/sagas/saga-015/"><b>15</b>Feet on the Shore</a></li></ul></div><div class="mega-vol" style="--era:#D9A441"><a href="/en/ages/vol-005/"><img class="vic" data-icon="vol-005" alt="" width="76" height="76"><span><span class="vn">Book 6 · Mesozoic</span><span class="vw">252 – 66 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-016/"><b>16</b>The Age of Giants</a></li><li><a href="/en/sagas/saga-017/"><b>17</b>Wings</a></li><li><a href="/en/sagas/saga-018/"><b>18</b>The Day the Sky Fell</a></li></ul></div><div class="mega-vol" style="--era:#E07B39"><a href="/en/ages/vol-006/"><img class="vic" data-icon="vol-006" alt="" width="76" height="76"><span><span class="vn">Book 7 · Paleogene</span><span class="vw">66 – 23 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-019/"><b>19</b>Small and Warm</a></li><li><a href="/en/sagas/saga-020/"><b>20</b>Forests Return</a></li><li><a href="/en/sagas/saga-021/"><b>21</b>The First Primates</a></li></ul></div><div class="mega-vol" style="--era:#B59A5B"><a href="/en/ages/vol-007/"><img class="vic" data-icon="vol-007" alt="" width="76" height="76"><span><span class="vn">Book 8 · Neogene</span><span class="vw">23 – 2.6 million years ago</span></span></a><ul><li><a href="/en/sagas/saga-022/"><b>22</b>The Spreading Grass</a></li><li><a href="/en/sagas/saga-023/"><b>23</b>Standing Up</a></li><li><a href="/en/sagas/saga-024/"><b>24</b>The Curious Ape</a></li></ul></div><div class="mega-vol" style="--era:#4E9BD8"><a href="/en/ages/vol-008/"><img class="vic" data-icon="vol-008" alt="" width="76" height="76"><span><span class="vn">Book 9 · Quaternary</span><span class="vw">2.6 million years ago – today</span></span></a><ul><li><a href="/en/sagas/saga-025/"><b>25</b>Fire and Ice</a></li><li><a href="/en/sagas/saga-026/"><b>26</b>The Storytellers</a></li><li><a href="/en/sagas/saga-027/"><b>27</b>The Child of Stars</a></li></ul></div><div class="mega-vol" style="--era:#6C7BFF"><a href="/en/ages/vol-009/"><img class="vic" data-icon="vol-009" alt="" width="76" height="76"><span><span class="vn">Book 10 · Humanity & Beyond</span><span class="vw">Today – tomorrow</span></span></a><ul><li><a href="/en/sagas/saga-028/"><b>28</b>The Woven World</a></li><li><a href="/en/sagas/saga-029/"><b>29</b>Guardians</a></li><li><a href="/en/sagas/saga-030/"><b>30</b>Beyond</a></li></ul></div></div></div></span>
+<a class="desk" href="/en/read/">Read</a><a class="desk" href="/en/learn/">Learn</a><a class="desk" href="/adventure/">Play &amp; Discover</a><a class="desk" href="/en/feedback/">Feedback</a><a class="desk" href="/en/about/">About</a>
+<a data-knowledge-review class="desk" href="/en/wiki/">Encyclopedia</a><a class="desk" href="/en/observatory/">Observatory</a><span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Choose theme">🎨 <span class="tlabel">Theme</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Choose theme">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Classic Blue<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>White<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Dark<span class="check" aria-hidden="true"></span></button>
+</span></span>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> EN <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Choose language">
+<a href="/en/wiki/entity/" data-ce-lang="en" aria-current="true"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/wiki/entity/" data-ce-lang="vi"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/wiki/entity/" data-ce-lang="fr"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<hr class="lang-div">
+<div class="lang-soon-label">Coming soon</div>
+<span class="lang-soon">🇨🇳 简体中文</span>
+<span class="lang-soon">🇯🇵 日本語</span>
+<a class="lang-vote" href="/en/feedback/">Vote for the next language →</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+</nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Close menu">✕</button>
+<p class="ce-chrome-title" style="margin-top:0">CarboEvera</p><a href="/en/wiki/">Encyclopedia</a><a href="/en/observatory/">Observatory</a>
+<a href="/en/">Library home</a><a href="/en/preface/">📖 Preface — read first</a><a href="/en/read/">Reading room</a><a href="/adventure/">Play &amp; Discover</a><a href="/en/dashboard/">🌱 My Journey</a><a href="/en/about/">About</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Book 1 — Before Earth</p><a href="/en/ages/vol-000/">Book page</a><a class="saga" href="/en/sagas/saga-001/">1. The Star That Made Us</a><a class="saga" href="/en/sagas/saga-002/">2. The Gathering Dust</a><a class="saga" href="/en/sagas/saga-003/">3. A Young Yellow Sun</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Book 2 — Hadean</p><a href="/en/ages/vol-001/">Book page</a><a class="saga" href="/en/sagas/saga-004/">4. The Molten World</a><a class="saga" href="/en/sagas/saga-005/">5. When Oceans Fell</a><a class="saga" href="/en/sagas/saga-006/">6. The First Quiet Shore</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Book 3 — Archean</p><a href="/en/ages/vol-002/">Book page</a><a class="saga" href="/en/sagas/saga-007/">7. The Warm Shallow Sea</a><a class="saga" href="/en/sagas/saga-008/">8. The First Copy</a><a class="saga" href="/en/sagas/saga-009/">9. Mats of Green</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Book 4 — Proterozoic</p><a href="/en/ages/vol-003/">Book page</a><a class="saga" href="/en/sagas/saga-010/">10. The Great Breath</a><a class="saga" href="/en/sagas/saga-011/">11. Cells Within Cells</a><a class="saga" href="/en/sagas/saga-012/">12. The Frozen World</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Book 5 — Paleozoic</p><a href="/en/ages/vol-004/">Book page</a><a class="saga" href="/en/sagas/saga-013/">13. Shells and Eyes</a><a class="saga" href="/en/sagas/saga-014/">14. The First Forests</a><a class="saga" href="/en/sagas/saga-015/">15. Feet on the Shore</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Book 6 — Mesozoic</p><a href="/en/ages/vol-005/">Book page</a><a class="saga" href="/en/sagas/saga-016/">16. The Age of Giants</a><a class="saga" href="/en/sagas/saga-017/">17. Wings</a><a class="saga" href="/en/sagas/saga-018/">18. The Day the Sky Fell</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Book 7 — Paleogene</p><a href="/en/ages/vol-006/">Book page</a><a class="saga" href="/en/sagas/saga-019/">19. Small and Warm</a><a class="saga" href="/en/sagas/saga-020/">20. Forests Return</a><a class="saga" href="/en/sagas/saga-021/">21. The First Primates</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Book 8 — Neogene</p><a href="/en/ages/vol-007/">Book page</a><a class="saga" href="/en/sagas/saga-022/">22. The Spreading Grass</a><a class="saga" href="/en/sagas/saga-023/">23. Standing Up</a><a class="saga" href="/en/sagas/saga-024/">24. The Curious Ape</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Book 9 — Quaternary</p><a href="/en/ages/vol-008/">Book page</a><a class="saga" href="/en/sagas/saga-025/">25. Fire and Ice</a><a class="saga" href="/en/sagas/saga-026/">26. The Storytellers</a><a class="saga" href="/en/sagas/saga-027/">27. The Child of Stars</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Book 10 — Humanity & Beyond</p><a href="/en/ages/vol-009/">Book page</a><a class="saga" href="/en/sagas/saga-028/">28. The Woven World</a><a class="saga" href="/en/sagas/saga-029/">29. Guardians</a><a class="saga" href="/en/sagas/saga-030/">30. Beyond</a>
+</aside>
+
+<main id="main"><section class="block"><div class="wrap"><p><a href="/en/wiki/">Encyclopedia</a> · <a href="/en/observatory/">Observatory</a> · <a href="/vi/wiki/entity/">Tiếng Việt</a></p><p class="eyebrow knowledge-kicker">Proposed original definition · 1.0</p><h1 class="sec knowledge-title">Entity</h1><div class="resume-banner" id="resumeBanner" hidden><span id="resumeText"></span><button class="btn btn-gold" id="resumeBtn" type="button">Continue reading</button><button class="btn btn-ink" id="resumeDismiss" type="button">Start over</button></div>
+<div class="controls" role="group" aria-label="Reading settings">
+<span class="mode-switch" role="group" aria-label="Reading mode">
+<button data-mode="continuous" aria-pressed="true">📜 Continuous</button>
+<button data-mode="page" aria-pressed="false">📖 Page</button>
+<button data-mode="comic" aria-pressed="false">🗨️ Comic</button>
+</span>
+<button id="focusBtn" aria-pressed="false">🎯 Focus</button>
+<button id="bookmarkBtn" aria-pressed="false">🔖 Bookmark</button>
+<button id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">Aa Settings</button>
+</div>
+<div class="settings-panel" id="settingsPanel" hidden>
+<div class="row"><span class="lbl">Theme</span><button data-set-theme="blue">Classic Blue</button><button data-set-theme="white">White</button><button data-set-theme="dark">Dark</button></div>
+<div class="row"><span class="lbl">Text size</span><button data-size="-1" aria-label="Smaller text">A−</button><span id="scaleVal">100%</span><button data-size="1" aria-label="Larger text">A+</button><button data-rset="scale" data-rval="auto">Auto</button></div>
+<div class="row"><span class="lbl">Line spacing</span><button data-rset="lineHeight" data-rval="compact">Compact</button><button data-rset="lineHeight" data-rval="comfortable">Comfortable</button><button data-rset="lineHeight" data-rval="relaxed">Relaxed</button></div>
+<div class="row"><span class="lbl">Reading width</span><button data-rset="width" data-rval="narrow">Narrow</button><button data-rset="width" data-rval="comfortable">Comfortable</button><button data-rset="width" data-rval="wide">Wide</button></div>
+<div class="row"><span class="lbl">Font</span><button data-rset="fontFamily" data-rval="serif">Serif</button><button data-rset="fontFamily" data-rval="sans">Sans</button></div>
+<div class="row"><span class="lbl">Reset</span><button data-reset="reading">Reset reading settings</button><button data-reset="theme">Reset theme</button><button data-reset="all">Reset all appearance</button></div>
+</div>
+<button class="btn btn-gold focus-exit" id="focusExit" type="button">Exit focus (Esc)</button>
+<div class="progress" aria-hidden="true"><i id="readProgress"></i></div>
+<div id="pagedWrap" hidden>
+<div class="book-stage" id="bookStage"><div class="book" id="bookEl"></div></div>
+<div class="comic-stage" id="comicStage" hidden>
+<button class="tapzone left" id="tapPrev" aria-label="Previous page"></button>
+<div class="comic-page" id="comicPage"></div>
+<button class="tapzone right" id="tapNext" aria-label="Next page"></button>
+</div>
+<div class="read-nav">
+<button id="prevPage">← Prev</button>
+<span id="pageInfo" role="status">Page 1</span>
+<button id="nextPage">Next →</button>
+</div>
+</div>
+<article class="reader" id="scrollReader">
+<p><strong>Term code:</strong> CE-CON-000012 <strong>Version:</strong> 1.0 – Proposed original CarboEvera definition <strong>Field:</strong> Philosophy · Ontology · Metaphysics · Epistemology · Philosophy of science · Philosophy of mind · Information science</p>
+<p><strong>Epistemic status:</strong> A synthetic definition and proposed conceptual framework by CarboEvera. The article compares conceptions of entity in ancient philosophy, Western philosophy, Eastern philosophy, social ontology and modern science. Debates about abstract entities, collective entities and criteria of individuation are presented as open questions.</p>
+<h2 id="sec-1">1. Original CarboEvera definition</h2>
+<p><strong>An entity is an <a href="/en/wiki/existence/">existent</a> that can be distinguished as a definite unit or object in <a href="/en/wiki/reality/">reality</a>, with the characteristics, states, conditions and relationships that constitute its identity within a given scope and mode of existence.</strong></p>
+<p>An entity does not depend on whether a specific <a href="/en/wiki/subject/">subject</a> has recognized, named, defined or classified it. However, identifying an entity, determining its boundaries, describing its characteristics and building a model of it are cognitive activities that require a subject, a method and a system of representation.</p>
+<p>An entity may be a natural individual, a living organism, a system, a social organization or an object belonging to other scopes of existence. Not everything that exists is necessarily an independent entity: attributes, states, events, processes and relationships may be aspects of existence associated with an entity, or may be considered as separate objects of study depending on the ontological system.</p>
+<p><strong>According to CarboEvera, an entity belongs to reality; whereas concepts, definitions, classifications and models are the means that a subject uses to recognize, describe, distinguish and explain an entity.</strong></p>
+<h2 id="sec-2">2. Easy-to-understand explanation</h2>
+<p>Look up at the sky.</p>
+<p>Before human beings developed telescopes, the stars already existed. They have their own structure, mass, temperature, composition, history of formation and process of evolution.</p>
+<p>A star does not become an entity only when human beings see it. It already existed in reality before being observed.</p>
+<p>When human beings study that star, a chain of cognitive activities begins:</p>
+<ul><li>The subject observes an object in reality.</li><li>The subject collects data and forms cognition about the object.</li><li>The subject builds a concept to understand what kind of object it is.</li><li>The subject establishes a definition to describe the essential characteristics of that kind of object.</li><li>The subject classifies the object according to appropriate criteria.</li><li>The subject builds a model to explain the structure, state and process of movement of the object.</li></ul>
+<p>Those activities help human beings understand the star better, but they do not create the star.</p>
+<p>This can be visualized through an example:</p>
+<table><thead><tr><th>In reality</th><th>In cognitive activity</th></tr></thead><tbody><tr><td>A specific star</td><td>The object identified</td></tr><tr><td>The physical characteristics of the star</td><td>Data and evidence</td></tr><tr><td>The concept of a star</td><td>Cognitive content about a kind of celestial body</td></tr><tr><td>The definition of a star</td><td>A description of the characteristics that determine the concept</td></tr><tr><td>Star classification</td><td>Placing stars according to scientific criteria</td></tr><tr><td>A model of stellar evolution</td><td>Representation and explanation of the process of evolution</td></tr></tbody></table>
+<p>This is precisely the difference between <strong>what is cognized</strong> and <strong>how human beings cognize it</strong>.</p>
+<h2 id="sec-3">3. How does entity differ from existence and reality?</h2>
+<p>These three concepts are closely related but cannot be used interchangeably.</p>
+<h3>3.1. Reality</h3>
+<p>Reality is the total scope of what is real, including entities, attributes, states, events, processes, conditions and relationships.</p>
+<p>Reality answers the question:</p>
+<p><strong>What is the totality of what is real, and how do they move and change?</strong></p>
+<h3>3.2. Existence</h3>
+<p>Existence is the realness of a thing, phenomenon or aspect of some kind.</p>
+<p>Existence answers the question:</p>
+<p><strong>Does something exist or not, and in what mode does it exist?</strong></p>
+<h3>3.3. Entity</h3>
+<p>An entity is a unit or object that can be distinguished within the scope of reality.</p>
+<p>Entity answers the question:</p>
+<p><strong>What is existing as a unit or object that can be identified and studied?</strong></p>
+<p>For example:</p>
+<ul><li>Reality: the entire universe and what is real within it.</li><li>Existence: the realness of a star.</li><li>Entity: the specific star being studied.</li></ul>
+<p>The general relationship can be represented as:</p>
+<p><strong>Reality includes many forms of existence; among them are entities that can be identified as units or objects of study.</strong></p>
+<p>One should not infer that every form of existence must be an independent entity.</p>
+<h2 id="sec-4">4. How does entity differ from object?</h2>
+<p>This is a very important distinction in preparation for the entry <strong><a href="/en/wiki/subject/">SUBJECT</a></strong>.</p>
+<h3>4.1. Entity</h3>
+<p>An entity is considered from an ontological perspective: an existent that can be distinguished as a definite unit or object.</p>
+<p>A mountain is still an entity even if no one is observing it.</p>
+<h3>4.2. Object</h3>
+<p>An object is considered according to a specific relationship or activity: that toward which a subject directs attention, cognition, influence or action.</p>
+<p>For example:</p>
+<p>An astronomer is observing <a href="https://en.wikipedia.org/wiki/Mars">Mars</a>:</p>
+<ul><li>The astronomer is the subject in the activity of observation.</li><li>Mars is an entity in reality.</li><li>Mars simultaneously plays the role of the observed object.</li></ul>
+<p>But if Mars is considered within a system of astronomical relationships, it may be a component participating in gravitational interaction with other celestial bodies, rather than only an object of human cognition.</p>
+<p>An entity can play many different roles depending on the relationship being considered.</p>
+<p><strong>Entity is a matter of what exists; object is a matter of the role of what is directed toward in a relationship or activity.</strong></p>
+<h2 id="sec-5">5. Entity in the history of philosophy</h2>
+<p>The question of entity is one of the central problems of ontology: what really exists, what constitutes a thing, and what is the foundation of the world?</p>
+<p>Philosophers have given many different answers.</p>
+<h3>5.1. Plato – Sensible entities and the Forms</h3>
+<p><a href="https://en.wikipedia.org/wiki/Plato">Plato</a> distinguished the world of sensible things from the Forms (Ideas or Archetypes), which have a special ontological status in his philosophical system.</p>
+<p>A beautiful object may change or disappear, but the question of beauty itself was considered by Plato at a different level from its specific manifestations.</p>
+<p>This raises the question:</p>
+<p>Is the entity we can observe the ultimate foundation of existence, or are there other, more fundamental realities?</p>
+<p>CarboEvera acknowledges Plato&#x27;s contribution in raising the problem of levels of reality, but does not assume that the Forms exist independently as a proven conclusion.</p>
+<h3>5.2. Aristotle – Entity and essence</h3>
+<p><a href="https://en.wikipedia.org/wiki/Aristotle">Aristotle</a> is one of the philosophers with the greatest influence on the history of the concept of entity.</p>
+<p>In <em>Categories</em>, he distinguished the particular entity from the kinds or categories to which the particular entity belongs.</p>
+<p>For example:</p>
+<ul><li>A specific horse is a particular entity.</li><li>The horse species is a kind used to determine the individuals belonging to it.</li></ul>
+<p>He also distinguished an entity from the attributes that may change in that entity.</p>
+<p>A horse may be white or brown in color. Color is an attribute, not the horse itself.</p>
+<p>In <em>Metaphysics</em>, Aristotle continued to study <em>ousia</em> – a term often translated as substance, essence or being depending on the context.</p>
+<p>The central questions include:</p>
+<ul><li>What is an entity?</li><li>What is the essence of a thing?</li><li>How does a thing maintain its identity through change?</li><li>Is an entity the foundation of attributes?</li></ul>
+<p>Aristotle&#x27;s contribution is especially important for CarboEvera in distinguishing a specific individual, a kind, essence and attributes.</p>
+<p>However, the term <em>ousia</em> should not be completely identified with the modern use of <em>entity</em>.</p>
+<h3>5.3. Descartes – Two fundamental kinds of entity</h3>
+<p><a href="https://en.wikipedia.org/wiki/Ren%C3%A9_Descartes">Descartes</a> developed a dualist system of entity, in which there are two important kinds of finite entity:</p>
+<ul><li>Thinking entity (<em>res cogitans</em>).</li><li>Extended entity (<em>res extensa</em>).</li></ul>
+<p>Thinking entity is associated with the activity of thinking; extended entity is associated with the property of occupying space.</p>
+<p>This system raised a problem with long-lasting influence:</p>
+<p>What is the relationship between mind and body?</p>
+<p>Is a human being a combination of two kinds of entity different in essence? Can consciousness be explained by physical processes?</p>
+<p>CarboEvera regards this as an important problem in ontology and the philosophy of mind, but does not assume acceptance of Cartesian dualism.</p>
+<h3>5.4. Spinoza – One single entity</h3>
+<p><a href="https://en.wikipedia.org/wiki/Baruch_Spinoza">Spinoza</a> put forward a different conception: there is only one absolute, infinite and self-existing entity, which he identified with God or Nature (<em>Deus sive Natura</em>).</p>
+<p>What we usually call separate things are understood through the attributes and modes of that single entity.</p>
+<p>This is a form of ontological monism, opposed to the conception that there are many independent entities in the strong sense.</p>
+<p>For CarboEvera, Spinoza opens up the question of the relationship between the unity of reality and the diversity of entities.</p>
+<h3>5.5. Leibniz – Monads</h3>
+<p><a href="https://en.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz">Leibniz</a> held that the world is constituted by monads – simple entities, without extension and indivisible in the material sense.</p>
+<p>Each monad expresses the universe in its own way within his metaphysical system.</p>
+<p>This conception shows that philosophy can explain the diversity of entities through different foundations, not necessarily through physical objects that can be divided into smaller parts.</p>
+<h3>5.6. Hume – Critique of the conception of an enduring entity</h3>
+<p><a href="https://en.wikipedia.org/wiki/David_Hume">Hume</a> questioned the cognitive basis of the concept of entity.</p>
+<p>When observing a thing, we usually notice changing sensations, attributes and states, but can we directly recognize an unchanging foundation lying beneath all those characteristics?</p>
+<p>This question challenges the traditional conception of an entity as an independent foundation that constantly maintains its identity through change.</p>
+<h3>5.7. The modern view – Not only objects</h3>
+<p>In contemporary philosophy, the scope of discussion about entity is much broader than ordinary objects.</p>
+<p>The objects discussed include:</p>
+<ul><li>Physical individuals.</li><li>Events.</li><li>Processes.</li><li>Attributes.</li><li>Relations.</li><li>Abstract objects.</li><li>Social entities.</li><li>Organizations and institutions.</li></ul>
+<p>However, schools of thought do not agree on whether all of the above kinds are truly entities in the same sense.</p>
+<p>CarboEvera therefore needs to distinguish between the original definition and a classification system serving research, and not turn one way of classifying into an absolute ontological truth.</p>
+<h2 id="sec-6">6. Entity in Eastern philosophy</h2>
+<h3>6.1. Buddhism – Non-self and emptiness</h3>
+<p>In many Buddhist traditions, the concept of an entity with an independent, unchanging and self-existing essence is questioned.</p>
+<p>The teaching of non-self does not deny the presence of human beings in experiential life, but denies regarding a human being as having a permanent self independent of the conditions that constitute it.</p>
+<p>In Madhyamaka, <a href="https://en.wikipedia.org/wiki/Nagarjuna">Nāgārjuna</a> developed the thought of emptiness: phenomena have no independent own-nature, but exist in relationships of dependent origination.</p>
+<p>This does not mean that all things do not exist.</p>
+<p>A person can still be identified, a fire can still burn and an action can still produce consequences. But those phenomena do not need to be assumed to be entities with an absolutely independent essence.</p>
+<p>For CarboEvera, this thought opens up an important principle:</p>
+<p><strong>One should not identify the ability to distinguish an entity with the assumption that that entity exists completely independently of all conditions and relationships.</strong></p>
+<h3>6.2. Daoism – The myriad things and transformation</h3>
+<p>In Daoism, especially through the <em>Dao De Jing</em> and <em>Zhuangzi</em>, the myriad things are placed in relation to the Dao and the process of transformation.</p>
+<p>The distinctions that human beings establish may be useful in a given situation, but do not necessarily reflect the whole nature of reality.</p>
+<p>This is an important suggestion for building classification systems: the boundaries between objects in cognition may change according to criteria, purpose and perspective.</p>
+<p>However, Daoist thought should not be identified with materialism, idealism or modern process philosophy.</p>
+<h3>6.3. Confucianism – The individual in a network of relationships</h3>
+<p>Confucianism is concerned with human beings in familial, social, moral and political relationships.</p>
+<p>An individual is not considered only as a biological body, but also in the role of child, father, teacher, student or member of a community.</p>
+<p>This shows that an entity can be identified at many levels and in many different networks of relationships.</p>
+<p>A human being is at once a biological entity, a subject of experience, and may be a member of many social entities such as a family, an organization and a community.</p>
+<h2 id="sec-7">7. Forms of entity</h2>
+<p>CarboEvera proposes a grouping system serving identification and research. This is an analytical framework, not a declaration that every philosopher recognizes these groups or that they are mutually exclusive.</p>
+<h3>7.1. Physical entity</h3>
+<p>Objects belonging to the physical world:</p>
+<ul><li>Particles.</li><li>Atoms.</li><li>Molecules.</li><li>Rocks.</li><li>Mountains.</li><li>Planets.</li><li>Stars.</li><li>Galaxies.</li></ul>
+<p>They can be studied through their physical characteristics and their relationships with the environment.</p>
+<h3>7.2. Biological entity</h3>
+<p>Units and systems belonging to life:</p>
+<ul><li>Cells.</li><li>Microorganisms.</li><li>Plants.</li><li>Animals.</li><li>Human beings.</li><li>Populations of organisms.</li><li>Ecosystems.</li></ul>
+<p>It should be noted that the boundary of a biological entity is not always simple. For example, the microbiome and its host can form complex biological relationships.</p>
+<h3>7.3. Mental entity</h3>
+<p>This is a group of objects discussed in the philosophy of mind, including mental subjects or structures depending on the theory.</p>
+<p>Examples of objects of study:</p>
+<ul><li>The subject of experience.</li><li>Mental states.</li><li>Contents of thought.</li><li>Memory.</li><li>Intention.</li></ul>
+<p>One should not assume that every mental state is an independent entity. An emotion may be analyzed as a state of a subject rather than as a separate individual.</p>
+<h3>7.4. Social entity</h3>
+<p>Entities formed or maintained in collective life:</p>
+<ul><li>Families.</li><li>Communities.</li><li>Social groups.</li><li>Organizations.</li><li>Enterprises.</li><li>States.</li><li>Institutions.</li></ul>
+<p>They may be constituted by people, relationships, rules, practices and organizational structures.</p>
+<p>An organization is not simply the total number of people working in it. It also has a structure, roles, goals, rules and continuity over time.</p>
+<h3>7.5. Artificial entity</h3>
+<p>Objects created by human beings through practical activity:</p>
+<ul><li>Tools.</li><li>Machines.</li><li>Structures.</li><li>Software.</li><li>Technical systems.</li><li>Technological products.</li></ul>
+<p>Software may manifest in the form of source code, files, a running process and a deployed service. Those manifestations are related but not completely identical to one another.</p>
+<h3>7.6. Abstract entity</h3>
+<p>This group includes objects discussed in the philosophy of mathematics, logic and metaphysics:</p>
+<ul><li>Numbers.</li><li>Sets.</li><li>Mathematical structures.</li><li>Logical objects.</li><li>Some forms of theoretical object.</li></ul>
+<p>Their existential status is still debated.</p>
+<p>Platonism in the philosophy of mathematics holds that mathematical objects exist independently of human beings; constructivism and some other positions offer different explanations.</p>
+<p>CarboEvera does not affirm that all abstract objects have the same mode of existence as physical entities.</p>
+<h3>7.7. Collective entity</h3>
+<p>A group of people may form a collective unit with its own structure and capacity for activity.</p>
+<p>For example:</p>
+<ul><li>A research team.</li><li>An organization.</li><li>An enterprise.</li><li>A state agency.</li><li>A community.</li></ul>
+<p>Some sociological and philosophical theories hold that a group may have collective intention, belief or action under certain conditions.</p>
+<p>However, whether a collective is a real subject or only a conventional way of speaking about its members remains a matter of debate.</p>
+<h3>7.8. Fictional entity</h3>
+<p>Characters and objects established in fictional works:</p>
+<ul><li><a href="https://en.wikipedia.org/wiki/Sherlock_Holmes">Sherlock Holmes</a>.</li><li>Mythology.</li><li>Novel characters.</li><li>Imaginary creatures.</li></ul>
+<p>A distinction must be made between the existence of the work, the existence of the character in the fictional world, and the existence of a corresponding individual in the physical world.</p>
+<p>The fact that a character is known to many people does not prove that that character once existed as a real person.</p>
+<h2 id="sec-8">8. Identity, boundary and continuity of an entity</h2>
+<p>To identify an entity, it is necessary to answer not only what it is, but also what makes it itself.</p>
+<h3>8.1. Identity</h3>
+<p>Identity relates to determining that an entity is itself and distinguishing it from other entities.</p>
+<p>For example:</p>
+<p>Mars is a specific planet, with its own history of formation and characteristics. It is not Venus, although both are planets in the Solar System.</p>
+<h3>8.2. Boundary</h3>
+<p>A boundary helps distinguish an entity from its environment or from other entities.</p>
+<p>However, a boundary is not always a clear physical line.</p>
+<ul><li>The boundary of a rock may be relatively clear.</li><li>The boundary of a cloud changes continuously.</li><li>The boundary of an ecosystem depends on research criteria.</li><li>The boundary of an organization is determined by its structure and membership relationships.</li></ul>
+<p>The boundary that a subject uses for modeling may differ from the actual physical or functional boundaries of the object.</p>
+<h3>8.3. Persistence over time</h3>
+<p>An entity may change yet still be regarded as the same entity.</p>
+<p>A person changes cells, physical condition, thoughts and memory throughout life, yet may still be identified as the same individual.</p>
+<p>A river changes its volume of water, its flow and its shape, yet is still called the same river within a certain geographical and historical scope.</p>
+<p>This raises the problem:</p>
+<p><strong>What needs to be maintained for an entity to still be itself through changes?</strong></p>
+<p>Philosophical schools give different answers, for example based on structure, matter, causal continuity, organization or criteria of identity over time.</p>
+<p>CarboEvera should not apply a single criterion to every kind of entity.</p>
+<h3>8.4. An entity may have many levels of organization</h3>
+<p>A human body may be considered at many levels:</p>
+<ul><li>Molecules.</li><li>Cells.</li><li>Tissues.</li><li>Organs.</li><li>The body.</li><li>The individual in society.</li></ul>
+<p>These levels do not necessarily exclude one another. They are different levels of organization and analysis of the same system or of systems in constitutive relationships.</p>
+<h2 id="sec-9">9. Entity and aspects of existence</h2>
+<p>An entity is not identified only through its name or external form.</p>
+<p>To understand an entity, it is necessary to study the aspects associated with it.</p>
+<h3>9.1. Attribute</h3>
+<p>An attribute is a characteristic that can be ascribed to an entity.</p>
+<p>For example:</p>
+<p>A star has mass, surface temperature, luminosity and chemical composition.</p>
+<p>Attributes are not identical with the star itself, but contribute to describing and distinguishing it.</p>
+<h3>9.2. State</h3>
+<p>A state is the condition of an entity at a point in time or over a period of time.</p>
+<p>For example:</p>
+<p>A star may be in the main-sequence stage in its process of evolution.</p>
+<h3>9.3. Event</h3>
+<p>An event is something that happens, and may involve one or more entities.</p>
+<p>For example:</p>
+<p>A star exploding as a supernova is an astronomical event.</p>
+<h3>9.4. Process</h3>
+<p>A process is a sequence of developments and changes over time.</p>
+<p>For example:</p>
+<p>The process of formation and evolution of a star.</p>
+<h3>9.5. Relation</h3>
+<p>A relation determines the connection or dependence between entities.</p>
+<p>For example:</p>
+<p>The gravitational relation between the Sun and the Earth.</p>
+<h3>9.6. Interaction</h3>
+<p>Interaction is reciprocal action through certain mechanisms.</p>
+<p>For example:</p>
+<p>Gravitational interaction between celestial bodies, or chemical interaction between molecules.</p>
+<p>The above aspects are not all independent entities. They are contents that need to be analyzed in order to understand an entity and how it participates in reality.</p>
+<h2 id="sec-10">10. Subject and entity</h2>
+<p>This is the part connecting directly to the next entry: <strong><a href="/en/wiki/subject/">SUBJECT</a></strong>.</p>
+<p>An entity does not necessarily have to be a subject. But a subject must be an entity, or a unit regarded as having the capacity to perform the role of subject in a specific relationship.</p>
+<p>For example:</p>
+<p>A human being is a biological entity. In cognitive activity, that person plays the role of cognitive subject.</p>
+<p>When that person observes a star:</p>
+<ul><li>The human being is an entity.</li><li>The human being is the subject in the relationship of observation.</li><li>The star is an entity.</li><li>The star is the observed object.</li></ul>
+<p>When two people communicate with each other, each person may be both the subject of speech and the object listened to or observed by the other, depending on the activity being considered.</p>
+<p>Therefore:</p>
+<p><strong>A subject is not a kind of entity completely separate from entity. A subject is the role that an entity assumes in a specific relationship of experience, cognition or action.</strong></p>
+<p>This allows CarboEvera to build a consistent system:</p>
+<ul><li>Entity: the existent that can be distinguished.</li><li>Subject: an entity in the role of experiencing, recognizing or acting.</li><li>Object: that which is directed toward in a relationship or activity.</li><li>Cognition: the activity and result of a subject&#x27;s recognition of an object.</li></ul>
+<h2 id="sec-11">11. From entity to knowledge: the CarboEvera cognitive chain</h2>
+<p>This content has especially important significance for the CarboEvera Wiki system.</p>
+<p>Human beings do not approach reality by copying the world intact into the mind. The subject observes, selects, distinguishes, generalizes, names, builds definitions, classifies and creates models.</p>
+<p>CarboEvera proposes the following conceptual chain:</p>
+<p><strong>ENTITY → SUBJECT → COGNITION → CONCEPT → DEFINITION → CLASSIFICATION → MODEL</strong></p>
+<p>This is a logical chain to explain the process of building knowledge, not a compulsory psychological process that always takes place in a linear order.</p>
+<h3>11.1. Entity – What is recognized</h3>
+<p>An entity belongs to reality.</p>
+<p>It has characteristics and relationships that do not necessarily depend on whether the subject has recognized it or not.</p>
+<p>For example: a star existing in the universe.</p>
+<h3>11.2. Subject – The entity performing the activity of recognition</h3>
+<p>A subject has the capacity to experience, observe, record or act in a specific relationship.</p>
+<p>For example: an astronomer using a telescope to study a star.</p>
+<h3>11.3. Cognition – The activity of forming knowledge</h3>
+<p>Cognition is the process by which a subject receives information, processes data, identifies characteristics, forms understanding and adjusts knowledge.</p>
+<p>For example: the astronomer analyzes the light, optical spectrum, luminosity and other data of the star.</p>
+<h3>11.4. Concept – The content of thought that is formed</h3>
+<p>A concept helps a subject identify and think about a kind of object or an aspect of reality.</p>
+<p>For example: the concept of a “red dwarf” helps distinguish a group of stars with certain physical characteristics.</p>
+<p>The concept is not the star itself, but the cognitive content about that kind of object.</p>
+<h3>11.5. Definition – Determining the content of a concept</h3>
+<p>A definition expresses the characteristics and conditions necessary to understand a concept according to a specific system of knowledge.</p>
+<p>For example: the definition of a red dwarf is based on astronomical characteristics relating to mass, temperature, luminosity and star classification.</p>
+<p>A definition may be adjusted as scientific knowledge develops.</p>
+<h3>11.6. Classification – Organizing objects according to criteria</h3>
+<p>Classification is the activity of arranging objects into groups based on certain criteria.</p>
+<p>For example:</p>
+<ul><li>Main-sequence stars.</li><li>Giant stars.</li><li>Supergiant stars.</li><li>White dwarfs.</li></ul>
+<p>An entity may be classified according to many different systems of criteria. Classification systems do not necessarily exclude one another.</p>
+<h3>11.7. Model – Representing and explaining an object</h3>
+<p>A model is a selective representation of an entity or system of entities, built in order to describe, explain, predict or simulate certain aspects.</p>
+<p>For example:</p>
+<ul><li>A model of stellar structure.</li><li>A model of stellar evolution.</li><li>A model of nuclear fusion reactions in a star&#x27;s core.</li><li>A model simulating the formation of celestial bodies.</li></ul>
+<p>A model is not the entity itself. It is a cognitive tool evaluated by its degree of suitability to its purpose, evidence and scope of application.</p>
+<h3>11.8. The cognitive process has a feedback character</h3>
+<p>In reality, the above steps do not take place once and then end.</p>
+<p>A new model may give rise to new questions. New questions lead to new observations. New data may force the subject to revise concepts, definitions or the classification system.</p>
+<p>This can be represented as:</p>
+<p><strong>Entity in reality → Subject approaches → Cognition → Concept → Definition → Classification → Model → Checking against reality → Adjusting knowledge.</strong></p>
+<p>This is a feedback loop between reality and cognitive activity.</p>
+<p>The most important point:</p>
+<p><strong>A subject may change their understanding of an entity, but changing a concept does not automatically change the entity being studied.</strong></p>
+<h2 id="sec-12">12. Common misconceptions</h2>
+<p><strong>Misconception 1: An entity is only an object with a physical form.</strong></p>
+<p>Not correct. The scope of discussion about entity in ontology also includes biological, social and abstract entities and other kinds of object depending on the philosophical position.</p>
+<p><strong>Misconception 2: An entity exists only when recognized by human beings.</strong></p>
+<p>Not correct. A natural entity may exist before being observed or named.</p>
+<p><strong>Misconception 3: Entity and concept are one and the same.</strong></p>
+<p>Not correct. An entity is what is recognized; a concept is the content of thought used to identify or understand it.</p>
+<p><strong>Misconception 4: Every attribute is an independent entity.</strong></p>
+<p>Not correct. An attribute may be an aspect of an entity, not necessarily an independent individual.</p>
+<p><strong>Misconception 5: An entity must be unchanging in order to maintain its identity.</strong></p>
+<p>Not correct. Many entities can change continuously yet still be identified as the same entity.</p>
+<p><strong>Misconception 6: Entity and object are always synonymous.</strong></p>
+<p>Not correct. An entity is considered from an ontological perspective; an object is determined according to its role in a relationship or activity.</p>
+<p><strong>Misconception 7: Human classification is the sole natural structure of the world.</strong></p>
+<p>Not correct. An entity may be classified according to many different criteria. Classification must be suitable to its purpose and evidence, and should not be confused with reality itself.</p>
+<p><strong>Misconception 8: A descriptive model is the entity described.</strong></p>
+<p>Not correct. A model only represents some selected aspects of an entity or system.</p>
+<h2 id="sec-13">13. CarboEvera principles for approaching entity</h2>
+<p>CarboEvera proposes the following principles:</p>
+<p><strong>1. Distinguish an entity from cognitive activity</strong></p>
+<p>An entity is not created merely because a subject recognizes, names or describes it.</p>
+<p><strong>2. Do not limit entity to visible objects</strong></p>
+<p>Forms of entity need to be considered according to appropriate modes of existence and ontological standards.</p>
+<p><strong>3. Distinguish an entity from attributes, states and processes</strong></p>
+<p>Not every aspect of existence is an independent entity.</p>
+<p><strong>4. Determine identity and boundary</strong></p>
+<p>When studying an entity, it is necessary to determine what it is distinguished from and according to what criteria.</p>
+<p><strong>5. Consider an entity in relationships</strong></p>
+<p>One should not assume that every entity exists separately from its environment, conditions and other entities.</p>
+<p><strong>6. Acknowledge change</strong></p>
+<p>An entity may change in state, structure and attributes while still maintaining its identity within a certain scope.</p>
+<p><strong>7. Distinguish entity from object</strong></p>
+<p>An entity may play the role of subject or object depending on the relationship and activity being considered.</p>
+<p><strong>8. Distinguish reality from representation</strong></p>
+<p>Concepts, definitions, classifications and models are cognitive means, not the entity itself.</p>
+<p><strong>9. Build knowledge capable of adjustment</strong></p>
+<p>Every claim about an entity needs to be evaluated according to logic, evidence, method and the limits of the field of research.</p>
+<h2 id="sec-14">14. CarboEvera conclusion</h2>
+<p>A star does not need human beings to name it in order to shine.</p>
+<p>A living organism does not need to be classified by human beings in order to grow, interact and evolve.</p>
+<p>A planet does not need to be placed on an astronomical map in order to move according to its physical conditions.</p>
+<p>But when human beings begin to explore the world, a new activity appears: identifying what exists, distinguishing them, learning their characteristics, establishing concepts, building definitions, classifying and modeling.</p>
+<p>That is the journey from reality to knowledge.</p>
+<p>CarboEvera places <strong>Entity</strong> in the position of a bridge between ontology and epistemology.</p>
+<p>On the one hand, an entity belongs to reality, and is not identical with how human beings think about it. On the other hand, to understand an entity, human beings need a subject, cognitive activity and conceptual systems capable of describing, explaining and adjusting.</p>
+<p><strong>An entity is what is recognized; knowledge is how a subject gradually comes to understand what is recognized.</strong></p>
+<p>And it is precisely that distinction that helps CarboEvera build a foundation of knowledge that does not confuse the world with the image of the world in human thought.</p>
+<h2 id="sec-15">15. References and further reading</h2>
+<h3>15.1. Ontology and entity</h3>
+<ol><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/object/">Object</a>. Analysis of the category of object, entity and ways of understanding what exists.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/substance/">Substance</a>. History of the concept of entity/substance from Aristotle to modern philosophy.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/abstract-objects/">Abstract Objects</a>. Distinguishing abstract and concrete objects; debates about their existential status.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/identity/">Identity</a>. Identity, sameness and persistence through change.</li><li>Oxford Handbook of Metaphysics – <a href="https://doi.org/10.1093/oxfordhb/9780199284221.003.0004">Individuation</a>. Distinguishing individuation in ontology and in cognitive activity.</li></ol>
+<h3>15.2. Social and collective entities</h3>
+<ol><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/social-ontology/">Social Ontology</a>. Social ontology, organizations, money, law and social entities.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/collective-intentionality/">Collective Intentionality</a>. Collective intentionality and the question of whether a group can be the subject of belief, intention or action.</li><li>Stanford Encyclopedia of Philosophy – <a href="https://plato.stanford.edu/entries/social-institutions/">Social Institutions</a>. The structure and conditions of existence of social institutions.</li></ol>
+<h3>15.3. Foundational philosophical works</h3>
+<ol><li>Plato – <em>The Republic</em>, <em>Sophist</em>. Problems of Form, reality and relationships between categories.</li><li>Aristotle – <em>Categories</em>, <em>Metaphysics</em>. Particular entity, essence and categories of existence.</li><li>René Descartes – <em>Meditations on First Philosophy</em>. Dualism of mind and matter.</li><li>Baruch Spinoza – <em>Ethics</em>. The monist conception of entity.</li><li>Gottfried Wilhelm Leibniz – <em>Monadology</em>. Monads and the foundation of reality.</li><li>David Hume – <em>A Treatise of Human Nature</em>. Critique of assumptions about entity and identity.</li><li>Nāgārjuna – <em>Mūlamadhyamakakārikā</em>. Dependent origination and the emptiness of phenomena.</li></ol>
+<h3>15.4. Linked CarboEvera entries</h3>
+<ul><li><a href="/en/wiki/reality/">REALITY</a></li><li><a href="/en/wiki/existence/">EXISTENCE</a></li><li>ESSENCE</li><li>ATTRIBUTE</li><li>STATE</li><li>EVENT</li><li>PROCESS</li><li>RELATION</li><li>INTERACTION</li><li><a href="/en/wiki/subject/">SUBJECT</a></li><li>OBJECT</li><li>COGNITION</li><li>CONCEPT</li><li>DEFINITION</li><li>CLASSIFICATION</li><li>MODEL</li></ul>
+<p><strong>Editorial note:</strong> Code CE-CON-000012 is the official code issued on 18/12/2026. The system of forms of entity in section 7 is an analytical framework proposed by CarboEvera; it does not imply that all listed forms have the same ontological status or have been recognized by every philosophical school.</p>
+<p><strong>Version:</strong> 1.0 – Proposed original CarboEvera definition.</p>
+</article><div class="controls"><button type="button" onclick="window.print()">Print / Save PDF</button></div><div class="rv-wrap" id="wiki-discussion" data-title="Entity · 1.0" data-path="/en/wiki/entity/" data-lang="en" data-sending="Sending…" data-copy="Copy your review" data-copied="Copied!" data-limit-left="{n} of 3 reviews left today" data-limit-reached="You've sent 3 reviews today — thank you! Please come back tomorrow.">
+<button class="btn btn-ink rv-toggle" type="button" aria-expanded="false" aria-controls="rvPanel">✏️ Review this page — suggest a fix</button>
+<div class="rv-panel" id="rvPanel" hidden>
+<p class="rv-intro">Spotted a science error, an awkward sentence, or something unclear? Point to the exact passage — your review goes straight to the author. Tip: select the text on the page first, then open this panel and it will be filled in for you.</p>
+<form class="rv-form" novalidate><p>Do not share personal information.</p>
+
+<input class="rv-input rv-name" id="rvName" type="hidden">
+<label class="rv-label" for="rvPassage">Passage</label>
+<textarea class="rv-input rv-passage" id="rvPassage" rows="3" required placeholder="Paste the exact sentence or passage"></textarea>
+<label class="rv-label" for="rvProblem">What's wrong?</label>
+<textarea class="rv-input rv-problem" id="rvProblem" rows="3" required placeholder="What is wrong, unclear, or could be better?"></textarea>
+<label class="rv-label" for="rvRewrite">Suggested rewrite (optional)</label>
+<textarea class="rv-input rv-rewrite" id="rvRewrite" rows="3" placeholder="How would you write it instead?"></textarea>
+<div class="rv-grid">
+<div><label class="rv-label" for="rvSeverity">Severity</label>
+<select class="rv-input rv-severity" id="rvSeverity"><option value="Critical">Critical</option><option value="Important">Important</option><option value="Minor">Minor</option></select></div>
+<div><label class="rv-label" for="rvCategory">Category</label>
+<select class="rv-input rv-category" id="rvCategory"><option value="Science accuracy">Science accuracy</option><option value="Wording & language">Wording & language</option><option value="Story & clarity">Story & clarity</option><option value="Other">Other</option></select></div>
+</div>
+<input class="rv-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="rv-note">Passage and “What's wrong?” are required.</p>
+<div class="rv-actions"><button class="btn btn-gold rv-send" type="submit">Send review</button><span class="rv-note rv-limit" aria-live="polite" style="margin-top:0"></span></div>
+</form>
+<div class="rv-success" hidden tabindex="-1"><strong>Thank you — your review was sent.</strong><br>The author reads every review. Accepted fixes are applied to the live text.<br><button class="btn btn-ink rv-another" type="button" style="margin-top:10px">Send another review</button></div>
+<div class="rv-error" hidden><strong>Something went wrong and your review was not sent.</strong><br><button class="btn btn-ink rv-copy" type="button" style="margin-top:10px">Copy your review</button> <a href="/en/feedback/">or use the feedback form</a></div>
+</div>
+</div>
+
+<script>
+(function(){
+var root=document.querySelector('.rv-wrap');if(!root)return;
+var toggle=root.querySelector('.rv-toggle'),panel=root.querySelector('.rv-panel'),form=root.querySelector('.rv-form');
+var passage=root.querySelector('.rv-passage'),problem=root.querySelector('.rv-problem');
+var sendBtn=root.querySelector('.rv-send'),successBox=root.querySelector('.rv-success'),errorBox=root.querySelector('.rv-error');
+var limitNote=root.querySelector('.rv-limit');
+var capturedSel='';
+var RV_TOK=[];
+function rvToken(){try{return RV_TOK.map(function(c){return atob(c.split('').reverse().join(''));}).join('');}catch(e){return '';}}
+function todayStr(){var d=new Date();function p(x){return (x<10?'0':'')+x;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function readLimit(){try{var o=JSON.parse(localStorage.getItem('ce-review-limit')||'{}');if(o&&o.date===todayStr()&&typeof o.count==='number')return o.count;}catch(e){}return 0;}
+function writeLimit(n){try{localStorage.setItem('ce-review-limit',JSON.stringify({date:todayStr(),count:n}));}catch(e){}}
+function updateLimitUI(){
+  var left=3-readLimit();
+  if(left<=0){sendBtn.disabled=true;limitNote.textContent=root.dataset.limitReached;}
+  else{sendBtn.disabled=false;limitNote.textContent=root.dataset.limitLeft.replace('{n}',String(left));}
+}
+function captureSel(){try{var s=window.getSelection?String(window.getSelection()):'';if(s&&s.trim())capturedSel=s.trim();}catch(e){}}
+toggle.addEventListener('mousedown',captureSel);
+toggle.addEventListener('touchstart',captureSel,{passive:true});
+toggle.addEventListener('click',function(){
+  var open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(open){try{if(window.CEAnalytics){var _p=root.dataset.path||'';var _cid;var _m=_p.match(/sagas\/(saga-\d{3})/);if(_m)_cid=_m[1];else if(/\/preface\//.test(_p))_cid='preface';else if(/\/read\//.test(_p))_cid=(root.dataset.lang==='en')?'preview-vol-000':'ch-000-001';var _pl={feedback_kind:'passage_review',surface:'review_panel'};if(_cid)_pl.content_id=_cid;CEAnalytics.track('feedback_open',_pl);}}catch(e){}captureSel();if(capturedSel&&!passage.value.trim()){passage.value=capturedSel;}updateLimitUI();passage.focus();}
+});
+function fields(){
+  return {
+    name:root.querySelector('.rv-name').value.trim()||'(not given)',
+    cat:root.querySelector('.rv-category').value,
+    sev:root.querySelector('.rv-severity').value,
+    rewrite:root.querySelector('.rv-rewrite').value.trim()||'(none)',
+    ts:new Date().toISOString()
+  };
+}
+function buildMessage(){
+  var f=fields();
+  return 'Reviewer: '+f.name+'\nPage: '+root.dataset.title+' ('+root.dataset.path+')\nURL: https://carboevera.com'+root.dataset.path+'\nLanguage: '+root.dataset.lang+'\nCategory: '+f.cat+'\nSeverity: '+f.sev+'\nTimestamp: '+f.ts+'\n\nPassage:\n'+passage.value.trim()+'\n\nWhat is wrong:\n'+problem.value.trim()+'\n\nSuggested rewrite:\n'+f.rewrite;
+}
+function buildIssueBody(){
+  var f=fields();
+  var quoted=passage.value.trim().split('\n').map(function(l){return '> '+l;}).join('\n');
+  return '**Reviewer:** '+f.name+'\n**Page:** '+root.dataset.title+' ('+root.dataset.path+')\n**URL:** https://carboevera.com'+root.dataset.path+'\n**Language:** '+root.dataset.lang+'\n**Category:** '+f.cat+'\n**Severity:** '+f.sev+'\n**Timestamp:** '+f.ts+'\n\n## Passage\n\n'+quoted+'\n\n## What is wrong\n\n'+problem.value.trim()+'\n\n## Suggested rewrite\n\n'+f.rewrite+'\n\n---\nSubmitted from the in-page review form on carboevera.com.';
+}
+function tryGitHub(){
+  var tok=rvToken();if(!tok)return Promise.reject(new Error('no token'));
+  return fetch('https://api.github.com/repos/ddtbnt/carboevera-site/issues',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({title:'Review: '+root.dataset.title+' ('+root.dataset.path+')',labels:['review','site-review'],body:buildIssueBody()})})
+  .then(function(res){if(res.status===201)return true;throw new Error('gh '+res.status);});
+}
+function tryEmail(){
+  var payload={_subject:'CarboEvera review: '+root.dataset.title+' ('+root.dataset.path+')',message:buildMessage()};
+  return fetch('https://formsubmit.co/ajax/ddtbnt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  .then(function(res){return res.json().catch(function(){return {};}).then(function(data){return {ok:res.ok,data:data};});})
+  .then(function(r){if(r.ok&&(r.data.success===true||r.data.success==='true'))return true;throw new Error('mail');});
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(root.querySelector('.rv-honey').value){form.hidden=true;successBox.hidden=false;return;}
+  if(!passage.value.trim()){passage.focus();return;}
+  if(!problem.value.trim()){problem.focus();return;}
+  if(readLimit()>=3){updateLimitUI();return;}
+  errorBox.hidden=true;
+  sendBtn.disabled=true;var oldLabel=sendBtn.textContent;sendBtn.textContent=root.dataset.sending;
+  function done(ok){
+    sendBtn.textContent=oldLabel;
+    if(ok){writeLimit(readLimit()+1);form.hidden=true;successBox.hidden=false;successBox.focus&&successBox.focus();updateLimitUI();}
+    else{sendBtn.disabled=false;errorBox.hidden=false;updateLimitUI();}
+  }
+  tryGitHub().then(function(){done(true);}).catch(function(){tryEmail().then(function(){done(true);}).catch(function(){done(false);});});
+});
+root.querySelector('.rv-copy').addEventListener('click',function(){
+  var btn=this,txt=buildMessage();
+  function done(){btn.textContent=root.dataset.copied;setTimeout(function(){btn.textContent=root.dataset.copy;},2500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+});
+root.querySelector('.rv-another').addEventListener('click',function(){
+  form.reset();form.hidden=false;successBox.hidden=true;errorBox.hidden=true;updateLimitUI();passage.focus();
+});
+updateLimitUI();
+})();
+</script>
+
+
+</div></section></main><script>
+(function(){
+var reader=document.getElementById('scrollReader');
+var paras=Array.prototype.slice.call(reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap')).map(function(p){return p.outerHTML;});
+/* V3.8: modes continuous/page/comic from shared preferences; Continuous is the default everywhere */
+var mode='continuous';
+try{var _p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(_p&&_p.reader&&['continuous','page','comic'].indexOf(_p.reader.mode)>=0)mode=_p.reader.mode;else{var _l=localStorage.getItem('ce-read-mode');if(_l==='book')mode='page';else if(_l==='comic')mode='comic';}}catch(e){}
+var userChoseMode=true;
+function deviceDefaultMode(){return 'continuous';}
+var anchorIdx=0;
+function currentAnchor(){
+  if(mode!=='continuous'){var flat=0;for(var i=0;i<pageIdx&&i<pages.length;i++)flat+=pages[i].length;return flat;}
+  var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');var y=window.scrollY+120;
+  for(var j=0;j<ps.length;j++){if(ps[j].getBoundingClientRect().top+window.scrollY>=y-40)return j;}
+  return ps.length-1;
+}
+function gotoAnchor(idx){
+  anchorIdx=Math.max(0,Math.min(paras.length-1,idx||0));
+  if(mode==='continuous'){var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');if(ps[anchorIdx])window.scrollTo(0,ps[anchorIdx].getBoundingClientRect().top+window.scrollY-90);}
+  else{paginate();var flat=0;pageIdx=0;for(var i=0;i<pages.length;i++){if(anchorIdx<flat+pages[i].length){pageIdx=i;break;}flat+=pages[i].length;}render();}
+}
+/* Bookmarks + reading position (separate from preferences; never erased by appearance resets) */
+var RKEY='carboevera.reading.v1';
+function loadReading(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){return {}}}
+var _ceT0=window.__CE_T0||Date.now();var _ceFired={};
+function ceTrack(n,p){try{if(!window.CEAnalytics){document.addEventListener("DOMContentLoaded",function(){try{if(window.CEAnalytics)CEAnalytics.track(n,p);}catch(e){}});return;}CEAnalytics.track(n,p);}catch(e){}}
+function ceMode(){return document.body.classList.contains("focus-mode")?"focus":mode;}
+function ceComplete(){try{if(_ceFired.done)return;_ceFired.done=1;var dur=Date.now()-_ceT0;if(window.CE_ROUTE_TYPE==="preface")ceTrack("preface_complete",{duration_ms:dur});else ceTrack("chapter_complete",{content_id:window.CE_CONTENT_ID||undefined,duration_ms:dur,reading_mode:ceMode()});}catch(e){}}
+function ceProgress(ratio){try{if(!(ratio>=0))return;ratio=Math.min(1,ratio);if(window.CE_ROUTE_TYPE!=="preface"){[25,50,75].forEach(function(b){if(ratio>=b/100&&!_ceFired["p"+b]){_ceFired["p"+b]=1;ceTrack("chapter_progress",{content_id:window.CE_CONTENT_ID||undefined,progress_bucket:String(b),reading_mode:ceMode()});}});}if(ratio>=0.95)ceComplete();}catch(e){}}
+function ceScrollRatio(){try{var r=reader.getBoundingClientRect();var vh=window.innerHeight||1;if(r.height<=0)return 0;return Math.max(0,Math.min(1,(vh-r.top)/r.height));}catch(e){return 0;}}
+try{var _cePs=reader.querySelectorAll("p");var _ceLast=_cePs[_cePs.length-1];if(_ceLast&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&mode==="continuous")ceComplete();});},{threshold:0.5}).observe(_ceLast);}}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}});
+var _actDone=false;
+function saveReading(){var all=loadReading();var h=document.documentElement;all[location.pathname]={chapterId:location.pathname,locale:document.documentElement.lang,anchor:currentAnchor(),ratio:h.scrollTop/((h.scrollHeight-h.clientHeight)||1),bookmarked:bookmarked,ts:Date.now()};try{localStorage.setItem(RKEY,JSON.stringify(all))}catch(e){}if(!_actDone&&window.CE_act){_actDone=true;try{CE_act('read');}catch(e){}}}
+var savedPos=loadReading()[location.pathname];
+var bookmarked=!!(savedPos&&savedPos.bookmarked);
+var bmBtn=document.getElementById('bookmarkBtn');
+function paintBookmark(){if(bmBtn){bmBtn.setAttribute('aria-pressed',String(bookmarked));bmBtn.textContent=bookmarked?'🔖 Bookmarked':'🔖 Bookmark';}}
+if(bmBtn)bmBtn.addEventListener('click',function(){bookmarked=!bookmarked;paintBookmark();saveReading();});
+paintBookmark();
+if(savedPos&&savedPos.anchor>0){var rb=document.getElementById('resumeBanner');if(rb){rb.hidden=false;document.getElementById('resumeText').textContent='Welcome back — continue where you left off?';
+document.getElementById('resumeBtn').addEventListener('click',function(){rb.hidden=true;gotoAnchor(savedPos.anchor);});
+document.getElementById('resumeDismiss').addEventListener('click',function(){rb.hidden=true;});}}
+var saveT;addEventListener('scroll',function(){clearTimeout(saveT);saveT=setTimeout(saveReading,400);try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveReading();});
+/* Focus overlay (independent of theme/mode; session-scoped) */
+var focusBtn=document.getElementById('focusBtn'),focusExit=document.getElementById('focusExit'),lastFocusEl=null;
+function setFocus(on){var _was=document.body.classList.contains("focus-mode");document.body.classList.toggle('focus-mode',on);if(focusBtn)focusBtn.setAttribute('aria-pressed',String(on));if(on){lastFocusEl=document.activeElement;if(focusExit)focusExit.focus();}else if(lastFocusEl)lastFocusEl.focus();if(_was!==on)ceTrack("reading_mode_change",{from_mode:on?mode:"focus",to_mode:on?"focus":mode,content_id:window.CE_CONTENT_ID||undefined});}
+if(focusBtn)focusBtn.addEventListener('click',function(){setFocus(!document.body.classList.contains('focus-mode'));});
+if(focusExit)focusExit.addEventListener('click',function(){setFocus(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('focus-mode'))setFocus(false);});
+/* Settings panel */
+var sBtn=document.getElementById('settingsBtn'),sPanel=document.getElementById('settingsPanel');
+if(sBtn)sBtn.addEventListener('click',function(){var open=sPanel.hidden;sPanel.hidden=!open;sBtn.setAttribute('aria-expanded',String(open));});
+window.CE_reflow=function(){var a=currentAnchor();if(mode!=='continuous'){paginate();gotoAnchor(a);}else gotoAnchor(a);};
+window.CE_applyMode=function(m){if(m&&m!==mode)setMode(m,false);};
+var pages=[],pageIdx=0;
+function isSpread(){return window.innerWidth>=900 && (window.innerWidth/window.innerHeight)>=1.05;}
+function pageHeight(){return Math.max(320, Math.min(window.innerHeight*0.62, 760));}
+function paginate(){
+  var meas=document.createElement('div');
+  meas.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;';
+  var w = mode==='page' ? (isSpread()? Math.min(1020,window.innerWidth-32)/2-70 : Math.min(1020,window.innerWidth-32)-70) : Math.min(760,window.innerWidth-32)-70;
+  meas.style.width=Math.max(240,w)+'px';
+  var cs=getComputedStyle(document.documentElement);
+  meas.style.fontFamily=cs.getPropertyValue('--font-read')||'Georgia,serif';
+  meas.style.lineHeight=cs.getPropertyValue('--reader-lh')||'1.75';
+  var size=parseFloat(getComputedStyle(reader).fontSize)||20;
+  meas.style.fontSize=size+'px';
+  document.body.appendChild(meas);
+  pages=[]; var cur=[],h=0,limit=pageHeight()-90;
+  paras.forEach(function(html){meas.innerHTML=html;var ph=meas.offsetHeight+size*1.2;if(h+ph>limit&&cur.length){pages.push(cur);cur=[];h=0;}cur.push(html);h+=ph;});
+  if(cur.length)pages.push(cur);
+  document.body.removeChild(meas);
+  if(pageIdx>=pages.length)pageIdx=pages.length-1; if(pageIdx<0)pageIdx=0;
+}
+function step(){return (mode==='page'&&isSpread())?2:1;}
+function render(anim){
+  var pagedWrap=document.getElementById('pagedWrap'),bookStage=document.getElementById('bookStage'),comicStage=document.getElementById('comicStage');
+  if(mode==='continuous'){reader.hidden=false;pagedWrap.hidden=true;return;}
+  reader.hidden=true;pagedWrap.hidden=false;
+  paginate();
+  var info=document.getElementById('pageInfo');
+  if(mode==='page'){
+    bookStage.hidden=false;comicStage.hidden=true;
+    var book=document.getElementById('bookEl');var spread=isSpread();
+    book.className='book'+(spread?' spread':'')+(anim==='next'?' flip-next':anim==='prev'?' flip-prev':'');
+    var html='<div class="page">'+pages[pageIdx].join('')+'<span class="pageno">'+(pageIdx+1)+'</span></div>';
+    if(spread&&pages[pageIdx+1])html+='<div class="page">'+pages[pageIdx+1].join('')+'<span class="pageno">'+(pageIdx+2)+'</span></div>';
+    book.innerHTML=html;
+    info.textContent=spread&&pages[pageIdx+1]?('Pages '+(pageIdx+1)+'–'+(pageIdx+2)+' of '+pages.length):('Page '+(pageIdx+1)+' of '+pages.length);
+  }else{
+    bookStage.hidden=true;comicStage.hidden=false;
+    var cp=document.getElementById('comicPage');
+    cp.innerHTML=pages[pageIdx].join('');
+    if(anim){cp.classList.add(anim==='next'?'slide-r':'slide-l');setTimeout(function(){cp.classList.remove('slide-r','slide-l');},60);}
+    info.textContent='Page '+(pageIdx+1)+' of '+pages.length;
+  }
+  document.getElementById('prevPage').disabled=pageIdx<=0;
+  document.getElementById('nextPage').disabled=pageIdx+step()>=pages.length;
+  var bar=document.getElementById('readProgress'); if(bar)bar.style.width=((pageIdx+1)/pages.length*100)+'%';
+  try{ceProgress(Math.min(1,(pageIdx+step())/pages.length));}catch(e){}
+}
+function go(dir){var n=pageIdx+dir*step();if(n<0||n>=pages.length)return;pageIdx=n;render(dir>0?'next':'prev');}
+document.getElementById('nextPage').addEventListener('click',function(){go(1);});
+document.getElementById('prevPage').addEventListener('click',function(){go(-1);});
+document.getElementById('tapNext').addEventListener('click',function(){go(1);});
+document.getElementById('tapPrev').addEventListener('click',function(){go(-1);});
+document.addEventListener('keydown',function(e){if(mode==='continuous')return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+var tx=null;
+document.getElementById('pagedWrap').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('pagedWrap').addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)go(dx<0?1:-1);tx=null;},{passive:true});
+function setMode(m,save){var _from=mode;var a=currentAnchor();mode=m;if(save&&window.CE_prefs)CE_prefs.setMode(m);document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});gotoAnchor(a);saveReading();if(save&&_from!==m)ceTrack("reading_mode_change",{from_mode:_from,to_mode:m,content_id:window.CE_CONTENT_ID||undefined});}
+document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true);});});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var a=currentAnchor();if(mode!=='continuous')render();gotoAnchor(a);},180);});
+document.addEventListener('click',function(e){if(e.target.closest('[data-size]')){setTimeout(function(){if(mode!=='continuous')render();},30);}});
+setMode(mode,false);
+})();
+</script>
+
+<footer class="site"><div class="wrap foot">
+<div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Free to read · All rights reserved.</div>
+<div><a href="/en/dashboard/">My Journey</a> · <a href="/en/stats/">📊 Site statistics</a> · <a href="/en/about/">About &amp; privacy</a> · <a href="/adventure/">Play &amp; Discover</a> · <a href="/en/feedback/">Reader feedback</a></div>
+</div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
+<script src="/icons-data.js" defer></script>
+<script src="/reader.js?v=6ab0bd9cd859" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
+<style>.wiki-fig{margin:1.4em auto;max-width:920px}.wiki-fig-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}.wiki-fig-btn:focus-visible{outline:3px solid var(--accent,#2DD4EE);outline-offset:3px}.wiki-fig img{width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:14px;display:block;background:#05070b}.wiki-fig-btn::after{content:"⤢";position:absolute;right:.6em;bottom:.6em;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:.15em .5em;font-size:1rem}.wiki-fig figcaption{font-size:.92em;opacity:.88;margin-top:.55em;line-height:1.55}dialog.wiki-lightbox{border:0;border-radius:16px;max-width:min(1100px,94vw);max-height:92vh;overflow:auto;padding:1em;background:var(--surface,#fff);color:var(--text,#111)}dialog.wiki-lightbox::backdrop{background:rgba(0,0,0,.78)}dialog.wiki-lightbox img{max-width:100%;height:auto;border-radius:10px}</style>
+<dialog class="wiki-lightbox" id="wikiLightbox" aria-label="Image viewer"><button type="button" id="wikiLightboxClose" style="float:right">✕ Close</button><p id="wikiLightboxTitle"></p><img id="wikiLightboxImg" alt=""><p id="wikiLightboxCap"></p><p><a id="wikiLightboxSrc" href="#" target="_blank" rel="noopener">View original source</a></p></dialog>
+
+<!-- ce-wiki-nav:start --><style id="ce-wiki-nav-css">
+.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:900;display:flex;gap:6px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 8px;box-shadow:0 8px 28px rgba(10,40,90,.18);font:600 14px Inter,system-ui,sans-serif}
+.ce-wiki-nav a,.ce-wiki-nav summary{color:var(--text,#123);text-decoration:none;padding:6px 12px;border-radius:999px;cursor:pointer;list-style:none;white-space:nowrap}
+.ce-wiki-nav a:hover,.ce-wiki-nav summary:hover{background:var(--surface-muted,#eaf3fc)}
+.ce-wiki-nav details{position:relative}
+.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}
+.ce-wiki-nav details li{margin:2px 0}
+.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}
+html{scroll-behavior:smooth}
+.reader h2[id]{scroll-margin-top:90px}
+@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}
+@media print{.ce-wiki-nav{display:none}}
+</style><nav class="ce-wiki-nav" aria-label="Contents"><a href="#scrollReader">↑ Top</a><details><summary>☰ Contents</summary><ul><li><a href="#sec-1">1. Original CarboEvera definition</a></li><li><a href="#sec-2">2. Easy-to-understand explanation</a></li><li><a href="#sec-3">3. How does entity differ from existence and reality?</a></li><li><a href="#sec-4">4. How does entity differ from object?</a></li><li><a href="#sec-5">5. Entity in the history of philosophy</a></li><li><a href="#sec-6">6. Entity in Eastern philosophy</a></li><li><a href="#sec-7">7. Forms of entity</a></li><li><a href="#sec-8">8. Identity, boundary and continuity of an entity</a></li><li><a href="#sec-9">9. Entity and aspects of existence</a></li><li><a href="#sec-10">10. Subject and entity</a></li><li><a href="#sec-11">11. From entity to knowledge: the CarboEvera cognitive chain</a></li><li><a href="#sec-12">12. Common misconceptions</a></li><li><a href="#sec-13">13. CarboEvera principles for approaching entity</a></li><li><a href="#sec-14">14. CarboEvera conclusion</a></li><li><a href="#sec-15">15. References and further reading</a></li></ul></details><a href="#sec-8">Middle</a><a href="#sec-15">↓ End</a></nav><style>.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:4px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 10px;box-shadow:0 10px 30px rgba(10,40,90,.22);font-size:14px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:6px 10px;border-radius:999px;font-weight:600;cursor:pointer;list-style:none}.ce-wiki-nav details{position:relative}.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}.ce-wiki-nav details li{margin:2px 0}.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}html{scroll-behavior:smooth}.reader h2[id]{scroll-margin-top:90px}@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}@media print{.ce-wiki-nav{display:none}}</style><nav class="ce-wiki-nav" aria-label="Contents"><a href="#scrollReader">↑ Top</a><details><summary>☰ Contents</summary><ul><li><a href="#sec-1">1. Original CarboEvera definition</a></li><li><a href="#sec-2">2. Easy-to-understand explanation</a></li><li><a href="#sec-3">3. How does entity differ from existence and reality?</a></li><li><a href="#sec-4">4. How does entity differ from object?</a></li><li><a href="#sec-5">5. Entity in the history of philosophy</a></li><li><a href="#sec-6">6. Entity in Eastern philosophy</a></li><li><a href="#sec-7">7. Forms of entity</a></li><li><a href="#sec-8">8. Identity, boundary and continuity of an entity</a></li><li><a href="#sec-9">9. Entity and aspects of existence</a></li><li><a href="#sec-10">10. Subject and entity</a></li><li><a href="#sec-11">11. From entity to knowledge: the CarboEvera cognitive chain</a></li><li><a href="#sec-12">12. Common misconceptions</a></li><li><a href="#sec-13">13. CarboEvera principles for approaching entity</a></li><li><a href="#sec-14">14. CarboEvera conclusion</a></li><li><a href="#sec-15">15. References and further reading</a></li></ul></details><a href="#sec-8">Middle</a><a href="#sec-15">↓ End</a></nav></body></html>
+
+
+
+
+
+
