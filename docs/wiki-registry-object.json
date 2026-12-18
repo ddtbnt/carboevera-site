@@ -1,0 +1,29 @@
+{
+ "id": "CE-CON-000014",
+ "slug": "object",
+ "status": "PROPOSED",
+ "version": "1.0",
+ "domain": "PHILOSOPHY",
+ "disciplines": [
+  "philosophy"
+ ],
+ "titles": {
+  "vi": "Đối tượng",
+  "en": "Object",
+  "fr": "Objet"
+ },
+ "urls": {
+  "vi": "https://carboevera.com/vi/wiki/object/",
+  "en": "https://carboevera.com/en/wiki/object/",
+  "fr": "https://carboevera.com/fr/wiki/object/"
+ },
+ "related": [
+  "reality",
+  "existence",
+  "entity",
+  "subject",
+  "cognition"
+ ],
+ "updated": "2026-12-18",
+ "note": "Original CarboEvera definition, proposed, official code CE-CON-000014 assigned 2026-12-18, under review. Full original content preserved; only internal and authoritative external links and the illustration provided by Thọ added."
+}

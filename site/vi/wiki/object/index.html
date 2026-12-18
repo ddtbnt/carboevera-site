@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2583D5">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');var t=p&&p.theme;if(!t){var l=JSON.parse(localStorage.getItem('ce-prefs')||'{}');t={paper:'white',sepia:'white',night:'dark',dark:'dark',light:'white',white:'white'}[l.theme]||'blue';}var r=t;if(['blue','white','dark'].indexOf(r)<0)r={paper:'white',light:'white',sepia:'white'}[r]||'blue';document.documentElement.dataset.theme=r;document.documentElement.dataset.themePref=t;}catch(e){document.documentElement.dataset.theme='blue';}})();</script>
+<title>Đối tượng | CarboEvera</title>
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Đối tượng | CarboEvera"><meta name="twitter:description" content="Đối tượng là bất kỳ thực thể, thuộc tính, trạng thái, sự kiện, quá trình, mối quan hệ hoặc nội dung trừu tượng nào được xác định là cái mà một chủ thể, một hệ thống hoặc một hoạt động cụ thể hướng tới để nhận biết, nhận thức, quan sát, nghiên cứu, đánh giá, trao đổi hoặc tác động."><meta name="twitter:image" content="https://carboevera.com/wiki-assets/object-img-001-object.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/reader.css?v=27c3c86ecbc9"><link rel="manifest" href="/manifest.webmanifest"><script>window.CE_ROUTE_TYPE="knowledge_review";window.CE_CONTENT_ID="wiki/object";window.__CE_T0=Date.now();</script><script src="/ce-analytics.js" defer></script><script src="/analytics-config.js" defer></script><script>(function(){function entryClass(){try{var r=document.referrer;if(!r)return 'direct';return new URL(r).origin===location.origin?'internal':'external';}catch(e){return 'unknown';}}function refPath(){try{if(!document.referrer)return '';return new URL(document.referrer).pathname;}catch(e){return '';}}function entryPoint(kind){try{var rp=refPath(),cls=entryClass();if(kind==='chapter'){try{var sv=JSON.parse(localStorage.getItem('carboevera.reading.v1')||'{}');var cur=sv[location.pathname];if(cur&&cur.anchor>0)return 'resume';}catch(e){}}if(cls==='direct')return 'direct';if(cls!=='internal')return kind==='preface'?'other':undefined;if(kind==='preface'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/read/')>=0)return 'read_hub';if(rp.indexOf('/ages/')>=0)return 'volume_page';return 'nav';}if(kind==='volume'){if(/^\/(en|vi|fr)\/$/.test(rp))return 'home';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return 'other';}if(kind==='chapter'){if(rp.indexOf('/ages/')>=0)return 'volume_page';if(rp.indexOf('/sagas/')>=0)return 'saga_page';if(rp.indexOf('/read/')>=0)return 'read_hub';return undefined;}return undefined;}catch(e){return undefined;}}function curMode(){try{if(document.body&&document.body.classList.contains('focus-mode'))return 'focus';var p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(p&&p.reader&&['continuous','page','comic'].indexOf(p.reader.mode)>=0)return p.reader.mode;}catch(e){}return 'continuous';}function track(n,p){try{if(!window.CEAnalytics)return;CEAnalytics.track(n,p);}catch(e){}}window.addEventListener('DOMContentLoaded',function(){try{if(!window.CEAnalytics)return;var cfg=window.CE_ANALYTICS_CONFIG||{enabled:false,endpoint:'',events:{},sampleRate:1};CEAnalytics.init({enabled:cfg.enabled===true,endpoint:cfg.endpoint||'',events:cfg.events||{},sampleRate:(typeof cfg.sampleRate==='number'?cfg.sampleRate:1),locale:document.documentElement.lang||'en'});var rt=window.CE_ROUTE_TYPE||'other',cid=window.CE_CONTENT_ID||undefined;track('page_view',{route_type:rt,content_id:cid,entry_class:entryClass()});if(rt==='preface'){var pp={};var pe=entryPoint('preface');if(pe)pp.entry_point=pe;track('preface_open',pp);}else if(rt==='volume'){var vp={content_id:cid};var ve=entryPoint('volume');if(ve)vp.entry_point=ve;track('volume_open',vp);}else if(rt==='read'){var cp={content_id:cid,reading_mode:curMode()};var ce=entryPoint('chapter');if(ce)cp.entry_point=ce;track('chapter_open',cp);}document.addEventListener('click',function(ev){try{var a=(ev.target&&ev.target.closest)?ev.target.closest('a[data-pdf],a[href$=".pdf"]'):null;if(!a)return;var kind=a.getAttribute('data-pdf-kind');if(!kind){kind=(rt==='preface'?'preface':rt==='read'?'chapter':rt==='volume'?'volume':undefined);}var pl={content_id:(a.getAttribute('data-pdf')||cid)};if(kind)pl.pdf_kind=kind;track('pdf_download_click',pl);}catch(e){}});var ob=document.getElementById('ceAnalyticsOptOutBtn');if(ob){var paint=function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}ob.setAttribute('aria-pressed',String(off));var lbl=off?ob.getAttribute('data-label-on'):ob.getAttribute('data-label-off');if(lbl)ob.textContent=lbl;var st=document.getElementById('ceAnalyticsOptOutStatus');if(st){var s=off?ob.getAttribute('data-status-off'):ob.getAttribute('data-status-on');if(s)st.textContent=s;}}catch(e){}};paint();ob.addEventListener('click',function(){try{var off=false;try{off=localStorage.getItem('ce-analytics-optout')==='1';}catch(e){}try{if(off){localStorage.removeItem('ce-analytics-optout');}else{localStorage.setItem('ce-analytics-optout','1');if(window.CEAnalytics)CEAnalytics.setEnabled(false);}}catch(e){}paint();}catch(e){}});}}catch(e){}});})();</script>
+<meta name="robots" content="index,follow"><link rel="stylesheet" href="/knowledge-review.css"><meta name="ce:depth-classification" content="L0 L1 L2 L3 L4 L5"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTerm", "@id": "https://carboevera.com/vi/wiki/object/#CE-CON-000013", "name": "Đối tượng", "description": "Đối tượng là quá trình và năng lực mà một chủ thể tiếp nhận, chọn lọc, xử lý, tổ chức, lưu giữ, diễn giải và sử dụng thông tin về bản thân, môi trường và các mối quan hệ giữa chúng.", "inDefinedTermSet": "https://carboevera.com/vi/wiki/", "termCode": "CE-CON-000013", "version": "1.0"}</script><meta name="keywords" content="object, nhận thức, epistemology, cognitive science, CarboEvera"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CarboEvera", "item": "https://carboevera.com/vi/"}, {"@type": "ListItem", "position": 2, "name": "Wiki", "item": "https://carboevera.com/vi/wiki/"}, {"@type": "ListItem", "position": 3, "name": "Đối tượng", "item": "https://carboevera.com/vi/wiki/object/"}]}</script><meta property="og:title" content="Đối tượng | CarboEvera"><meta property="og:description" content="Đối tượng là bất kỳ thực thể, thuộc tính, trạng thái, sự kiện, quá trình, mối quan hệ hoặc nội dung trừu tượng nào được xác định là cái mà một chủ thể, một hệ thống hoặc một hoạt động cụ thể hướng tới để nhận biết, nhận thức, quan sát, nghiên cứu, đánh giá, trao đổi hoặc tác động."><meta property="og:image" content="https://carboevera.com/wiki-assets/object-img-001-object.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1344"><meta property="og:image:height" content="756"><meta property="og:image:alt" content="Tranh màu nước: đứa trẻ có cánh cầm kính lúp quan sát mầm cây, giọt nước, tinh thể và hóa thạch trên đảo nổi, bên đèn lồng, sách mở và kính thiên văn hướng về Sao Thổ và sao chổi"><meta property="og:url" content="https://carboevera.com/vi/wiki/object/"><meta property="og:type" content="article"><meta name="description" content="Đối tượng là bất kỳ thực thể, thuộc tính, trạng thái, sự kiện, quá trình, mối quan hệ hoặc nội dung trừu tượng nào được xác định là cái mà một chủ thể, một hệ thống hoặc một hoạt động cụ thể hướng tới để nhận biết, nhận thức, quan sát, nghiên cứu, đánh giá, trao đổi hoặc tác động."><meta property="og:locale" content="vi_VN"><style>.reader .ce-wiki-list{margin:.4em 0 1em 1.2em;padding:0;list-style:disc}.reader .ce-wiki-list li{margin:.35em 0;line-height:1.65}</style><link rel="canonical" href="https://carboevera.com/vi/wiki/object/"><link rel="alternate" hreflang="vi" href="https://carboevera.com/vi/wiki/object/"><link rel="alternate" hreflang="en" href="https://carboevera.com/en/wiki/object/"><link rel="alternate" hreflang="fr" href="https://carboevera.com/fr/wiki/object/"><link rel="alternate" hreflang="x-default" href="https://carboevera.com/en/wiki/object/"></head>
+<body class="knowledge-page" data-era="brand">
+<a class="skip-link" href="#main">Bỏ qua, đến phần nội dung</a>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/vi/">Carbo<span>Evera</span></a>
+<nav aria-label="Điều hướng chính">
+<span class="has-menu desk"><button class="menu-btn" id="megaBtn" aria-haspopup="true" aria-expanded="false">Thư viện ▾</button>
+<div class="mega" id="megaMenu" role="menu" aria-label="Thư viện"><div class="mega-head"><span class="t">📚 Thư viện</span><span class="s">10 tập · 30 hồi · 4,54 tỷ năm</span><button class="x" id="megaClose" aria-label="Đóng menu thư viện">✕</button></div><div class="mega-grid"><a class="mega-preface" href="/vi/preface/">📖 Lời tựa — đọc trước</a><div class="mega-vol" style="--era:#7C5CFF"><a href="/vi/ages/vol-000/"><img class="vic" data-icon="vol-000" alt="" width="76" height="76"><span><span class="vn">Tập 1 · Trước Trái Đất</span><span class="vw">4,6 tỷ năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-001/"><b>1</b>Ngôi sao đã tạo nên chúng ta</a></li><li><a href="/vi/sagas/saga-002/"><b>2</b>Bụi tụ lại</a></li><li><a href="/vi/sagas/saga-003/"><b>3</b>Mặt Trời vàng non trẻ</a></li></ul></div><div class="mega-vol" style="--era:#E4572E"><a href="/vi/ages/vol-001/"><img class="vic" data-icon="vol-001" alt="" width="76" height="76"><span><span class="vn">Tập 2 · Hỏa Thành (Hadean)</span><span class="vw">4,6 – 4,0 tỷ năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-004/"><b>4</b>Thế giới nóng chảy</a></li><li><a href="/vi/sagas/saga-005/"><b>5</b>Khi đại dương rơi xuống</a></li><li><a href="/vi/sagas/saga-006/"><b>6</b>Bờ biển yên tĩnh đầu tiên</a></li></ul></div><div class="mega-vol" style="--era:#2EA6C9"><a href="/vi/ages/vol-002/"><img class="vic" data-icon="vol-002" alt="" width="76" height="76"><span><span class="vn">Tập 3 · Thái Cổ (Archean)</span><span class="vw">4,0 – 2,5 tỷ năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-007/"><b>7</b>Biển nông ấm áp</a></li><li><a href="/vi/sagas/saga-008/"><b>8</b>Bản sao đầu tiên</a></li><li><a href="/vi/sagas/saga-009/"><b>9</b>Thảm xanh</a></li></ul></div><div class="mega-vol" style="--era:#5B8DEF"><a href="/vi/ages/vol-003/"><img class="vic" data-icon="vol-003" alt="" width="76" height="76"><span><span class="vn">Tập 4 · Nguyên Sinh (Proterozoic)</span><span class="vw">2,5 tỷ – 541 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-010/"><b>10</b>Hơi thở vĩ đại</a></li><li><a href="/vi/sagas/saga-011/"><b>11</b>Tế bào trong tế bào</a></li><li><a href="/vi/sagas/saga-012/"><b>12</b>Thế giới đóng băng</a></li></ul></div><div class="mega-vol" style="--era:#4CAF7D"><a href="/vi/ages/vol-004/"><img class="vic" data-icon="vol-004" alt="" width="76" height="76"><span><span class="vn">Tập 5 · Cổ Sinh (Paleozoic)</span><span class="vw">541 – 252 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-013/"><b>13</b>Vỏ và đôi mắt đầu tiên</a></li><li><a href="/vi/sagas/saga-014/"><b>14</b>Những khu rừng đầu tiên</a></li><li><a href="/vi/sagas/saga-015/"><b>15</b>Bàn chân trên bờ</a></li></ul></div><div class="mega-vol" style="--era:#D9A441"><a href="/vi/ages/vol-005/"><img class="vic" data-icon="vol-005" alt="" width="76" height="76"><span><span class="vn">Tập 6 · Trung Sinh (Mesozoic)</span><span class="vw">252 – 66 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-016/"><b>16</b>Thời của những người khổng lồ</a></li><li><a href="/vi/sagas/saga-017/"><b>17</b>Đôi cánh</a></li><li><a href="/vi/sagas/saga-018/"><b>18</b>Ngày bầu trời sụp xuống</a></li></ul></div><div class="mega-vol" style="--era:#E07B39"><a href="/vi/ages/vol-006/"><img class="vic" data-icon="vol-006" alt="" width="76" height="76"><span><span class="vn">Tập 7 · kỷ Paleogen</span><span class="vw">66 – 23 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-019/"><b>19</b>Nhỏ bé và ấm áp</a></li><li><a href="/vi/sagas/saga-020/"><b>20</b>Rừng trở lại</a></li><li><a href="/vi/sagas/saga-021/"><b>21</b>Những loài linh trưởng đầu tiên</a></li></ul></div><div class="mega-vol" style="--era:#B59A5B"><a href="/vi/ages/vol-007/"><img class="vic" data-icon="vol-007" alt="" width="76" height="76"><span><span class="vn">Tập 8 · kỷ Neogen</span><span class="vw">23 – 2,6 triệu năm trước</span></span></a><ul><li><a href="/vi/sagas/saga-022/"><b>22</b>Đồng cỏ lan rộng</a></li><li><a href="/vi/sagas/saga-023/"><b>23</b>Đứng thẳng dậy</a></li><li><a href="/vi/sagas/saga-024/"><b>24</b>Loài vượn tò mò</a></li></ul></div><div class="mega-vol" style="--era:#4E9BD8"><a href="/vi/ages/vol-008/"><img class="vic" data-icon="vol-008" alt="" width="76" height="76"><span><span class="vn">Tập 9 · kỷ Đệ Tứ</span><span class="vw">2,6 triệu năm trước – hôm nay</span></span></a><ul><li><a href="/vi/sagas/saga-025/"><b>25</b>Lửa và băng</a></li><li><a href="/vi/sagas/saga-026/"><b>26</b>Những người kể chuyện</a></li><li><a href="/vi/sagas/saga-027/"><b>27</b>Đứa trẻ của những vì sao</a></li></ul></div><div class="mega-vol" style="--era:#6C7BFF"><a href="/vi/ages/vol-009/"><img class="vic" data-icon="vol-009" alt="" width="76" height="76"><span><span class="vn">Tập 10 · Loài người và những chân trời xa</span><span class="vw">Hôm nay – ngày mai</span></span></a><ul><li><a href="/vi/sagas/saga-028/"><b>28</b>Thế giới đan dệt</a></li><li><a href="/vi/sagas/saga-029/"><b>29</b>Những người gìn giữ</a></li><li><a href="/vi/sagas/saga-030/"><b>30</b>Xa hơn nữa</a></li></ul></div></div></div></span>
+<a class="desk" href="/vi/read/">Đọc</a><a class="desk" href="/vi/learn/">Học</a><a class="desk" href="/vi/adventure/">Chơi &amp; Khám phá</a><a class="desk" href="/vi/feedback/">Góp ý</a><a class="desk" href="/vi/about/">Giới thiệu</a>
+<a data-knowledge-review class="desk" href="/vi/wiki/">Bách khoa tri thức</a><a class="desk" href="/vi/observatory/">Tản mạn</a><span class="theme-wrap"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Chọn chủ đề">🎨 <span class="tlabel">Chủ đề</span> <span aria-hidden="true">▾</span></button>
+<span class="theme-menu" id="themeMenu" role="menu" aria-label="Chọn chủ đề">
+<button role="menuitemradio" aria-checked="false" data-theme-opt="blue"><span class="sw" style="background:#38BDF8"></span>Xanh cổ điển<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="white"><span class="sw" style="background:#FFFFFF"></span>Trắng<span class="check" aria-hidden="true"></span></button><button role="menuitemradio" aria-checked="false" data-theme-opt="dark"><span class="sw" style="background:#111827"></span>Tối<span class="check" aria-hidden="true"></span></button>
+</span></span>
+<span class="flag-wrap"><button class="flag-btn" id="flagBtn" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> VI <span aria-hidden="true">▾</span></button>
+<span class="flag-menu" id="flagMenu" role="menu" aria-label="Chọn ngôn ngữ">
+<a href="/en/wiki/object/" data-ce-lang="en"><img class="flag-img" data-icon="flag-us" alt="" width="26" height="26"> English (US)</a>
+<a href="/vi/wiki/object/" data-ce-lang="vi" aria-current="true"><img class="flag-img" data-icon="flag-vi" alt="" width="26" height="26"> Tiếng Việt</a>
+<a href="/fr/wiki/object/" data-ce-lang="fr"><img class="flag-img" data-icon="flag-fr" alt="" width="26" height="26"> Français (FR)</a>
+<hr class="lang-div">
+<div class="lang-soon-label">Sắp ra mắt</div>
+<span class="lang-soon">🇨🇳 简体中文</span>
+<span class="lang-soon">🇯🇵 日本語</span>
+<a class="lang-vote" href="/vi/feedback/">Bình chọn ngôn ngữ tiếp theo →</a>
+</span></span>
+<button class="burger" id="burgerBtn" aria-label="Mở menu" aria-expanded="false">☰</button>
+</nav></div></header>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+<button class="menu-btn" id="drawerClose" style="float:right;font-size:1.3rem" aria-label="Đóng menu">✕</button>
+<p class="ce-chrome-title" style="margin-top:0">CarboEvera</p><a href="/vi/wiki/">Bách khoa tri thức</a><a href="/vi/observatory/">Tản mạn</a>
+<a href="/vi/">Trang chủ thư viện</a><a href="/vi/preface/">📖 Lời tựa — đọc trước</a><a href="/vi/read/">Phòng đọc</a><a href="/vi/adventure/">Chơi &amp; Khám phá</a><a href="/vi/dashboard/">🌱 Hành trình của tôi</a><a href="/vi/about/">Giới thiệu</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-000" alt="" width="44" height="44">Tập 1 — Trước Trái Đất</p><a href="/vi/ages/vol-000/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-001/">1. Ngôi sao đã tạo nên chúng ta</a><a class="saga" href="/vi/sagas/saga-002/">2. Bụi tụ lại</a><a class="saga" href="/vi/sagas/saga-003/">3. Mặt Trời vàng non trẻ</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-001" alt="" width="44" height="44">Tập 2 — Hỏa Thành (Hadean)</p><a href="/vi/ages/vol-001/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-004/">4. Thế giới nóng chảy</a><a class="saga" href="/vi/sagas/saga-005/">5. Khi đại dương rơi xuống</a><a class="saga" href="/vi/sagas/saga-006/">6. Bờ biển yên tĩnh đầu tiên</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-002" alt="" width="44" height="44">Tập 3 — Thái Cổ (Archean)</p><a href="/vi/ages/vol-002/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-007/">7. Biển nông ấm áp</a><a class="saga" href="/vi/sagas/saga-008/">8. Bản sao đầu tiên</a><a class="saga" href="/vi/sagas/saga-009/">9. Thảm xanh</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-003" alt="" width="44" height="44">Tập 4 — Nguyên Sinh (Proterozoic)</p><a href="/vi/ages/vol-003/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-010/">10. Hơi thở vĩ đại</a><a class="saga" href="/vi/sagas/saga-011/">11. Tế bào trong tế bào</a><a class="saga" href="/vi/sagas/saga-012/">12. Thế giới đóng băng</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-004" alt="" width="44" height="44">Tập 5 — Cổ Sinh (Paleozoic)</p><a href="/vi/ages/vol-004/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-013/">13. Vỏ và đôi mắt đầu tiên</a><a class="saga" href="/vi/sagas/saga-014/">14. Những khu rừng đầu tiên</a><a class="saga" href="/vi/sagas/saga-015/">15. Bàn chân trên bờ</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-005" alt="" width="44" height="44">Tập 6 — Trung Sinh (Mesozoic)</p><a href="/vi/ages/vol-005/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-016/">16. Thời của những người khổng lồ</a><a class="saga" href="/vi/sagas/saga-017/">17. Đôi cánh</a><a class="saga" href="/vi/sagas/saga-018/">18. Ngày bầu trời sụp xuống</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-006" alt="" width="44" height="44">Tập 7 — kỷ Paleogen</p><a href="/vi/ages/vol-006/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-019/">19. Nhỏ bé và ấm áp</a><a class="saga" href="/vi/sagas/saga-020/">20. Rừng trở lại</a><a class="saga" href="/vi/sagas/saga-021/">21. Những loài linh trưởng đầu tiên</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-007" alt="" width="44" height="44">Tập 8 — kỷ Neogen</p><a href="/vi/ages/vol-007/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-022/">22. Đồng cỏ lan rộng</a><a class="saga" href="/vi/sagas/saga-023/">23. Đứng thẳng dậy</a><a class="saga" href="/vi/sagas/saga-024/">24. Loài vượn tò mò</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-008" alt="" width="44" height="44">Tập 9 — kỷ Đệ Tứ</p><a href="/vi/ages/vol-008/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-025/">25. Lửa và băng</a><a class="saga" href="/vi/sagas/saga-026/">26. Những người kể chuyện</a><a class="saga" href="/vi/sagas/saga-027/">27. Đứa trẻ của những vì sao</a><p class="ce-chrome-title"><img class="vol-icon" data-icon="vol-009" alt="" width="44" height="44">Tập 10 — Loài người và những chân trời xa</p><a href="/vi/ages/vol-009/">Trang tập truyện</a><a class="saga" href="/vi/sagas/saga-028/">28. Thế giới đan dệt</a><a class="saga" href="/vi/sagas/saga-029/">29. Những người gìn giữ</a><a class="saga" href="/vi/sagas/saga-030/">30. Xa hơn nữa</a>
+</aside>
+
+<main id="main"><section class="block"><div class="wrap"><p><a href="/vi/wiki/">Encyclopedia</a> · <a href="/vi/observatory/">Observatory</a> · <a href="/en/wiki/object/">English</a></p><p class="eyebrow knowledge-kicker">Đề xuất định nghĩa gốc · 1.0</p><h1 class="sec knowledge-title">Đối tượng</h1><div class="resume-banner" id="resumeBanner" hidden><span id="resumeText"></span><button class="btn btn-gold" id="resumeBtn" type="button">Đọc tiếp</button><button class="btn btn-ink" id="resumeDismiss" type="button">Đọc từ đầu</button></div>
+<div class="controls" role="group" aria-label="Cài đặt đọc">
+<span class="mode-switch" role="group" aria-label="Chế độ đọc">
+<button data-mode="continuous" aria-pressed="true">📜 Cuộn</button>
+<button data-mode="page" aria-pressed="false">📖 Trang</button>
+<button data-mode="comic" aria-pressed="false">🗨️ Tranh</button>
+</span>
+<button id="focusBtn" aria-pressed="false">🎯 Tập trung</button>
+<button id="bookmarkBtn" aria-pressed="false">🔖 Đánh dấu</button>
+<button id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel">Aa Cài đặt</button>
+</div>
+<div class="settings-panel" id="settingsPanel" hidden>
+<div class="row"><span class="lbl">Chủ đề</span><button data-set-theme="blue">Xanh cổ điển</button><button data-set-theme="white">Trắng</button><button data-set-theme="dark">Tối</button></div>
+<div class="row"><span class="lbl">Cỡ chữ</span><button data-size="-1" aria-label="Chữ nhỏ hơn">A−</button><span id="scaleVal">100%</span><button data-size="1" aria-label="Chữ lớn hơn">A+</button><button data-rset="scale" data-rval="auto">Tự động</button></div>
+<div class="row"><span class="lbl">Giãn dòng</span><button data-rset="lineHeight" data-rval="compact">Hẹp</button><button data-rset="lineHeight" data-rval="comfortable">Vừa</button><button data-rset="lineHeight" data-rval="relaxed">Rộng</button></div>
+<div class="row"><span class="lbl">Độ rộng đọc</span><button data-rset="width" data-rval="narrow">Hẹp</button><button data-rset="width" data-rval="comfortable">Vừa</button><button data-rset="width" data-rval="wide">Rộng</button></div>
+<div class="row"><span class="lbl">Kiểu chữ</span><button data-rset="fontFamily" data-rval="serif">Serif</button><button data-rset="fontFamily" data-rval="sans">Sans</button></div>
+<div class="row"><span class="lbl">Đặt lại</span><button data-reset="reading">Đặt lại cài đặt đọc</button><button data-reset="theme">Đặt lại chủ đề</button><button data-reset="all">Đặt lại toàn bộ giao diện</button></div>
+</div>
+<button class="btn btn-gold focus-exit" id="focusExit" type="button">Thoát chế độ tập trung (Esc)</button>
+<div class="progress" aria-hidden="true"><i id="readProgress"></i></div>
+<div id="pagedWrap" hidden>
+<div class="book-stage" id="bookStage"><div class="book" id="bookEl"></div></div>
+<div class="comic-stage" id="comicStage" hidden>
+<button class="tapzone left" id="tapPrev" aria-label="Trang trước"></button>
+<div class="comic-page" id="comicPage"></div>
+<button class="tapzone right" id="tapNext" aria-label="Trang sau"></button>
+</div>
+<div class="read-nav">
+<button id="prevPage">← Trước</button>
+<span id="pageInfo" role="status">Trang 1</span>
+<button id="nextPage">Tiếp →</button>
+</div>
+</div>
+<article class="reader" id="scrollReader">
+<p><strong>Mã thuật ngữ:</strong> CE-CON-000014 <em>(mã chính thức cấp ngày 18/12/2026)</em><br>
+<strong>Phiên bản:</strong> 1.0 – Đề xuất định nghĩa gốc CarboEvera<br>
+<strong>Lĩnh vực:</strong> Triết học · Bản thể luận · Đối tượng luận · Logic học · Khoa học · Khoa học xã hội<br>
+<strong>Trạng thái nhận thức:</strong> Định nghĩa tổng hợp do CarboEvera đề xuất; được xây dựng trên cơ sở đối chiếu các quan điểm triết học và khoa học hiện có.<br>
+<strong>Thuật ngữ tiếng Anh:</strong> Object<br>
+<strong>Khái niệm nền tảng liên quan:</strong> Reality · Existence · Entity · Subject · Đối tượng · Relation</p>
+<hr>
+<h2 id="sec-1">1. ĐỊNH NGHĨA GỐC CARBOEVERA</h2>
+<h3>Original Definition</h3>
+<p><strong>Đối tượng là bất kỳ thực thể, thuộc tính, trạng thái, sự kiện, quá trình, mối quan hệ hoặc nội dung trừu tượng nào được xác định là cái mà một chủ thể, một hệ thống hoặc một hoạt động cụ thể hướng tới để nhận biết, nhận thức, quan sát, nghiên cứu, đánh giá, trao đổi hoặc tác động.</strong></p>
+<p>Đối tượng có thể tồn tại độc lập với hoạt động hướng tới nó, hoặc chỉ tồn tại dưới dạng nội dung được hình dung, giả định, mô hình hóa hay kiến tạo trong tư duy và các hệ thống biểu tượng. Việc một cái gì đó trở thành đối tượng không đồng nghĩa với việc nó được nhận thức đầy đủ, được hiểu chính xác hoặc nhất thiết phải tồn tại trong hiện thực khách quan.</p>
+<h3>Giải thích định nghĩa</h3>
+<p>Định nghĩa này được CarboEvera xây dựng trên ba nguyên tắc:</p>
+<p><strong>Thứ nhất, đối tượng không bị giới hạn trong vật thể.</strong></p>
+<p>Một ngọn núi có thể là đối tượng nghiên cứu địa chất. Nhưng nhiệt độ của ngọn núi, sự biến đổi địa hình, quá trình xói mòn hay mối quan hệ giữa lượng mưa và sạt lở cũng có thể là đối tượng nghiên cứu.</p>
+<p>Đối tượng có thể là:</p>
+<ul><li>Một thực thể: con người, hành tinh, tế bào.</li><li>Một thuộc tính: khối lượng, nhiệt độ, màu sắc.</li><li>Một trạng thái: cân bằng, chuyển động, ổn định.</li><li>Một sự kiện: va chạm, động đất, tuyệt chủng.</li><li>Một quá trình: tiến hóa, sinh trưởng, hình thành sao.</li><li>Một mối quan hệ: lực hấp dẫn, quan hệ nhân quả, quan hệ xã hội.</li><li>Một nội dung trừu tượng: số học, giả thuyết, mô hình, ý tưởng.</li></ul>
+<p><strong>Thứ hai, đối tượng không cần chủ thể mới có thể tồn tại.</strong></p>
+<p>Trái Đất đã tồn tại trước khi có con người. Các quá trình địa chất đã diễn ra trước khi xuất hiện khoa học địa chất. Con người không tạo ra những hiện tượng đó chỉ bằng việc quan sát chúng.</p>
+<p>Tuy nhiên, khi một chủ thể hướng hoạt động nhận thức vào Trái Đất, Trái Đất trở thành đối tượng nhận thức của chủ thể ấy.</p>
+<p><strong>Thứ ba, đối tượng phụ thuộc vào phạm vi và mục đích của hoạt động đang xét.</strong></p>
+<p>Cùng một thực thể có thể trở thành nhiều đối tượng khác nhau tùy theo câu hỏi và phương diện được nghiên cứu.</p>
+<p>Ví dụ, Trái Đất có thể là:</p>
+<ul><li>Đối tượng của thiên văn học khi nghiên cứu chuyển động quanh Mặt Trời.</li><li>Đối tượng của địa chất học khi nghiên cứu cấu trúc bên trong.</li><li>Đối tượng của sinh học khi nghiên cứu môi trường sống.</li><li>Đối tượng của khí hậu học khi nghiên cứu hệ thống khí hậu.</li><li>Đối tượng của triết học khi đặt câu hỏi về vị trí của con người trong hiện thực.</li></ul>
+<p>Như vậy, đối tượng không chỉ được xác định bởi cái đang được hướng tới, mà còn bởi quan hệ giữa cái đó với chủ thể, hoạt động, câu hỏi và phạm vi xem xét.</p>
+<p><strong>Lưu ý về tính chất của định nghĩa:</strong> Đây là định nghĩa tổng hợp do CarboEvera đề xuất nhằm thống nhất cách sử dụng thuật ngữ trong hệ thống tri thức. Không nên xem đây là định nghĩa duy nhất được mọi trường phái triết học hoặc ngành khoa học chấp nhận.</p>
+<hr>
+<h2 id="sec-2">2. GIẢI THÍCH BẰNG NGÔN NGỮ ĐƠN GIẢN</h2>
+<h3>In Simple Words</h3>
+<p>Hãy tưởng tượng em đang đứng trước một cái cây.</p>
+<p>Em nhìn thấy cái cây. Em muốn biết nó cao bao nhiêu, vì sao lá đổi màu, rễ hút nước như thế nào và nó có thể sống được bao lâu.</p>
+<p>Trong tình huống này:</p>
+<ul><li>Em là <strong>Chủ thể (Subject)</strong>.</li><li>Việc em tìm hiểu là một phần của <strong>Đối tượng (Đối tượng)</strong>.</li><li>Cái cây là <strong>Đối tượng (Object)</strong>.</li><li>Chiều cao, màu lá, cấu tạo rễ là những phương diện hoặc thuộc tính được em tìm hiểu.</li><li>Mối liên hệ giữa rễ và nước, giữa ánh sáng và sự phát triển của cây là những <strong>Mối quan hệ (Relations)</strong>.</li></ul>
+<p>Nhưng có một điều thú vị.</p>
+<p>Cái cây vẫn tồn tại và tiếp tục phát triển ngay cả khi em quay lưng bỏ đi. Nó không cần em nhìn thì mới có mặt.</p>
+<p>Chỉ khi em hướng sự chú ý hoặc hoạt động tìm hiểu vào nó, cái cây mới trở thành đối tượng trong hoạt động nhận thức của em.</p>
+<p>Một ví dụ khác:</p>
+<p>Em nghe kể về một con rồng trong truyện cổ tích.</p>
+<p>Con rồng có thể trở thành đối tượng của trí tưởng tượng, hội họa, văn học hoặc nghiên cứu văn hóa. Nhưng việc nó xuất hiện trong suy nghĩ và câu chuyện không chứng minh rằng nó tồn tại như một sinh vật trong thế giới vật chất.</p>
+<p><strong>Vì vậy, hãy nhớ: Đối tượng là cái mà chúng ta hướng tới để tìm hiểu hoặc tác động; nhưng không phải mọi đối tượng đều là vật thể có thật ngoài thế giới.</strong></p>
+<hr>
+<!-- WIKI_IMAGE:OBJECT-IMG-001 --><figure class="wiki-fig" data-image-id="OBJECT-IMG-001"><button type="button" class="wiki-fig-btn" data-lightbox="OBJECT-IMG-001" aria-label="Phóng to ảnh: Chủ thể quan sát đối tượng"><img src="/wiki-assets/object-img-001-object.webp" alt="Tranh màu nước: đứa trẻ có cánh cầm kính lúp quan sát mầm cây, giọt nước, tinh thể và hóa thạch trên đảo nổi, bên đèn lồng, sách mở và kính thiên văn hướng về Sao Thổ và sao chổi" loading="lazy" title="Chủ thể quan sát đối tượng" width="1344" height="756"></button><figcaption><strong>Chủ thể quan sát đối tượng.</strong> Đứa trẻ có cánh cầm kính lúp hướng về mầm cây, giọt nước, tinh thể và hóa thạch, trong khi kính thiên văn hướng tới Sao Thổ và sao chổi: cùng một chủ thể có thể hướng hoạt động nhận thức tới nhiều đối tượng khác nhau, từ vật thể gần gũi đến thiên thể xa xôi. Minh họa CarboEvera do Thọ cung cấp.</figcaption></figure><h2 id="sec-3">3. PHÂN TÍCH KHÁI NIỆM</h2>
+<h3>Understanding the Concept</h3>
+<h3>3.1. Đối tượng không đồng nghĩa với vật thể</h3>
+<p>Trong ngôn ngữ thông thường, khi nói đến đối tượng, chúng ta thường nghĩ đến một vật hoặc một người cụ thể.</p>
+<p>Tuy nhiên, trong triết học và khoa học, phạm vi của đối tượng rộng hơn nhiều.</p>
+<p>Ví dụ:</p>
+<table><thead><tr><th>Cái được nghiên cứu</th><th>Loại đối tượng</th></tr></thead><tbody><tr><td>Mặt Trăng</td><td>Thực thể</td></tr><tr><td>Khối lượng Mặt Trăng</td><td>Thuộc tính</td></tr><tr><td>Trạng thái quay của Mặt Trăng</td><td>Trạng thái</td></tr><tr><td>Một vụ va chạm thiên thể</td><td>Sự kiện</td></tr><tr><td>Quá trình hình thành Mặt Trăng</td><td>Quá trình</td></tr><tr><td>Quan hệ hấp dẫn giữa Trái Đất và Mặt Trăng</td><td>Mối quan hệ</td></tr><tr><td>Mô hình toán học mô tả quỹ đạo</td><td>Đối tượng trừu tượng trong nghiên cứu</td></tr></tbody></table>
+<p>Nếu đồng nhất đối tượng với vật thể, chúng ta sẽ bỏ sót phần lớn những gì khoa học thực sự nghiên cứu.</p>
+<p>Một nhà vật lý có thể không nghiên cứu một vật thể cụ thể, mà nghiên cứu một trường, một dạng tương tác, một quy luật hoặc một đại lượng toán học.</p>
+<p>Một nhà sử học có thể nghiên cứu một sự kiện đã kết thúc từ hàng nghìn năm trước.</p>
+<p>Một nhà toán học có thể nghiên cứu những cấu trúc trừu tượng không phải là vật thể vật chất.</p>
+<p>Do đó, <strong>vật thể chỉ là một trong nhiều dạng có thể trở thành đối tượng</strong>.</p>
+<h3>3.2. Hai cách sử dụng khái niệm Đối tượng</h3>
+<p>Để tránh nhầm lẫn, CarboEvera phân biệt hai cách sử dụng chính.</p>
+<p><strong>A. Đối tượng theo nghĩa bản thể luận (Ontological Object)</strong></p>
+<p>Đây là cách tiếp cận xem xét đối tượng như một cái gì đó thuộc phạm vi tồn tại hoặc được giả định là tồn tại.</p>
+<p>Ví dụ:</p>
+<ul><li>Một ngôi sao.</li><li>Một nguyên tử.</li><li>Một con người.</li><li>Một cấu trúc toán học, tùy theo lập trường bản thể luận.</li><li>Một sự kiện đã xảy ra.</li></ul>
+<p>Ở cách sử dụng này, câu hỏi trung tâm là:</p>
+<p><em>Đối tượng là gì? Nó có tồn tại không? Nó tồn tại theo cách nào?</em></p>
+<p><strong>B. Đối tượng theo nghĩa quan hệ – hoạt động (Relational or Intentional Object)</strong></p>
+<p>Đây là cái được một chủ thể hoặc hệ thống hướng tới trong một hoạt động cụ thể.</p>
+<p>Ví dụ:</p>
+<ul><li>Một nhà thiên văn quan sát một ngôi sao.</li><li>Một bác sĩ đánh giá tình trạng của bệnh nhân.</li><li>Một nhà nghiên cứu khảo sát một hiện tượng xã hội.</li><li>Một người tưởng tượng về một thế giới chưa từng tồn tại.</li><li>Một hệ thống AI xử lý một tập dữ liệu.</li></ul>
+<p>Ở cách sử dụng này, câu hỏi trung tâm là:</p>
+<p><em>Cái gì đang được hướng tới trong hoạt động này?</em></p>
+<p>Hai cách sử dụng có thể giao nhau nhưng không hoàn toàn đồng nhất.</p>
+<p>Một ngôi sao thực sự tồn tại và có thể là đối tượng quan sát. Một con rồng tưởng tượng có thể là đối tượng của tư duy, nhưng không vì vậy mà trở thành một sinh vật thực sự tồn tại trong thế giới vật chất.</p>
+<h3>3.3. Đối tượng và sự tồn tại</h3>
+<p>Một điểm quan trọng trong bản thể luận là cần phân biệt:</p>
+<ul><li>Cái đang tồn tại.</li><li>Cái từng tồn tại.</li><li>Cái có thể tồn tại.</li><li>Cái được giả định là tồn tại.</li><li>Cái chỉ tồn tại trong tưởng tượng hoặc một hệ thống biểu tượng.</li></ul>
+<p>Không phải mọi thứ được gọi tên đều tồn tại trong hiện thực.</p>
+<p>Ví dụ:</p>
+<p>Khi nghiên cứu một hành tinh ngoài Hệ Mặt Trời, nhà khoa học có thể đặt giả thuyết về một hành tinh chưa được quan sát trực tiếp. Hành tinh đó là đối tượng của giả thuyết và hoạt động tìm kiếm, nhưng sự tồn tại của nó vẫn cần bằng chứng.</p>
+<p>Tương tự, một nhân vật trong tiểu thuyết có thể là đối tượng nghiên cứu văn học, nhưng không phải vì vậy mà nhân vật ấy tồn tại như một con người ngoài đời.</p>
+<p>CarboEvera vì thế phân biệt:</p>
+<p><strong>Tính chất là đối tượng</strong> không đồng nghĩa với <strong>tính chất tồn tại thực tế</strong>.</p>
+<h3>3.4. Đối tượng và phạm vi nghiên cứu</h3>
+<p>Một đối tượng thường được xác định thông qua phạm vi, câu hỏi và mục đích của hoạt động.</p>
+<p>Ví dụ, khi nghiên cứu Trái Đất:</p>
+<ul><li>Nếu hỏi Trái Đất hình thành như thế nào, đối tượng nghiên cứu là quá trình hình thành hành tinh.</li><li>Nếu hỏi Trái Đất có cấu trúc bên trong ra sao, đối tượng nghiên cứu là cấu trúc địa vật lý.</li><li>Nếu hỏi sự sống xuất hiện và phát triển như thế nào, đối tượng nghiên cứu là lịch sử sinh học của Trái Đất.</li><li>Nếu hỏi con người đã tác động đến hệ sinh thái ra sao, đối tượng nghiên cứu là những biến đổi trong hệ thống sinh thái – xã hội.</li></ul>
+<p>Một đối tượng có thể được chia thành nhiều đối tượng nghiên cứu nhỏ hơn.</p>
+<p>Ngược lại, nhiều đối tượng riêng biệt có thể được xem xét trong một hệ thống lớn hơn.</p>
+<p>Ví dụ, khi nghiên cứu Hệ Mặt Trời, các hành tinh, vệ tinh, tiểu hành tinh, sao chổi và Mặt Trời có thể được xem là những đối tượng thành phần trong một đối tượng nghiên cứu tổng thể.</p>
+<h3>3.5. Đối tượng không đồng nghĩa với hình ảnh hoặc mô hình về đối tượng</h3>
+<p>Khi quan sát Mặt Trăng, con người không tiếp nhận toàn bộ Mặt Trăng vào trong bộ não.</p>
+<p>Chúng ta tiếp nhận ánh sáng, dữ liệu, tín hiệu và hình thành những biểu tượng, khái niệm hoặc mô hình về nó.</p>
+<p>Cần phân biệt:</p>
+<ol><li><strong>Đối tượng được nghiên cứu:</strong> Mặt Trăng trong hiện thực.</li><li><strong>Dữ liệu về đối tượng:</strong> Hình ảnh, phổ ánh sáng, tín hiệu radar, số liệu đo đạc.</li><li><strong>Biểu tượng về đối tượng:</strong> Hình ảnh hoặc cách biểu diễn trong tư duy.</li><li><strong>Mô hình về đối tượng:</strong> Mô hình vật lý, toán học hoặc mô phỏng.</li><li><strong>Tri thức về đối tượng:</strong> Những hiểu biết được hình thành và kiểm chứng thông qua nghiên cứu.</li></ol>
+<p>Một mô hình có thể mô tả đối tượng rất tốt, nhưng không phải chính đối tượng đó.</p>
+<p>Một bản đồ không phải lãnh thổ. Một mô hình khí hậu không phải khí hậu thực tế. Một hình ảnh thiên văn không phải chính thiên thể được quan sát.</p>
+<p>Đây là nguyên tắc quan trọng để tránh nhầm lẫn giữa hiện thực và sự biểu diễn hiện thực.</p>
+<h3>3.6. Đối tượng có thể thay đổi theo vai trò</h3>
+<p>Một thực thể không mang bản chất chủ thể hoặc đối tượng một cách tuyệt đối trong mọi quan hệ.</p>
+<p>Ví dụ:</p>
+<p>Một nhà khoa học là chủ thể khi nghiên cứu một mẫu vật. Nhưng người đó có thể trở thành đối tượng nghiên cứu khi một nhà tâm lý học khảo sát hành vi của mình.</p>
+<p>Một chiếc máy tính là đối tượng khi kỹ sư kiểm tra cấu trúc phần cứng. Nhưng nó có thể trở thành một hệ thống xử lý thông tin tham gia vào một hoạt động có tính chủ thể theo một cách sử dụng mở rộng và cần được xác định rõ.</p>
+<p>Vì vậy, cần phân biệt bản thân thực thể với vai trò của nó trong một quan hệ cụ thể.</p>
+<p><strong>Đối tượng không phải một loại thực thể cố định; đó có thể là vai trò mà một cái gì đó đảm nhận trong một hoạt động hoặc quan hệ.</strong></p>
+<hr>
+<h2 id="sec-4">4. GÓC NHÌN KHOA HỌC</h2>
+<h3>Scientific Perspective</h3>
+<h3>4.1. Vật lý học</h3>
+<p>Vật lý học không chỉ nghiên cứu các vật thể mà còn nghiên cứu những đại lượng, trường, trạng thái và tương tác.</p>
+<p>Ví dụ:</p>
+<ul><li>Một hạt cơ bản có thể là đối tượng nghiên cứu.</li><li>Trường điện từ có thể là đối tượng nghiên cứu.</li><li>Năng lượng và động lượng là những đại lượng được nghiên cứu.</li><li>Sự tương tác giữa các hạt là đối tượng của các lý thuyết vật lý.</li><li>Sự biến đổi của không-thời gian là đối tượng nghiên cứu trong thuyết tương đối rộng.</li></ul>
+<p>Trong vật lý hiện đại, nhiều đối tượng nghiên cứu không thể được quan sát trực tiếp bằng giác quan.</p>
+<p>Các nhà khoa học thường phải suy luận từ kết quả đo, tín hiệu, hiệu ứng và những dự đoán có thể kiểm tra được.</p>
+<p>Điều đó cho thấy đối tượng khoa học không nhất thiết phải là thứ con người có thể nhìn thấy hoặc chạm vào.</p>
+<h3>4.2. Sinh học</h3>
+<p>Sinh học nghiên cứu sự sống ở nhiều cấp độ:</p>
+<ul><li>Phân tử.</li><li>Tế bào.</li><li>Mô.</li><li>Cơ quan.</li><li>Sinh vật.</li><li>Quần thể.</li><li>Hệ sinh thái.</li><li>Sinh quyển.</li></ul>
+<p>Mỗi cấp độ có thể trở thành đối tượng nghiên cứu tùy theo câu hỏi.</p>
+<p>Ví dụ, khi nghiên cứu quá trình quang hợp, đối tượng không chỉ là chiếc lá mà còn bao gồm các cơ chế sinh hóa, cấu trúc tế bào và sự chuyển hóa năng lượng.</p>
+<p>Khi nghiên cứu tiến hóa, đối tượng có thể là sự biến đổi đặc điểm di truyền trong quần thể qua các thế hệ.</p>
+<h3>4.3. Y học</h3>
+<p>Trong y học, cần phân biệt người bệnh với đối tượng nghiên cứu.</p>
+<p>Một bệnh nhân là một con người, một chủ thể có trải nghiệm và quyền lợi. Nhưng trong một nghiên cứu lâm sàng, người đó có thể đồng thời là người tham gia nghiên cứu.</p>
+<p>Đối tượng nghiên cứu có thể là:</p>
+<ul><li>Một bệnh lý.</li><li>Một cơ chế sinh học.</li><li>Một phương pháp điều trị.</li><li>Một nhóm chỉ số sức khỏe.</li><li>Hiệu quả và độ an toàn của thuốc.</li></ul>
+<p>Việc xác định đúng đối tượng nghiên cứu có ý nghĩa quan trọng đối với thiết kế nghiên cứu, đạo đức y sinh và khả năng diễn giải kết quả.</p>
+<h3>4.4. Khoa học xã hội</h3>
+<p>Trong khoa học xã hội, đối tượng nghiên cứu có thể là những hiện tượng và cấu trúc không tồn tại như một vật thể riêng biệt.</p>
+<p>Ví dụ:</p>
+<ul><li>Quyền lực.</li><li>Niềm tin.</li><li>Văn hóa.</li><li>Thiết chế.</li><li>Hành vi tập thể.</li><li>Bất bình đẳng.</li><li>Quan hệ lao động.</li><li>Sự hình thành dư luận.</li></ul>
+<p>Những đối tượng này thường được nghiên cứu thông qua biểu hiện, hành vi, tài liệu, dữ liệu thống kê và các quan hệ xã hội.</p>
+<p>Chúng có thể được tạo lập hoặc duy trì thông qua hoạt động của con người, nhưng không vì thế mà trở thành những điều hoàn toàn tùy ý.</p>
+<p>Một thiết chế xã hội có thể tồn tại khách quan đối với từng cá nhân, dù nó được hình thành từ các hoạt động và quy ước xã hội trong lịch sử.</p>
+<h3>4.5. Tin học và trí tuệ nhân tạo</h3>
+<p>Trong khoa học máy tính, đối tượng có thể được biểu diễn dưới nhiều dạng:</p>
+<ul><li>Đối tượng dữ liệu.</li><li>Đối tượng trong mô hình miền nghiệp vụ.</li><li>Đối tượng trong lập trình hướng đối tượng.</li><li>Đối tượng truy vấn.</li><li>Đối tượng phân tích.</li><li>Đối tượng của một tác vụ AI.</li></ul>
+<p>Trong lập trình hướng đối tượng, một object thường là một thực thể phần mềm có trạng thái và hành vi được mô hình hóa trong chương trình.</p>
+<p>Tuy nhiên, thuật ngữ object trong lập trình không hoàn toàn đồng nghĩa với khái niệm Đối tượng trong triết học.</p>
+<p>Một đối tượng phần mềm là cấu trúc được định nghĩa trong hệ thống tính toán. Nó không nhất thiết đại diện cho một thực thể độc lập trong hiện thực.</p>
+<p>Ví dụ:</p>
+<p>Một hệ thống quản lý thiên văn có thể biểu diễn Sao Mộc bằng một đối tượng dữ liệu chứa:</p>
+<ul><li>Định danh.</li><li>Khối lượng.</li><li>Bán kính.</li><li>Chu kỳ quỹ đạo.</li><li>Danh sách vệ tinh.</li><li>Các quan hệ với những thiên thể khác.</li></ul>
+<p>Đối tượng dữ liệu này là mô hình thông tin về Sao Mộc, không phải bản thân Sao Mộc.</p>
+<p>Đây là một ví dụ rõ ràng về sự khác biệt giữa đối tượng trong hiện thực và đối tượng trong hệ thống biểu diễn.</p>
+<hr>
+<h2 id="sec-5">5. ĐỊNH NGHĨA TỪ CÁC NGUỒN UY TÍN</h2>
+<h3>Established Definitions</h3>
+<p>Khái niệm Object được sử dụng trong nhiều trường phái triết học và lĩnh vực học thuật. Tuy nhiên, không có một định nghĩa duy nhất bao quát mọi cách sử dụng.</p>
+<h3>5.1. <a href="https://plato.stanford.edu/entries/object/">Stanford Encyclopedia of Philosophy – Object</a></h3>
+<p>Stanford Encyclopedia of Philosophy phân tích sự phân biệt giữa object và property, đồng thời xem xét các cách phân biệt liên quan như substance và attribute, particular và universal.</p>
+<p>Một hướng tiếp cận xem đối tượng như những cái có thể đảm nhận vai trò chủ thể trong cấu trúc phán đoán, trong khi thuộc tính thường được biểu đạt thông qua vị ngữ.</p>
+<p>Nguồn: <a href="https://plato.stanford.edu/entries/object/">https://plato.stanford.edu/entries/object/</a></p>
+<p><strong>Ý nghĩa đối với CarboEvera:</strong></p>
+<p>Nguồn này giúp làm rõ rằng không nên đồng nhất đối tượng với thuộc tính của nó.</p>
+<p>Một vật thể có thể là đối tượng, trong khi khối lượng, màu sắc hoặc nhiệt độ là những thuộc tính được quy cho vật thể đó.</p>
+<p>Tuy nhiên, trong một hoạt động nghiên cứu cụ thể, chính thuộc tính ấy cũng có thể trở thành đối tượng nghiên cứu.</p>
+<h3>5.2. <a href="https://plato.stanford.edu/entries/intentionality/">Stanford Encyclopedia of Philosophy – Intentionality</a></h3>
+<p>Trong triết học tâm trí, tính hướng đích (Intentionality) thường được dùng để mô tả khả năng của trạng thái tâm trí hướng tới hoặc nói về một cái gì đó.</p>
+<p>Tư tưởng của <a href="https://en.wikipedia.org/wiki/Franz_Brentano">Franz Brentano</a> nhấn mạnh rằng các hiện tượng tâm trí có tính chất hướng tới đối tượng: suy nghĩ về một điều gì đó, tin vào một điều gì đó, mong muốn một điều gì đó hoặc yêu ghét một điều gì đó.</p>
+<p>Điểm đặc biệt là đối tượng của hoạt động tư duy không nhất thiết phải tồn tại trong hiện thực.</p>
+<p>Nguồn: <a href="https://plato.stanford.edu/entries/intentionality/">https://plato.stanford.edu/entries/intentionality/</a></p>
+<p><strong>Ý nghĩa đối với CarboEvera:</strong></p>
+<p>Một đối tượng của tư duy có thể là một thực thể có thật, một khả năng, một giả thuyết hoặc một điều tưởng tượng.</p>
+<p>Do đó, cần phân biệt đối tượng được hướng tới trong tư duy với đối tượng tồn tại thực tế.</p>
+<h3>5.3. Stanford Encyclopedia of Philosophy – Ontology and Information Systems</h3>
+<p>Trong lĩnh vực bản thể học và hệ thống thông tin, các hệ thống phân loại có thể phân biệt:</p>
+<ul><li>Thực thể vật chất.</li><li>Đối tượng vật lý.</li><li>Sự kiện và quá trình.</li><li>Đối tượng trừu tượng.</li><li>Thuộc tính.</li><li>Mối quan hệ.</li></ul>
+<p>Cách phân loại này cho thấy việc biểu diễn thế giới trong một hệ thống tri thức cần phân biệt các loại thành phần khác nhau.</p>
+<p>Nguồn: <a href="https://plato.stanford.edu/entries/ontology-is/">https://plato.stanford.edu/entries/ontology-is/</a></p>
+<p><strong>Ý nghĩa đối với CarboEvera:</strong></p>
+<p>Đây là cơ sở tham khảo hữu ích cho việc xây dựng hệ thống thuật ngữ và mô hình dữ liệu. Tuy nhiên, phân loại trong một hệ thống thông tin không thể được xem là một kết luận cuối cùng về bản thể của toàn bộ hiện thực.</p>
+<h3>5.4. Tổng kết</h3>
+<p>Các nguồn học thuật trên không đưa ra cùng một định nghĩa.</p>
+<p>Chúng tiếp cận Object từ những câu hỏi khác nhau:</p>
+<ul><li>Đối tượng khác thuộc tính như thế nào?</li><li>Tư duy hướng tới đối tượng ra sao?</li><li>Đối tượng có nhất thiết tồn tại trong hiện thực không?</li><li>Làm thế nào biểu diễn các loại đối tượng trong một hệ thống tri thức?</li></ul>
+<p>CarboEvera kế thừa những phân biệt này và đề xuất một định nghĩa có phạm vi sử dụng rộng hơn, tập trung vào mối liên hệ giữa đối tượng, chủ thể, hoạt động và hiện thực.</p>
+<hr>
+<h2 id="sec-6">6. SỰ PHÁT TRIỂN LỊCH SỬ CỦA TƯ TƯỞNG</h2>
+<h3>Historical Development</h3>
+<p>Khái niệm đối tượng không hình thành trong một thời điểm duy nhất. Nó phát triển qua nhiều truyền thống triết học và gắn liền với những thay đổi trong cách con người hiểu thế giới.</p>
+<h3>6.1. Triết học Hy Lạp cổ đại</h3>
+<p><strong>Plato</strong></p>
+<p>Plato phân biệt thế giới cảm giác với lĩnh vực các Ý niệm (Forms hoặc Ideas).</p>
+<p>Trong cách tiếp cận này, những sự vật mà con người tiếp xúc bằng giác quan không nhất thiết thể hiện đầy đủ bản chất có thể được nhận biết bằng lý trí.</p>
+<p>Câu hỏi về đối tượng vì thế gắn với câu hỏi: cái gì là thực tại đích thực của sự vật và cái gì chỉ là biểu hiện có thể thay đổi?</p>
+<p><strong>Aristotle</strong></p>
+<p>Aristotle quan tâm đến thực thể (Substance), thuộc tính và cách chúng được phân loại.</p>
+<p>Ông phân tích những gì có thể được nói về một sự vật, những gì thuộc về sự vật và cách sự vật được nhận biết thông qua cảm giác, trí nhớ và tư duy.</p>
+<p>Đây là một nền tảng quan trọng cho các cuộc tranh luận sau này về đối tượng, thuộc tính và thực thể.</p>
+<h3>6.2. Triết học cận đại</h3>
+<p><strong>René Descartes</strong></p>
+<p>Descartes đặt trọng tâm vào chủ thể tư duy và vấn đề chắc chắn của tri thức.</p>
+<p>Sự phân biệt giữa chủ thể tư duy và những gì được tư duy góp phần làm nổi bật câu hỏi về quan hệ giữa người nhận thức và đối tượng nhận thức.</p>
+<p><strong>John Locke và David Hume</strong></p>
+<p>Các nhà kinh nghiệm luận nhấn mạnh vai trò của kinh nghiệm trong việc hình thành hiểu biết.</p>
+<p>Đối tượng được tiếp cận thông qua cảm giác, tri giác và những liên kết trong kinh nghiệm.</p>
+<p>Những vấn đề về chất lượng của tri giác, nguồn gốc ý niệm và giới hạn của kinh nghiệm trở thành trọng tâm tranh luận.</p>
+<p><strong>Immanuel Kant</strong></p>
+<p>Kant đặt câu hỏi về điều kiện để con người có thể trải nghiệm và nhận thức đối tượng.</p>
+<p>Theo Kant, kinh nghiệm không đơn thuần là sự tiếp nhận thụ động những gì bên ngoài đưa tới. Các năng lực nhận thức của con người tham gia tổ chức dữ liệu cảm giác thành kinh nghiệm có tính thống nhất.</p>
+<p>Điều này không có nghĩa con người tùy ý tạo ra thế giới bên ngoài, mà nhấn mạnh vai trò của cấu trúc nhận thức trong việc hình thành kinh nghiệm về đối tượng.</p>
+<h3>6.3. Triết học hiện đại</h3>
+<p><strong>Franz Brentano và hiện tượng học</strong></p>
+<p>Brentano làm nổi bật tính hướng đích của hoạt động tâm trí.</p>
+<p>Husserl tiếp tục phát triển vấn đề về ý thức và tính hướng đích, đặt câu hỏi về cách đối tượng được biểu hiện trong trải nghiệm.</p>
+<p>Trong hiện tượng học, đối tượng không chỉ được xem xét như một vật nằm bên ngoài, mà còn được nghiên cứu thông qua cách nó xuất hiện trong trải nghiệm của chủ thể.</p>
+<p><strong>Bertrand Russell và triết học phân tích</strong></p>
+<p>Russell góp phần phát triển các phân tích về sự khác biệt giữa cá thể, thuộc tính và quan hệ.</p>
+<p>Những vấn đề này có ảnh hưởng lớn đến logic học, ngôn ngữ học triết học và bản thể luận hiện đại.</p>
+<p><strong>Triết học khoa học</strong></p>
+<p>Triết học khoa học đặt ra những câu hỏi như:</p>
+<ul><li>Đối tượng nghiên cứu khoa học được xác định thế nào?</li><li>Một thực thể lý thuyết có thể được xem là đối tượng nghiên cứu không?</li><li>Mô hình khoa học đại diện cho hiện thực đến mức nào?</li><li>Khi một lý thuyết thay đổi, đối tượng nghiên cứu có thay đổi theo không?</li></ul>
+<p>Những câu hỏi này đặc biệt quan trọng trong khoa học hiện đại, nơi nhiều đối tượng không thể được quan sát trực tiếp.</p>
+<hr>
+<h2 id="sec-7">7. PHÂN TÍCH BIỆN CHỨNG</h2>
+<h3>Dialectical Analysis</h3>
+<p>Đối tượng cần được xem xét trong tính tồn tại, vận động, biến đổi và quan hệ của nó với những cái khác.</p>
+<h3>7.1. Đối tượng và hiện thực</h3>
+<p>Đối tượng không đồng nghĩa với toàn bộ hiện thực.</p>
+<p>Hiện thực bao gồm mọi cái thực sự tồn tại và những gì thực sự diễn ra, trong khi đối tượng được xác định theo một phạm vi hoặc hoạt động cụ thể.</p>
+<p>Ví dụ:</p>
+<p>Toàn bộ vũ trụ là một phần của hiện thực. Nhưng khi một nhà thiên văn nghiên cứu sự hình thành các thiên hà, đối tượng nghiên cứu của người đó là quá trình hình thành và tiến hóa thiên hà trong phạm vi đã xác định.</p>
+<p>Hiện thực rộng hơn đối tượng của một nghiên cứu riêng lẻ.</p>
+<h3>7.2. Đối tượng và chủ thể</h3>
+<p>Chủ thể và đối tượng là hai vai trò có quan hệ với nhau trong một hoạt động cụ thể.</p>
+<p>Một thực thể có thể đảm nhận vai trò chủ thể trong quan hệ này và vai trò đối tượng trong quan hệ khác.</p>
+<p>Ví dụ:</p>
+<p>Một bác sĩ khám bệnh là chủ thể của hoạt động khám. Người bệnh là đối tượng được thăm khám. Nhưng khi nghiên cứu trải nghiệm và hành vi của bác sĩ, chính bác sĩ có thể trở thành đối tượng nghiên cứu.</p>
+<p>Điều này cho thấy không nên phân chia thế giới thành hai nhóm bất biến: chủ thể và đối tượng.</p>
+<h3>7.3. Đối tượng và nhận thức</h3>
+<p>Đối tượng không sao chép hiện thực một cách hoàn hảo.</p>
+<p>Chủ thể tiếp nhận thông tin thông qua các giác quan, công cụ, dữ liệu và những phương tiện biểu diễn. Sau đó, chủ thể tổ chức, diễn giải và hình thành mô hình về đối tượng.</p>
+<p>Quá trình này có thể tạo ra:</p>
+<ul><li>Hiểu biết đúng.</li><li>Hiểu biết chưa đầy đủ.</li><li>Sai lệch nhận thức.</li><li>Giả thuyết.</li><li>Quan niệm sai lầm.</li></ul>
+<p>Do đó, việc xác định được đối tượng chưa có nghĩa là đã hiểu đúng đối tượng.</p>
+<h3>7.4. Đối tượng và mối quan hệ</h3>
+<p>Một đối tượng không nhất thiết tồn tại biệt lập.</p>
+<p>Một hành tinh có quan hệ với ngôi sao mà nó quay quanh, với các thiên thể khác, với trường hấp dẫn và môi trường không gian xung quanh.</p>
+<p>Một con người tồn tại trong các quan hệ sinh học, xã hội, văn hóa và lịch sử.</p>
+<p>Nếu chỉ nghiên cứu đối tượng như một đơn vị tách biệt, chúng ta có thể bỏ qua những điều kiện quan trọng quyết định trạng thái và hành vi của nó.</p>
+<h3>7.5. Đối tượng và sự vận động</h3>
+<p>Đối tượng không phải lúc nào cũng là một cái gì đó đứng yên.</p>
+<p>Một cơn bão là một đối tượng nghiên cứu nhưng bản thân nó là một quá trình đang vận động.</p>
+<p>Một hệ sinh thái là một hệ thống có các thành phần tương tác và biến đổi liên tục.</p>
+<p>Một xã hội là một hệ thống lịch sử luôn thay đổi.</p>
+<p>Vì vậy, nghiên cứu đối tượng cần xem xét cả cấu trúc, trạng thái, lịch sử hình thành và quá trình biến đổi của nó.</p>
+<h3>7.6. Đối tượng và giới hạn nhận thức</h3>
+<p>Mỗi phương pháp nghiên cứu chỉ có thể tiếp cận một số phương diện nhất định của đối tượng.</p>
+<p>Một kính thiên văn có thể thu thập ánh sáng từ thiên thể, nhưng không trực tiếp cho chúng ta biết mọi đặc điểm của thiên thể đó.</p>
+<p>Một cuộc khảo sát xã hội có thể thu thập câu trả lời của người tham gia, nhưng không bảo đảm phản ánh đầy đủ mọi động cơ và trải nghiệm của họ.</p>
+<p>Một mô hình toán học có thể mô tả một hệ thống trong những điều kiện nhất định, nhưng không nhất thiết bao quát toàn bộ hệ thống.</p>
+<p>Do đó, cần luôn xác định:</p>
+<ul><li>Phạm vi đối tượng.</li><li>Phương diện đang nghiên cứu.</li><li>Phương pháp tiếp cận.</li><li>Điều kiện quan sát.</li><li>Giới hạn của bằng chứng.</li><li>Mức độ chắc chắn của kết luận.</li></ul>
+<hr>
+<h2 id="sec-8">8. GÓC NHÌN TRIẾT HỌC, TÔN GIÁO VÀ VĂN HÓA</h2>
+<h3>Philosophical &amp; Cultural Views</h3>
+<h3>8.1. Triết học phương Tây</h3>
+<p><strong>Plato – Đối tượng cảm giác và đối tượng của lý trí</strong></p>
+<p>Plato đặt ra sự phân biệt giữa những gì được tiếp nhận qua giác quan và những gì được nhận biết bằng lý trí.</p>
+<p>Điều này gợi mở câu hỏi về việc đối tượng xuất hiện như thế nào trong trải nghiệm và liệu những biểu hiện cảm giác có phản ánh đầy đủ bản chất của sự vật hay không.</p>
+<p><strong>Aristotle – Thực thể và thuộc tính</strong></p>
+<p>Aristotle giúp hình thành một cách phân tích trong đó cần phân biệt sự vật với những thuộc tính được nói về sự vật.</p>
+<p>Một con người có thể cao hoặc thấp, khỏe mạnh hoặc ốm yếu. Những thuộc tính này có thể thay đổi, nhưng không vì thế mà mỗi thuộc tính trở thành một con người khác.</p>
+<p>Đây là nền tảng quan trọng để CarboEvera phân biệt Thực thể và Thuộc tính.</p>
+<p><strong>Kant – Đối tượng của kinh nghiệm</strong></p>
+<p>Kant nhấn mạnh rằng đối tượng của kinh nghiệm không được nhận biết bằng một quá trình sao chép hoàn toàn thụ động.</p>
+<p>Các hình thức trực quan và phạm trù của nhận thức tham gia vào việc tổ chức kinh nghiệm.</p>
+<p>Đây là đóng góp quan trọng cho nhận thức luận, đồng thời cũng là một vấn đề triết học còn nhiều tranh luận.</p>
+<p><strong>Hiện tượng học – Đối tượng trong trải nghiệm</strong></p>
+<p>Hiện tượng học nghiên cứu cách đối tượng xuất hiện và được hướng tới trong trải nghiệm của chủ thể.</p>
+<p>Một cái cây không chỉ là một vật thể được mô tả bằng các đặc tính vật lý. Nó còn có thể xuất hiện như một nơi trú mát, một ký ức tuổi thơ, một đối tượng thẩm mỹ hoặc một biểu tượng văn hóa.</p>
+<p>Những cách xuất hiện khác nhau không nhất thiết làm thay đổi bản thân cái cây, nhưng chúng làm thay đổi ý nghĩa và vai trò của nó đối với chủ thể.</p>
+<h3>8.2. Phật giáo</h3>
+<p>Trong Phật giáo, các vấn đề về chủ thể, đối tượng, nhận thức và sự chấp thủ được phân tích trong nhiều truyền thống.</p>
+<p>Một nội dung quan trọng là mối quan hệ giữa căn, cảnh và thức trong các hệ thống phân tích nhận thức.</p>
+<p>Ví dụ, trong mô hình sáu căn và sáu trần:</p>
+<ul><li>Mắt và sắc.</li><li>Tai và thanh.</li><li>Mũi và hương.</li><li>Lưỡi và vị.</li><li>Thân và xúc.</li><li>Ý và pháp.</li></ul>
+<p>Ở đây, đối tượng của nhận thức không chỉ là những vật thể vật chất. Các nội dung tư duy, ký ức, khái niệm và hiện tượng tâm lý cũng có thể trở thành đối tượng của ý thức.</p>
+<p>Quan điểm duyên khởi nhấn mạnh tính phụ thuộc và điều kiện của các hiện tượng. Một đối tượng không nên bị hiểu như một thực thể hoàn toàn biệt lập khỏi những điều kiện và quan hệ làm nên nó.</p>
+<p>Tuy nhiên, các hệ thống Phật giáo có nhiều cách giải thích khác nhau về nhận thức và bản chất của đối tượng. Không nên giản lược tất cả thành một học thuyết duy nhất.</p>
+<h3>8.3. Đạo giáo</h3>
+<p>Trong tư tưởng Đạo gia, đặc biệt qua các tác phẩm gắn với <a href="https://en.wikipedia.org/wiki/Laozi">Lão Tử</a> và <a href="https://en.wikipedia.org/wiki/Zhuangzi">Trang Tử</a>, con người được nhắc nhở về giới hạn của ngôn ngữ, sự phân biệt và những cách đặt tên.</p>
+<p>Một sự vật không nhất thiết được hiểu trọn vẹn chỉ bằng tên gọi mà con người đặt cho nó.</p>
+<p>Điều này gợi mở một vấn đề quan trọng:</p>
+<p><strong>Tên gọi của đối tượng không phải chính đối tượng.</strong></p>
+<p>Một khái niệm có thể giúp con người nhận biết sự vật, nhưng cũng có thể giới hạn cách con người nhìn nhận sự vật nếu bị xem là toàn bộ bản chất của nó.</p>
+<h3>8.4. Nho giáo</h3>
+<p>Nho giáo nhấn mạnh việc học hỏi, quan sát, suy xét và thực hành trong quá trình hoàn thiện tri thức và nhân cách.</p>
+<p>Trong truyền thống này, đối tượng của nhận thức không chỉ là thế giới tự nhiên mà còn bao gồm con người, đạo đức, quan hệ xã hội và trật tự cộng đồng.</p>
+<p>Việc tìm hiểu một sự việc cần gắn với hoàn cảnh, trách nhiệm và hành động phù hợp.</p>
+<h3>8.5. Các truyền thống tôn giáo Abraham</h3>
+<p>Trong Do Thái giáo, Kitô giáo và Hồi giáo, những câu hỏi về thế giới, con người, Đấng Tạo hóa và các mối quan hệ giữa con người với thần linh được tiếp cận trong những hệ thống thần học khác nhau.</p>
+<p>Đối tượng của suy tư tôn giáo có thể bao gồm:</p>
+<ul><li>Thế giới tự nhiên.</li><li>Con người.</li><li>Đấng Tạo hóa.</li><li>Niềm tin.</li><li>Đạo đức.</li><li>Sự sống và cái chết.</li></ul>
+<p>Cần phân biệt đối tượng của niềm tin tôn giáo với đối tượng được xác lập bằng phương pháp thực nghiệm khoa học. Hai lĩnh vực có thể cùng đặt câu hỏi về thế giới nhưng không nhất thiết sử dụng cùng phương pháp xác minh.</p>
+<hr>
+<h2 id="sec-9">9. SO SÁNH VÀ TỔNG HỢP</h2>
+<h3>Comparison &amp; Synthesis</h3>
+<p>Để xây dựng một hệ thống khái niệm nhất quán, CarboEvera đề xuất phân biệt các khái niệm sau:</p>
+<table><thead><tr><th>Khái niệm</th><th>Ý nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Hiện thực (Reality)</td><td>Toàn bộ những gì thực sự tồn tại và diễn ra</td><td>Toàn bộ vũ trụ</td></tr><tr><td>Tồn tại (Existence)</td><td>Tình trạng hoặc phương thức có mặt của cái gì đó</td><td>Một ngôi sao đang tồn tại</td></tr><tr><td>Thực thể (Entity)</td><td>Một cái được xem xét như một đơn vị có tính xác định</td><td>Mặt Trời</td></tr><tr><td>Chủ thể (Subject)</td><td>Thực thể được xét trong vai trò có năng lực trải nghiệm, nhận biết, nhận thức hoặc hành động</td><td>Nhà thiên văn</td></tr><tr><td>Đối tượng (Đối tượng)</td><td>Quá trình và năng lực tiếp nhận, xử lý, diễn giải và sử dụng thông tin</td><td>Hoạt động tìm hiểu thiên thể</td></tr><tr><td>Đối tượng (Object)</td><td>Cái được hướng tới trong một hoạt động hoặc quan hệ cụ thể</td><td>Mặt Trời được nghiên cứu</td></tr><tr><td>Thuộc tính (Property)</td><td>Đặc điểm có thể được quy cho một đối tượng</td><td>Khối lượng Mặt Trời</td></tr><tr><td>Trạng thái (State)</td><td>Tình trạng của một đối tượng tại một thời điểm hoặc khoảng thời gian</td><td>Trạng thái hoạt động của Mặt Trời</td></tr><tr><td>Sự kiện (Event)</td><td>Một sự việc xảy ra trong hiện thực</td><td>Một vụ phun trào nhật hoa</td></tr><tr><td>Quá trình (Process)</td><td>Chuỗi biến đổi diễn ra theo thời gian</td><td>Quá trình tiến hóa của Mặt Trời</td></tr><tr><td>Mối quan hệ (Relation)</td><td>Sự liên hệ giữa các thành phần hoặc hiện tượng</td><td>Quan hệ hấp dẫn giữa Mặt Trời và Trái Đất</td></tr><tr><td>Khái niệm (Concept)</td><td>Nội dung tư duy dùng để nhận biết và khái quát một phạm vi sự vật hoặc hiện tượng</td><td>Khái niệm ngôi sao</td></tr></tbody></table>
+<h3>9.1. Quan hệ giữa Chủ thể – Đối tượng – Đối tượng</h3>
+<p>Có thể mô hình hóa ở mức khái quát:</p>
+<p><strong>Chủ thể → Hoạt động nhận thức → Đối tượng</strong></p>
+<p>Trong đó:</p>
+<ul><li>Chủ thể là bên thực hiện hoạt động.</li><li>Đối tượng là quá trình và năng lực xử lý thông tin.</li><li>Đối tượng là cái được hướng tới.</li><li>Kết quả nhận thức là hiểu biết, biểu tượng, mô hình hoặc tri thức về đối tượng.</li></ul>
+<p>Tuy nhiên, đây không phải một chuỗi tuyến tính tuyệt đối.</p>
+<p>Chủ thể có thể điều chỉnh hoạt động nhận thức dựa trên kết quả quan sát. Đối tượng có thể thay đổi trong quá trình nghiên cứu. Những quan hệ và điều kiện xung quanh có thể làm thay đổi cách chủ thể tiếp cận đối tượng.</p>
+<h3>9.2. Đối tượng không phải lúc nào cũng là vật tồn tại độc lập</h3>
+<p>Có thể chia thành những trường hợp:</p>
+<ol><li>Đối tượng tồn tại thực tế và được nhận thức.</li><li>Đối tượng từng tồn tại nhưng hiện không còn.</li><li>Đối tượng được giả định hoặc dự đoán.</li><li>Đối tượng trừu tượng trong toán học và logic học.</li><li>Đối tượng hư cấu trong văn học và nghệ thuật.</li><li>Đối tượng được kiến tạo trong các hệ thống xã hội và biểu tượng.</li></ol>
+<p>Việc phân biệt này giúp tránh đồng nhất đối tượng tư duy với sự vật có thật trong thế giới vật chất.</p>
+<h3>9.3. Nguyên tắc tổng hợp của CarboEvera</h3>
+<p>CarboEvera đề xuất ba nguyên tắc:</p>
+<p><strong>Nguyên tắc 1 – Đối tượng phải được xác định theo phạm vi.</strong></p>
+<p>Không thể nghiên cứu một đối tượng một cách chính xác nếu không xác định đang xét toàn bộ đối tượng hay chỉ một phương diện của nó.</p>
+<p><strong>Nguyên tắc 2 – Đối tượng phải được phân biệt với sự biểu diễn về nó.</strong></p>
+<p>Dữ liệu, hình ảnh, khái niệm và mô hình là những phương tiện tiếp cận đối tượng, không mặc nhiên đồng nhất với đối tượng.</p>
+<p><strong>Nguyên tắc 3 – Đối tượng cần được đặt trong mạng lưới quan hệ.</strong></p>
+<p>Một đối tượng chỉ được hiểu đầy đủ hơn khi xem xét các thuộc tính, trạng thái, sự kiện, quá trình, điều kiện và quan hệ có liên quan.</p>
+<hr>
+<h2 id="sec-10">10. VÍ DỤ VÀ PHẢN VÍ DỤ</h2>
+<h3>Examples &amp; Counterexamples</h3>
+<h3>10.1. Ví dụ đúng</h3>
+<p><strong>Ví dụ 1: Một hành tinh</strong></p>
+<p>Trái Đất là một thực thể tồn tại trong hiện thực. Khi nhà khoa học nghiên cứu cấu trúc địa chất, Trái Đất trở thành đối tượng nghiên cứu.</p>
+<p><strong>Ví dụ 2: Một thuộc tính</strong></p>
+<p>Khối lượng của Trái Đất không phải một hành tinh riêng biệt. Tuy nhiên, nó có thể trở thành đối tượng của một phép đo hoặc một nghiên cứu vật lý.</p>
+<p><strong>Ví dụ 3: Một quá trình</strong></p>
+<p>Sự hình thành các ngôi sao là một quá trình. Nó có thể trở thành đối tượng nghiên cứu của thiên văn học.</p>
+<p><strong>Ví dụ 4: Một mối quan hệ</strong></p>
+<p>Quan hệ giữa nhiệt độ đại dương và cường độ bão có thể trở thành đối tượng của một nghiên cứu khí hậu học.</p>
+<p><strong>Ví dụ 5: Một đối tượng hư cấu</strong></p>
+<p>Nhân vật Thạch Sanh có thể là đối tượng nghiên cứu văn học và văn hóa dân gian. Điều này không chứng minh nhân vật ấy từng tồn tại như một con người lịch sử.</p>
+<p><strong>Ví dụ 6: Một đối tượng trừu tượng</strong></p>
+<p>Số nguyên tố có thể là đối tượng nghiên cứu của toán học. Nó không phải một vật thể vật chất có thể cầm nắm.</p>
+<h3>10.2. Phản ví dụ và cách hiểu sai</h3>
+<p><strong>Sai lầm 1: Đối tượng luôn phải là vật thể.</strong></p>
+<p>Không đúng. Thuộc tính, sự kiện, quá trình và quan hệ cũng có thể trở thành đối tượng.</p>
+<p><strong>Sai lầm 2: Một cái gì đó chỉ tồn tại khi được con người nhận thức.</strong></p>
+<p>Không đúng. Nhiều hiện tượng tự nhiên đã tồn tại trước khi con người xuất hiện.</p>
+<p><strong>Sai lầm 3: Mọi đối tượng đều tồn tại trong hiện thực khách quan.</strong></p>
+<p>Không đúng. Một nhân vật hư cấu hoặc một giả thuyết chưa được xác nhận vẫn có thể là đối tượng của tư duy.</p>
+<p><strong>Sai lầm 4: Mô hình chính là đối tượng.</strong></p>
+<p>Không đúng. Mô hình là một sự biểu diễn có chọn lọc về đối tượng.</p>
+<p><strong>Sai lầm 5: Đối tượng luôn tách biệt với những cái khác.</strong></p>
+<p>Không đúng. Nhiều đối tượng chỉ có thể được hiểu thông qua những quan hệ và điều kiện tồn tại của chúng.</p>
+<p><strong>Sai lầm 6: Đối tượng không thay đổi khi cách nghiên cứu thay đổi.</strong></p>
+<p>Không hoàn toàn đúng. Bản thân đối tượng có thể vẫn tồn tại độc lập, nhưng phạm vi, phương diện và cách xác định đối tượng nghiên cứu có thể thay đổi theo câu hỏi và phương pháp.</p>
+<hr>
+<h2 id="sec-11">11. NHỮNG CÂU HỎI CHƯA ĐƯỢC GIẢI QUYẾT</h2>
+<h3>What We Still Don’t Know</h3>
+<p>Khái niệm Đối tượng vẫn là một chủ đề có nhiều vấn đề triết học chưa đạt được sự thống nhất.</p>
+<h3>11.1. Đối tượng có tồn tại độc lập với chủ thể không?</h3>
+<p>Chủ nghĩa hiện thực thường nhấn mạnh sự tồn tại độc lập của thế giới bên ngoài.</p>
+<p>Một số lập trường duy tâm lại đặt trọng tâm vào vai trò của ý thức hoặc điều kiện nhận thức trong việc xác định đối tượng.</p>
+<p>Câu hỏi này liên quan đến những tranh luận sâu sắc về bản thể luận và nhận thức luận.</p>
+<h3>11.2. Những đối tượng trừu tượng tồn tại theo cách nào?</h3>
+<p>Các con số, tập hợp, cấu trúc toán học và những đối tượng logic có tồn tại độc lập với tư duy con người hay không?</p>
+<p>Chủ nghĩa Platon trong triết học toán học đưa ra một cách trả lời khẳng định. Trong khi đó, những lập trường khác giải thích chúng thông qua cấu trúc ngôn ngữ, quy ước hoặc hoạt động tư duy.</p>
+<p>Chưa có một quan điểm duy nhất được toàn bộ giới triết học chấp nhận.</p>
+<h3>11.3. Một đối tượng có thể được nhận thức đầy đủ không?</h3>
+<p>Con người có thể tiếp cận đối tượng qua những giác quan, công cụ và mô hình có giới hạn.</p>
+<p>Liệu có thể đạt được hiểu biết hoàn toàn đầy đủ về một đối tượng phức tạp, hay mọi mô hình đều chỉ phản ánh một phần của nó?</p>
+<p>Đây là câu hỏi quan trọng đối với triết học khoa học.</p>
+<h3>11.4. Đối tượng nghiên cứu có thể thay đổi cùng với lý thuyết không?</h3>
+<p>Trong lịch sử khoa học, các lý thuyết mới có thể làm thay đổi cách con người phân loại và xác định đối tượng.</p>
+<p>Câu hỏi đặt ra là: chúng ta chỉ thay đổi cách hiểu về cùng một đối tượng, hay đôi khi đã thay đổi chính phạm vi và nội dung của đối tượng nghiên cứu?</p>
+<h3>11.5. Đối tượng của AI có khác đối tượng của con người không?</h3>
+<p>Một hệ thống AI có thể xử lý dữ liệu, nhận diện hình ảnh, tạo mô hình và thực hiện những tác vụ liên quan đến các đối tượng.</p>
+<p>Nhưng việc một hệ thống xử lý thông tin về một đối tượng có đồng nghĩa với việc nó trải nghiệm đối tượng ấy hay không vẫn là một vấn đề triết học và khoa học cần tiếp tục nghiên cứu.</p>
+<h3>11.6. Ranh giới giữa đối tượng tự nhiên và đối tượng xã hội nằm ở đâu?</h3>
+<p>Một ngọn núi tồn tại không phụ thuộc vào việc con người đặt tên cho nó.</p>
+<p>Nhưng một đường biên giới, một đơn vị tiền tệ hoặc một chức danh xã hội có thể tồn tại thông qua các quy ước, thiết chế và hoạt động tập thể.</p>
+<p>Những đối tượng xã hội này có tính khách quan đối với từng cá nhân, dù chúng được hình thành và duy trì trong đời sống xã hội.</p>
+<p>Việc hiểu đúng bản chất của chúng đòi hỏi phải kết hợp bản thể luận, khoa học xã hội và triết học ngôn ngữ.</p>
+<hr>
+<h2 id="sec-12">12. KIẾN THỨC VÀ CHƯƠNG LIÊN QUAN</h2>
+<h3>Related Chapters</h3>
+<p>Khái niệm Đối tượng có thể được kết nối với những chương và nội dung sau trong CarboEvera:</p>
+<h3>12.1. Nền tảng triết học</h3>
+<ul><li><strong>Hiện thực – Reality:</strong> Toàn bộ những gì thực sự tồn tại và diễn ra.</li><li><strong>Tồn tại – Existence:</strong> Vấn đề về sự có mặt và phương thức tồn tại.</li><li><strong>Thực thể – Entity:</strong> Cái được xem xét như một đơn vị có tính xác định.</li><li><strong>Chủ thể – Subject:</strong> Thực thể trong vai trò có năng lực trải nghiệm, nhận biết, nhận thức hoặc hành động.</li><li><strong>Đối tượng – Đối tượng:</strong> Quá trình và năng lực xử lý thông tin về bản thân và môi trường.</li><li><strong>Mối quan hệ – Relation:</strong> Sự liên hệ giữa các thực thể, thuộc tính, trạng thái, sự kiện và quá trình.</li></ul>
+<h3>12.2. Khoa học tự nhiên</h3>
+<ul><li>Thiên văn học: Đối tượng nghiên cứu trong vũ trụ.</li><li>Vật lý học: Hạt, trường, năng lượng và tương tác.</li><li>Hóa học: Nguyên tử, phân tử và phản ứng.</li><li>Sinh học: Tế bào, sinh vật và hệ sinh thái.</li><li>Địa chất học: Đá, khoáng vật và quá trình địa chất.</li></ul>
+<h3>12.3. Khoa học xã hội</h3>
+<ul><li>Xã hội học: Cấu trúc và quan hệ xã hội.</li><li>Tâm lý học: Hành vi, cảm xúc và quá trình nhận thức.</li><li>Kinh tế học: Thị trường, hàng hóa và hành vi kinh tế.</li><li>Lịch sử học: Sự kiện, nhân vật và quá trình lịch sử.</li></ul>
+<hr>
+<h2 id="sec-13">13. TRUYỆN VÀ GÓC QUAN SÁT LIÊN QUAN</h2>
+<h3>Related Observatory Stories</h3>
+<p><strong>Đề xuất chủ đề Observatory:</strong></p>
+<h3>Cùng một ngọn núi, nhưng có bao nhiêu đối tượng?</h3>
+<p>Một nhóm nhân vật CarboEvera đứng trước một ngọn núi.</p>
+<p>Carbo nhìn thấy một ngọn núi cao.</p>
+<p>Nitro nhìn thấy một nơi có thể khai thác khoáng sản.</p>
+<p>Oxy nhìn thấy một cảnh quan tuyệt đẹp.</p>
+<p>Byte nhìn thấy dữ liệu về độ cao, độ dốc và cấu trúc địa chất.</p>
+<p>Gaia nhìn thấy một hệ sinh thái đã hình thành qua hàng triệu năm.</p>
+<p>Tất cả đều đang hướng tới cùng một ngọn núi, nhưng mỗi nhân vật lại quan tâm đến những phương diện khác nhau.</p>
+<p>Câu chuyện đặt ra một câu hỏi:</p>
+<p><strong>Có phải mỗi người đang nhìn thấy một ngọn núi khác nhau, hay họ đang tiếp cận những phương diện khác nhau của cùng một đối tượng?</strong></p>
+<p>Câu chuyện cần giúp người đọc phân biệt:</p>
+<ul><li>Đối tượng tồn tại trong hiện thực.</li><li>Cách chủ thể tiếp cận đối tượng.</li><li>Phương diện được lựa chọn.</li><li>Mô hình hoặc hình ảnh được hình thành.</li><li>Sự khác biệt giữa đối tượng và nhận thức về đối tượng.</li></ul>
+<p><strong>Thông điệp dự kiến:</strong></p>
+<p>Một đối tượng có thể được nhìn từ nhiều góc độ. Nhưng mỗi góc nhìn chỉ phản ánh một phần, không mặc nhiên đại diện cho toàn bộ đối tượng.</p>
+<hr>
+<h2 id="sec-14">14. KHÁI NIỆM LIÊN QUAN</h2>
+<h3>Related Concepts</h3>
+<table><thead><tr><th>Thuật ngữ</th><th>Tiếng Việt</th><th>Quan hệ với Đối tượng</th></tr></thead><tbody><tr><td>Reality</td><td>Hiện thực</td><td>Phạm vi tổng thể mà các đối tượng có thể thuộc về</td></tr><tr><td>Existence</td><td>Tồn tại</td><td>Điều kiện và phương thức tồn tại của đối tượng</td></tr><tr><td>Entity</td><td>Thực thể</td><td>Một dạng cái có thể trở thành đối tượng</td></tr><tr><td>Subject</td><td>Chủ thể</td><td>Chủ thể có thể hướng hoạt động vào đối tượng</td></tr><tr><td>Đối tượng</td><td>Đối tượng</td><td>Quá trình nhận biết và xử lý thông tin về đối tượng</td></tr><tr><td>Relation</td><td>Mối quan hệ</td><td>Cấu trúc liên hệ giữa các thành phần và đối tượng</td></tr><tr><td>Property</td><td>Thuộc tính</td><td>Đặc điểm có thể được nghiên cứu như một đối tượng</td></tr><tr><td>State</td><td>Trạng thái</td><td>Tình trạng của đối tượng trong những điều kiện cụ thể</td></tr><tr><td>Event</td><td>Sự kiện</td><td>Cái xảy ra có thể trở thành đối tượng nghiên cứu</td></tr><tr><td>Process</td><td>Quá trình</td><td>Chuỗi biến đổi có thể được xác định làm đối tượng</td></tr><tr><td>Observation</td><td>Quan sát</td><td>Một phương thức tiếp cận đối tượng</td></tr><tr><td>Research</td><td>Nghiên cứu</td><td>Hoạt động có hệ thống hướng tới đối tượng</td></tr><tr><td>Concept</td><td>Khái niệm</td><td>Công cụ tư duy để nhận biết và khái quát đối tượng</td></tr><tr><td>Definition</td><td>Định nghĩa</td><td>Cách xác định nội dung và phạm vi của một khái niệm</td></tr><tr><td>Model</td><td>Mô hình</td><td>Sự biểu diễn có chọn lọc về đối tượng</td></tr></tbody></table>
+<p><strong>Nguyên tắc liên kết:</strong> Một khái niệm có thể liên hệ với nhiều khái niệm khác nhau. Quan hệ trong bảng trên là quan hệ giải thích, không phải thứ bậc tuyệt đối hoặc trình tự xuất hiện của các khái niệm trong hiện thực.</p>
+<hr>
+<h2 id="sec-15">15. TÀI LIỆU THAM KHẢO VÀ LỊCH SỬ ĐỊNH NGHĨA</h2>
+<h3>References &amp; Further Reading</h3>
+<h3>A. Nguồn triết học và học thuật</h3>
+<p><strong>1. Stanford Encyclopedia of Philosophy – Object</strong></p>
+<p>Phân tích sự phân biệt giữa đối tượng và thuộc tính, thực thể và thuộc tính, cá thể và phổ quát.</p>
+<p><a href="https://plato.stanford.edu/entries/object/">https://plato.stanford.edu/entries/object/</a></p>
+<p><strong>2. Stanford Encyclopedia of Philosophy – Intentionality</strong></p>
+<p>Trình bày tính hướng đích của hoạt động tâm trí và quan hệ giữa trạng thái tâm trí với đối tượng mà nó hướng tới.</p>
+<p><a href="https://plato.stanford.edu/entries/intentionality/">https://plato.stanford.edu/entries/intentionality/</a></p>
+<p><strong>3. Stanford Encyclopedia of Philosophy – Consciousness and Intentionality</strong></p>
+<p>Phân tích các quan điểm của Brentano và <a href="https://en.wikipedia.org/wiki/Edmund_Husserl">Husserl</a> về tính hướng đích, ý thức và đối tượng của hoạt động tâm trí.</p>
+<p><a href="https://plato.stanford.edu/entries/consciousness-intentionality/">https://plato.stanford.edu/entries/consciousness-intentionality/</a></p>
+<p><strong>4. Stanford Encyclopedia of Philosophy – Immanuel Kant</strong></p>
+<p>Tham khảo quan điểm của Kant về điều kiện của kinh nghiệm và khả năng nhận thức đối tượng.</p>
+<p><a href="https://plato.stanford.edu/entries/kant/">https://plato.stanford.edu/entries/kant/</a></p>
+<p><strong>5. Stanford Encyclopedia of Philosophy – Ontology and Information Systems</strong></p>
+<p>Tham khảo cách phân loại đối tượng, sự kiện, quá trình, thuộc tính và quan hệ trong bản thể học ứng dụng và hệ thống thông tin.</p>
+<p><a href="https://plato.stanford.edu/entries/ontology-is/">https://plato.stanford.edu/entries/ontology-is/</a></p>
+<p><strong>6. Stanford Encyclopedia of Philosophy – Abstract Objects</strong></p>
+<p>Tham khảo các tranh luận về sự tồn tại và bản chất của đối tượng trừu tượng.</p>
+<p><a href="https://plato.stanford.edu/entries/abstract-objects/">https://plato.stanford.edu/entries/abstract-objects/</a></p>
+<p><strong>7. Stanford Encyclopedia of Philosophy – Inquiry</strong></p>
+<p>Tham khảo vấn đề đối tượng của hoạt động tìm hiểu và nghiên cứu.</p>
+<p><a href="https://plato.stanford.edu/entries/inquiry/">https://plato.stanford.edu/entries/inquiry/</a></p>
+<p><strong>8. Anna Marmodoro – <a href="https://en.wikipedia.org/wiki/Aristotle">Aristotle</a> on Perceiving Objects</strong></p>
+<p>Oxford University Press, 2014.</p>
+<p><a href="https://doi.org/10.1093/acprof:oso/9780199326006.001.0001">https://doi.org/10.1093/acprof:oso/9780199326006.001.0001</a></p>
+<p>Nghiên cứu về cách Aristotle giải thích việc tri giác đối tượng và quan hệ giữa thuộc tính của đối tượng với hoạt động cảm giác.</p>
+<h3>B. Tác phẩm triết học nền tảng</h3>
+<p><strong>9. <a href="https://en.wikipedia.org/wiki/Plato">Plato</a> – Republic</strong></p>
+<p>Một tác phẩm quan trọng để tìm hiểu sự phân biệt giữa thế giới cảm giác và tri thức về Ý niệm.</p>
+<p><strong>10. Aristotle – Categories</strong></p>
+<p>Tác phẩm nền tảng về thực thể, thuộc tính và các phạm trù.</p>
+<p><strong>11. <a href="https://en.wikipedia.org/wiki/Ren%C3%A9_Descartes">René Descartes</a> – Meditations on First Philosophy</strong></p>
+<p>Tác phẩm quan trọng về chủ thể tư duy, hoài nghi và vấn đề nhận thức thế giới bên ngoài.</p>
+<p><strong>12. <a href="https://en.wikipedia.org/wiki/Immanuel_Kant">Immanuel Kant</a> – Critique of Pure Reason</strong></p>
+<p>Tác phẩm nền tảng về điều kiện khả thể của kinh nghiệm và nhận thức đối tượng.</p>
+<p><strong>13. Edmund Husserl – Ideas Pertaining to a Pure Phenomenology and to a Phenomenological Philosophy</strong></p>
+<p>Tác phẩm quan trọng trong truyền thống hiện tượng học, đặc biệt về ý thức và tính hướng đích.</p>
+<h3>C. Nguyên tắc sử dụng tài liệu</h3>
+<p>CarboEvera phân biệt:</p>
+<ul><li><strong>Tri thức đã được xác lập:</strong> Những nội dung có bằng chứng và sự đồng thuận phù hợp trong lĩnh vực liên quan.</li><li><strong>Quan điểm học thuật:</strong> Những lập trường được các học giả hoặc trường phái bảo vệ nhưng có thể còn tranh luận.</li><li><strong>Định nghĩa gốc CarboEvera:</strong> Đề xuất tổng hợp nhằm xây dựng hệ thống thuật ngữ nhất quán.</li><li><strong>Giả thuyết:</strong> Những nhận định cần tiếp tục kiểm tra và bổ sung bằng chứng.</li></ul>
+<p>Không được sử dụng một quan điểm triết học như bằng chứng thực nghiệm khoa học, cũng không được diễn giải một lý thuyết khoa học vượt quá phạm vi mà bằng chứng cho phép.</p>
+<hr>
+<h3>LỊCH SỬ ĐỊNH NGHĨA</h3>
+<h3>Definition History</h3>
+<table><thead><tr><th>Phiên bản</th><th>Nội dung</th><th>Trạng thái</th></tr></thead><tbody><tr><td>1.0</td><td>Đề xuất định nghĩa gốc CarboEvera về Đối tượng, phân biệt nghĩa bản thể luận và nghĩa quan hệ – hoạt động</td><td>Đề xuất</td></tr></tbody></table>
+<p><strong>Nguyên tắc cập nhật:</strong></p>
+<p>Mọi thay đổi định nghĩa phải được xem xét trong mối liên hệ với các khái niệm nền tảng: Hiện thực, Tồn tại, Thực thể, Chủ thể, Đối tượng và Mối quan hệ.</p>
+<p>Việc cập nhật phải bảo đảm:</p>
+<ol><li>Không đồng nhất đối tượng với vật thể.</li><li>Không đồng nhất đối tượng nhận thức với đối tượng tồn tại thực tế.</li><li>Không đồng nhất mô hình với đối tượng được mô hình hóa.</li><li>Không xem Chủ thể và Đối tượng là hai loại thực thể bất biến.</li><li>Duy trì tính nhất quán giữa các phiên bản tiếng Việt, tiếng Anh và tiếng Pháp.</li></ol>
+<hr>
+<h3>KẾT LUẬN CARBOEVERA</h3>
+<p>Đối tượng là một khái niệm quan trọng giúp xác định cái gì đang được hướng tới trong một hoạt động hoặc quan hệ cụ thể.</p>
+<p>Nhưng đối tượng không chỉ là cái con người nhìn thấy, cầm nắm hoặc gọi tên. Nó có thể là một thực thể, một thuộc tính, một trạng thái, một sự kiện, một quá trình, một mối quan hệ hay một nội dung trừu tượng.</p>
+<p>Một ngôi sao có thể tồn tại hàng tỷ năm trước khi có con người quan sát. Một hiện tượng có thể diễn ra mà chưa được ai biết đến. Một giả thuyết có thể trở thành đối tượng nghiên cứu dù chưa được xác nhận. Một nhân vật tưởng tượng có thể trở thành đối tượng của văn học mà không cần tồn tại trong thế giới vật chất.</p>
+<p>Điều quan trọng là phải phân biệt cái được hướng tới với cách chúng ta nhận biết, diễn giải và biểu diễn nó.</p>
+<p><strong>CarboEvera đề xuất nguyên tắc:</strong></p>
+<blockquote><p>Đối tượng không phải là toàn bộ những gì chúng ta biết về một cái gì đó, mà là cái được xác định để hướng hoạt động nhận thức, nghiên cứu, đánh giá hoặc tác động tới. Hiểu biết về đối tượng phải luôn được phân biệt với chính đối tượng, và cần được kiểm chứng trong mối liên hệ với hiện thực.</p></blockquote>
+<p>Từ đây, chúng ta đi đến một câu hỏi rộng hơn:</p>
+<p><strong>Nếu một đối tượng không tồn tại hoàn toàn biệt lập, vậy các thực thể, thuộc tính, trạng thái, sự kiện và quá trình liên hệ với nhau như thế nào để tạo nên cấu trúc của hiện thực?</strong></p>
+<p>Đó chính là vấn đề của khái niệm tiếp theo:</p>
+<h2>MỐI QUAN HỆ – RELATION</h2>
+</article><div class="controls"><button type="button" onclick="window.print()">In / Lưu PDF</button></div><div class="rv-wrap" id="wiki-discussion" data-title="Đối tượng · 1.0" data-path="/vi/wiki/object/" data-lang="vi" data-sending="Đang gửi…" data-copy="Sao chép góp ý" data-copied="Đã sao chép!" data-limit-left="Hôm nay bạn còn {n}/3 lượt gửi góp ý" data-limit-reached="Bạn đã gửi 3 góp ý hôm nay — cảm ơn bạn! Hẹn bạn ngày mai nhé.">
+<button class="btn btn-ink rv-toggle" type="button" aria-expanded="false" aria-controls="rvPanel">✏️ Góp ý sửa trang này</button>
+<div class="rv-panel" id="rvPanel" hidden>
+<p class="rv-intro">Bạn thấy chỗ nào sai khoa học, câu chữ chưa tự nhiên, hoặc khó hiểu? Hãy chỉ đúng đoạn đó — góp ý của bạn đến thẳng tác giả. Mẹo: bôi chọn đoạn văn trên trang trước, rồi mở khung này, đoạn văn sẽ tự được điền sẵn.</p>
+<form class="rv-form" novalidate><p>Không gửi thông tin cá nhân.</p>
+
+<input class="rv-input rv-name" id="rvName" type="hidden">
+<label class="rv-label" for="rvPassage">Đoạn văn</label>
+<textarea class="rv-input rv-passage" id="rvPassage" rows="3" required placeholder="Dán nguyên văn câu hoặc đoạn cần sửa"></textarea>
+<label class="rv-label" for="rvProblem">Có vấn đề gì?</label>
+<textarea class="rv-input rv-problem" id="rvProblem" rows="3" required placeholder="Chỗ nào sai, chưa rõ, hoặc có thể tốt hơn?"></textarea>
+<label class="rv-label" for="rvRewrite">Câu viết lại gợi ý (không bắt buộc)</label>
+<textarea class="rv-input rv-rewrite" id="rvRewrite" rows="3" placeholder="Bạn sẽ viết lại thế nào?"></textarea>
+<div class="rv-grid">
+<div><label class="rv-label" for="rvSeverity">Mức độ</label>
+<select class="rv-input rv-severity" id="rvSeverity"><option value="Critical">Nghiêm trọng</option><option value="Important">Quan trọng</option><option value="Minor">Nhỏ</option></select></div>
+<div><label class="rv-label" for="rvCategory">Nhóm góp ý</label>
+<select class="rv-input rv-category" id="rvCategory"><option value="Science accuracy">Độ đúng khoa học</option><option value="Wording & language">Câu chữ & ngôn ngữ</option><option value="Story & clarity">Câu chuyện & độ rõ</option><option value="Other">Khác</option></select></div>
+</div>
+<input class="rv-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="rv-note">Đoạn văn và mục “Có vấn đề gì?” là bắt buộc.</p>
+<div class="rv-actions"><button class="btn btn-gold rv-send" type="submit">Gửi góp ý</button><span class="rv-note rv-limit" aria-live="polite" style="margin-top:0"></span></div>
+</form>
+<div class="rv-success" hidden tabindex="-1"><strong>Cảm ơn bạn — góp ý đã được gửi.</strong><br>Tác giả đọc mọi góp ý. Những sửa chữa được chấp nhận sẽ được áp dụng vào bản đọc.<br><button class="btn btn-ink rv-another" type="button" style="margin-top:10px">Gửi góp ý khác</button></div>
+<div class="rv-error" hidden><strong>Đã xảy ra lỗi và góp ý chưa được gửi.</strong><br><button class="btn btn-ink rv-copy" type="button" style="margin-top:10px">Sao chép góp ý</button> <a href="/vi/feedback/">hoặc dùng biểu mẫu góp ý</a></div>
+</div>
+</div>
+
+<script>
+(function(){
+var root=document.querySelector('.rv-wrap');if(!root)return;
+var toggle=root.querySelector('.rv-toggle'),panel=root.querySelector('.rv-panel'),form=root.querySelector('.rv-form');
+var passage=root.querySelector('.rv-passage'),problem=root.querySelector('.rv-problem');
+var sendBtn=root.querySelector('.rv-send'),successBox=root.querySelector('.rv-success'),errorBox=root.querySelector('.rv-error');
+var limitNote=root.querySelector('.rv-limit');
+var capturedSel='';
+var RV_TOK=[];
+function rvToken(){try{return RV_TOK.map(function(c){return atob(c.split('').reverse().join(''));}).join('');}catch(e){return '';}}
+function todayStr(){var d=new Date();function p(x){return (x<10?'0':'')+x;}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function readLimit(){try{var o=JSON.parse(localStorage.getItem('ce-review-limit')||'{}');if(o&&o.date===todayStr()&&typeof o.count==='number')return o.count;}catch(e){}return 0;}
+function writeLimit(n){try{localStorage.setItem('ce-review-limit',JSON.stringify({date:todayStr(),count:n}));}catch(e){}}
+function updateLimitUI(){
+  var left=3-readLimit();
+  if(left<=0){sendBtn.disabled=true;limitNote.textContent=root.dataset.limitReached;}
+  else{sendBtn.disabled=false;limitNote.textContent=root.dataset.limitLeft.replace('{n}',String(left));}
+}
+function captureSel(){try{var s=window.getSelection?String(window.getSelection()):'';if(s&&s.trim())capturedSel=s.trim();}catch(e){}}
+toggle.addEventListener('mousedown',captureSel);
+toggle.addEventListener('touchstart',captureSel,{passive:true});
+toggle.addEventListener('click',function(){
+  var open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(open){try{if(window.CEAnalytics){var _p=root.dataset.path||'';var _cid;var _m=_p.match(/sagas\/(saga-\d{3})/);if(_m)_cid=_m[1];else if(/\/preface\//.test(_p))_cid='preface';else if(/\/read\//.test(_p))_cid=(root.dataset.lang==='en')?'preview-vol-000':'ch-000-001';var _pl={feedback_kind:'passage_review',surface:'review_panel'};if(_cid)_pl.content_id=_cid;CEAnalytics.track('feedback_open',_pl);}}catch(e){}captureSel();if(capturedSel&&!passage.value.trim()){passage.value=capturedSel;}updateLimitUI();passage.focus();}
+});
+function fields(){
+  return {
+    name:root.querySelector('.rv-name').value.trim()||'(not given)',
+    cat:root.querySelector('.rv-category').value,
+    sev:root.querySelector('.rv-severity').value,
+    rewrite:root.querySelector('.rv-rewrite').value.trim()||'(none)',
+    ts:new Date().toISOString()
+  };
+}
+function buildMessage(){
+  var f=fields();
+  return 'Reviewer: '+f.name+'\nPage: '+root.dataset.title+' ('+root.dataset.path+')\nURL: https://carboevera.com'+root.dataset.path+'\nLanguage: '+root.dataset.lang+'\nCategory: '+f.cat+'\nSeverity: '+f.sev+'\nTimestamp: '+f.ts+'\n\nPassage:\n'+passage.value.trim()+'\n\nWhat is wrong:\n'+problem.value.trim()+'\n\nSuggested rewrite:\n'+f.rewrite;
+}
+function buildIssueBody(){
+  var f=fields();
+  var quoted=passage.value.trim().split('\n').map(function(l){return '> '+l;}).join('\n');
+  return '**Reviewer:** '+f.name+'\n**Page:** '+root.dataset.title+' ('+root.dataset.path+')\n**URL:** https://carboevera.com'+root.dataset.path+'\n**Language:** '+root.dataset.lang+'\n**Category:** '+f.cat+'\n**Severity:** '+f.sev+'\n**Timestamp:** '+f.ts+'\n\n## Passage\n\n'+quoted+'\n\n## What is wrong\n\n'+problem.value.trim()+'\n\n## Suggested rewrite\n\n'+f.rewrite+'\n\n---\nSubmitted from the in-page review form on carboevera.com.';
+}
+function tryGitHub(){
+  var tok=rvToken();if(!tok)return Promise.reject(new Error('no token'));
+  return fetch('https://api.github.com/repos/ddtbnt/carboevera-site/issues',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({title:'Review: '+root.dataset.title+' ('+root.dataset.path+')',labels:['review','site-review'],body:buildIssueBody()})})
+  .then(function(res){if(res.status===201)return true;throw new Error('gh '+res.status);});
+}
+function tryEmail(){
+  var payload={_subject:'CarboEvera review: '+root.dataset.title+' ('+root.dataset.path+')',message:buildMessage()};
+  return fetch('https://formsubmit.co/ajax/ddtbnt@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+  .then(function(res){return res.json().catch(function(){return {};}).then(function(data){return {ok:res.ok,data:data};});})
+  .then(function(r){if(r.ok&&(r.data.success===true||r.data.success==='true'))return true;throw new Error('mail');});
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(root.querySelector('.rv-honey').value){form.hidden=true;successBox.hidden=false;return;}
+  if(!passage.value.trim()){passage.focus();return;}
+  if(!problem.value.trim()){problem.focus();return;}
+  if(readLimit()>=3){updateLimitUI();return;}
+  errorBox.hidden=true;
+  sendBtn.disabled=true;var oldLabel=sendBtn.textContent;sendBtn.textContent=root.dataset.sending;
+  function done(ok){
+    sendBtn.textContent=oldLabel;
+    if(ok){writeLimit(readLimit()+1);form.hidden=true;successBox.hidden=false;successBox.focus&&successBox.focus();updateLimitUI();}
+    else{sendBtn.disabled=false;errorBox.hidden=false;updateLimitUI();}
+  }
+  tryGitHub().then(function(){done(true);}).catch(function(){tryEmail().then(function(){done(true);}).catch(function(){done(false);});});
+});
+root.querySelector('.rv-copy').addEventListener('click',function(){
+  var btn=this,txt=buildMessage();
+  function done(){btn.textContent=root.dataset.copied;setTimeout(function(){btn.textContent=root.dataset.copy;},2500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+});
+root.querySelector('.rv-another').addEventListener('click',function(){
+  form.reset();form.hidden=false;successBox.hidden=true;errorBox.hidden=true;updateLimitUI();passage.focus();
+});
+updateLimitUI();
+})();
+</script>
+
+
+</div></section></main><script>
+(function(){
+var reader=document.getElementById('scrollReader');
+var paras=Array.prototype.slice.call(reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap')).map(function(p){return p.outerHTML;});
+/* V3.8: modes continuous/page/comic from shared preferences; Continuous is the default everywhere */
+var mode='continuous';
+try{var _p=JSON.parse(localStorage.getItem('carboevera.preferences.v2')||'null');if(_p&&_p.reader&&['continuous','page','comic'].indexOf(_p.reader.mode)>=0)mode=_p.reader.mode;else{var _l=localStorage.getItem('ce-read-mode');if(_l==='book')mode='page';else if(_l==='comic')mode='comic';}}catch(e){}
+var userChoseMode=true;
+function deviceDefaultMode(){return 'continuous';}
+var anchorIdx=0;
+function currentAnchor(){
+  if(mode!=='continuous'){var flat=0;for(var i=0;i<pageIdx&&i<pages.length;i++)flat+=pages[i].length;return flat;}
+  var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');var y=window.scrollY+120;
+  for(var j=0;j<ps.length;j++){if(ps[j].getBoundingClientRect().top+window.scrollY>=y-40)return j;}
+  return ps.length-1;
+}
+function gotoAnchor(idx){
+  anchorIdx=Math.max(0,Math.min(paras.length-1,idx||0));
+  if(mode==='continuous'){var ps=reader.querySelectorAll(':scope > p,:scope > h2,:scope > h3,:scope > ul,:scope > ol,:scope > figure,:scope > nav.ce-toc,:scope > div.ce-table-wrap');if(ps[anchorIdx])window.scrollTo(0,ps[anchorIdx].getBoundingClientRect().top+window.scrollY-90);}
+  else{paginate();var flat=0;pageIdx=0;for(var i=0;i<pages.length;i++){if(anchorIdx<flat+pages[i].length){pageIdx=i;break;}flat+=pages[i].length;}render();}
+}
+/* Bookmarks + reading position (separate from preferences; never erased by appearance resets) */
+var RKEY='carboevera.reading.v1';
+function loadReading(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){return {}}}
+var _ceT0=window.__CE_T0||Date.now();var _ceFired={};
+function ceTrack(n,p){try{if(!window.CEAnalytics){document.addEventListener("DOMContentLoaded",function(){try{if(window.CEAnalytics)CEAnalytics.track(n,p);}catch(e){}});return;}CEAnalytics.track(n,p);}catch(e){}}
+function ceMode(){return document.body.classList.contains("focus-mode")?"focus":mode;}
+function ceComplete(){try{if(_ceFired.done)return;_ceFired.done=1;var dur=Date.now()-_ceT0;if(window.CE_ROUTE_TYPE==="preface")ceTrack("preface_complete",{duration_ms:dur});else ceTrack("chapter_complete",{content_id:window.CE_CONTENT_ID||undefined,duration_ms:dur,reading_mode:ceMode()});}catch(e){}}
+function ceProgress(ratio){try{if(!(ratio>=0))return;ratio=Math.min(1,ratio);if(window.CE_ROUTE_TYPE!=="preface"){[25,50,75].forEach(function(b){if(ratio>=b/100&&!_ceFired["p"+b]){_ceFired["p"+b]=1;ceTrack("chapter_progress",{content_id:window.CE_CONTENT_ID||undefined,progress_bucket:String(b),reading_mode:ceMode()});}});}if(ratio>=0.95)ceComplete();}catch(e){}}
+function ceScrollRatio(){try{var r=reader.getBoundingClientRect();var vh=window.innerHeight||1;if(r.height<=0)return 0;return Math.max(0,Math.min(1,(vh-r.top)/r.height));}catch(e){return 0;}}
+try{var _cePs=reader.querySelectorAll("p");var _ceLast=_cePs[_cePs.length-1];if(_ceLast&&window.IntersectionObserver){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&mode==="continuous")ceComplete();});},{threshold:0.5}).observe(_ceLast);}}catch(e){}
+document.addEventListener("DOMContentLoaded",function(){try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}});
+var _actDone=false;
+function saveReading(){var all=loadReading();var h=document.documentElement;all[location.pathname]={chapterId:location.pathname,locale:document.documentElement.lang,anchor:currentAnchor(),ratio:h.scrollTop/((h.scrollHeight-h.clientHeight)||1),bookmarked:bookmarked,ts:Date.now()};try{localStorage.setItem(RKEY,JSON.stringify(all))}catch(e){}if(!_actDone&&window.CE_act){_actDone=true;try{CE_act('read');}catch(e){}}}
+var savedPos=loadReading()[location.pathname];
+var bookmarked=!!(savedPos&&savedPos.bookmarked);
+var bmBtn=document.getElementById('bookmarkBtn');
+function paintBookmark(){if(bmBtn){bmBtn.setAttribute('aria-pressed',String(bookmarked));bmBtn.textContent=bookmarked?'🔖 Đã đánh dấu':'🔖 Đánh dấu';}}
+if(bmBtn)bmBtn.addEventListener('click',function(){bookmarked=!bookmarked;paintBookmark();saveReading();});
+paintBookmark();
+if(savedPos&&savedPos.anchor>0){var rb=document.getElementById('resumeBanner');if(rb){rb.hidden=false;document.getElementById('resumeText').textContent='Chào mừng bạn quay lại — đọc tiếp chỗ cũ nhé?';
+document.getElementById('resumeBtn').addEventListener('click',function(){rb.hidden=true;gotoAnchor(savedPos.anchor);});
+document.getElementById('resumeDismiss').addEventListener('click',function(){rb.hidden=true;});}}
+var saveT;addEventListener('scroll',function(){clearTimeout(saveT);saveT=setTimeout(saveReading,400);try{if(mode==="continuous")ceProgress(ceScrollRatio());}catch(e){}},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)saveReading();});
+/* Focus overlay (independent of theme/mode; session-scoped) */
+var focusBtn=document.getElementById('focusBtn'),focusExit=document.getElementById('focusExit'),lastFocusEl=null;
+function setFocus(on){var _was=document.body.classList.contains("focus-mode");document.body.classList.toggle('focus-mode',on);if(focusBtn)focusBtn.setAttribute('aria-pressed',String(on));if(on){lastFocusEl=document.activeElement;if(focusExit)focusExit.focus();}else if(lastFocusEl)lastFocusEl.focus();if(_was!==on)ceTrack("reading_mode_change",{from_mode:on?mode:"focus",to_mode:on?"focus":mode,content_id:window.CE_CONTENT_ID||undefined});}
+if(focusBtn)focusBtn.addEventListener('click',function(){setFocus(!document.body.classList.contains('focus-mode'));});
+if(focusExit)focusExit.addEventListener('click',function(){setFocus(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('focus-mode'))setFocus(false);});
+/* Settings panel */
+var sBtn=document.getElementById('settingsBtn'),sPanel=document.getElementById('settingsPanel');
+if(sBtn)sBtn.addEventListener('click',function(){var open=sPanel.hidden;sPanel.hidden=!open;sBtn.setAttribute('aria-expanded',String(open));});
+window.CE_reflow=function(){var a=currentAnchor();if(mode!=='continuous'){paginate();gotoAnchor(a);}else gotoAnchor(a);};
+window.CE_applyMode=function(m){if(m&&m!==mode)setMode(m,false);};
+var pages=[],pageIdx=0;
+function isSpread(){return window.innerWidth>=900 && (window.innerWidth/window.innerHeight)>=1.05;}
+function pageHeight(){return Math.max(320, Math.min(window.innerHeight*0.62, 760));}
+function paginate(){
+  var meas=document.createElement('div');
+  meas.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;';
+  var w = mode==='page' ? (isSpread()? Math.min(1020,window.innerWidth-32)/2-70 : Math.min(1020,window.innerWidth-32)-70) : Math.min(760,window.innerWidth-32)-70;
+  meas.style.width=Math.max(240,w)+'px';
+  var cs=getComputedStyle(document.documentElement);
+  meas.style.fontFamily=cs.getPropertyValue('--font-read')||'Georgia,serif';
+  meas.style.lineHeight=cs.getPropertyValue('--reader-lh')||'1.75';
+  var size=parseFloat(getComputedStyle(reader).fontSize)||20;
+  meas.style.fontSize=size+'px';
+  document.body.appendChild(meas);
+  pages=[]; var cur=[],h=0,limit=pageHeight()-90;
+  paras.forEach(function(html){meas.innerHTML=html;var ph=meas.offsetHeight+size*1.2;if(h+ph>limit&&cur.length){pages.push(cur);cur=[];h=0;}cur.push(html);h+=ph;});
+  if(cur.length)pages.push(cur);
+  document.body.removeChild(meas);
+  if(pageIdx>=pages.length)pageIdx=pages.length-1; if(pageIdx<0)pageIdx=0;
+}
+function step(){return (mode==='page'&&isSpread())?2:1;}
+function render(anim){
+  var pagedWrap=document.getElementById('pagedWrap'),bookStage=document.getElementById('bookStage'),comicStage=document.getElementById('comicStage');
+  if(mode==='continuous'){reader.hidden=false;pagedWrap.hidden=true;return;}
+  reader.hidden=true;pagedWrap.hidden=false;
+  paginate();
+  var info=document.getElementById('pageInfo');
+  if(mode==='page'){
+    bookStage.hidden=false;comicStage.hidden=true;
+    var book=document.getElementById('bookEl');var spread=isSpread();
+    book.className='book'+(spread?' spread':'')+(anim==='next'?' flip-next':anim==='prev'?' flip-prev':'');
+    var html='<div class="page">'+pages[pageIdx].join('')+'<span class="pageno">'+(pageIdx+1)+'</span></div>';
+    if(spread&&pages[pageIdx+1])html+='<div class="page">'+pages[pageIdx+1].join('')+'<span class="pageno">'+(pageIdx+2)+'</span></div>';
+    book.innerHTML=html;
+    info.textContent=spread&&pages[pageIdx+1]?('Trang '+(pageIdx+1)+'–'+(pageIdx+2)+' / '+pages.length):('Trang '+(pageIdx+1)+' / '+pages.length);
+  }else{
+    bookStage.hidden=true;comicStage.hidden=false;
+    var cp=document.getElementById('comicPage');
+    cp.innerHTML=pages[pageIdx].join('');
+    if(anim){cp.classList.add(anim==='next'?'slide-r':'slide-l');setTimeout(function(){cp.classList.remove('slide-r','slide-l');},60);}
+    info.textContent='Trang '+(pageIdx+1)+' / '+pages.length;
+  }
+  document.getElementById('prevPage').disabled=pageIdx<=0;
+  document.getElementById('nextPage').disabled=pageIdx+step()>=pages.length;
+  var bar=document.getElementById('readProgress'); if(bar)bar.style.width=((pageIdx+1)/pages.length*100)+'%';
+  try{ceProgress(Math.min(1,(pageIdx+step())/pages.length));}catch(e){}
+}
+function go(dir){var n=pageIdx+dir*step();if(n<0||n>=pages.length)return;pageIdx=n;render(dir>0?'next':'prev');}
+document.getElementById('nextPage').addEventListener('click',function(){go(1);});
+document.getElementById('prevPage').addEventListener('click',function(){go(-1);});
+document.getElementById('tapNext').addEventListener('click',function(){go(1);});
+document.getElementById('tapPrev').addEventListener('click',function(){go(-1);});
+document.addEventListener('keydown',function(e){if(mode==='continuous')return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+var tx=null;
+document.getElementById('pagedWrap').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('pagedWrap').addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>48)go(dx<0?1:-1);tx=null;},{passive:true});
+function setMode(m,save){var _from=mode;var a=currentAnchor();mode=m;if(save&&window.CE_prefs)CE_prefs.setMode(m);document.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});gotoAnchor(a);saveReading();if(save&&_from!==m)ceTrack("reading_mode_change",{from_mode:_from,to_mode:m,content_id:window.CE_CONTENT_ID||undefined});}
+document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode,true);});});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var a=currentAnchor();if(mode!=='continuous')render();gotoAnchor(a);},180);});
+document.addEventListener('click',function(e){if(e.target.closest('[data-size]')){setTimeout(function(){if(mode!=='continuous')render();},30);}});
+setMode(mode,false);
+})();
+</script>
+
+<footer class="site"><div class="wrap foot">
+<div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Đọc miễn phí · Mọi quyền được bảo lưu.</div>
+<div><a href="/vi/dashboard/">Hành trình của tôi</a> · <a href="/vi/stats/">📊 Thống kê trang web</a> · <a href="/vi/about/">Giới thiệu &amp; riêng tư</a> · <a href="/vi/adventure/">Chơi &amp; Khám phá</a> · <a href="/vi/feedback/">Góp ý độc giả</a></div>
+</div></footer>
+<span id="themeLive" class="sr-only" aria-live="polite"></span>
+<script src="/icons-data.js" defer></script>
+<script src="/reader.js?v=6ab0bd9cd859" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
+<style>.wiki-fig{margin:1.4em auto;max-width:920px}.wiki-fig-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}.wiki-fig-btn:focus-visible{outline:3px solid var(--accent,#2DD4EE);outline-offset:3px}.wiki-fig img{width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:14px;display:block;background:#05070b}.wiki-fig-btn::after{content:"⤢";position:absolute;right:.6em;bottom:.6em;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:.15em .5em;font-size:1rem}.wiki-fig figcaption{font-size:.92em;opacity:.88;margin-top:.55em;line-height:1.55}dialog.wiki-lightbox{border:0;border-radius:16px;max-width:min(1100px,94vw);max-height:92vh;overflow:auto;padding:1em;background:var(--surface,#fff);color:var(--text,#111)}dialog.wiki-lightbox::backdrop{background:rgba(0,0,0,.78)}dialog.wiki-lightbox img{max-width:100%;height:auto;border-radius:10px}</style>
+<dialog class="wiki-lightbox" id="wikiLightbox" aria-label="Image viewer"><button type="button" id="wikiLightboxClose" style="float:right">✕ Đóng</button><p id="wikiLightboxTitle"></p><img id="wikiLightboxImg" alt=""><p id="wikiLightboxCap"></p><p><a id="wikiLightboxSrc" href="#" target="_blank" rel="noopener">Xem nguồn gốc</a></p></dialog>
+
+<!-- ce-wiki-nav:start --><style id="ce-wiki-nav-css">
+.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:900;display:flex;gap:6px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 8px;box-shadow:0 8px 28px rgba(10,40,90,.18);font:600 14px Inter,system-ui,sans-serif}
+.ce-wiki-nav a,.ce-wiki-nav summary{color:var(--text,#123);text-decoration:none;padding:6px 12px;border-radius:999px;cursor:pointer;list-style:none;white-space:nowrap}
+.ce-wiki-nav a:hover,.ce-wiki-nav summary:hover{background:var(--surface-muted,#eaf3fc)}
+.ce-wiki-nav details{position:relative}
+.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}
+.ce-wiki-nav details li{margin:2px 0}
+.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}
+html{scroll-behavior:smooth}
+.reader h2[id]{scroll-margin-top:90px}
+@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}
+@media print{.ce-wiki-nav{display:none}}
+</style><nav class="ce-wiki-nav" aria-label="Mục lục"><a href="#scrollReader">↑ Đầu trang</a><details><summary>☰ Mục lục</summary><ul><li><a href="#sec-1">1. ĐỊNH NGHĨA GỐC CARBOEVERA</a></li><li><a href="#sec-2">2. GIẢI THÍCH BẰNG NGÔN NGỮ ĐƠN GIẢN</a></li><li><a href="#sec-3">3. PHÂN TÍCH KHÁI NIỆM</a></li><li><a href="#sec-4">4. GÓC NHÌN KHOA HỌC</a></li><li><a href="#sec-5">5. ĐỊNH NGHĨA TỪ CÁC NGUỒN UY TÍN</a></li><li><a href="#sec-6">6. SỰ PHÁT TRIỂN LỊCH SỬ CỦA TƯ TƯỞNG</a></li><li><a href="#sec-7">7. PHÂN TÍCH BIỆN CHỨNG</a></li><li><a href="#sec-8">8. GÓC NHÌN TRIẾT HỌC, TÔN GIÁO VÀ VĂN HÓA</a></li><li><a href="#sec-9">9. SO SÁNH VÀ TỔNG HỢP</a></li><li><a href="#sec-10">10. VÍ DỤ VÀ PHẢN VÍ DỤ</a></li><li><a href="#sec-11">11. NHỮNG CÂU HỎI CHƯA ĐƯỢC GIẢI QUYẾT</a></li><li><a href="#sec-12">12. KIẾN THỨC VÀ CHƯƠNG LIÊN QUAN</a></li><li><a href="#sec-13">13. TRUYỆN VÀ GÓC QUAN SÁT LIÊN QUAN</a></li><li><a href="#sec-14">14. KHÁI NIỆM LIÊN QUAN</a></li><li><a href="#sec-15">15. TÀI LIỆU THAM KHẢO VÀ LỊCH SỬ ĐỊNH NGHĨA</a></li></ul></details><a href="#sec-8">Giữa bài</a><a href="#sec-15">↓ Cuối bài</a></nav><style>.ce-wiki-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:4px;align-items:center;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:999px;padding:6px 10px;box-shadow:0 10px 30px rgba(10,40,90,.22);font-size:14px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:6px 10px;border-radius:999px;font-weight:600;cursor:pointer;list-style:none}.ce-wiki-nav details{position:relative}.ce-wiki-nav details ul{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(88vw,420px);max-height:60vh;overflow:auto;background:var(--surface,#fff);border:1px solid var(--border,#d7e3f0);border-radius:16px;box-shadow:0 12px 36px rgba(10,40,90,.22);padding:10px 14px;margin:0;list-style:none}.ce-wiki-nav details li{margin:2px 0}.ce-wiki-nav details li a{display:block;padding:7px 10px;border-radius:10px;font-weight:500}html{scroll-behavior:smooth}.reader h2[id]{scroll-margin-top:90px}@media(max-width:560px){.ce-wiki-nav{bottom:10px;padding:4px 6px;font-size:13px}.ce-wiki-nav a,.ce-wiki-nav summary{padding:5px 8px}}@media print{.ce-wiki-nav{display:none}}</style><nav class="ce-wiki-nav" aria-label="Mục lục"><a href="#scrollReader">↑ Đầu trang</a><details><summary>☰ Mục lục</summary><ul><li><a href="#sec-1">1. ĐỊNH NGHĨA GỐC CARBOEVERA</a></li><li><a href="#sec-2">2. GIẢI THÍCH BẰNG NGÔN NGỮ ĐƠN GIẢN</a></li><li><a href="#sec-3">3. PHÂN TÍCH KHÁI NIỆM</a></li><li><a href="#sec-4">4. GÓC NHÌN KHOA HỌC</a></li><li><a href="#sec-5">5. ĐỊNH NGHĨA TỪ CÁC NGUỒN UY TÍN</a></li><li><a href="#sec-6">6. SỰ PHÁT TRIỂN LỊCH SỬ CỦA TƯ TƯỞNG</a></li><li><a href="#sec-7">7. PHÂN TÍCH BIỆN CHỨNG</a></li><li><a href="#sec-8">8. GÓC NHÌN TRIẾT HỌC, TÔN GIÁO VÀ VĂN HÓA</a></li><li><a href="#sec-9">9. SO SÁNH VÀ TỔNG HỢP</a></li><li><a href="#sec-10">10. VÍ DỤ VÀ PHẢN VÍ DỤ</a></li><li><a href="#sec-11">11. NHỮNG CÂU HỎI CHƯA ĐƯỢC GIẢI QUYẾT</a></li><li><a href="#sec-12">12. KIẾN THỨC VÀ CHƯƠNG LIÊN QUAN</a></li><li><a href="#sec-13">13. TRUYỆN VÀ GÓC QUAN SÁT LIÊN QUAN</a></li><li><a href="#sec-14">14. KHÁI NIỆM LIÊN QUAN</a></li><li><a href="#sec-15">15. TÀI LIỆU THAM KHẢO VÀ LỊCH SỬ ĐỊNH NGHĨA</a></li></ul></details><a href="#sec-8">Giữa bài</a><a href="#sec-15">↓ Cuối bài</a></nav></body></html>
+
+
+
+
+
+
+
