@@ -61,12 +61,12 @@
 .wiki-filters input,.wiki-filters select{padding:10px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);font:inherit}
 .wiki-reset,.wiki-more{border:1px solid var(--border);background:var(--surface-raised);color:var(--text);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font:inherit}
 .wiki-count{font-weight:700;color:var(--text-muted)}
-.wiki-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:18px 0}
-.wiki-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.wiki-card h3{margin:0;color:var(--heading);font-family:var(--font-display)}
-.wiki-card p{margin:0;color:var(--text-muted)}
-.wiki-card .go{margin-top:auto;color:var(--gold2);font-weight:700;text-decoration:none}
-.wiki-badges{display:flex;flex-wrap:wrap;gap:6px}
+.wiki-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0;align-items:stretch}
+.wiki-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box;overflow:hidden;aspect-ratio:23/16;min-height:0}
+.wiki-card h3{margin:0;color:var(--heading);font-family:var(--font-display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+.wiki-card p{margin:0;color:var(--text-muted);font-size:.92em;line-height:1.42;min-height:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}.wiki-card p.wiki-badge{display:block;-webkit-line-clamp:unset;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wiki-card .go{margin-top:auto;flex:none;color:var(--gold2);font-weight:700;text-decoration:none}
+.wiki-badges{display:flex;flex-wrap:wrap;gap:6px;max-height:58px;overflow:hidden;flex:none}.wiki-badge{white-space:nowrap}
 .wiki-badge{font-size:.78em;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--text-muted)}
 .wiki-badge.feat{background:var(--action-bg);color:var(--action-text);border-color:transparent}
 .wiki-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:18px 0}
@@ -83,7 +83,7 @@
 .wiki-meta h2{margin-top:0;color:var(--heading);font-family:var(--font-display)}
 .wiki-meta ul{margin:6px 0;padding-left:1.2em}
 [hidden]{display:none!important}
-@media(max-width:640px){.wiki-grid,.wiki-disc,.wiki-paths{grid-template-columns:1fr}}
+@media(max-width:1024px){.wiki-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.wiki-grid,.wiki-disc,.wiki-paths{grid-template-columns:1fr}.wiki-card{aspect-ratio:auto}}
 </style>
 <main data-ce-depth="L0 L1 L2 L3 L4 L5" data-ce-kind="wiki-home"><section class="block"><div class="wrap">
 <p class="eyebrow" style="color:var(--gold2)">Wiki CarboEvera</p>
