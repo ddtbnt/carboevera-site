@@ -1,0 +1,28 @@
+{
+ "id": "CE-CON-000011",
+ "slug": "existence",
+ "status": "PROPOSED",
+ "version": "1.0",
+ "domain": "PHILOSOPHY",
+ "disciplines": [
+  "philosophy"
+ ],
+ "titles": {
+  "vi": "Tồn tại",
+  "en": "Existence",
+  "fr": "Existence"
+ },
+ "urls": {
+  "vi": "https://carboevera.com/vi/wiki/existence/",
+  "en": "https://carboevera.com/en/wiki/existence/",
+  "fr": "https://carboevera.com/fr/wiki/existence/"
+ },
+ "related": [
+  "reality",
+  "subject",
+  "objectivity",
+  "subjectivity"
+ ],
+ "updated": "2026-12-18",
+ "note": "Original CarboEvera definition, proposed, official code CE-CON-000011 assigned 2026-12-18, under review. Full original content preserved; only internal and authoritative external links added."
+}
