@@ -127,9 +127,9 @@ html[data-theme="blue"] .ce-about-card-num{color:#2DD4EE}
 .ce-about-creed{max-width:780px;margin:48px auto 0;padding:34px 24px;border-top:1px solid rgba(255,255,255,.24);border-bottom:1px solid rgba(255,255,255,.24)}
 .ce-about-creed p{margin:0 0 .65em}
 .ce-about-creed .is-brand{font-family:var(--font-display);font-size:1.15rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#F4C86B}
-.ce-about-creed .is-line{font-family:var(--font-display);font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.55;color:#fff}
-.ce-about-creed .is-tagline{font-weight:800;letter-spacing:.06em;color:#F4C86B}
-.ce-about-creed .is-motto{font-style:italic;color:rgba(255,255,255,.82)}
+.ce-about-creed .is-line{font-family:var(--font-display);font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.55;color:#fff}
+.ce-about-creed .is-tagline{font-style:italic;letter-spacing:.06em;color:#F4C86B}
+.ce-about-creed .is-motto{font-weight:700;color:rgba(255,255,255,.92)}
 .ce-about-privacy{padding:clamp(48px,7vw,80px) 0}
 .ce-about-privacy .panel{max-width:980px;margin:0 auto!important}
 .ce-about hr{display:none}
@@ -452,14 +452,19 @@ def transform(lang):
 
     # FINAL manifesto + privacy (privacy nodes trail the creed in current pages)
     final_body = [n for n in final_body if n.tag != 'hr']
-    # creed = last 4 short p before privacy; find brand p (strong CarboEvera)
+    # creed = brand p + following p lines (philosophy: brand, 4 lines,
+    # tagline, motto) until privacy nodes (h3/div) or end
     brand_i = next(i for i, n in enumerate(final_body)
-                   if n.text_content().strip() == 'CarboEvera')
-    creed_nodes = final_body[brand_i:brand_i+4]
-    privacy_nodes = final_body[brand_i+4:]
+                   if n.text_content().strip().upper() == 'CARBOEVERA')
+    creed_end = brand_i + 1
+    while creed_end < len(final_body) and final_body[creed_end].tag == 'p':
+        creed_end += 1
+    creed_nodes = final_body[brand_i:creed_end]
+    privacy_nodes = final_body[creed_end:]
     rendered = [deepcopy(n) for n in final_body[:brand_i]]
     creed = el('div', 'ce-about-creed')
-    classes = ['is-brand', 'is-line', 'is-tagline', 'is-motto']
+    classes = (['is-brand'] + ['is-line'] * max(0, len(creed_nodes) - 3)
+               + ['is-tagline', 'is-motto'])[:len(creed_nodes)]
     for n, cls in zip(creed_nodes, classes):
         c = deepcopy(n); c.attrib.clear(); c.set('class', cls); creed.append(c)
     rendered.append(creed)
@@ -515,3 +520,4 @@ def transform(lang):
 if __name__ == '__main__':
     for lang in LANGS:
         print(lang, transform(lang))
+
