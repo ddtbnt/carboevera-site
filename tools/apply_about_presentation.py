@@ -54,6 +54,12 @@ ASSETS = [
     ('about-shared-knowledge', 'lazy'),
 ]
 
+CREED_GRID = {
+    'vi': '<div class="ce-about-creed-grid"><article class="ce-about-creed-card"><header><span class="is-num">01 · Triết lý</span><span class="is-en">CarboEvera Believes</span></header><p class="is-intro">Đây là niềm tin và động lực cốt lõi, trả lời câu hỏi: Vì sao CarboEvera tồn tại và hành trình này được dẫn dắt bởi điều gì?</p><p class="is-brand"><strong>CARBOEVERA</strong></p><ul><li>Khoa học là nền tảng.</li><li>Trí tò mò là khởi đầu.</li><li>Tình yêu là động lực.</li><li>Vũ trụ là nơi biến khát vọng khám phá trở thành di sản.</li></ul><p class="is-tagline"><em>From Matter to Life, From Earth to the Universe.</em></p><p>Bốn câu này có trình tự rất tự nhiên:</p><ul class="is-notes"><li>Khoa học xác lập nền tảng nhận thức.</li><li>Trí tò mò khơi mở hành trình.</li><li>Tình yêu tạo động lực gắn kết và cống hiến.</li><li>Khát vọng khám phá hướng đến những giá trị vượt qua một cá nhân hay thế hệ.</li></ul></article><article class="ce-about-creed-card"><header><span class="is-num">02 · Tầm nhìn</span><span class="is-en">CarboEvera Aspires To</span></header><p class="is-intro">Đây là hình ảnh tương lai mà CarboEvera muốn hướng đến, trả lời câu hỏi: CarboEvera muốn trở thành một hệ sinh thái như thế nào và muốn đóng góp giá trị gì cho nhân loại?</p><ul><li>Ngôn ngữ giản dị.</li><li>Tầm nhìn phổ quát.</li><li>Tư duy trong sáng.</li><li>Trí tuệ sâu sắc.</li><li>Khát vọng vô tận.</li></ul><p>Hướng đến một không gian tri thức rộng mở, nơi con người thuộc mọi thế hệ và nền văn hóa có thể cùng học hỏi, thấu hiểu và khám phá những chân trời mới.</p><p>Năm vế này có thể hiểu theo năm phương diện:</p><dl><div><dt>Ngôn ngữ giản dị</dt><dd>Tri thức dễ tiếp cận</dd></div><div><dt>Tầm nhìn phổ quát</dt><dd>Tri thức vượt qua ranh giới văn hóa và thế hệ</dd></div><div><dt>Tư duy trong sáng</dt><dd>Nhận thức khách quan, logic và phản biện</dd></div><div><dt>Trí tuệ sâu sắc</dt><dd>Hiểu bản chất, kết nối và vận dụng tri thức</dd></div><div><dt>Khát vọng vô tận</dt><dd>Không ngừng học hỏi và khám phá</dd></div></dl></article></div>',
+    'en': '<div class="ce-about-creed-grid"><article class="ce-about-creed-card"><header><span class="is-num">01 · Philosophy</span><span class="is-en">CarboEvera Believes</span></header><p class="is-intro">This is the core belief and driving force, answering the question: Why does CarboEvera exist, and what guides this journey?</p><p class="is-brand"><strong>CARBOEVERA</strong></p><ul><li>Science is the foundation.</li><li>Curiosity is the beginning.</li><li>Love is the driving force.</li><li>The universe is where the aspiration to explore is turned into a legacy.</li></ul><p class="is-tagline"><em>From Matter to Life, From Earth to the Universe.</em></p><p>These four lines follow a natural sequence:</p><ul class="is-notes"><li>Science establishes the foundation of knowledge.</li><li>Curiosity opens the journey.</li><li>Love creates the driving force for connection and dedication.</li><li>The aspiration to explore reaches toward values beyond a single individual or generation.</li></ul></article><article class="ce-about-creed-card"><header><span class="is-num">02 · Vision</span><span class="is-en">CarboEvera Aspires To</span></header><p class="is-intro">This is the future CarboEvera aspires to, answering the question: What kind of ecosystem does CarboEvera want to become, and what value does it want to contribute to humanity?</p><ul><li>Simple language.</li><li>Universal vision.</li><li>Clear thinking.</li><li>Deep wisdom.</li><li>Endless aspiration.</li></ul><p>Toward an open space of knowledge where people of every generation and culture can learn, understand, and explore new horizons together.</p><p>These five facets can be understood across five dimensions:</p><dl><div><dt>Simple language</dt><dd>Knowledge that is easy to access</dd></div><div><dt>Universal vision</dt><dd>Knowledge beyond cultural and generational boundaries</dd></div><div><dt>Clear thinking</dt><dd>Objective, logical, and critical understanding</dd></div><div><dt>Deep wisdom</dt><dd>Understanding essence, connections, and the application of knowledge</dd></div><div><dt>Endless aspiration</dt><dd>Never ceasing to learn and explore</dd></div></dl></article></div>',
+    'fr': '<div class="ce-about-creed-grid"><article class="ce-about-creed-card"><header><span class="is-num">01 · Philosophie</span><span class="is-en">CarboEvera Believes</span></header><p class="is-intro">C’est la conviction et la force motrice essentielles, qui répondent à la question : pourquoi CarboEvera existe-t-il, et qu’est-ce qui guide ce voyage ?</p><p class="is-brand"><strong>CARBOEVERA</strong></p><ul><li>La science est le fondement.</li><li>La curiosité est le commencement.</li><li>L’amour est la force motrice.</li><li>L’univers est le lieu qui transforme l’aspiration à explorer en héritage.</li></ul><p class="is-tagline"><em>From Matter to Life, From Earth to the Universe.</em></p><p>Ces quatre phrases suivent un ordre très naturel :</p><ul class="is-notes"><li>La science établit le fondement de la connaissance.</li><li>La curiosité ouvre le voyage.</li><li>L’amour crée la force motrice du lien et du dévouement.</li><li>L’aspiration à explorer tend vers des valeurs qui dépassent un individu ou une génération.</li></ul></article><article class="ce-about-creed-card"><header><span class="is-num">02 · Vision</span><span class="is-en">CarboEvera Aspires To</span></header><p class="is-intro">C’est l’avenir auquel CarboEvera aspire, qui répond à la question : quel écosystème CarboEvera veut-il devenir, et quelle valeur veut-il apporter à l’humanité ?</p><ul><li>Un langage simple.</li><li>Une vision universelle.</li><li>Une pensée claire.</li><li>Une sagesse profonde.</li><li>Une aspiration infinie.</li></ul><p>Vers un espace de savoir ouvert, où les personnes de toutes les générations et de toutes les cultures peuvent apprendre, comprendre et explorer ensemble de nouveaux horizons.</p><p>Ces cinq volets peuvent se comprendre selon cinq dimensions :</p><dl><div><dt>Un langage simple</dt><dd>Un savoir facile d’accès</dd></div><div><dt>Une vision universelle</dt><dd>Un savoir au-delà des frontières culturelles et générationnelles</dd></div><div><dt>Une pensée claire</dt><dd>Une compréhension objective, logique et critique</dd></div><div><dt>Une sagesse profonde</dt><dd>Comprendre l’essence, les liens et l’application du savoir</dd></div><div><dt>Une aspiration infinie</dt><dd>Ne jamais cesser d’apprendre et d’explorer</dd></div></dl></article></div>',
+}
+
 CSS = r'''
 /* About presentation after owner-supplied HTML, mapped to canonical site
    Inter/Fraunces, --ce-content-width (78% desktop / 92% mobile), and the
@@ -130,6 +136,25 @@ html[data-theme="blue"] .ce-about-card-num{color:#2DD4EE}
 .ce-about-creed .is-line{font-family:var(--font-display);font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.55;color:#fff}
 .ce-about-creed .is-tagline{font-style:italic;letter-spacing:.06em;color:#F4C86B}
 .ce-about-creed .is-motto{font-weight:700;color:rgba(255,255,255,.92)}
+.ce-about-creed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:48px auto 0;text-align:left}
+.ce-about-creed-card{background:rgba(8,34,52,.72);border:1px solid rgba(255,255,255,.22);border-radius:var(--about-radius);padding:clamp(24px,3vw,38px);box-shadow:0 18px 44px rgba(0,0,0,.28);min-width:0}
+.ce-about-creed-card>header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid rgba(244,200,107,.45);padding-bottom:16px;margin-bottom:20px}
+.ce-about-creed-card>header .is-num{font-family:var(--font-display);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F4C86B}
+.ce-about-creed-card>header .is-en{font-style:italic;color:rgba(255,255,255,.72);text-align:right}
+.ce-about-creed-card p{color:rgba(255,255,255,.88);line-height:1.68;margin:0 0 1em}
+.ce-about-creed-card .is-intro{color:rgba(255,255,255,.78)}
+.ce-about-creed-card .is-brand{font-family:var(--font-display);font-size:1rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#F4C86B;margin:1.2em 0 .8em}
+.ce-about-creed-card ul{list-style:none;padding:0;margin:0 0 1.1em}
+.ce-about-creed-card li{position:relative;font-family:var(--font-display);font-size:clamp(1.08rem,1.8vw,1.32rem);line-height:1.5;color:#fff;padding-left:1.15em;margin-bottom:.55em}
+.ce-about-creed-card li::before{content:"";position:absolute;left:0;top:.62em;width:.42em;height:.42em;border-radius:50%;background:#F4C86B}
+.ce-about-creed-card .is-tagline{font-style:italic;letter-spacing:.05em;color:#F4C86B}
+.ce-about-creed-card .is-notes li,.ce-about-creed-card dl div{font-family:inherit;font-size:.98rem;line-height:1.66;color:rgba(255,255,255,.82)}
+.ce-about-creed-card .is-notes li::before{top:.58em;width:.34em;height:.34em}
+.ce-about-creed-card dl{margin:0}
+.ce-about-creed-card dl div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;padding:.55em 0;border-top:1px solid rgba(255,255,255,.14)}
+.ce-about-creed-card dt{font-weight:700;color:#fff}
+.ce-about-creed-card dd{margin:0}
+@media(max-width:820px){.ce-about-creed-grid{grid-template-columns:1fr}.ce-about-creed-card>header .is-num{white-space:nowrap;letter-spacing:.1em;font-size:.92rem}.ce-about-creed-card>header .is-en{font-size:.92rem}}
 .ce-about-privacy{padding:clamp(48px,7vw,80px) 0}
 .ce-about-privacy .panel{max-width:980px;margin:0 auto!important}
 .ce-about hr{display:none}
@@ -462,12 +487,9 @@ def transform(lang):
     creed_nodes = final_body[brand_i:creed_end]
     privacy_nodes = final_body[creed_end:]
     rendered = [deepcopy(n) for n in final_body[:brand_i]]
-    creed = el('div', 'ce-about-creed')
-    classes = (['is-brand'] + ['is-line'] * max(0, len(creed_nodes) - 3)
-               + ['is-tagline', 'is-motto'])[:len(creed_nodes)]
-    for n, cls in zip(creed_nodes, classes):
-        c = deepcopy(n); c.attrib.clear(); c.set('class', cls); creed.append(c)
-    rendered.append(creed)
+    # Owner-final Philosophy/Vision two-card finale (2026-12-19), canonical
+    # text in CREED_GRID; supersedes the single creed block + motto line.
+    rendered.append(html.fromstring(CREED_GRID[lang]))
     article.append(section_shell('final', final_heading, rendered, final=True))
     if privacy_nodes:
         psec = el('section', 'ce-about-privacy')
@@ -520,4 +542,5 @@ def transform(lang):
 if __name__ == '__main__':
     for lang in LANGS:
         print(lang, transform(lang))
+
 
