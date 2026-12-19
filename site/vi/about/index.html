@@ -111,14 +111,16 @@ html[data-theme="blue"] .ce-about-card-num{color:#2DD4EE}
 .ce-about-art img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
 .ce-about-art figcaption{font-size:.88rem;line-height:1.55;color:var(--text-muted);padding:14px 18px;background:var(--surface)}
 .ce-about-story-groups{display:grid;gap:20px}
-.ce-about-final{position:relative;isolation:isolate;text-align:center;color:#fff;background:radial-gradient(900px 520px at 50% -10%,rgba(45,212,238,.28),transparent 60%),linear-gradient(160deg,#082272,#05070B 72%);padding:clamp(72px,10vw,128px) 0}
+.ce-about-final{--fin-bg:linear-gradient(160deg,#0B3DCC,#082272 72%);--fin-glow:rgba(45,212,238,.28);--fin-text:#fff;--fin-muted:rgba(255,255,255,.88);--fin-accent:#2DD4EE;--fin-card:rgba(255,255,255,.08);--fin-border:rgba(255,255,255,.28);--fin-shadow:0 18px 44px rgba(0,0,0,.28);position:relative;isolation:isolate;text-align:center;color:var(--fin-text);background:radial-gradient(900px 520px at 50% -10%,var(--fin-glow),transparent 60%),var(--fin-bg);padding:clamp(72px,10vw,128px) 0}
+html[data-theme="white"] .ce-about-final{--fin-bg:linear-gradient(160deg,#E0F2FE,#F8FAFC 72%);--fin-glow:rgba(2,132,199,.14);--fin-text:#0F172A;--fin-muted:#475569;--fin-accent:#0284C7;--fin-card:#FFFFFF;--fin-border:#CFE3F2;--fin-shadow:0 18px 44px rgba(2,80,120,.12)}
+html[data-theme="dark"] .ce-about-final{--fin-bg:linear-gradient(160deg,#10141B,#05070B 72%);--fin-glow:rgba(232,179,75,.16);--fin-text:#FFFFFF;--fin-muted:#B8C0CC;--fin-accent:#E8B34B;--fin-card:#0B0F14;--fin-border:#2A313B;--fin-shadow:0 18px 44px rgba(0,0,0,.45)}
 .ce-about-final::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(2px 2px at 14% 22%,rgba(255,255,255,.65),transparent),radial-gradient(1.5px 1.5px at 32% 68%,rgba(255,255,255,.45),transparent),radial-gradient(2px 2px at 78% 28%,rgba(244,200,107,.75),transparent),radial-gradient(1.5px 1.5px at 88% 72%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 56% 18%,rgba(255,255,255,.55),transparent)}
 .ce-about-final .ce-about-head{margin-inline:auto}
-.ce-about-final .ce-about-head h2{color:#fff}
-.ce-about-final .ce-about-prose{margin-inline:auto;color:rgba(255,255,255,.88)}
+.ce-about-final .ce-about-head h2{color:var(--fin-text)}
+.ce-about-final .ce-about-prose{margin-inline:auto;color:var(--fin-muted)}
 .ce-about-final .ce-about-prose>p{margin-inline:auto}
-.ce-about-final .ce-about-prose>p{color:rgba(255,255,255,.88)}
-.ce-about-final a{color:#7DE3FC}
+.ce-about-final .ce-about-prose>p{color:var(--fin-muted)}
+.ce-about-final a{color:var(--fin-accent)}
 .ce-about-creed{max-width:780px;margin:48px auto 0;padding:34px 24px;border-top:1px solid rgba(255,255,255,.24);border-bottom:1px solid rgba(255,255,255,.24)}
 .ce-about-creed p{margin:0 0 .65em}
 .ce-about-creed .is-brand{font-family:var(--font-display);font-size:1.15rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#F4C86B}
@@ -126,23 +128,17 @@ html[data-theme="blue"] .ce-about-card-num{color:#2DD4EE}
 .ce-about-creed .is-tagline{font-style:italic;letter-spacing:.06em;color:#F4C86B}
 .ce-about-creed .is-motto{font-weight:700;color:rgba(255,255,255,.92)}
 .ce-about-creed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:48px auto 0;text-align:left}
-.ce-about-creed-card{background:rgba(8,34,52,.72);border:1px solid rgba(255,255,255,.22);border-radius:var(--about-radius);padding:clamp(24px,3vw,38px);box-shadow:0 18px 44px rgba(0,0,0,.28);min-width:0}
-.ce-about-creed-card>header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid rgba(244,200,107,.45);padding-bottom:16px;margin-bottom:20px}
-.ce-about-creed-card>header .is-num{font-family:var(--font-display);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F4C86B}
-.ce-about-creed-card>header .is-en{font-style:italic;color:rgba(255,255,255,.72);text-align:right}
-.ce-about-creed-card p{color:rgba(255,255,255,.88);line-height:1.68;margin:0 0 1em}
-.ce-about-creed-card .is-intro{color:rgba(255,255,255,.78)}
-.ce-about-creed-card .is-brand{font-family:var(--font-display);font-size:1rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#F4C86B;margin:1.2em 0 .8em}
+.ce-about-creed-card{display:flex;flex-direction:column;background:var(--fin-card);border:1px solid var(--fin-border);border-radius:var(--about-radius);padding:clamp(24px,3vw,38px);box-shadow:var(--fin-shadow);min-width:0}
+.ce-about-creed-card>header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--fin-border);padding-bottom:16px;margin-bottom:20px}
+.ce-about-creed-card>header .is-num{font-family:var(--font-display);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--fin-accent)}
+.ce-about-creed-card>header .is-en{font-style:italic;color:var(--fin-muted);text-align:right}
+.ce-about-creed-card p{color:var(--fin-muted);line-height:1.68;margin:0}
+.ce-about-creed-card>p:last-child{margin-top:auto;padding-top:20px;border-top:1px solid var(--fin-border)}
+.ce-about-creed-card .is-brand{font-family:var(--font-display);font-size:1rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--fin-accent);margin:0 0 .8em}
 .ce-about-creed-card ul{list-style:none;padding:0;margin:0 0 1.1em}
-.ce-about-creed-card li{position:relative;font-family:var(--font-display);font-size:clamp(1.08rem,1.8vw,1.32rem);line-height:1.5;color:#fff;padding-left:1.15em;margin-bottom:.55em}
-.ce-about-creed-card li::before{content:"";position:absolute;left:0;top:.62em;width:.42em;height:.42em;border-radius:50%;background:#F4C86B}
-.ce-about-creed-card .is-tagline{font-style:italic;letter-spacing:.05em;color:#F4C86B}
-.ce-about-creed-card .is-notes li,.ce-about-creed-card dl div{font-family:inherit;font-size:.98rem;line-height:1.66;color:rgba(255,255,255,.82)}
-.ce-about-creed-card .is-notes li::before{top:.58em;width:.34em;height:.34em}
-.ce-about-creed-card dl{margin:0}
-.ce-about-creed-card dl div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;padding:.55em 0;border-top:1px solid rgba(255,255,255,.14)}
-.ce-about-creed-card dt{font-weight:700;color:#fff}
-.ce-about-creed-card dd{margin:0}
+.ce-about-creed-card li{position:relative;font-family:var(--font-display);font-size:clamp(1.08rem,1.8vw,1.32rem);line-height:1.5;color:var(--fin-text);padding-left:1.15em;margin-bottom:.55em}
+.ce-about-creed-card li::before{content:"";position:absolute;left:0;top:.62em;width:.42em;height:.42em;border-radius:50%;background:var(--fin-accent)}
+.ce-about-creed-card .is-tagline{font-style:italic;letter-spacing:.05em;color:var(--fin-accent)}
 @media(max-width:820px){.ce-about-creed-grid{grid-template-columns:1fr}.ce-about-creed-card>header .is-num{white-space:nowrap;letter-spacing:.1em;font-size:.92rem}.ce-about-creed-card>header .is-en{font-size:.92rem}}
 .ce-about-privacy{padding:clamp(48px,7vw,80px) 0}
 .ce-about-privacy .panel{max-width:980px;margin:0 auto!important}
@@ -298,7 +294,7 @@ html[data-theme="blue"] .ce-about-card-num{color:#2DD4EE}
 <p>Dù bắt đầu từ đâu, mỗi câu hỏi đều có thể mở ra một hành trình mới.</p>
 <p>Hãy cùng Carbo khám phá thế giới, tìm hiểu những quy luật của tự nhiên, hiểu hơn về sự sống và con người, học hỏi từ những nền văn minh và mở rộng tầm nhìn tới những vì sao.</p>
 <p>Bởi thế giới vẫn còn vô vàn điều chờ chúng ta khám phá. Và hành trình ấy sẽ ý nghĩa hơn khi chúng ta cùng nhau thực hiện.</p>
-<div class="ce-about-creed-grid"><article class="ce-about-creed-card"><header><span class="is-num">01 · Triết lý</span><span class="is-en">CarboEvera Believes</span></header><p class="is-intro">Đây là niềm tin và động lực cốt lõi, trả lời câu hỏi: Vì sao CarboEvera tồn tại và hành trình này được dẫn dắt bởi điều gì?</p><p class="is-brand"><strong>CARBOEVERA</strong></p><ul><li>Khoa học là nền tảng.</li><li>Trí tò mò là khởi đầu.</li><li>Tình yêu là động lực.</li><li>Vũ trụ là nơi biến khát vọng khám phá trở thành di sản.</li></ul><p class="is-tagline"><em>From Matter to Life, From Earth to the Universe.</em></p><p>Bốn câu này có trình tự rất tự nhiên:</p><ul class="is-notes"><li>Khoa học xác lập nền tảng nhận thức.</li><li>Trí tò mò khơi mở hành trình.</li><li>Tình yêu tạo động lực gắn kết và cống hiến.</li><li>Khát vọng khám phá hướng đến những giá trị vượt qua một cá nhân hay thế hệ.</li></ul></article><article class="ce-about-creed-card"><header><span class="is-num">02 · Tầm nhìn</span><span class="is-en">CarboEvera Aspires To</span></header><p class="is-intro">Đây là hình ảnh tương lai mà CarboEvera muốn hướng đến, trả lời câu hỏi: CarboEvera muốn trở thành một hệ sinh thái như thế nào và muốn đóng góp giá trị gì cho nhân loại?</p><ul><li>Ngôn ngữ giản dị.</li><li>Tầm nhìn phổ quát.</li><li>Tư duy trong sáng.</li><li>Trí tuệ sâu sắc.</li><li>Khát vọng vô tận.</li></ul><p>Hướng đến một không gian tri thức rộng mở, nơi con người thuộc mọi thế hệ và nền văn hóa có thể cùng học hỏi, thấu hiểu và khám phá những chân trời mới.</p><p>Năm vế này có thể hiểu theo năm phương diện:</p><dl><div><dt>Ngôn ngữ giản dị</dt><dd>Tri thức dễ tiếp cận</dd></div><div><dt>Tầm nhìn phổ quát</dt><dd>Tri thức vượt qua ranh giới văn hóa và thế hệ</dd></div><div><dt>Tư duy trong sáng</dt><dd>Nhận thức khách quan, logic và phản biện</dd></div><div><dt>Trí tuệ sâu sắc</dt><dd>Hiểu bản chất, kết nối và vận dụng tri thức</dd></div><div><dt>Khát vọng vô tận</dt><dd>Không ngừng học hỏi và khám phá</dd></div></dl></article></div></div></div></section></article></main><footer class="site"><div class="wrap foot">
+<div class="ce-about-creed-grid"><div class="ce-about-creed-card"><header><span class="is-num">01 · Triết lý</span><span class="is-en">CarboEvera Believes</span></header><p class="is-brand"><strong>CARBOEVERA</strong></p><ul><li>Khoa học là nền tảng.</li><li>Trí tò mò là khởi đầu.</li><li>Tình yêu là động lực.</li><li>Vũ trụ là nơi biến khát vọng khám phá trở thành di sản.</li></ul><p class="is-tagline"><em>From Matter to Life, From Earth to the Universe.</em></p></div><div class="ce-about-creed-card"><header><span class="is-num">02 · Tầm nhìn</span><span class="is-en">CarboEvera Aspires To</span></header><ul><li>Ngôn ngữ giản dị.</li><li>Tầm nhìn phổ quát.</li><li>Tư duy trong sáng.</li><li>Trí tuệ sâu sắc.</li><li>Khát vọng vô tận.</li></ul><p>Hướng đến một không gian tri thức rộng mở, nơi con người thuộc mọi thế hệ và nền văn hóa có thể cùng học hỏi, thấu hiểu và khám phá những chân trời mới.</p></div></div></div></div></section></article></main><footer class="site"><div class="wrap foot">
 <div><strong style="color:var(--hero-text);font-family:var(--font-display)">CarboEvera</strong> · The Child of Stars · Đọc miễn phí · Mọi quyền được bảo lưu.</div>
 <div><a href="/vi/dashboard/">Hành trình của tôi</a> · <a href="/vi/stats/">📊 Thống kê trang web</a> · <a href="/vi/about/">Giới thiệu</a> · <a href="/vi/adventure/">Chơi &amp; Khám phá</a> · <a href="/vi/feedback/">Góp ý độc giả</a></div>
 </div></footer>
@@ -306,6 +302,7 @@ html[data-theme="blue"] .ce-about-card-num{color:#2DD4EE}
 <script src="/icons-data.js" defer></script>
 <script src="/reader.js" defer></script><script>(function(){document.querySelectorAll('[data-ce-lang]').forEach(function(a){a.addEventListener('click',function(){try{var _to=a.getAttribute('data-ce-lang');var _from=(document.documentElement.lang||'en').toLowerCase();if(['en','vi','fr'].indexOf(_from)<0)_from='other';if(['en','vi','fr'].indexOf(_to)<0)_to='other';var _surf=(a.closest&&a.closest('.flag-menu'))?'nav_menu':((a.classList&&a.classList.contains('j-opt'))?'settings':'nav_menu');if(window.CEAnalytics)CEAnalytics.track('language_change',{from_locale:_from,to_locale:_to,surface:_surf});}catch(e){}try{localStorage.setItem('ce-lang',a.getAttribute('data-ce-lang'))}catch(e){}});});})();</script>
 </body></html>
+
 
 
 
