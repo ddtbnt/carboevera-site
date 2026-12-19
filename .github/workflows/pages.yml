@@ -40,11 +40,14 @@ jobs:
           python3 tools/publish_chapter_two_review.py
           python3 tools/test_chapter_two_review.py
           node --test tools/test_chapter_two_bookmarks.cjs
-      - name: Generate revision-matched listening room
-        run: |
-          python3 tools/test_listening.py
-          node --test tools/test_listening_player.cjs
-          python3 tools/publish_listening.py
+      # Listening room hidden by owner 2026-12-19 until funding (AdSense/donations)
+      # allows a proper launch. Code and tests kept in tools/; re-enable this
+      # step to restore /en/listen/ and the Listen links on book/saga pages.
+      # - name: Generate revision-matched listening room
+      #   run: |
+      #     python3 tools/test_listening.py
+      #     node --test tools/test_listening_player.cjs
+      #     python3 tools/publish_listening.py
       - name: Build official Chapter Two English edition
         run: python3 tools/publish_chapter_two.py
       - name: Generate app directory and navigation
@@ -79,3 +82,4 @@ jobs:
         id: deploy
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+
