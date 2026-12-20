@@ -88,10 +88,10 @@ CSS = r'''
 .ce-about-section{padding:clamp(58px,8vw,104px) 0;scroll-margin-top:150px}
 .ce-about-section.is-alt{background:color-mix(in srgb,var(--surface) 58%,var(--canvas));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .ce-about-head{max-width:980px;margin-bottom:clamp(30px,4vw,52px)}
-.ce-about-kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold2);font-size:.82rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin-bottom:14px}
+.ce-about-kicker{display:inline-flex;align-items:center;gap:14px;color:var(--gold2);font-size:1.05rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
 html[data-theme="blue"] .ce-about-kicker{color:#2DD4EE}
-.ce-about-kicker::before{content:"";width:34px;height:2px;background:currentColor}
-.ce-about-head h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.35rem);line-height:1.16;color:var(--heading);margin:0}
+.ce-about-kicker::before{content:"";width:42px;height:3px;background:currentColor}
+.ce-about-head h2{font-family:var(--font-display);font-size:clamp(1.55rem,2.7vw,2.35rem);line-height:1.22;color:var(--heading);margin:0}
 .ce-about-prose{max-width:none}
 .ce-about-prose>p{color:var(--text);max-width:980px}
 .ce-about-prose>p:last-child{margin-bottom:0}
@@ -538,6 +538,7 @@ def transform(lang):
 if __name__ == '__main__':
     for lang in LANGS:
         print(lang, transform(lang))
+
 
 
 
