@@ -74,6 +74,10 @@ jobs:
           python3 tools/test_language_explorer.py
       - name: Validate standalone HTML and refresh content index
         run: python3 tools/index_static_content.py
+      - name: Ensure footer About item on every page
+        run: |
+          python3 -m py_compile tools/apply_footer_about.py
+          python3 tools/apply_footer_about.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
