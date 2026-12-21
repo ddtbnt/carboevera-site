@@ -1,0 +1,1956 @@
+/* Stardust Defender — CarboEvera. Original frame/gameplay from Thọ's HTML; colors follow the 3 site themes, board stays dark. Gameplay identical VI/EN/FR; only text differs. */
+(function(){
+'use strict';
+var LANG=(document.documentElement.lang||'en').slice(0,2); if(['vi','en','fr'].indexOf(LANG)<0)LANG='en';
+var LALL={"vi": {"subtitle": "Vệ Binh Vũ Trụ", "lore": "Thiên văn", "soundOn": "Âm thanh: BẬT", "soundOff": "Âm thanh: TẮT", "pauseP": "Tạm dừng (P)", "resumeP": "Tiếp tục (P)", "menu": "Menu", "score": "Điểm", "best": "Kỷ lục", "lives": "Mạng", "sector": "Khu vực", "badge": "ARCADE VŨ TRỤ • MÔ PHỎNG GAMEPLAY", "intro1": "Điều khiển phi thuyền, bắn hạ UFO và bảo vệ", "station": "Trạm Chỉ huy Quỹ đạo", "intro2": "trước Mẫu hạm ngoài hành tinh.", "sectorLabel": "KHU VỰC:", "play": "CHƠI NGAY", "guideBtn": "Hướng dẫn & Mẹo", "keysMove": "WASD / Mũi tên:", "fly": "Bay 360°", "fireKey": "Space / J:", "fireHold": "Bắn (giữ)", "pauseKey": "P / Esc:", "pauseWord": "Tạm dừng", "restartKey": "R:", "restartWord": "Chơi lại", "tip": "Mẹo: Không đứng yên khi Blaster ngắm bắn; ưu tiên hạ Speed UFO; giữ Khiên cho wave dày hoặc Boss.", "loreTitle": "Kiến thức thiên văn (Bối cảnh tham khảo)", "lore1a": "Quỹ đạo Trái Đất & Vành đai thiên thạch:", "lore1b": "Khối đá/kim loại trôi dạt; tốc độ và khoảng cách trong game là mô phỏng arcade.", "lore2a": "Tinh vân & Sao Thổ:", "lore2b": "Đám mây khí bụi khuếch tán ánh sáng và hệ thống vành đai băng-đá đặc trưng.", "ready": "Chuẩn bị chiến đấu", "pausedTitle": "TẠM DỪNG", "pausedDesc": "Âm thanh được tắt trong lúc tạm dừng.", "resume": "Tiếp tục", "retry": "Chơi lại", "clearBadge": "Hoàn thành khu vực", "sectorTotal": "Tổng điểm khu vực", "nextSector": "KHU VỰC TIẾP THEO ▶", "endBadgeDefault": "Nhiệm vụ kết thúc", "endSubDefault": "Phi thuyền đã hết mạng phòng thủ.", "finalScore": "Điểm cuối cùng:", "bestLabel": "Kỷ lục (HI-SCORE):", "retryR": "Chơi lại (R)", "toMenu": "Về Menu", "scoreFull": "Điểm số", "bestFull": "Kỷ lục (HI-SCORE)", "wave": "Đợt (Wave)", "ufoLeft": "UFO còn lại", "weapon": "Vũ khí", "multi": "Đa tia", "shield": "Khiên", "warp": "Làm chậm", "status": "Trạng thái", "fireHoldTouch": "Giữ bắn", "off": "Tắt", "sectorWord": "KHU VỰC", "cleared": "SẠCH BÓNG", "bossWarn": "CẢNH BÁO: MẪU HẠM UFO", "waveWord": "WAVE", "incoming": "INCOMING", "waveClear": "CLEAR", "shieldBreak": "SHIELD BREAK", "stationHit": "STATION -6%", "endBadgeLose": "Hết mạng phòng thủ", "endSubLose": "Hạm đội UFO đã vượt qua tuyến phòng thủ quỹ đạo.", "endBadgeWin": "Chiến dịch hoàn tất", "endSubWin": "Bạn đã đánh bại Mẫu hạm UFO và bảo vệ thành công Trạm Chỉ huy Quỹ đạo!", "fullscreen": "Toàn màn hình", "exitFullscreen": "Thoát toàn màn hình", "boardAria": "Sân chơi Stardust Defender", "joyAria": "Cần điều khiển cảm ứng", "fireAria": "Giữ để bắn", "howTitle": "Cách chơi", "how": ["Chọn khu vực rồi bấm CHƠI NGAY. Bay bằng WASD / phím mũi tên hoặc cần cảm ứng; giữ Space / J hoặc nút FIRE để bắn.", "Bắn hạ mọi UFO trong từng đợt, né đạn, thiên thạch và vùng năng lượng nguy hiểm; nhặt vật phẩm để nâng vũ khí, khiên, đa tia hoặc làm chậm thời gian.", "Giữ Trạm Chỉ huy Quỹ đạo không bị UFO xâm nhập quá sâu, hoàn thành 5 khu vực và đánh bại Mẫu hạm UFO ở khu vực cuối.", "P / Esc tạm dừng, R chơi lại, F toàn màn hình. Trên điện thoại dùng cần cảm ứng bên trái và nút FIRE bên phải."], "howNote": "Quỹ đạo Trái Đất, vành đai thiên thạch, tinh vân và vành đai Sao Thổ là những nơi có thật; UFO và Mẫu hạm là hư cấu, còn tốc độ và khoảng cách trong game là mô phỏng arcade đơn giản hóa.", "sectors": [["Quỹ đạo Trái Đất", "Earth Orbit — Làm quen di chuyển, bắn và né UFO."], ["Vành đai Thiên thạch", "Asteroid Belt — Nhiều thiên thạch trôi và mảnh kim loại."], ["Vùng Tinh vân", "Nebula Zone — Mây khí khuếch tán làm giảm tầm nhìn."], ["Biên giới Sao Thổ", "Saturn Frontier — Trường hấp dẫn làm lệch quỹ đạo."], ["Căn cứ Ngoài hành tinh", "Alien Stronghold — Đánh bại Mẫu hạm UFO!"]], "powerups": ["Lõi năng lượng", "Khiên năng lượng", "Đa tia", "Bom Nova", "Làm chậm thời gian", "Thêm mạng"]}, "en": {"subtitle": "Guardian of the Universe", "lore": "Astronomy", "soundOn": "Sound: ON", "soundOff": "Sound: OFF", "pauseP": "Pause (P)", "resumeP": "Resume (P)", "menu": "Menu", "score": "Score", "best": "Best", "lives": "Lives", "sector": "Sector", "badge": "SPACE ARCADE • GAMEPLAY SIMULATION", "intro1": "Pilot your ship, shoot down UFOs and defend the", "station": "Orbital Command Station", "intro2": "against the alien Mothership.", "sectorLabel": "SECTOR:", "play": "PLAY NOW", "guideBtn": "Guide & Tips", "keysMove": "WASD / Arrows:", "fly": "Fly 360°", "fireKey": "Space / J:", "fireHold": "Shoot (hold)", "pauseKey": "P / Esc:", "pauseWord": "Pause", "restartKey": "R:", "restartWord": "Restart", "tip": "Tip: Keep moving while a Blaster aims; take out Speed UFOs first; save your Shield for dense waves or the Boss.", "loreTitle": "Astronomy notes (background reference)", "lore1a": "Earth Orbit & the Asteroid Belt:", "lore1b": "Drifting rock and metal; speeds and distances in the game are an arcade simulation.", "lore2a": "Nebulae & Saturn:", "lore2b": "Diffuse gas-and-dust clouds that scatter light, and Saturn's signature ice-and-rock ring system.", "ready": "Get ready", "pausedTitle": "PAUSED", "pausedDesc": "Sound is muted while paused.", "resume": "Resume", "retry": "Retry", "clearBadge": "Sector complete", "sectorTotal": "Sector score", "nextSector": "NEXT SECTOR ▶", "endBadgeDefault": "Mission over", "endSubDefault": "Your ship has run out of lives.", "finalScore": "Final score:", "bestLabel": "Best (HI-SCORE):", "retryR": "Retry (R)", "toMenu": "Back to Menu", "scoreFull": "Score", "bestFull": "Best (HI-SCORE)", "wave": "Wave", "ufoLeft": "UFOs left", "weapon": "Weapon", "multi": "Multi-laser", "shield": "Shield", "warp": "Time warp", "status": "Status", "fireHoldTouch": "Hold to fire", "off": "Off", "sectorWord": "SECTOR", "cleared": "CLEAR", "bossWarn": "WARNING: UFO MOTHERSHIP", "waveWord": "WAVE", "incoming": "INCOMING", "waveClear": "CLEAR", "shieldBreak": "SHIELD BREAK", "stationHit": "STATION -6%", "endBadgeLose": "Out of lives", "endSubLose": "The UFO fleet broke through the orbital defense line.", "endBadgeWin": "Campaign complete", "endSubWin": "You defeated the UFO Mothership and saved the Orbital Command Station!", "fullscreen": "Fullscreen", "exitFullscreen": "Exit fullscreen", "boardAria": "Stardust Defender playfield", "joyAria": "Touch joystick", "fireAria": "Hold to fire", "howTitle": "How to play", "how": ["Pick a sector and press PLAY NOW. Fly with WASD / arrow keys or the touch joystick; hold Space / J or the FIRE button to shoot.", "Shoot down every UFO in each wave, dodge bullets, asteroids and hazard zones, and collect power-ups for weapon upgrades, shields, multi-laser or time warp.", "Keep UFOs from diving too deep toward the Orbital Command Station, clear all 5 sectors and defeat the UFO Mothership in the final sector.", "P / Esc pauses, R restarts, F toggles fullscreen. On phones, use the joystick on the left and the FIRE button on the right."], "howNote": "Earth orbit, the asteroid belt, nebulae and Saturn's rings are real places; the UFOs and Mothership are fiction, and speeds and distances in the game are a simplified arcade simulation.", "sectors": [["Earth Orbit", "Learn to move, shoot and dodge UFOs."], ["Asteroid Belt", "Drifting asteroids and metal fragments."], ["Nebula Zone", "Diffuse gas clouds reduce visibility."], ["Saturn Frontier", "Gravity fields bend your flight path."], ["Alien Stronghold", "Defeat the UFO Mothership!"]], "powerups": ["Energy Core", "Energy Shield", "Multi-Laser", "Nova Bomb", "Time Warp", "Extra Life"]}, "fr": {"subtitle": "Gardien de l'univers", "lore": "Astronomie", "soundOn": "Son : ACTIVÉ", "soundOff": "Son : COUPÉ", "pauseP": "Pause (P)", "resumeP": "Reprendre (P)", "menu": "Menu", "score": "Score", "best": "Record", "lives": "Vies", "sector": "Secteur", "badge": "ARCADE SPATIALE • SIMULATION DE JEU", "intro1": "Pilote ton vaisseau, abats les OVNI et défends la", "station": "Station de commandement orbitale", "intro2": "contre le Vaisseau-mère extraterrestre.", "sectorLabel": "SECTEUR :", "play": "JOUER", "guideBtn": "Guide et astuces", "keysMove": "WASD / Flèches :", "fly": "Voler à 360°", "fireKey": "Espace / J :", "fireHold": "Tirer (maintenir)", "pauseKey": "P / Échap :", "pauseWord": "Pause", "restartKey": "R :", "restartWord": "Recommencer", "tip": "Astuce : bouge sans cesse pendant qu'un Blaster vise ; élimine d'abord les OVNI Speed ; garde ton bouclier pour les vagues denses ou le Boss.", "loreTitle": "Notes d'astronomie (contexte de référence)", "lore1a": "Orbite terrestre et ceinture d'astéroïdes :", "lore1b": "Roches et métaux dérivants ; les vitesses et distances du jeu sont une simulation arcade.", "lore2a": "Nébuleuses et Saturne :", "lore2b": "Nuages diffus de gaz et de poussière qui dispersent la lumière, et le système d'anneaux de glace et de roche de Saturne.", "ready": "Prépare-toi au combat", "pausedTitle": "PAUSE", "pausedDesc": "Le son est coupé pendant la pause.", "resume": "Reprendre", "retry": "Rejouer", "clearBadge": "Secteur terminé", "sectorTotal": "Score du secteur", "nextSector": "SECTEUR SUIVANT ▶", "endBadgeDefault": "Mission terminée", "endSubDefault": "Ton vaisseau n'a plus de vies.", "finalScore": "Score final :", "bestLabel": "Record (HI-SCORE) :", "retryR": "Rejouer (R)", "toMenu": "Retour au menu", "scoreFull": "Score", "bestFull": "Record (HI-SCORE)", "wave": "Vague", "ufoLeft": "OVNI restants", "weapon": "Arme", "multi": "Multi-laser", "shield": "Bouclier", "warp": "Ralentissement", "status": "État", "fireHoldTouch": "Maintenir pour tirer", "off": "Arrêt", "sectorWord": "SECTEUR", "cleared": "NETTOYÉ", "bossWarn": "ALERTE : VAISSEAU-MÈRE OVNI", "waveWord": "VAGUE", "incoming": "EN APPROCHE", "waveClear": "TERMINÉE", "shieldBreak": "BOUCLIER BRISÉ", "stationHit": "STATION -6 %", "endBadgeLose": "Plus de vies", "endSubLose": "La flotte OVNI a franchi la ligne de défense orbitale.", "endBadgeWin": "Campagne terminée", "endSubWin": "Tu as vaincu le Vaisseau-mère OVNI et sauvé la Station de commandement orbitale !", "fullscreen": "Plein écran", "exitFullscreen": "Quitter le plein écran", "boardAria": "Terrain de jeu Stardust Defender", "joyAria": "Joystick tactile", "fireAria": "Maintenir pour tirer", "howTitle": "Comment jouer", "how": ["Choisis un secteur et appuie sur JOUER. Vole avec WASD / les flèches ou le joystick tactile ; maintiens Espace / J ou le bouton FIRE pour tirer.", "Abats tous les OVNI de chaque vague, esquive les tirs, les astéroïdes et les zones dangereuses, et ramasse les bonus : arme améliorée, bouclier, multi-laser ou ralentissement.", "Empêche les OVNI de plonger trop profondément vers la Station de commandement orbitale, termine les 5 secteurs et vaincs le Vaisseau-mère OVNI dans le dernier secteur.", "P / Échap met en pause, R recommence, F bascule le plein écran. Sur téléphone, utilise le joystick à gauche et le bouton FIRE à droite."], "howNote": "L'orbite terrestre, la ceinture d'astéroïdes, les nébuleuses et les anneaux de Saturne sont des lieux réels ; les OVNI et le Vaisseau-mère sont fictifs, et les vitesses et distances du jeu sont une simulation arcade simplifiée.", "sectors": [["Orbite terrestre", "Apprends à te déplacer, tirer et éviter les OVNI."], ["Ceinture d'astéroïdes", "Astéroïdes dérivants et fragments métalliques."], ["Zone de nébuleuse", "Les nuages de gaz diffus réduisent la visibilité."], ["Frontière de Saturne", "Les champs de gravité dévient ta trajectoire."], ["Bastion extraterrestre", "Bats le Vaisseau-mère OVNI !"]], "powerups": ["Noyau d'énergie", "Bouclier d'énergie", "Multi-laser", "Bombe Nova", "Ralentissement temporel", "Vie supplémentaire"]}};
+var L=LALL[LANG];
+var host=document.getElementById('ceGame'); if(!host)return;
+var style=document.createElement('style'); style.textContent=".sd .flex{display:flex}\n.sd .grid{display:grid}\n.sd .hidden{display:none}\n.sd .inline-flex{display:inline-flex}\n.sd .inline-block{display:inline-block}\n.sd .flex-col{flex-direction:column}\n.sd .flex-wrap{flex-wrap:wrap}\n.sd .items-center{align-items:center}\n.sd .justify-between{justify-content:space-between}\n.sd .justify-center{justify-content:center}\n.sd .grid-cols-4{grid-template-columns:repeat(4,1fr)}\n.sd .relative{position:relative}\n.sd .absolute{position:absolute}\n.sd .inset-0{inset:0}\n.sd .top-4{top:1rem}\n.sd .left-1/2{left:50%}\n.sd .-translate-x-1/2{transform:translateX(-50%)}\n.sd .z-10{z-index:10}\n.sd .z-20{z-index:20}\n.sd .overflow-hidden{overflow:hidden}\n.sd .pointer-events-none{pointer-events:none}\n.sd .cursor-pointer{cursor:pointer}\n.sd .shrink-0{flex-shrink:0}\n.sd .backdrop-blur-sm{backdrop-filter:blur(4px)}\n.sd .w-full{width:100%}\n.sd .h-full{height:100%}\n.sd .max-w-5xl{max-width:64rem}\n.sd .max-w-md{max-width:28rem}\n.sd .max-w-sm{max-width:24rem}\n.sd .max-w-xs{max-width:20rem}\n.sd .min-w-\\[165px\\]{min-width:165px}\n.sd .text-center{text-align:center}\n.sd .text-left{text-align:left}\n.sd .uppercase{text-transform:uppercase}\n.sd .tracking-wider{letter-spacing:.05em}\n.sd .tracking-widest{letter-spacing:.1em}\n.sd .leading-relaxed{line-height:1.625}\n.sd .rounded-lg{border-radius:.5rem}\n.sd .rounded-xl{border-radius:.75rem}\n.sd .rounded-full{border-radius:9999px}\n.sd .border{border:1px solid var(--border)}\n.sd .border-2{border:2px solid var(--border)}\n.sd .border-t{border-top:1px solid var(--border)}\n.sd .border-dashed{border-style:dashed}\n.sd .font-medium{font-weight:500}\n.sd .font-semibold{font-weight:600}\n.sd .font-bold{font-weight:700}\n.sd .font-extrabold{font-weight:800}\n.sd .font-black{font-weight:900}\n.sd .font-display{font-family:var(--font-display)}\n.sd .font-sans{font-family:var(--font-body)}\n.sd .font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}\n.sd .opacity-85{opacity:.85}\n.sd .transition-all{transition:all .15s ease}\n.sd .transition-transform{transition:transform .08s ease}\n.sd .duration-75{transition-duration:75ms}\n.sd .duration-150{transition-duration:150ms}\n.sd .shadow-lg{box-shadow:0 10px 25px rgba(0,0,0,.35)}\n.sd .shadow-inner{box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}\n.sd .shadow-\\[0_0_10px_\\#22d3ee\\]{box-shadow:0 0 10px #22d3ee}\n.sd .bg-clip-text{-webkit-background-clip:text;background-clip:text}\n.sd .text-transparent{color:transparent}\n.sd .bg-gradient-to-r{background-image:linear-gradient(to right,var(--sd-from,#22d3ee),var(--sd-via,var(--sd-from,#22d3ee)),var(--sd-to,#fcd34d))}\n.sd .bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--sd-from,#67e8f9),var(--sd-to,#2563eb))}\n.sd .from-cyan-300{--sd-from:#67e8f9}\n.sd .from-cyan-400{--sd-from:#22d3ee}\n.sd .via-sky-200{--sd-via:#bae6fd}\n.sd .to-amber-300{--sd-to:#fcd34d}\n.sd .to-emerald-400{--sd-to:#34d399}\n.sd .to-blue-600{--sd-to:#2563eb}\n.sd .p-0{padding:0}\n.sd .p-0\\.5{padding:.125rem}\n.sd .p-1{padding:.25rem}\n.sd .p-1\\.5{padding:.375rem}\n.sd .p-2{padding:.5rem}\n.sd .p-2\\.5{padding:.625rem}\n.sd .p-3{padding:.75rem}\n.sd .p-3\\.5{padding:.875rem}\n.sd .p-4{padding:1rem}\n.sd .p-5{padding:1.25rem}\n.sd .p-6{padding:1.5rem}\n.sd .p-7{padding:1.75rem}\n.sd .p-8{padding:2rem}\n.sd .p-12{padding:3rem}\n.sd .p-16{padding:4rem}\n.sd .p-24{padding:6rem}\n.sd .p-32{padding:8rem}\n.sd .p-56{padding:14rem}\n.sd .px-0{padding-left:0;padding-right:0}\n.sd .px-0\\.5{padding-left:.125rem;padding-right:.125rem}\n.sd .px-1{padding-left:.25rem;padding-right:.25rem}\n.sd .px-1\\.5{padding-left:.375rem;padding-right:.375rem}\n.sd .px-2{padding-left:.5rem;padding-right:.5rem}\n.sd .px-2\\.5{padding-left:.625rem;padding-right:.625rem}\n.sd .px-3{padding-left:.75rem;padding-right:.75rem}\n.sd .px-3\\.5{padding-left:.875rem;padding-right:.875rem}\n.sd .px-4{padding-left:1rem;padding-right:1rem}\n.sd .px-5{padding-left:1.25rem;padding-right:1.25rem}\n.sd .px-6{padding-left:1.5rem;padding-right:1.5rem}\n.sd .px-7{padding-left:1.75rem;padding-right:1.75rem}\n.sd .px-8{padding-left:2rem;padding-right:2rem}\n.sd .px-12{padding-left:3rem;padding-right:3rem}\n.sd .px-16{padding-left:4rem;padding-right:4rem}\n.sd .px-24{padding-left:6rem;padding-right:6rem}\n.sd .px-32{padding-left:8rem;padding-right:8rem}\n.sd .px-56{padding-left:14rem;padding-right:14rem}\n.sd .py-0{padding-top:0;padding-bottom:0}\n.sd .py-0\\.5{padding-top:.125rem;padding-bottom:.125rem}\n.sd .py-1{padding-top:.25rem;padding-bottom:.25rem}\n.sd .py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}\n.sd .py-2{padding-top:.5rem;padding-bottom:.5rem}\n.sd .py-2\\.5{padding-top:.625rem;padding-bottom:.625rem}\n.sd .py-3{padding-top:.75rem;padding-bottom:.75rem}\n.sd .py-3\\.5{padding-top:.875rem;padding-bottom:.875rem}\n.sd .py-4{padding-top:1rem;padding-bottom:1rem}\n.sd .py-5{padding-top:1.25rem;padding-bottom:1.25rem}\n.sd .py-6{padding-top:1.5rem;padding-bottom:1.5rem}\n.sd .py-7{padding-top:1.75rem;padding-bottom:1.75rem}\n.sd .py-8{padding-top:2rem;padding-bottom:2rem}\n.sd .py-12{padding-top:3rem;padding-bottom:3rem}\n.sd .py-16{padding-top:4rem;padding-bottom:4rem}\n.sd .py-24{padding-top:6rem;padding-bottom:6rem}\n.sd .py-32{padding-top:8rem;padding-bottom:8rem}\n.sd .py-56{padding-top:14rem;padding-bottom:14rem}\n.sd .pt-0{padding-top:0}\n.sd .pt-0\\.5{padding-top:.125rem}\n.sd .pt-1{padding-top:.25rem}\n.sd .pt-1\\.5{padding-top:.375rem}\n.sd .pt-2{padding-top:.5rem}\n.sd .pt-2\\.5{padding-top:.625rem}\n.sd .pt-3{padding-top:.75rem}\n.sd .pt-3\\.5{padding-top:.875rem}\n.sd .pt-4{padding-top:1rem}\n.sd .pt-5{padding-top:1.25rem}\n.sd .pt-6{padding-top:1.5rem}\n.sd .pt-7{padding-top:1.75rem}\n.sd .pt-8{padding-top:2rem}\n.sd .pt-12{padding-top:3rem}\n.sd .pt-16{padding-top:4rem}\n.sd .pt-24{padding-top:6rem}\n.sd .pt-32{padding-top:8rem}\n.sd .pt-56{padding-top:14rem}\n.sd .mb-0{margin-bottom:0}\n.sd .mb-0\\.5{margin-bottom:.125rem}\n.sd .mb-1{margin-bottom:.25rem}\n.sd .mb-1\\.5{margin-bottom:.375rem}\n.sd .mb-2{margin-bottom:.5rem}\n.sd .mb-2\\.5{margin-bottom:.625rem}\n.sd .mb-3{margin-bottom:.75rem}\n.sd .mb-3\\.5{margin-bottom:.875rem}\n.sd .mb-4{margin-bottom:1rem}\n.sd .mb-5{margin-bottom:1.25rem}\n.sd .mb-6{margin-bottom:1.5rem}\n.sd .mb-7{margin-bottom:1.75rem}\n.sd .mb-8{margin-bottom:2rem}\n.sd .mb-12{margin-bottom:3rem}\n.sd .mb-16{margin-bottom:4rem}\n.sd .mb-24{margin-bottom:6rem}\n.sd .mb-32{margin-bottom:8rem}\n.sd .mb-56{margin-bottom:14rem}\n.sd .mt-0{margin-top:0}\n.sd .mt-0\\.5{margin-top:.125rem}\n.sd .mt-1{margin-top:.25rem}\n.sd .mt-1\\.5{margin-top:.375rem}\n.sd .mt-2{margin-top:.5rem}\n.sd .mt-2\\.5{margin-top:.625rem}\n.sd .mt-3{margin-top:.75rem}\n.sd .mt-3\\.5{margin-top:.875rem}\n.sd .mt-4{margin-top:1rem}\n.sd .mt-5{margin-top:1.25rem}\n.sd .mt-6{margin-top:1.5rem}\n.sd .mt-7{margin-top:1.75rem}\n.sd .mt-8{margin-top:2rem}\n.sd .mt-12{margin-top:3rem}\n.sd .mt-16{margin-top:4rem}\n.sd .mt-24{margin-top:6rem}\n.sd .mt-32{margin-top:8rem}\n.sd .mt-56{margin-top:14rem}\n.sd .gap-0{gap:0}\n.sd .gap-0\\.5{gap:.125rem}\n.sd .gap-1{gap:.25rem}\n.sd .gap-1\\.5{gap:.375rem}\n.sd .gap-2{gap:.5rem}\n.sd .gap-2\\.5{gap:.625rem}\n.sd .gap-3{gap:.75rem}\n.sd .gap-3\\.5{gap:.875rem}\n.sd .gap-4{gap:1rem}\n.sd .gap-5{gap:1.25rem}\n.sd .gap-6{gap:1.5rem}\n.sd .gap-7{gap:1.75rem}\n.sd .gap-8{gap:2rem}\n.sd .gap-12{gap:3rem}\n.sd .gap-16{gap:4rem}\n.sd .gap-24{gap:6rem}\n.sd .gap-32{gap:8rem}\n.sd .gap-56{gap:14rem}\n.sd .gap-x-0{column-gap:0}\n.sd .gap-y-0{row-gap:0}\n.sd .w-0{width:0}\n.sd .h-0{height:0}\n.sd .space-y-0>*+*{margin-top:0}\n.sd .gap-x-0\\.5{column-gap:.125rem}\n.sd .gap-y-0\\.5{row-gap:.125rem}\n.sd .w-0\\.5{width:.125rem}\n.sd .h-0\\.5{height:.125rem}\n.sd .space-y-0\\.5>*+*{margin-top:.125rem}\n.sd .gap-x-1{column-gap:.25rem}\n.sd .gap-y-1{row-gap:.25rem}\n.sd .w-1{width:.25rem}\n.sd .h-1{height:.25rem}\n.sd .space-y-1>*+*{margin-top:.25rem}\n.sd .gap-x-1\\.5{column-gap:.375rem}\n.sd .gap-y-1\\.5{row-gap:.375rem}\n.sd .w-1\\.5{width:.375rem}\n.sd .h-1\\.5{height:.375rem}\n.sd .space-y-1\\.5>*+*{margin-top:.375rem}\n.sd .gap-x-2{column-gap:.5rem}\n.sd .gap-y-2{row-gap:.5rem}\n.sd .w-2{width:.5rem}\n.sd .h-2{height:.5rem}\n.sd .space-y-2>*+*{margin-top:.5rem}\n.sd .gap-x-2\\.5{column-gap:.625rem}\n.sd .gap-y-2\\.5{row-gap:.625rem}\n.sd .w-2\\.5{width:.625rem}\n.sd .h-2\\.5{height:.625rem}\n.sd .space-y-2\\.5>*+*{margin-top:.625rem}\n.sd .gap-x-3{column-gap:.75rem}\n.sd .gap-y-3{row-gap:.75rem}\n.sd .w-3{width:.75rem}\n.sd .h-3{height:.75rem}\n.sd .space-y-3>*+*{margin-top:.75rem}\n.sd .gap-x-3\\.5{column-gap:.875rem}\n.sd .gap-y-3\\.5{row-gap:.875rem}\n.sd .w-3\\.5{width:.875rem}\n.sd .h-3\\.5{height:.875rem}\n.sd .space-y-3\\.5>*+*{margin-top:.875rem}\n.sd .gap-x-4{column-gap:1rem}\n.sd .gap-y-4{row-gap:1rem}\n.sd .w-4{width:1rem}\n.sd .h-4{height:1rem}\n.sd .space-y-4>*+*{margin-top:1rem}\n.sd .gap-x-5{column-gap:1.25rem}\n.sd .gap-y-5{row-gap:1.25rem}\n.sd .w-5{width:1.25rem}\n.sd .h-5{height:1.25rem}\n.sd .space-y-5>*+*{margin-top:1.25rem}\n.sd .gap-x-6{column-gap:1.5rem}\n.sd .gap-y-6{row-gap:1.5rem}\n.sd .w-6{width:1.5rem}\n.sd .h-6{height:1.5rem}\n.sd .space-y-6>*+*{margin-top:1.5rem}\n.sd .gap-x-7{column-gap:1.75rem}\n.sd .gap-y-7{row-gap:1.75rem}\n.sd .w-7{width:1.75rem}\n.sd .h-7{height:1.75rem}\n.sd .space-y-7>*+*{margin-top:1.75rem}\n.sd .gap-x-8{column-gap:2rem}\n.sd .gap-y-8{row-gap:2rem}\n.sd .w-8{width:2rem}\n.sd .h-8{height:2rem}\n.sd .space-y-8>*+*{margin-top:2rem}\n.sd .gap-x-12{column-gap:3rem}\n.sd .gap-y-12{row-gap:3rem}\n.sd .w-12{width:3rem}\n.sd .h-12{height:3rem}\n.sd .space-y-12>*+*{margin-top:3rem}\n.sd .gap-x-16{column-gap:4rem}\n.sd .gap-y-16{row-gap:4rem}\n.sd .w-16{width:4rem}\n.sd .h-16{height:4rem}\n.sd .space-y-16>*+*{margin-top:4rem}\n.sd .gap-x-24{column-gap:6rem}\n.sd .gap-y-24{row-gap:6rem}\n.sd .w-24{width:6rem}\n.sd .h-24{height:6rem}\n.sd .space-y-24>*+*{margin-top:6rem}\n.sd .gap-x-32{column-gap:8rem}\n.sd .gap-y-32{row-gap:8rem}\n.sd .w-32{width:8rem}\n.sd .h-32{height:8rem}\n.sd .space-y-32>*+*{margin-top:8rem}\n.sd .gap-x-56{column-gap:14rem}\n.sd .gap-y-56{row-gap:14rem}\n.sd .w-56{width:14rem}\n.sd .h-56{height:14rem}\n.sd .space-y-56>*+*{margin-top:14rem}\n.sd .text-\\[9px\\]{font-size:9px}\n.sd .text-\\[10px\\]{font-size:10px}\n.sd .text-\\[11px\\]{font-size:11px}\n.sd .text-xs{font-size:.75rem}\n.sd .text-sm{font-size:.875rem}\n.sd .text-base{font-size:1rem}\n.sd .text-lg{font-size:1.125rem}\n.sd .text-xl{font-size:1.25rem}\n.sd .text-2xl{font-size:1.5rem}\n.sd .text-white{color:#fff}\n.sd .text-slate-100{color:var(--text)}\n.sd .text-slate-200{color:var(--text)}\n.sd .text-slate-300{color:var(--text)}\n.sd .text-slate-400{color:var(--text-muted)}\n.sd .text-slate-500{color:var(--text-muted)}\n.sd .text-cyan-200{color:var(--link)}\n.sd .text-cyan-300{color:var(--link)}\n.sd .text-sky-300{color:var(--link)}\n.sd .text-amber-200{color:var(--warning)}\n.sd .text-amber-300{color:var(--warning)}\n.sd .text-rose-300{color:var(--error)}\n.sd .text-rose-400{color:var(--error)}\n.sd .text-emerald-300{color:var(--success)}\n.sd .text-indigo-100{color:#e0e7ff}\n.sd .text-purple-300{color:#a855f7}\n.sd .bg-cyan-400{background:#22d3ee}\n.sd .bg-cyan-500/15{background:color-mix(in srgb,var(--link) 15%,transparent)}\n.sd .bg-slate-800{background:var(--surface-raised)}\n.sd .bg-slate-900/80{background:rgba(15,23,42,.8)}\n.sd .bg-slate-900/85{background:rgba(15,23,42,.85)}\n.sd .bg-slate-900/90{background:rgba(15,23,42,.9)}\n.sd .bg-slate-950/75{background:rgba(2,6,23,.75)}\n.sd .bg-slate-950/80{background:rgba(2,6,23,.8)}\n.sd .bg-slate-950/90{background:rgba(2,6,23,.9)}\n.sd .bg-slate-950/92{background:rgba(2,6,23,.92)}\n.sd .bg-indigo-950/75{background:rgba(30,27,75,.75)}\n.sd .border-cyan-400/30{border-color:color-mix(in srgb,var(--link) 30%,transparent)}\n.sd .border-cyan-400/35{border-color:color-mix(in srgb,var(--link) 35%,transparent)}\n.sd .border-cyan-400/40{border-color:color-mix(in srgb,var(--link) 40%,transparent)}\n.sd .border-amber-400/60{border-color:color-mix(in srgb,var(--warning) 60%,transparent)}\n.sd .border-indigo-400/35{border-color:rgba(129,140,248,.35)}\n.sd .border-slate-600/70{border-color:var(--border)}\n.sd .border-slate-700{border-color:var(--border)}\n.sd .border-slate-700/70{border-color:var(--border)}\n.sd .border-slate-700/80{border-color:var(--border)}\n.sd .border-white/70{border-color:rgba(255,255,255,.7)}\n@media (min-width:640px){.sd .sm:p-4{padding:1rem}.sd .sm:p-6{padding:1.5rem}.sd .sm:gap-2{gap:.5rem}.sd .sm:inline{display:inline}.sd .sm:text-xs{font-size:.75rem}.sd .sm:text-sm{font-size:.875rem}.sd .sm:text-base{font-size:1rem}.sd .sm:text-2xl{font-size:1.5rem}.sd .sm:text-3xl{font-size:1.875rem}.sd .sm:text-4xl{font-size:2.25rem}}\n@media (min-width:768px){.sd .md:hidden{display:none}.sd .md:flex{display:flex}.sd .md:flex-row{flex-direction:row}.sd .md:items-stretch{align-items:stretch}}\n.sd,.sd *{box-sizing:border-box}\n.sd{font-family:var(--font-body);color:var(--text);display:flex;flex-direction:column;align-items:center;width:100%}\n.sd .glass-panel{background:var(--surface);border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.18)}\n.sd .canvas-shell{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:2px solid color-mix(in srgb,var(--link) 55%,transparent);box-shadow:0 18px 45px rgba(0,0,0,.35);background:#040711;touch-action:none;color:#f1f5f9}\n.sd canvas#sd-gameCanvas{display:block;width:100%;height:100%}\n.sd .btn-sci{background:var(--surface);border:1px solid var(--border);box-shadow:0 2px 0 rgba(0,0,0,.25);transition:transform .08s ease,border-color .12s ease}\n.sd .btn-sci:hover{border-color:var(--link)}\n.sd .btn-sci:active,.sd .btn-sci.active{transform:translateY(2px)}\n.sd .btn-launch{background:var(--action-bg);color:var(--action-text);border:1px solid color-mix(in srgb,var(--action-bg) 60%,#fff);box-shadow:0 6px 24px rgba(0,0,0,.3);transition:transform .08s ease}\n.sd .btn-launch:active{transform:translateY(2px) scale(.99)}\n.sd .touch-zone{touch-action:none;user-select:none;-webkit-user-select:none}\n/* dark board overlays keep light text in every theme */\n.sd .canvas-shell .text-slate-200{color:#e2e8f0}.sd .canvas-shell .text-slate-300{color:#cbd5e1}\n.sd .canvas-shell .text-slate-400{color:#94a3b8}.sd .canvas-shell .text-cyan-200{color:#a5f3fc}\n.sd .canvas-shell .text-cyan-300{color:#67e8f9}.sd .canvas-shell .text-amber-200{color:#fde68a}\n.sd .canvas-shell .text-amber-300{color:#fcd34d}.sd .canvas-shell .text-rose-300{color:#fda4af}\n.sd .canvas-shell .text-rose-400{color:#fb7185}.sd .canvas-shell .text-emerald-300{color:#6ee7b7}\n.sd .canvas-shell .btn-sci{background:linear-gradient(180deg,rgba(30,41,59,.95),rgba(15,23,42,.98));border-color:rgba(125,211,252,.45)}\n.sd .canvas-shell .border-slate-700,.sd .canvas-shell .border-slate-700\\/80{border-color:rgba(51,65,85,.8)}\n.sd .sd-howto{width:100%;max-width:64rem;margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;text-align:left}\n.sd .sd-howto h3{font-family:var(--font-display);color:var(--heading);margin:0 0 8px}\n.sd .sd-howto ol{margin:0 0 8px;padding-left:20px;line-height:1.65}\n.sd .sd-howto p{margin:0;color:var(--text-muted);line-height:1.65}\n/* Fullscreen / expanded: whole original frame fits exactly one viewport, no page scroll,\n   desktop/tablet/mobile (fit approach verified on Evera Escalation Lab). */\n#ceGame:fullscreen,#ceGame.sd-immersive{background:var(--bg);overflow:hidden;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}\n#ceGame:fullscreen{width:100%;height:100%}\n#ceGame.sd-immersive{position:fixed;inset:0;z-index:9999}\n#ceGame:fullscreen .sd,#ceGame.sd-immersive .sd{height:100%;min-height:0;max-width:1180px;margin:0 auto}\n#ceGame:fullscreen .sd-howto,#ceGame.sd-immersive .sd-howto{display:none}\n#ceGame:fullscreen .sd>header,#ceGame.sd-immersive .sd>header{flex:0 0 auto;margin-bottom:6px}\n#ceGame:fullscreen .sd-main,#ceGame.sd-immersive .sd-main{flex:1 1 0;min-height:0;min-width:0;max-width:1180px;width:100%}\n#ceGame:fullscreen .canvas-shell,#ceGame.sd-immersive .canvas-shell{max-width:none;margin:auto}\n#ceGame:fullscreen .sd aside,#ceGame.sd-immersive .sd aside{height:100%;overflow:hidden}\n#ceGame:fullscreen .sd>section,#ceGame.sd-immersive .sd>section{flex:0 0 auto;margin-top:8px}\n@media (max-width:767px){\n#ceGame:fullscreen .sd>header .hidden,#ceGame.sd-immersive .sd>header .hidden{display:none}\n#ceGame:fullscreen #sd-joyBase,#ceGame.sd-immersive #sd-joyBase{width:104px;height:104px}\n#ceGame:fullscreen #sd-touchFire,#ceGame.sd-immersive #sd-touchFire{width:80px;height:80px}\n}\n@media (max-height:520px){\n#ceGame:fullscreen .sd>header,#ceGame.sd-immersive .sd>header{display:none}\n#ceGame:fullscreen #sd-joyBase,#ceGame.sd-immersive #sd-joyBase{width:88px;height:88px}\n#ceGame:fullscreen #sd-touchFire,#ceGame.sd-immersive #sd-touchFire{width:68px;height:68px}\n}\n"; document.head.appendChild(style);
+host.innerHTML=`<div class="sd">
+  <!-- Thanh điều khiển phía trên -->
+  <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 mb-2.5 px-1">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></span>
+      <h1 class="font-display text-sm sm:text-base font-extrabold tracking-wider text-cyan-200">
+        STARDUST DEFENDER
+      </h1>
+      <span class="hidden sm:inline text-xs text-slate-400 font-medium">${L.subtitle}</span>
+    </div>
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button id="sd-btnLoreTop" type="button" class="btn-sci px-2.5 py-1.5 rounded-lg text-xs font-semibold text-amber-200 cursor-pointer">
+        ${L.lore}
+      </button>
+      <button id="sd-btnSound" type="button" class="btn-sci px-2.5 py-1.5 rounded-lg text-xs font-semibold text-cyan-200 cursor-pointer">
+        ${L.soundOn}
+      </button>
+      <button id="sd-btnPause" type="button" class="btn-sci px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-100 cursor-pointer">
+        ${L.pauseP}
+      </button>
+      <button id="sd-btnMenu" type="button" class="btn-sci px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 cursor-pointer">
+        ${L.menu}
+      </button>
+      <button id="sd-btnFullscreen" type="button" class="btn-sci px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 cursor-pointer">⛶ ${L.fullscreen}</button>
+    </div>
+  </header>
+
+  <!-- HUD gọn trên Mobile -->
+  <div class="w-full max-w-5xl grid grid-cols-4 gap-1.5 mb-2 md:hidden text-[11px]">
+    <div class="glass-panel rounded-lg px-2 py-1.5 text-center">
+      <div class="text-[9px] text-slate-400 uppercase">${L.score}</div>
+      <div id="sd-mScore" class="font-display font-bold text-cyan-300">0</div>
+    </div>
+    <div class="glass-panel rounded-lg px-2 py-1.5 text-center">
+      <div class="text-[9px] text-slate-400 uppercase">${L.best}</div>
+      <div id="sd-mHiScore" class="font-display font-bold text-amber-300">20000</div>
+    </div>
+    <div class="glass-panel rounded-lg px-2 py-1.5 text-center">
+      <div class="text-[9px] text-slate-400 uppercase">${L.lives}</div>
+      <div id="sd-mLives" class="font-display font-bold text-rose-300">3</div>
+    </div>
+    <div class="glass-panel rounded-lg px-2 py-1.5 text-center">
+      <div class="text-[9px] text-slate-400 uppercase">${L.sector}</div>
+      <div id="sd-mSector" class="font-display font-bold text-emerald-300">01 • W1</div>
+    </div>
+  </div>
+
+  <!-- Khung chơi chính -->
+  <div class="sd-main "w-full max-w-5xl flex flex-col md:flex-row items-center md:items-stretch justify-center gap-3">
+    <!-- Canvas 520x520 -->
+    <div class="canvas-shell shrink-0">
+      <canvas id="sd-gameCanvas" width="520" height="520" role="img" aria-label="${L.boardAria}"></canvas>
+
+      <!-- OVERLAY: TITLE / MAIN MENU -->
+      <div id="sd-overlayTitle" class="absolute inset-0 bg-slate-950/92 flex flex-col items-center justify-center p-4 sm:p-6 text-center z-20">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[11px] font-semibold text-cyan-200 mb-2">
+          <span>${L.badge}</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-4xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-amber-300 mb-1.5">
+          STARDUST DEFENDER
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-md mb-4 leading-relaxed">
+          ${L.intro1} <span class="text-cyan-300 font-semibold">${L.station}</span> ${L.intro2}
+        </p>
+
+        <!-- Chọn khu vực -->
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-xs text-slate-400 font-semibold">${L.sectorLabel}</span>
+          <button id="sd-btnSectorPrev" type="button" class="btn-sci w-8 h-8 rounded-lg text-sm font-bold cursor-pointer">◀</button>
+          <div class="min-w-[165px] px-3 py-1.5 rounded-lg bg-slate-900/90 border border-cyan-400/30">
+            <div id="sd-titleSectorName" class="font-display text-xs font-bold text-amber-300">01 • ${L.sectors[0][0]}</div>
+          </div>
+          <button id="sd-btnSectorNext" type="button" class="btn-sci w-8 h-8 rounded-lg text-sm font-bold cursor-pointer">▶</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-5">
+          <button id="sd-btnPlay" type="button" class="btn-launch px-7 py-3 rounded-xl font-display text-sm font-extrabold tracking-wider text-white cursor-pointer">
+            ${L.play}
+          </button>
+          <button id="sd-btnToggleGuide" type="button" class="btn-sci px-4 py-3 rounded-xl text-xs font-semibold text-slate-200 cursor-pointer">
+            ${L.guideBtn}
+          </button>
+        </div>
+
+        <!-- Hướng dẫn ngắn -->
+        <div id="sd-guideBox" class="w-full max-w-md rounded-xl bg-slate-900/85 border border-slate-700/80 p-3 text-left text-[11px] sm:text-xs text-slate-300 space-y-1.5">
+          <div class="flex flex-wrap gap-x-4 gap-y-1">
+            <span><strong class="text-cyan-300">${L.keysMove}</strong> ${L.fly}</span>
+            <span><strong class="text-cyan-300">${L.fireKey}</strong> ${L.fireHold}</span>
+            <span><strong class="text-amber-300">${L.pauseKey}</strong> ${L.pauseWord}</span>
+            <span><strong class="text-emerald-300">R:</strong> ${L.retry}</span>
+          </div>
+          <p class="text-slate-400 text-[11px]">
+            ${L.tip}
+          </p>
+        </div>
+
+        <!-- Ngăn thông tin thiên văn (tùy chọn) -->
+        <div id="sd-loreDrawer" class="hidden w-full max-w-md mt-2.5 rounded-xl bg-indigo-950/75 border border-indigo-400/35 p-3 text-left text-[11px] text-indigo-100 space-y-1">
+          <div class="font-semibold text-amber-300">${L.loreTitle}</div>
+          <p>• <strong>${L.lore1a}</strong> ${L.lore1b}</p>
+          <p>• <strong>${L.lore2a}</strong> ${L.lore2b}</p>
+        </div>
+      </div>
+
+      <!-- OVERLAY: READY / SECTOR INTRO -->
+      <div id="sd-overlayReady" class="hidden absolute inset-0 bg-slate-950/75 flex flex-col items-center justify-center p-4 text-center z-20">
+        <div class="text-xs uppercase tracking-widest text-cyan-300 font-semibold mb-1">${L.ready}</div>
+        <h3 id="sd-readySectorTitle" class="font-display text-2xl sm:text-3xl font-black text-amber-300 mb-2">${L.sectorWord} 01</h3>
+        <p id="sd-readySectorDesc" class="text-xs sm:text-sm text-slate-200 max-w-sm">${L.sectors[0][0]} — ${L.sectors[0][1]}</p>
+      </div>
+
+      <!-- OVERLAY: WAVE INCOMING BANNER -->
+      <div id="sd-waveBanner" class="hidden absolute top-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-slate-950/90 border border-amber-400/60 shadow-lg z-10 pointer-events-none">
+        <span id="sd-waveBannerText" class="font-display text-xs sm:text-sm font-bold tracking-wider text-amber-300">WAVE INCOMING</span>
+      </div>
+
+      <!-- OVERLAY: PAUSED -->
+      <div id="sd-overlayPause" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center z-20">
+        <h3 class="font-display text-2xl sm:text-3xl font-black text-cyan-300 mb-2">${L.pausedTitle}</h3>
+        <p class="text-xs text-slate-300 mb-5">${L.pausedDesc}</p>
+        <div class="flex flex-wrap gap-2.5 justify-center">
+          <button id="sd-btnResume" type="button" class="btn-launch px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">${L.resume}</button>
+          <button id="sd-btnPauseRetry" type="button" class="btn-sci px-4 py-2.5 rounded-xl text-xs font-semibold text-amber-200 cursor-pointer">${L.retry}</button>
+          <button id="sd-btnPauseMenu" type="button" class="btn-sci px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-200 cursor-pointer">${L.menu}</button>
+        </div>
+      </div>
+
+      <!-- OVERLAY: SECTOR CLEAR -->
+      <div id="sd-overlayClear" class="hidden absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center p-5 text-center z-20">
+        <div class="text-xs uppercase tracking-widest text-emerald-300 font-semibold mb-1">${L.clearBadge}</div>
+        <h3 id="sd-clearTitle" class="font-display text-xl sm:text-2xl font-black text-amber-300 mb-4">${L.sectorWord} 01 ${L.cleared}</h3>
+        <div class="w-full max-w-xs space-y-2 text-xs mb-5 bg-slate-900/80 border border-slate-700/80 rounded-xl p-3.5">
+          <div class="flex justify-between"><span>Scout Saucer</span><span id="sd-clrScout" class="font-mono text-cyan-200">0 • 0</span></div>
+          <div class="flex justify-between"><span>Speed Saucer</span><span id="sd-clrSpeed" class="font-mono text-rose-300">0 • 0</span></div>
+          <div class="flex justify-between"><span>Blaster Saucer</span><span id="sd-clrBlaster" class="font-mono text-amber-300">0 • 0</span></div>
+          <div class="flex justify-between"><span>Armor Saucer</span><span id="sd-clrArmor" class="font-mono text-emerald-300">0 • 0</span></div>
+          <div class="border-t border-slate-700 pt-2 flex justify-between font-bold text-amber-300">
+            <span>${L.sectorTotal}</span>
+            <span id="sd-clrTotal">0</span>
+          </div>
+        </div>
+        <button id="sd-btnNextSector" type="button" class="btn-launch px-6 py-3 rounded-xl font-display text-xs sm:text-sm font-bold text-white cursor-pointer">
+          ${L.nextSector}
+        </button>
+      </div>
+
+      <!-- OVERLAY: GAME OVER / CAMPAIGN COMPLETE -->
+      <div id="sd-overlayEnd" class="hidden absolute inset-0 bg-slate-950/92 flex flex-col items-center justify-center p-5 text-center z-20">
+        <div id="sd-endBadge" class="text-xs uppercase tracking-widest text-rose-400 font-semibold mb-1">${L.endBadgeDefault}</div>
+        <h3 id="sd-endTitle" class="font-display text-2xl sm:text-3xl font-black text-rose-400 mb-2">GAME OVER</h3>
+        <p id="sd-endSubtitle" class="text-xs sm:text-sm text-slate-300 max-w-sm mb-4">${L.endSubDefault}</p>
+        <div class="bg-slate-900/85 border border-slate-700 rounded-xl px-5 py-3 mb-5 text-xs space-y-1">
+          <div>${L.finalScore} <strong id="sd-endScore" class="font-display text-amber-300 text-sm">0</strong></div>
+          <div>${L.bestLabel} <strong id="sd-endHiScore" class="font-display text-cyan-300 text-sm">0</strong></div>
+        </div>
+        <div class="flex flex-wrap gap-2.5 justify-center">
+          <button id="sd-btnEndRetry" type="button" class="btn-launch px-5 py-2.5 rounded-xl font-display text-xs font-bold text-white cursor-pointer">${L.retryR}</button>
+          <button id="sd-btnEndMenu" type="button" class="btn-sci px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-200 cursor-pointer">${L.toMenu}</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD bên phải trên Desktop -->
+    <aside class="glass-panel hidden md:flex flex-col justify-between w-56 rounded-xl p-3.5 text-xs shrink-0">
+      <div class="space-y-3">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400">${L.scoreFull}</div>
+          <div id="sd-dScore" class="font-display text-lg font-extrabold text-cyan-300">0</div>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400">${L.bestFull}</div>
+          <div id="sd-dHiScore" class="font-display text-sm font-bold text-amber-300">20000</div>
+        </div>
+
+        <div class="border-t border-slate-700/70 pt-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">${L.lives}</span>
+            <div id="sd-dLivesIcons" class="flex items-center gap-1"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">${L.sector}</span>
+            <span id="sd-dSector" class="font-display font-bold text-emerald-300">01 / 05</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">${L.wave}</span>
+            <span id="sd-dWave" class="font-display font-bold text-sky-300">1 / 2</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">${L.ufoLeft}</span>
+            <span id="sd-dUfoLeft" class="font-display font-bold text-rose-300">0</span>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-700/70 pt-2.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">${L.weapon}</span>
+            <span id="sd-dWeapon" class="font-display font-bold text-amber-300">LV 1</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">${L.multi}</span>
+            <span id="sd-dMulti" class="font-semibold text-slate-500">Tắt</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">${L.shield}</span>
+            <span id="sd-dShield" class="font-semibold text-slate-500">Tắt</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">${L.warp}</span>
+            <span id="sd-dWarp" class="font-semibold text-slate-500">Tắt</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-700/70 pt-2.5 text-[10px] text-slate-400 space-y-1">
+        <div class="text-slate-200 font-semibold">${L.station}</div>
+        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+          <div id="sd-dStationBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 w-full transition-all duration-150"></div>
+        </div>
+        <div class="flex justify-between">
+          <span>${L.status}</span>
+          <span id="sd-dStationText" class="text-emerald-300">100%</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Điều khiển cảm ứng cho Mobile / Tablet (ngoài vùng canvas) -->
+  <section class="w-full max-w-5xl mt-3 flex md:hidden items-center justify-between px-4 touch-zone">
+    <!-- Joystick ảo 8 hướng -->
+    <div id="sd-joyBase" role="application" aria-label="${L.joyAria}" class="relative w-32 h-32 rounded-full bg-slate-900/90 border-2 border-cyan-400/40 shadow-inner flex items-center justify-center">
+      <div class="w-16 h-16 rounded-full border border-dashed border-slate-600/70 pointer-events-none"></div>
+      <div id="sd-joyKnob" class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-300 to-blue-600 border-2 border-white/70 shadow-lg pointer-events-none transition-transform duration-75"></div>
+    </div>
+
+    <!-- Nút FIRE giữ liên tục -->
+    <button id="sd-touchFire" aria-label="${L.fireAria}" type="button" class="btn-launch w-24 h-24 rounded-full flex flex-col items-center justify-center text-white font-display cursor-pointer">
+      <span class="text-sm font-black tracking-wider">FIRE</span>
+      <span class="text-[10px] opacity-85 font-sans">${L.fireHoldTouch}</span>
+    </button>
+  </section>
+  <section class="sd-howto"><h3>${L.howTitle}</h3><ol>${L.how.map(function(s){return '<li>'+s+'</li>';}).join('')}</ol><p>${L.howNote}</p></section>
+</div>`;
+
+      'use strict';
+
+      // =========================================================
+      // 1. CẤU HÌNH (GAME, UFO, SECTORS, POWERUPS)
+      // =========================================================
+      const GAME_CONFIG = {
+        width: 520,
+        height: 520,
+        fixedDt: 1 / 60,
+        maxDt: 0.05,
+        initialLives: 3,
+        maxLives: 5,
+        maxPlayerBullets: 18,
+        maxEnemyBullets: 28,
+        maxParticles: 160,
+        maxUfos: 8,
+        hiScoreKey: 'stardust_defender_hi_score_v1',
+        audioPrefKey: 'stardust_defender_audio_v1',
+        defaultHiScore: 20000
+      };
+
+      const UFO_CONFIG = {
+        SCOUT:   { name: 'Scout Saucer',   hp: 1, speed: 88,  fireCd: 2.1, bulletSpeed: 215, score: 100, radius: 15, color: '#38bdf8' },
+        SPEED:   { name: 'Speed Saucer',   hp: 1, speed: 152, fireCd: 1.7, bulletSpeed: 250, score: 200, radius: 14, color: '#fb7185' },
+        BLASTER: { name: 'Blaster Saucer', hp: 2, speed: 74,  fireCd: 1.35, bulletSpeed: 285, score: 300, radius: 16, color: '#fbbf24' },
+        ARMOR:   { name: 'Armor Saucer',   hp: 4, speed: 56,  fireCd: 1.9, bulletSpeed: 225, score: 400, radius: 19, color: '#34d399' }
+      };
+
+      const SECTOR_CONFIG = [
+        {
+          id: 0, code: '01', name: L.sectors[0][0], subtitle: L.sectors[0][1],
+          bgTop: '#050b1f', bgBottom: '#0c1d3d', accent: '#38bdf8', planet: 'earth',
+          nebulaCount: 1, gravityCount: 0, hazardCount: 0,
+          asteroids: [
+            { x: 130, y: 160, r: 22, metal: false },
+            { x: 390, y: 170, r: 20, metal: false },
+            { x: 260, y: 260, r: 18, metal: true }
+          ],
+          waves: [
+            ['SCOUT', 'SCOUT', 'SCOUT', 'SPEED'],
+            ['SCOUT', 'SPEED', 'BLASTER', 'SCOUT', 'SPEED']
+          ],
+          hasBoss: false
+        },
+        {
+          id: 1, code: '02', name: L.sectors[1][0], subtitle: L.sectors[1][1],
+          bgTop: '#0b0a17', bgBottom: '#1f192e', accent: '#f59e0b', planet: 'belt',
+          nebulaCount: 1, gravityCount: 0, hazardCount: 1,
+          asteroids: [
+            { x: 100, y: 130, r: 24, metal: false },
+            { x: 260, y: 145, r: 22, metal: true },
+            { x: 420, y: 135, r: 24, metal: false },
+            { x: 170, y: 295, r: 20, metal: false },
+            { x: 350, y: 300, r: 22, metal: true }
+          ],
+          waves: [
+            ['SCOUT', 'SPEED', 'BLASTER', 'SPEED'],
+            ['SPEED', 'BLASTER', 'ARMOR', 'SCOUT', 'SPEED'],
+            ['BLASTER', 'ARMOR', 'SPEED', 'BLASTER', 'SPEED']
+          ],
+          hasBoss: false
+        },
+        {
+          id: 2, code: '03', name: L.sectors[2][0], subtitle: L.sectors[2][1],
+          bgTop: '#140624', bgBottom: '#2b0f47', accent: '#c084fc', planet: 'nebula',
+          nebulaCount: 3, gravityCount: 0, hazardCount: 1,
+          asteroids: [
+            { x: 145, y: 190, r: 22, metal: true },
+            { x: 375, y: 210, r: 22, metal: true },
+            { x: 260, y: 335, r: 20, metal: false }
+          ],
+          waves: [
+            ['SPEED', 'BLASTER', 'SPEED', 'SCOUT'],
+            ['BLASTER', 'ARMOR', 'SPEED', 'BLASTER', 'SPEED'],
+            ['ARMOR', 'SPEED', 'BLASTER', 'ARMOR', 'SPEED', 'BLASTER']
+          ],
+          hasBoss: false
+        },
+        {
+          id: 3, code: '04', name: L.sectors[3][0], subtitle: L.sectors[3][1],
+          bgTop: '#08121e', bgBottom: '#1a2e42', accent: '#fde047', planet: 'saturn',
+          nebulaCount: 1, gravityCount: 2, hazardCount: 2,
+          asteroids: [
+            { x: 110, y: 170, r: 22, metal: false },
+            { x: 410, y: 170, r: 22, metal: false },
+            { x: 260, y: 120, r: 20, metal: true },
+            { x: 185, y: 330, r: 20, metal: true },
+            { x: 335, y: 330, r: 20, metal: true }
+          ],
+          waves: [
+            ['BLASTER', 'SPEED', 'ARMOR', 'SPEED'],
+            ['ARMOR', 'BLASTER', 'SPEED', 'ARMOR', 'BLASTER'],
+            ['SPEED', 'ARMOR', 'ARMOR', 'BLASTER', 'SPEED', 'ARMOR']
+          ],
+          hasBoss: false
+        },
+        {
+          id: 4, code: '05', name: L.sectors[4][0], subtitle: L.sectors[4][1],
+          bgTop: '#1c050d', bgBottom: '#3b0a18', accent: '#fb7185', planet: 'stronghold',
+          nebulaCount: 1, gravityCount: 1, hazardCount: 2,
+          asteroids: [
+            { x: 95, y: 220, r: 20, metal: true },
+            { x: 425, y: 220, r: 20, metal: true }
+          ],
+          waves: [
+            ['BLASTER', 'ARMOR', 'SPEED', 'ARMOR'],
+            ['ARMOR', 'BLASTER', 'SPEED', 'ARMOR', 'BLASTER']
+          ],
+          hasBoss: true
+        }
+      ];
+
+      const POWERUP_TYPES = [
+        { id: 'CORE',   label: 'CORE',   name: L.powerups[0],  color: '#fbbf24' },
+        { id: 'SHIELD', label: 'SHLD',   name: L.powerups[1], color: '#38bdf8' },
+        { id: 'MULTI',  label: 'MULTI',  name: L.powerups[2],  color: '#c084fc' },
+        { id: 'NOVA',   label: 'NOVA',   name: L.powerups[3],    color: '#fb7185' },
+        { id: 'WARP',   label: 'WARP',   name: L.powerups[4],    color: '#34d399' },
+        { id: 'LIFE',   label: '+1UP',   name: L.powerups[5],   color: '#f472b6' }
+      ];
+
+      // =========================================================
+      // 2. AUDIO SYSTEM (WEB AUDIO API SCI-FI SYNTH)
+      // =========================================================
+      class AudioSystem {
+        constructor() {
+          this.ctx = null;
+          const saved = localStorage.getItem(GAME_CONFIG.audioPrefKey);
+          this.enabled = saved === null ? true : saved === '1';
+          this.lastSoundAt = {};
+        }
+        setEnabled(val) {
+          this.enabled = Boolean(val);
+          localStorage.setItem(GAME_CONFIG.audioPrefKey, this.enabled ? '1' : '0');
+        }
+        canPlay(key, minGap = 0.055) {
+          if (!this.enabled) return false;
+          const now = performance.now() / 1000;
+          if (now - (this.lastSoundAt[key] || 0) < minGap) return false;
+          this.lastSoundAt[key] = now;
+          return true;
+        }
+        ensureCtx() {
+          if (!this.enabled) return null;
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        }
+        playTone(freq, dur, type = 'sawtooth', gain = 0.06, endFreq = null) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const t = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), t + dur);
+          g.gain.setValueAtTime(gain, t);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur);
+        }
+        playNoise(dur, gain = 0.1, cutoff = 1100) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1);
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = cutoff;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(gain, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+          src.connect(filter);
+          filter.connect(g);
+          g.connect(ctx.destination);
+          src.start();
+        }
+        laser(level = 1) {
+          if (!this.canPlay('laser', 0.07)) return;
+          this.playTone(760 + level * 110, 0.08, 'sawtooth', 0.045, 210);
+        }
+        hit() {
+          if (!this.canPlay('hit', 0.05)) return;
+          this.playTone(1180, 0.05, 'triangle', 0.055, 520);
+        }
+        explode(big = false) {
+          if (!this.canPlay('explode', 0.08)) return;
+          this.playNoise(big ? 0.55 : 0.24, big ? 0.18 : 0.11, big ? 650 : 1200);
+          this.playTone(big ? 120 : 185, big ? 0.45 : 0.2, 'sawtooth', 0.07, 32);
+        }
+        pickup() {
+          if (!this.canPlay('pickup', 0.08)) return;
+          [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.playTone(f, 0.08, 'square', 0.05), i * 50));
+        }
+        shield() {
+          if (!this.canPlay('shield', 0.15)) return;
+          this.playTone(340, 0.22, 'sine', 0.07, 880);
+        }
+        bossAlert() {
+          if (!this.canPlay('boss', 0.5)) return;
+          [220, 185, 220, 165].forEach((f, i) => setTimeout(() => this.playTone(f, 0.16, 'sawtooth', 0.08), i * 140));
+        }
+        sectorClear() {
+          if (!this.canPlay('clear', 0.5)) return;
+          [440, 554, 659, 880].forEach((f, i) => setTimeout(() => this.playTone(f, 0.14, 'triangle', 0.07), i * 95));
+        }
+      }
+
+      // =========================================================
+      // 3. INPUT MANAGER (KEYBOARD + 8-WAY JOYSTICK + HOLD FIRE)
+      // =========================================================
+      class InputManager {
+        constructor(joyBase, joyKnob, fireBtn) {
+          this.keys = new Set();
+          this.joyVec = { x: 0, y: 0 };
+          this.joyActive = false;
+          this.fireHeld = false;
+          this.joyPointerId = null;
+          this.joyBase = joyBase;
+          this.joyKnob = joyKnob;
+          this.fireBtn = fireBtn;
+          this.bindEvents();
+        }
+        bindEvents() {
+          window.addEventListener('keydown', (e) => {
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code) &&
+                ['PLAYING', 'READY', 'WAVE_CLEAR', 'PAUSED'].includes(app.state)) {
+              e.preventDefault();
+            }
+            this.keys.add(e.code);
+            if (e.code === 'KeyP' || e.code === 'Escape') {
+              app.handlePauseToggle();
+            }
+            if (e.code === 'KeyR') {
+              app.handleRestartShortcut();
+            }
+          });
+          window.addEventListener('keyup', (e) => this.keys.delete(e.code));
+          window.addEventListener('blur', () => {
+            this.clearAll();
+            app.handleWindowBlur();
+          });
+
+          // Joystick cảm ứng
+          this.joyBase.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            this.joyPointerId = e.pointerId;
+            this.joyActive = true;
+            this.joyBase.setPointerCapture(e.pointerId);
+            this.updateJoystick(e.clientX, e.clientY);
+          });
+          this.joyBase.addEventListener('pointermove', (e) => {
+            if (!this.joyActive || e.pointerId !== this.joyPointerId) return;
+            this.updateJoystick(e.clientX, e.clientY);
+          });
+          const endJoy = (e) => {
+            if (e.pointerId !== this.joyPointerId) return;
+            this.joyActive = false;
+            this.joyPointerId = null;
+            this.joyVec.x = 0;
+            this.joyVec.y = 0;
+            this.joyKnob.style.transform = 'translate(0px, 0px)';
+          };
+          this.joyBase.addEventListener('pointerup', endJoy);
+          this.joyBase.addEventListener('pointercancel', endJoy);
+
+          // Nút FIRE giữ liên tục
+          const fireDown = (e) => { e.preventDefault(); this.fireHeld = true; this.fireBtn.classList.add('active'); };
+          const fireUp = () => { this.fireHeld = false; this.fireBtn.classList.remove('active'); };
+          this.fireBtn.addEventListener('pointerdown', fireDown);
+          window.addEventListener('pointerup', fireUp);
+          window.addEventListener('pointercancel', fireUp);
+        }
+        updateJoystick(clientX, clientY) {
+          const rect = this.joyBase.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const maxR = rect.width * 0.36;
+          let dx = clientX - cx;
+          let dy = clientY - cy;
+          const dist = Math.hypot(dx, dy);
+          if (dist > maxR) {
+            dx = (dx / dist) * maxR;
+            dy = (dy / dist) * maxR;
+          }
+          this.joyKnob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+          const nx = dist < 6 ? 0 : dx / maxR;
+          const ny = dist < 6 ? 0 : dy / maxR;
+          // Lượng tử hóa nhẹ về 8 hướng khi dùng D-pad cảm giác cho mượt
+          const mag = Math.hypot(nx, ny);
+          if (mag > 0.05) {
+            const angle = Math.atan2(ny, nx);
+            const snapped = Math.round(angle / (Math.PI / 4)) * (Math.PI / 4);
+            this.joyVec.x = Math.cos(snapped) * Math.min(1, mag);
+            this.joyVec.y = Math.sin(snapped) * Math.min(1, mag);
+          } else {
+            this.joyVec.x = 0;
+            this.joyVec.y = 0;
+          }
+        }
+        getMoveVector() {
+          let x = 0, y = 0;
+          if (this.keys.has('KeyA') || this.keys.has('ArrowLeft')) x -= 1;
+          if (this.keys.has('KeyD') || this.keys.has('ArrowRight')) x += 1;
+          if (this.keys.has('KeyW') || this.keys.has('ArrowUp')) y -= 1;
+          if (this.keys.has('KeyS') || this.keys.has('ArrowDown')) y += 1;
+          if (x !== 0 || y !== 0) {
+            const len = Math.hypot(x, y);
+            return { x: x / len, y: y / len };
+          }
+          if (this.joyActive) {
+            return { x: this.joyVec.x, y: this.joyVec.y };
+          }
+          return { x: 0, y: 0 };
+        }
+        isFiring() {
+          return this.fireHeld || this.keys.has('Space') || this.keys.has('KeyJ');
+        }
+        clearAll() {
+          this.keys.clear();
+          this.joyActive = false;
+          this.joyVec.x = 0;
+          this.joyVec.y = 0;
+          this.fireHeld = false;
+          this.joyKnob.style.transform = 'translate(0px, 0px)';
+          this.fireBtn.classList.remove('active');
+        }
+      }
+
+      // =========================================================
+      // 4. COLLISION HELPERS (FORGIVING HITBOXES)
+      // =========================================================
+      function circleHit(ax, ay, ar, bx, by, br) {
+        const dx = ax - bx;
+        const dy = ay - by;
+        const r = ar + br;
+        return dx * dx + dy * dy <= r * r;
+      }
+
+      function circleRectHit(cx, cy, cr, rx, ry, rw, rh) {
+        const nx = Math.max(rx, Math.min(cx, rx + rw));
+        const ny = Math.max(ry, Math.min(cy, ry + rh));
+        const dx = cx - nx;
+        const dy = cy - ny;
+        return dx * dx + dy * dy <= cr * cr;
+      }
+
+      // =========================================================
+      // 5. MAIN GAME CONTROLLER & STATE MACHINE
+      // =========================================================
+      const canvas = document.getElementById('sd-gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const dom = {
+        btnLoreTop: document.getElementById('sd-btnLoreTop'),
+        btnSound: document.getElementById('sd-btnSound'),
+        btnPause: document.getElementById('sd-btnPause'),
+        btnMenu: document.getElementById('sd-btnMenu'),
+        overlayTitle: document.getElementById('sd-overlayTitle'),
+        overlayReady: document.getElementById('sd-overlayReady'),
+        overlayPause: document.getElementById('sd-overlayPause'),
+        overlayClear: document.getElementById('sd-overlayClear'),
+        overlayEnd: document.getElementById('sd-overlayEnd'),
+        waveBanner: document.getElementById('sd-waveBanner'),
+        waveBannerText: document.getElementById('sd-waveBannerText'),
+        titleSectorName: document.getElementById('sd-titleSectorName'),
+        btnSectorPrev: document.getElementById('sd-btnSectorPrev'),
+        btnSectorNext: document.getElementById('sd-btnSectorNext'),
+        btnPlay: document.getElementById('sd-btnPlay'),
+        btnToggleGuide: document.getElementById('sd-btnToggleGuide'),
+        guideBox: document.getElementById('sd-guideBox'),
+        loreDrawer: document.getElementById('sd-loreDrawer'),
+        readySectorTitle: document.getElementById('sd-readySectorTitle'),
+        readySectorDesc: document.getElementById('sd-readySectorDesc'),
+        btnResume: document.getElementById('sd-btnResume'),
+        btnPauseRetry: document.getElementById('sd-btnPauseRetry'),
+        btnPauseMenu: document.getElementById('sd-btnPauseMenu'),
+        clearTitle: document.getElementById('sd-clearTitle'),
+        clrScout: document.getElementById('sd-clrScout'),
+        clrSpeed: document.getElementById('sd-clrSpeed'),
+        clrBlaster: document.getElementById('sd-clrBlaster'),
+        clrArmor: document.getElementById('sd-clrArmor'),
+        clrTotal: document.getElementById('sd-clrTotal'),
+        btnNextSector: document.getElementById('sd-btnNextSector'),
+        endBadge: document.getElementById('sd-endBadge'),
+        endTitle: document.getElementById('sd-endTitle'),
+        endSubtitle: document.getElementById('sd-endSubtitle'),
+        endScore: document.getElementById('sd-endScore'),
+        endHiScore: document.getElementById('sd-endHiScore'),
+        btnEndRetry: document.getElementById('sd-btnEndRetry'),
+        btnEndMenu: document.getElementById('sd-btnEndMenu'),
+        dScore: document.getElementById('sd-dScore'),
+        dHiScore: document.getElementById('sd-dHiScore'),
+        dLivesIcons: document.getElementById('sd-dLivesIcons'),
+        dSector: document.getElementById('sd-dSector'),
+        dWave: document.getElementById('sd-dWave'),
+        dUfoLeft: document.getElementById('sd-dUfoLeft'),
+        dWeapon: document.getElementById('sd-dWeapon'),
+        dMulti: document.getElementById('sd-dMulti'),
+        dShield: document.getElementById('sd-dShield'),
+        dWarp: document.getElementById('sd-dWarp'),
+        dStationBar: document.getElementById('sd-dStationBar'),
+        dStationText: document.getElementById('sd-dStationText'),
+        mScore: document.getElementById('sd-mScore'),
+        mHiScore: document.getElementById('sd-mHiScore'),
+        mLives: document.getElementById('sd-mLives'),
+        mSector: document.getElementById('sd-mSector'),
+        joyBase: document.getElementById('sd-joyBase'),
+        joyKnob: document.getElementById('sd-joyKnob'),
+        touchFire: document.getElementById('sd-touchFire')
+      };
+
+      const audio = new AudioSystem();
+      const input = new InputManager(dom.joyBase, dom.joyKnob, dom.touchFire);
+
+      const app = {
+        state: 'TITLE', // TITLE | READY | PLAYING | PAUSED | WAVE_CLEAR | SECTOR_CLEAR | GAME_OVER | CAMPAIGN_COMPLETE
+        selectedSector: 0,
+        sectorIdx: 0,
+        waveIdx: 0,
+        waveQueue: [],
+        spawnTimer: 0,
+        stateTimer: 0,
+        waveBannerTimer: 0,
+        score: 0,
+        sectorScore: 0,
+        hiScore: Math.max(GAME_CONFIG.defaultHiScore, Number(localStorage.getItem(GAME_CONFIG.hiScoreKey) || 0)),
+        lives: GAME_CONFIG.initialLives,
+        stationHp: 100,
+        stationMaxHp: 100,
+        warpTimer: 0,
+        shakeTimer: 0,
+        shakeMag: 0,
+        time: 0,
+        kills: { SCOUT: 0, SPEED: 0, BLASTER: 0, ARMOR: 0 },
+        stars: [],
+        player: null,
+        ufos: [],
+        boss: null,
+        bullets: [],
+        asteroids: [],
+        nebulae: [],
+        gravityZones: [],
+        hazards: [],
+        powerups: [],
+        particles: [],
+        popups: [],
+        rafId: null,
+        lastFrameTime: 0,
+        accumulator: 0,
+
+        init() {
+          this.initStars();
+          this.syncAudioLabel();
+          this.syncSectorSelector();
+          this.syncHUD();
+          this.bindUI();
+          this.lastFrameTime = performance.now();
+          this.rafId = requestAnimationFrame((ts) => this.loop(ts));
+        },
+
+        initStars() {
+          this.stars = Array.from({ length: 75 }, () => ({
+            x: Math.random() * GAME_CONFIG.width,
+            y: Math.random() * GAME_CONFIG.height,
+            r: 0.7 + Math.random() * 1.8,
+            layer: 0.35 + Math.random() * 0.9,
+            alpha: 0.35 + Math.random() * 0.65
+          }));
+        },
+
+        setState(next) {
+          this.state = next;
+          dom.overlayTitle.classList.toggle('hidden', next !== 'TITLE');
+          dom.overlayReady.classList.toggle('hidden', next !== 'READY');
+          dom.overlayPause.classList.toggle('hidden', next !== 'PAUSED');
+          dom.overlayClear.classList.toggle('hidden', next !== 'SECTOR_CLEAR');
+          dom.overlayEnd.classList.toggle('hidden', next !== 'GAME_OVER' && next !== 'CAMPAIGN_COMPLETE');
+
+          if (next === 'PAUSED') {
+            dom.btnPause.textContent = L.resumeP;
+          } else {
+            dom.btnPause.textContent = L.pauseP;
+          }
+        },
+
+        createPlayer() {
+          return {
+            x: GAME_CONFIG.width / 2,
+            y: GAME_CONFIG.height - 68,
+            vx: 0,
+            vy: 0,
+            angle: -Math.PI / 2,
+            radius: 14, // Hitbox nhỏ hơn trực quan để tránh va chạm oan
+            fireCd: 0,
+            weaponLv: 1, // 1..3
+            multiTimer: 0,
+            shieldTimer: 0,
+            invulnTimer: 2.2,
+            deadTimer: 0,
+            thrusting: false
+          };
+        },
+
+        resetCampaign(startSector = this.selectedSector) {
+          input.clearAll();
+          this.score = 0;
+          this.lives = GAME_CONFIG.initialLives;
+          this.player = this.createPlayer();
+          this.loadSector(startSector, true);
+        },
+
+        loadSector(idx, resetStation = false) {
+          this.sectorIdx = Math.max(0, Math.min(SECTOR_CONFIG.length - 1, idx));
+          const cfg = SECTOR_CONFIG[this.sectorIdx];
+
+          this.waveIdx = 0;
+          this.waveQueue = [...cfg.waves[0]];
+          this.spawnTimer = 0.8;
+          this.sectorScore = 0;
+          this.kills = { SCOUT: 0, SPEED: 0, BLASTER: 0, ARMOR: 0 };
+          this.warpTimer = 0;
+          if (resetStation) this.stationHp = this.stationMaxHp;
+
+          this.ufos = [];
+          this.boss = null;
+          this.bullets = [];
+          this.powerups = [];
+          this.particles = [];
+          this.popups = [];
+
+          // Thiên thạch
+          this.asteroids = cfg.asteroids.map(a => ({
+            x: a.x, y: a.y, r: a.r,
+            vx: (Math.random() - 0.5) * 18,
+            vy: (Math.random() - 0.5) * 14,
+            metal: a.metal,
+            hp: a.metal ? 999 : 3,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.6
+          }));
+
+          // Tinh vân
+          this.nebulae = Array.from({ length: cfg.nebulaCount }, (_, i) => ({
+            x: 110 + ((i * 175) % 340),
+            y: 165 + ((i * 110) % 220),
+            r: 68 + (i % 2) * 20
+          }));
+
+          // Trường hấp dẫn
+          this.gravityZones = Array.from({ length: cfg.gravityCount }, (_, i) => ({
+            x: 145 + i * 230,
+            y: 265,
+            r: 72,
+            strength: 95
+          }));
+
+          // Vùng năng lượng nguy hiểm
+          this.hazards = Array.from({ length: cfg.hazardCount }, (_, i) => ({
+            x: 120 + i * 240,
+            y: 380,
+            r: 34,
+            pulse: i * 1.4
+          }));
+
+          if (this.player) {
+            this.player.x = GAME_CONFIG.width / 2;
+            this.player.y = GAME_CONFIG.height - 68;
+            this.player.vx = 0;
+            this.player.vy = 0;
+            this.player.invulnTimer = 2.0;
+          }
+
+          dom.readySectorTitle.textContent = `${L.sectorWord} ${cfg.code}`;
+          dom.readySectorDesc.textContent = `${cfg.name} — ${cfg.subtitle}`;
+          this.stateTimer = 1.5;
+          this.setState('READY');
+          this.syncHUD();
+        },
+
+        spawnUfo(type) {
+          if (this.ufos.length >= GAME_CONFIG.maxUfos) return;
+          const spec = UFO_CONFIG[type];
+          let x = 60 + Math.random() * (GAME_CONFIG.width - 120);
+          let y = 44 + Math.random() * 46;
+          if (this.player && circleHit(x, y, 48, this.player.x, this.player.y, 20)) {
+            x = (x + 180) % (GAME_CONFIG.width - 80) + 40;
+          }
+          this.ufos.push({
+            type,
+            x, y,
+            vx: (Math.random() < 0.5 ? -1 : 1) * spec.speed * 0.6,
+            vy: spec.speed * 0.35,
+            hp: spec.hp,
+            maxHp: spec.hp,
+            radius: spec.radius,
+            score: spec.score,
+            color: spec.color,
+            fireCd: spec.fireCd * (0.6 + Math.random() * 0.6),
+            aiTimer: 1.1 + Math.random() * 1.2,
+            zigzagDir: Math.random() < 0.5 ? -1 : 1,
+            dropsPower: Math.random() < 0.24
+          });
+        },
+
+        spawnBoss() {
+          audio.bossAlert();
+          this.boss = {
+            x: GAME_CONFIG.width / 2,
+            y: 86,
+            vx: 62,
+            hp: 95,
+            maxHp: 95,
+            radius: 44,
+            phase: 1,
+            attackCd: 1.6,
+            telegraphTimer: 0,
+            telegraphMode: 'FAN',
+            score: 2500
+          };
+          this.showWaveBanner(L.bossWarn);
+        },
+
+        showWaveBanner(text) {
+          dom.waveBannerText.textContent = text;
+          dom.waveBanner.classList.remove('hidden');
+          this.waveBannerTimer = 1.8;
+        },
+
+        addScore(pts, isSector = true) {
+          this.score += pts;
+          if (isSector) this.sectorScore += pts;
+          if (this.score > this.hiScore) {
+            this.hiScore = this.score;
+            localStorage.setItem(GAME_CONFIG.hiScoreKey, String(this.hiScore));
+          }
+        },
+
+        addParticles(x, y, count, colors, speed = 170) {
+          if (reducedMotion) count = Math.max(3, Math.floor(count * 0.35));
+          for (let i = 0; i < count; i++) {
+            if (this.particles.length >= GAME_CONFIG.maxParticles) this.particles.shift();
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 25 + Math.random() * speed;
+            this.particles.push({
+              x, y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              life: 0.28 + Math.random() * 0.45,
+              maxLife: 0.72,
+              size: 2 + Math.random() * 3.5,
+              color: colors[i % colors.length]
+            });
+          }
+        },
+
+        addPopup(x, y, text, color = '#fde047') {
+          this.popups.push({ x, y, text, color, life: 0.85 });
+        },
+
+        addShake(mag, dur) {
+          if (reducedMotion) return;
+          this.shakeMag = Math.max(this.shakeMag, mag);
+          this.shakeTimer = Math.max(this.shakeTimer, dur);
+        },
+
+        spawnPowerup(x, y, forcedType = null) {
+          if (this.powerups.length >= 3) return;
+          const spec = forcedType
+            ? POWERUP_TYPES.find(p => p.id === forcedType)
+            : POWERUP_TYPES[Math.floor(Math.random() * POWERUP_TYPES.length)];
+          this.powerups.push({
+            id: spec.id,
+            label: spec.label,
+            name: spec.name,
+            color: spec.color,
+            x: Math.max(28, Math.min(GAME_CONFIG.width - 28, x)),
+            y: Math.max(28, Math.min(GAME_CONFIG.height - 28, y)),
+            radius: 15,
+            life: 11
+          });
+        },
+
+        applyPowerup(pu) {
+          audio.pickup();
+          this.addScore(500);
+          const p = this.player;
+          this.addPopup(p.x, p.y - 18, pu.name, pu.color);
+
+          if (pu.id === 'CORE') {
+            p.weaponLv = Math.min(3, p.weaponLv + 1);
+          } else if (pu.id === 'SHIELD') {
+            p.shieldTimer = 9.0;
+            audio.shield();
+          } else if (pu.id === 'MULTI') {
+            p.multiTimer = 11.0;
+          } else if (pu.id === 'NOVA') {
+            audio.explode(true);
+            this.addShake(9, 0.28);
+            this.bullets = this.bullets.filter(b => b.fromPlayer);
+            for (let i = this.ufos.length - 1; i >= 0; i--) {
+              const u = this.ufos[i];
+              this.destroyUfo(i, true);
+            }
+            if (this.boss) {
+              this.boss.hp = Math.max(1, this.boss.hp - 12);
+              this.addPopup(this.boss.x, this.boss.y, '-12 NOVA', '#fb7185');
+            }
+          } else if (pu.id === 'WARP') {
+            this.warpTimer = 7.0;
+          } else if (pu.id === 'LIFE') {
+            this.lives = Math.min(GAME_CONFIG.maxLives, this.lives + 1);
+          }
+        },
+
+        firePlayerLaser() {
+          const p = this.player;
+          if (!p || p.deadTimer > 0 || p.fireCd > 0) return;
+
+          const lv = p.weaponLv;
+          const baseSpeed = 480 + (lv - 1) * 65;
+          const dmg = lv >= 3 ? 2 : 1;
+          const angles = p.multiTimer > 0
+            ? [p.angle - 0.22, p.angle, p.angle + 0.22]
+            : [p.angle];
+
+          for (const ang of angles) {
+            if (this.bullets.filter(b => b.fromPlayer).length >= GAME_CONFIG.maxPlayerBullets) break;
+            this.bullets.push({
+              fromPlayer: true,
+              x: p.x + Math.cos(ang) * 18,
+              y: p.y + Math.sin(ang) * 18,
+              vx: Math.cos(ang) * baseSpeed,
+              vy: Math.sin(ang) * baseSpeed,
+              angle: ang,
+              radius: 4.5,
+              dmg,
+              life: 1.15,
+              color: lv >= 3 ? '#fbbf24' : '#22d3ee'
+            });
+          }
+          p.fireCd = Math.max(0.11, 0.23 - (lv - 1) * 0.04);
+          audio.laser(lv);
+        },
+
+        fireEnemyBullet(x, y, angle, speed, color = '#fb7185', radius = 5) {
+          if (this.bullets.filter(b => !b.fromPlayer).length >= GAME_CONFIG.maxEnemyBullets) return;
+          this.bullets.push({
+            fromPlayer: false,
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            angle,
+            radius,
+            dmg: 1,
+            life: 3.2,
+            color
+          });
+        },
+
+        destroyUfo(index, fromNova = false) {
+          const u = this.ufos[index];
+          this.kills[u.type] = (this.kills[u.type] || 0) + 1;
+          this.addScore(u.score);
+          this.addPopup(u.x, u.y - 8, `+${u.score}`, u.color);
+          this.addParticles(u.x, u.y, 18, [u.color, '#fef08a', '#ffffff'], 165);
+          if (!fromNova) audio.explode(false);
+          if (u.dropsPower) this.spawnPowerup(u.x, u.y);
+          this.ufos.splice(index, 1);
+        },
+
+        damagePlayer() {
+          const p = this.player;
+          if (!p || p.deadTimer > 0 || p.invulnTimer > 0) return;
+
+          if (p.shieldTimer > 0) {
+            p.shieldTimer = 0;
+            p.invulnTimer = 1.0;
+            audio.hit();
+            this.addParticles(p.x, p.y, 14, ['#38bdf8', '#ffffff'], 130);
+            this.addPopup(p.x, p.y - 14, L.shieldBreak, '#38bdf8');
+            return;
+          }
+
+          audio.explode(true);
+          this.addShake(11, 0.35);
+          this.addParticles(p.x, p.y, 32, ['#22d3ee', '#fb7185', '#fbbf24', '#ffffff'], 210);
+          p.deadTimer = 1.1;
+          p.vx = 0;
+          p.vy = 0;
+          this.bullets = this.bullets.filter(b => b.fromPlayer);
+        },
+
+        loop(ts) {
+          const rawDt = Math.max(0, (ts - this.lastFrameTime) / 1000);
+          this.lastFrameTime = ts;
+          const clampedDt = Math.min(GAME_CONFIG.maxDt, rawDt);
+
+          if (this.state === 'PLAYING' || this.state === 'READY' || this.state === 'WAVE_CLEAR') {
+            this.accumulator += clampedDt;
+            while (this.accumulator >= GAME_CONFIG.fixedDt) {
+              this.update(GAME_CONFIG.fixedDt);
+              this.accumulator -= GAME_CONFIG.fixedDt;
+            }
+          } else {
+            this.updateAmbientStars(clampedDt);
+          }
+
+          this.render();
+          this.rafId = requestAnimationFrame((t) => this.loop(t));
+        },
+
+        updateAmbientStars(dt) {
+          this.time += dt;
+          for (const s of this.stars) {
+            s.y += 18 * s.layer * dt;
+            if (s.y > GAME_CONFIG.height) {
+              s.y = 0;
+              s.x = Math.random() * GAME_CONFIG.width;
+            }
+          }
+        },
+
+        update(dt) {
+          this.time += dt;
+          this.updateAmbientStars(dt);
+
+          if (this.waveBannerTimer > 0) {
+            this.waveBannerTimer -= dt;
+            if (this.waveBannerTimer <= 0) dom.waveBanner.classList.add('hidden');
+          }
+
+          if (this.shakeTimer > 0) {
+            this.shakeTimer -= dt;
+            if (this.shakeTimer <= 0) this.shakeMag = 0;
+          }
+
+          if (this.state === 'READY') {
+            this.stateTimer -= dt;
+            if (this.stateTimer <= 0) {
+              this.setState('PLAYING');
+              this.showWaveBanner(`${L.waveWord} ${this.waveIdx + 1} ${L.incoming}`);
+            }
+            return;
+          }
+
+          if (this.state === 'WAVE_CLEAR') {
+            this.stateTimer -= dt;
+            if (this.stateTimer <= 0) {
+              const cfg = SECTOR_CONFIG[this.sectorIdx];
+              this.waveIdx++;
+              if (this.waveIdx < cfg.waves.length) {
+                this.waveQueue = [...cfg.waves[this.waveIdx]];
+                this.spawnTimer = 0.6;
+                this.setState('PLAYING');
+                this.showWaveBanner(`${L.waveWord} ${this.waveIdx + 1} ${L.incoming}`);
+              } else if (cfg.hasBoss && !this.boss) {
+                this.spawnBoss();
+                this.setState('PLAYING');
+              } else {
+                this.completeSector();
+              }
+            }
+            return;
+          }
+
+          if (this.warpTimer > 0) this.warpTimer -= dt;
+          const enemyScale = this.warpTimer > 0 ? 0.45 : 1.0;
+
+          // Spawn UFO theo wave
+          if (this.waveQueue.length > 0) {
+            this.spawnTimer -= dt;
+            if (this.spawnTimer <= 0 && this.ufos.length < 4) {
+              this.spawnUfo(this.waveQueue.shift());
+              this.spawnTimer = 1.45;
+            }
+          }
+
+          this.updatePlayer(dt);
+          this.updateAsteroids(dt);
+          this.updateUfos(dt * enemyScale);
+          this.updateBoss(dt * enemyScale);
+          this.updateBullets(dt, enemyScale);
+          this.updatePowerups(dt);
+          this.updateParticles(dt);
+
+          // Kiểm tra hoàn thành wave / khu vực
+          const cfg = SECTOR_CONFIG[this.sectorIdx];
+          if (this.waveQueue.length === 0 && this.ufos.length === 0 && !this.boss) {
+            if (this.waveIdx + 1 < cfg.waves.length) {
+              this.stateTimer = 1.25;
+              this.setState('WAVE_CLEAR');
+              this.showWaveBanner(`${L.waveWord} ${this.waveIdx + 1} ${L.waveClear}`);
+            } else if (cfg.hasBoss) {
+              this.spawnBoss();
+            } else {
+              this.completeSector();
+            }
+          }
+
+          this.syncHUD();
+        },
+
+        updatePlayer(dt) {
+          const p = this.player;
+          if (!p) return;
+
+          if (p.deadTimer > 0) {
+            p.deadTimer -= dt;
+            if (p.deadTimer <= 0) {
+              this.lives--;
+              if (this.lives <= 0) {
+                this.lives = 0;
+                this.syncHUD();
+                audio.explode(true);
+                dom.endBadge.textContent = L.endBadgeLose;
+                dom.endBadge.className = 'text-xs uppercase tracking-widest text-rose-400 font-semibold mb-1';
+                dom.endTitle.textContent = 'GAME OVER';
+                dom.endTitle.className = 'font-display text-2xl sm:text-3xl font-black text-rose-400 mb-2';
+                dom.endSubtitle.textContent = L.endSubLose;
+                dom.endScore.textContent = String(this.score);
+                dom.endHiScore.textContent = String(this.hiScore);
+                this.setState('GAME_OVER');
+                return;
+              }
+              this.player = this.createPlayer();
+              this.player.weaponLv = Math.max(1, p.weaponLv - 1);
+            }
+            return;
+          }
+
+          if (p.fireCd > 0) p.fireCd -= dt;
+          if (p.multiTimer > 0) p.multiTimer -= dt;
+          if (p.shieldTimer > 0) p.shieldTimer -= dt;
+          if (p.invulnTimer > 0) p.invulnTimer -= dt;
+
+          const mv = input.getMoveVector();
+          const accel = 760;
+          const maxSpeed = 245;
+          p.thrusting = Math.hypot(mv.x, mv.y) > 0.08;
+
+          if (p.thrusting) {
+            p.vx += mv.x * accel * dt;
+            p.vy += mv.y * accel * dt;
+            p.angle = Math.atan2(mv.y, mv.x);
+          } else {
+            const damping = Math.pow(0.06, dt);
+            p.vx *= damping;
+            p.vy *= damping;
+          }
+
+          // Trường hấp dẫn (Gravity Anomaly)
+          for (const g of this.gravityZones) {
+            const dx = g.x - p.x;
+            const dy = g.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 12 && dist < g.r) {
+              const pull = (1 - dist / g.r) * g.strength * dt;
+              p.vx += (dx / dist) * pull;
+              p.vy += (dy / dist) * pull;
+            }
+          }
+
+          const spd = Math.hypot(p.vx, p.vy);
+          if (spd > maxSpeed) {
+            p.vx = (p.vx / spd) * maxSpeed;
+            p.vy = (p.vy / spd) * maxSpeed;
+          }
+
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+
+          // Giữ trong biên
+          const pad = p.radius + 4;
+          if (p.x < pad) { p.x = pad; p.vx = Math.abs(p.vx) * 0.35; }
+          if (p.x > GAME_CONFIG.width - pad) { p.x = GAME_CONFIG.width - pad; p.vx = -Math.abs(p.vx) * 0.35; }
+          if (p.y < pad) { p.y = pad; p.vy = Math.abs(p.vy) * 0.35; }
+          if (p.y > GAME_CONFIG.height - pad) { p.y = GAME_CONFIG.height - pad; p.vy = -Math.abs(p.vy) * 0.35; }
+
+          // Vùng năng lượng nguy hiểm (Hazard)
+          for (const h of this.hazards) {
+            if (circleHit(p.x, p.y, p.radius * 0.85, h.x, h.y, h.r * 0.72)) {
+              this.damagePlayer();
+              break;
+            }
+          }
+
+          // Va chạm thiên thạch
+          for (const a of this.asteroids) {
+            if (circleHit(p.x, p.y, p.radius * 0.88, a.x, a.y, a.r * 0.86)) {
+              this.damagePlayer();
+              break;
+            }
+          }
+
+          if (input.isFiring()) {
+            this.firePlayerLaser();
+          }
+        },
+
+        updateAsteroids(dt) {
+          for (const a of this.asteroids) {
+            a.x += a.vx * dt;
+            a.y += a.vy * dt;
+            a.rot += a.vRot * dt;
+            if (a.x < a.r + 8) { a.x = a.r + 8; a.vx = Math.abs(a.vx); }
+            if (a.x > GAME_CONFIG.width - a.r - 8) { a.x = GAME_CONFIG.width - a.r - 8; a.vx = -Math.abs(a.vx); }
+            if (a.y < a.r + 8) { a.y = a.r + 8; a.vy = Math.abs(a.vy); }
+            if (a.y > GAME_CONFIG.height - a.r - 8) { a.y = GAME_CONFIG.height - a.r - 8; a.vy = -Math.abs(a.vy); }
+          }
+        },
+
+        updateUfos(dt) {
+          const p = this.player;
+          for (let i = this.ufos.length - 1; i >= 0; i--) {
+            const u = this.ufos[i];
+            const spec = UFO_CONFIG[u.type];
+            u.aiTimer -= dt;
+            u.fireCd -= dt;
+
+            if (u.type === 'SCOUT') {
+              if (u.aiTimer <= 0) {
+                u.vx = (Math.random() - 0.5) * spec.speed * 1.4;
+                u.vy = 28 + Math.random() * 48;
+                u.aiTimer = 1.4 + Math.random();
+              }
+            } else if (u.type === 'SPEED') {
+              if (u.aiTimer <= 0) {
+                u.zigzagDir *= -1;
+                u.aiTimer = 0.45 + Math.random() * 0.35;
+              }
+              const toP = p ? Math.atan2(p.y - u.y, p.x - u.x) : Math.PI / 2;
+              u.vx = Math.cos(toP + u.zigzagDir * 0.65) * spec.speed;
+              u.vy = Math.sin(toP + u.zigzagDir * 0.65) * spec.speed;
+            } else if (u.type === 'BLASTER') {
+              const dx = p ? p.x - u.x : 0;
+              const desiredY = 125;
+              u.vx = Math.sign(dx || 1) * spec.speed * 0.85;
+              u.vy = (desiredY - u.y) * 1.4;
+            } else if (u.type === 'ARMOR') {
+              u.vx *= 0.98;
+              u.vy = spec.speed * 0.52;
+            }
+
+            u.x += u.vx * dt;
+            u.y += u.vy * dt;
+
+            if (u.x < u.radius + 10) { u.x = u.radius + 10; u.vx = Math.abs(u.vx); }
+            if (u.x > GAME_CONFIG.width - u.radius - 10) { u.x = GAME_CONFIG.width - u.radius - 10; u.vx = -Math.abs(u.vx); }
+            if (u.y < u.radius + 10) { u.y = u.radius + 10; u.vy = Math.abs(u.vy); }
+            if (u.y > GAME_CONFIG.height - u.radius - 16) {
+              // UFO xâm nhập sâu xuống quấy rối Trạm Chỉ huy
+              u.y = 48;
+              this.stationHp = Math.max(0, this.stationHp - 6);
+              this.addPopup(u.x, 56, L.stationHit, '#fb7185');
+            }
+
+            if (u.fireCd <= 0 && p && p.deadTimer <= 0) {
+              const ang = Math.atan2(p.y - u.y, p.x - u.x);
+              if (u.type === 'BLASTER') {
+                this.fireEnemyBullet(u.x, u.y, ang - 0.14, spec.bulletSpeed, '#fbbf24', 5);
+                this.fireEnemyBullet(u.x, u.y, ang + 0.14, spec.bulletSpeed, '#fbbf24', 5);
+              } else {
+                this.fireEnemyBullet(u.x, u.y, ang, spec.bulletSpeed, u.color, 5);
+              }
+              u.fireCd = spec.fireCd * (0.85 + Math.random() * 0.45);
+            }
+
+            if (p && p.deadTimer <= 0 && circleHit(u.x, u.y, u.radius * 0.85, p.x, p.y, p.radius * 0.88)) {
+              this.damagePlayer();
+              this.destroyUfo(i, false);
+            }
+          }
+        },
+
+        updateBoss(dt) {
+          const b = this.boss;
+          if (!b) return;
+
+          b.phase = b.hp > b.maxHp * 0.55 ? 1 : 2;
+          b.x += b.vx * dt * (b.phase === 2 ? 1.35 : 1);
+          if (b.x < 72) { b.x = 72; b.vx = Math.abs(b.vx); }
+          if (b.x > GAME_CONFIG.width - 72) { b.x = GAME_CONFIG.width - 72; b.vx = -Math.abs(b.vx); }
+
+          if (b.telegraphTimer > 0) {
+            b.telegraphTimer -= dt;
+            if (b.telegraphTimer <= 0) {
+              const p = this.player;
+              const baseAng = p ? Math.atan2(p.y - b.y, p.x - b.x) : Math.PI / 2;
+              if (b.telegraphMode === 'FAN') {
+                const count = b.phase === 2 ? 7 : 5;
+                for (let i = 0; i < count; i++) {
+                  const off = (i - (count - 1) / 2) * 0.24;
+                  this.fireEnemyBullet(b.x, b.y + 24, baseAng + off, 235, '#fb7185', 6);
+                }
+              } else {
+                for (let i = 0; i < 8; i++) {
+                  const ang = (Math.PI * 2 * i) / 8 + this.time;
+                  this.fireEnemyBullet(b.x, b.y, ang, 195, '#c084fc', 5.5);
+                }
+              }
+              b.attackCd = b.phase === 2 ? 1.25 : 1.75;
+            }
+          } else {
+            b.attackCd -= dt;
+            if (b.attackCd <= 0) {
+              b.telegraphTimer = 0.55;
+              b.telegraphMode = (b.phase === 2 && Math.random() < 0.5) ? 'RING' : 'FAN';
+            }
+          }
+
+          if (this.player && this.player.deadTimer <= 0 && circleHit(b.x, b.y, b.radius * 0.85, this.player.x, this.player.y, this.player.radius)) {
+            this.damagePlayer();
+          }
+        },
+
+        updateBullets(dt, enemyScale) {
+          for (let i = this.bullets.length - 1; i >= 0; i--) {
+            const b = this.bullets[i];
+            const spdScale = b.fromPlayer ? 1 : enemyScale;
+            b.x += b.vx * spdScale * dt;
+            b.y += b.vy * spdScale * dt;
+            b.life -= dt;
+
+            if (
+              b.life <= 0 ||
+              b.x < -12 || b.x > GAME_CONFIG.width + 12 ||
+              b.y < -12 || b.y > GAME_CONFIG.height + 12
+            ) {
+              this.bullets.splice(i, 1);
+              continue;
+            }
+
+            // Va chạm thiên thạch
+            let hitAst = false;
+            for (let j = this.asteroids.length - 1; j >= 0; j--) {
+              const a = this.asteroids[j];
+              if (circleHit(b.x, b.y, b.radius, a.x, a.y, a.r * 0.92)) {
+                hitAst = true;
+                if (b.fromPlayer && !a.metal) {
+                  a.hp -= b.dmg;
+                  audio.hit();
+                  this.addParticles(b.x, b.y, 6, ['#f59e0b', '#fde68a'], 90);
+                  if (a.hp <= 0) {
+                    audio.explode(false);
+                    this.addScore(50);
+                    this.addParticles(a.x, a.y, 16, ['#d97706', '#78716c'], 135);
+                    if (Math.random() < 0.25) this.spawnPowerup(a.x, a.y);
+                    this.asteroids.splice(j, 1);
+                  }
+                } else {
+                  audio.hit();
+                  this.addParticles(b.x, b.y, 4, ['#cbd5e1', '#fff'], 70);
+                }
+                break;
+              }
+            }
+            if (hitAst) { this.bullets.splice(i, 1); continue; }
+
+            if (b.fromPlayer) {
+              let consumed = false;
+              for (let j = this.ufos.length - 1; j >= 0; j--) {
+                const u = this.ufos[j];
+                if (circleHit(b.x, b.y, b.radius + 2, u.x, u.y, u.radius)) {
+                  u.hp -= b.dmg;
+                  consumed = true;
+                  if (u.hp <= 0) {
+                    this.destroyUfo(j, false);
+                  } else {
+                    audio.hit();
+                    this.addParticles(b.x, b.y, 6, ['#fff', u.color], 95);
+                  }
+                  break;
+                }
+              }
+              if (!consumed && this.boss && circleHit(b.x, b.y, b.radius + 2, this.boss.x, this.boss.y, this.boss.radius)) {
+                this.boss.hp -= b.dmg;
+                consumed = true;
+                audio.hit();
+                this.addParticles(b.x, b.y, 7, ['#fbbf24', '#fb7185'], 110);
+                if (this.boss.hp <= 0) {
+                  audio.explode(true);
+                  this.addShake(16, 0.65);
+                  this.addScore(this.boss.score);
+                  this.addParticles(this.boss.x, this.boss.y, 55, ['#fbbf24', '#fb7185', '#c084fc', '#fff'], 260);
+                  this.boss = null;
+                }
+              }
+              if (consumed) { this.bullets.splice(i, 1); continue; }
+            } else if (this.player && this.player.deadTimer <= 0) {
+              if (circleHit(b.x, b.y, b.radius, this.player.x, this.player.y, this.player.radius * 0.85)) {
+                this.bullets.splice(i, 1);
+                this.damagePlayer();
+              }
+            }
+          }
+        },
+
+        updatePowerups(dt) {
+          for (let i = this.powerups.length - 1; i >= 0; i--) {
+            const pu = this.powerups[i];
+            pu.life -= dt;
+            if (pu.life <= 0) {
+              this.powerups.splice(i, 1);
+              continue;
+            }
+            if (this.player && this.player.deadTimer <= 0 && circleHit(this.player.x, this.player.y, this.player.radius + 8, pu.x, pu.y, pu.radius)) {
+              this.applyPowerup(pu);
+              this.powerups.splice(i, 1);
+            }
+          }
+        },
+
+        updateParticles(dt) {
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const pt = this.particles[i];
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            pt.life -= dt;
+            if (pt.life <= 0) this.particles.splice(i, 1);
+          }
+          for (let i = this.popups.length - 1; i >= 0; i--) {
+            const pop = this.popups[i];
+            pop.y -= 28 * dt;
+            pop.life -= dt;
+            if (pop.life <= 0) this.popups.splice(i, 1);
+          }
+        },
+
+        completeSector() {
+          audio.sectorClear();
+          if (this.sectorIdx >= SECTOR_CONFIG.length - 1) {
+            dom.endBadge.textContent = L.endBadgeWin;
+            dom.endBadge.className = 'text-xs uppercase tracking-widest text-emerald-300 font-semibold mb-1';
+            dom.endTitle.textContent = 'CAMPAIGN COMPLETE';
+            dom.endTitle.className = 'font-display text-2xl sm:text-3xl font-black text-amber-300 mb-2';
+            dom.endSubtitle.textContent = L.endSubWin;
+            dom.endScore.textContent = String(this.score);
+            dom.endHiScore.textContent = String(this.hiScore);
+            this.setState('CAMPAIGN_COMPLETE');
+            return;
+          }
+
+          const cfg = SECTOR_CONFIG[this.sectorIdx];
+          const k = this.kills;
+          dom.clearTitle.textContent = `${L.sectorWord} ${cfg.code} ${L.cleared}`;
+          dom.clrScout.textContent = `${k.SCOUT || 0} • ${(k.SCOUT || 0) * 100}`;
+          dom.clrSpeed.textContent = `${k.SPEED || 0} • ${(k.SPEED || 0) * 200}`;
+          dom.clrBlaster.textContent = `${k.BLASTER || 0} • ${(k.BLASTER || 0) * 300}`;
+          dom.clrArmor.textContent = `${k.ARMOR || 0} • ${(k.ARMOR || 0) * 400}`;
+          dom.clrTotal.textContent = String(this.sectorScore);
+          this.setState('SECTOR_CLEAR');
+        },
+
+        // =========================================================
+        // 6. RENDERING
+        // =========================================================
+        render() {
+          const cfg = SECTOR_CONFIG[this.sectorIdx];
+          ctx.save();
+
+          if (this.shakeTimer > 0) {
+            const sx = (Math.random() - 0.5) * this.shakeMag * 2;
+            const sy = (Math.random() - 0.5) * this.shakeMag * 2;
+            ctx.translate(sx, sy);
+          }
+
+          // Nền gradient khu vực
+          const grad = ctx.createLinearGradient(0, 0, 0, GAME_CONFIG.height);
+          grad.addColorStop(0, cfg.bgTop);
+          grad.addColorStop(1, cfg.bgBottom);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, GAME_CONFIG.width, GAME_CONFIG.height);
+
+          // Hành tinh nền nhẹ
+          this.drawBackdropPlanet(cfg);
+
+          // Sao parallax
+          for (const s of this.stars) {
+            ctx.fillStyle = `rgba(226, 232, 240, ${s.alpha})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Vùng hấp dẫn
+          for (const g of this.gravityZones) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+            ctx.setLineDash([6, 6]);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, g.r, this.time * 0.6, this.time * 0.6 + Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Vùng năng lượng nguy hiểm
+          for (const h of this.hazards) {
+            const pulse = 0.85 + Math.sin(this.time * 5 + h.pulse) * 0.14;
+            ctx.fillStyle = 'rgba(244, 63, 94, 0.16)';
+            ctx.beginPath();
+            ctx.arc(h.x, h.y, h.r * pulse, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 113, 133, 0.75)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          // Thiên thạch
+          for (const a of this.asteroids) {
+            ctx.save();
+            ctx.translate(a.x, a.y);
+            ctx.rotate(a.rot);
+            ctx.beginPath();
+            const sides = 7;
+            for (let i = 0; i < sides; i++) {
+              const ang = (Math.PI * 2 * i) / sides;
+              const rad = a.r * (i % 2 === 0 ? 1 : 0.78);
+              if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+              else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+            }
+            ctx.closePath();
+            ctx.fillStyle = a.metal ? '#475569' : '#78350f';
+            ctx.fill();
+            ctx.strokeStyle = a.metal ? '#cbd5e1' : '#f59e0b';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Power-ups
+          for (const pu of this.powerups) {
+            const blink = pu.life < 2.5 ? Math.floor(this.time * 10) % 2 === 0 : true;
+            if (!blink) continue;
+            ctx.save();
+            ctx.translate(pu.x, pu.y);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+            ctx.beginPath();
+            ctx.arc(0, 0, pu.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = pu.color;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.fillStyle = pu.color;
+            ctx.font = 'bold 8px Orbitron, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(pu.label, 0, 0.5);
+            ctx.restore();
+          }
+
+          // UFOs
+          for (const u of this.ufos) {
+            this.drawUfo(u);
+          }
+
+          // Boss Mothership
+          if (this.boss) {
+            this.drawBoss(this.boss);
+          }
+
+          // Phi thuyền người chơi
+          if (this.player && this.player.deadTimer <= 0) {
+            this.drawPlayerShip(this.player);
+          }
+
+          // Tinh vân (vẽ bán trong suốt phía trên để tạo cảm giác che khuất)
+          for (const n of this.nebulae) {
+            const ng = ctx.createRadialGradient(n.x, n.y, 6, n.x, n.y, n.r);
+            ng.addColorStop(0, 'rgba(168, 85, 247, 0.24)');
+            ng.addColorStop(1, 'rgba(168, 85, 247, 0)');
+            ctx.fillStyle = ng;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Laser / Plasma bolts
+          for (const b of this.bullets) {
+            ctx.save();
+            ctx.translate(b.x, b.y);
+            ctx.rotate(b.angle);
+            ctx.fillStyle = b.color;
+            ctx.fillRect(-9, -2.5, 18, 5);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(-5, -1, 10, 2);
+            ctx.restore();
+          }
+
+          // Particles
+          for (const pt of this.particles) {
+            ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+            ctx.fillStyle = pt.color;
+            ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
+          }
+          ctx.globalAlpha = 1;
+
+          // Floating popups
+          ctx.font = 'bold 11px Orbitron, sans-serif';
+          ctx.textAlign = 'center';
+          for (const pop of this.popups) {
+            ctx.fillStyle = pop.color;
+            ctx.fillText(pop.text, pop.x, pop.y);
+          }
+
+          // Hiệu ứng Time Warp
+          if (this.warpTimer > 0) {
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+            ctx.lineWidth = 5;
+            ctx.strokeRect(2.5, 2.5, GAME_CONFIG.width - 5, GAME_CONFIG.height - 5);
+          }
+
+          ctx.restore();
+        },
+
+        drawBackdropPlanet(cfg) {
+          ctx.save();
+          ctx.globalAlpha = 0.22;
+          ctx.fillStyle = cfg.accent;
+          ctx.beginPath();
+          ctx.arc(430, 92, 46, 0, Math.PI * 2);
+          ctx.fill();
+          if (cfg.planet === 'saturn') {
+            ctx.strokeStyle = cfg.accent;
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.ellipse(430, 92, 82, 18, -0.28, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        },
+
+        drawPlayerShip(p) {
+          if (p.invulnTimer > 0 && Math.floor(this.time * 16) % 2 === 0) return;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle + Math.PI / 2);
+
+          // Luồng động cơ
+          if (p.thrusting) {
+            const flame = 12 + Math.sin(this.time * 38) * 5;
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.moveTo(-6, 15);
+            ctx.lineTo(0, 15 + flame);
+            ctx.lineTo(6, 15);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Thân phi thuyền
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.moveTo(0, -20);
+          ctx.lineTo(16, 14);
+          ctx.lineTo(5, 10);
+          ctx.lineTo(-5, 10);
+          ctx.lineTo(-16, 14);
+          ctx.closePath();
+          ctx.fill();
+
+          // Buồng lái
+          ctx.fillStyle = '#22d3ee';
+          ctx.beginPath();
+          ctx.arc(0, -2, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+
+          // Khiên năng lượng
+          if (p.shieldTimer > 0) {
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius + 9, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        },
+
+        drawUfo(u) {
+          ctx.save();
+          ctx.translate(u.x, u.y);
+          // Đĩa bay
+          ctx.fillStyle = u.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 2, u.radius, u.radius * 0.48, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Vòm kính
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath();
+          ctx.arc(0, -2, u.radius * 0.46, Math.PI, 0);
+          ctx.fill();
+          // Đèn viền
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(-u.radius * 0.55, 1, 3, 3);
+          ctx.fillRect(u.radius * 0.45, 1, 3, 3);
+          ctx.restore();
+
+          if (u.maxHp > 1 && u.hp < u.maxHp) {
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+            ctx.fillRect(u.x - 16, u.y - u.radius - 9, 32, 4);
+            ctx.fillStyle = '#34d399';
+            ctx.fillRect(u.x - 16, u.y - u.radius - 9, 32 * (u.hp / u.maxHp), 4);
+          }
+        },
+
+        drawBoss(b) {
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          if (b.telegraphTimer > 0) {
+            ctx.strokeStyle = 'rgba(251, 113, 133, 0.9)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(0, 0, b.radius + 14 + Math.sin(this.time * 30) * 4, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.fillStyle = b.phase === 2 ? '#e11d48' : '#7c3aed';
+          ctx.beginPath();
+          ctx.ellipse(0, 4, b.radius, b.radius * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.beginPath();
+          ctx.arc(0, -6, 18, Math.PI, 0);
+          ctx.fill();
+          ctx.restore();
+
+          // Thanh HP Boss ở đầu canvas
+          const bw = 260;
+          const bx = (GAME_CONFIG.width - bw) / 2;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+          ctx.fillRect(bx, 10, bw, 10);
+          ctx.fillStyle = '#fb7185';
+          ctx.fillRect(bx, 10, bw * Math.max(0, b.hp / b.maxHp), 10);
+          ctx.strokeStyle = '#fda4af';
+          ctx.strokeRect(bx, 10, bw, 10);
+        },
+
+        // =========================================================
+        // 7. HUD & UI BINDINGS
+        // =========================================================
+        syncHUD() {
+          const cfg = SECTOR_CONFIG[this.sectorIdx];
+          const ufoLeft = this.waveQueue.length + this.ufos.length + (this.boss ? 1 : 0);
+          const waveText = `${this.waveIdx + 1} / ${cfg.waves.length}`;
+
+          dom.dScore.textContent = String(this.score);
+          dom.dHiScore.textContent = String(this.hiScore);
+          dom.dSector.textContent = `${cfg.code} / 05`;
+          dom.dWave.textContent = waveText;
+          dom.dUfoLeft.textContent = String(ufoLeft);
+
+          const p = this.player;
+          dom.dWeapon.textContent = `LV ${p ? p.weaponLv : 1}`;
+          dom.dMulti.textContent = p && p.multiTimer > 0 ? `${p.multiTimer.toFixed(1)}s` : L.off;
+          dom.dMulti.className = p && p.multiTimer > 0 ? 'font-semibold text-purple-300' : 'font-semibold text-slate-500';
+          dom.dShield.textContent = p && p.shieldTimer > 0 ? `${p.shieldTimer.toFixed(1)}s` : L.off;
+          dom.dShield.className = p && p.shieldTimer > 0 ? 'font-semibold text-cyan-300' : 'font-semibold text-slate-500';
+          dom.dWarp.textContent = this.warpTimer > 0 ? `${this.warpTimer.toFixed(1)}s` : L.off;
+          dom.dWarp.className = this.warpTimer > 0 ? 'font-semibold text-emerald-300' : 'font-semibold text-slate-500';
+
+          dom.dStationBar.style.width = `${this.stationHp}%`;
+          dom.dStationText.textContent = `${this.stationHp}%`;
+
+          dom.dLivesIcons.innerHTML = '';
+          for (let i = 0; i < this.lives; i++) {
+            const ship = document.createElement('span');
+            ship.className = 'inline-block w-3 h-3 bg-cyan-400';
+            ship.style.clipPath = 'polygon(50% 0%, 100% 100%, 50% 75%, 0% 100%)';
+            dom.dLivesIcons.appendChild(ship);
+          }
+
+          dom.mScore.textContent = String(this.score);
+          dom.mHiScore.textContent = String(this.hiScore);
+          dom.mLives.textContent = String(this.lives);
+          dom.mSector.textContent = `${cfg.code} • W${this.waveIdx + 1}`;
+        },
+
+        syncAudioLabel() {
+          dom.btnSound.textContent = audio.enabled ? L.soundOn : L.soundOff;
+        },
+
+        syncSectorSelector() {
+          const cfg = SECTOR_CONFIG[this.selectedSector];
+          dom.titleSectorName.textContent = `${cfg.code} • ${cfg.name}`;
+        },
+
+        handlePauseToggle() {
+          if (this.state === 'PLAYING') {
+            input.clearAll();
+            this.setState('PAUSED');
+          } else if (this.state === 'PAUSED') {
+            this.lastFrameTime = performance.now();
+            this.setState('PLAYING');
+          }
+        },
+
+        handleWindowBlur() {
+          if (this.state === 'PLAYING') {
+            this.setState('PAUSED');
+          }
+        },
+
+        handleRestartShortcut() {
+          if (['PLAYING', 'PAUSED', 'GAME_OVER', 'CAMPAIGN_COMPLETE'].includes(this.state)) {
+            this.resetCampaign(this.sectorIdx);
+          }
+        },
+
+        bindUI() {
+          dom.btnSound.addEventListener('click', () => {
+            audio.setEnabled(!audio.enabled);
+            this.syncAudioLabel();
+          });
+          dom.btnPause.addEventListener('click', () => this.handlePauseToggle());
+          dom.btnMenu.addEventListener('click', () => {
+            input.clearAll();
+            this.setState('TITLE');
+          });
+          dom.btnLoreTop.addEventListener('click', () => {
+            this.setState('TITLE');
+            dom.loreDrawer.classList.toggle('hidden');
+          });
+          dom.btnToggleGuide.addEventListener('click', () => {
+            dom.guideBox.classList.toggle('hidden');
+          });
+          dom.btnSectorPrev.addEventListener('click', () => {
+            this.selectedSector = (this.selectedSector - 1 + SECTOR_CONFIG.length) % SECTOR_CONFIG.length;
+            this.syncSectorSelector();
+          });
+          dom.btnSectorNext.addEventListener('click', () => {
+            this.selectedSector = (this.selectedSector + 1) % SECTOR_CONFIG.length;
+            this.syncSectorSelector();
+          });
+          dom.btnPlay.addEventListener('click', () => {
+            audio.ensureCtx();
+            this.resetCampaign(this.selectedSector);
+          });
+          dom.btnResume.addEventListener('click', () => this.handlePauseToggle());
+          dom.btnPauseRetry.addEventListener('click', () => this.resetCampaign(this.sectorIdx));
+          dom.btnPauseMenu.addEventListener('click', () => this.setState('TITLE'));
+          dom.btnNextSector.addEventListener('click', () => this.loadSector(this.sectorIdx + 1, false));
+          dom.btnEndRetry.addEventListener('click', () => this.resetCampaign(this.selectedSector));
+          dom.btnEndMenu.addEventListener('click', () => this.setState('TITLE'));
+        }
+      };
+
+      app.init();
+    
+      /* Fullscreen / expand (Stardust-style): button + F key, immersive fallback
+         when the browser refuses requestFullscreen (e.g. iPhone Safari). */
+      (function(){
+        var host=document.getElementById('ceGame');
+        var btn=document.getElementById('sd-btnFullscreen');
+        var shell=host.querySelector('.canvas-shell');
+        var main=host.querySelector('.sd-main');
+        var aside=host.querySelector('aside');
+        function isFs(){return !!document.fullscreenElement||host.classList.contains('sd-immersive');}
+        function paint(){btn.textContent='⛶ '+(isFs()?L.exitFullscreen:L.fullscreen);fit();}
+        function fit(){
+          if(!isFs()){shell.style.width='';shell.style.height='';return;}
+          var aw=main.clientWidth, ah=main.clientHeight;
+          if(aside&&getComputedStyle(aside).display!=='none')aw-=aside.offsetWidth+12;
+          var s=Math.max(200,Math.min(aw,ah));
+          shell.style.width=s+'px';shell.style.height=s+'px';
+        }
+        function enterImmersive(){host.classList.add('sd-immersive');document.body.style.overflow='hidden';paint();}
+        function exitImmersive(){host.classList.remove('sd-immersive');document.body.style.overflow='';paint();}
+        function toggle(){
+          if(document.fullscreenElement){document.exitFullscreen();return;}
+          if(host.classList.contains('sd-immersive')){exitImmersive();return;}
+          if(host.requestFullscreen){var pr=host.requestFullscreen();if(pr&&pr.catch)pr.catch(enterImmersive);}
+          else enterImmersive();
+        }
+        btn.addEventListener('click',toggle);
+        document.addEventListener('fullscreenchange',paint);
+        window.addEventListener('resize',fit);
+        if(window.ResizeObserver)new ResizeObserver(fit).observe(host);
+        window.addEventListener('keydown',function(e){
+          if(e.code==='KeyF'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)toggle();
+        });
+        window.addEventListener('keydown',function(e){
+          if(e.code==='Escape'&&host.classList.contains('sd-immersive')){e.stopPropagation();exitImmersive();}
+        },true);
+      })();
+
+})();

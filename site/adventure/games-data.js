@@ -2,6 +2,9 @@
 (function(){
 "use strict";
 window.CE_GAMES=[
+{id:"stardust-defender",slug:"stardust-defender",isNew:true,title:{en:"Stardust Defender",vi:"Vệ Binh Vũ Trụ",fr:"Stardust Defender — Gardien de l'univers"},char:"carbo",chars:["carbo"],group:"reflex",diff:"medium",vol:1,icon:"🛸",sprite:"carbo-stardust",star2:10000,star3:20000,
+ desc:{en:"Pilot your ship through 5 sectors, shoot down UFO waves, defend the Orbital Command Station and defeat the alien Mothership.",vi:"Điều khiển phi thuyền qua 5 khu vực, bắn hạ các đợt UFO, bảo vệ Trạm Chỉ huy Quỹ đạo và đánh bại Mẫu hạm ngoài hành tinh.",fr:"Pilote ton vaisseau à travers 5 secteurs, abats les vagues d'OVNI, défends la Station de commandement orbitale et vaincs le Vaisseau-mère extraterrestre."},
+ science:{en:"Earth orbit, the asteroid belt, nebulae and Saturn's rings are real places; the UFOs are fiction and the speeds are an arcade simulation.",vi:"Quỹ đạo Trái Đất, vành đai thiên thạch, tinh vân và vành đai Sao Thổ là những nơi có thật; UFO là hư cấu và tốc độ là mô phỏng arcade.",fr:"L'orbite terrestre, la ceinture d'astéroïdes, les nébuleuses et les anneaux de Saturne sont réels ; les OVNI sont fictifs et les vitesses relèvent de la simulation arcade."}},
 {id:"evera-escalation-lab",slug:"evera-escalation-lab",isNew:true,title:{en:"Evera Escalation Lab",vi:"Phòng thí nghiệm leo bậc Evera",fr:"Laboratoire d’escalade Evera"},char:"carbo",chars:["carbo"],group:"puzzle",diff:"hard",vol:1,icon:"⚗️",sprite:"carbo-stardust",star2:3000,star3:6000,
  desc:{en:"Drop pairs of atoms and build connected clusters matching real chemical formulas, from 2 to 6 atoms across five tiers.",vi:"Thả từng cặp nguyên tử và ghép cụm liên thông khớp công thức hóa học thật, từ 2 đến 6 nguyên tử qua năm bậc.",fr:"Lâche des paires d’atomes et forme des groupes connectés correspondant à de vraies formules chimiques, de 2 à 6 atomes sur cinq paliers."},
  science:{en:"A chemical formula counts atoms: H₂O has three atoms but two elements. Scientific Mode uses verified formulas, while Exploration Mode labels its simulated clusters clearly.",vi:"Một công thức hóa học đếm số nguyên tử: H₂O có ba nguyên tử nhưng hai nguyên tố. Scientific Mode dùng công thức đã xác minh, còn Exploration Mode gắn nhãn rõ các cụm giả lập.",fr:"Une formule chimique compte les atomes : H₂O a trois atomes mais deux éléments. Le Mode Scientifique utilise des formules vérifiées, tandis que le Mode Exploration étiquette clairement ses groupes simulés."}},
@@ -197,6 +200,7 @@ window.ELEMENT_STORIES=[
 ['I','Iodine','Iốt','In 1811 Bernard Courtois burned seaweed ash and saw violet vapor rise — iodine, named from the Greek for violet. Your thyroid needs it.','Why does seaweed hold a violet secret?'],
 ['Ti','Titanium','Titan','Found in 1791 by William Gregor in black sand and named for the Titans of myth, titanium is as strong as steel but far lighter.','Why is titanium strong yet light?'],
 ['U','Uranium','Urani','Discovered in 1789 by Martin Klaproth and named for the planet Uranus, uranium\'s slow decay keeps Earth\'s interior warm — and powers stars\' furnaces in reverse.','Why is Earth\'s heart still hot?']];
+
 
 
 
