@@ -25,7 +25,7 @@ var reading=lsGet("carboevera.reading.v1",{}); var readChapter=Object.keys(readi
 var quests=lsGet("ce-quests",{}); var questsDone=Object.keys(quests||{}).filter(function(k){return quests[k];}).length;
 var bank=(lang==="vi"&&window.ELEMENT_STORIES_VI)?window.ELEMENT_STORIES_VI:(lang==="fr"&&window.ELEMENT_STORIES_FR)?window.ELEMENT_STORIES_FR:(window.ELEMENT_STORIES||[]);
 var hubBase=lang==="vi"?"/vi/adventure/":lang==="fr"?"/fr/adventure/":"/adventure/";
-function gameHref(g){return g.isNew?hubBase+"games/"+g.slug+"/":"#games";}
+function gameHref(g){return g.slug?hubBase+"games/"+g.slug+"/":"#games";}
 function charName(id){var c=(window.CE_CHARS_INFO||[]).filter(function(x){return x.id===id;})[0];return c?c.name:id;}
 function gameById(id){return (window.CE_GAMES||[]).filter(function(g){return g.id===id;})[0];}
 
@@ -67,16 +67,9 @@ function renderCatalog(){
     "<p>"+esc(g.desc[lang])+"</p>"+
     '<div class="gc-meta"><span>'+(g.isNew?t("newGame"):t("classic"))+"</span><span>"+t(g.group)+"</span><span>"+t(g.diff)+"</span><span>"+t("volume")+" "+g.vol+"</span><span>"+g.chars.map(charName).join(" · ")+"</span></div>"+
     '<div class="gc-score"><span>'+t("best")+": <b>"+(r.best||0)+'</b></span><span class="gc-stars">'+starsText(r.stars||0)+"</span></div>"+
-    (g.isNew
-      ? '<a class="btn btn-gold gc-play" href="'+gameHref(g)+'">▶ '+t("play")+"</a>"
-      : '<button class="btn btn-gold gc-play" type="button" data-oldgame="'+g.id+'">▶ '+t("play")+"</button>")+
+    '<a class="btn btn-gold gc-play" href="'+gameHref(g)+'">▶ '+t("play")+"</a>"+
     "</article>";
  }).join("");
- grid.querySelectorAll("[data-oldgame]").forEach(function(b){b.addEventListener("click",function(){
-   var sel=document.getElementById("game"); if(sel)sel.value=b.getAttribute("data-oldgame");
-   var st=document.getElementById("start"); if(st)st.click();
-   var board=document.getElementById("board"); if(board)board.scrollIntoView({behavior:"smooth"});
- });});
  var more=document.getElementById("catMore");
  if(more){more.hidden=list.length<=showCount;more.textContent=t("showMore")+" ("+(list.length-showCount)+")";}
 }
@@ -261,3 +254,4 @@ window.renderElements();
  renderChars(); announce(saved);
 })();
 })();
+
