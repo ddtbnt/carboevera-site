@@ -2,12 +2,12 @@
 (function(){
 'use strict';
 var LANG=(document.documentElement.lang||'en').slice(0,2); if(['vi','en','fr'].indexOf(LANG)<0)LANG='en';
-var LALL={"vi": {"subtitle": "Vệ Binh Vũ Trụ", "lore": "Thiên văn", "soundOn": "Âm thanh: BẬT", "soundOff": "Âm thanh: TẮT", "pauseP": "Tạm dừng (P)", "resumeP": "Tiếp tục (P)", "menu": "Menu", "score": "Điểm", "best": "Kỷ lục", "lives": "Mạng", "sector": "Khu vực", "badge": "ARCADE VŨ TRỤ • MÔ PHỎNG GAMEPLAY", "intro1": "Điều khiển phi thuyền, bắn hạ UFO và bảo vệ", "station": "Trạm Chỉ huy Quỹ đạo", "intro2": "trước Mẫu hạm ngoài hành tinh.", "sectorLabel": "KHU VỰC:", "play": "CHƠI NGAY", "guideBtn": "Hướng dẫn & Mẹo", "keysMove": "WASD / Mũi tên:", "fly": "Bay 360°", "fireKey": "Chuột / J:", "fireHold": "Bắn (giữ)", "pauseKey": "P / Esc:", "pauseWord": "Tạm dừng", "restartKey": "R:", "restartWord": "Chơi lại", "tip": "Mẹo: Không đứng yên khi Blaster ngắm bắn; ưu tiên hạ Speed UFO; giữ Khiên cho wave dày hoặc Boss.", "loreTitle": "Kiến thức thiên văn (Bối cảnh tham khảo)", "lore1a": "Quỹ đạo Trái Đất & Vành đai thiên thạch:", "lore1b": "Khối đá/kim loại trôi dạt; tốc độ và khoảng cách trong game là mô phỏng arcade.", "lore2a": "Tinh vân & Sao Thổ:", "lore2b": "Đám mây khí bụi khuếch tán ánh sáng và hệ thống vành đai băng-đá đặc trưng.", "ready": "Chuẩn bị chiến đấu", "pausedTitle": "TẠM DỪNG", "pausedDesc": "Âm thanh được tắt trong lúc tạm dừng.", "resume": "Tiếp tục", "retry": "Chơi lại", "clearBadge": "Hoàn thành khu vực", "sectorTotal": "Tổng điểm khu vực", "nextSector": "KHU VỰC TIẾP THEO ▶", "endBadgeDefault": "Nhiệm vụ kết thúc", "endSubDefault": "Phi thuyền đã hết mạng phòng thủ.", "finalScore": "Điểm cuối cùng:", "bestLabel": "Kỷ lục (HI-SCORE):", "retryR": "Chơi lại (R)", "toMenu": "Về Menu", "scoreFull": "Điểm số", "bestFull": "Kỷ lục (HI-SCORE)", "wave": "Đợt (Wave)", "ufoLeft": "UFO còn lại", "weapon": "Vũ khí", "multi": "Đa tia", "shield": "Khiên", "warp": "Làm chậm", "status": "Trạng thái", "fireHoldTouch": "Giữ bắn", "off": "Tắt", "sectorWord": "KHU VỰC", "cleared": "SẠCH BÓNG", "bossWarn": "CẢNH BÁO: MẪU HẠM UFO", "waveWord": "WAVE", "incoming": "INCOMING", "waveClear": "CLEAR", "shieldBreak": "SHIELD BREAK", "stationHit": "STATION -6%", "endBadgeLose": "Hết mạng phòng thủ", "endSubLose": "Hạm đội UFO đã vượt qua tuyến phòng thủ quỹ đạo.", "endBadgeWin": "Chiến dịch hoàn tất", "endSubWin": "Bạn đã đánh bại Mẫu hạm UFO và bảo vệ thành công Trạm Chỉ huy Quỹ đạo!", "fullscreen": "Toàn màn hình", "exitFullscreen": "Thoát toàn màn hình", "boardAria": "Sân chơi Stardust Defender", "joyAria": "Cần điều khiển cảm ứng", "fireAria": "Giữ để bắn", "howTitle": "Cách chơi", "how": ["Chọn khu vực rồi bấm CHƠI NGAY. Bay bằng WASD / phím mũi tên hoặc cần cảm ứng; ngắm bằng chuột, giữ click chuột / J hoặc nút FIRE để bắn; Space dùng kỹ năng Nova, Shift tăng tốc né tránh.", "Bắn hạ mọi UFO trong từng đợt, né đạn, thiên thạch và vùng năng lượng nguy hiểm; nhặt vật phẩm để nâng vũ khí, khiên, đa tia hoặc làm chậm thời gian.", "Giữ Trạm Chỉ huy Quỹ đạo không bị UFO xâm nhập quá sâu, hoàn thành 5 khu vực và đánh bại Mẫu hạm UFO ở khu vực cuối.", "P / Esc tạm dừng, R chơi lại, F toàn màn hình. Trên điện thoại dùng cần cảm ứng bên trái và nút FIRE bên phải."], "howNote": "Quỹ đạo Trái Đất, vành đai thiên thạch, tinh vân và vành đai Sao Thổ là những nơi có thật; UFO và Mẫu hạm là hư cấu, còn tốc độ và khoảng cách trong game là mô phỏng arcade đơn giản hóa.", "sectors": [["Quỹ đạo Trái Đất", "Earth Orbit — Làm quen di chuyển, bắn và né UFO."], ["Vành đai Thiên thạch", "Asteroid Belt — Nhiều thiên thạch trôi và mảnh kim loại."], ["Vùng Tinh vân", "Nebula Zone — Mây khí khuếch tán làm giảm tầm nhìn."], ["Biên giới Sao Thổ", "Saturn Frontier — Trường hấp dẫn làm lệch quỹ đạo."], ["Căn cứ Ngoài hành tinh", "Alien Stronghold — Đánh bại Mẫu hạm UFO!"]], "powerups": ["Lõi năng lượng", "Khiên năng lượng", "Đa tia", "Bom Nova", "Làm chậm thời gian", "Thêm mạng"]}, "en": {"subtitle": "Guardian of the Universe", "lore": "Astronomy", "soundOn": "Sound: ON", "soundOff": "Sound: OFF", "pauseP": "Pause (P)", "resumeP": "Resume (P)", "menu": "Menu", "score": "Score", "best": "Best", "lives": "Lives", "sector": "Sector", "badge": "SPACE ARCADE • GAMEPLAY SIMULATION", "intro1": "Pilot your ship, shoot down UFOs and defend the", "station": "Orbital Command Station", "intro2": "against the alien Mothership.", "sectorLabel": "SECTOR:", "play": "PLAY NOW", "guideBtn": "Guide & Tips", "keysMove": "WASD / Arrows:", "fly": "Fly 360°", "fireKey": "Mouse / J:", "fireHold": "Shoot (hold)", "pauseKey": "P / Esc:", "pauseWord": "Pause", "restartKey": "R:", "restartWord": "Restart", "tip": "Tip: Keep moving while a Blaster aims; take out Speed UFOs first; save your Shield for dense waves or the Boss.", "loreTitle": "Astronomy notes (background reference)", "lore1a": "Earth Orbit & the Asteroid Belt:", "lore1b": "Drifting rock and metal; speeds and distances in the game are an arcade simulation.", "lore2a": "Nebulae & Saturn:", "lore2b": "Diffuse gas-and-dust clouds that scatter light, and Saturn's signature ice-and-rock ring system.", "ready": "Get ready", "pausedTitle": "PAUSED", "pausedDesc": "Sound is muted while paused.", "resume": "Resume", "retry": "Retry", "clearBadge": "Sector complete", "sectorTotal": "Sector score", "nextSector": "NEXT SECTOR ▶", "endBadgeDefault": "Mission over", "endSubDefault": "Your ship has run out of lives.", "finalScore": "Final score:", "bestLabel": "Best (HI-SCORE):", "retryR": "Retry (R)", "toMenu": "Back to Menu", "scoreFull": "Score", "bestFull": "Best (HI-SCORE)", "wave": "Wave", "ufoLeft": "UFOs left", "weapon": "Weapon", "multi": "Multi-laser", "shield": "Shield", "warp": "Time warp", "status": "Status", "fireHoldTouch": "Hold to fire", "off": "Off", "sectorWord": "SECTOR", "cleared": "CLEAR", "bossWarn": "WARNING: UFO MOTHERSHIP", "waveWord": "WAVE", "incoming": "INCOMING", "waveClear": "CLEAR", "shieldBreak": "SHIELD BREAK", "stationHit": "STATION -6%", "endBadgeLose": "Out of lives", "endSubLose": "The UFO fleet broke through the orbital defense line.", "endBadgeWin": "Campaign complete", "endSubWin": "You defeated the UFO Mothership and saved the Orbital Command Station!", "fullscreen": "Fullscreen", "exitFullscreen": "Exit fullscreen", "boardAria": "Stardust Defender playfield", "joyAria": "Touch joystick", "fireAria": "Hold to fire", "howTitle": "How to play", "how": ["Pick a sector and press PLAY NOW. Fly with WASD / arrow keys or the touch joystick; aim with the mouse, hold mouse click / J or the FIRE button to shoot; Space triggers the Nova ability, Shift boosts to dodge.", "Shoot down every UFO in each wave, dodge bullets, asteroids and hazard zones, and collect power-ups for weapon upgrades, shields, multi-laser or time warp.", "Keep UFOs from diving too deep toward the Orbital Command Station, clear all 5 sectors and defeat the UFO Mothership in the final sector.", "P / Esc pauses, R restarts, F toggles fullscreen. On phones, use the joystick on the left and the FIRE button on the right."], "howNote": "Earth orbit, the asteroid belt, nebulae and Saturn's rings are real places; the UFOs and Mothership are fiction, and speeds and distances in the game are a simplified arcade simulation.", "sectors": [["Earth Orbit", "Learn to move, shoot and dodge UFOs."], ["Asteroid Belt", "Drifting asteroids and metal fragments."], ["Nebula Zone", "Diffuse gas clouds reduce visibility."], ["Saturn Frontier", "Gravity fields bend your flight path."], ["Alien Stronghold", "Defeat the UFO Mothership!"]], "powerups": ["Energy Core", "Energy Shield", "Multi-Laser", "Nova Bomb", "Time Warp", "Extra Life"]}, "fr": {"subtitle": "Gardien de l'univers", "lore": "Astronomie", "soundOn": "Son : ACTIVÉ", "soundOff": "Son : COUPÉ", "pauseP": "Pause (P)", "resumeP": "Reprendre (P)", "menu": "Menu", "score": "Score", "best": "Record", "lives": "Vies", "sector": "Secteur", "badge": "ARCADE SPATIALE • SIMULATION DE JEU", "intro1": "Pilote ton vaisseau, abats les OVNI et défends la", "station": "Station de commandement orbitale", "intro2": "contre le Vaisseau-mère extraterrestre.", "sectorLabel": "SECTEUR :", "play": "JOUER", "guideBtn": "Guide et astuces", "keysMove": "WASD / Flèches :", "fly": "Voler à 360°", "fireKey": "Souris / J :", "fireHold": "Tirer (maintenir)", "pauseKey": "P / Échap :", "pauseWord": "Pause", "restartKey": "R :", "restartWord": "Recommencer", "tip": "Astuce : bouge sans cesse pendant qu'un Blaster vise ; élimine d'abord les OVNI Speed ; garde ton bouclier pour les vagues denses ou le Boss.", "loreTitle": "Notes d'astronomie (contexte de référence)", "lore1a": "Orbite terrestre et ceinture d'astéroïdes :", "lore1b": "Roches et métaux dérivants ; les vitesses et distances du jeu sont une simulation arcade.", "lore2a": "Nébuleuses et Saturne :", "lore2b": "Nuages diffus de gaz et de poussière qui dispersent la lumière, et le système d'anneaux de glace et de roche de Saturne.", "ready": "Prépare-toi au combat", "pausedTitle": "PAUSE", "pausedDesc": "Le son est coupé pendant la pause.", "resume": "Reprendre", "retry": "Rejouer", "clearBadge": "Secteur terminé", "sectorTotal": "Score du secteur", "nextSector": "SECTEUR SUIVANT ▶", "endBadgeDefault": "Mission terminée", "endSubDefault": "Ton vaisseau n'a plus de vies.", "finalScore": "Score final :", "bestLabel": "Record (HI-SCORE) :", "retryR": "Rejouer (R)", "toMenu": "Retour au menu", "scoreFull": "Score", "bestFull": "Record (HI-SCORE)", "wave": "Vague", "ufoLeft": "OVNI restants", "weapon": "Arme", "multi": "Multi-laser", "shield": "Bouclier", "warp": "Ralentissement", "status": "État", "fireHoldTouch": "Maintenir pour tirer", "off": "Arrêt", "sectorWord": "SECTEUR", "cleared": "NETTOYÉ", "bossWarn": "ALERTE : VAISSEAU-MÈRE OVNI", "waveWord": "VAGUE", "incoming": "EN APPROCHE", "waveClear": "TERMINÉE", "shieldBreak": "BOUCLIER BRISÉ", "stationHit": "STATION -6 %", "endBadgeLose": "Plus de vies", "endSubLose": "La flotte OVNI a franchi la ligne de défense orbitale.", "endBadgeWin": "Campagne terminée", "endSubWin": "Tu as vaincu le Vaisseau-mère OVNI et sauvé la Station de commandement orbitale !", "fullscreen": "Plein écran", "exitFullscreen": "Quitter le plein écran", "boardAria": "Terrain de jeu Stardust Defender", "joyAria": "Joystick tactile", "fireAria": "Maintenir pour tirer", "howTitle": "Comment jouer", "how": ["Choisis un secteur et appuie sur JOUER. Vole avec WASD / les flèches ou le joystick tactile ; vise à la souris, maintiens le clic / J ou le bouton FIRE pour tirer ; Espace déclenche Nova, Maj booste pour esquiver.", "Abats tous les OVNI de chaque vague, esquive les tirs, les astéroïdes et les zones dangereuses, et ramasse les bonus : arme améliorée, bouclier, multi-laser ou ralentissement.", "Empêche les OVNI de plonger trop profondément vers la Station de commandement orbitale, termine les 5 secteurs et vaincs le Vaisseau-mère OVNI dans le dernier secteur.", "P / Échap met en pause, R recommence, F bascule le plein écran. Sur téléphone, utilise le joystick à gauche et le bouton FIRE à droite."], "howNote": "L'orbite terrestre, la ceinture d'astéroïdes, les nébuleuses et les anneaux de Saturne sont des lieux réels ; les OVNI et le Vaisseau-mère sont fictifs, et les vitesses et distances du jeu sont une simulation arcade simplifiée.", "sectors": [["Orbite terrestre", "Apprends à te déplacer, tirer et éviter les OVNI."], ["Ceinture d'astéroïdes", "Astéroïdes dérivants et fragments métalliques."], ["Zone de nébuleuse", "Les nuages de gaz diffus réduisent la visibilité."], ["Frontière de Saturne", "Les champs de gravité dévient ta trajectoire."], ["Bastion extraterrestre", "Bats le Vaisseau-mère OVNI !"]], "powerups": ["Noyau d'énergie", "Bouclier d'énergie", "Multi-laser", "Bombe Nova", "Ralentissement temporel", "Vie supplémentaire"]}};
+var LALL={"vi": {"subtitle": "Vệ Binh Vũ Trụ", "lore": "Thiên văn", "soundOn": "Âm thanh: BẬT", "soundOff": "Âm thanh: TẮT", "pauseP": "Tạm dừng (P)", "resumeP": "Tiếp tục (P)", "menu": "Menu", "score": "Điểm", "best": "Kỷ lục", "lives": "Mạng", "sector": "Khu vực", "badge": "ARCADE VŨ TRỤ • MÔ PHỎNG GAMEPLAY", "intro1": "Điều khiển phi thuyền, bắn hạ UFO và bảo vệ", "station": "Trạm Chỉ huy Quỹ đạo", "intro2": "trước Mẫu hạm ngoài hành tinh.", "sectorLabel": "KHU VỰC:", "play": "CHƠI NGAY", "guideBtn": "Hướng dẫn & Mẹo", "keysMove": "WASD / Mũi tên:", "fly": "Bay 360°", "fireKey": "Space / Chuột:", "fireHold": "Bắn (giữ)", "pauseKey": "P / Esc:", "pauseWord": "Tạm dừng", "restartKey": "R:", "restartWord": "Chơi lại", "tip": "Mẹo: Không đứng yên khi Blaster ngắm bắn; ưu tiên hạ Speed UFO; giữ Khiên cho wave dày hoặc Boss.", "loreTitle": "Kiến thức thiên văn (Bối cảnh tham khảo)", "lore1a": "Quỹ đạo Trái Đất & Vành đai thiên thạch:", "lore1b": "Khối đá/kim loại trôi dạt; tốc độ và khoảng cách trong game là mô phỏng arcade.", "lore2a": "Tinh vân & Sao Thổ:", "lore2b": "Đám mây khí bụi khuếch tán ánh sáng và hệ thống vành đai băng-đá đặc trưng.", "ready": "Chuẩn bị chiến đấu", "pausedTitle": "TẠM DỪNG", "pausedDesc": "Âm thanh được tắt trong lúc tạm dừng.", "resume": "Tiếp tục", "retry": "Chơi lại", "clearBadge": "Hoàn thành khu vực", "sectorTotal": "Tổng điểm khu vực", "nextSector": "KHU VỰC TIẾP THEO ▶", "endBadgeDefault": "Nhiệm vụ kết thúc", "endSubDefault": "Phi thuyền đã hết mạng phòng thủ.", "finalScore": "Điểm cuối cùng:", "bestLabel": "Kỷ lục (HI-SCORE):", "retryR": "Chơi lại (R)", "toMenu": "Về Menu", "scoreFull": "Điểm số", "bestFull": "Kỷ lục (HI-SCORE)", "wave": "Đợt (Wave)", "ufoLeft": "UFO còn lại", "weapon": "Vũ khí", "multi": "Đa tia", "shield": "Khiên", "warp": "Làm chậm", "status": "Trạng thái", "fireHoldTouch": "Giữ bắn", "off": "Tắt", "sectorWord": "KHU VỰC", "cleared": "SẠCH BÓNG", "bossWarn": "CẢNH BÁO: MẪU HẠM UFO", "waveWord": "WAVE", "incoming": "INCOMING", "waveClear": "CLEAR", "shieldBreak": "SHIELD BREAK", "stationHit": "STATION -6%", "endBadgeLose": "Hết mạng phòng thủ", "endSubLose": "Hạm đội UFO đã vượt qua tuyến phòng thủ quỹ đạo.", "endBadgeWin": "Chiến dịch hoàn tất", "endSubWin": "Bạn đã đánh bại Mẫu hạm UFO và bảo vệ thành công Trạm Chỉ huy Quỹ đạo!", "fullscreen": "Toàn màn hình", "exitFullscreen": "Thoát toàn màn hình", "boardAria": "Sân chơi Stardust Defender", "joyAria": "Cần điều khiển cảm ứng", "fireAria": "Giữ để bắn", "howTitle": "Cách chơi", "how": ["Chọn khu vực rồi bấm CHƠI NGAY. Bay bằng WASD / phím mũi tên hoặc cần cảm ứng; ngắm bằng chuột, giữ Space / click chuột hoặc nút FIRE để bắn; E dùng kỹ năng Nova, Shift tăng tốc né tránh.", "Bắn hạ mọi UFO trong từng đợt, né đạn, thiên thạch và vùng năng lượng nguy hiểm; nhặt vật phẩm để nâng vũ khí, khiên, đa tia hoặc làm chậm thời gian.", "Giữ Trạm Chỉ huy Quỹ đạo không bị UFO xâm nhập quá sâu, hoàn thành 5 khu vực và đánh bại Mẫu hạm UFO ở khu vực cuối.", "P / Esc tạm dừng, R chơi lại, F toàn màn hình. Trên điện thoại dùng cần cảm ứng bên trái và nút FIRE bên phải."], "howNote": "Quỹ đạo Trái Đất, vành đai thiên thạch, tinh vân và vành đai Sao Thổ là những nơi có thật; UFO và Mẫu hạm là hư cấu, còn tốc độ và khoảng cách trong game là mô phỏng arcade đơn giản hóa.", "sectors": [["Quỹ đạo Trái Đất", "Earth Orbit — Làm quen di chuyển, bắn và né UFO."], ["Vành đai Thiên thạch", "Asteroid Belt — Nhiều thiên thạch trôi và mảnh kim loại."], ["Vùng Tinh vân", "Nebula Zone — Mây khí khuếch tán làm giảm tầm nhìn."], ["Biên giới Sao Thổ", "Saturn Frontier — Trường hấp dẫn làm lệch quỹ đạo."], ["Căn cứ Ngoài hành tinh", "Alien Stronghold — Đánh bại Mẫu hạm UFO!"]], "powerups": ["Lõi năng lượng", "Khiên năng lượng", "Đa tia", "Bom Nova", "Làm chậm thời gian", "Thêm mạng"]}, "en": {"subtitle": "Guardian of the Universe", "lore": "Astronomy", "soundOn": "Sound: ON", "soundOff": "Sound: OFF", "pauseP": "Pause (P)", "resumeP": "Resume (P)", "menu": "Menu", "score": "Score", "best": "Best", "lives": "Lives", "sector": "Sector", "badge": "SPACE ARCADE • GAMEPLAY SIMULATION", "intro1": "Pilot your ship, shoot down UFOs and defend the", "station": "Orbital Command Station", "intro2": "against the alien Mothership.", "sectorLabel": "SECTOR:", "play": "PLAY NOW", "guideBtn": "Guide & Tips", "keysMove": "WASD / Arrows:", "fly": "Fly 360°", "fireKey": "Space / Mouse:", "fireHold": "Shoot (hold)", "pauseKey": "P / Esc:", "pauseWord": "Pause", "restartKey": "R:", "restartWord": "Restart", "tip": "Tip: Keep moving while a Blaster aims; take out Speed UFOs first; save your Shield for dense waves or the Boss.", "loreTitle": "Astronomy notes (background reference)", "lore1a": "Earth Orbit & the Asteroid Belt:", "lore1b": "Drifting rock and metal; speeds and distances in the game are an arcade simulation.", "lore2a": "Nebulae & Saturn:", "lore2b": "Diffuse gas-and-dust clouds that scatter light, and Saturn's signature ice-and-rock ring system.", "ready": "Get ready", "pausedTitle": "PAUSED", "pausedDesc": "Sound is muted while paused.", "resume": "Resume", "retry": "Retry", "clearBadge": "Sector complete", "sectorTotal": "Sector score", "nextSector": "NEXT SECTOR ▶", "endBadgeDefault": "Mission over", "endSubDefault": "Your ship has run out of lives.", "finalScore": "Final score:", "bestLabel": "Best (HI-SCORE):", "retryR": "Retry (R)", "toMenu": "Back to Menu", "scoreFull": "Score", "bestFull": "Best (HI-SCORE)", "wave": "Wave", "ufoLeft": "UFOs left", "weapon": "Weapon", "multi": "Multi-laser", "shield": "Shield", "warp": "Time warp", "status": "Status", "fireHoldTouch": "Hold to fire", "off": "Off", "sectorWord": "SECTOR", "cleared": "CLEAR", "bossWarn": "WARNING: UFO MOTHERSHIP", "waveWord": "WAVE", "incoming": "INCOMING", "waveClear": "CLEAR", "shieldBreak": "SHIELD BREAK", "stationHit": "STATION -6%", "endBadgeLose": "Out of lives", "endSubLose": "The UFO fleet broke through the orbital defense line.", "endBadgeWin": "Campaign complete", "endSubWin": "You defeated the UFO Mothership and saved the Orbital Command Station!", "fullscreen": "Fullscreen", "exitFullscreen": "Exit fullscreen", "boardAria": "Stardust Defender playfield", "joyAria": "Touch joystick", "fireAria": "Hold to fire", "howTitle": "How to play", "how": ["Pick a sector and press PLAY NOW. Fly with WASD / arrow keys or the touch joystick; aim with the mouse, hold Space / mouse click or the FIRE button to shoot; E triggers the Nova ability, Shift boosts to dodge.", "Shoot down every UFO in each wave, dodge bullets, asteroids and hazard zones, and collect power-ups for weapon upgrades, shields, multi-laser or time warp.", "Keep UFOs from diving too deep toward the Orbital Command Station, clear all 5 sectors and defeat the UFO Mothership in the final sector.", "P / Esc pauses, R restarts, F toggles fullscreen. On phones, use the joystick on the left and the FIRE button on the right."], "howNote": "Earth orbit, the asteroid belt, nebulae and Saturn's rings are real places; the UFOs and Mothership are fiction, and speeds and distances in the game are a simplified arcade simulation.", "sectors": [["Earth Orbit", "Learn to move, shoot and dodge UFOs."], ["Asteroid Belt", "Drifting asteroids and metal fragments."], ["Nebula Zone", "Diffuse gas clouds reduce visibility."], ["Saturn Frontier", "Gravity fields bend your flight path."], ["Alien Stronghold", "Defeat the UFO Mothership!"]], "powerups": ["Energy Core", "Energy Shield", "Multi-Laser", "Nova Bomb", "Time Warp", "Extra Life"]}, "fr": {"subtitle": "Gardien de l'univers", "lore": "Astronomie", "soundOn": "Son : ACTIVÉ", "soundOff": "Son : COUPÉ", "pauseP": "Pause (P)", "resumeP": "Reprendre (P)", "menu": "Menu", "score": "Score", "best": "Record", "lives": "Vies", "sector": "Secteur", "badge": "ARCADE SPATIALE • SIMULATION DE JEU", "intro1": "Pilote ton vaisseau, abats les OVNI et défends la", "station": "Station de commandement orbitale", "intro2": "contre le Vaisseau-mère extraterrestre.", "sectorLabel": "SECTEUR :", "play": "JOUER", "guideBtn": "Guide et astuces", "keysMove": "WASD / Flèches :", "fly": "Voler à 360°", "fireKey": "Espace / Souris :", "fireHold": "Tirer (maintenir)", "pauseKey": "P / Échap :", "pauseWord": "Pause", "restartKey": "R :", "restartWord": "Recommencer", "tip": "Astuce : bouge sans cesse pendant qu'un Blaster vise ; élimine d'abord les OVNI Speed ; garde ton bouclier pour les vagues denses ou le Boss.", "loreTitle": "Notes d'astronomie (contexte de référence)", "lore1a": "Orbite terrestre et ceinture d'astéroïdes :", "lore1b": "Roches et métaux dérivants ; les vitesses et distances du jeu sont une simulation arcade.", "lore2a": "Nébuleuses et Saturne :", "lore2b": "Nuages diffus de gaz et de poussière qui dispersent la lumière, et le système d'anneaux de glace et de roche de Saturne.", "ready": "Prépare-toi au combat", "pausedTitle": "PAUSE", "pausedDesc": "Le son est coupé pendant la pause.", "resume": "Reprendre", "retry": "Rejouer", "clearBadge": "Secteur terminé", "sectorTotal": "Score du secteur", "nextSector": "SECTEUR SUIVANT ▶", "endBadgeDefault": "Mission terminée", "endSubDefault": "Ton vaisseau n'a plus de vies.", "finalScore": "Score final :", "bestLabel": "Record (HI-SCORE) :", "retryR": "Rejouer (R)", "toMenu": "Retour au menu", "scoreFull": "Score", "bestFull": "Record (HI-SCORE)", "wave": "Vague", "ufoLeft": "OVNI restants", "weapon": "Arme", "multi": "Multi-laser", "shield": "Bouclier", "warp": "Ralentissement", "status": "État", "fireHoldTouch": "Maintenir pour tirer", "off": "Arrêt", "sectorWord": "SECTEUR", "cleared": "NETTOYÉ", "bossWarn": "ALERTE : VAISSEAU-MÈRE OVNI", "waveWord": "VAGUE", "incoming": "EN APPROCHE", "waveClear": "TERMINÉE", "shieldBreak": "BOUCLIER BRISÉ", "stationHit": "STATION -6 %", "endBadgeLose": "Plus de vies", "endSubLose": "La flotte OVNI a franchi la ligne de défense orbitale.", "endBadgeWin": "Campagne terminée", "endSubWin": "Tu as vaincu le Vaisseau-mère OVNI et sauvé la Station de commandement orbitale !", "fullscreen": "Plein écran", "exitFullscreen": "Quitter le plein écran", "boardAria": "Terrain de jeu Stardust Defender", "joyAria": "Joystick tactile", "fireAria": "Maintenir pour tirer", "howTitle": "Comment jouer", "how": ["Choisis un secteur et appuie sur JOUER. Vole avec WASD / les flèches ou le joystick tactile ; vise à la souris, maintiens Espace / le clic ou le bouton FIRE pour tirer ; E déclenche Nova, Maj booste pour esquiver.", "Abats tous les OVNI de chaque vague, esquive les tirs, les astéroïdes et les zones dangereuses, et ramasse les bonus : arme améliorée, bouclier, multi-laser ou ralentissement.", "Empêche les OVNI de plonger trop profondément vers la Station de commandement orbitale, termine les 5 secteurs et vaincs le Vaisseau-mère OVNI dans le dernier secteur.", "P / Échap met en pause, R recommence, F bascule le plein écran. Sur téléphone, utilise le joystick à gauche et le bouton FIRE à droite."], "howNote": "L'orbite terrestre, la ceinture d'astéroïdes, les nébuleuses et les anneaux de Saturne sont des lieux réels ; les OVNI et le Vaisseau-mère sont fictifs, et les vitesses et distances du jeu sont une simulation arcade simplifiée.", "sectors": [["Orbite terrestre", "Apprends à te déplacer, tirer et éviter les OVNI."], ["Ceinture d'astéroïdes", "Astéroïdes dérivants et fragments métalliques."], ["Zone de nébuleuse", "Les nuages de gaz diffus réduisent la visibilité."], ["Frontière de Saturne", "Les champs de gravité dévient ta trajectoire."], ["Bastion extraterrestre", "Bats le Vaisseau-mère OVNI !"]], "powerups": ["Noyau d'énergie", "Bouclier d'énergie", "Multi-laser", "Bombe Nova", "Ralentissement temporel", "Vie supplémentaire"]}};
 var L=LALL[LANG];
 var host=document.getElementById('ceGame'); if(!host)return;
-var LX=({vi:{shieldBar:'Khiên / Combo',energy:'Năng lượng Nova',radar:'Radar',volume:'Âm lượng',motion:'Giảm chuyển động',contrast:'Tương phản cao',on:'BẬT',off:'TẮT',cause:{bullet:'HULL BREACH — Đạn địch xuyên vỏ tàu',asteroid:'HULL BREACH — Va chạm thiên thạch tốc độ cao',hazard:'SYSTEM OVERLOAD — Vùng năng lượng nguy hiểm',ufo:'HULL BREACH — Va chạm trực tiếp với UFO',boss:'CRITICAL DAMAGE — Mẫu hạm UFO phá hủy tàu'},stats:function(k,t,w){return 'Tiêu diệt: '+k+' • Sống sót: '+t+'s • Đợt: '+w;},combo:'COMBO',novaReady:'NOVA SẴN SÀNG (Space)',phase:'GIAI ĐOẠN',unlock:'Đã mở khóa khu vực mới!'},
-en:{shieldBar:'Shield / Combo',energy:'Nova energy',radar:'Radar',volume:'Volume',motion:'Reduce motion',contrast:'High contrast',on:'ON',off:'OFF',cause:{bullet:'HULL BREACH — Enemy fire penetrated the hull',asteroid:'HULL BREACH — High-velocity asteroid impact',hazard:'SYSTEM OVERLOAD — Hazard energy zone',ufo:'HULL BREACH — Direct UFO collision',boss:'CRITICAL DAMAGE — Mothership destroyed the ship'},stats:function(k,t,w){return 'Destroyed: '+k+' • Survived: '+t+'s • Wave: '+w;},combo:'COMBO',novaReady:'NOVA READY (Space)',phase:'PHASE',unlock:'New sector unlocked!'},
-fr:{shieldBar:'Bouclier / Combo',energy:'Énergie Nova',radar:'Radar',volume:'Volume',motion:'Réduire les mouvements',contrast:'Contraste élevé',on:'OUI',off:'NON',cause:{bullet:'HULL BREACH — Tir ennemi à travers la coque',asteroid:'HULL BREACH — Impact d’astéroïde à grande vitesse',hazard:'SYSTEM OVERLOAD — Zone d’énergie dangereuse',ufo:'HULL BREACH — Collision directe avec un OVNI',boss:'CRITICAL DAMAGE — Le vaisseau-mère a détruit le navire'},stats:function(k,t,w){return 'Détruits : '+k+' • Survie : '+t+'s • Vague : '+w;},combo:'COMBO',novaReady:'NOVA PRÊT (Espace)',phase:'PHASE',unlock:'Nouveau secteur débloqué !'}})[LANG];
+var LX=({vi:{shieldBar:'Khiên / Combo',energy:'Năng lượng Nova',radar:'Radar',volume:'Âm lượng',motion:'Giảm chuyển động',contrast:'Tương phản cao',on:'BẬT',off:'TẮT',cause:{bullet:'HULL BREACH — Đạn địch xuyên vỏ tàu',asteroid:'HULL BREACH — Va chạm thiên thạch tốc độ cao',hazard:'SYSTEM OVERLOAD — Vùng năng lượng nguy hiểm',ufo:'HULL BREACH — Va chạm trực tiếp với UFO',boss:'CRITICAL DAMAGE — Mẫu hạm UFO phá hủy tàu'},stats:function(k,t,w){return 'Tiêu diệt: '+k+' • Sống sót: '+t+'s • Đợt: '+w;},combo:'COMBO',novaReady:'NOVA SẴN SÀNG (E)',phase:'GIAI ĐOẠN',unlock:'Đã mở khóa khu vực mới!'},
+en:{shieldBar:'Shield / Combo',energy:'Nova energy',radar:'Radar',volume:'Volume',motion:'Reduce motion',contrast:'High contrast',on:'ON',off:'OFF',cause:{bullet:'HULL BREACH — Enemy fire penetrated the hull',asteroid:'HULL BREACH — High-velocity asteroid impact',hazard:'SYSTEM OVERLOAD — Hazard energy zone',ufo:'HULL BREACH — Direct UFO collision',boss:'CRITICAL DAMAGE — Mothership destroyed the ship'},stats:function(k,t,w){return 'Destroyed: '+k+' • Survived: '+t+'s • Wave: '+w;},combo:'COMBO',novaReady:'NOVA READY (E)',phase:'PHASE',unlock:'New sector unlocked!'},
+fr:{shieldBar:'Bouclier / Combo',energy:'Énergie Nova',radar:'Radar',volume:'Volume',motion:'Réduire les mouvements',contrast:'Contraste élevé',on:'OUI',off:'NON',cause:{bullet:'HULL BREACH — Tir ennemi à travers la coque',asteroid:'HULL BREACH — Impact d’astéroïde à grande vitesse',hazard:'SYSTEM OVERLOAD — Zone d’énergie dangereuse',ufo:'HULL BREACH — Collision directe avec un OVNI',boss:'CRITICAL DAMAGE — Le vaisseau-mère a détruit le navire'},stats:function(k,t,w){return 'Détruits : '+k+' • Survie : '+t+'s • Vague : '+w;},combo:'COMBO',novaReady:'NOVA PRÊT (E)',phase:'PHASE',unlock:'Nouveau secteur débloqué !'}})[LANG];
 var style=document.createElement('style'); style.textContent=".sd .flex{display:flex}\n.sd .grid{display:grid}\n.sd .hidden{display:none}\n.sd .inline-flex{display:inline-flex}\n.sd .inline-block{display:inline-block}\n.sd .flex-col{flex-direction:column}\n.sd .flex-wrap{flex-wrap:wrap}\n.sd .items-center{align-items:center}\n.sd .justify-between{justify-content:space-between}\n.sd .justify-center{justify-content:center}\n.sd .grid-cols-4{grid-template-columns:repeat(4,1fr)}\n.sd .relative{position:relative}\n.sd .absolute{position:absolute}\n.sd .inset-0{inset:0}\n.sd .top-4{top:1rem}\n.sd .left-1/2{left:50%}\n.sd .-translate-x-1/2{transform:translateX(-50%)}\n.sd .z-10{z-index:10}\n.sd .z-20{z-index:20}\n.sd .overflow-hidden{overflow:hidden}\n.sd .pointer-events-none{pointer-events:none}\n.sd .cursor-pointer{cursor:pointer}\n.sd .shrink-0{flex-shrink:0}\n.sd .backdrop-blur-sm{backdrop-filter:blur(4px)}\n.sd .w-full{width:100%}\n.sd .h-full{height:100%}\n.sd .max-w-5xl{max-width:64rem}\n.sd .max-w-md{max-width:28rem}\n.sd .max-w-sm{max-width:24rem}\n.sd .max-w-xs{max-width:20rem}\n.sd .min-w-\\[165px\\]{min-width:165px}\n.sd .text-center{text-align:center}\n.sd .text-left{text-align:left}\n.sd .uppercase{text-transform:uppercase}\n.sd .tracking-wider{letter-spacing:.05em}\n.sd .tracking-widest{letter-spacing:.1em}\n.sd .leading-relaxed{line-height:1.625}\n.sd .rounded-lg{border-radius:.5rem}\n.sd .rounded-xl{border-radius:.75rem}\n.sd .rounded-full{border-radius:9999px}\n.sd .border{border:1px solid var(--border)}\n.sd .border-2{border:2px solid var(--border)}\n.sd .border-t{border-top:1px solid var(--border)}\n.sd .border-dashed{border-style:dashed}\n.sd .font-medium{font-weight:500}\n.sd .font-semibold{font-weight:600}\n.sd .font-bold{font-weight:700}\n.sd .font-extrabold{font-weight:800}\n.sd .font-black{font-weight:900}\n.sd .font-display{font-family:var(--font-display)}\n.sd .font-sans{font-family:var(--font-body)}\n.sd .font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}\n.sd .opacity-85{opacity:.85}\n.sd .transition-all{transition:all .15s ease}\n.sd .transition-transform{transition:transform .08s ease}\n.sd .duration-75{transition-duration:75ms}\n.sd .duration-150{transition-duration:150ms}\n.sd .shadow-lg{box-shadow:0 10px 25px rgba(0,0,0,.35)}\n.sd .shadow-inner{box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}\n.sd .shadow-\\[0_0_10px_\\#22d3ee\\]{box-shadow:0 0 10px #22d3ee}\n.sd .bg-clip-text{-webkit-background-clip:text;background-clip:text}\n.sd .text-transparent{color:transparent}\n.sd .bg-gradient-to-r{background-image:linear-gradient(to right,var(--sd-from,#22d3ee),var(--sd-via,var(--sd-from,#22d3ee)),var(--sd-to,#fcd34d))}\n.sd .bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--sd-from,#67e8f9),var(--sd-to,#2563eb))}\n.sd .from-cyan-300{--sd-from:#67e8f9}\n.sd .from-cyan-400{--sd-from:#22d3ee}\n.sd .via-sky-200{--sd-via:#bae6fd}\n.sd .to-amber-300{--sd-to:#fcd34d}\n.sd .to-emerald-400{--sd-to:#34d399}\n.sd .to-blue-600{--sd-to:#2563eb}\n.sd .p-0{padding:0}\n.sd .p-0\\.5{padding:.125rem}\n.sd .p-1{padding:.25rem}\n.sd .p-1\\.5{padding:.375rem}\n.sd .p-2{padding:.5rem}\n.sd .p-2\\.5{padding:.625rem}\n.sd .p-3{padding:.75rem}\n.sd .p-3\\.5{padding:.875rem}\n.sd .p-4{padding:1rem}\n.sd .p-5{padding:1.25rem}\n.sd .p-6{padding:1.5rem}\n.sd .p-7{padding:1.75rem}\n.sd .p-8{padding:2rem}\n.sd .p-12{padding:3rem}\n.sd .p-16{padding:4rem}\n.sd .p-24{padding:6rem}\n.sd .p-32{padding:8rem}\n.sd .p-56{padding:14rem}\n.sd .px-0{padding-left:0;padding-right:0}\n.sd .px-0\\.5{padding-left:.125rem;padding-right:.125rem}\n.sd .px-1{padding-left:.25rem;padding-right:.25rem}\n.sd .px-1\\.5{padding-left:.375rem;padding-right:.375rem}\n.sd .px-2{padding-left:.5rem;padding-right:.5rem}\n.sd .px-2\\.5{padding-left:.625rem;padding-right:.625rem}\n.sd .px-3{padding-left:.75rem;padding-right:.75rem}\n.sd .px-3\\.5{padding-left:.875rem;padding-right:.875rem}\n.sd .px-4{padding-left:1rem;padding-right:1rem}\n.sd .px-5{padding-left:1.25rem;padding-right:1.25rem}\n.sd .px-6{padding-left:1.5rem;padding-right:1.5rem}\n.sd .px-7{padding-left:1.75rem;padding-right:1.75rem}\n.sd .px-8{padding-left:2rem;padding-right:2rem}\n.sd .px-12{padding-left:3rem;padding-right:3rem}\n.sd .px-16{padding-left:4rem;padding-right:4rem}\n.sd .px-24{padding-left:6rem;padding-right:6rem}\n.sd .px-32{padding-left:8rem;padding-right:8rem}\n.sd .px-56{padding-left:14rem;padding-right:14rem}\n.sd .py-0{padding-top:0;padding-bottom:0}\n.sd .py-0\\.5{padding-top:.125rem;padding-bottom:.125rem}\n.sd .py-1{padding-top:.25rem;padding-bottom:.25rem}\n.sd .py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}\n.sd .py-2{padding-top:.5rem;padding-bottom:.5rem}\n.sd .py-2\\.5{padding-top:.625rem;padding-bottom:.625rem}\n.sd .py-3{padding-top:.75rem;padding-bottom:.75rem}\n.sd .py-3\\.5{padding-top:.875rem;padding-bottom:.875rem}\n.sd .py-4{padding-top:1rem;padding-bottom:1rem}\n.sd .py-5{padding-top:1.25rem;padding-bottom:1.25rem}\n.sd .py-6{padding-top:1.5rem;padding-bottom:1.5rem}\n.sd .py-7{padding-top:1.75rem;padding-bottom:1.75rem}\n.sd .py-8{padding-top:2rem;padding-bottom:2rem}\n.sd .py-12{padding-top:3rem;padding-bottom:3rem}\n.sd .py-16{padding-top:4rem;padding-bottom:4rem}\n.sd .py-24{padding-top:6rem;padding-bottom:6rem}\n.sd .py-32{padding-top:8rem;padding-bottom:8rem}\n.sd .py-56{padding-top:14rem;padding-bottom:14rem}\n.sd .pt-0{padding-top:0}\n.sd .pt-0\\.5{padding-top:.125rem}\n.sd .pt-1{padding-top:.25rem}\n.sd .pt-1\\.5{padding-top:.375rem}\n.sd .pt-2{padding-top:.5rem}\n.sd .pt-2\\.5{padding-top:.625rem}\n.sd .pt-3{padding-top:.75rem}\n.sd .pt-3\\.5{padding-top:.875rem}\n.sd .pt-4{padding-top:1rem}\n.sd .pt-5{padding-top:1.25rem}\n.sd .pt-6{padding-top:1.5rem}\n.sd .pt-7{padding-top:1.75rem}\n.sd .pt-8{padding-top:2rem}\n.sd .pt-12{padding-top:3rem}\n.sd .pt-16{padding-top:4rem}\n.sd .pt-24{padding-top:6rem}\n.sd .pt-32{padding-top:8rem}\n.sd .pt-56{padding-top:14rem}\n.sd .mb-0{margin-bottom:0}\n.sd .mb-0\\.5{margin-bottom:.125rem}\n.sd .mb-1{margin-bottom:.25rem}\n.sd .mb-1\\.5{margin-bottom:.375rem}\n.sd .mb-2{margin-bottom:.5rem}\n.sd .mb-2\\.5{margin-bottom:.625rem}\n.sd .mb-3{margin-bottom:.75rem}\n.sd .mb-3\\.5{margin-bottom:.875rem}\n.sd .mb-4{margin-bottom:1rem}\n.sd .mb-5{margin-bottom:1.25rem}\n.sd .mb-6{margin-bottom:1.5rem}\n.sd .mb-7{margin-bottom:1.75rem}\n.sd .mb-8{margin-bottom:2rem}\n.sd .mb-12{margin-bottom:3rem}\n.sd .mb-16{margin-bottom:4rem}\n.sd .mb-24{margin-bottom:6rem}\n.sd .mb-32{margin-bottom:8rem}\n.sd .mb-56{margin-bottom:14rem}\n.sd .mt-0{margin-top:0}\n.sd .mt-0\\.5{margin-top:.125rem}\n.sd .mt-1{margin-top:.25rem}\n.sd .mt-1\\.5{margin-top:.375rem}\n.sd .mt-2{margin-top:.5rem}\n.sd .mt-2\\.5{margin-top:.625rem}\n.sd .mt-3{margin-top:.75rem}\n.sd .mt-3\\.5{margin-top:.875rem}\n.sd .mt-4{margin-top:1rem}\n.sd .mt-5{margin-top:1.25rem}\n.sd .mt-6{margin-top:1.5rem}\n.sd .mt-7{margin-top:1.75rem}\n.sd .mt-8{margin-top:2rem}\n.sd .mt-12{margin-top:3rem}\n.sd .mt-16{margin-top:4rem}\n.sd .mt-24{margin-top:6rem}\n.sd .mt-32{margin-top:8rem}\n.sd .mt-56{margin-top:14rem}\n.sd .gap-0{gap:0}\n.sd .gap-0\\.5{gap:.125rem}\n.sd .gap-1{gap:.25rem}\n.sd .gap-1\\.5{gap:.375rem}\n.sd .gap-2{gap:.5rem}\n.sd .gap-2\\.5{gap:.625rem}\n.sd .gap-3{gap:.75rem}\n.sd .gap-3\\.5{gap:.875rem}\n.sd .gap-4{gap:1rem}\n.sd .gap-5{gap:1.25rem}\n.sd .gap-6{gap:1.5rem}\n.sd .gap-7{gap:1.75rem}\n.sd .gap-8{gap:2rem}\n.sd .gap-12{gap:3rem}\n.sd .gap-16{gap:4rem}\n.sd .gap-24{gap:6rem}\n.sd .gap-32{gap:8rem}\n.sd .gap-56{gap:14rem}\n.sd .gap-x-0{column-gap:0}\n.sd .gap-y-0{row-gap:0}\n.sd .w-0{width:0}\n.sd .h-0{height:0}\n.sd .space-y-0>*+*{margin-top:0}\n.sd .gap-x-0\\.5{column-gap:.125rem}\n.sd .gap-y-0\\.5{row-gap:.125rem}\n.sd .w-0\\.5{width:.125rem}\n.sd .h-0\\.5{height:.125rem}\n.sd .space-y-0\\.5>*+*{margin-top:.125rem}\n.sd .gap-x-1{column-gap:.25rem}\n.sd .gap-y-1{row-gap:.25rem}\n.sd .w-1{width:.25rem}\n.sd .h-1{height:.25rem}\n.sd .space-y-1>*+*{margin-top:.25rem}\n.sd .gap-x-1\\.5{column-gap:.375rem}\n.sd .gap-y-1\\.5{row-gap:.375rem}\n.sd .w-1\\.5{width:.375rem}\n.sd .h-1\\.5{height:.375rem}\n.sd .space-y-1\\.5>*+*{margin-top:.375rem}\n.sd .gap-x-2{column-gap:.5rem}\n.sd .gap-y-2{row-gap:.5rem}\n.sd .w-2{width:.5rem}\n.sd .h-2{height:.5rem}\n.sd .space-y-2>*+*{margin-top:.5rem}\n.sd .gap-x-2\\.5{column-gap:.625rem}\n.sd .gap-y-2\\.5{row-gap:.625rem}\n.sd .w-2\\.5{width:.625rem}\n.sd .h-2\\.5{height:.625rem}\n.sd .space-y-2\\.5>*+*{margin-top:.625rem}\n.sd .gap-x-3{column-gap:.75rem}\n.sd .gap-y-3{row-gap:.75rem}\n.sd .w-3{width:.75rem}\n.sd .h-3{height:.75rem}\n.sd .space-y-3>*+*{margin-top:.75rem}\n.sd .gap-x-3\\.5{column-gap:.875rem}\n.sd .gap-y-3\\.5{row-gap:.875rem}\n.sd .w-3\\.5{width:.875rem}\n.sd .h-3\\.5{height:.875rem}\n.sd .space-y-3\\.5>*+*{margin-top:.875rem}\n.sd .gap-x-4{column-gap:1rem}\n.sd .gap-y-4{row-gap:1rem}\n.sd .w-4{width:1rem}\n.sd .h-4{height:1rem}\n.sd .space-y-4>*+*{margin-top:1rem}\n.sd .gap-x-5{column-gap:1.25rem}\n.sd .gap-y-5{row-gap:1.25rem}\n.sd .w-5{width:1.25rem}\n.sd .h-5{height:1.25rem}\n.sd .space-y-5>*+*{margin-top:1.25rem}\n.sd .gap-x-6{column-gap:1.5rem}\n.sd .gap-y-6{row-gap:1.5rem}\n.sd .w-6{width:1.5rem}\n.sd .h-6{height:1.5rem}\n.sd .space-y-6>*+*{margin-top:1.5rem}\n.sd .gap-x-7{column-gap:1.75rem}\n.sd .gap-y-7{row-gap:1.75rem}\n.sd .w-7{width:1.75rem}\n.sd .h-7{height:1.75rem}\n.sd .space-y-7>*+*{margin-top:1.75rem}\n.sd .gap-x-8{column-gap:2rem}\n.sd .gap-y-8{row-gap:2rem}\n.sd .w-8{width:2rem}\n.sd .h-8{height:2rem}\n.sd .space-y-8>*+*{margin-top:2rem}\n.sd .gap-x-12{column-gap:3rem}\n.sd .gap-y-12{row-gap:3rem}\n.sd .w-12{width:3rem}\n.sd .h-12{height:3rem}\n.sd .space-y-12>*+*{margin-top:3rem}\n.sd .gap-x-16{column-gap:4rem}\n.sd .gap-y-16{row-gap:4rem}\n.sd .w-16{width:4rem}\n.sd .h-16{height:4rem}\n.sd .space-y-16>*+*{margin-top:4rem}\n.sd .gap-x-24{column-gap:6rem}\n.sd .gap-y-24{row-gap:6rem}\n.sd .w-24{width:6rem}\n.sd .h-24{height:6rem}\n.sd .space-y-24>*+*{margin-top:6rem}\n.sd .gap-x-32{column-gap:8rem}\n.sd .gap-y-32{row-gap:8rem}\n.sd .w-32{width:8rem}\n.sd .h-32{height:8rem}\n.sd .space-y-32>*+*{margin-top:8rem}\n.sd .gap-x-56{column-gap:14rem}\n.sd .gap-y-56{row-gap:14rem}\n.sd .w-56{width:14rem}\n.sd .h-56{height:14rem}\n.sd .space-y-56>*+*{margin-top:14rem}\n.sd .text-\\[9px\\]{font-size:9px}\n.sd .text-\\[10px\\]{font-size:10px}\n.sd .text-\\[11px\\]{font-size:11px}\n.sd .text-xs{font-size:.75rem}\n.sd .text-sm{font-size:.875rem}\n.sd .text-base{font-size:1rem}\n.sd .text-lg{font-size:1.125rem}\n.sd .text-xl{font-size:1.25rem}\n.sd .text-2xl{font-size:1.5rem}\n.sd .text-white{color:#fff}\n.sd .text-slate-100{color:var(--text)}\n.sd .text-slate-200{color:var(--text)}\n.sd .text-slate-300{color:var(--text)}\n.sd .text-slate-400{color:var(--text-muted)}\n.sd .text-slate-500{color:var(--text-muted)}\n.sd .text-cyan-200{color:var(--link)}\n.sd .text-cyan-300{color:var(--link)}\n.sd .text-sky-300{color:var(--link)}\n.sd .text-amber-200{color:var(--warning)}\n.sd .text-amber-300{color:var(--warning)}\n.sd .text-rose-300{color:var(--error)}\n.sd .text-rose-400{color:var(--error)}\n.sd .text-emerald-300{color:var(--success)}\n.sd .text-indigo-100{color:#e0e7ff}\n.sd .text-purple-300{color:#a855f7}\n.sd .bg-cyan-400{background:#22d3ee}\n.sd .bg-cyan-500/15{background:color-mix(in srgb,var(--link) 15%,transparent)}\n.sd .bg-slate-800{background:var(--surface-raised)}\n.sd .bg-slate-900/80{background:rgba(15,23,42,.8)}\n.sd .bg-slate-900/85{background:rgba(15,23,42,.85)}\n.sd .bg-slate-900/90{background:rgba(15,23,42,.9)}\n.sd .bg-slate-950/75{background:rgba(2,6,23,.75)}\n.sd .bg-slate-950/80{background:rgba(2,6,23,.8)}\n.sd .bg-slate-950/90{background:rgba(2,6,23,.9)}\n.sd .bg-slate-950/92{background:rgba(2,6,23,.92)}\n.sd .bg-indigo-950/75{background:rgba(30,27,75,.75)}\n.sd .border-cyan-400/30{border-color:color-mix(in srgb,var(--link) 30%,transparent)}\n.sd .border-cyan-400/35{border-color:color-mix(in srgb,var(--link) 35%,transparent)}\n.sd .border-cyan-400/40{border-color:color-mix(in srgb,var(--link) 40%,transparent)}\n.sd .border-amber-400/60{border-color:color-mix(in srgb,var(--warning) 60%,transparent)}\n.sd .border-indigo-400/35{border-color:rgba(129,140,248,.35)}\n.sd .border-slate-600/70{border-color:var(--border)}\n.sd .border-slate-700{border-color:var(--border)}\n.sd .border-slate-700/70{border-color:var(--border)}\n.sd .border-slate-700/80{border-color:var(--border)}\n.sd .border-white/70{border-color:rgba(255,255,255,.7)}\n@media (min-width:640px){.sd .sm:p-4{padding:1rem}.sd .sm:p-6{padding:1.5rem}.sd .sm:gap-2{gap:.5rem}.sd .sm:inline{display:inline}.sd .sm:text-xs{font-size:.75rem}.sd .sm:text-sm{font-size:.875rem}.sd .sm:text-base{font-size:1rem}.sd .sm:text-2xl{font-size:1.5rem}.sd .sm:text-3xl{font-size:1.875rem}.sd .sm:text-4xl{font-size:2.25rem}}\n@media (min-width:768px){.sd .md:hidden{display:none}.sd .md:flex{display:flex}.sd .md:flex-row{flex-direction:row}.sd .md:items-stretch{align-items:stretch}}\n.sd,.sd *{box-sizing:border-box}\n.sd{font-family:var(--font-body);color:var(--text);display:flex;flex-direction:column;align-items:center;width:100%}\n.sd .glass-panel{background:var(--surface);border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.18)}\n.sd .canvas-shell{position:relative;flex:1 1 auto;min-width:0;width:100%;max-width:960px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px solid color-mix(in srgb,var(--link) 55%,transparent);box-shadow:0 18px 45px rgba(0,0,0,.35);background:#040711;touch-action:none;color:#f1f5f9}\n.sd canvas#sd-gameCanvas{display:block;width:100%;height:100%}\n.sd .btn-sci{background:var(--surface);border:1px solid var(--border);box-shadow:0 2px 0 rgba(0,0,0,.25);transition:transform .08s ease,border-color .12s ease}\n.sd .btn-sci:hover{border-color:var(--link)}\n.sd .btn-sci:active,.sd .btn-sci.active{transform:translateY(2px)}\n.sd .btn-launch{background:var(--action-bg);color:var(--action-text);border:1px solid color-mix(in srgb,var(--action-bg) 60%,#fff);box-shadow:0 6px 24px rgba(0,0,0,.3);transition:transform .08s ease}\n.sd .btn-launch:active{transform:translateY(2px) scale(.99)}\n.sd .touch-zone{touch-action:none;user-select:none;-webkit-user-select:none}\n/* dark board overlays keep light text in every theme */\n.sd .canvas-shell .text-slate-200{color:#e2e8f0}.sd .canvas-shell .text-slate-300{color:#cbd5e1}\n.sd .canvas-shell .text-slate-400{color:#94a3b8}.sd .canvas-shell .text-cyan-200{color:#a5f3fc}\n.sd .canvas-shell .text-cyan-300{color:#67e8f9}.sd .canvas-shell .text-amber-200{color:#fde68a}\n.sd .canvas-shell .text-amber-300{color:#fcd34d}.sd .canvas-shell .text-rose-300{color:#fda4af}\n.sd .canvas-shell .text-rose-400{color:#fb7185}.sd .canvas-shell .text-emerald-300{color:#6ee7b7}\n.sd .canvas-shell .btn-sci{background:linear-gradient(180deg,rgba(30,41,59,.95),rgba(15,23,42,.98));border-color:rgba(125,211,252,.45)}\n.sd .canvas-shell .border-slate-700,.sd .canvas-shell .border-slate-700\\/80{border-color:rgba(51,65,85,.8)}\n.sd>header,.sd .sd-main,.sd .sd-howto{max-width:1240px;width:100%}.sd .sd-howto{width:100%;max-width:1240px;margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;text-align:left}\n.sd .sd-howto h3{font-family:var(--font-display);color:var(--heading);margin:0 0 8px}\n.sd .sd-howto ol{margin:0 0 8px;padding-left:20px;line-height:1.65}\n.sd .sd-howto p{margin:0;color:var(--text-muted);line-height:1.65}\n/* Fullscreen / expanded: whole original frame fits exactly one viewport, no page scroll,\n   desktop/tablet/mobile (fit approach verified on Evera Escalation Lab). */\n#ceGame:fullscreen,#ceGame.sd-immersive{background:var(--bg);overflow:hidden;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}\n#ceGame:fullscreen{width:100%;height:100%}\n#ceGame.sd-immersive{position:fixed;inset:0;z-index:9999}\n#ceGame:fullscreen .sd,#ceGame.sd-immersive .sd{height:100%;min-height:0;max-width:1600px;margin:0 auto}\n#ceGame:fullscreen .sd-howto,#ceGame.sd-immersive .sd-howto{display:none}\n#ceGame:fullscreen .sd>header,#ceGame.sd-immersive .sd>header{flex:0 0 auto;margin-bottom:6px}\n#ceGame:fullscreen .sd-main,#ceGame.sd-immersive .sd-main{flex:1 1 0;min-height:0;min-width:0;max-width:1600px;width:100%}\n#ceGame:fullscreen .canvas-shell,#ceGame.sd-immersive .canvas-shell{max-width:none;margin:auto}\n#ceGame:fullscreen .sd aside,#ceGame.sd-immersive .sd aside{height:100%;overflow:hidden}\n#ceGame:fullscreen .sd>section,#ceGame.sd-immersive .sd>section{flex:0 0 auto;margin-top:8px}\n@media (max-width:767px){\n#ceGame:fullscreen .sd>header .hidden,#ceGame.sd-immersive .sd>header .hidden{display:none}\n#ceGame:fullscreen #sd-joyBase,#ceGame.sd-immersive #sd-joyBase{width:104px;height:104px}\n#ceGame:fullscreen #sd-touchFire,#ceGame.sd-immersive #sd-touchFire{width:80px;height:80px}\n}\n.sd .sd-bar{height:7px;border-radius:99px;background:rgba(100,116,139,.35);overflow:hidden}.sd .sd-bar>i{display:block;height:100%;border-radius:99px;transition:width .12s}.sd.sd-hc .canvas-shell{filter:contrast(1.25) saturate(1.2)}.sd.sd-hc{--text:#fff;--text-muted:#e2e8f0}.sd input[type=range]{accent-color:var(--link);width:110px}\n.sd .sd-fire-float{position:absolute;right:14px;bottom:14px;z-index:30;width:84px;height:84px;border-radius:9999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;font-family:var(--font-display);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 32% 28%,#fda4af,#e11d48 55%,#881337);border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 28px rgba(225,29,72,.55),inset 0 -8px 16px rgba(0,0,0,.35)}.sd .sd-fire-float b{font-size:17px;letter-spacing:.08em;line-height:1}\n.sd .sd-fire-float span{font-size:9px;font-family:var(--font-body);opacity:.92}\n.sd .sd-fire-float.active{transform:scale(.93);filter:brightness(1.35)}\n.sd .sd-fire-float.hidden{display:none}\n@media (max-width:640px){.sd .sd-fire-float{width:72px;height:72px;right:10px;bottom:10px}}\n\n@media (max-height:520px){\n#ceGame:fullscreen .sd>header,#ceGame.sd-immersive .sd>header{display:none}\n#ceGame:fullscreen #sd-joyBase,#ceGame.sd-immersive #sd-joyBase{width:88px;height:88px}\n#ceGame:fullscreen #sd-touchFire,#ceGame.sd-immersive #sd-touchFire{width:68px;height:68px}\n}\n"; document.head.appendChild(style);
 host.innerHTML=`<div class="sd">
   <!-- Thanh điều khiển phía trên -->
@@ -234,7 +234,7 @@ host.innerHTML=`<div class="sd">
       <div class="border-t border-slate-700/70 pt-2.5 space-y-1.5">
         <div class="flex items-center justify-between"><span class="text-slate-400">${LX.shieldBar}</span><span id="sd-dCombo" class="font-display font-bold text-amber-300">x1</span></div>
         <div class="sd-bar"><i id="sd-dShieldBar" style="width:0%;background:#38bdf8"></i></div>
-        <div class="flex items-center justify-between"><span class="text-slate-400">${LX.energy}</span><span class="text-slate-500">Space</span></div>
+        <div class="flex items-center justify-between"><span class="text-slate-400">${LX.energy}</span><span class="text-slate-500">E</span></div>
         <div class="sd-bar"><i id="sd-dEnergyBar" style="width:0%;background:#f472b6"></i></div>
         <div class="text-slate-400">${LX.radar}</div>
         <canvas id="sd-radar" width="196" height="70" style="width:100%;border-radius:8px;background:rgba(2,6,23,.85)"></canvas>
@@ -514,7 +514,7 @@ host.innerHTML=`<div class="sd">
                 ['PLAYING', 'READY', 'WAVE_CLEAR', 'PAUSED'].includes(app.state)) {
               e.preventDefault();
             }
-            if(e.code==='Space'&&!e.repeat&&app.state==='PLAYING') this.specialQueued=true;
+            if((e.code==='KeyE'||e.code==='KeyK')&&!e.repeat&&app.state==='PLAYING') this.specialQueued=true;
             this.keys.add(e.code);
             if (e.code === 'KeyP' || e.code === 'Escape') {
               app.handlePauseToggle();
@@ -578,15 +578,13 @@ host.innerHTML=`<div class="sd">
             dy = (dy / dist) * maxR;
           }
           this.joyKnob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-          const nx = dist < 6 ? 0 : dx / maxR;
-          const ny = dist < 6 ? 0 : dy / maxR;
-          // Lượng tử hóa nhẹ về 8 hướng khi dùng D-pad cảm giác cho mượt
-          const mag = Math.hypot(nx, ny);
-          if (mag > 0.05) {
-            const angle = Math.atan2(ny, nx);
-            const snapped = Math.round(angle / (Math.PI / 4)) * (Math.PI / 4);
-            this.joyVec.x = Math.cos(snapped) * Math.min(1, mag);
-            this.joyVec.y = Math.sin(snapped) * Math.min(1, mag);
+          // True analog: small dead-zone, then rescaled magnitude (no 8-way snap)
+          const rawMag = Math.hypot(dx, dy) / maxR;
+          if (rawMag > 0.08) {
+            const mag = Math.min(1, (rawMag - 0.08) / 0.92);
+            const inv = mag / Math.max(1e-6, Math.hypot(dx, dy));
+            this.joyVec.x = dx * inv;
+            this.joyVec.y = dy * inv;
           } else {
             this.joyVec.x = 0;
             this.joyVec.y = 0;
@@ -609,7 +607,7 @@ host.innerHTML=`<div class="sd">
         }
         isBoosting(){ return this.keys.has('ShiftLeft')||this.keys.has('ShiftRight'); }
         isFiring() {
-          return this.fireHeld || this.mouse.down || this.keys.has('KeyJ');
+          return this.fireHeld || this.mouse.down || this.keys.has('KeyJ') || this.keys.has('Space');
         }
         clearAll() {
           this.keys.clear();
@@ -812,6 +810,7 @@ host.innerHTML=`<div class="sd">
           const cfg = SECTOR_CONFIG[this.sectorIdx];
 
           this.waveIdx = 0;
+          this.pickAstroScene();
           this.waveQueue = [...cfg.waves[0]];
           this.spawnTimer = 0.8;
           this.sectorScore = 0;
@@ -1163,6 +1162,7 @@ host.innerHTML=`<div class="sd">
             if (this.stateTimer <= 0) {
               const cfg = SECTOR_CONFIG[this.sectorIdx];
               this.waveIdx++;
+              this.pickAstroScene();
               if (this.waveIdx < cfg.waves.length) {
                 this.waveQueue = [...cfg.waves[this.waveIdx]];
                 this.spawnTimer = 0.6;
@@ -1179,6 +1179,8 @@ host.innerHTML=`<div class="sd">
           }
 
           this.runTime += dt;
+          if (this.astroScene && this.time - this.astroScene.born > 28) this.pickAstroScene();
+          if (this.astroFade < 1) this.astroFade = Math.min(1, this.astroFade + dt / 1.6);
           if (this.comboTimer > 0) { this.comboTimer -= dt; if (this.comboTimer <= 0) this.combo = 0; }
           if (input.specialQueued) { input.specialQueued = false; this.fireNova(); }
           if (this.warpTimer > 0) this.warpTimer -= dt;
@@ -1255,22 +1257,24 @@ host.innerHTML=`<div class="sd">
           if (p.invulnTimer > 0) p.invulnTimer -= dt;
 
           const mv = input.getMoveVector();
-          const boosting = input.isBoosting() && Math.hypot(mv.x, mv.y) > 0.08;
-          const accel = boosting ? 1250 : 760;
-          const maxSpeed = boosting ? 400 : 265;
+          const mvMag = Math.min(1, Math.hypot(mv.x, mv.y));
+          const boosting = input.isBoosting() && mvMag > 0.08;
+          const maxSpeed = boosting ? 400 : 278;
           if (boosting && !reducedMotion) this.addParticles(p.x, p.y + 10, 1, ['#67e8f9'], 40);
-          p.thrusting = Math.hypot(mv.x, mv.y) > 0.08;
-
-          if (p.thrusting) {
-            p.vx += mv.x * accel * dt;
-            p.vy += mv.y * accel * dt;
-            if (!input.mouse.active) p.angle = Math.atan2(mv.y, mv.x);
-          }
-          if (input.mouse.active) p.angle = Math.atan2(input.mouse.y - p.y, input.mouse.x - p.x); else {
-            const damping = Math.pow(0.06, dt);
-            p.vx *= damping;
-            p.vy *= damping;
-          }
+          p.thrusting = mvMag > 0.08;
+          // Critically-damped velocity steering: fast response, no drift,
+          // identical feel with keyboard, joystick, with or without mouse.
+          const steerK = 1 - Math.exp(-(p.thrusting ? (boosting ? 9.5 : 11.5) : 13.5) * dt);
+          p.vx += (mv.x * maxSpeed - p.vx) * steerK;
+          p.vy += (mv.y * maxSpeed - p.vy) * steerK;
+          // Smooth shortest-arc turning toward aim / move direction
+          let targetAngle = p.angle;
+          if (input.mouse.active) targetAngle = Math.atan2(input.mouse.y - p.y, input.mouse.x - p.x);
+          else if (p.thrusting) targetAngle = Math.atan2(mv.y, mv.x);
+          let dAng = targetAngle - p.angle;
+          while (dAng > Math.PI) dAng -= Math.PI * 2;
+          while (dAng < -Math.PI) dAng += Math.PI * 2;
+          p.angle += dAng * (1 - Math.exp(-16 * dt));
 
           // Trường hấp dẫn (Gravity Anomaly)
           for (const g of this.gravityZones) {
@@ -1766,6 +1770,53 @@ host.innerHTML=`<div class="sd">
 
         // Systematic astronomical backdrop per sector: real named bodies,
         // deterministic layout, gentle parallax, never obscures gameplay.
+
+        // 29 real astronomical objects; backdrop scene is re-rolled randomly
+        // (hero + companions) every sector / wave / ~28s with a crossfade.
+        ASTRO_CATALOG: [
+          ['sun','Mặt Trời','Sun','Soleil','star','#fef9c3','#f59e0b'],
+          ['mercury','Sao Thủy','Mercury','Mercure','rocky','#e7e5e4','#57534e'],
+          ['venus','Sao Kim','Venus','Vénus','swirl','#fde68a','#b45309'],
+          ['earth','Trái Đất','Earth','Terre','earth','#7dd3fc','#1d4ed8'],
+          ['mars','Sao Hỏa','Mars','Mars','rocky','#fdba74','#9a3412'],
+          ['jupiter','Sao Mộc','Jupiter','Jupiter','gas','#fde68a','#92400e'],
+          ['saturn','Sao Thổ','Saturn','Saturne','ring','#fef3c7','#b45309'],
+          ['uranus','Sao Thiên Vương','Uranus','Uranus','ring2','#a5f3fc','#0e7490'],
+          ['neptune','Sao Hải Vương','Neptune','Neptune','swirl','#93c5fd','#1e3a8a'],
+          ['pluto','Sao Diêm Vương','Pluto','Pluton','rocky','#fde68a','#78716c'],
+          ['ceres','Ceres','Ceres','Cérès','rocky','#d6d3d1','#57534e'],
+          ['vesta','Vesta','Vesta','Vesta','rocky','#fde68a','#92400e'],
+          ['moon','Mặt Trăng','Moon','Lune','rocky','#f8fafc','#64748b'],
+          ['europa','Europa','Europa','Europe','ice','#fef9c3','#a16207'],
+          ['io','Io','Io','Io','rocky','#fde047','#a16207'],
+          ['ganymede','Ganymede','Ganymede','Ganymède','ice','#e7e5e4','#78716c'],
+          ['titan','Titan','Titan','Titan','swirl','#fdba74','#9a3412'],
+          ['enceladus','Enceladus','Enceladus','Encelade','ice','#f0f9ff','#7dd3fc'],
+          ['triton','Triton','Triton','Triton','ice','#fbcfe8','#9d174d'],
+          ['charon','Charon','Charon','Charon','rocky','#e7e5e4','#57534e'],
+          ['halley','Sao chổi Halley','Halley’s Comet','Comète de Halley','comet','#f8fafc','#38bdf8'],
+          ['orion','Tinh vân Orion','Orion Nebula','Nébuleuse d’Orion','nebula','#f9a8d4','#7c3aed'],
+          ['pleiades','Cụm sao Tua Rua','Pleiades','Pléiades','cluster','#bae6fd','#2563eb'],
+          ['andromeda','Thiên hà Andromeda','Andromeda Galaxy','Galaxie d’Andromède','galaxy','#fda4af','#7c2d12'],
+          ['milkyway','Dải Ngân Hà','Milky Way','Voie lactée','galaxy','#e0e7ff','#4338ca'],
+          ['redgiant','Sao khổng lồ đỏ','Red giant','Géante rouge','star','#fecaca','#991b1b'],
+          ['whitedwarf','Sao lùn trắng','White dwarf','Naine blanche','star','#ffffff','#93c5fd'],
+          ['pulsar','Sao xung','Pulsar','Pulsar','pulsar','#e0f2fe','#0284c7'],
+          ['blackhole','Hố đen','Black hole','Trou noir','blackhole','#fde68a','#7c2d12']
+        ],
+        pickAstroScene() {
+          const cat = this.ASTRO_CATALOG;
+          const prevHero = this.astroScene ? this.astroScene.hero : -1;
+          let hero = Math.floor(Math.random() * cat.length);
+          if (hero === prevHero) hero = (hero + 1 + Math.floor(Math.random() * (cat.length - 1))) % cat.length;
+          const used = new Set([hero]); const comps = [];
+          while (comps.length < 3) { const i = Math.floor(Math.random() * cat.length); if (!used.has(i)) { used.add(i); comps.push(i); } }
+          const slots = [[798,126],[152,118],[818,428],[140,438]];
+          const order = slots.map((_, i) => i).sort(() => Math.random() - 0.5);
+          this.astroPrev = this.astroScene || null;
+          this.astroFade = this.astroPrev ? 0 : 1;
+          this.astroScene = { hero, comps, heroSlot: order[0], compSlots: order.slice(1), born: this.time };
+        },
         drawAstro(cfg) {
           const W = GAME_CONFIG.width, H = GAME_CONFIG.height;
           const px = this.player ? (this.player.x - W/2) * 0.012 : 0;
@@ -1871,62 +1922,102 @@ host.innerHTML=`<div class="sd">
             ctx.strokeStyle = grad; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 130, y - 34); ctx.stroke();
             ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI*2); ctx.fill();
           };
+          const cat = this.ASTRO_CATALOG;
+          if (!this.astroScene) this.pickAstroScene();
+          const nameOf = (o) => LANG === 'vi' ? o[1] : LANG === 'fr' ? o[3] : o[2];
+          const drawObject = (idx, x, y, R, hero) => {
+            const o = cat[idx], kind = o[4], nm = nameOf(o);
+            if (kind === 'earth' && hero) { earthMoon(x, y); return; }
+            if (kind === 'nebula') {
+              [[0,0,R*1.9,'236,72,153'],[-R*0.7,R*0.3,R*1.3,'168,85,247'],[R*0.7,-R*0.3,R*1.4,'56,189,248']].forEach(n => {
+                const g = ctx.createRadialGradient(x+n[0], y+n[1], 6, x+n[0], y+n[1], n[2]);
+                g.addColorStop(0, 'rgba(' + n[3] + ',0.26)'); g.addColorStop(1, 'rgba(' + n[3] + ',0)');
+                ctx.fillStyle = g; ctx.fillRect(x-R*2.2, y-R*2.2, R*4.4, R*4.4); });
+              cluster(x, y, hero ? 70 : 30, R*1.1, '#e9d5ff'); label2(nm, x, y + R*1.35); return;
+            }
+            if (kind === 'galaxy') {
+              ctx.save(); ctx.translate(x, y); ctx.rotate(-0.5);
+              for (let arm = 0; arm < 2; arm++) for (let i = 0; i < 80; i++) {
+                const t2 = i / 80, a = arm * Math.PI + t2 * 4.2, rr = 5 + t2 * R * 1.7;
+                ctx.globalAlpha = 0.6 * (1 - t2) + 0.08; ctx.fillStyle = i % 6 ? o[5] : '#bae6fd';
+                ctx.beginPath(); ctx.arc(Math.cos(a)*rr, Math.sin(a)*rr*0.42, 1 + (1-t2)*2.2, 0, Math.PI*2); ctx.fill(); }
+              ctx.restore(); ctx.globalAlpha = 1; label2(nm, x, y + R*1.15); return;
+            }
+            if (kind === 'cluster') { cluster(x, y, hero ? 90 : 40, R*1.2, o[5]); label2(nm, x, y + R*1.3); return; }
+            if (kind === 'comet') {
+              const grad = ctx.createLinearGradient(x, y, x + R*2.6, y - R*0.8);
+              grad.addColorStop(0, 'rgba(186,230,253,0.9)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+              ctx.strokeStyle = grad; ctx.lineWidth = Math.max(3, R*0.14); ctx.lineCap = 'round';
+              ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + R*2.6, y - R*0.8); ctx.stroke();
+              body(x, y, R*0.42, o[5], o[6], nm); return;
+            }
+            if (kind === 'pulsar') {
+              const a = this.time * 1.6;
+              ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+              const bg = ctx.createLinearGradient(-R*2.4, 0, R*2.4, 0);
+              bg.addColorStop(0, 'rgba(125,211,252,0)'); bg.addColorStop(0.5, 'rgba(224,242,254,0.75)'); bg.addColorStop(1, 'rgba(125,211,252,0)');
+              ctx.fillStyle = bg; ctx.beginPath();
+              ctx.moveTo(-R*2.4, -3); ctx.lineTo(0, -R*0.16); ctx.lineTo(R*2.4, -3); ctx.lineTo(R*2.4, 3); ctx.lineTo(0, R*0.16); ctx.lineTo(-R*2.4, 3);
+              ctx.closePath(); ctx.fill(); ctx.restore();
+              body(x, y, R*0.4, o[5], o[6], nm); return;
+            }
+            if (kind === 'blackhole') {
+              ctx.save(); ctx.translate(x, y); ctx.rotate(-0.28);
+              for (let i = 0; i < 90; i++) { const a = seed(i) * Math.PI * 2, rr = R*0.75 + seed(i*2) * R*0.85;
+                ctx.globalAlpha = 0.2 + seed(i*3)*0.6; ctx.fillStyle = i % 3 ? '#fcd34d' : '#fdba74';
+                ctx.fillRect(Math.cos(a)*rr, Math.sin(a)*rr*0.34, 2.4, 1.6); }
+              ctx.restore(); ctx.globalAlpha = 1;
+              ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(x, y, R*0.52, 0, Math.PI*2); ctx.fill();
+              ctx.strokeStyle = 'rgba(253,224,71,0.9)'; ctx.lineWidth = 2.4;
+              ctx.beginPath(); ctx.arc(x, y, R*0.56, 0, Math.PI*2); ctx.stroke();
+              label2(nm, x, y + R*1.25); return;
+            }
+            if (kind === 'ring' || kind === 'ring2') {
+              const tilt = kind === 'ring' ? -0.24 : 0.5;
+              ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+              ctx.strokeStyle = 'rgba(226,232,240,0.35)'; ctx.lineWidth = Math.max(3, R*0.12);
+              ctx.beginPath(); ctx.ellipse(0, 0, R*1.95, R*0.55, 0, Math.PI, Math.PI*2); ctx.stroke(); ctx.restore();
+              body(x, y, R, o[5], o[6], nm);
+              ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+              ctx.strokeStyle = kind === 'ring' ? 'rgba(253,230,138,0.75)' : 'rgba(165,243,252,0.7)';
+              ctx.lineWidth = Math.max(4, R*0.16);
+              ctx.beginPath(); ctx.ellipse(0, 0, R*1.95, R*0.55, 0, 0.08*Math.PI, 0.92*Math.PI); ctx.stroke();
+              ctx.lineWidth = Math.max(2, R*0.07);
+              ctx.beginPath(); ctx.ellipse(0, 0, R*2.3, R*0.66, 0, 0.08*Math.PI, 0.92*Math.PI); ctx.stroke(); ctx.restore();
+              return;
+            }
+            body(x, y, R, o[5], o[6], nm);
+            if (kind === 'gas' || kind === 'swirl') { // bands / cloud swirls + Great Red Spot for Jupiter
+              ctx.save(); ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI*2); ctx.clip();
+              for (let i = 0; i < 6; i++) { ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.13)' : 'rgba(120,53,15,0.16)';
+                ctx.fillRect(x - R, y - R + i * R * 0.34, R*2, R*0.17); }
+              if (o[0] === 'jupiter') { ctx.fillStyle = 'rgba(220,38,38,0.75)';
+                ctx.beginPath(); ctx.ellipse(x + R*0.35, y + R*0.3, R*0.3, R*0.17, 0, 0, Math.PI*2); ctx.fill(); }
+              ctx.restore();
+            }
+            if (kind === 'ice') { // cracks / geysers hint
+              ctx.save(); ctx.strokeStyle = 'rgba(125,211,252,0.55)'; ctx.lineWidth = 1.3;
+              for (let i = 0; i < 5; i++) { ctx.beginPath();
+                ctx.moveTo(x - R*0.7 + seed(i+x)*R*0.5, y - R*0.6 + seed(i+y)*R*1.1);
+                ctx.lineTo(x + seed(i*3+x)*R*0.7, y - R*0.4 + seed(i*5+y)*R*0.9); ctx.stroke(); }
+              ctx.restore();
+            }
+          };
+          const slots = [[798,126],[152,118],[818,428],[140,438]];
+          const drawScene = (sc, alpha) => {
+            if (!sc || alpha <= 0) return;
+            ctx.save(); ctx.globalAlpha = alpha;
+            const hs = slots[sc.heroSlot];
+            drawObject(sc.hero, hs[0] - px, hs[1] - py, 54, true);
+            sc.comps.forEach((ci, i) => { const cs = slots[sc.compSlots[i]];
+              drawObject(ci, cs[0] - px*1.5, cs[1] - py*1.5, 20 + (i % 2) * 7, false); });
+            cluster(480, 486, 22, 90, '#bae6fd');
+            ctx.restore();
+          };
           ctx.save();
-          if (cfg.id === 0) { // Earth orbit: Sun glow, Earth, Moon
-            const sg = ctx.createRadialGradient(-60, 60, 10, -60, 60, 340);
-            sg.addColorStop(0, 'rgba(253,224,71,0.50)'); sg.addColorStop(0.35, 'rgba(251,191,36,0.16)'); sg.addColorStop(1, 'rgba(251,191,36,0)');
-            ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
-            earthMoon(800 - px, 128 - py);
-            cluster(180, 470, 26, 70, '#bae6fd');
-          } else if (cfg.id === 1) { // Asteroid belt: Ceres, Vesta, belt band
-            ctx.save(); ctx.translate(W/2 - px, 300 - py); ctx.rotate(-0.10);
-            for (let i = 0; i < 150; i++) {
-              const x = (seed(i) - 0.5) * W * 1.15, y = (seed(i*2) - 0.5) * 92 + Math.sin(x*0.004)*16;
-              ctx.globalAlpha = 0.18 + seed(i*3)*0.5; ctx.fillStyle = i % 5 ? '#a8a29e' : '#fcd34d';
-              ctx.beginPath(); ctx.arc(x, y, 0.8 + seed(i*4)*2.4, 0, Math.PI*2); ctx.fill();
-            }
-            ctx.restore(); ctx.globalAlpha = 1;
-            body(150 - px, 96 - py, 26, '#d6d3d1', '#57534e', 'Ceres');
-            body(838 - px*1.3, 430 - py*1.3, 17, '#fde68a', '#92400e', 'Vesta');
-            comet(0.020, 90, 'rgba(253,224,71,0.75)');
-          } else if (cfg.id === 2) { // Nebula: layered clouds, cluster, young stars
-            [[240,150,190,'168,85,247'],[700,120,230,'56,189,248'],[520,430,260,'236,72,153'],[120,440,160,'52,211,153']].forEach((n, i) => {
-              const g = ctx.createRadialGradient(n[0]-px*(1+i*0.3), n[1]-py, 8, n[0]-px*(1+i*0.3), n[1]-py, n[2]);
-              g.addColorStop(0, 'rgba(' + n[3] + ',0.20)'); g.addColorStop(0.6, 'rgba(' + n[3] + ',0.08)'); g.addColorStop(1, 'rgba(' + n[3] + ',0)');
-              ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-            });
-            cluster(480, 210, 90, 150, '#e9d5ff');
-            cluster(150, 90, 34, 60, '#a5f3fc');
-            body(856 - px, 452 - py, 20, '#fda4af', '#9f1239', '');
-          } else if (cfg.id === 3) { // Saturn frontier: rings + Titan + ring particles
-            const sx = 770 - px, sy = 128 - py;
-            ctx.save(); ctx.translate(sx, sy); ctx.rotate(-0.24);
-            for (let i = 0; i < 110; i++) {
-              const a = seed(i) * Math.PI * 2, rr = 74 + seed(i*2) * 58;
-              ctx.globalAlpha = 0.15 + seed(i*3)*0.55; ctx.fillStyle = i % 4 ? '#fde68a' : '#e2e8f0';
-              ctx.fillRect(Math.cos(a)*rr, Math.sin(a)*rr*0.30, 2, 1.4);
-            }
-            ctx.restore(); ctx.globalAlpha = 1;
-            body(sx, sy, 52, '#fef3c7', '#b45309', NM.saturn);
-            ctx.save(); ctx.translate(sx, sy); ctx.rotate(-0.24);
-            ctx.strokeStyle = 'rgba(253,230,138,0.55)'; ctx.lineWidth = 7;
-            ctx.beginPath(); ctx.ellipse(0, 0, 104, 30, 0, 0.15*Math.PI, 0.85*Math.PI); ctx.stroke(); ctx.restore();
-            body(150 - px*1.4, 420 - py*1.4, 19, '#fdba74', '#9a3412', 'Titan');
-            cluster(220, 100, 30, 66, '#fef9c3');
-          } else { // Alien stronghold (fictional): distant galaxy, red giant
-            ctx.save(); ctx.translate(190 - px, 118 - py); ctx.rotate(-0.5);
-            for (let arm = 0; arm < 2; arm++) for (let i = 0; i < 70; i++) {
-              const t2 = i / 70, a = arm * Math.PI + t2 * 4.2, rr = 6 + t2 * 86;
-              ctx.globalAlpha = 0.55 * (1 - t2) + 0.08; ctx.fillStyle = i % 6 ? '#fda4af' : '#bae6fd';
-              ctx.beginPath(); ctx.arc(Math.cos(a)*rr, Math.sin(a)*rr*0.42, 1 + (1-t2)*2, 0, Math.PI*2); ctx.fill();
-            }
-            ctx.restore(); ctx.globalAlpha = 1;
-            ctx.fillStyle = 'rgba(226,232,240,0.55)'; ctx.font = '600 10px sans-serif'; ctx.textAlign = 'center';
-            label2(NM.galaxy, 190 - px, 196 - py);
-            body(838 - px, 446 - py, 40, '#fecaca', '#991b1b', NM.giant);
-            comet(0.016, 470, 'rgba(253,164,175,0.8)');
-            cluster(700, 90, 36, 72, '#fecdd3');
-          }
+          const fade = this.astroFade == null ? 1 : this.astroFade;
+          if (fade < 1 && this.astroPrev) drawScene(this.astroPrev, 1 - fade);
+          drawScene(this.astroScene, fade);
           ctx.restore();
         },
         drawBackdropPlanet(cfg) {
@@ -2223,5 +2314,6 @@ host.innerHTML=`<div class="sd">
       })();
 
 })();
+
 
 
