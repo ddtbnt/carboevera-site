@@ -2,10 +2,13 @@
 (function(){
 'use strict';
 var LANG=(document.documentElement.lang||'en').slice(0,2); if(['vi','en','fr'].indexOf(LANG)<0)LANG='en';
-var LALL={"vi": {"subtitle": "Vệ Binh Vũ Trụ", "lore": "Thiên văn", "soundOn": "Âm thanh: BẬT", "soundOff": "Âm thanh: TẮT", "pauseP": "Tạm dừng (P)", "resumeP": "Tiếp tục (P)", "menu": "Menu", "score": "Điểm", "best": "Kỷ lục", "lives": "Mạng", "sector": "Khu vực", "badge": "ARCADE VŨ TRỤ • MÔ PHỎNG GAMEPLAY", "intro1": "Điều khiển phi thuyền, bắn hạ UFO và bảo vệ", "station": "Trạm Chỉ huy Quỹ đạo", "intro2": "trước Mẫu hạm ngoài hành tinh.", "sectorLabel": "KHU VỰC:", "play": "CHƠI NGAY", "guideBtn": "Hướng dẫn & Mẹo", "keysMove": "WASD / Mũi tên:", "fly": "Bay 360°", "fireKey": "Space / J:", "fireHold": "Bắn (giữ)", "pauseKey": "P / Esc:", "pauseWord": "Tạm dừng", "restartKey": "R:", "restartWord": "Chơi lại", "tip": "Mẹo: Không đứng yên khi Blaster ngắm bắn; ưu tiên hạ Speed UFO; giữ Khiên cho wave dày hoặc Boss.", "loreTitle": "Kiến thức thiên văn (Bối cảnh tham khảo)", "lore1a": "Quỹ đạo Trái Đất & Vành đai thiên thạch:", "lore1b": "Khối đá/kim loại trôi dạt; tốc độ và khoảng cách trong game là mô phỏng arcade.", "lore2a": "Tinh vân & Sao Thổ:", "lore2b": "Đám mây khí bụi khuếch tán ánh sáng và hệ thống vành đai băng-đá đặc trưng.", "ready": "Chuẩn bị chiến đấu", "pausedTitle": "TẠM DỪNG", "pausedDesc": "Âm thanh được tắt trong lúc tạm dừng.", "resume": "Tiếp tục", "retry": "Chơi lại", "clearBadge": "Hoàn thành khu vực", "sectorTotal": "Tổng điểm khu vực", "nextSector": "KHU VỰC TIẾP THEO ▶", "endBadgeDefault": "Nhiệm vụ kết thúc", "endSubDefault": "Phi thuyền đã hết mạng phòng thủ.", "finalScore": "Điểm cuối cùng:", "bestLabel": "Kỷ lục (HI-SCORE):", "retryR": "Chơi lại (R)", "toMenu": "Về Menu", "scoreFull": "Điểm số", "bestFull": "Kỷ lục (HI-SCORE)", "wave": "Đợt (Wave)", "ufoLeft": "UFO còn lại", "weapon": "Vũ khí", "multi": "Đa tia", "shield": "Khiên", "warp": "Làm chậm", "status": "Trạng thái", "fireHoldTouch": "Giữ bắn", "off": "Tắt", "sectorWord": "KHU VỰC", "cleared": "SẠCH BÓNG", "bossWarn": "CẢNH BÁO: MẪU HẠM UFO", "waveWord": "WAVE", "incoming": "INCOMING", "waveClear": "CLEAR", "shieldBreak": "SHIELD BREAK", "stationHit": "STATION -6%", "endBadgeLose": "Hết mạng phòng thủ", "endSubLose": "Hạm đội UFO đã vượt qua tuyến phòng thủ quỹ đạo.", "endBadgeWin": "Chiến dịch hoàn tất", "endSubWin": "Bạn đã đánh bại Mẫu hạm UFO và bảo vệ thành công Trạm Chỉ huy Quỹ đạo!", "fullscreen": "Toàn màn hình", "exitFullscreen": "Thoát toàn màn hình", "boardAria": "Sân chơi Stardust Defender", "joyAria": "Cần điều khiển cảm ứng", "fireAria": "Giữ để bắn", "howTitle": "Cách chơi", "how": ["Chọn khu vực rồi bấm CHƠI NGAY. Bay bằng WASD / phím mũi tên hoặc cần cảm ứng; giữ Space / J hoặc nút FIRE để bắn.", "Bắn hạ mọi UFO trong từng đợt, né đạn, thiên thạch và vùng năng lượng nguy hiểm; nhặt vật phẩm để nâng vũ khí, khiên, đa tia hoặc làm chậm thời gian.", "Giữ Trạm Chỉ huy Quỹ đạo không bị UFO xâm nhập quá sâu, hoàn thành 5 khu vực và đánh bại Mẫu hạm UFO ở khu vực cuối.", "P / Esc tạm dừng, R chơi lại, F toàn màn hình. Trên điện thoại dùng cần cảm ứng bên trái và nút FIRE bên phải."], "howNote": "Quỹ đạo Trái Đất, vành đai thiên thạch, tinh vân và vành đai Sao Thổ là những nơi có thật; UFO và Mẫu hạm là hư cấu, còn tốc độ và khoảng cách trong game là mô phỏng arcade đơn giản hóa.", "sectors": [["Quỹ đạo Trái Đất", "Earth Orbit — Làm quen di chuyển, bắn và né UFO."], ["Vành đai Thiên thạch", "Asteroid Belt — Nhiều thiên thạch trôi và mảnh kim loại."], ["Vùng Tinh vân", "Nebula Zone — Mây khí khuếch tán làm giảm tầm nhìn."], ["Biên giới Sao Thổ", "Saturn Frontier — Trường hấp dẫn làm lệch quỹ đạo."], ["Căn cứ Ngoài hành tinh", "Alien Stronghold — Đánh bại Mẫu hạm UFO!"]], "powerups": ["Lõi năng lượng", "Khiên năng lượng", "Đa tia", "Bom Nova", "Làm chậm thời gian", "Thêm mạng"]}, "en": {"subtitle": "Guardian of the Universe", "lore": "Astronomy", "soundOn": "Sound: ON", "soundOff": "Sound: OFF", "pauseP": "Pause (P)", "resumeP": "Resume (P)", "menu": "Menu", "score": "Score", "best": "Best", "lives": "Lives", "sector": "Sector", "badge": "SPACE ARCADE • GAMEPLAY SIMULATION", "intro1": "Pilot your ship, shoot down UFOs and defend the", "station": "Orbital Command Station", "intro2": "against the alien Mothership.", "sectorLabel": "SECTOR:", "play": "PLAY NOW", "guideBtn": "Guide & Tips", "keysMove": "WASD / Arrows:", "fly": "Fly 360°", "fireKey": "Space / J:", "fireHold": "Shoot (hold)", "pauseKey": "P / Esc:", "pauseWord": "Pause", "restartKey": "R:", "restartWord": "Restart", "tip": "Tip: Keep moving while a Blaster aims; take out Speed UFOs first; save your Shield for dense waves or the Boss.", "loreTitle": "Astronomy notes (background reference)", "lore1a": "Earth Orbit & the Asteroid Belt:", "lore1b": "Drifting rock and metal; speeds and distances in the game are an arcade simulation.", "lore2a": "Nebulae & Saturn:", "lore2b": "Diffuse gas-and-dust clouds that scatter light, and Saturn's signature ice-and-rock ring system.", "ready": "Get ready", "pausedTitle": "PAUSED", "pausedDesc": "Sound is muted while paused.", "resume": "Resume", "retry": "Retry", "clearBadge": "Sector complete", "sectorTotal": "Sector score", "nextSector": "NEXT SECTOR ▶", "endBadgeDefault": "Mission over", "endSubDefault": "Your ship has run out of lives.", "finalScore": "Final score:", "bestLabel": "Best (HI-SCORE):", "retryR": "Retry (R)", "toMenu": "Back to Menu", "scoreFull": "Score", "bestFull": "Best (HI-SCORE)", "wave": "Wave", "ufoLeft": "UFOs left", "weapon": "Weapon", "multi": "Multi-laser", "shield": "Shield", "warp": "Time warp", "status": "Status", "fireHoldTouch": "Hold to fire", "off": "Off", "sectorWord": "SECTOR", "cleared": "CLEAR", "bossWarn": "WARNING: UFO MOTHERSHIP", "waveWord": "WAVE", "incoming": "INCOMING", "waveClear": "CLEAR", "shieldBreak": "SHIELD BREAK", "stationHit": "STATION -6%", "endBadgeLose": "Out of lives", "endSubLose": "The UFO fleet broke through the orbital defense line.", "endBadgeWin": "Campaign complete", "endSubWin": "You defeated the UFO Mothership and saved the Orbital Command Station!", "fullscreen": "Fullscreen", "exitFullscreen": "Exit fullscreen", "boardAria": "Stardust Defender playfield", "joyAria": "Touch joystick", "fireAria": "Hold to fire", "howTitle": "How to play", "how": ["Pick a sector and press PLAY NOW. Fly with WASD / arrow keys or the touch joystick; hold Space / J or the FIRE button to shoot.", "Shoot down every UFO in each wave, dodge bullets, asteroids and hazard zones, and collect power-ups for weapon upgrades, shields, multi-laser or time warp.", "Keep UFOs from diving too deep toward the Orbital Command Station, clear all 5 sectors and defeat the UFO Mothership in the final sector.", "P / Esc pauses, R restarts, F toggles fullscreen. On phones, use the joystick on the left and the FIRE button on the right."], "howNote": "Earth orbit, the asteroid belt, nebulae and Saturn's rings are real places; the UFOs and Mothership are fiction, and speeds and distances in the game are a simplified arcade simulation.", "sectors": [["Earth Orbit", "Learn to move, shoot and dodge UFOs."], ["Asteroid Belt", "Drifting asteroids and metal fragments."], ["Nebula Zone", "Diffuse gas clouds reduce visibility."], ["Saturn Frontier", "Gravity fields bend your flight path."], ["Alien Stronghold", "Defeat the UFO Mothership!"]], "powerups": ["Energy Core", "Energy Shield", "Multi-Laser", "Nova Bomb", "Time Warp", "Extra Life"]}, "fr": {"subtitle": "Gardien de l'univers", "lore": "Astronomie", "soundOn": "Son : ACTIVÉ", "soundOff": "Son : COUPÉ", "pauseP": "Pause (P)", "resumeP": "Reprendre (P)", "menu": "Menu", "score": "Score", "best": "Record", "lives": "Vies", "sector": "Secteur", "badge": "ARCADE SPATIALE • SIMULATION DE JEU", "intro1": "Pilote ton vaisseau, abats les OVNI et défends la", "station": "Station de commandement orbitale", "intro2": "contre le Vaisseau-mère extraterrestre.", "sectorLabel": "SECTEUR :", "play": "JOUER", "guideBtn": "Guide et astuces", "keysMove": "WASD / Flèches :", "fly": "Voler à 360°", "fireKey": "Espace / J :", "fireHold": "Tirer (maintenir)", "pauseKey": "P / Échap :", "pauseWord": "Pause", "restartKey": "R :", "restartWord": "Recommencer", "tip": "Astuce : bouge sans cesse pendant qu'un Blaster vise ; élimine d'abord les OVNI Speed ; garde ton bouclier pour les vagues denses ou le Boss.", "loreTitle": "Notes d'astronomie (contexte de référence)", "lore1a": "Orbite terrestre et ceinture d'astéroïdes :", "lore1b": "Roches et métaux dérivants ; les vitesses et distances du jeu sont une simulation arcade.", "lore2a": "Nébuleuses et Saturne :", "lore2b": "Nuages diffus de gaz et de poussière qui dispersent la lumière, et le système d'anneaux de glace et de roche de Saturne.", "ready": "Prépare-toi au combat", "pausedTitle": "PAUSE", "pausedDesc": "Le son est coupé pendant la pause.", "resume": "Reprendre", "retry": "Rejouer", "clearBadge": "Secteur terminé", "sectorTotal": "Score du secteur", "nextSector": "SECTEUR SUIVANT ▶", "endBadgeDefault": "Mission terminée", "endSubDefault": "Ton vaisseau n'a plus de vies.", "finalScore": "Score final :", "bestLabel": "Record (HI-SCORE) :", "retryR": "Rejouer (R)", "toMenu": "Retour au menu", "scoreFull": "Score", "bestFull": "Record (HI-SCORE)", "wave": "Vague", "ufoLeft": "OVNI restants", "weapon": "Arme", "multi": "Multi-laser", "shield": "Bouclier", "warp": "Ralentissement", "status": "État", "fireHoldTouch": "Maintenir pour tirer", "off": "Arrêt", "sectorWord": "SECTEUR", "cleared": "NETTOYÉ", "bossWarn": "ALERTE : VAISSEAU-MÈRE OVNI", "waveWord": "VAGUE", "incoming": "EN APPROCHE", "waveClear": "TERMINÉE", "shieldBreak": "BOUCLIER BRISÉ", "stationHit": "STATION -6 %", "endBadgeLose": "Plus de vies", "endSubLose": "La flotte OVNI a franchi la ligne de défense orbitale.", "endBadgeWin": "Campagne terminée", "endSubWin": "Tu as vaincu le Vaisseau-mère OVNI et sauvé la Station de commandement orbitale !", "fullscreen": "Plein écran", "exitFullscreen": "Quitter le plein écran", "boardAria": "Terrain de jeu Stardust Defender", "joyAria": "Joystick tactile", "fireAria": "Maintenir pour tirer", "howTitle": "Comment jouer", "how": ["Choisis un secteur et appuie sur JOUER. Vole avec WASD / les flèches ou le joystick tactile ; maintiens Espace / J ou le bouton FIRE pour tirer.", "Abats tous les OVNI de chaque vague, esquive les tirs, les astéroïdes et les zones dangereuses, et ramasse les bonus : arme améliorée, bouclier, multi-laser ou ralentissement.", "Empêche les OVNI de plonger trop profondément vers la Station de commandement orbitale, termine les 5 secteurs et vaincs le Vaisseau-mère OVNI dans le dernier secteur.", "P / Échap met en pause, R recommence, F bascule le plein écran. Sur téléphone, utilise le joystick à gauche et le bouton FIRE à droite."], "howNote": "L'orbite terrestre, la ceinture d'astéroïdes, les nébuleuses et les anneaux de Saturne sont des lieux réels ; les OVNI et le Vaisseau-mère sont fictifs, et les vitesses et distances du jeu sont une simulation arcade simplifiée.", "sectors": [["Orbite terrestre", "Apprends à te déplacer, tirer et éviter les OVNI."], ["Ceinture d'astéroïdes", "Astéroïdes dérivants et fragments métalliques."], ["Zone de nébuleuse", "Les nuages de gaz diffus réduisent la visibilité."], ["Frontière de Saturne", "Les champs de gravité dévient ta trajectoire."], ["Bastion extraterrestre", "Bats le Vaisseau-mère OVNI !"]], "powerups": ["Noyau d'énergie", "Bouclier d'énergie", "Multi-laser", "Bombe Nova", "Ralentissement temporel", "Vie supplémentaire"]}};
+var LALL={"vi": {"subtitle": "Vệ Binh Vũ Trụ", "lore": "Thiên văn", "soundOn": "Âm thanh: BẬT", "soundOff": "Âm thanh: TẮT", "pauseP": "Tạm dừng (P)", "resumeP": "Tiếp tục (P)", "menu": "Menu", "score": "Điểm", "best": "Kỷ lục", "lives": "Mạng", "sector": "Khu vực", "badge": "ARCADE VŨ TRỤ • MÔ PHỎNG GAMEPLAY", "intro1": "Điều khiển phi thuyền, bắn hạ UFO và bảo vệ", "station": "Trạm Chỉ huy Quỹ đạo", "intro2": "trước Mẫu hạm ngoài hành tinh.", "sectorLabel": "KHU VỰC:", "play": "CHƠI NGAY", "guideBtn": "Hướng dẫn & Mẹo", "keysMove": "WASD / Mũi tên:", "fly": "Bay 360°", "fireKey": "Chuột / J:", "fireHold": "Bắn (giữ)", "pauseKey": "P / Esc:", "pauseWord": "Tạm dừng", "restartKey": "R:", "restartWord": "Chơi lại", "tip": "Mẹo: Không đứng yên khi Blaster ngắm bắn; ưu tiên hạ Speed UFO; giữ Khiên cho wave dày hoặc Boss.", "loreTitle": "Kiến thức thiên văn (Bối cảnh tham khảo)", "lore1a": "Quỹ đạo Trái Đất & Vành đai thiên thạch:", "lore1b": "Khối đá/kim loại trôi dạt; tốc độ và khoảng cách trong game là mô phỏng arcade.", "lore2a": "Tinh vân & Sao Thổ:", "lore2b": "Đám mây khí bụi khuếch tán ánh sáng và hệ thống vành đai băng-đá đặc trưng.", "ready": "Chuẩn bị chiến đấu", "pausedTitle": "TẠM DỪNG", "pausedDesc": "Âm thanh được tắt trong lúc tạm dừng.", "resume": "Tiếp tục", "retry": "Chơi lại", "clearBadge": "Hoàn thành khu vực", "sectorTotal": "Tổng điểm khu vực", "nextSector": "KHU VỰC TIẾP THEO ▶", "endBadgeDefault": "Nhiệm vụ kết thúc", "endSubDefault": "Phi thuyền đã hết mạng phòng thủ.", "finalScore": "Điểm cuối cùng:", "bestLabel": "Kỷ lục (HI-SCORE):", "retryR": "Chơi lại (R)", "toMenu": "Về Menu", "scoreFull": "Điểm số", "bestFull": "Kỷ lục (HI-SCORE)", "wave": "Đợt (Wave)", "ufoLeft": "UFO còn lại", "weapon": "Vũ khí", "multi": "Đa tia", "shield": "Khiên", "warp": "Làm chậm", "status": "Trạng thái", "fireHoldTouch": "Giữ bắn", "off": "Tắt", "sectorWord": "KHU VỰC", "cleared": "SẠCH BÓNG", "bossWarn": "CẢNH BÁO: MẪU HẠM UFO", "waveWord": "WAVE", "incoming": "INCOMING", "waveClear": "CLEAR", "shieldBreak": "SHIELD BREAK", "stationHit": "STATION -6%", "endBadgeLose": "Hết mạng phòng thủ", "endSubLose": "Hạm đội UFO đã vượt qua tuyến phòng thủ quỹ đạo.", "endBadgeWin": "Chiến dịch hoàn tất", "endSubWin": "Bạn đã đánh bại Mẫu hạm UFO và bảo vệ thành công Trạm Chỉ huy Quỹ đạo!", "fullscreen": "Toàn màn hình", "exitFullscreen": "Thoát toàn màn hình", "boardAria": "Sân chơi Stardust Defender", "joyAria": "Cần điều khiển cảm ứng", "fireAria": "Giữ để bắn", "howTitle": "Cách chơi", "how": ["Chọn khu vực rồi bấm CHƠI NGAY. Bay bằng WASD / phím mũi tên hoặc cần cảm ứng; ngắm bằng chuột, giữ click chuột / J hoặc nút FIRE để bắn; Space dùng kỹ năng Nova, Shift tăng tốc né tránh.", "Bắn hạ mọi UFO trong từng đợt, né đạn, thiên thạch và vùng năng lượng nguy hiểm; nhặt vật phẩm để nâng vũ khí, khiên, đa tia hoặc làm chậm thời gian.", "Giữ Trạm Chỉ huy Quỹ đạo không bị UFO xâm nhập quá sâu, hoàn thành 5 khu vực và đánh bại Mẫu hạm UFO ở khu vực cuối.", "P / Esc tạm dừng, R chơi lại, F toàn màn hình. Trên điện thoại dùng cần cảm ứng bên trái và nút FIRE bên phải."], "howNote": "Quỹ đạo Trái Đất, vành đai thiên thạch, tinh vân và vành đai Sao Thổ là những nơi có thật; UFO và Mẫu hạm là hư cấu, còn tốc độ và khoảng cách trong game là mô phỏng arcade đơn giản hóa.", "sectors": [["Quỹ đạo Trái Đất", "Earth Orbit — Làm quen di chuyển, bắn và né UFO."], ["Vành đai Thiên thạch", "Asteroid Belt — Nhiều thiên thạch trôi và mảnh kim loại."], ["Vùng Tinh vân", "Nebula Zone — Mây khí khuếch tán làm giảm tầm nhìn."], ["Biên giới Sao Thổ", "Saturn Frontier — Trường hấp dẫn làm lệch quỹ đạo."], ["Căn cứ Ngoài hành tinh", "Alien Stronghold — Đánh bại Mẫu hạm UFO!"]], "powerups": ["Lõi năng lượng", "Khiên năng lượng", "Đa tia", "Bom Nova", "Làm chậm thời gian", "Thêm mạng"]}, "en": {"subtitle": "Guardian of the Universe", "lore": "Astronomy", "soundOn": "Sound: ON", "soundOff": "Sound: OFF", "pauseP": "Pause (P)", "resumeP": "Resume (P)", "menu": "Menu", "score": "Score", "best": "Best", "lives": "Lives", "sector": "Sector", "badge": "SPACE ARCADE • GAMEPLAY SIMULATION", "intro1": "Pilot your ship, shoot down UFOs and defend the", "station": "Orbital Command Station", "intro2": "against the alien Mothership.", "sectorLabel": "SECTOR:", "play": "PLAY NOW", "guideBtn": "Guide & Tips", "keysMove": "WASD / Arrows:", "fly": "Fly 360°", "fireKey": "Mouse / J:", "fireHold": "Shoot (hold)", "pauseKey": "P / Esc:", "pauseWord": "Pause", "restartKey": "R:", "restartWord": "Restart", "tip": "Tip: Keep moving while a Blaster aims; take out Speed UFOs first; save your Shield for dense waves or the Boss.", "loreTitle": "Astronomy notes (background reference)", "lore1a": "Earth Orbit & the Asteroid Belt:", "lore1b": "Drifting rock and metal; speeds and distances in the game are an arcade simulation.", "lore2a": "Nebulae & Saturn:", "lore2b": "Diffuse gas-and-dust clouds that scatter light, and Saturn's signature ice-and-rock ring system.", "ready": "Get ready", "pausedTitle": "PAUSED", "pausedDesc": "Sound is muted while paused.", "resume": "Resume", "retry": "Retry", "clearBadge": "Sector complete", "sectorTotal": "Sector score", "nextSector": "NEXT SECTOR ▶", "endBadgeDefault": "Mission over", "endSubDefault": "Your ship has run out of lives.", "finalScore": "Final score:", "bestLabel": "Best (HI-SCORE):", "retryR": "Retry (R)", "toMenu": "Back to Menu", "scoreFull": "Score", "bestFull": "Best (HI-SCORE)", "wave": "Wave", "ufoLeft": "UFOs left", "weapon": "Weapon", "multi": "Multi-laser", "shield": "Shield", "warp": "Time warp", "status": "Status", "fireHoldTouch": "Hold to fire", "off": "Off", "sectorWord": "SECTOR", "cleared": "CLEAR", "bossWarn": "WARNING: UFO MOTHERSHIP", "waveWord": "WAVE", "incoming": "INCOMING", "waveClear": "CLEAR", "shieldBreak": "SHIELD BREAK", "stationHit": "STATION -6%", "endBadgeLose": "Out of lives", "endSubLose": "The UFO fleet broke through the orbital defense line.", "endBadgeWin": "Campaign complete", "endSubWin": "You defeated the UFO Mothership and saved the Orbital Command Station!", "fullscreen": "Fullscreen", "exitFullscreen": "Exit fullscreen", "boardAria": "Stardust Defender playfield", "joyAria": "Touch joystick", "fireAria": "Hold to fire", "howTitle": "How to play", "how": ["Pick a sector and press PLAY NOW. Fly with WASD / arrow keys or the touch joystick; aim with the mouse, hold mouse click / J or the FIRE button to shoot; Space triggers the Nova ability, Shift boosts to dodge.", "Shoot down every UFO in each wave, dodge bullets, asteroids and hazard zones, and collect power-ups for weapon upgrades, shields, multi-laser or time warp.", "Keep UFOs from diving too deep toward the Orbital Command Station, clear all 5 sectors and defeat the UFO Mothership in the final sector.", "P / Esc pauses, R restarts, F toggles fullscreen. On phones, use the joystick on the left and the FIRE button on the right."], "howNote": "Earth orbit, the asteroid belt, nebulae and Saturn's rings are real places; the UFOs and Mothership are fiction, and speeds and distances in the game are a simplified arcade simulation.", "sectors": [["Earth Orbit", "Learn to move, shoot and dodge UFOs."], ["Asteroid Belt", "Drifting asteroids and metal fragments."], ["Nebula Zone", "Diffuse gas clouds reduce visibility."], ["Saturn Frontier", "Gravity fields bend your flight path."], ["Alien Stronghold", "Defeat the UFO Mothership!"]], "powerups": ["Energy Core", "Energy Shield", "Multi-Laser", "Nova Bomb", "Time Warp", "Extra Life"]}, "fr": {"subtitle": "Gardien de l'univers", "lore": "Astronomie", "soundOn": "Son : ACTIVÉ", "soundOff": "Son : COUPÉ", "pauseP": "Pause (P)", "resumeP": "Reprendre (P)", "menu": "Menu", "score": "Score", "best": "Record", "lives": "Vies", "sector": "Secteur", "badge": "ARCADE SPATIALE • SIMULATION DE JEU", "intro1": "Pilote ton vaisseau, abats les OVNI et défends la", "station": "Station de commandement orbitale", "intro2": "contre le Vaisseau-mère extraterrestre.", "sectorLabel": "SECTEUR :", "play": "JOUER", "guideBtn": "Guide et astuces", "keysMove": "WASD / Flèches :", "fly": "Voler à 360°", "fireKey": "Souris / J :", "fireHold": "Tirer (maintenir)", "pauseKey": "P / Échap :", "pauseWord": "Pause", "restartKey": "R :", "restartWord": "Recommencer", "tip": "Astuce : bouge sans cesse pendant qu'un Blaster vise ; élimine d'abord les OVNI Speed ; garde ton bouclier pour les vagues denses ou le Boss.", "loreTitle": "Notes d'astronomie (contexte de référence)", "lore1a": "Orbite terrestre et ceinture d'astéroïdes :", "lore1b": "Roches et métaux dérivants ; les vitesses et distances du jeu sont une simulation arcade.", "lore2a": "Nébuleuses et Saturne :", "lore2b": "Nuages diffus de gaz et de poussière qui dispersent la lumière, et le système d'anneaux de glace et de roche de Saturne.", "ready": "Prépare-toi au combat", "pausedTitle": "PAUSE", "pausedDesc": "Le son est coupé pendant la pause.", "resume": "Reprendre", "retry": "Rejouer", "clearBadge": "Secteur terminé", "sectorTotal": "Score du secteur", "nextSector": "SECTEUR SUIVANT ▶", "endBadgeDefault": "Mission terminée", "endSubDefault": "Ton vaisseau n'a plus de vies.", "finalScore": "Score final :", "bestLabel": "Record (HI-SCORE) :", "retryR": "Rejouer (R)", "toMenu": "Retour au menu", "scoreFull": "Score", "bestFull": "Record (HI-SCORE)", "wave": "Vague", "ufoLeft": "OVNI restants", "weapon": "Arme", "multi": "Multi-laser", "shield": "Bouclier", "warp": "Ralentissement", "status": "État", "fireHoldTouch": "Maintenir pour tirer", "off": "Arrêt", "sectorWord": "SECTEUR", "cleared": "NETTOYÉ", "bossWarn": "ALERTE : VAISSEAU-MÈRE OVNI", "waveWord": "VAGUE", "incoming": "EN APPROCHE", "waveClear": "TERMINÉE", "shieldBreak": "BOUCLIER BRISÉ", "stationHit": "STATION -6 %", "endBadgeLose": "Plus de vies", "endSubLose": "La flotte OVNI a franchi la ligne de défense orbitale.", "endBadgeWin": "Campagne terminée", "endSubWin": "Tu as vaincu le Vaisseau-mère OVNI et sauvé la Station de commandement orbitale !", "fullscreen": "Plein écran", "exitFullscreen": "Quitter le plein écran", "boardAria": "Terrain de jeu Stardust Defender", "joyAria": "Joystick tactile", "fireAria": "Maintenir pour tirer", "howTitle": "Comment jouer", "how": ["Choisis un secteur et appuie sur JOUER. Vole avec WASD / les flèches ou le joystick tactile ; vise à la souris, maintiens le clic / J ou le bouton FIRE pour tirer ; Espace déclenche Nova, Maj booste pour esquiver.", "Abats tous les OVNI de chaque vague, esquive les tirs, les astéroïdes et les zones dangereuses, et ramasse les bonus : arme améliorée, bouclier, multi-laser ou ralentissement.", "Empêche les OVNI de plonger trop profondément vers la Station de commandement orbitale, termine les 5 secteurs et vaincs le Vaisseau-mère OVNI dans le dernier secteur.", "P / Échap met en pause, R recommence, F bascule le plein écran. Sur téléphone, utilise le joystick à gauche et le bouton FIRE à droite."], "howNote": "L'orbite terrestre, la ceinture d'astéroïdes, les nébuleuses et les anneaux de Saturne sont des lieux réels ; les OVNI et le Vaisseau-mère sont fictifs, et les vitesses et distances du jeu sont une simulation arcade simplifiée.", "sectors": [["Orbite terrestre", "Apprends à te déplacer, tirer et éviter les OVNI."], ["Ceinture d'astéroïdes", "Astéroïdes dérivants et fragments métalliques."], ["Zone de nébuleuse", "Les nuages de gaz diffus réduisent la visibilité."], ["Frontière de Saturne", "Les champs de gravité dévient ta trajectoire."], ["Bastion extraterrestre", "Bats le Vaisseau-mère OVNI !"]], "powerups": ["Noyau d'énergie", "Bouclier d'énergie", "Multi-laser", "Bombe Nova", "Ralentissement temporel", "Vie supplémentaire"]}};
 var L=LALL[LANG];
 var host=document.getElementById('ceGame'); if(!host)return;
-var style=document.createElement('style'); style.textContent=".sd .flex{display:flex}\n.sd .grid{display:grid}\n.sd .hidden{display:none}\n.sd .inline-flex{display:inline-flex}\n.sd .inline-block{display:inline-block}\n.sd .flex-col{flex-direction:column}\n.sd .flex-wrap{flex-wrap:wrap}\n.sd .items-center{align-items:center}\n.sd .justify-between{justify-content:space-between}\n.sd .justify-center{justify-content:center}\n.sd .grid-cols-4{grid-template-columns:repeat(4,1fr)}\n.sd .relative{position:relative}\n.sd .absolute{position:absolute}\n.sd .inset-0{inset:0}\n.sd .top-4{top:1rem}\n.sd .left-1/2{left:50%}\n.sd .-translate-x-1/2{transform:translateX(-50%)}\n.sd .z-10{z-index:10}\n.sd .z-20{z-index:20}\n.sd .overflow-hidden{overflow:hidden}\n.sd .pointer-events-none{pointer-events:none}\n.sd .cursor-pointer{cursor:pointer}\n.sd .shrink-0{flex-shrink:0}\n.sd .backdrop-blur-sm{backdrop-filter:blur(4px)}\n.sd .w-full{width:100%}\n.sd .h-full{height:100%}\n.sd .max-w-5xl{max-width:64rem}\n.sd .max-w-md{max-width:28rem}\n.sd .max-w-sm{max-width:24rem}\n.sd .max-w-xs{max-width:20rem}\n.sd .min-w-\\[165px\\]{min-width:165px}\n.sd .text-center{text-align:center}\n.sd .text-left{text-align:left}\n.sd .uppercase{text-transform:uppercase}\n.sd .tracking-wider{letter-spacing:.05em}\n.sd .tracking-widest{letter-spacing:.1em}\n.sd .leading-relaxed{line-height:1.625}\n.sd .rounded-lg{border-radius:.5rem}\n.sd .rounded-xl{border-radius:.75rem}\n.sd .rounded-full{border-radius:9999px}\n.sd .border{border:1px solid var(--border)}\n.sd .border-2{border:2px solid var(--border)}\n.sd .border-t{border-top:1px solid var(--border)}\n.sd .border-dashed{border-style:dashed}\n.sd .font-medium{font-weight:500}\n.sd .font-semibold{font-weight:600}\n.sd .font-bold{font-weight:700}\n.sd .font-extrabold{font-weight:800}\n.sd .font-black{font-weight:900}\n.sd .font-display{font-family:var(--font-display)}\n.sd .font-sans{font-family:var(--font-body)}\n.sd .font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}\n.sd .opacity-85{opacity:.85}\n.sd .transition-all{transition:all .15s ease}\n.sd .transition-transform{transition:transform .08s ease}\n.sd .duration-75{transition-duration:75ms}\n.sd .duration-150{transition-duration:150ms}\n.sd .shadow-lg{box-shadow:0 10px 25px rgba(0,0,0,.35)}\n.sd .shadow-inner{box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}\n.sd .shadow-\\[0_0_10px_\\#22d3ee\\]{box-shadow:0 0 10px #22d3ee}\n.sd .bg-clip-text{-webkit-background-clip:text;background-clip:text}\n.sd .text-transparent{color:transparent}\n.sd .bg-gradient-to-r{background-image:linear-gradient(to right,var(--sd-from,#22d3ee),var(--sd-via,var(--sd-from,#22d3ee)),var(--sd-to,#fcd34d))}\n.sd .bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--sd-from,#67e8f9),var(--sd-to,#2563eb))}\n.sd .from-cyan-300{--sd-from:#67e8f9}\n.sd .from-cyan-400{--sd-from:#22d3ee}\n.sd .via-sky-200{--sd-via:#bae6fd}\n.sd .to-amber-300{--sd-to:#fcd34d}\n.sd .to-emerald-400{--sd-to:#34d399}\n.sd .to-blue-600{--sd-to:#2563eb}\n.sd .p-0{padding:0}\n.sd .p-0\\.5{padding:.125rem}\n.sd .p-1{padding:.25rem}\n.sd .p-1\\.5{padding:.375rem}\n.sd .p-2{padding:.5rem}\n.sd .p-2\\.5{padding:.625rem}\n.sd .p-3{padding:.75rem}\n.sd .p-3\\.5{padding:.875rem}\n.sd .p-4{padding:1rem}\n.sd .p-5{padding:1.25rem}\n.sd .p-6{padding:1.5rem}\n.sd .p-7{padding:1.75rem}\n.sd .p-8{padding:2rem}\n.sd .p-12{padding:3rem}\n.sd .p-16{padding:4rem}\n.sd .p-24{padding:6rem}\n.sd .p-32{padding:8rem}\n.sd .p-56{padding:14rem}\n.sd .px-0{padding-left:0;padding-right:0}\n.sd .px-0\\.5{padding-left:.125rem;padding-right:.125rem}\n.sd .px-1{padding-left:.25rem;padding-right:.25rem}\n.sd .px-1\\.5{padding-left:.375rem;padding-right:.375rem}\n.sd .px-2{padding-left:.5rem;padding-right:.5rem}\n.sd .px-2\\.5{padding-left:.625rem;padding-right:.625rem}\n.sd .px-3{padding-left:.75rem;padding-right:.75rem}\n.sd .px-3\\.5{padding-left:.875rem;padding-right:.875rem}\n.sd .px-4{padding-left:1rem;padding-right:1rem}\n.sd .px-5{padding-left:1.25rem;padding-right:1.25rem}\n.sd .px-6{padding-left:1.5rem;padding-right:1.5rem}\n.sd .px-7{padding-left:1.75rem;padding-right:1.75rem}\n.sd .px-8{padding-left:2rem;padding-right:2rem}\n.sd .px-12{padding-left:3rem;padding-right:3rem}\n.sd .px-16{padding-left:4rem;padding-right:4rem}\n.sd .px-24{padding-left:6rem;padding-right:6rem}\n.sd .px-32{padding-left:8rem;padding-right:8rem}\n.sd .px-56{padding-left:14rem;padding-right:14rem}\n.sd .py-0{padding-top:0;padding-bottom:0}\n.sd .py-0\\.5{padding-top:.125rem;padding-bottom:.125rem}\n.sd .py-1{padding-top:.25rem;padding-bottom:.25rem}\n.sd .py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}\n.sd .py-2{padding-top:.5rem;padding-bottom:.5rem}\n.sd .py-2\\.5{padding-top:.625rem;padding-bottom:.625rem}\n.sd .py-3{padding-top:.75rem;padding-bottom:.75rem}\n.sd .py-3\\.5{padding-top:.875rem;padding-bottom:.875rem}\n.sd .py-4{padding-top:1rem;padding-bottom:1rem}\n.sd .py-5{padding-top:1.25rem;padding-bottom:1.25rem}\n.sd .py-6{padding-top:1.5rem;padding-bottom:1.5rem}\n.sd .py-7{padding-top:1.75rem;padding-bottom:1.75rem}\n.sd .py-8{padding-top:2rem;padding-bottom:2rem}\n.sd .py-12{padding-top:3rem;padding-bottom:3rem}\n.sd .py-16{padding-top:4rem;padding-bottom:4rem}\n.sd .py-24{padding-top:6rem;padding-bottom:6rem}\n.sd .py-32{padding-top:8rem;padding-bottom:8rem}\n.sd .py-56{padding-top:14rem;padding-bottom:14rem}\n.sd .pt-0{padding-top:0}\n.sd .pt-0\\.5{padding-top:.125rem}\n.sd .pt-1{padding-top:.25rem}\n.sd .pt-1\\.5{padding-top:.375rem}\n.sd .pt-2{padding-top:.5rem}\n.sd .pt-2\\.5{padding-top:.625rem}\n.sd .pt-3{padding-top:.75rem}\n.sd .pt-3\\.5{padding-top:.875rem}\n.sd .pt-4{padding-top:1rem}\n.sd .pt-5{padding-top:1.25rem}\n.sd .pt-6{padding-top:1.5rem}\n.sd .pt-7{padding-top:1.75rem}\n.sd .pt-8{padding-top:2rem}\n.sd .pt-12{padding-top:3rem}\n.sd .pt-16{padding-top:4rem}\n.sd .pt-24{padding-top:6rem}\n.sd .pt-32{padding-top:8rem}\n.sd .pt-56{padding-top:14rem}\n.sd .mb-0{margin-bottom:0}\n.sd .mb-0\\.5{margin-bottom:.125rem}\n.sd .mb-1{margin-bottom:.25rem}\n.sd .mb-1\\.5{margin-bottom:.375rem}\n.sd .mb-2{margin-bottom:.5rem}\n.sd .mb-2\\.5{margin-bottom:.625rem}\n.sd .mb-3{margin-bottom:.75rem}\n.sd .mb-3\\.5{margin-bottom:.875rem}\n.sd .mb-4{margin-bottom:1rem}\n.sd .mb-5{margin-bottom:1.25rem}\n.sd .mb-6{margin-bottom:1.5rem}\n.sd .mb-7{margin-bottom:1.75rem}\n.sd .mb-8{margin-bottom:2rem}\n.sd .mb-12{margin-bottom:3rem}\n.sd .mb-16{margin-bottom:4rem}\n.sd .mb-24{margin-bottom:6rem}\n.sd .mb-32{margin-bottom:8rem}\n.sd .mb-56{margin-bottom:14rem}\n.sd .mt-0{margin-top:0}\n.sd .mt-0\\.5{margin-top:.125rem}\n.sd .mt-1{margin-top:.25rem}\n.sd .mt-1\\.5{margin-top:.375rem}\n.sd .mt-2{margin-top:.5rem}\n.sd .mt-2\\.5{margin-top:.625rem}\n.sd .mt-3{margin-top:.75rem}\n.sd .mt-3\\.5{margin-top:.875rem}\n.sd .mt-4{margin-top:1rem}\n.sd .mt-5{margin-top:1.25rem}\n.sd .mt-6{margin-top:1.5rem}\n.sd .mt-7{margin-top:1.75rem}\n.sd .mt-8{margin-top:2rem}\n.sd .mt-12{margin-top:3rem}\n.sd .mt-16{margin-top:4rem}\n.sd .mt-24{margin-top:6rem}\n.sd .mt-32{margin-top:8rem}\n.sd .mt-56{margin-top:14rem}\n.sd .gap-0{gap:0}\n.sd .gap-0\\.5{gap:.125rem}\n.sd .gap-1{gap:.25rem}\n.sd .gap-1\\.5{gap:.375rem}\n.sd .gap-2{gap:.5rem}\n.sd .gap-2\\.5{gap:.625rem}\n.sd .gap-3{gap:.75rem}\n.sd .gap-3\\.5{gap:.875rem}\n.sd .gap-4{gap:1rem}\n.sd .gap-5{gap:1.25rem}\n.sd .gap-6{gap:1.5rem}\n.sd .gap-7{gap:1.75rem}\n.sd .gap-8{gap:2rem}\n.sd .gap-12{gap:3rem}\n.sd .gap-16{gap:4rem}\n.sd .gap-24{gap:6rem}\n.sd .gap-32{gap:8rem}\n.sd .gap-56{gap:14rem}\n.sd .gap-x-0{column-gap:0}\n.sd .gap-y-0{row-gap:0}\n.sd .w-0{width:0}\n.sd .h-0{height:0}\n.sd .space-y-0>*+*{margin-top:0}\n.sd .gap-x-0\\.5{column-gap:.125rem}\n.sd .gap-y-0\\.5{row-gap:.125rem}\n.sd .w-0\\.5{width:.125rem}\n.sd .h-0\\.5{height:.125rem}\n.sd .space-y-0\\.5>*+*{margin-top:.125rem}\n.sd .gap-x-1{column-gap:.25rem}\n.sd .gap-y-1{row-gap:.25rem}\n.sd .w-1{width:.25rem}\n.sd .h-1{height:.25rem}\n.sd .space-y-1>*+*{margin-top:.25rem}\n.sd .gap-x-1\\.5{column-gap:.375rem}\n.sd .gap-y-1\\.5{row-gap:.375rem}\n.sd .w-1\\.5{width:.375rem}\n.sd .h-1\\.5{height:.375rem}\n.sd .space-y-1\\.5>*+*{margin-top:.375rem}\n.sd .gap-x-2{column-gap:.5rem}\n.sd .gap-y-2{row-gap:.5rem}\n.sd .w-2{width:.5rem}\n.sd .h-2{height:.5rem}\n.sd .space-y-2>*+*{margin-top:.5rem}\n.sd .gap-x-2\\.5{column-gap:.625rem}\n.sd .gap-y-2\\.5{row-gap:.625rem}\n.sd .w-2\\.5{width:.625rem}\n.sd .h-2\\.5{height:.625rem}\n.sd .space-y-2\\.5>*+*{margin-top:.625rem}\n.sd .gap-x-3{column-gap:.75rem}\n.sd .gap-y-3{row-gap:.75rem}\n.sd .w-3{width:.75rem}\n.sd .h-3{height:.75rem}\n.sd .space-y-3>*+*{margin-top:.75rem}\n.sd .gap-x-3\\.5{column-gap:.875rem}\n.sd .gap-y-3\\.5{row-gap:.875rem}\n.sd .w-3\\.5{width:.875rem}\n.sd .h-3\\.5{height:.875rem}\n.sd .space-y-3\\.5>*+*{margin-top:.875rem}\n.sd .gap-x-4{column-gap:1rem}\n.sd .gap-y-4{row-gap:1rem}\n.sd .w-4{width:1rem}\n.sd .h-4{height:1rem}\n.sd .space-y-4>*+*{margin-top:1rem}\n.sd .gap-x-5{column-gap:1.25rem}\n.sd .gap-y-5{row-gap:1.25rem}\n.sd .w-5{width:1.25rem}\n.sd .h-5{height:1.25rem}\n.sd .space-y-5>*+*{margin-top:1.25rem}\n.sd .gap-x-6{column-gap:1.5rem}\n.sd .gap-y-6{row-gap:1.5rem}\n.sd .w-6{width:1.5rem}\n.sd .h-6{height:1.5rem}\n.sd .space-y-6>*+*{margin-top:1.5rem}\n.sd .gap-x-7{column-gap:1.75rem}\n.sd .gap-y-7{row-gap:1.75rem}\n.sd .w-7{width:1.75rem}\n.sd .h-7{height:1.75rem}\n.sd .space-y-7>*+*{margin-top:1.75rem}\n.sd .gap-x-8{column-gap:2rem}\n.sd .gap-y-8{row-gap:2rem}\n.sd .w-8{width:2rem}\n.sd .h-8{height:2rem}\n.sd .space-y-8>*+*{margin-top:2rem}\n.sd .gap-x-12{column-gap:3rem}\n.sd .gap-y-12{row-gap:3rem}\n.sd .w-12{width:3rem}\n.sd .h-12{height:3rem}\n.sd .space-y-12>*+*{margin-top:3rem}\n.sd .gap-x-16{column-gap:4rem}\n.sd .gap-y-16{row-gap:4rem}\n.sd .w-16{width:4rem}\n.sd .h-16{height:4rem}\n.sd .space-y-16>*+*{margin-top:4rem}\n.sd .gap-x-24{column-gap:6rem}\n.sd .gap-y-24{row-gap:6rem}\n.sd .w-24{width:6rem}\n.sd .h-24{height:6rem}\n.sd .space-y-24>*+*{margin-top:6rem}\n.sd .gap-x-32{column-gap:8rem}\n.sd .gap-y-32{row-gap:8rem}\n.sd .w-32{width:8rem}\n.sd .h-32{height:8rem}\n.sd .space-y-32>*+*{margin-top:8rem}\n.sd .gap-x-56{column-gap:14rem}\n.sd .gap-y-56{row-gap:14rem}\n.sd .w-56{width:14rem}\n.sd .h-56{height:14rem}\n.sd .space-y-56>*+*{margin-top:14rem}\n.sd .text-\\[9px\\]{font-size:9px}\n.sd .text-\\[10px\\]{font-size:10px}\n.sd .text-\\[11px\\]{font-size:11px}\n.sd .text-xs{font-size:.75rem}\n.sd .text-sm{font-size:.875rem}\n.sd .text-base{font-size:1rem}\n.sd .text-lg{font-size:1.125rem}\n.sd .text-xl{font-size:1.25rem}\n.sd .text-2xl{font-size:1.5rem}\n.sd .text-white{color:#fff}\n.sd .text-slate-100{color:var(--text)}\n.sd .text-slate-200{color:var(--text)}\n.sd .text-slate-300{color:var(--text)}\n.sd .text-slate-400{color:var(--text-muted)}\n.sd .text-slate-500{color:var(--text-muted)}\n.sd .text-cyan-200{color:var(--link)}\n.sd .text-cyan-300{color:var(--link)}\n.sd .text-sky-300{color:var(--link)}\n.sd .text-amber-200{color:var(--warning)}\n.sd .text-amber-300{color:var(--warning)}\n.sd .text-rose-300{color:var(--error)}\n.sd .text-rose-400{color:var(--error)}\n.sd .text-emerald-300{color:var(--success)}\n.sd .text-indigo-100{color:#e0e7ff}\n.sd .text-purple-300{color:#a855f7}\n.sd .bg-cyan-400{background:#22d3ee}\n.sd .bg-cyan-500/15{background:color-mix(in srgb,var(--link) 15%,transparent)}\n.sd .bg-slate-800{background:var(--surface-raised)}\n.sd .bg-slate-900/80{background:rgba(15,23,42,.8)}\n.sd .bg-slate-900/85{background:rgba(15,23,42,.85)}\n.sd .bg-slate-900/90{background:rgba(15,23,42,.9)}\n.sd .bg-slate-950/75{background:rgba(2,6,23,.75)}\n.sd .bg-slate-950/80{background:rgba(2,6,23,.8)}\n.sd .bg-slate-950/90{background:rgba(2,6,23,.9)}\n.sd .bg-slate-950/92{background:rgba(2,6,23,.92)}\n.sd .bg-indigo-950/75{background:rgba(30,27,75,.75)}\n.sd .border-cyan-400/30{border-color:color-mix(in srgb,var(--link) 30%,transparent)}\n.sd .border-cyan-400/35{border-color:color-mix(in srgb,var(--link) 35%,transparent)}\n.sd .border-cyan-400/40{border-color:color-mix(in srgb,var(--link) 40%,transparent)}\n.sd .border-amber-400/60{border-color:color-mix(in srgb,var(--warning) 60%,transparent)}\n.sd .border-indigo-400/35{border-color:rgba(129,140,248,.35)}\n.sd .border-slate-600/70{border-color:var(--border)}\n.sd .border-slate-700{border-color:var(--border)}\n.sd .border-slate-700/70{border-color:var(--border)}\n.sd .border-slate-700/80{border-color:var(--border)}\n.sd .border-white/70{border-color:rgba(255,255,255,.7)}\n@media (min-width:640px){.sd .sm:p-4{padding:1rem}.sd .sm:p-6{padding:1.5rem}.sd .sm:gap-2{gap:.5rem}.sd .sm:inline{display:inline}.sd .sm:text-xs{font-size:.75rem}.sd .sm:text-sm{font-size:.875rem}.sd .sm:text-base{font-size:1rem}.sd .sm:text-2xl{font-size:1.5rem}.sd .sm:text-3xl{font-size:1.875rem}.sd .sm:text-4xl{font-size:2.25rem}}\n@media (min-width:768px){.sd .md:hidden{display:none}.sd .md:flex{display:flex}.sd .md:flex-row{flex-direction:row}.sd .md:items-stretch{align-items:stretch}}\n.sd,.sd *{box-sizing:border-box}\n.sd{font-family:var(--font-body);color:var(--text);display:flex;flex-direction:column;align-items:center;width:100%}\n.sd .glass-panel{background:var(--surface);border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.18)}\n.sd .canvas-shell{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:2px solid color-mix(in srgb,var(--link) 55%,transparent);box-shadow:0 18px 45px rgba(0,0,0,.35);background:#040711;touch-action:none;color:#f1f5f9}\n.sd canvas#sd-gameCanvas{display:block;width:100%;height:100%}\n.sd .btn-sci{background:var(--surface);border:1px solid var(--border);box-shadow:0 2px 0 rgba(0,0,0,.25);transition:transform .08s ease,border-color .12s ease}\n.sd .btn-sci:hover{border-color:var(--link)}\n.sd .btn-sci:active,.sd .btn-sci.active{transform:translateY(2px)}\n.sd .btn-launch{background:var(--action-bg);color:var(--action-text);border:1px solid color-mix(in srgb,var(--action-bg) 60%,#fff);box-shadow:0 6px 24px rgba(0,0,0,.3);transition:transform .08s ease}\n.sd .btn-launch:active{transform:translateY(2px) scale(.99)}\n.sd .touch-zone{touch-action:none;user-select:none;-webkit-user-select:none}\n/* dark board overlays keep light text in every theme */\n.sd .canvas-shell .text-slate-200{color:#e2e8f0}.sd .canvas-shell .text-slate-300{color:#cbd5e1}\n.sd .canvas-shell .text-slate-400{color:#94a3b8}.sd .canvas-shell .text-cyan-200{color:#a5f3fc}\n.sd .canvas-shell .text-cyan-300{color:#67e8f9}.sd .canvas-shell .text-amber-200{color:#fde68a}\n.sd .canvas-shell .text-amber-300{color:#fcd34d}.sd .canvas-shell .text-rose-300{color:#fda4af}\n.sd .canvas-shell .text-rose-400{color:#fb7185}.sd .canvas-shell .text-emerald-300{color:#6ee7b7}\n.sd .canvas-shell .btn-sci{background:linear-gradient(180deg,rgba(30,41,59,.95),rgba(15,23,42,.98));border-color:rgba(125,211,252,.45)}\n.sd .canvas-shell .border-slate-700,.sd .canvas-shell .border-slate-700\\/80{border-color:rgba(51,65,85,.8)}\n.sd .sd-howto{width:100%;max-width:64rem;margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;text-align:left}\n.sd .sd-howto h3{font-family:var(--font-display);color:var(--heading);margin:0 0 8px}\n.sd .sd-howto ol{margin:0 0 8px;padding-left:20px;line-height:1.65}\n.sd .sd-howto p{margin:0;color:var(--text-muted);line-height:1.65}\n/* Fullscreen / expanded: whole original frame fits exactly one viewport, no page scroll,\n   desktop/tablet/mobile (fit approach verified on Evera Escalation Lab). */\n#ceGame:fullscreen,#ceGame.sd-immersive{background:var(--bg);overflow:hidden;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}\n#ceGame:fullscreen{width:100%;height:100%}\n#ceGame.sd-immersive{position:fixed;inset:0;z-index:9999}\n#ceGame:fullscreen .sd,#ceGame.sd-immersive .sd{height:100%;min-height:0;max-width:1180px;margin:0 auto}\n#ceGame:fullscreen .sd-howto,#ceGame.sd-immersive .sd-howto{display:none}\n#ceGame:fullscreen .sd>header,#ceGame.sd-immersive .sd>header{flex:0 0 auto;margin-bottom:6px}\n#ceGame:fullscreen .sd-main,#ceGame.sd-immersive .sd-main{flex:1 1 0;min-height:0;min-width:0;max-width:1180px;width:100%}\n#ceGame:fullscreen .canvas-shell,#ceGame.sd-immersive .canvas-shell{max-width:none;margin:auto}\n#ceGame:fullscreen .sd aside,#ceGame.sd-immersive .sd aside{height:100%;overflow:hidden}\n#ceGame:fullscreen .sd>section,#ceGame.sd-immersive .sd>section{flex:0 0 auto;margin-top:8px}\n@media (max-width:767px){\n#ceGame:fullscreen .sd>header .hidden,#ceGame.sd-immersive .sd>header .hidden{display:none}\n#ceGame:fullscreen #sd-joyBase,#ceGame.sd-immersive #sd-joyBase{width:104px;height:104px}\n#ceGame:fullscreen #sd-touchFire,#ceGame.sd-immersive #sd-touchFire{width:80px;height:80px}\n}\n@media (max-height:520px){\n#ceGame:fullscreen .sd>header,#ceGame.sd-immersive .sd>header{display:none}\n#ceGame:fullscreen #sd-joyBase,#ceGame.sd-immersive #sd-joyBase{width:88px;height:88px}\n#ceGame:fullscreen #sd-touchFire,#ceGame.sd-immersive #sd-touchFire{width:68px;height:68px}\n}\n"; document.head.appendChild(style);
+var LX=({vi:{shieldBar:'Khiên / Combo',energy:'Năng lượng Nova',radar:'Radar',volume:'Âm lượng',motion:'Giảm chuyển động',contrast:'Tương phản cao',on:'BẬT',off:'TẮT',cause:{bullet:'HULL BREACH — Đạn địch xuyên vỏ tàu',asteroid:'HULL BREACH — Va chạm thiên thạch tốc độ cao',hazard:'SYSTEM OVERLOAD — Vùng năng lượng nguy hiểm',ufo:'HULL BREACH — Va chạm trực tiếp với UFO',boss:'CRITICAL DAMAGE — Mẫu hạm UFO phá hủy tàu'},stats:function(k,t,w){return 'Tiêu diệt: '+k+' • Sống sót: '+t+'s • Đợt: '+w;},combo:'COMBO',novaReady:'NOVA SẴN SÀNG (Space)',phase:'GIAI ĐOẠN',unlock:'Đã mở khóa khu vực mới!'},
+en:{shieldBar:'Shield / Combo',energy:'Nova energy',radar:'Radar',volume:'Volume',motion:'Reduce motion',contrast:'High contrast',on:'ON',off:'OFF',cause:{bullet:'HULL BREACH — Enemy fire penetrated the hull',asteroid:'HULL BREACH — High-velocity asteroid impact',hazard:'SYSTEM OVERLOAD — Hazard energy zone',ufo:'HULL BREACH — Direct UFO collision',boss:'CRITICAL DAMAGE — Mothership destroyed the ship'},stats:function(k,t,w){return 'Destroyed: '+k+' • Survived: '+t+'s • Wave: '+w;},combo:'COMBO',novaReady:'NOVA READY (Space)',phase:'PHASE',unlock:'New sector unlocked!'},
+fr:{shieldBar:'Bouclier / Combo',energy:'Énergie Nova',radar:'Radar',volume:'Volume',motion:'Réduire les mouvements',contrast:'Contraste élevé',on:'OUI',off:'NON',cause:{bullet:'HULL BREACH — Tir ennemi à travers la coque',asteroid:'HULL BREACH — Impact d’astéroïde à grande vitesse',hazard:'SYSTEM OVERLOAD — Zone d’énergie dangereuse',ufo:'HULL BREACH — Collision directe avec un OVNI',boss:'CRITICAL DAMAGE — Le vaisseau-mère a détruit le navire'},stats:function(k,t,w){return 'Détruits : '+k+' • Survie : '+t+'s • Vague : '+w;},combo:'COMBO',novaReady:'NOVA PRÊT (Espace)',phase:'PHASE',unlock:'Nouveau secteur débloqué !'}})[LANG];
+var style=document.createElement('style'); style.textContent=".sd .flex{display:flex}\n.sd .grid{display:grid}\n.sd .hidden{display:none}\n.sd .inline-flex{display:inline-flex}\n.sd .inline-block{display:inline-block}\n.sd .flex-col{flex-direction:column}\n.sd .flex-wrap{flex-wrap:wrap}\n.sd .items-center{align-items:center}\n.sd .justify-between{justify-content:space-between}\n.sd .justify-center{justify-content:center}\n.sd .grid-cols-4{grid-template-columns:repeat(4,1fr)}\n.sd .relative{position:relative}\n.sd .absolute{position:absolute}\n.sd .inset-0{inset:0}\n.sd .top-4{top:1rem}\n.sd .left-1/2{left:50%}\n.sd .-translate-x-1/2{transform:translateX(-50%)}\n.sd .z-10{z-index:10}\n.sd .z-20{z-index:20}\n.sd .overflow-hidden{overflow:hidden}\n.sd .pointer-events-none{pointer-events:none}\n.sd .cursor-pointer{cursor:pointer}\n.sd .shrink-0{flex-shrink:0}\n.sd .backdrop-blur-sm{backdrop-filter:blur(4px)}\n.sd .w-full{width:100%}\n.sd .h-full{height:100%}\n.sd .max-w-5xl{max-width:64rem}\n.sd .max-w-md{max-width:28rem}\n.sd .max-w-sm{max-width:24rem}\n.sd .max-w-xs{max-width:20rem}\n.sd .min-w-\\[165px\\]{min-width:165px}\n.sd .text-center{text-align:center}\n.sd .text-left{text-align:left}\n.sd .uppercase{text-transform:uppercase}\n.sd .tracking-wider{letter-spacing:.05em}\n.sd .tracking-widest{letter-spacing:.1em}\n.sd .leading-relaxed{line-height:1.625}\n.sd .rounded-lg{border-radius:.5rem}\n.sd .rounded-xl{border-radius:.75rem}\n.sd .rounded-full{border-radius:9999px}\n.sd .border{border:1px solid var(--border)}\n.sd .border-2{border:2px solid var(--border)}\n.sd .border-t{border-top:1px solid var(--border)}\n.sd .border-dashed{border-style:dashed}\n.sd .font-medium{font-weight:500}\n.sd .font-semibold{font-weight:600}\n.sd .font-bold{font-weight:700}\n.sd .font-extrabold{font-weight:800}\n.sd .font-black{font-weight:900}\n.sd .font-display{font-family:var(--font-display)}\n.sd .font-sans{font-family:var(--font-body)}\n.sd .font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}\n.sd .opacity-85{opacity:.85}\n.sd .transition-all{transition:all .15s ease}\n.sd .transition-transform{transition:transform .08s ease}\n.sd .duration-75{transition-duration:75ms}\n.sd .duration-150{transition-duration:150ms}\n.sd .shadow-lg{box-shadow:0 10px 25px rgba(0,0,0,.35)}\n.sd .shadow-inner{box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}\n.sd .shadow-\\[0_0_10px_\\#22d3ee\\]{box-shadow:0 0 10px #22d3ee}\n.sd .bg-clip-text{-webkit-background-clip:text;background-clip:text}\n.sd .text-transparent{color:transparent}\n.sd .bg-gradient-to-r{background-image:linear-gradient(to right,var(--sd-from,#22d3ee),var(--sd-via,var(--sd-from,#22d3ee)),var(--sd-to,#fcd34d))}\n.sd .bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--sd-from,#67e8f9),var(--sd-to,#2563eb))}\n.sd .from-cyan-300{--sd-from:#67e8f9}\n.sd .from-cyan-400{--sd-from:#22d3ee}\n.sd .via-sky-200{--sd-via:#bae6fd}\n.sd .to-amber-300{--sd-to:#fcd34d}\n.sd .to-emerald-400{--sd-to:#34d399}\n.sd .to-blue-600{--sd-to:#2563eb}\n.sd .p-0{padding:0}\n.sd .p-0\\.5{padding:.125rem}\n.sd .p-1{padding:.25rem}\n.sd .p-1\\.5{padding:.375rem}\n.sd .p-2{padding:.5rem}\n.sd .p-2\\.5{padding:.625rem}\n.sd .p-3{padding:.75rem}\n.sd .p-3\\.5{padding:.875rem}\n.sd .p-4{padding:1rem}\n.sd .p-5{padding:1.25rem}\n.sd .p-6{padding:1.5rem}\n.sd .p-7{padding:1.75rem}\n.sd .p-8{padding:2rem}\n.sd .p-12{padding:3rem}\n.sd .p-16{padding:4rem}\n.sd .p-24{padding:6rem}\n.sd .p-32{padding:8rem}\n.sd .p-56{padding:14rem}\n.sd .px-0{padding-left:0;padding-right:0}\n.sd .px-0\\.5{padding-left:.125rem;padding-right:.125rem}\n.sd .px-1{padding-left:.25rem;padding-right:.25rem}\n.sd .px-1\\.5{padding-left:.375rem;padding-right:.375rem}\n.sd .px-2{padding-left:.5rem;padding-right:.5rem}\n.sd .px-2\\.5{padding-left:.625rem;padding-right:.625rem}\n.sd .px-3{padding-left:.75rem;padding-right:.75rem}\n.sd .px-3\\.5{padding-left:.875rem;padding-right:.875rem}\n.sd .px-4{padding-left:1rem;padding-right:1rem}\n.sd .px-5{padding-left:1.25rem;padding-right:1.25rem}\n.sd .px-6{padding-left:1.5rem;padding-right:1.5rem}\n.sd .px-7{padding-left:1.75rem;padding-right:1.75rem}\n.sd .px-8{padding-left:2rem;padding-right:2rem}\n.sd .px-12{padding-left:3rem;padding-right:3rem}\n.sd .px-16{padding-left:4rem;padding-right:4rem}\n.sd .px-24{padding-left:6rem;padding-right:6rem}\n.sd .px-32{padding-left:8rem;padding-right:8rem}\n.sd .px-56{padding-left:14rem;padding-right:14rem}\n.sd .py-0{padding-top:0;padding-bottom:0}\n.sd .py-0\\.5{padding-top:.125rem;padding-bottom:.125rem}\n.sd .py-1{padding-top:.25rem;padding-bottom:.25rem}\n.sd .py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}\n.sd .py-2{padding-top:.5rem;padding-bottom:.5rem}\n.sd .py-2\\.5{padding-top:.625rem;padding-bottom:.625rem}\n.sd .py-3{padding-top:.75rem;padding-bottom:.75rem}\n.sd .py-3\\.5{padding-top:.875rem;padding-bottom:.875rem}\n.sd .py-4{padding-top:1rem;padding-bottom:1rem}\n.sd .py-5{padding-top:1.25rem;padding-bottom:1.25rem}\n.sd .py-6{padding-top:1.5rem;padding-bottom:1.5rem}\n.sd .py-7{padding-top:1.75rem;padding-bottom:1.75rem}\n.sd .py-8{padding-top:2rem;padding-bottom:2rem}\n.sd .py-12{padding-top:3rem;padding-bottom:3rem}\n.sd .py-16{padding-top:4rem;padding-bottom:4rem}\n.sd .py-24{padding-top:6rem;padding-bottom:6rem}\n.sd .py-32{padding-top:8rem;padding-bottom:8rem}\n.sd .py-56{padding-top:14rem;padding-bottom:14rem}\n.sd .pt-0{padding-top:0}\n.sd .pt-0\\.5{padding-top:.125rem}\n.sd .pt-1{padding-top:.25rem}\n.sd .pt-1\\.5{padding-top:.375rem}\n.sd .pt-2{padding-top:.5rem}\n.sd .pt-2\\.5{padding-top:.625rem}\n.sd .pt-3{padding-top:.75rem}\n.sd .pt-3\\.5{padding-top:.875rem}\n.sd .pt-4{padding-top:1rem}\n.sd .pt-5{padding-top:1.25rem}\n.sd .pt-6{padding-top:1.5rem}\n.sd .pt-7{padding-top:1.75rem}\n.sd .pt-8{padding-top:2rem}\n.sd .pt-12{padding-top:3rem}\n.sd .pt-16{padding-top:4rem}\n.sd .pt-24{padding-top:6rem}\n.sd .pt-32{padding-top:8rem}\n.sd .pt-56{padding-top:14rem}\n.sd .mb-0{margin-bottom:0}\n.sd .mb-0\\.5{margin-bottom:.125rem}\n.sd .mb-1{margin-bottom:.25rem}\n.sd .mb-1\\.5{margin-bottom:.375rem}\n.sd .mb-2{margin-bottom:.5rem}\n.sd .mb-2\\.5{margin-bottom:.625rem}\n.sd .mb-3{margin-bottom:.75rem}\n.sd .mb-3\\.5{margin-bottom:.875rem}\n.sd .mb-4{margin-bottom:1rem}\n.sd .mb-5{margin-bottom:1.25rem}\n.sd .mb-6{margin-bottom:1.5rem}\n.sd .mb-7{margin-bottom:1.75rem}\n.sd .mb-8{margin-bottom:2rem}\n.sd .mb-12{margin-bottom:3rem}\n.sd .mb-16{margin-bottom:4rem}\n.sd .mb-24{margin-bottom:6rem}\n.sd .mb-32{margin-bottom:8rem}\n.sd .mb-56{margin-bottom:14rem}\n.sd .mt-0{margin-top:0}\n.sd .mt-0\\.5{margin-top:.125rem}\n.sd .mt-1{margin-top:.25rem}\n.sd .mt-1\\.5{margin-top:.375rem}\n.sd .mt-2{margin-top:.5rem}\n.sd .mt-2\\.5{margin-top:.625rem}\n.sd .mt-3{margin-top:.75rem}\n.sd .mt-3\\.5{margin-top:.875rem}\n.sd .mt-4{margin-top:1rem}\n.sd .mt-5{margin-top:1.25rem}\n.sd .mt-6{margin-top:1.5rem}\n.sd .mt-7{margin-top:1.75rem}\n.sd .mt-8{margin-top:2rem}\n.sd .mt-12{margin-top:3rem}\n.sd .mt-16{margin-top:4rem}\n.sd .mt-24{margin-top:6rem}\n.sd .mt-32{margin-top:8rem}\n.sd .mt-56{margin-top:14rem}\n.sd .gap-0{gap:0}\n.sd .gap-0\\.5{gap:.125rem}\n.sd .gap-1{gap:.25rem}\n.sd .gap-1\\.5{gap:.375rem}\n.sd .gap-2{gap:.5rem}\n.sd .gap-2\\.5{gap:.625rem}\n.sd .gap-3{gap:.75rem}\n.sd .gap-3\\.5{gap:.875rem}\n.sd .gap-4{gap:1rem}\n.sd .gap-5{gap:1.25rem}\n.sd .gap-6{gap:1.5rem}\n.sd .gap-7{gap:1.75rem}\n.sd .gap-8{gap:2rem}\n.sd .gap-12{gap:3rem}\n.sd .gap-16{gap:4rem}\n.sd .gap-24{gap:6rem}\n.sd .gap-32{gap:8rem}\n.sd .gap-56{gap:14rem}\n.sd .gap-x-0{column-gap:0}\n.sd .gap-y-0{row-gap:0}\n.sd .w-0{width:0}\n.sd .h-0{height:0}\n.sd .space-y-0>*+*{margin-top:0}\n.sd .gap-x-0\\.5{column-gap:.125rem}\n.sd .gap-y-0\\.5{row-gap:.125rem}\n.sd .w-0\\.5{width:.125rem}\n.sd .h-0\\.5{height:.125rem}\n.sd .space-y-0\\.5>*+*{margin-top:.125rem}\n.sd .gap-x-1{column-gap:.25rem}\n.sd .gap-y-1{row-gap:.25rem}\n.sd .w-1{width:.25rem}\n.sd .h-1{height:.25rem}\n.sd .space-y-1>*+*{margin-top:.25rem}\n.sd .gap-x-1\\.5{column-gap:.375rem}\n.sd .gap-y-1\\.5{row-gap:.375rem}\n.sd .w-1\\.5{width:.375rem}\n.sd .h-1\\.5{height:.375rem}\n.sd .space-y-1\\.5>*+*{margin-top:.375rem}\n.sd .gap-x-2{column-gap:.5rem}\n.sd .gap-y-2{row-gap:.5rem}\n.sd .w-2{width:.5rem}\n.sd .h-2{height:.5rem}\n.sd .space-y-2>*+*{margin-top:.5rem}\n.sd .gap-x-2\\.5{column-gap:.625rem}\n.sd .gap-y-2\\.5{row-gap:.625rem}\n.sd .w-2\\.5{width:.625rem}\n.sd .h-2\\.5{height:.625rem}\n.sd .space-y-2\\.5>*+*{margin-top:.625rem}\n.sd .gap-x-3{column-gap:.75rem}\n.sd .gap-y-3{row-gap:.75rem}\n.sd .w-3{width:.75rem}\n.sd .h-3{height:.75rem}\n.sd .space-y-3>*+*{margin-top:.75rem}\n.sd .gap-x-3\\.5{column-gap:.875rem}\n.sd .gap-y-3\\.5{row-gap:.875rem}\n.sd .w-3\\.5{width:.875rem}\n.sd .h-3\\.5{height:.875rem}\n.sd .space-y-3\\.5>*+*{margin-top:.875rem}\n.sd .gap-x-4{column-gap:1rem}\n.sd .gap-y-4{row-gap:1rem}\n.sd .w-4{width:1rem}\n.sd .h-4{height:1rem}\n.sd .space-y-4>*+*{margin-top:1rem}\n.sd .gap-x-5{column-gap:1.25rem}\n.sd .gap-y-5{row-gap:1.25rem}\n.sd .w-5{width:1.25rem}\n.sd .h-5{height:1.25rem}\n.sd .space-y-5>*+*{margin-top:1.25rem}\n.sd .gap-x-6{column-gap:1.5rem}\n.sd .gap-y-6{row-gap:1.5rem}\n.sd .w-6{width:1.5rem}\n.sd .h-6{height:1.5rem}\n.sd .space-y-6>*+*{margin-top:1.5rem}\n.sd .gap-x-7{column-gap:1.75rem}\n.sd .gap-y-7{row-gap:1.75rem}\n.sd .w-7{width:1.75rem}\n.sd .h-7{height:1.75rem}\n.sd .space-y-7>*+*{margin-top:1.75rem}\n.sd .gap-x-8{column-gap:2rem}\n.sd .gap-y-8{row-gap:2rem}\n.sd .w-8{width:2rem}\n.sd .h-8{height:2rem}\n.sd .space-y-8>*+*{margin-top:2rem}\n.sd .gap-x-12{column-gap:3rem}\n.sd .gap-y-12{row-gap:3rem}\n.sd .w-12{width:3rem}\n.sd .h-12{height:3rem}\n.sd .space-y-12>*+*{margin-top:3rem}\n.sd .gap-x-16{column-gap:4rem}\n.sd .gap-y-16{row-gap:4rem}\n.sd .w-16{width:4rem}\n.sd .h-16{height:4rem}\n.sd .space-y-16>*+*{margin-top:4rem}\n.sd .gap-x-24{column-gap:6rem}\n.sd .gap-y-24{row-gap:6rem}\n.sd .w-24{width:6rem}\n.sd .h-24{height:6rem}\n.sd .space-y-24>*+*{margin-top:6rem}\n.sd .gap-x-32{column-gap:8rem}\n.sd .gap-y-32{row-gap:8rem}\n.sd .w-32{width:8rem}\n.sd .h-32{height:8rem}\n.sd .space-y-32>*+*{margin-top:8rem}\n.sd .gap-x-56{column-gap:14rem}\n.sd .gap-y-56{row-gap:14rem}\n.sd .w-56{width:14rem}\n.sd .h-56{height:14rem}\n.sd .space-y-56>*+*{margin-top:14rem}\n.sd .text-\\[9px\\]{font-size:9px}\n.sd .text-\\[10px\\]{font-size:10px}\n.sd .text-\\[11px\\]{font-size:11px}\n.sd .text-xs{font-size:.75rem}\n.sd .text-sm{font-size:.875rem}\n.sd .text-base{font-size:1rem}\n.sd .text-lg{font-size:1.125rem}\n.sd .text-xl{font-size:1.25rem}\n.sd .text-2xl{font-size:1.5rem}\n.sd .text-white{color:#fff}\n.sd .text-slate-100{color:var(--text)}\n.sd .text-slate-200{color:var(--text)}\n.sd .text-slate-300{color:var(--text)}\n.sd .text-slate-400{color:var(--text-muted)}\n.sd .text-slate-500{color:var(--text-muted)}\n.sd .text-cyan-200{color:var(--link)}\n.sd .text-cyan-300{color:var(--link)}\n.sd .text-sky-300{color:var(--link)}\n.sd .text-amber-200{color:var(--warning)}\n.sd .text-amber-300{color:var(--warning)}\n.sd .text-rose-300{color:var(--error)}\n.sd .text-rose-400{color:var(--error)}\n.sd .text-emerald-300{color:var(--success)}\n.sd .text-indigo-100{color:#e0e7ff}\n.sd .text-purple-300{color:#a855f7}\n.sd .bg-cyan-400{background:#22d3ee}\n.sd .bg-cyan-500/15{background:color-mix(in srgb,var(--link) 15%,transparent)}\n.sd .bg-slate-800{background:var(--surface-raised)}\n.sd .bg-slate-900/80{background:rgba(15,23,42,.8)}\n.sd .bg-slate-900/85{background:rgba(15,23,42,.85)}\n.sd .bg-slate-900/90{background:rgba(15,23,42,.9)}\n.sd .bg-slate-950/75{background:rgba(2,6,23,.75)}\n.sd .bg-slate-950/80{background:rgba(2,6,23,.8)}\n.sd .bg-slate-950/90{background:rgba(2,6,23,.9)}\n.sd .bg-slate-950/92{background:rgba(2,6,23,.92)}\n.sd .bg-indigo-950/75{background:rgba(30,27,75,.75)}\n.sd .border-cyan-400/30{border-color:color-mix(in srgb,var(--link) 30%,transparent)}\n.sd .border-cyan-400/35{border-color:color-mix(in srgb,var(--link) 35%,transparent)}\n.sd .border-cyan-400/40{border-color:color-mix(in srgb,var(--link) 40%,transparent)}\n.sd .border-amber-400/60{border-color:color-mix(in srgb,var(--warning) 60%,transparent)}\n.sd .border-indigo-400/35{border-color:rgba(129,140,248,.35)}\n.sd .border-slate-600/70{border-color:var(--border)}\n.sd .border-slate-700{border-color:var(--border)}\n.sd .border-slate-700/70{border-color:var(--border)}\n.sd .border-slate-700/80{border-color:var(--border)}\n.sd .border-white/70{border-color:rgba(255,255,255,.7)}\n@media (min-width:640px){.sd .sm:p-4{padding:1rem}.sd .sm:p-6{padding:1.5rem}.sd .sm:gap-2{gap:.5rem}.sd .sm:inline{display:inline}.sd .sm:text-xs{font-size:.75rem}.sd .sm:text-sm{font-size:.875rem}.sd .sm:text-base{font-size:1rem}.sd .sm:text-2xl{font-size:1.5rem}.sd .sm:text-3xl{font-size:1.875rem}.sd .sm:text-4xl{font-size:2.25rem}}\n@media (min-width:768px){.sd .md:hidden{display:none}.sd .md:flex{display:flex}.sd .md:flex-row{flex-direction:row}.sd .md:items-stretch{align-items:stretch}}\n.sd,.sd *{box-sizing:border-box}\n.sd{font-family:var(--font-body);color:var(--text);display:flex;flex-direction:column;align-items:center;width:100%}\n.sd .glass-panel{background:var(--surface);border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.18)}\n.sd .canvas-shell{position:relative;flex:1 1 auto;min-width:0;width:100%;max-width:960px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px solid color-mix(in srgb,var(--link) 55%,transparent);box-shadow:0 18px 45px rgba(0,0,0,.35);background:#040711;touch-action:none;color:#f1f5f9}\n.sd canvas#sd-gameCanvas{display:block;width:100%;height:100%}\n.sd .btn-sci{background:var(--surface);border:1px solid var(--border);box-shadow:0 2px 0 rgba(0,0,0,.25);transition:transform .08s ease,border-color .12s ease}\n.sd .btn-sci:hover{border-color:var(--link)}\n.sd .btn-sci:active,.sd .btn-sci.active{transform:translateY(2px)}\n.sd .btn-launch{background:var(--action-bg);color:var(--action-text);border:1px solid color-mix(in srgb,var(--action-bg) 60%,#fff);box-shadow:0 6px 24px rgba(0,0,0,.3);transition:transform .08s ease}\n.sd .btn-launch:active{transform:translateY(2px) scale(.99)}\n.sd .touch-zone{touch-action:none;user-select:none;-webkit-user-select:none}\n/* dark board overlays keep light text in every theme */\n.sd .canvas-shell .text-slate-200{color:#e2e8f0}.sd .canvas-shell .text-slate-300{color:#cbd5e1}\n.sd .canvas-shell .text-slate-400{color:#94a3b8}.sd .canvas-shell .text-cyan-200{color:#a5f3fc}\n.sd .canvas-shell .text-cyan-300{color:#67e8f9}.sd .canvas-shell .text-amber-200{color:#fde68a}\n.sd .canvas-shell .text-amber-300{color:#fcd34d}.sd .canvas-shell .text-rose-300{color:#fda4af}\n.sd .canvas-shell .text-rose-400{color:#fb7185}.sd .canvas-shell .text-emerald-300{color:#6ee7b7}\n.sd .canvas-shell .btn-sci{background:linear-gradient(180deg,rgba(30,41,59,.95),rgba(15,23,42,.98));border-color:rgba(125,211,252,.45)}\n.sd .canvas-shell .border-slate-700,.sd .canvas-shell .border-slate-700\\/80{border-color:rgba(51,65,85,.8)}\n.sd>header,.sd .sd-main,.sd .sd-howto{max-width:1240px;width:100%}.sd .sd-howto{width:100%;max-width:1240px;margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;text-align:left}\n.sd .sd-howto h3{font-family:var(--font-display);color:var(--heading);margin:0 0 8px}\n.sd .sd-howto ol{margin:0 0 8px;padding-left:20px;line-height:1.65}\n.sd .sd-howto p{margin:0;color:var(--text-muted);line-height:1.65}\n/* Fullscreen / expanded: whole original frame fits exactly one viewport, no page scroll,\n   desktop/tablet/mobile (fit approach verified on Evera Escalation Lab). */\n#ceGame:fullscreen,#ceGame.sd-immersive{background:var(--bg);overflow:hidden;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}\n#ceGame:fullscreen{width:100%;height:100%}\n#ceGame.sd-immersive{position:fixed;inset:0;z-index:9999}\n#ceGame:fullscreen .sd,#ceGame.sd-immersive .sd{height:100%;min-height:0;max-width:1600px;margin:0 auto}\n#ceGame:fullscreen .sd-howto,#ceGame.sd-immersive .sd-howto{display:none}\n#ceGame:fullscreen .sd>header,#ceGame.sd-immersive .sd>header{flex:0 0 auto;margin-bottom:6px}\n#ceGame:fullscreen .sd-main,#ceGame.sd-immersive .sd-main{flex:1 1 0;min-height:0;min-width:0;max-width:1600px;width:100%}\n#ceGame:fullscreen .canvas-shell,#ceGame.sd-immersive .canvas-shell{max-width:none;margin:auto}\n#ceGame:fullscreen .sd aside,#ceGame.sd-immersive .sd aside{height:100%;overflow:hidden}\n#ceGame:fullscreen .sd>section,#ceGame.sd-immersive .sd>section{flex:0 0 auto;margin-top:8px}\n@media (max-width:767px){\n#ceGame:fullscreen .sd>header .hidden,#ceGame.sd-immersive .sd>header .hidden{display:none}\n#ceGame:fullscreen #sd-joyBase,#ceGame.sd-immersive #sd-joyBase{width:104px;height:104px}\n#ceGame:fullscreen #sd-touchFire,#ceGame.sd-immersive #sd-touchFire{width:80px;height:80px}\n}\n.sd .sd-bar{height:7px;border-radius:99px;background:rgba(100,116,139,.35);overflow:hidden}.sd .sd-bar>i{display:block;height:100%;border-radius:99px;transition:width .12s}.sd.sd-hc .canvas-shell{filter:contrast(1.25) saturate(1.2)}.sd.sd-hc{--text:#fff;--text-muted:#e2e8f0}.sd input[type=range]{accent-color:var(--link);width:110px}\n@media (max-height:520px){\n#ceGame:fullscreen .sd>header,#ceGame.sd-immersive .sd>header{display:none}\n#ceGame:fullscreen #sd-joyBase,#ceGame.sd-immersive #sd-joyBase{width:88px;height:88px}\n#ceGame:fullscreen #sd-touchFire,#ceGame.sd-immersive #sd-touchFire{width:68px;height:68px}\n}\n"; document.head.appendChild(style);
 host.innerHTML=`<div class="sd">
   <!-- Thanh điều khiển phía trên -->
   <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 mb-2.5 px-1">
@@ -54,10 +57,10 @@ host.innerHTML=`<div class="sd">
   </div>
 
   <!-- Khung chơi chính -->
-  <div class="sd-main "w-full max-w-5xl flex flex-col md:flex-row items-center md:items-stretch justify-center gap-3">
-    <!-- Canvas 520x520 -->
+  <div class="sd-main w-full flex flex-col md:flex-row items-center md:items-stretch justify-center gap-3">
+    <!-- Canvas 960x540 widescreen world -->
     <div class="canvas-shell shrink-0">
-      <canvas id="sd-gameCanvas" width="520" height="520" role="img" aria-label="${L.boardAria}"></canvas>
+      <canvas id="sd-gameCanvas" width="960" height="540" role="img" aria-label="${L.boardAria}"></canvas>
 
       <!-- OVERLAY: TITLE / MAIN MENU -->
       <div id="sd-overlayTitle" class="absolute inset-0 bg-slate-950/92 flex flex-col items-center justify-center p-4 sm:p-6 text-center z-20">
@@ -132,6 +135,11 @@ host.innerHTML=`<div class="sd">
           <button id="sd-btnPauseRetry" type="button" class="btn-sci px-4 py-2.5 rounded-xl text-xs font-semibold text-amber-200 cursor-pointer">${L.retry}</button>
           <button id="sd-btnPauseMenu" type="button" class="btn-sci px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-200 cursor-pointer">${L.menu}</button>
         </div>
+        <div class="flex flex-wrap gap-2 justify-center items-center mt-4 text-[11px]">
+          <button id="sd-btnMotion" type="button" class="btn-sci px-3 py-2 rounded-lg font-semibold text-slate-200 cursor-pointer"></button>
+          <button id="sd-btnContrast" type="button" class="btn-sci px-3 py-2 rounded-lg font-semibold text-slate-200 cursor-pointer"></button>
+          <label class="flex items-center gap-1.5 text-slate-300">${LX.volume}<input id="sd-vol" type="range" min="0" max="100" value="80"></label>
+        </div>
       </div>
 
       <!-- OVERLAY: SECTOR CLEAR -->
@@ -161,6 +169,8 @@ host.innerHTML=`<div class="sd">
         <div class="bg-slate-900/85 border border-slate-700 rounded-xl px-5 py-3 mb-5 text-xs space-y-1">
           <div>${L.finalScore} <strong id="sd-endScore" class="font-display text-amber-300 text-sm">0</strong></div>
           <div>${L.bestLabel} <strong id="sd-endHiScore" class="font-display text-cyan-300 text-sm">0</strong></div>
+          <div id="sd-endStats" class="text-slate-300"></div>
+          <div id="sd-endCause" class="text-rose-300 font-semibold"></div>
         </div>
         <div class="flex flex-wrap gap-2.5 justify-center">
           <button id="sd-btnEndRetry" type="button" class="btn-launch px-5 py-2.5 rounded-xl font-display text-xs font-bold text-white cursor-pointer">${L.retryR}</button>
@@ -220,6 +230,14 @@ host.innerHTML=`<div class="sd">
         </div>
       </div>
 
+      <div class="border-t border-slate-700/70 pt-2.5 space-y-1.5">
+        <div class="flex items-center justify-between"><span class="text-slate-400">${LX.shieldBar}</span><span id="sd-dCombo" class="font-display font-bold text-amber-300">x1</span></div>
+        <div class="sd-bar"><i id="sd-dShieldBar" style="width:0%;background:#38bdf8"></i></div>
+        <div class="flex items-center justify-between"><span class="text-slate-400">${LX.energy}</span><span class="text-slate-500">Space</span></div>
+        <div class="sd-bar"><i id="sd-dEnergyBar" style="width:0%;background:#f472b6"></i></div>
+        <div class="text-slate-400">${LX.radar}</div>
+        <canvas id="sd-radar" width="196" height="70" style="width:100%;border-radius:8px;background:rgba(2,6,23,.85)"></canvas>
+      </div>
       <div class="border-t border-slate-700/70 pt-2.5 text-[10px] text-slate-400 space-y-1">
         <div class="text-slate-200 font-semibold">${L.station}</div>
         <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
@@ -256,16 +274,16 @@ host.innerHTML=`<div class="sd">
       // 1. CẤU HÌNH (GAME, UFO, SECTORS, POWERUPS)
       // =========================================================
       const GAME_CONFIG = {
-        width: 520,
-        height: 520,
+        width: 960,
+        height: 540,
         fixedDt: 1 / 60,
         maxDt: 0.05,
         initialLives: 3,
         maxLives: 5,
         maxPlayerBullets: 18,
         maxEnemyBullets: 28,
-        maxParticles: 160,
-        maxUfos: 8,
+        maxParticles: 260,
+        maxUfos: 10,
         hiScoreKey: 'stardust_defender_hi_score_v1',
         audioPrefKey: 'stardust_defender_audio_v1',
         defaultHiScore: 20000
@@ -275,7 +293,9 @@ host.innerHTML=`<div class="sd">
         SCOUT:   { name: 'Scout Saucer',   hp: 1, speed: 88,  fireCd: 2.1, bulletSpeed: 215, score: 100, radius: 15, color: '#38bdf8' },
         SPEED:   { name: 'Speed Saucer',   hp: 1, speed: 152, fireCd: 1.7, bulletSpeed: 250, score: 200, radius: 14, color: '#fb7185' },
         BLASTER: { name: 'Blaster Saucer', hp: 2, speed: 74,  fireCd: 1.35, bulletSpeed: 285, score: 300, radius: 16, color: '#fbbf24' },
-        ARMOR:   { name: 'Armor Saucer',   hp: 4, speed: 56,  fireCd: 1.9, bulletSpeed: 225, score: 400, radius: 19, color: '#34d399' }
+        ARMOR:   { name: 'Armor Saucer',   hp: 4, speed: 56,  fireCd: 1.9, bulletSpeed: 225, score: 400, radius: 19, color: '#34d399' },
+        BOMBER:  { name: 'Bomber Saucer',  hp: 3, speed: 46,  fireCd: 2.6, bulletSpeed: 200, score: 450, radius: 20, color: '#a78bfa' },
+        INTERCEPTOR: { name: 'Interceptor', hp: 1, speed: 215, fireCd: 2.4, bulletSpeed: 260, score: 350, radius: 13, color: '#f472b6' }
       };
 
       const SECTOR_CONFIG = [
@@ -308,7 +328,7 @@ host.innerHTML=`<div class="sd">
           waves: [
             ['SCOUT', 'SPEED', 'BLASTER', 'SPEED'],
             ['SPEED', 'BLASTER', 'ARMOR', 'SCOUT', 'SPEED'],
-            ['BLASTER', 'ARMOR', 'SPEED', 'BLASTER', 'SPEED']
+            ['BLASTER', 'ARMOR', 'SPEED', 'BLASTER', 'INTERCEPTOR']
           ],
           hasBoss: false
         },
@@ -324,7 +344,7 @@ host.innerHTML=`<div class="sd">
           waves: [
             ['SPEED', 'BLASTER', 'SPEED', 'SCOUT'],
             ['BLASTER', 'ARMOR', 'SPEED', 'BLASTER', 'SPEED'],
-            ['ARMOR', 'SPEED', 'BLASTER', 'ARMOR', 'SPEED', 'BLASTER']
+            ['ARMOR', 'SPEED', 'BOMBER', 'ARMOR', 'INTERCEPTOR', 'BLASTER']
           ],
           hasBoss: false
         },
@@ -342,7 +362,7 @@ host.innerHTML=`<div class="sd">
           waves: [
             ['BLASTER', 'SPEED', 'ARMOR', 'SPEED'],
             ['ARMOR', 'BLASTER', 'SPEED', 'ARMOR', 'BLASTER'],
-            ['SPEED', 'ARMOR', 'ARMOR', 'BLASTER', 'SPEED', 'ARMOR']
+            ['SPEED', 'BOMBER', 'ARMOR', 'BLASTER', 'INTERCEPTOR', 'ARMOR']
           ],
           hasBoss: false
         },
@@ -356,12 +376,13 @@ host.innerHTML=`<div class="sd">
           ],
           waves: [
             ['BLASTER', 'ARMOR', 'SPEED', 'ARMOR'],
-            ['ARMOR', 'BLASTER', 'SPEED', 'ARMOR', 'BLASTER']
+            ['ARMOR', 'BOMBER', 'INTERCEPTOR', 'ARMOR', 'BLASTER']
           ],
           hasBoss: true
         }
       ];
 
+      SECTOR_CONFIG.forEach(function(c){c.asteroids.forEach(function(a){a.x=Math.round(a.x*960/520);});});
       const POWERUP_TYPES = [
         { id: 'CORE',   label: 'CORE',   name: L.powerups[0],  color: '#fbbf24' },
         { id: 'SHIELD', label: 'SHLD',   name: L.powerups[1], color: '#38bdf8' },
@@ -379,7 +400,7 @@ host.innerHTML=`<div class="sd">
           this.ctx = null;
           const saved = localStorage.getItem(GAME_CONFIG.audioPrefKey);
           this.enabled = saved === null ? true : saved === '1';
-          this.lastSoundAt = {};
+          this.lastSoundAt = {}; this.volume=Number(localStorage.getItem('sd_volume_v1')||0.8); this.master=null; this.ambient=null;
         }
         setEnabled(val) {
           this.enabled = Boolean(val);
@@ -403,6 +424,11 @@ host.innerHTML=`<div class="sd">
           }
           return this.ctx;
         }
+        masterGain(ctx){ if(!this.master){this.master=ctx.createGain(); this.master.gain.value=this.volume; this.master.connect(ctx.destination);} return this.master; }
+        setVolume(v){ this.volume=Math.max(0,Math.min(1,v)); localStorage.setItem('sd_volume_v1',String(this.volume)); if(this.master)this.master.gain.value=this.volume; }
+        startAmbient(){ const ctx=this.ensureCtx(); if(!ctx||this.ambient)return; const o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=55; g.gain.value=0.018; o.connect(g); g.connect(this.masterGain(ctx)); o.start(); this.ambient={o,g}; }
+        victory(){ if(!this.canPlay('victory',0.5))return; [523,659,784,1046,1318].forEach((f,i)=>setTimeout(()=>this.playTone(f,0.18,'triangle',0.07),i*110)); }
+        defeat(){ if(!this.canPlay('defeat',0.5))return; [392,330,262,196].forEach((f,i)=>setTimeout(()=>this.playTone(f,0.22,'sawtooth',0.06),i*150)); }
         playTone(freq, dur, type = 'sawtooth', gain = 0.06, endFreq = null) {
           const ctx = this.ensureCtx();
           if (!ctx) return;
@@ -415,7 +441,7 @@ host.innerHTML=`<div class="sd">
           g.gain.setValueAtTime(gain, t);
           g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
           osc.connect(g);
-          g.connect(ctx.destination);
+          g.connect(this.masterGain(ctx));
           osc.start(t);
           osc.stop(t + dur);
         }
@@ -436,7 +462,7 @@ host.innerHTML=`<div class="sd">
           g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
           src.connect(filter);
           filter.connect(g);
-          g.connect(ctx.destination);
+          g.connect(this.masterGain(ctx));
           src.start();
         }
         laser(level = 1) {
@@ -478,7 +504,7 @@ host.innerHTML=`<div class="sd">
           this.keys = new Set();
           this.joyVec = { x: 0, y: 0 };
           this.joyActive = false;
-          this.fireHeld = false;
+          this.fireHeld = false; this.mouse={x:480,y:120,active:false,down:false}; this.specialQueued=false;
           this.joyPointerId = null;
           this.joyBase = joyBase;
           this.joyKnob = joyKnob;
@@ -491,6 +517,7 @@ host.innerHTML=`<div class="sd">
                 ['PLAYING', 'READY', 'WAVE_CLEAR', 'PAUSED'].includes(app.state)) {
               e.preventDefault();
             }
+            if(e.code==='Space'&&!e.repeat&&app.state==='PLAYING') this.specialQueued=true;
             this.keys.add(e.code);
             if (e.code === 'KeyP' || e.code === 'Escape') {
               app.handlePauseToggle();
@@ -504,6 +531,12 @@ host.innerHTML=`<div class="sd">
             this.clearAll();
             app.handleWindowBlur();
           });
+          document.addEventListener('visibilitychange', () => { if (document.hidden) { this.clearAll(); app.handleWindowBlur(); } });
+          const cv = document.getElementById('sd-gameCanvas');
+          const toWorld = (e) => { const r = cv.getBoundingClientRect(); this.mouse.x = (e.clientX - r.left) / r.width * GAME_CONFIG.width; this.mouse.y = (e.clientY - r.top) / r.height * GAME_CONFIG.height; this.mouse.active = true; };
+          cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') toWorld(e); });
+          cv.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) { toWorld(e); this.mouse.down = true; } });
+          window.addEventListener('pointerup', () => { this.mouse.down = false; });
 
           // Joystick cảm ứng
           this.joyBase.addEventListener('pointerdown', (e) => {
@@ -577,15 +610,16 @@ host.innerHTML=`<div class="sd">
           }
           return { x: 0, y: 0 };
         }
+        isBoosting(){ return this.keys.has('ShiftLeft')||this.keys.has('ShiftRight'); }
         isFiring() {
-          return this.fireHeld || this.keys.has('Space') || this.keys.has('KeyJ');
+          return this.fireHeld || this.mouse.down || this.keys.has('KeyJ');
         }
         clearAll() {
           this.keys.clear();
           this.joyActive = false;
           this.joyVec.x = 0;
           this.joyVec.y = 0;
-          this.fireHeld = false;
+          this.fireHeld = false; this.mouse.down=false;
           this.joyKnob.style.transform = 'translate(0px, 0px)';
           this.fireBtn.classList.remove('active');
         }
@@ -614,7 +648,7 @@ host.innerHTML=`<div class="sd">
       // =========================================================
       const canvas = document.getElementById('sd-gameCanvas');
       const ctx = canvas.getContext('2d');
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem('sd_motion_v1')==='1';
 
       const dom = {
         btnLoreTop: document.getElementById('sd-btnLoreTop'),
@@ -697,7 +731,7 @@ host.innerHTML=`<div class="sd">
         shakeTimer: 0,
         shakeMag: 0,
         time: 0,
-        kills: { SCOUT: 0, SPEED: 0, BLASTER: 0, ARMOR: 0 },
+        kills: { SCOUT: 0, SPEED: 0, BLASTER: 0, ARMOR: 0, BOMBER: 0, INTERCEPTOR: 0 }, combo:0, comboTimer:0, energy:35, runTime:0, lastCause:'bullet', quality:1, fpsAcc:0, fpsN:0, unlocked: Math.min(4, Number(localStorage.getItem('sd_unlocked_v1')||0)),
         stars: [],
         player: null,
         ufos: [],
@@ -725,7 +759,7 @@ host.innerHTML=`<div class="sd">
         },
 
         initStars() {
-          this.stars = Array.from({ length: 75 }, () => ({
+          this.stars = Array.from({ length: 170 }, () => ({
             x: Math.random() * GAME_CONFIG.width,
             y: Math.random() * GAME_CONFIG.height,
             r: 0.7 + Math.random() * 1.8,
@@ -769,7 +803,7 @@ host.innerHTML=`<div class="sd">
 
         resetCampaign(startSector = this.selectedSector) {
           input.clearAll();
-          this.score = 0;
+          this.score = 0; this.combo=0; this.comboTimer=0; this.energy=35; this.runTime=0;
           this.lives = GAME_CONFIG.initialLives;
           this.player = this.createPlayer();
           this.loadSector(startSector, true);
@@ -783,7 +817,7 @@ host.innerHTML=`<div class="sd">
           this.waveQueue = [...cfg.waves[0]];
           this.spawnTimer = 0.8;
           this.sectorScore = 0;
-          this.kills = { SCOUT: 0, SPEED: 0, BLASTER: 0, ARMOR: 0 };
+          this.kills = { SCOUT: 0, SPEED: 0, BLASTER: 0, ARMOR: 0, BOMBER: 0, INTERCEPTOR: 0 };
           this.warpTimer = 0;
           if (resetStation) this.stationHp = this.stationMaxHp;
 
@@ -807,14 +841,14 @@ host.innerHTML=`<div class="sd">
 
           // Tinh vân
           this.nebulae = Array.from({ length: cfg.nebulaCount }, (_, i) => ({
-            x: 110 + ((i * 175) % 340),
+            x: 180 + ((i * 320) % 620),
             y: 165 + ((i * 110) % 220),
             r: 68 + (i % 2) * 20
           }));
 
           // Trường hấp dẫn
           this.gravityZones = Array.from({ length: cfg.gravityCount }, (_, i) => ({
-            x: 145 + i * 230,
+            x: 300 + i * 360,
             y: 265,
             r: 72,
             strength: 95
@@ -822,7 +856,7 @@ host.innerHTML=`<div class="sd">
 
           // Vùng năng lượng nguy hiểm
           this.hazards = Array.from({ length: cfg.hazardCount }, (_, i) => ({
-            x: 120 + i * 240,
+            x: 260 + i * 440,
             y: 380,
             r: 34,
             pulse: i * 1.4
@@ -902,7 +936,7 @@ host.innerHTML=`<div class="sd">
         },
 
         addParticles(x, y, count, colors, speed = 170) {
-          if (reducedMotion) count = Math.max(3, Math.floor(count * 0.35));
+          count = Math.max(2, Math.floor(count * (reducedMotion ? 0.35 : (this.quality || 1))));
           for (let i = 0; i < count; i++) {
             if (this.particles.length >= GAME_CONFIG.maxParticles) this.particles.shift();
             const ang = Math.random() * Math.PI * 2;
@@ -978,6 +1012,17 @@ host.innerHTML=`<div class="sd">
           }
         },
 
+        fireNova() {
+          const p = this.player;
+          if (!p || p.deadTimer > 0 || this.energy < 50) { if (p) this.addPopup(p.x, p.y - 24, Math.floor(this.energy) + '/50', '#f472b6'); return; }
+          this.energy -= 50;
+          audio.explode(true);
+          this.addShake(7, 0.25);
+          this.bullets = this.bullets.filter(b => b.fromPlayer);
+          this.addParticles(p.x, p.y, 46, ['#f472b6', '#fde047', '#ffffff'], 320);
+          for (let i = this.ufos.length - 1; i >= 0; i--) { const u = this.ufos[i]; u.hp -= 2; if (u.hp <= 0) this.destroyUfo(i, true); }
+          if (this.boss) { this.boss.hp = Math.max(1, this.boss.hp - 8); this.addPopup(this.boss.x, this.boss.y, '-8 NOVA', '#f472b6'); }
+        },
         firePlayerLaser() {
           const p = this.player;
           if (!p || p.deadTimer > 0 || p.fireCd > 0) return;
@@ -1026,15 +1071,20 @@ host.innerHTML=`<div class="sd">
         destroyUfo(index, fromNova = false) {
           const u = this.ufos[index];
           this.kills[u.type] = (this.kills[u.type] || 0) + 1;
-          this.addScore(u.score);
-          this.addPopup(u.x, u.y - 8, `+${u.score}`, u.color);
+          this.combo = this.comboTimer > 0 ? this.combo + 1 : 1;
+          this.comboTimer = 3.0;
+          const mult = Math.min(5, 1 + Math.floor(this.combo / 4));
+          const pts = u.score * mult;
+          this.energy = Math.min(100, this.energy + 7);
+          this.addScore(pts);
+          this.addPopup(u.x, u.y - 8, `+${pts}` + (mult > 1 ? ' ' + LX.combo + ' x' + mult : ''), u.color);
           this.addParticles(u.x, u.y, 18, [u.color, '#fef08a', '#ffffff'], 165);
           if (!fromNova) audio.explode(false);
           if (u.dropsPower) this.spawnPowerup(u.x, u.y);
           this.ufos.splice(index, 1);
         },
 
-        damagePlayer() {
+        damagePlayer(cause = 'bullet') { this.lastCause = cause; this.combo = 0; this.comboTimer = 0;
           const p = this.player;
           if (!p || p.deadTimer > 0 || p.invulnTimer > 0) return;
 
@@ -1060,6 +1110,7 @@ host.innerHTML=`<div class="sd">
           const rawDt = Math.max(0, (ts - this.lastFrameTime) / 1000);
           this.lastFrameTime = ts;
           const clampedDt = Math.min(GAME_CONFIG.maxDt, rawDt);
+          if (rawDt > 0) { this.fpsAcc += rawDt; this.fpsN++; if (this.fpsN >= 90) { const avg = this.fpsAcc / this.fpsN; this.quality = avg > 0.024 ? 0.45 : avg > 0.019 ? 0.7 : 1; this.fpsAcc = 0; this.fpsN = 0; } }
 
           if (this.state === 'PLAYING' || this.state === 'READY' || this.state === 'WAVE_CLEAR') {
             this.accumulator += clampedDt;
@@ -1129,6 +1180,9 @@ host.innerHTML=`<div class="sd">
             return;
           }
 
+          this.runTime += dt;
+          if (this.comboTimer > 0) { this.comboTimer -= dt; if (this.comboTimer <= 0) this.combo = 0; }
+          if (input.specialQueued) { input.specialQueued = false; this.fireNova(); }
           if (this.warpTimer > 0) this.warpTimer -= dt;
           const enemyScale = this.warpTimer > 0 ? 0.45 : 1.0;
 
@@ -1185,6 +1239,9 @@ host.innerHTML=`<div class="sd">
                 dom.endSubtitle.textContent = L.endSubLose;
                 dom.endScore.textContent = String(this.score);
                 dom.endHiScore.textContent = String(this.hiScore);
+                document.getElementById('sd-endStats').textContent = LX.stats(Object.values(this.kills).reduce((a,b)=>a+b,0), Math.round(this.runTime), this.waveIdx + 1);
+                document.getElementById('sd-endCause').textContent = LX.cause[this.lastCause] || '';
+                audio.defeat();
                 this.setState('GAME_OVER');
                 return;
               }
@@ -1200,15 +1257,18 @@ host.innerHTML=`<div class="sd">
           if (p.invulnTimer > 0) p.invulnTimer -= dt;
 
           const mv = input.getMoveVector();
-          const accel = 760;
-          const maxSpeed = 245;
+          const boosting = input.isBoosting() && Math.hypot(mv.x, mv.y) > 0.08;
+          const accel = boosting ? 1250 : 760;
+          const maxSpeed = boosting ? 400 : 265;
+          if (boosting && !reducedMotion) this.addParticles(p.x, p.y + 10, 1, ['#67e8f9'], 40);
           p.thrusting = Math.hypot(mv.x, mv.y) > 0.08;
 
           if (p.thrusting) {
             p.vx += mv.x * accel * dt;
             p.vy += mv.y * accel * dt;
-            p.angle = Math.atan2(mv.y, mv.x);
-          } else {
+            if (!input.mouse.active) p.angle = Math.atan2(mv.y, mv.x);
+          }
+          if (input.mouse.active) p.angle = Math.atan2(input.mouse.y - p.y, input.mouse.x - p.x); else {
             const damping = Math.pow(0.06, dt);
             p.vx *= damping;
             p.vy *= damping;
@@ -1245,7 +1305,7 @@ host.innerHTML=`<div class="sd">
           // Vùng năng lượng nguy hiểm (Hazard)
           for (const h of this.hazards) {
             if (circleHit(p.x, p.y, p.radius * 0.85, h.x, h.y, h.r * 0.72)) {
-              this.damagePlayer();
+              this.damagePlayer('hazard');
               break;
             }
           }
@@ -1253,7 +1313,7 @@ host.innerHTML=`<div class="sd">
           // Va chạm thiên thạch
           for (const a of this.asteroids) {
             if (circleHit(p.x, p.y, p.radius * 0.88, a.x, a.y, a.r * 0.86)) {
-              this.damagePlayer();
+              this.damagePlayer('asteroid');
               break;
             }
           }
@@ -1302,6 +1362,15 @@ host.innerHTML=`<div class="sd">
               const desiredY = 125;
               u.vx = Math.sign(dx || 1) * spec.speed * 0.85;
               u.vy = (desiredY - u.y) * 1.4;
+            } else if (u.type === 'BOMBER') {
+              u.vx = Math.sin(this.time * 0.9 + u.y * 0.01) * spec.speed;
+              u.vy = (150 - u.y) * 0.9;
+            } else if (u.type === 'INTERCEPTOR') {
+              const toP2 = p ? Math.atan2(p.y - u.y, p.x - u.x) : Math.PI / 2;
+              u.vx += Math.cos(toP2) * 340 * dt;
+              u.vy += Math.sin(toP2) * 340 * dt;
+              const sp = Math.hypot(u.vx, u.vy);
+              if (sp > spec.speed) { u.vx = u.vx / sp * spec.speed; u.vy = u.vy / sp * spec.speed; }
             } else if (u.type === 'ARMOR') {
               u.vx *= 0.98;
               u.vy = spec.speed * 0.52;
@@ -1322,7 +1391,9 @@ host.innerHTML=`<div class="sd">
 
             if (u.fireCd <= 0 && p && p.deadTimer <= 0) {
               const ang = Math.atan2(p.y - u.y, p.x - u.x);
-              if (u.type === 'BLASTER') {
+              if (u.type === 'BOMBER') {
+                for (let k = -2; k <= 2; k++) this.fireEnemyBullet(u.x, u.y, ang + k * 0.22, spec.bulletSpeed, '#a78bfa', 6);
+              } else if (u.type === 'BLASTER') {
                 this.fireEnemyBullet(u.x, u.y, ang - 0.14, spec.bulletSpeed, '#fbbf24', 5);
                 this.fireEnemyBullet(u.x, u.y, ang + 0.14, spec.bulletSpeed, '#fbbf24', 5);
               } else {
@@ -1332,7 +1403,7 @@ host.innerHTML=`<div class="sd">
             }
 
             if (p && p.deadTimer <= 0 && circleHit(u.x, u.y, u.radius * 0.85, p.x, p.y, p.radius * 0.88)) {
-              this.damagePlayer();
+              this.damagePlayer('ufo');
               this.destroyUfo(i, false);
             }
           }
@@ -1342,10 +1413,11 @@ host.innerHTML=`<div class="sd">
           const b = this.boss;
           if (!b) return;
 
-          b.phase = b.hp > b.maxHp * 0.55 ? 1 : 2;
-          b.x += b.vx * dt * (b.phase === 2 ? 1.35 : 1);
-          if (b.x < 72) { b.x = 72; b.vx = Math.abs(b.vx); }
-          if (b.x > GAME_CONFIG.width - 72) { b.x = GAME_CONFIG.width - 72; b.vx = -Math.abs(b.vx); }
+          const newPhase = b.hp > b.maxHp * 0.66 ? 1 : (b.hp > b.maxHp * 0.33 ? 2 : 3);
+          if (newPhase !== b.phase) { b.phase = newPhase; this.showWaveBanner(LX.phase + ' ' + newPhase); audio.bossAlert(); this.addParticles(b.x, b.y, 30, ['#fb7185', '#fbbf24', '#fff'], 200); if (newPhase === 3) { this.spawnUfo('SCOUT'); this.spawnUfo('INTERCEPTOR'); } }
+          b.x += b.vx * dt * (b.phase === 3 ? 1.6 : b.phase === 2 ? 1.35 : 1);
+          if (b.x < 90) { b.x = 90; b.vx = Math.abs(b.vx); }
+          if (b.x > GAME_CONFIG.width - 90) { b.x = GAME_CONFIG.width - 90; b.vx = -Math.abs(b.vx); }
 
           if (b.telegraphTimer > 0) {
             b.telegraphTimer -= dt;
@@ -1353,10 +1425,15 @@ host.innerHTML=`<div class="sd">
               const p = this.player;
               const baseAng = p ? Math.atan2(p.y - b.y, p.x - b.x) : Math.PI / 2;
               if (b.telegraphMode === 'FAN') {
-                const count = b.phase === 2 ? 7 : 5;
+                const count = b.phase === 3 ? 9 : b.phase === 2 ? 7 : 5;
                 for (let i = 0; i < count; i++) {
                   const off = (i - (count - 1) / 2) * 0.24;
                   this.fireEnemyBullet(b.x, b.y + 24, baseAng + off, 235, '#fb7185', 6);
+                }
+              } else if (b.telegraphMode === 'SPIRAL') {
+                for (let i = 0; i < 14; i++) {
+                  const ang2 = (Math.PI * 2 * i) / 14 + this.time * 2.2;
+                  this.fireEnemyBullet(b.x, b.y, ang2, 175, '#f472b6', 5);
                 }
               } else {
                 for (let i = 0; i < 8; i++) {
@@ -1364,24 +1441,25 @@ host.innerHTML=`<div class="sd">
                   this.fireEnemyBullet(b.x, b.y, ang, 195, '#c084fc', 5.5);
                 }
               }
-              b.attackCd = b.phase === 2 ? 1.25 : 1.75;
+              b.attackCd = b.telegraphMode === 'RING' || b.telegraphMode === 'SPIRAL' ? 2.1 : (b.phase === 3 ? 1.1 : b.phase === 2 ? 1.35 : 1.8);
             }
           } else {
             b.attackCd -= dt;
             if (b.attackCd <= 0) {
               b.telegraphTimer = 0.55;
-              b.telegraphMode = (b.phase === 2 && Math.random() < 0.5) ? 'RING' : 'FAN';
+              b.telegraphMode = b.phase === 3 ? (Math.random() < 0.45 ? 'SPIRAL' : 'FAN') : (b.phase === 2 && Math.random() < 0.5) ? 'RING' : 'FAN';
             }
           }
 
           if (this.player && this.player.deadTimer <= 0 && circleHit(b.x, b.y, b.radius * 0.85, this.player.x, this.player.y, this.player.radius)) {
-            this.damagePlayer();
+            this.damagePlayer('boss');
           }
         },
 
         updateBullets(dt, enemyScale) {
           for (let i = this.bullets.length - 1; i >= 0; i--) {
             const b = this.bullets[i];
+            if (!b) continue;
             const spdScale = b.fromPlayer ? 1 : enemyScale;
             b.x += b.vx * spdScale * dt;
             b.y += b.vy * spdScale * dt;
@@ -1456,6 +1534,7 @@ host.innerHTML=`<div class="sd">
               if (circleHit(b.x, b.y, b.radius, this.player.x, this.player.y, this.player.radius * 0.85)) {
                 this.bullets.splice(i, 1);
                 this.damagePlayer();
+                break;
               }
             }
           }
@@ -1502,11 +1581,15 @@ host.innerHTML=`<div class="sd">
             dom.endSubtitle.textContent = L.endSubWin;
             dom.endScore.textContent = String(this.score);
             dom.endHiScore.textContent = String(this.hiScore);
+            document.getElementById('sd-endStats').textContent = LX.stats(Object.values(this.kills).reduce((a,b)=>a+b,0), Math.round(this.runTime), this.waveIdx + 1);
+            document.getElementById('sd-endCause').textContent = '';
+            audio.victory();
             this.setState('CAMPAIGN_COMPLETE');
             return;
           }
 
           const cfg = SECTOR_CONFIG[this.sectorIdx];
+          if (this.sectorIdx + 1 > this.unlocked && this.sectorIdx + 1 < SECTOR_CONFIG.length) { this.unlocked = this.sectorIdx + 1; localStorage.setItem('sd_unlocked_v1', String(this.unlocked)); this.addPopup(GAME_CONFIG.width/2, 120, LX.unlock, '#34d399'); }
           const k = this.kills;
           dom.clearTitle.textContent = `${L.sectorWord} ${cfg.code} ${L.cleared}`;
           dom.clrScout.textContent = `${k.SCOUT || 0} • ${(k.SCOUT || 0) * 100}`;
@@ -1522,6 +1605,9 @@ host.innerHTML=`<div class="sd">
         // =========================================================
         render() {
           const cfg = SECTOR_CONFIG[this.sectorIdx];
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          if (canvas.width !== GAME_CONFIG.width * dpr) { canvas.width = GAME_CONFIG.width * dpr; canvas.height = GAME_CONFIG.height * dpr; }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.save();
 
           if (this.shakeTimer > 0) {
@@ -1538,7 +1624,7 @@ host.innerHTML=`<div class="sd">
           ctx.fillRect(0, 0, GAME_CONFIG.width, GAME_CONFIG.height);
 
           // Hành tinh nền nhẹ
-          this.drawBackdropPlanet(cfg);
+          this.drawAstro(cfg);
 
           // Sao parallax
           for (const s of this.stars) {
@@ -1633,7 +1719,7 @@ host.innerHTML=`<div class="sd">
           // Tinh vân (vẽ bán trong suốt phía trên để tạo cảm giác che khuất)
           for (const n of this.nebulae) {
             const ng = ctx.createRadialGradient(n.x, n.y, 6, n.x, n.y, n.r);
-            ng.addColorStop(0, 'rgba(168, 85, 247, 0.24)');
+            ng.addColorStop(0, cfg.accent + '3d');
             ng.addColorStop(1, 'rgba(168, 85, 247, 0)');
             ctx.fillStyle = ng;
             ctx.beginPath();
@@ -1679,18 +1765,113 @@ host.innerHTML=`<div class="sd">
           ctx.restore();
         },
 
+
+        // Systematic astronomical backdrop per sector: real named bodies,
+        // deterministic layout, gentle parallax, never obscures gameplay.
+        drawAstro(cfg) {
+          const W = GAME_CONFIG.width, H = GAME_CONFIG.height;
+          const px = this.player ? (this.player.x - W/2) * 0.012 : 0;
+          const py = this.player ? (this.player.y - H/2) * 0.008 : 0;
+          const seed = (n) => { let x = Math.sin(n * 127.1 + cfg.id * 311.7) * 43758.5453; return x - Math.floor(x); };
+          const body = (x, y, r, c1, c2, label) => {
+            const g = ctx.createRadialGradient(x - r*0.4, y - r*0.4, r*0.1, x, y, r);
+            g.addColorStop(0, c1); g.addColorStop(0.65, c2); g.addColorStop(1, 'rgba(2,6,23,0.9)');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+            ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.clip();
+            ctx.fillStyle = 'rgba(255,255,255,0.10)';
+            for (let i = 0; i < 5; i++) ctx.fillRect(x - r, y - r + (i + seed(i + x)) * r * 0.42, r*2, r*0.10);
+            ctx.fillStyle = 'rgba(0,0,0,0.20)';
+            for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.arc(x + (seed(i*3+x)-0.5)*r*1.5, y + (seed(i*7+y)-0.5)*r*1.5, 2 + seed(i+x)*r*0.09, 0, Math.PI*2); ctx.fill(); }
+            ctx.restore();
+            if (label) { ctx.fillStyle = 'rgba(226,232,240,0.55)'; ctx.font = '600 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(label, x, y + r + 13); }
+          };
+          const cluster = (cx, cy, n, spread, col) => {
+            for (let i = 0; i < n; i++) {
+              const a = seed(i + cx) * Math.PI * 2, d = Math.pow(seed(i*2 + cy), 0.6) * spread;
+              ctx.globalAlpha = 0.25 + seed(i*3) * 0.6; ctx.fillStyle = col;
+              ctx.beginPath(); ctx.arc(cx + Math.cos(a)*d - px*1.6, cy + Math.sin(a)*d*0.62 - py*1.6, 0.8 + seed(i*5)*1.7, 0, Math.PI*2); ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+          };
+          const comet = (speed, y0, col) => {
+            const t = ((this.time * speed + cfg.id * 0.37) % 1.4) / 1.4;
+            const x = W + 90 - t * (W + 260), y = y0 + Math.sin(t * 5) * 26;
+            const grad = ctx.createLinearGradient(x, y, x + 130, y - 34);
+            grad.addColorStop(0, col); grad.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.strokeStyle = grad; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 130, y - 34); ctx.stroke();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI*2); ctx.fill();
+          };
+          ctx.save();
+          if (cfg.id === 0) { // Earth orbit: Sun glow, Earth, Moon
+            const sg = ctx.createRadialGradient(-60, 60, 10, -60, 60, 340);
+            sg.addColorStop(0, 'rgba(253,224,71,0.50)'); sg.addColorStop(0.35, 'rgba(251,191,36,0.16)'); sg.addColorStop(1, 'rgba(251,191,36,0)');
+            ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+            body(812 - px, 112 - py, 58, '#7dd3fc', '#1d4ed8', 'Earth');
+            body(700 - px*1.4, 66 - py*1.4, 15, '#e2e8f0', '#64748b', 'Moon');
+            cluster(180, 470, 26, 70, '#bae6fd');
+          } else if (cfg.id === 1) { // Asteroid belt: Ceres, Vesta, belt band
+            ctx.save(); ctx.translate(W/2 - px, 300 - py); ctx.rotate(-0.10);
+            for (let i = 0; i < 150; i++) {
+              const x = (seed(i) - 0.5) * W * 1.15, y = (seed(i*2) - 0.5) * 92 + Math.sin(x*0.004)*16;
+              ctx.globalAlpha = 0.18 + seed(i*3)*0.5; ctx.fillStyle = i % 5 ? '#a8a29e' : '#fcd34d';
+              ctx.beginPath(); ctx.arc(x, y, 0.8 + seed(i*4)*2.4, 0, Math.PI*2); ctx.fill();
+            }
+            ctx.restore(); ctx.globalAlpha = 1;
+            body(150 - px, 96 - py, 26, '#d6d3d1', '#57534e', 'Ceres');
+            body(838 - px*1.3, 430 - py*1.3, 17, '#fde68a', '#92400e', 'Vesta');
+            comet(0.020, 90, 'rgba(253,224,71,0.75)');
+          } else if (cfg.id === 2) { // Nebula: layered clouds, cluster, young stars
+            [[240,150,190,'168,85,247'],[700,120,230,'56,189,248'],[520,430,260,'236,72,153'],[120,440,160,'52,211,153']].forEach((n, i) => {
+              const g = ctx.createRadialGradient(n[0]-px*(1+i*0.3), n[1]-py, 8, n[0]-px*(1+i*0.3), n[1]-py, n[2]);
+              g.addColorStop(0, 'rgba(' + n[3] + ',0.20)'); g.addColorStop(0.6, 'rgba(' + n[3] + ',0.08)'); g.addColorStop(1, 'rgba(' + n[3] + ',0)');
+              ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+            });
+            cluster(480, 210, 90, 150, '#e9d5ff');
+            cluster(150, 90, 34, 60, '#a5f3fc');
+            body(856 - px, 452 - py, 20, '#fda4af', '#9f1239', '');
+          } else if (cfg.id === 3) { // Saturn frontier: rings + Titan + ring particles
+            const sx = 770 - px, sy = 128 - py;
+            ctx.save(); ctx.translate(sx, sy); ctx.rotate(-0.24);
+            for (let i = 0; i < 110; i++) {
+              const a = seed(i) * Math.PI * 2, rr = 74 + seed(i*2) * 58;
+              ctx.globalAlpha = 0.15 + seed(i*3)*0.55; ctx.fillStyle = i % 4 ? '#fde68a' : '#e2e8f0';
+              ctx.fillRect(Math.cos(a)*rr, Math.sin(a)*rr*0.30, 2, 1.4);
+            }
+            ctx.restore(); ctx.globalAlpha = 1;
+            body(sx, sy, 52, '#fef3c7', '#b45309', 'Saturn');
+            ctx.save(); ctx.translate(sx, sy); ctx.rotate(-0.24);
+            ctx.strokeStyle = 'rgba(253,230,138,0.55)'; ctx.lineWidth = 7;
+            ctx.beginPath(); ctx.ellipse(0, 0, 104, 30, 0, 0.15*Math.PI, 0.85*Math.PI); ctx.stroke(); ctx.restore();
+            body(150 - px*1.4, 420 - py*1.4, 19, '#fdba74', '#9a3412', 'Titan');
+            cluster(220, 100, 30, 66, '#fef9c3');
+          } else { // Alien stronghold (fictional): distant galaxy, red giant
+            ctx.save(); ctx.translate(190 - px, 118 - py); ctx.rotate(-0.5);
+            for (let arm = 0; arm < 2; arm++) for (let i = 0; i < 70; i++) {
+              const t2 = i / 70, a = arm * Math.PI + t2 * 4.2, rr = 6 + t2 * 86;
+              ctx.globalAlpha = 0.55 * (1 - t2) + 0.08; ctx.fillStyle = i % 6 ? '#fda4af' : '#bae6fd';
+              ctx.beginPath(); ctx.arc(Math.cos(a)*rr, Math.sin(a)*rr*0.42, 1 + (1-t2)*2, 0, Math.PI*2); ctx.fill();
+            }
+            ctx.restore(); ctx.globalAlpha = 1;
+            ctx.fillStyle = 'rgba(226,232,240,0.55)'; ctx.font = '600 10px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('Distant galaxy', 190 - px, 196 - py);
+            body(838 - px, 446 - py, 40, '#fecaca', '#991b1b', 'Red giant');
+            comet(0.016, 470, 'rgba(253,164,175,0.8)');
+            cluster(700, 90, 36, 72, '#fecdd3');
+          }
+          ctx.restore();
+        },
         drawBackdropPlanet(cfg) {
           ctx.save();
           ctx.globalAlpha = 0.22;
           ctx.fillStyle = cfg.accent;
           ctx.beginPath();
-          ctx.arc(430, 92, 46, 0, Math.PI * 2);
+          ctx.arc(800, 105, 64, 0, Math.PI * 2);
           ctx.fill();
           if (cfg.planet === 'saturn') {
             ctx.strokeStyle = cfg.accent;
             ctx.lineWidth = 5;
             ctx.beginPath();
-            ctx.ellipse(430, 92, 82, 18, -0.28, 0, Math.PI * 2);
+            ctx.ellipse(800, 105, 115, 24, -0.28, 0, Math.PI * 2);
             ctx.stroke();
           }
           ctx.restore();
@@ -1792,10 +1973,14 @@ host.innerHTML=`<div class="sd">
           ctx.beginPath();
           ctx.arc(0, -6, 18, Math.PI, 0);
           ctx.fill();
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.arc(0, 6, 7 + Math.sin(this.time * 6) * 1.5, 0, Math.PI * 2);
+          ctx.fill();
           ctx.restore();
 
           // Thanh HP Boss ở đầu canvas
-          const bw = 260;
+          const bw = 420;
           const bx = (GAME_CONFIG.width - bw) / 2;
           ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
           ctx.fillRect(bx, 10, bw, 10);
@@ -1839,6 +2024,11 @@ host.innerHTML=`<div class="sd">
             dom.dLivesIcons.appendChild(ship);
           }
 
+          const sb = document.getElementById('sd-dShieldBar'); if (sb) sb.style.width = (p && p.shieldTimer > 0 ? Math.min(100, p.shieldTimer / 9 * 100) : 0) + '%';
+          const eb = document.getElementById('sd-dEnergyBar'); if (eb) eb.style.width = this.energy + '%';
+          const cb = document.getElementById('sd-dCombo'); if (cb) cb.textContent = 'x' + Math.min(5, 1 + Math.floor(this.combo / 4)) + (this.energy >= 50 ? ' • ' + LX.novaReady : '');
+          const rc = document.getElementById('sd-radar');
+          if (rc && rc.offsetParent !== null) { const r = rc.getContext('2d'); r.fillStyle = 'rgba(2,6,23,.9)'; r.fillRect(0, 0, 196, 70); const dot = (x, y, c, s2) => { r.fillStyle = c; r.fillRect(x / GAME_CONFIG.width * 196 - s2/2, y / GAME_CONFIG.height * 70 - s2/2, s2, s2); }; this.ufos.forEach(u => dot(u.x, u.y, u.color, 4)); if (this.boss) dot(this.boss.x, this.boss.y, '#fb7185', 7); this.asteroids.forEach(a => dot(a.x, a.y, '#78716c', 3)); if (p) dot(p.x, p.y, '#22d3ee', 5); }
           dom.mScore.textContent = String(this.score);
           dom.mHiScore.textContent = String(this.hiScore);
           dom.mLives.textContent = String(this.lives);
@@ -1894,15 +2084,25 @@ host.innerHTML=`<div class="sd">
             dom.guideBox.classList.toggle('hidden');
           });
           dom.btnSectorPrev.addEventListener('click', () => {
-            this.selectedSector = (this.selectedSector - 1 + SECTOR_CONFIG.length) % SECTOR_CONFIG.length;
+            this.selectedSector = Math.max(0, this.selectedSector - 1);
             this.syncSectorSelector();
           });
           dom.btnSectorNext.addEventListener('click', () => {
-            this.selectedSector = (this.selectedSector + 1) % SECTOR_CONFIG.length;
+            this.selectedSector = Math.min(this.unlocked, this.selectedSector + 1);
             this.syncSectorSelector();
           });
+          const btnMotion = document.getElementById('sd-btnMotion');
+          const btnContrast = document.getElementById('sd-btnContrast');
+          const vol = document.getElementById('sd-vol');
+          const paintSettings = () => { btnMotion.textContent = LX.motion + ': ' + (reducedMotion ? LX.on : LX.off); btnContrast.textContent = LX.contrast + ': ' + (document.querySelector('.sd').classList.contains('sd-hc') ? LX.on : LX.off); };
+          if (localStorage.getItem('sd_contrast_v1') === '1') document.querySelector('.sd').classList.add('sd-hc');
+          vol.value = Math.round(audio.volume * 100);
+          btnMotion.addEventListener('click', () => { reducedMotion = !reducedMotion; localStorage.setItem('sd_motion_v1', reducedMotion ? '1' : '0'); paintSettings(); });
+          btnContrast.addEventListener('click', () => { const on = document.querySelector('.sd').classList.toggle('sd-hc'); localStorage.setItem('sd_contrast_v1', on ? '1' : '0'); paintSettings(); });
+          vol.addEventListener('input', () => audio.setVolume(vol.value / 100));
+          paintSettings();
           dom.btnPlay.addEventListener('click', () => {
-            audio.ensureCtx();
+            audio.ensureCtx(); audio.startAmbient();
             this.resetCampaign(this.selectedSector);
           });
           dom.btnResume.addEventListener('click', () => this.handlePauseToggle());
@@ -1930,8 +2130,8 @@ host.innerHTML=`<div class="sd">
           if(!isFs()){shell.style.width='';shell.style.height='';return;}
           var aw=main.clientWidth, ah=main.clientHeight;
           if(aside&&getComputedStyle(aside).display!=='none')aw-=aside.offsetWidth+12;
-          var s=Math.max(200,Math.min(aw,ah));
-          shell.style.width=s+'px';shell.style.height=s+'px';
+          var w=Math.max(280,Math.min(aw,ah*16/9));
+          shell.style.width=w+'px';shell.style.height=(w*9/16)+'px';
         }
         function enterImmersive(){host.classList.add('sd-immersive');document.body.style.overflow='hidden';paint();}
         function exitImmersive(){host.classList.remove('sd-immersive');document.body.style.overflow='';paint();}
@@ -1954,3 +2154,4 @@ host.innerHTML=`<div class="sd">
       })();
 
 })();
+
