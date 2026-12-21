@@ -14,7 +14,7 @@ en:{
  fact_earth:'Earth Guardian — Photosynthesis filled the air with oxygen about 2.4 billion years ago.',
  elementDiscovery:'⚛️ Element Discovery — {symbol} · {name} ({other})',
  wonderQuestion:'Wonder Question:',yourCollection:'Your element collection: {got} / {total}',
- newUnlocked:' — new element unlocked! 🎉',seeAll:' See them all in the <a href="/adventure/#elements">Element Explorer</a>.',
+ newUnlocked:' — new element unlocked! 🎉',seeAll:'',
  hiddenCard:'Hidden card',memoryWin:'You matched every pair in {moves} moves. Beautiful work, explorer.',
  memoryFind:'Find the matching pairs.',
  hopCanvas:'Star Hop game canvas',
@@ -51,7 +51,7 @@ vi:{
  fact_earth:'Người gìn giữ Trái Đất — Quang hợp lấp đầy không khí bằng oxi khoảng 2,4 tỷ năm trước.',
  elementDiscovery:'⚛️ Khám phá nguyên tố — {symbol} · {name} ({other})',
  wonderQuestion:'Câu hỏi kỳ diệu:',yourCollection:'Bộ sưu tập nguyên tố của bạn: {got} / {total}',
- newUnlocked:' — nguyên tố mới đã mở khóa! 🎉',seeAll:' Xem tất cả tại <a href="/vi/adventure/#elements">Khám phá nguyên tố</a>.',
+ newUnlocked:' — nguyên tố mới đã mở khóa! 🎉',seeAll:'',
  hiddenCard:'Thẻ úp',memoryWin:'Bạn đã ghép đúng mọi cặp trong {moves} lượt. Tuyệt vời, nhà thám hiểm.',
  memoryFind:'Tìm các cặp giống nhau.',
  hopCanvas:'Khung trò chơi Nhảy sao',
@@ -91,7 +91,7 @@ fr:{
  wonderQuestion:'Le grand pourquoi :',
  yourCollection:'Ta collection d’éléments : {got} / {total}',
  newUnlocked:' — nouvel élément débloqué ! 🎉',
- seeAll:' Vois-les tous dans l’<a href="/fr/adventure/#elements">Explorateur d’éléments</a>.',
+ seeAll:'',
  hiddenCard:'Carte cachée',
  memoryWin:'Tu as retrouvé toutes les paires en {moves} coups. Beau travail, explorateur !',
  memoryFind:'Trouve les paires identiques.',
@@ -260,4 +260,5 @@ if(cfBtn)cfBtn.addEventListener('click',function(){
 });
 hud();
 })();
+
 
