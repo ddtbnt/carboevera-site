@@ -54,17 +54,201 @@ VI = {
  "caption": "Hiện thực — Reality. Vũ trụ vẫn luôn ở đó, rực rỡ và tồn tại, dù có ai đang nhìn ngắm hay không.",
  "alt": "Carbo, Nitro, Oxy, Byte và Mẹ Hydra ngắm bầu trời sao, hành tinh và thiên hà từ đài quan sát",
  "sections": [
-  ("2. Cấu trúc và các thành phần của Hiện thực", [
-    ("p", "CarboEvera sử dụng một hệ thống khái niệm để phân tích hiện thực; các khái niệm dưới đây không phải những bộ phận độc lập tuyệt đối, cũng không phải một chuỗi nhân quả bắt buộc trong mọi hiện tượng. **Thực thể** là cái tồn tại có thể xác định hoặc phân biệt trong một phạm vi nghiên cứu nhất định (ngôi sao, hành tinh, nguyên tử, tế bào, sinh vật, con người, tổ chức); không phải mọi sự kiện, quá trình hay mối quan hệ đều là một thực thể độc lập. **Thuộc tính** là đặc điểm mô tả, nhận diện và phân biệt thực thể hay hệ thống (khối lượng, điện tích, nhiệt độ, độ bền, màu sắc, khả năng phản ứng), có thể thay đổi theo điều kiện tồn tại và phương pháp quan sát, đo lường. **Trạng thái** là tình trạng của thực thể hoặc hệ thống trong những điều kiện và tại một thời điểm xác định (nước rắn, lỏng, khí; ngôi sao ở một giai đoạn tiến hóa; hệ sinh thái cân bằng động). **Sự kiện** là điều thực sự xảy ra (va chạm thiên thể, động đất, phản ứng hóa học, một quyết định được ban hành), có thể là kết quả của những điều kiện và quá trình trước đó, đồng thời trở thành điều kiện cho những diễn biến tiếp theo. **Quá trình** là chuỗi diễn biến hoặc biến đổi trong một khoảng thời gian, với những điều kiện và quan hệ nhất định (hình thành sao, tiến hóa sinh học, phát triển tổ chức, hình thành nhận thức). **Mối quan hệ** là sự liên hệ giữa các thực thể, trạng thái, sự kiện hoặc quá trình (hấp dẫn, sinh thái, xã hội); **tương tác** là quá trình các thành phần tác động đến nhau qua một hoặc nhiều cơ chế, có thể làm thay đổi trạng thái, thuộc tính, chuyển động hoặc cấu trúc — nhưng không phải mọi mối quan hệ đều tạo tác động tức thời hay đo lường trực tiếp được."),
-    ("p", "**Điều kiện tồn tại** là tập hợp những yếu tố và hoàn cảnh cần thiết hoặc có ảnh hưởng đến sự hình thành, duy trì và biến đổi của một thực thể hay hệ thống: điều kiện nội tại (cấu trúc, thành phần, thuộc tính, trạng thái), điều kiện bên ngoài (môi trường, nhiệt độ, áp suất, nguồn năng lượng), điều kiện quan hệ (liên hệ, tương tác, tác động từ thành phần khác) và điều kiện giới hạn (giới hạn cấu trúc, năng lượng, khả năng chịu đựng, điều kiện hoạt động). Không phải mọi điều kiện đều là đại lượng định lượng: cần phân biệt đại lượng đo được với cấu trúc, tính chất và cơ chế định tính. Các thành phần của hiện thực không tồn tại như một danh sách rời rạc: thực thể có thuộc tính và trạng thái, tồn tại trong điều kiện cụ thể, tham gia quan hệ và tương tác, trải qua sự kiện và quá trình. Đây là cơ sở nghiên cứu hiện thực theo tư duy hệ thống, thay vì xem xét từng sự vật một cách cô lập."),
-  ]),
-  ("3. Hiện thực không đồng nhất với nhận thức", [
-    ("p", "Cần phân biệt rõ: **Hiện thực** — những gì thực sự tồn tại và diễn ra; **tiếp nhận** — tiếp nhận kích thích, tín hiệu hoặc thông tin; **cảm giác** — trải nghiệm cảm tính về những tác động nhất định; **tri giác** — tổ chức và diễn giải thông tin cảm giác; **nhận thức** — hình thành hiểu biết qua tiếp nhận, xử lý thông tin, học tập và suy luận; **tri thức** — hiểu biết được tích lũy và kiểm chứng ở những mức độ khác nhau; **mô hình** — biểu diễn có chọn lọc một phần hiện thực nhằm giải thích, nghiên cứu hoặc dự đoán."),
-    ("p", "Cấu trúc bên trong Trái Đất đã tồn tại trước khi con người phát triển địa chất học; các mô hình về lõi, lớp phủ và vỏ Trái Đất không tạo ra cấu trúc đó mà giúp con người hiểu nó qua bằng chứng địa chấn, mẫu vật, khoáng vật và những phương pháp khác. Sự thay đổi trong nhận thức không nhất thiết đồng nghĩa với sự thay đổi của đối tượng được nhận thức; ngược lại, mô hình có thể được điều chỉnh khi phát hiện bằng chứng mới. **Nguyên tắc CarboEvera: không lấy giới hạn nhận thức của chủ thể làm giới hạn của hiện thực.**"),
-  ]),
-  ("4. Hiện thực khách quan và trải nghiệm chủ quan", [
-    ("p", "**Hiện thực khách quan** là những gì tồn tại hoặc diễn ra không phụ thuộc vào việc một chủ thể cụ thể có nhận biết, quan sát hay tin tưởng về chúng hay không: ngôi sao phát sáng dù không có con người quan sát, trận động đất xảy ra dù không có người chứng kiến. Tính khách quan không có nghĩa con người tiếp cận hiện thực mà không thông qua giác quan, công cụ, phương pháp và hoạt động nhận thức. **Trải nghiệm chủ quan** là những trạng thái trải nghiệm gắn với một chủ thể — cảm giác đau, nỗi sợ, niềm vui, ký ức, cảm giác về thời gian — và không vì phụ thuộc chủ thể mà trở thành không có thật. Cần phân biệt ba phương diện có thể khác nhau: trải nghiệm thực sự xảy ra, cách chủ thể diễn giải trải nghiệm, và nhận định của chủ thể về nguyên nhân, ý nghĩa của nó. Một hiện tượng có thể được nghiên cứu dưới nhiều góc độ: cơn bão qua khí tượng học, vật lý, sinh thái học, kinh tế học, tâm lý học và khoa học xã hội — các góc nhìn không nhất thiết phủ định nhau mà mô tả những phương diện khác nhau của cùng một hiện thực."),
-  ]),
+  ('2. Cấu trúc và các thành phần của Hiện thực',
+   [('p',
+     'Hiện thực không phải tập hợp những sự vật tồn tại riêng rẽ, không liên quan đến nhau. Những gì '
+     'tồn tại có thể mang thuộc tính, biểu hiện trạng thái, tham gia các mối quan hệ, chịu tác động '
+     'của điều kiện và trải qua những sự kiện hoặc quá trình.'),
+    ('p',
+     'Để nghiên cứu hiện thực, CarboEvera sử dụng một hệ thống khái niệm giúp nhận diện các phương '
+     'diện cơ bản sau:'),
+    ('h3', 'Thực thể (Entity)'),
+    ('p',
+     'Thực thể là cái tồn tại có thể xác định hoặc phân biệt trong một phạm vi nghiên cứu nhất '
+     'định.'),
+    ('p', 'Ví dụ: ngôi sao, hành tinh, nguyên tử, tế bào, sinh vật, con người và tổ chức.'),
+    ('p',
+     'Không phải mọi sự kiện, quá trình hoặc mối quan hệ đều là một thực thể độc lập. Việc xác định '
+     'một thực thể còn phụ thuộc vào phạm vi và mục tiêu nghiên cứu.'),
+    ('h3', 'Thuộc tính (Property)'),
+    ('p',
+     'Thuộc tính là đặc điểm dùng để mô tả, nhận diện hoặc phân biệt một thực thể hay hệ thống.'),
+    ('p', 'Ví dụ: khối lượng, điện tích, nhiệt độ, độ bền, màu sắc và khả năng phản ứng.'),
+    ('p',
+     'Thuộc tính có thể được biểu hiện hoặc đo lường khác nhau tùy theo điều kiện tồn tại và phương '
+     'pháp quan sát.'),
+    ('h3', 'Trạng thái (State)'),
+    ('p',
+     'Trạng thái là tình trạng của một thực thể hoặc hệ thống tại một thời điểm và trong những điều '
+     'kiện xác định.'),
+    ('p',
+     'Ví dụ: nước ở thể rắn, lỏng hoặc khí; một ngôi sao ở một giai đoạn tiến hóa; một hệ sinh thái '
+     'trong trạng thái cân bằng động.'),
+    ('h3', 'Sự kiện (Event)'),
+    ('p', 'Sự kiện là điều thực sự xảy ra trong hiện thực.'),
+    ('p', 'Ví dụ: va chạm thiên thể, động đất, phản ứng hóa học hoặc một quyết định được ban hành.'),
+    ('p',
+     'Một sự kiện có thể là kết quả của những điều kiện và quá trình trước đó, đồng thời trở thành '
+     'điều kiện cho những diễn biến tiếp theo.'),
+    ('h3', 'Quá trình (Process)'),
+    ('p',
+     'Quá trình là chuỗi diễn biến hoặc biến đổi diễn ra trong một khoảng thời gian, trong những '
+     'điều kiện và quan hệ nhất định.'),
+    ('p', 'Ví dụ: hình thành sao, tiến hóa sinh học, phát triển tổ chức và hình thành nhận thức.'),
+    ('h3', 'Mối quan hệ (Relation)'),
+    ('p', 'Mối quan hệ là sự liên hệ giữa các thực thể, trạng thái, sự kiện hoặc quá trình.'),
+    ('p',
+     'Ví dụ: quan hệ hấp dẫn giữa các thiên thể, quan hệ sinh thái giữa các loài và quan hệ xã hội '
+     'giữa con người.'),
+    ('p',
+     'Không phải mọi mối quan hệ đều tạo ra tác động trực tiếp hoặc có thể đo lường ngay lập tức.'),
+    ('h3', 'Tương tác (Interaction)'),
+    ('p',
+     'Tương tác là quá trình các thành phần tác động đến nhau thông qua một hoặc nhiều cơ chế, có '
+     'thể làm thay đổi trạng thái, thuộc tính, chuyển động hoặc cấu trúc của chúng.'),
+    ('p',
+     'Tương tác là một dạng biểu hiện cụ thể của quan hệ, nhưng không nên đồng nhất hai khái niệm '
+     'này.'),
+    ('h3', 'Điều kiện tồn tại (Condition)'),
+    ('p',
+     'Điều kiện tồn tại là tập hợp những yếu tố và hoàn cảnh cần thiết hoặc có ảnh hưởng đến sự hình '
+     'thành, duy trì và biến đổi của một thực thể hay hệ thống.'),
+    ('p', 'Có thể xem xét các nhóm điều kiện:'),
+    ('ul',
+     ['Điều kiện nội tại: cấu trúc, thành phần, thuộc tính và trạng thái.',
+      'Điều kiện bên ngoài: môi trường, nhiệt độ, áp suất và nguồn năng lượng.',
+      'Điều kiện quan hệ: liên hệ, tương tác và tác động từ những thành phần khác.',
+      'Điều kiện giới hạn: giới hạn cấu trúc, năng lượng, khả năng chịu đựng và điều kiện hoạt '
+      'động.']),
+    ('p',
+     'Không phải mọi điều kiện đều là đại lượng định lượng. Cần phân biệt đại lượng có thể đo lường '
+     'với cấu trúc, tính chất và cơ chế mang tính định tính.'),
+    ('p',
+     'Các thành phần trên không phải những bộ phận độc lập tuyệt đối, cũng không tạo thành một chuỗi '
+     'nhân quả bắt buộc. Chúng là những phương diện có thể được sử dụng để mô tả và nghiên cứu hiện '
+     'thực một cách có hệ thống.')]),
+  ('3. Hiện thực không đồng nhất với nhận thức',
+   [('p',
+     'Một trong những nguyên tắc quan trọng nhất của CarboEvera là phân biệt hiện thực với hiểu biết '
+     'của con người về hiện thực.'),
+    ('p',
+     'Hiện thực không phụ thuộc vào việc con người đã nhận biết đầy đủ về nó hay chưa. Một ngôi sao '
+     'có thể hình thành và phát sáng trước khi con người xuất hiện. Cấu trúc bên trong Trái Đất đã '
+     'tồn tại trước khi địa chất học phát triển.'),
+    ('p',
+     'Nhận thức của con người là một quá trình diễn ra trong hiện thực, thông qua tiếp nhận thông '
+     'tin, trải nghiệm, học tập, suy luận, tương tác và kiểm chứng.'),
+    ('h3', 'Phân biệt các khái niệm'),
+    ('ul',
+     ['Tiếp nhận: Tiếp nhận kích thích, tín hiệu hoặc thông tin từ môi trường và các nguồn khác.',
+      'Cảm giác: Trải nghiệm cảm tính về những tác động nhất định.',
+      'Tri giác: Quá trình tổ chức và diễn giải thông tin cảm giác thành hình ảnh hoặc trải nghiệm '
+      'có ý nghĩa.',
+      'Nhận thức (Cognition): Quá trình hình thành, xử lý và điều chỉnh hiểu biết thông qua trải '
+      'nghiệm, học tập, suy luận và các hoạt động trí tuệ.',
+      'Tri thức (Knowledge): Những hiểu biết được tích lũy, hệ thống hóa và kiểm chứng ở những mức '
+      'độ khác nhau.',
+      'Mô hình (Model): Cách biểu diễn có chọn lọc một phần hiện thực nhằm mô tả, giải thích, nghiên '
+      'cứu hoặc dự đoán.']),
+    ('p',
+     'Những khái niệm này có liên quan nhưng không đồng nghĩa. Nhận thức là quá trình; tri thức là '
+     'kết quả được tích lũy; mô hình là một công cụ biểu diễn và nghiên cứu.'),
+    ('h3', 'Vị trí của Hiện thực trong hệ thống tư tưởng CarboEvera'),
+    ('p',
+     'Bài viết về Hiện thực là điểm khởi đầu của một hệ thống tư duy rộng hơn. Để hiểu thế giới, con '
+     'người cần phân biệt ba phương diện: hiện thực được nghiên cứu, cách con người hình thành hiểu '
+     'biết về nó và những công cụ được sử dụng để phân tích nó.'),
+    ('p', 'CarboEvera tổ chức hệ thống này thành ba tầng có quan hệ với nhau:'),
+    ('h3', 'I. Nền tảng bản thể luận — nghiên cứu cái tồn tại'),
+    ('p', 'Hiện thực → Tồn tại → Thực thể → Chủ thể → Đối tượng → Mối quan hệ'),
+    ('p', 'Tầng này giúp làm rõ:'),
+    ('ul',
+     ['Hiện thực là gì?',
+      'Cái gì tồn tại và tồn tại theo những phương thức nào?',
+      'Thực thể là gì?',
+      'Chủ thể và đối tượng được xác định như thế nào trong một quan hệ?',
+      'Các thực thể và thành phần liên hệ với nhau ra sao?']),
+    ('p', 'Đây là nền tảng để xác định đối tượng nghiên cứu và phạm vi của những gì cần tìm hiểu.'),
+    ('h3', 'II. Nền tảng nhận thức luận và phương pháp luận — nghiên cứu cách hình thành tri thức'),
+    ('p', 'Nhận thức → Khái niệm → Định nghĩa → Phân loại → Mô hình'),
+    ('p',
+     'Tầng này tập trung vào cách chủ thể tiếp nhận, xử lý và kiểm chứng thông tin để hình thành '
+     'hiểu biết:'),
+    ('ul',
+     ['Nhận thức giúp chủ thể hình thành hiểu biết về đối tượng.',
+      'Khái niệm giúp nhận diện và khái quát những đặc điểm chung hoặc bản chất được xác định.',
+      'Định nghĩa làm rõ nội hàm và phạm vi của một khái niệm.',
+      'Phân loại giúp sắp xếp các đối tượng thành nhóm theo tiêu chí xác định.',
+      'Mô hình giúp biểu diễn có chọn lọc cấu trúc, quan hệ hoặc cơ chế của hiện thực.']),
+    ('p',
+     'Đây là hệ thống công cụ tư duy và phương pháp giúp con người tổ chức tri thức. Chúng không '
+     'phải những thành phần cấu tạo nên hiện thực khách quan.'),
+    ('h3', 'III. Các phương diện phân tích hiện thực — nghiên cứu hiện thực từ nhiều góc độ'),
+    ('p',
+     'Sau khi xác định đối tượng, hình thành khái niệm, làm rõ định nghĩa, tổ chức phân loại và xây '
+     'dựng mô hình, chủ thể có thể lựa chọn những phương diện phù hợp để phân tích hiện thực.'),
+    ('p', 'Các phương diện có thể bao gồm:'),
+    ('ul',
+     ['Cấu trúc và thành phần.',
+      'Thuộc tính và trạng thái.',
+      'Điều kiện và môi trường.',
+      'Nguồn lực và giới hạn.',
+      'Quan hệ và tương tác.',
+      'Vận động và biến đổi.',
+      'Thích nghi và phát triển.',
+      'Năng lực và khả năng duy trì.',
+      'Kết quả và hệ quả.']),
+    ('p',
+     'Đây không phải danh sách những bộ phận độc lập cấu thành hiện thực. Chúng là các góc độ phân '
+     'tích được lựa chọn tùy theo đối tượng, mục tiêu và lĩnh vực nghiên cứu.'),
+    ('h3', 'Quan hệ giữa ba tầng'),
+    ('p', 'Ba tầng trên thể hiện cách một hệ thống tri thức được tổ chức:'),
+    ('p',
+     'Xác định cái tồn tại → Hình thành hiểu biết về cái tồn tại → Phân tích và nghiên cứu cái tồn '
+     'tại.'),
+    ('p',
+     'Tuy nhiên, đây không phải ba giai đoạn nhân quả bắt buộc mà mọi hoạt động nhận thức đều phải '
+     'đi qua theo một chiều duy nhất. Trong thực tế, con người thường xuyên quay lại điều chỉnh khái '
+     'niệm, định nghĩa, phân loại và mô hình khi phát hiện bằng chứng mới.'),
+    ('p',
+     'Hiện thực là đối tượng được nghiên cứu; nhận thức là quá trình chủ thể tìm hiểu hiện thực; còn '
+     'khái niệm, định nghĩa, phân loại và mô hình là những công cụ giúp tổ chức và phát triển hiểu '
+     'biết.'),
+    ('p',
+     'Mục tiêu không phải xây dựng một hệ thống tư duy để áp đặt lên hiện thực, mà là phát triển '
+     'những công cụ giúp con người hiểu hiện thực chính xác hơn, suy nghĩ có hệ thống hơn và hành '
+     'động có trách nhiệm hơn.')]),
+  ('4. Hiện thực khách quan và trải nghiệm chủ quan',
+   [('h3', 'Hiện thực khách quan (Objective Reality)'),
+    ('p',
+     'Hiện thực khách quan là những gì tồn tại hoặc diễn ra không phụ thuộc vào việc một chủ thể cụ '
+     'thể có nhận biết, quan sát hay tin tưởng về chúng hay không.'),
+    ('p',
+     'Ví dụ: một ngôi sao phát sáng dù không có con người quan sát; một trận động đất vẫn xảy ra dù '
+     'không có người chứng kiến.'),
+    ('p',
+     'Tính khách quan không có nghĩa con người tiếp cận hiện thực mà không thông qua giác quan, công '
+     'cụ, phương pháp và hoạt động nhận thức.'),
+    ('h3', 'Trải nghiệm chủ quan (Subjective Experience)'),
+    ('p',
+     'Trải nghiệm chủ quan là những trạng thái trải nghiệm gắn với một chủ thể, chẳng hạn cảm giác '
+     'đau, nỗi sợ, niềm vui, ký ức hoặc cảm nhận về thời gian.'),
+    ('p',
+     'Việc một trải nghiệm phụ thuộc vào chủ thể không có nghĩa nó không có thật. Một trải nghiệm có '
+     'thể là một sự kiện thực sự trong đời sống của chủ thể, dù cách diễn giải về nguyên nhân hoặc ý '
+     'nghĩa của nó có thể khác nhau.'),
+    ('p', 'Cần phân biệt:'),
+    ('ul',
+     ['Trải nghiệm thực sự xảy ra.',
+      'Cách chủ thể cảm nhận và diễn giải trải nghiệm.',
+      'Nhận định của chủ thể về nguyên nhân và ý nghĩa của trải nghiệm.']),
+    ('p',
+     'Một hiện tượng có thể được nghiên cứu dưới nhiều góc độ. Chẳng hạn, một cơn bão có thể được '
+     'nghiên cứu qua khí tượng học, vật lý, sinh thái học, kinh tế học, tâm lý học và khoa học xã '
+     'hội.'),
+    ('p',
+     'Các góc nhìn này không nhất thiết phủ định nhau, bởi chúng có thể tập trung vào những phương '
+     'diện khác nhau của cùng một hiện thực.')]),
   ("5. Hiện thực dưới góc nhìn các trường phái triết học", [
     ("p", "CarboEvera không mặc định một trường phái triết học có thể đại diện đầy đủ cho mọi phương diện của hiện thực; việc đối chiếu nhằm nhận diện đóng góp, phạm vi giải thích và giới hạn của từng quan điểm. **Plato** phân biệt thế giới cảm giác luôn biến đổi với thế giới Ý niệm ổn định, nền tảng hơn — đóng góp là đặt vấn đề khác biệt giữa cái được cảm nhận và nguyên lý dùng để hiểu nó; giới hạn: không thể chuyển học thuyết Ý niệm thành kết luận khoa học về một thế giới vật lý độc lập mà chưa có bằng chứng. **Aristotle** nghiên cứu tồn tại qua thực thể, thuộc tính, lượng, chất, quan hệ, tiềm thể và hiện thể — hệ thống khái niệm quan trọng để phân tích sự vật, đặc tính và quá trình biến đổi. **Descartes** phân biệt thực thể tư duy và thực thể quảng tính, làm rõ vấn đề trải nghiệm chủ quan và thế giới vật chất. **Spinoza** phát triển nhất nguyên luận, xem Thượng đế hay Tự nhiên là thực thể duy nhất, đặt vấn đề tính thống nhất của tồn tại. **Berkeley** gắn tồn tại của đối tượng cảm giác với tri giác và sự bảo đảm của Thượng đế — lập trường siêu hình và thần học, không phải kết luận thực nghiệm. **Kant** phân biệt thế giới như nó xuất hiện trong kinh nghiệm với vật tự thân: nhận thức không phải bản sao không trung gian của thế giới, nhưng không nên diễn giải thành thế giới bên ngoài không tồn tại."),
     ("p", "**Marx và Engels** nhấn mạnh tính vật chất, vận động, quan hệ và biến đổi của thế giới tự nhiên và xã hội; phép biện chứng duy vật khái quát những phương diện như chuyển hóa giữa lượng và chất, quan hệ giữa các mặt đối lập, phủ định của phủ định. CarboEvera ghi nhận giá trị lịch sử và triết học của những khái quát này nhưng không mặc định chúng là ba giai đoạn bắt buộc của mọi quá trình; trong hệ thống CarboEvera, chúng được nghiên cứu như những cách khái quát các cơ chế và dạng thức biến đổi cụ thể, đặt dưới quy luật nền tảng về vận động và chuyển hóa của hiện thực. **Hiện thực luận khoa học** cho rằng thế giới khoa học nghiên cứu tồn tại độc lập với niềm tin của chúng ta và các lý thuyết khoa học có thể cung cấp hiểu biết gần đúng về thế giới đó; **hiện thực luận cấu trúc** nhấn mạnh vai trò của cấu trúc và quan hệ — những hướng tiếp cận có giá trị khi nghiên cứu thực thể không quan sát trực tiếp được, cấu trúc và quan hệ của chúng qua bằng chứng và mô hình. Xem [Stanford Encyclopedia of Philosophy, “Scientific Realism”](https://plato.stanford.edu/entries/scientific-realism/) và [“Structural Realism”](https://plato.stanford.edu/entries/structural-realism/)."),
@@ -122,17 +306,207 @@ EN = {
  "caption": "Reality. The universe is still there, radiant and existing, whether anyone is looking at it or not.",
  "alt": "Carbo, Nitro, Oxy, Byte and Mother Hydra watching the starry sky, planets and galaxies from an observatory",
  "sections": [
-  ("2. Structure and components of Reality", [
-    ("p", "CarboEvera uses a system of concepts to analyse reality; the concepts below are not absolutely independent parts, nor a causal chain obligatory in every phenomenon. An **entity** is what exists and can be identified or distinguished within a given scope of inquiry (a star, a planet, an atom, a cell, an organism, a human being, an organization); not every event, process or relationship is an independent entity. A **property** is a characteristic that describes, identifies and distinguishes an entity or system (mass, electric charge, temperature, durability, colour, reactivity), and may change with the conditions of existence and the method of observation and measurement. A **state** is the condition of an entity or system under specific conditions and at a specific time (water as solid, liquid or gas; a star at a stage of evolution; an ecosystem in dynamic equilibrium). An **event** is something that truly happens (a celestial collision, an earthquake, a chemical reaction, a decision being issued); it may result from prior conditions and processes and in turn become a condition for what follows. A **process** is a sequence of developments or changes over a period of time, under specific conditions and relationships (star formation, biological evolution, organizational development, the formation of cognition). A **relationship** is a connection between entities, states, events or processes (gravitational, ecological, social); **interaction** is the process by which components act on one another through one or more mechanisms, possibly changing state, properties, motion or structure — but not every relationship produces an immediate or directly measurable effect."),
-    ("p", "**Conditions of existence** are the set of factors and circumstances necessary for, or influencing, the formation, maintenance and change of an entity or system: internal conditions (structure, composition, properties, state), external conditions (environment, temperature, pressure, energy source), relational conditions (connections, interactions, effects from other components) and limiting conditions (structural limits, energy, endurance, operating conditions). Not every condition is a quantitative magnitude: measurable quantities must be distinguished from qualitative structure, character and mechanism. The components of reality do not exist as a disconnected list: entities have properties and states, exist under specific conditions, take part in relationships and interactions, and undergo events and processes. This is the basis for studying reality through systems thinking, rather than examining each thing in isolation."),
-  ]),
-  ("3. Reality is not identical with cognition", [
-    ("p", "The following must be clearly distinguished: **Reality** — what truly exists and takes place; **reception** — receiving stimuli, signals or information; **sensation** — sensory experience of certain effects; **perception** — organizing and interpreting sensory information; **cognition** — forming understanding through receiving and processing information, learning and reasoning; **knowledge** — understanding accumulated and verified to varying degrees; **model** — a selective representation of part of reality for explanation, study or prediction."),
-    ("p", "The internal structure of the Earth existed before human beings developed geology; models of the Earth's core, mantle and crust do not create that structure but help human beings understand it through seismic evidence, samples, minerals and other methods. A change in cognition does not necessarily mean a change in the object known; conversely, a model can be adjusted when new evidence is found. **CarboEvera principle: do not take the limits of a subject's cognition as the limits of reality.**"),
-  ]),
-  ("4. Objective reality and subjective experience", [
-    ("p", "**Objective reality** is what exists or takes place independently of whether a particular subject knows, observes or believes in it: a star shines even if no human observes it, an earthquake happens even if no one witnesses it. Objectivity does not mean that human beings approach reality without senses, instruments, methods and cognitive activity. **Subjective experience** consists of experiential states bound to a subject — pain, fear, joy, memory, the sense of time — and does not become unreal merely because it depends on a subject. Three aspects that may differ must be distinguished: the experience truly occurring, the way the subject interprets the experience, and the subject's judgement about its cause and meaning. A phenomenon can be studied from many angles: a storm through meteorology, physics, ecology, economics, psychology and social science — the viewpoints do not necessarily negate one another but describe different aspects of the same reality."),
-  ]),
+  ('2. Structure and components of Reality',
+   [('p',
+     'Reality is not a collection of things that exist separately, unrelated to one another. What '
+     'exists can bear properties, manifest states, take part in relationships, be affected by '
+     'conditions and undergo events or processes.'),
+    ('p',
+     'To study reality, CarboEvera uses a system of concepts that helps identify the following basic '
+     'aspects:'),
+    ('h3', 'Entity'),
+    ('p',
+     'An entity is what exists and can be identified or distinguished within a given scope of '
+     'inquiry.'),
+    ('p',
+     'Examples: a star, a planet, an atom, a cell, an organism, a human being and an organization.'),
+    ('p',
+     'Not every event, process or relationship is an independent entity. Identifying an entity also '
+     'depends on the scope and purpose of the inquiry.'),
+    ('h3', 'Property'),
+    ('p',
+     'A property is a characteristic used to describe, identify or distinguish an entity or system.'),
+    ('p', 'Examples: mass, electric charge, temperature, durability, colour and reactivity.'),
+    ('p',
+     'A property can be manifested or measured differently depending on the conditions of existence '
+     'and the method of observation.'),
+    ('h3', 'State'),
+    ('p',
+     'A state is the condition of an entity or system at a given time and under specified '
+     'conditions.'),
+    ('p',
+     'Examples: water in solid, liquid or gas form; a star at a stage of its evolution; an ecosystem '
+     'in a state of dynamic equilibrium.'),
+    ('h3', 'Event'),
+    ('p', 'An event is something that truly happens in reality.'),
+    ('p',
+     'Examples: a celestial collision, an earthquake, a chemical reaction or a decision being '
+     'issued.'),
+    ('p',
+     'An event can be the result of prior conditions and processes, and at the same time become a '
+     'condition for subsequent developments.'),
+    ('h3', 'Process'),
+    ('p',
+     'A process is a sequence of developments or changes taking place over a period of time, under '
+     'specific conditions and relationships.'),
+    ('p',
+     'Examples: star formation, biological evolution, organizational development and the formation '
+     'of cognition.'),
+    ('h3', 'Relation'),
+    ('p', 'A relation is a connection between entities, states, events or processes.'),
+    ('p',
+     'Examples: the gravitational relation between celestial bodies, ecological relations between '
+     'species and social relations between human beings.'),
+    ('p', 'Not every relation produces a direct effect or one that can be measured immediately.'),
+    ('h3', 'Interaction'),
+    ('p',
+     'Interaction is the process by which components act on one another through one or more '
+     'mechanisms, possibly changing their state, properties, motion or structure.'),
+    ('p',
+     'Interaction is a specific form of manifestation of relation, but the two concepts should not '
+     'be identified with each other.'),
+    ('h3', 'Condition of existence'),
+    ('p',
+     'Conditions of existence are the set of factors and circumstances that are necessary for, or '
+     'influence, the formation, maintenance and change of an entity or system.'),
+    ('p', 'The following groups of conditions can be considered:'),
+    ('ul',
+     ['Internal conditions: structure, composition, properties and state.',
+      'External conditions: environment, temperature, pressure and energy source.',
+      'Relational conditions: connections, interactions and effects from other components.',
+      'Limiting conditions: structural limits, energy, endurance and operating conditions.']),
+    ('p',
+     'Not every condition is a quantitative magnitude. Measurable quantities must be distinguished '
+     'from qualitative structure, character and mechanisms.'),
+    ('p',
+     'The components above are not absolutely independent parts, nor do they form an obligatory '
+     'causal chain. They are aspects that can be used to describe and study reality '
+     'systematically.')]),
+  ('3. Reality is not identical with cognition',
+   [('p',
+     "One of CarboEvera's most important principles is to distinguish reality from human "
+     'understanding of reality.'),
+    ('p',
+     'Reality does not depend on whether human beings have fully recognized it or not. A star can '
+     'form and shine before human beings appear. The internal structure of the Earth existed before '
+     'geology developed.'),
+    ('p',
+     'Human cognition is a process that takes place within reality, through receiving information, '
+     'experience, learning, reasoning, interaction and verification.'),
+    ('h3', 'Distinguishing the concepts'),
+    ('ul',
+     ['Reception: Receiving stimuli, signals or information from the environment and other sources.',
+      'Sensation: Sensory experience of certain effects.',
+      'Perception: The process of organizing and interpreting sensory information into meaningful '
+      'images or experiences.',
+      'Cognition: The process of forming, processing and adjusting understanding through experience, '
+      'learning, reasoning and intellectual activities.',
+      'Knowledge: Understanding that has been accumulated, systematized and verified to varying '
+      'degrees.',
+      'Model: A selective way of representing part of reality in order to describe, explain, study '
+      'or predict.']),
+    ('p',
+     'These concepts are related but not synonymous. Cognition is the process; knowledge is the '
+     'accumulated result; a model is a tool of representation and inquiry.'),
+    ('h3', 'The place of Reality in the CarboEvera system of thought'),
+    ('p',
+     'The article on Reality is the starting point of a broader system of thought. To understand the '
+     'world, human beings need to distinguish three aspects: the reality being studied, the way '
+     'human beings form understanding of it, and the tools used to analyse it.'),
+    ('p', 'CarboEvera organizes this system into three interrelated layers:'),
+    ('h3', 'I. Ontological foundation — studying what exists'),
+    ('p', 'Reality → Existence → Entity → Subject → Object → Relation'),
+    ('p', 'This layer helps clarify:'),
+    ('ul',
+     ['What is reality?',
+      'What exists, and in what modes does it exist?',
+      'What is an entity?',
+      'How are subject and object determined within a relation?',
+      'How are entities and components related to one another?']),
+    ('p',
+     'This is the foundation for determining the object of study and the scope of what needs to be '
+     'investigated.'),
+    ('h3', 'II. Epistemological and methodological foundation — studying how knowledge is formed'),
+    ('p', 'Cognition → Concept → Definition → Classification → Model'),
+    ('p',
+     'This layer focuses on how the subject receives, processes and verifies information in order to '
+     'form understanding:'),
+    ('ul',
+     ['Cognition helps the subject form understanding of the object.',
+      'Concepts help identify and generalize common or essential characteristics that have been '
+      'determined.',
+      'Definitions clarify the intension and scope of a concept.',
+      'Classification helps arrange objects into groups according to specified criteria.',
+      'Models help selectively represent the structure, relations or mechanisms of reality.']),
+    ('p',
+     'This is a system of thinking tools and methods that helps human beings organize knowledge. '
+     'They are not components that constitute objective reality.'),
+    ('h3', 'III. Aspects for analysing reality — studying reality from many angles'),
+    ('p',
+     'After determining the object, forming concepts, clarifying definitions, organizing '
+     'classifications and building models, the subject can choose suitable aspects for analysing '
+     'reality.'),
+    ('p', 'These aspects can include:'),
+    ('ul',
+     ['Structure and components.',
+      'Properties and states.',
+      'Conditions and environment.',
+      'Resources and limits.',
+      'Relations and interactions.',
+      'Motion and change.',
+      'Adaptation and development.',
+      'Capacity and ability to maintain itself.',
+      'Results and consequences.']),
+    ('p',
+     'This is not a list of independent parts constituting reality. They are angles of analysis '
+     'chosen according to the object, purpose and field of study.'),
+    ('h3', 'The relationship between the three layers'),
+    ('p', 'The three layers above show how a system of knowledge is organized:'),
+    ('p',
+     'Determining what exists → Forming understanding of what exists → Analysing and studying what '
+     'exists.'),
+    ('p',
+     'However, these are not three obligatory causal stages that every cognitive activity must pass '
+     'through in a single direction. In practice, human beings frequently return to adjust concepts, '
+     'definitions, classifications and models when new evidence is discovered.'),
+    ('p',
+     'Reality is the object being studied; cognition is the process by which the subject '
+     'investigates reality; and concepts, definitions, classifications and models are tools that '
+     'help organize and develop understanding.'),
+    ('p',
+     'The aim is not to build a system of thought to impose on reality, but to develop tools that '
+     'help human beings understand reality more accurately, think more systematically and act more '
+     'responsibly.')]),
+  ('4. Objective reality and subjective experience',
+   [('h3', 'Objective Reality'),
+    ('p',
+     'Objective reality is what exists or takes place independently of whether a specific subject '
+     'recognizes, observes or believes in it.'),
+    ('p',
+     'Examples: a star shines even if no human being observes it; an earthquake still happens even '
+     'if there is no witness.'),
+    ('p',
+     'Objectivity does not mean that human beings approach reality without going through the senses, '
+     'tools, methods and cognitive activity.'),
+    ('h3', 'Subjective Experience'),
+    ('p',
+     'Subjective experience consists of experiential states bound to a subject, such as pain, fear, '
+     'joy, memory or the sense of time.'),
+    ('p',
+     'The fact that an experience depends on a subject does not mean it is not real. An experience '
+     "can be a real event in the subject's life, even though interpretations of its causes or "
+     'meaning may differ.'),
+    ('p', 'The following must be distinguished:'),
+    ('ul',
+     ['The experience that truly occurs.',
+      'The way the subject perceives and interprets the experience.',
+      "The subject's judgement about the causes and meaning of the experience."]),
+    ('p',
+     'A phenomenon can be studied from many angles. For example, a storm can be studied through '
+     'meteorology, physics, ecology, economics, psychology and the social sciences.'),
+    ('p',
+     'These viewpoints do not necessarily negate one another, because they can focus on different '
+     'aspects of the same reality.')]),
   ("5. Reality from the perspective of philosophical schools", [
     ("p", "CarboEvera does not assume that one philosophical school can fully represent every aspect of reality; comparison serves to identify each view's contribution, explanatory scope and limits. **Plato** distinguished the ever-changing world of sensation from the stable, more fundamental world of Ideas — his contribution is to raise the difference between what is perceived and the principles used to understand it; his limit: the doctrine of Ideas cannot be turned into a scientific conclusion about an independent physical world without evidence. **Aristotle** studied existence through entity, property, quantity, quality, relation, potentiality and actuality — an important conceptual system for analysing things, characteristics and processes of change. **Descartes** distinguished thinking substance from extended substance, clarifying the problem of subjective experience and the material world. **Spinoza** developed monism, regarding God or Nature as the sole substance, raising the question of the unity of existence. **Berkeley** tied the existence of sensible objects to perception and God's guarantee — a metaphysical and theological position, not an experimental conclusion. **Kant** distinguished the world as it appears in experience from the thing-in-itself: cognition is not an unmediated copy of the world, but this should not be interpreted to mean that the external world does not exist."),
     ("p", "**Marx and Engels** emphasized the materiality, motion, relationships and change of the natural and social world; dialectical materialism generalizes aspects such as the transformation between quantity and quality, the relation between opposites, and the negation of the negation. CarboEvera acknowledges the historical and philosophical value of these generalizations but does not assume they are three obligatory stages of every process; in the CarboEvera system they are studied as ways of generalizing specific mechanisms and forms of change, placed under the foundational law of the motion and transformation of reality. **Scientific realism** holds that the world studied by science exists independently of our beliefs and that scientific theories can provide approximate understanding of that world; **structural realism** emphasizes the role of structure and relationships — valuable approaches when studying entities that cannot be observed directly, and their structures and relationships, through evidence and models. See [Stanford Encyclopedia of Philosophy, “Scientific Realism”](https://plato.stanford.edu/entries/scientific-realism/) and [“Structural Realism”](https://plato.stanford.edu/entries/structural-realism/)."),
@@ -191,17 +565,220 @@ FR = {
  "caption": "La Réalité. L'univers est toujours là, rayonnant et existant, que quelqu'un le regarde ou non.",
  "alt": "Carbo, Nitro, Oxy, Byte et Mère Hydra observant le ciel étoilé, les planètes et les galaxies depuis un observatoire",
  "sections": [
-  ("2. Structure et composantes de la Réalité", [
-    ("p", "CarboEvera utilise un système de concepts pour analyser la réalité ; les concepts ci-dessous ne sont pas des parties absolument indépendantes, ni une chaîne causale obligatoire dans tout phénomène. Une **entité** est ce qui existe et peut être identifié ou distingué dans un champ d'étude donné (une étoile, une planète, un atome, une cellule, un organisme, un être humain, une organisation) ; tout événement, processus ou relation n'est pas une entité indépendante. Une **propriété** est une caractéristique qui décrit, identifie et distingue une entité ou un système (masse, charge électrique, température, durabilité, couleur, réactivité), et elle peut changer selon les conditions d'existence et la méthode d'observation et de mesure. Un **état** est la condition d'une entité ou d'un système dans des conditions déterminées et à un moment déterminé (l'eau solide, liquide ou gazeuse ; une étoile à un stade d'évolution ; un écosystème en équilibre dynamique). Un **événement** est ce qui se produit véritablement (une collision céleste, un tremblement de terre, une réaction chimique, une décision promulguée) ; il peut résulter de conditions et de processus antérieurs et devenir à son tour une condition de ce qui suit. Un **processus** est une suite de développements ou de changements sur une période, dans des conditions et des relations déterminées (formation des étoiles, évolution biologique, développement d'une organisation, formation de la cognition). Une **relation** est un lien entre des entités, des états, des événements ou des processus (gravitationnel, écologique, social) ; l'**interaction** est le processus par lequel des composantes agissent les unes sur les autres par un ou plusieurs mécanismes, pouvant modifier l'état, les propriétés, le mouvement ou la structure — mais toute relation ne produit pas un effet immédiat ou directement mesurable."),
-    ("p", "Les **conditions d'existence** sont l'ensemble des facteurs et des circonstances nécessaires à la formation, au maintien et au changement d'une entité ou d'un système, ou qui les influencent : conditions internes (structure, composition, propriétés, état), conditions externes (environnement, température, pression, source d'énergie), conditions relationnelles (liens, interactions, effets d'autres composantes) et conditions limites (limites structurelles, énergie, endurance, conditions de fonctionnement). Toute condition n'est pas une grandeur quantitative : il faut distinguer les grandeurs mesurables de la structure, du caractère et du mécanisme qualitatifs. Les composantes de la réalité n'existent pas comme une liste disjointe : les entités ont des propriétés et des états, existent dans des conditions déterminées, participent à des relations et à des interactions, et traversent des événements et des processus. C'est le fondement d'une étude de la réalité par la pensée systémique, plutôt que de l'examen isolé de chaque chose."),
-  ]),
-  ("3. La réalité n'est pas identique à la cognition", [
-    ("p", "Il faut distinguer clairement : la **Réalité** — ce qui existe et se produit véritablement ; la **réception** — recevoir des stimuli, des signaux ou des informations ; la **sensation** — l'expérience sensorielle de certains effets ; la **perception** — organiser et interpréter l'information sensorielle ; la **cognition** — former une compréhension en recevant et en traitant l'information, par l'apprentissage et le raisonnement ; la **connaissance** — une compréhension accumulée et vérifiée à des degrés divers ; le **modèle** — une représentation sélective d'une partie de la réalité afin d'expliquer, d'étudier ou de prédire."),
-    ("p", "La structure interne de la Terre existait avant que les êtres humains ne développent la géologie ; les modèles du noyau, du manteau et de la croûte terrestres ne créent pas cette structure, mais aident les êtres humains à la comprendre grâce aux preuves sismiques, aux échantillons, aux minéraux et à d'autres méthodes. Un changement dans la cognition ne signifie pas nécessairement un changement de l'objet connu ; inversement, un modèle peut être ajusté lorsque de nouvelles preuves sont découvertes. **Principe de CarboEvera : ne pas prendre les limites de la cognition d'un sujet pour les limites de la réalité.**"),
-  ]),
-  ("4. Réalité objective et expérience subjective", [
-    ("p", "La **réalité objective** est ce qui existe ou se produit indépendamment du fait qu'un sujet particulier le connaisse, l'observe ou y croie : une étoile brille même si aucun humain ne l'observe, un tremblement de terre se produit même si personne n'en est témoin. L'objectivité ne signifie pas que les êtres humains accèdent à la réalité sans sens, instruments, méthodes et activité cognitive. L'**expérience subjective** consiste en des états d'expérience liés à un sujet — douleur, peur, joie, mémoire, sens du temps — et elle ne devient pas irréelle du seul fait qu'elle dépend d'un sujet. Il faut distinguer trois aspects qui peuvent différer : l'expérience qui se produit véritablement, la manière dont le sujet interprète l'expérience, et le jugement du sujet sur sa cause et sa signification. Un phénomène peut être étudié sous de nombreux angles : une tempête par la météorologie, la physique, l'écologie, l'économie, la psychologie et les sciences sociales — ces points de vue ne se nient pas nécessairement, mais décrivent différents aspects d'une même réalité."),
-  ]),
+  ('2. Structure et composantes de la Réalité',
+   [('p',
+     "La réalité n'est pas un ensemble de choses qui existent séparément, sans rapport les unes avec "
+     'les autres. Ce qui existe peut porter des propriétés, manifester des états, participer à des '
+     "relations, subir l'effet de conditions et traverser des événements ou des processus."),
+    ('p',
+     'Pour étudier la réalité, CarboEvera utilise un système de concepts qui aide à identifier les '
+     'aspects fondamentaux suivants :'),
+    ('h3', 'Entité (Entity)'),
+    ('p',
+     "Une entité est ce qui existe et peut être identifié ou distingué dans un champ d'étude donné."),
+    ('p',
+     'Exemples : une étoile, une planète, un atome, une cellule, un organisme, un être humain et une '
+     'organisation.'),
+    ('p',
+     "Tout événement, processus ou relation n'est pas une entité indépendante. L'identification "
+     "d'une entité dépend aussi du champ et de l'objectif de l'étude."),
+    ('h3', 'Propriété (Property)'),
+    ('p',
+     'Une propriété est une caractéristique servant à décrire, identifier ou distinguer une entité '
+     'ou un système.'),
+    ('p',
+     'Exemples : la masse, la charge électrique, la température, la durabilité, la couleur et la '
+     'réactivité.'),
+    ('p',
+     "Une propriété peut se manifester ou être mesurée différemment selon les conditions d'existence "
+     "et la méthode d'observation."),
+    ('h3', 'État (State)'),
+    ('p',
+     "Un état est la situation d'une entité ou d'un système à un moment donné et dans des conditions "
+     'déterminées.'),
+    ('p',
+     "Exemples : l'eau à l'état solide, liquide ou gazeux ; une étoile à un stade de son évolution ; "
+     "un écosystème dans un état d'équilibre dynamique."),
+    ('h3', 'Événement (Event)'),
+    ('p', 'Un événement est ce qui se produit véritablement dans la réalité.'),
+    ('p',
+     'Exemples : une collision céleste, un tremblement de terre, une réaction chimique ou une '
+     'décision qui est promulguée.'),
+    ('p',
+     'Un événement peut être le résultat de conditions et de processus antérieurs, tout en devenant '
+     'une condition des développements ultérieurs.'),
+    ('h3', 'Processus (Process)'),
+    ('p',
+     'Un processus est une suite de développements ou de transformations qui se déroule pendant une '
+     'période, dans des conditions et des relations déterminées.'),
+    ('p',
+     "Exemples : la formation des étoiles, l'évolution biologique, le développement d'une "
+     'organisation et la formation de la cognition.'),
+    ('h3', 'Relation (Relation)'),
+    ('p', 'Une relation est un lien entre des entités, des états, des événements ou des processus.'),
+    ('p',
+     'Exemples : la relation gravitationnelle entre les corps célestes, les relations écologiques '
+     'entre les espèces et les relations sociales entre les êtres humains.'),
+    ('p', 'Toute relation ne produit pas un effet direct ou mesurable immédiatement.'),
+    ('h3', 'Interaction (Interaction)'),
+    ('p',
+     "L'interaction est le processus par lequel des composantes agissent les unes sur les autres par "
+     'un ou plusieurs mécanismes, pouvant modifier leur état, leurs propriétés, leur mouvement ou '
+     'leur structure.'),
+    ('p',
+     "L'interaction est une forme concrète de manifestation de la relation, mais il ne faut pas "
+     "identifier ces deux concepts l'un à l'autre."),
+    ('h3', "Condition d'existence (Condition)"),
+    ('p',
+     "Les conditions d'existence sont l'ensemble des facteurs et des circonstances nécessaires à la "
+     "formation, au maintien et à la transformation d'une entité ou d'un système, ou qui les "
+     'influencent.'),
+    ('p', 'On peut considérer les groupes de conditions suivants :'),
+    ('ul',
+     ['Conditions internes : structure, composition, propriétés et état.',
+      "Conditions externes : environnement, température, pression et source d'énergie.",
+      "Conditions relationnelles : liens, interactions et effets venant d'autres composantes.",
+      "Conditions limites : limites structurelles, énergie, capacité d'endurance et conditions de "
+      'fonctionnement.']),
+    ('p',
+     "Toute condition n'est pas une grandeur quantitative. Il faut distinguer les grandeurs "
+     'mesurables de la structure, du caractère et des mécanismes qualitatifs.'),
+    ('p',
+     'Les composantes ci-dessus ne sont pas des parties absolument indépendantes et ne forment pas '
+     'non plus une chaîne causale obligatoire. Ce sont des aspects qui peuvent servir à décrire et à '
+     'étudier la réalité de manière systématique.')]),
+  ("3. La réalité n'est pas identique à la cognition",
+   [('p',
+     "L'un des principes les plus importants de CarboEvera est de distinguer la réalité de la "
+     'compréhension humaine de la réalité.'),
+    ('p',
+     "La réalité ne dépend pas du fait que les êtres humains l'aient pleinement reconnue ou non. Une "
+     "étoile peut se former et briller avant l'apparition des êtres humains. La structure interne de "
+     'la Terre existait avant le développement de la géologie.'),
+    ('p',
+     'La cognition humaine est un processus qui se déroule dans la réalité, par la réception '
+     "d'informations, l'expérience, l'apprentissage, le raisonnement, l'interaction et la "
+     'vérification.'),
+    ('h3', 'Distinguer les concepts'),
+    ('ul',
+     ["Réception : Recevoir des stimuli, des signaux ou des informations de l'environnement et "
+      "d'autres sources.",
+      'Sensation : Expérience sensorielle de certains effets.',
+      "Perception : Processus d'organisation et d'interprétation de l'information sensorielle en "
+      'images ou en expériences significatives.',
+      "Cognition : Processus de formation, de traitement et d'ajustement de la compréhension par "
+      "l'expérience, l'apprentissage, le raisonnement et les activités intellectuelles.",
+      'Connaissance (Knowledge) : Compréhension accumulée, systématisée et vérifiée à des degrés '
+      'divers.',
+      'Modèle (Model) : Manière sélective de représenter une partie de la réalité afin de décrire, '
+      'expliquer, étudier ou prédire.']),
+    ('p',
+     'Ces concepts sont liés mais non synonymes. La cognition est le processus ; la connaissance est '
+     'le résultat accumulé ; le modèle est un outil de représentation et de recherche.'),
+    ('h3', 'La place de la Réalité dans le système de pensée CarboEvera'),
+    ('p',
+     "L'article sur la Réalité est le point de départ d'un système de pensée plus large. Pour "
+     'comprendre le monde, les êtres humains doivent distinguer trois aspects : la réalité étudiée, '
+     'la manière dont ils forment leur compréhension de celle-ci et les outils utilisés pour '
+     "l'analyser."),
+    ('p', 'CarboEvera organise ce système en trois couches liées entre elles :'),
+    ('h3', 'I. Fondement ontologique — étudier ce qui existe'),
+    ('p', 'Réalité → Existence → Entité → Sujet → Objet → Relation'),
+    ('p', 'Cette couche aide à clarifier :'),
+    ('ul',
+     ["Qu'est-ce que la réalité ?",
+      "Qu'est-ce qui existe, et selon quels modes d'existence ?",
+      "Qu'est-ce qu'une entité ?",
+      "Comment le sujet et l'objet sont-ils déterminés dans une relation ?",
+      'Comment les entités et les composantes sont-elles liées les unes aux autres ?']),
+    ('p',
+     "C'est le fondement permettant de déterminer l'objet d'étude et le champ de ce qui doit être "
+     'examiné.'),
+    ('h3',
+     'II. Fondement épistémologique et méthodologique — étudier la formation de la connaissance'),
+    ('p', 'Cognition → Concept → Définition → Classification → Modèle'),
+    ('p',
+     "Cette couche se concentre sur la manière dont le sujet reçoit, traite et vérifie l'information "
+     'pour former sa compréhension :'),
+    ('ul',
+     ["La cognition aide le sujet à former sa compréhension de l'objet.",
+      'Le concept aide à identifier et à généraliser des caractéristiques communes ou essentielles '
+      'déterminées.',
+      "La définition clarifie la compréhension et le champ d'un concept.",
+      'La classification aide à ranger les objets en groupes selon des critères déterminés.',
+      'Le modèle aide à représenter de manière sélective la structure, les relations ou les '
+      'mécanismes de la réalité.']),
+    ('p',
+     "C'est un système d'outils de pensée et de méthodes qui aide les êtres humains à organiser la "
+     'connaissance. Ce ne sont pas des composantes constitutives de la réalité objective.'),
+    ('h3', "III. Aspects d'analyse de la réalité — étudier la réalité sous de nombreux angles"),
+    ('p',
+     "Après avoir déterminé l'objet, formé les concepts, clarifié les définitions, organisé les "
+     'classifications et construit les modèles, le sujet peut choisir les aspects appropriés pour '
+     'analyser la réalité.'),
+    ('p', 'Ces aspects peuvent comprendre :'),
+    ('ul',
+     ['Structure et composantes.',
+      'Propriétés et états.',
+      'Conditions et environnement.',
+      'Ressources et limites.',
+      'Relations et interactions.',
+      'Mouvement et transformation.',
+      'Adaptation et développement.',
+      'Capacité et aptitude à se maintenir.',
+      'Résultats et conséquences.']),
+    ('p',
+     "Ce n'est pas une liste de parties indépendantes constituant la réalité. Ce sont des angles "
+     "d'analyse choisis selon l'objet, l'objectif et le domaine d'étude."),
+    ('h3', 'Relation entre les trois couches'),
+    ('p', 'Les trois couches ci-dessus montrent comment un système de connaissance est organisé :'),
+    ('p',
+     'Déterminer ce qui existe → Former une compréhension de ce qui existe → Analyser et étudier ce '
+     'qui existe.'),
+    ('p',
+     'Cependant, ce ne sont pas trois étapes causales obligatoires que toute activité cognitive '
+     'devrait traverser dans un seul sens. En pratique, les êtres humains reviennent fréquemment '
+     'ajuster les concepts, les définitions, les classifications et les modèles lorsque de nouvelles '
+     'preuves sont découvertes.'),
+    ('p',
+     "La réalité est l'objet étudié ; la cognition est le processus par lequel le sujet examine la "
+     'réalité ; et les concepts, les définitions, les classifications et les modèles sont des outils '
+     'qui aident à organiser et à développer la compréhension.'),
+    ('p',
+     "L'objectif n'est pas de construire un système de pensée à imposer à la réalité, mais de "
+     'développer des outils qui aident les êtres humains à comprendre la réalité plus exactement, à '
+     'penser de manière plus systématique et à agir de manière plus responsable.')]),
+  ('4. Réalité objective et expérience subjective',
+   [('h3', 'Réalité objective (Objective Reality)'),
+    ('p',
+     "La réalité objective est ce qui existe ou se produit indépendamment du fait qu'un sujet "
+     "déterminé le reconnaisse, l'observe ou y croie."),
+    ('p',
+     "Exemples : une étoile brille même si aucun être humain ne l'observe ; un tremblement de terre "
+     'se produit même sans témoin.'),
+    ('p',
+     "L'objectivité ne signifie pas que les êtres humains approchent la réalité sans passer par les "
+     "sens, les outils, les méthodes et l'activité cognitive."),
+    ('h3', 'Expérience subjective (Subjective Experience)'),
+    ('p',
+     "L'expérience subjective consiste en des états d'expérience liés à un sujet, tels que la "
+     'douleur, la peur, la joie, la mémoire ou la perception du temps.'),
+    ('p',
+     "Le fait qu'une expérience dépende d'un sujet ne signifie pas qu'elle n'est pas réelle. Une "
+     'expérience peut être un événement réel dans la vie du sujet, même si les interprétations de '
+     'ses causes ou de sa signification peuvent différer.'),
+    ('p', 'Il faut distinguer :'),
+    ('ul',
+     ["L'expérience qui se produit véritablement.",
+      "La manière dont le sujet perçoit et interprète l'expérience.",
+      "Le jugement du sujet sur les causes et la signification de l'expérience."]),
+    ('p',
+     'Un phénomène peut être étudié sous de nombreux angles. Par exemple, une tempête peut être '
+     "étudiée par la météorologie, la physique, l'écologie, l'économie, la psychologie et les "
+     'sciences sociales.'),
+    ('p',
+     'Ces points de vue ne se nient pas nécessairement les uns les autres, car ils peuvent se '
+     "concentrer sur différents aspects d'une même réalité.")]),
   ("5. La réalité du point de vue des écoles philosophiques", [
     ("p", "CarboEvera ne suppose pas qu'une école philosophique puisse représenter pleinement tous les aspects de la réalité ; la comparaison sert à identifier l'apport, le champ d'explication et les limites de chaque point de vue. **Platon** distinguait le monde de la sensation, toujours changeant, du monde des Idées, stable et plus fondamental — son apport est de soulever la différence entre ce qui est perçu et les principes utilisés pour le comprendre ; sa limite : la doctrine des Idées ne peut être transformée en conclusion scientifique sur un monde physique indépendant sans preuves. **Aristote** étudiait l'existence à travers l'entité, la propriété, la quantité, la qualité, la relation, la potentialité et l'actualité — un système conceptuel important pour analyser les choses, les caractéristiques et les processus de changement. **Descartes** distinguait la substance pensante de la substance étendue, clarifiant le problème de l'expérience subjective et du monde matériel. **Spinoza** a développé le monisme, considérant Dieu ou la Nature comme la substance unique et soulevant la question de l'unité de l'existence. **Berkeley** liait l'existence des objets sensibles à la perception et à la garantie de Dieu — une position métaphysique et théologique, non une conclusion expérimentale. **Kant** distinguait le monde tel qu'il apparaît dans l'expérience de la chose en soi : la cognition n'est pas une copie sans médiation du monde, mais il ne faut pas en conclure que le monde extérieur n'existe pas."),
     ("p", "**Marx et Engels** ont souligné la matérialité, le mouvement, les relations et le changement du monde naturel et social ; le matérialisme dialectique généralise des aspects tels que la transformation entre quantité et qualité, la relation entre les opposés et la négation de la négation. CarboEvera reconnaît la valeur historique et philosophique de ces généralisations, mais ne suppose pas qu'elles constituent trois étapes obligatoires de tout processus ; dans le système de CarboEvera, elles sont étudiées comme des manières de généraliser des mécanismes et des formes de changement déterminés, placées sous la loi fondamentale du mouvement et de la transformation de la réalité. Le **réalisme scientifique** soutient que le monde étudié par la science existe indépendamment de nos croyances et que les théories scientifiques peuvent fournir une compréhension approximative de ce monde ; le **réalisme structurel** souligne le rôle de la structure et des relations — des approches précieuses pour étudier, au moyen de preuves et de modèles, des entités non observables directement, ainsi que leurs structures et leurs relations. Voir [Stanford Encyclopedia of Philosophy, “Scientific Realism”](https://plato.stanford.edu/entries/scientific-realism/) et [“Structural Realism”](https://plato.stanford.edu/entries/structural-realism/)."),
@@ -331,3 +908,4 @@ def entry(lang, concept_id, story_links=None):
         paragraphs(t["principle"]),
     ])
     return "".join(result)
+
