@@ -6,21 +6,14 @@ var LALL={"vi": {"locale": "vi-VN", "tagline": "CarboEvera Scientific Puzzle •
 var KIND={"Đơn chất (Di-atomic)": ["Diatomic element", "Élément diatomique"], "Hợp chất ion": ["Ionic compound", "Composé ionique"], "Oxit": ["Oxide", "Oxyde"], "Hợp chất cộng hóa trị": ["Covalent compound", "Composé covalent"], "Oxit / Hợp chất": ["Oxide / Compound", "Oxyde / Composé"], "Oxit axit": ["Acidic oxide", "Oxyde acide"], "Oxit nitơ": ["Nitrogen oxide", "Oxyde d’azote"], "Hydroxide": ["Hydroxide", "Hydroxyde"], "Hợp chất": ["Compound", "Composé"], "Hydride": ["Hydride", "Hydrure"], "Peroxide": ["Peroxide", "Peroxyde"], "Halide": ["Halide", "Halogénure"], "Muối halide": ["Halide salt", "Sel halogénure"], "Hydrocacbon": ["Hydrocarbon", "Hydrocarbure"], "Silane": ["Silane", "Silane"], "Muối carbonate": ["Carbonate salt", "Sel carbonate"], "Muối sulfite": ["Sulfite salt", "Sel sulfite"], "Alcohol": ["Alcohol", "Alcool"], "Axit (mô hình)": ["Acid (model)", "Acide (modèle)"], "Oxit sắt (3O+2Fe+1H)": ["Iron oxide (3O+2Fe+1H)", "Oxyde de fer (3O+2Fe+1H)"]};
 var ELEM={"Hydro": ["Hydrogen", "Hydrogène"], "Oxy": ["Oxygen", "Oxygène"], "Carbon": ["Carbon", "Carbone"], "Nitơ": ["Nitrogen", "Azote"], "Natri": ["Sodium", "Sodium"], "Clo": ["Chlorine", "Chlore"], "Lưu huỳnh": ["Sulfur", "Soufre"], "Canxi": ["Calcium", "Calcium"], "Magiê": ["Magnesium", "Magnésium"], "Nhôm": ["Aluminium", "Aluminium"], "Sắt": ["Iron", "Fer"], "Silic": ["Silicon", "Silicium"], "Kali": ["Potassium", "Potassium"], "Phốt pho": ["Phosphorus", "Phosphore"], "Flo": ["Fluorine", "Fluor"]};
 var L=LALL[LANG];
-var host=document.getElementById('ceGame'); if(!host)return;
-var style=document.createElement('style'); style.textContent=".eel .topbar {\n      width: 100%;\n      max-width: 960px;\n      display: flex;\n      flex-wrap: wrap;\n      align-items: center;\n      justify-content: space-between;\n      gap: 10px;\n    }.eel .brand h1 {\n      font-size: 1.35rem;\n      font-weight: 800;\n      letter-spacing: 0.06em;\n      background: linear-gradient(90deg, var(--link), var(--link), var(--link));\n      -webkit-background-clip: text;\n      -webkit-text-fill-color: transparent;\n    }.eel .brand p { font-size: 0.78rem; color: var(--text-muted); }.eel .mode-switch {\n      display: inline-flex;\n      background: var(--surface);\n      border: 1px solid var(--border);\n      border-radius: 10px;\n      padding: 3px;\n      gap: 4px;\n    }.eel .mode-btn {\n      padding: 6px 12px;\n      border-radius: 7px;\n      border: none;\n      background: transparent;\n      color: var(--text-muted);\n      font-size: 0.78rem;\n      font-weight: 700;\n      cursor: pointer;\n    }.eel .mode-btn.active {\n      background: rgba(45, 212, 191, 0.18);\n      color: var(--text);\n      outline: 1px solid var(--link);\n    }.eel .tier-panel {\n      width: 100%;\n      max-width: 960px;\n      background: var(--surface);\n      border: 1px solid var(--border);\n      border-radius: 14px;\n      padding: 12px 14px;\n      display: flex;\n      flex-direction: column;\n      gap: 8px;\n    }.eel .tier-row {\n      display: flex;\n      flex-wrap: wrap;\n      align-items: center;\n      justify-content: space-between;\n      gap: 8px;\n    }.eel .pill {\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      font-size: 0.75rem;\n      font-weight: 700;\n      padding: 3px 10px;\n      border-radius: 999px;\n      background: rgba(56, 189, 248, 0.14);\n      border: 1px solid rgba(56, 189, 248, 0.4);\n      color: var(--text);\n    }.eel .pill.sim {\n      background: rgba(245, 158, 11, 0.14);\n      border-color: rgba(245, 158, 11, 0.45);\n      color: var(--warning);\n    }.eel .progress-wrap {\n      width: 100%;\n      height: 8px;\n      background: #06111b;\n      border-radius: 999px;\n      overflow: hidden;\n      border: 1px solid rgba(30, 61, 88, 0.7);\n    }.eel .progress-bar {\n      height: 100%;\n      width: 0%;\n      background: linear-gradient(90deg, var(--link), var(--link), var(--link));\n      transition: width 0.25s ease;\n    }.eel .goals {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 6px;\n    }.eel .goal-chip {\n      font-size: 0.76rem;\n      font-weight: 700;\n      padding: 4px 10px;\n      border-radius: 999px;\n      background: #06111b;\n      border: 1px solid var(--border);\n      color: var(--text);\n    }.eel .goal-chip.done {\n      border-color: var(--success);\n      background: rgba(34, 197, 94, 0.16);\n      color: #bbf7d0;\n    }.eel .main-grid {\n      width: 100%;\n      max-width: 960px;\n      display: grid;\n      grid-template-columns: minmax(280px, 420px) minmax(260px, 1fr);\n      gap: 16px;\n      align-items: start;\n    }.eel .board-card {\n      position: relative;\n      background: #040b12;\n      border: 2px solid var(--border);\n      border-radius: 16px;\n      padding: 8px;\n      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);\n      transition: border-color 0.2s, box-shadow 0.2s;\n    }.eel .board-card.danger {\n      border-color: var(--error);\n      box-shadow: 0 0 26px rgba(239, 68, 68, 0.35);\n    }.eel canvas#eel-board {\n      width: 100%;\n      height: auto;\n      display: block;\n      border-radius: 11px;\n      background: var(--surface-raised);\n      touch-action: none;\n    }.eel .toast {\n      position: absolute;\n      top: 18px;\n      left: 50%;\n      transform: translateX(-50%) translateY(-6px);\n      background: rgba(45, 212, 191, 0.96);\n      color: #042f2e;\n      font-weight: 800;\n      font-size: 0.78rem;\n      padding: 6px 14px;\n      border-radius: 999px;\n      opacity: 0;\n      pointer-events: none;\n      transition: opacity 0.2s, transform 0.2s;\n      white-space: nowrap;\n      z-index: 4;\n    }.eel .toast.show {\n      opacity: 1;\n      transform: translateX(-50%) translateY(0);\n    }.eel .overlay {\n      position: absolute;\n      inset: 8px;\n      background: rgba(4, 11, 18, 0.94);\n      border-radius: 11px;\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      justify-content: center;\n      text-align: center;\n      padding: 18px;\n      gap: 10px;\n      z-index: 5;\n      backdrop-filter: blur(4px);\n    }.eel .overlay.hidden { display: none; }.eel .overlay h2 { font-size: 1.3rem; }.eel .overlay p { font-size: 0.84rem; color: var(--text-muted); max-width: 320px; line-height: 1.5; }.eel .stats-summary {\n      width: 100%;\n      max-width: 350px;\n      display: grid;\n      grid-template-columns: repeat(2, 1fr);\n      gap: 6px;\n      text-align: left;\n      font-size: 0.76rem;\n    }.eel .stats-summary .box {\n      background: var(--surface);\n      border: 1px solid var(--border);\n      border-radius: 8px;\n      padding: 7px 9px;\n    }.eel .stats-summary .box span { color: var(--text-muted); display: block; font-size: 0.68rem; }.eel .stats-summary .box strong { font-size: 0.92rem; }.eel .side-col {\n      display: flex;\n      flex-direction: column;\n      gap: 12px;\n    }.eel .kpi-grid {\n      display: grid;\n      grid-template-columns: repeat(2, 1fr);\n      gap: 8px;\n    }.eel .card {\n      background: var(--surface);\n      border: 1px solid var(--border);\n      border-radius: 14px;\n      padding: 12px;\n    }.eel .card-label {\n      font-size: 0.68rem;\n      text-transform: uppercase;\n      letter-spacing: 0.08em;\n      color: var(--text-muted);\n      margin-bottom: 4px;\n    }.eel .card-value {\n      font-size: 1.25rem;\n      font-weight: 800;\n      font-variant-numeric: tabular-nums;\n    }.eel canvas#eel-next {\n      width: 140px;\n      height: 60px;\n      display: block;\n      margin: 4px auto 0;\n      background: var(--surface-raised);\n      border-radius: 8px;\n    }.eel .target-list {\n      display: flex;\n      flex-direction: column;\n      gap: 6px;\n      max-height: 215px;\n      overflow-y: auto;\n    }.eel .target-item {\n      background: var(--surface-raised);\n      border: 1px solid var(--border);\n      border-radius: 9px;\n      padding: 7px 10px;\n      font-size: 0.76rem;\n    }.eel .target-item.done {\n      border-color: var(--success);\n      background: rgba(34, 197, 94, 0.1);\n    }.eel .target-head {\n      display: flex;\n      justify-content: space-between;\n      font-weight: 700;\n      gap: 6px;\n    }.eel .target-meta {\n      font-size: 0.68rem;\n      color: var(--text-muted);\n      margin-top: 2px;\n      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n    }.eel .btn-row {\n      display: grid;\n      grid-template-columns: repeat(3, 1fr);\n      gap: 8px;\n    }.eel button {\n      border: 1px solid var(--border);\n      border-radius: 10px;\n      background: var(--surface-raised);\n      color: var(--text);\n      font-weight: 700;\n      font-size: 0.78rem;\n      padding: 9px 10px;\n      cursor: pointer;\n    }.eel button:hover:not(:disabled) { border-color: var(--link); }.eel button:disabled { opacity: 0.45; cursor: not-allowed; }.eel button.primary {\n      background: linear-gradient(135deg, #14b8a6, #0284c7);\n      border-color: transparent;\n      color: #fff;\n      padding: 10px 16px;\n      font-size: 0.9rem;\n    }.eel .touch-pad {\n      display: grid;\n      grid-template-columns: repeat(4, 1fr);\n      gap: 8px;\n      margin-top: 4px;\n    }.eel .touch-pad button { padding: 12px 6px; font-size: 0.92rem; }.eel .hint {\n      font-size: 0.73rem;\n      color: var(--text-muted);\n      line-height: 1.5;\n    }.eel kbd {\n      background: var(--surface-raised);\n      border: 1px solid var(--border);\n      border-radius: 4px;\n      padding: 1px 5px;\n      font-size: 0.68rem;\n      color: var(--text);\n    }\n\n    @media (max-width: 800px) {\n      .main-grid { grid-template-columns: 1fr; }.eel .board-card { max-width: 420px; width: 100%; margin: 0 auto; }\n    }\n  \n.eel{font-family:var(--font-body);color:var(--text);display:flex;flex-direction:column;gap:12px}\n.eel .board-card{background:#050c14}\n.eel canvas#eel-board{background:#050c14}\n.eel .overlay{background:rgba(4,16,32,.88);color:#ecfeff}\n.eel .overlay p{color:#bfe3f5}\n.eel button.primary{background:var(--action-bg);color:var(--action-text)}\n.eel .brand h1{font-family:var(--font-display);background:none;-webkit-text-fill-color:currentColor;color:var(--heading)}\n.eel .howto{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 18px;text-align:left}\n.eel .howto h3{font-family:var(--font-display);color:var(--heading);margin:0 0 8px}\n.eel .howto ol{margin:0 0 8px;padding-left:20px;line-height:1.65}\n.eel .howto p{margin:0;color:var(--text-muted);line-height:1.65}\n.eel .btn-row{grid-template-columns:repeat(2,1fr)}\n"; document.head.appendChild(style);
-host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3><ol>${L.how.map(s=>'<li>'+s+'</li>').join('')}</ol><p>${L.howNote}</p></section>
-
-  <header class="topbar">
-    <div class="brand">
-      <h1>EVERA: ESCALATION LAB</h1>
-      <p>${L.tagline}</p>
-    </div>
-    <div class="mode-switch" role="group" aria-label="${L.modeAria}">
-      <button id="eel-modeScientific" class="mode-btn active" type="button">${L.sci}</button>
-      <button id="eel-modeExploration" class="mode-btn" type="button">${L.exp}</button>
-    </div>
-  </header>
-
+var CTX=null, mounted=false, eelStart=null, eelStop=null;
+var style=document.createElement('style'); style.textContent=".eel .topbar {\n      width: 100%;\n      max-width: 960px;\n      display: flex;\n      flex-wrap: wrap;\n      align-items: center;\n      justify-content: space-between;\n      gap: 10px;\n    }.eel .brand h1 {\n      font-size: 1.35rem;\n      font-weight: 800;\n      letter-spacing: 0.06em;\n      background: linear-gradient(90deg, var(--link), var(--link), var(--link));\n      -webkit-background-clip: text;\n      -webkit-text-fill-color: transparent;\n    }.eel .brand p { font-size: 0.78rem; color: var(--text-muted); }.eel .mode-switch {\n      display: inline-flex;\n      background: var(--surface);\n      border: 1px solid var(--border);\n      border-radius: 10px;\n      padding: 3px;\n      gap: 4px;\n    }.eel .mode-btn {\n      padding: 6px 12px;\n      border-radius: 7px;\n      border: none;\n      background: transparent;\n      color: var(--text-muted);\n      font-size: 0.78rem;\n      font-weight: 700;\n      cursor: pointer;\n    }.eel .mode-btn.active {\n      background: rgba(45, 212, 191, 0.18);\n      color: var(--text);\n      outline: 1px solid var(--link);\n    }.eel .tier-panel {\n      width: 100%;\n      max-width: 960px;\n      background: var(--surface);\n      border: 1px solid var(--border);\n      border-radius: 14px;\n      padding: 12px 14px;\n      display: flex;\n      flex-direction: column;\n      gap: 8px;\n    }.eel .tier-row {\n      display: flex;\n      flex-wrap: wrap;\n      align-items: center;\n      justify-content: space-between;\n      gap: 8px;\n    }.eel .pill {\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      font-size: 0.75rem;\n      font-weight: 700;\n      padding: 3px 10px;\n      border-radius: 999px;\n      background: rgba(56, 189, 248, 0.14);\n      border: 1px solid rgba(56, 189, 248, 0.4);\n      color: var(--text);\n    }.eel .pill.sim {\n      background: rgba(245, 158, 11, 0.14);\n      border-color: rgba(245, 158, 11, 0.45);\n      color: var(--warning);\n    }.eel .progress-wrap {\n      width: 100%;\n      height: 8px;\n      background: #06111b;\n      border-radius: 999px;\n      overflow: hidden;\n      border: 1px solid rgba(30, 61, 88, 0.7);\n    }.eel .progress-bar {\n      height: 100%;\n      width: 0%;\n      background: linear-gradient(90deg, var(--link), var(--link), var(--link));\n      transition: width 0.25s ease;\n    }.eel .goals {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 6px;\n    }.eel .goal-chip {\n      font-size: 0.76rem;\n      font-weight: 700;\n      padding: 4px 10px;\n      border-radius: 999px;\n      background: #06111b;\n      border: 1px solid var(--border);\n      color: var(--text);\n    }.eel .goal-chip.done {\n      border-color: var(--success);\n      background: rgba(34, 197, 94, 0.16);\n      color: #bbf7d0;\n    }.eel .main-grid {\n      width: 100%;\n      max-width: 960px;\n      display: grid;\n      grid-template-columns: minmax(280px, 420px) minmax(260px, 1fr);\n      gap: 16px;\n      align-items: start;\n    }.eel .board-card {\n      position: relative;\n      background: #040b12;\n      border: 2px solid var(--border);\n      border-radius: 16px;\n      padding: 8px;\n      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);\n      transition: border-color 0.2s, box-shadow 0.2s;\n    }.eel .board-card.danger {\n      border-color: var(--error);\n      box-shadow: 0 0 26px rgba(239, 68, 68, 0.35);\n    }.eel canvas#eel-board {\n      width: 100%;\n      height: auto;\n      display: block;\n      border-radius: 11px;\n      background: var(--surface-raised);\n      touch-action: none;\n    }.eel .toast {\n      position: absolute;\n      top: 18px;\n      left: 50%;\n      transform: translateX(-50%) translateY(-6px);\n      background: rgba(45, 212, 191, 0.96);\n      color: #042f2e;\n      font-weight: 800;\n      font-size: 0.78rem;\n      padding: 6px 14px;\n      border-radius: 999px;\n      opacity: 0;\n      pointer-events: none;\n      transition: opacity 0.2s, transform 0.2s;\n      white-space: nowrap;\n      z-index: 4;\n    }.eel .toast.show {\n      opacity: 1;\n      transform: translateX(-50%) translateY(0);\n    }.eel .overlay {\n      position: absolute;\n      inset: 8px;\n      background: rgba(4, 11, 18, 0.94);\n      border-radius: 11px;\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      justify-content: center;\n      text-align: center;\n      padding: 18px;\n      gap: 10px;\n      z-index: 5;\n      backdrop-filter: blur(4px);\n    }.eel .overlay.hidden { display: none; }.eel .overlay h2 { font-size: 1.3rem; }.eel .overlay p { font-size: 0.84rem; color: var(--text-muted); max-width: 320px; line-height: 1.5; }.eel .stats-summary {\n      width: 100%;\n      max-width: 350px;\n      display: grid;\n      grid-template-columns: repeat(2, 1fr);\n      gap: 6px;\n      text-align: left;\n      font-size: 0.76rem;\n    }.eel .stats-summary .box {\n      background: var(--surface);\n      border: 1px solid var(--border);\n      border-radius: 8px;\n      padding: 7px 9px;\n    }.eel .stats-summary .box span { color: var(--text-muted); display: block; font-size: 0.68rem; }.eel .stats-summary .box strong { font-size: 0.92rem; }.eel .side-col {\n      display: flex;\n      flex-direction: column;\n      gap: 12px;\n    }.eel .kpi-grid {\n      display: grid;\n      grid-template-columns: repeat(2, 1fr);\n      gap: 8px;\n    }.eel .card {\n      background: var(--surface);\n      border: 1px solid var(--border);\n      border-radius: 14px;\n      padding: 12px;\n    }.eel .card-label {\n      font-size: 0.68rem;\n      text-transform: uppercase;\n      letter-spacing: 0.08em;\n      color: var(--text-muted);\n      margin-bottom: 4px;\n    }.eel .card-value {\n      font-size: 1.25rem;\n      font-weight: 800;\n      font-variant-numeric: tabular-nums;\n    }.eel canvas#eel-next {\n      width: 140px;\n      height: 60px;\n      display: block;\n      margin: 4px auto 0;\n      background: var(--surface-raised);\n      border-radius: 8px;\n    }.eel .target-list {\n      display: flex;\n      flex-direction: column;\n      gap: 6px;\n      max-height: 215px;\n      overflow-y: auto;\n    }.eel .target-item {\n      background: var(--surface-raised);\n      border: 1px solid var(--border);\n      border-radius: 9px;\n      padding: 7px 10px;\n      font-size: 0.76rem;\n    }.eel .target-item.done {\n      border-color: var(--success);\n      background: rgba(34, 197, 94, 0.1);\n    }.eel .target-head {\n      display: flex;\n      justify-content: space-between;\n      font-weight: 700;\n      gap: 6px;\n    }.eel .target-meta {\n      font-size: 0.68rem;\n      color: var(--text-muted);\n      margin-top: 2px;\n      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n    }.eel .btn-row {\n      display: grid;\n      grid-template-columns: repeat(3, 1fr);\n      gap: 8px;\n    }.eel button {\n      border: 1px solid var(--border);\n      border-radius: 10px;\n      background: var(--surface-raised);\n      color: var(--text);\n      font-weight: 700;\n      font-size: 0.78rem;\n      padding: 9px 10px;\n      cursor: pointer;\n    }.eel button:hover:not(:disabled) { border-color: var(--link); }.eel button:disabled { opacity: 0.45; cursor: not-allowed; }.eel button.primary {\n      background: linear-gradient(135deg, #14b8a6, #0284c7);\n      border-color: transparent;\n      color: #fff;\n      padding: 10px 16px;\n      font-size: 0.9rem;\n    }.eel .touch-pad {\n      display: grid;\n      grid-template-columns: repeat(4, 1fr);\n      gap: 8px;\n      margin-top: 4px;\n    }.eel .touch-pad button { padding: 12px 6px; font-size: 0.92rem; }.eel .hint {\n      font-size: 0.73rem;\n      color: var(--text-muted);\n      line-height: 1.5;\n    }.eel kbd {\n      background: var(--surface-raised);\n      border: 1px solid var(--border);\n      border-radius: 4px;\n      padding: 1px 5px;\n      font-size: 0.68rem;\n      color: var(--text);\n    }\n\n    @media (max-width: 800px) {\n      .main-grid { grid-template-columns: 1fr; }.eel .board-card { max-width: 420px; width: 100%; margin: 0 auto; }\n    }\n  \n.eel{font-family:var(--font-body);color:var(--text);display:flex;flex-direction:column;gap:12px}\n.eel .board-card{background:#050c14}\n.eel canvas#eel-board{background:#050c14}\n.eel .overlay{background:rgba(4,16,32,.88);color:#ecfeff}\n.eel .overlay p{color:#bfe3f5}\n.eel button.primary{background:var(--action-bg);color:var(--action-text)}\n.eel .brand h1{font-family:var(--font-display);background:none;-webkit-text-fill-color:currentColor;color:var(--heading)}\n.eel .btn-row{grid-template-columns:1fr}\n.eel-stage{display:flex;align-items:center;justify-content:center;width:100%}\n.eel-stage .board-card{width:min(420px,100%);max-height:100%}\n.eel-stage canvas#eel-board{max-height:min(72dvh,640px);width:auto;max-width:100%;margin:0 auto}\n.eel-side{margin-top:10px}\n.eel-side .tier-panel{max-width:none}\n.eel-side .side-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:start}\n.eel .mode-switch{justify-self:start}\n"; document.head.appendChild(style);
+var EEL_BOARD=`<div class="eel eel-stage">
+    <section class="board-card" id="eel-boardCard">
+      <div id="eel-toast" class="toast"></div>
+      <canvas id="eel-board" width="320" height="520" aria-label="${L.boardAria}"></canvas>
+    </section></div>`;
+var EEL_SIDE=`<div class="eel eel-side"><div class="mode-switch" role="group" aria-label="${L.modeAria}"><button id="eel-modeScientific" class="mode-btn active" type="button">${L.sci}</button><button id="eel-modeExploration" class="mode-btn" type="button">${L.exp}</button></div>
   <section class="tier-panel" aria-live="polite">
     <div class="tier-row">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -35,29 +28,8 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
     <div id="eel-goalChips" class="goals"></div>
   </section>
 
-  <main class="main-grid">
-    <section class="board-card" id="eel-boardCard">
-      <div id="eel-toast" class="toast"></div>
-      <canvas id="eel-board" width="320" height="520" aria-label="${L.boardAria}"></canvas>
-      <div id="eel-overlay" class="overlay">
-        <h2 id="eel-overlayTitle">EVERA ESCALATION LAB</h2>
-        <p id="eel-overlayDesc">${L.overlayDesc}</p>
-        <div id="eel-sessionSummary" class="stats-summary" style="display:none;"></div>
-        <button id="eel-startBtn" class="primary" type="button">${L.start}</button>
-        <button id="eel-restartBtn" type="button" style="display:none;margin-top:8px;">${L.restart}</button>
-      </div>
-    </section>
-
-    <aside class="side-col">
+<div class="side-col">
       <div class="kpi-grid">
-        <div class="card">
-          <div class="card-label">${L.score}</div>
-          <div id="eel-scoreVal" class="card-value">0</div>
-        </div>
-        <div class="card">
-          <div class="card-label">${L.best}</div>
-          <div id="eel-bestVal" class="card-value">0</div>
-        </div>
         <div class="card">
           <div class="card-label">${L.tierThresh}</div>
           <div id="eel-tierVal" class="card-value">1 / 5</div>
@@ -80,27 +52,16 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
 
       <div class="btn-row">
         <button id="eel-rerollBtn" type="button">${L.reroll}</button>
-        <button id="eel-pauseBtn" type="button" disabled>${L.pause}</button>
         
       </div>
 
-      <div class="touch-pad" aria-label="${L.touchAria}">
-        <button id="eel-tLeft" type="button">${L.left}</button>
-        <button id="eel-tRotate" type="button">${L.rotate}</button>
-        <button id="eel-tRight" type="button">${L.right}</button>
-        <button id="eel-tDrop" type="button">${L.drop}</button>
-      </div>
 
       <div class="card hint">
-        <div><kbd>←</kbd> <kbd>→</kbd> ${L.move} • <kbd>↑</kbd> ${L.rot} • <kbd>↓</kbd> ${L.fast} • <kbd>Space</kbd> ${L.dropKey} • <kbd>P</kbd> ${L.pauseKey}</div>
         <div id="eel-statusNote" style="margin-top:4px;color:var(--accent);">${L.ready}</div>
       </div>
-    </aside>
-  </main>
+    </div></div>`;
 
-  `+'</div>';
-
-    (() => {
+    function initGame(){ (() => {
       'use strict';
 
       // =========================================================
@@ -412,14 +373,8 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
         document.getElementById('eel-statusNote').textContent = `${L.status}: ${text}`;
       }
 
-      function syncControls() {
-        const active = state.running && !state.resolving;
-        document.getElementById('eel-pauseBtn').disabled = !active;
-        document.getElementById('eel-rerollBtn').disabled = state.resolving;
-        ['tLeft', 'tRight', 'tRotate', 'tDrop'].forEach(id => {
-          document.getElementById(id).disabled = !active || state.paused;
-        });
-      }
+      let rerollsLeft = 3;
+      function syncControls() { var rb=document.getElementById('eel-rerollBtn'); if(rb) rb.disabled = state.resolving || rerollsLeft<=0; }
 
       function createPair() {
         const pick = () => state.activePool[Math.floor(Math.random() * state.activePool.length)];
@@ -628,8 +583,7 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
         const tierCfg = TIERS[progression.tierIndex];
         const best = Math.max(getPersonalBest(), scoring.score);
 
-        document.getElementById('eel-scoreVal').textContent = scoring.score.toLocaleString(L.locale);
-        document.getElementById('eel-bestVal').textContent = best.toLocaleString(L.locale);
+        if(CTX){CTX.setScore(scoring.score);CTX.setLevel(L.tierWord+' '+tierCfg.tier+' / '+TIERS.length);}
         document.getElementById('eel-tierVal').textContent = `${tierCfg.tier} / ${TIERS.length}`;
         document.getElementById('eel-comboVal').textContent = `x${scoring.comboMultiplier} • ${scoring.consecutiveReactions}`;
         document.getElementById('eel-tierPill').textContent = `${L.tierWord} ${tierCfg.tier} • ${tierCfg.atomCount} ${L.atoms}`;
@@ -769,7 +723,7 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
         const dt = Math.min(100, now - state.lastTime);
         state.lastTime = now;
 
-        if (!state.paused && !state.resolving && state.current) {
+        if (!state.paused && !(CTX&&CTX.paused()) && !state.resolving && state.current) {
           state.elapsedMs += dt;
           state.dropTimer += dt;
           const speed = TIERS[progression.tierIndex].speed;
@@ -811,35 +765,12 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
         syncControls();
         setStatus(L.active);
 
-        document.getElementById('eel-sessionSummary').style.display = 'none';
-        document.getElementById('eel-overlay').classList.add('hidden');
-        document.getElementById('eel-pauseBtn').textContent = L.pause;
 
         state.lastTime = performance.now();
         state.rafId = requestAnimationFrame(loop);
       }
 
-      function togglePause() {
-        if (!state.running || state.resolving) return;
-        state.paused = !state.paused;
-        const overlay = document.getElementById('eel-overlay');
-        if (state.paused) {
-          setStatus(L.paused);
-          document.getElementById('eel-pauseBtn').textContent = L.resume;
-          document.getElementById('eel-overlayTitle').textContent = L.pausedTitle;
-          document.getElementById('eel-overlayDesc').textContent = L.pausedDesc;
-          document.getElementById('eel-sessionSummary').style.display = 'none';
-          document.getElementById('eel-startBtn').textContent = L.resume;
-          document.getElementById('eel-restartBtn').style.display='';
-          overlay.classList.remove('hidden');
-        } else {
-          setStatus(L.active);
-          document.getElementById('eel-pauseBtn').textContent = L.pause;
-          overlay.classList.add('hidden');
-          state.lastTime = performance.now();
-        }
-        syncControls();
-      }
+      function togglePause() {}
 
       function finishSession() {
         state.running = false;
@@ -863,37 +794,24 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
           durationSec: sec
         });
 
-        const bestAfter = Math.max(prevBest, scoring.score);
-        const summary = document.getElementById('eel-sessionSummary');
-        summary.style.display = 'grid';
-        summary.innerHTML = `
-          <div class="box"><span>${L.score}</span><strong>${scoring.score.toLocaleString(L.locale)}</strong></div>
-          <div class="box"><span>${L.best}</span><strong>${bestAfter.toLocaleString(L.locale)}</strong></div>
-          <div class="box"><span>${L.maxTier}</span><strong>${L.tierWord} ${scoring.maxTierReached}</strong></div>
-          <div class="box"><span>${L.matches}</span><strong>${scoring.totalMatches}</strong></div>
-          <div class="box"><span>${L.streak}</span><strong>${scoring.consecutiveReactions}</strong></div>
-          <div class="box"><span>${L.targetsDone}</span><strong>${progression.totalTargetsCompleted} (${rate}%)</strong></div>
-          <div class="box"><span>${L.playTime}</span><strong>${sec}s</strong></div>
-          <div class="box"><span>${L.achievement}</span><strong>${state.isNewRecord ? L.newRecord : L.done}</strong></div>
-        `;
-
-        document.getElementById('eel-overlayTitle').textContent = L.summaryTitle;
-        document.getElementById('eel-overlayDesc').textContent = state.mode === 'scientific'
-          ? L.sciDesc
-          : L.expDesc;
-        document.getElementById('eel-startBtn').textContent = L.playAgain;
-        document.getElementById('eel-restartBtn').style.display='none';
-        document.getElementById('eel-overlay').classList.remove('hidden');
         renderHUD();
+        if(CTX) CTX.end(scoring.score,{won:false,stats:[
+          {label:L.maxTier,value:L.tierWord+' '+scoring.maxTierReached},
+          {label:L.matches,value:scoring.totalMatches},
+          {label:L.streak,value:scoring.consecutiveReactions},
+          {label:L.targetsDone,value:progression.totalTargetsCompleted+' ('+rate+'%)'},
+          {label:L.playTime,value:sec+'s'},
+          {label:L.achievement,value:state.isNewRecord?L.newRecord:L.done}
+        ]});
       }
 
       // =========================================================
       // 6. INPUT CONTROLS (Keyboard, Touch, Swipe)
       // =========================================================
       document.addEventListener('keydown', e => {
-        if (state.running && !state.paused && ['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Space'].includes(e.code)) e.preventDefault();
-        if (e.code === 'KeyP') { togglePause(); return; }
-        if (!state.running || state.paused || state.resolving) return;
+        if (state.running && !state.paused && !(CTX&&CTX.paused()) && ['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Space'].includes(e.code)) e.preventDefault();
+        if (e.code === 'KeyP') { return; }
+        if (!state.running || state.paused || (CTX&&CTX.paused()) || state.resolving) return;
         if (e.code === 'ArrowLeft') movePair(-1, 0);
         else if (e.code === 'ArrowRight') movePair(1, 0);
         else if (e.code === 'ArrowDown') movePair(0, 1);
@@ -927,10 +845,6 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
         touchStart = null;
       });
 
-      document.getElementById('eel-startBtn').addEventListener('click', () => { if (state.running && state.paused) { togglePause(); } else { rerollsLeft = 3; syncReroll(); startSession(); } });
-      document.getElementById('eel-restartBtn').addEventListener('click', () => { rerollsLeft = 3; syncReroll(); startSession(); });
-      document.getElementById('eel-pauseBtn').addEventListener('click', togglePause);
-      let rerollsLeft = 3;
       function syncReroll(){ const rb=document.getElementById('eel-rerollBtn'); rb.textContent = rerollsLeft>0 ? L.rerollLeft.replace('{n}',rerollsLeft) : L.noReroll; rb.disabled = rerollsLeft<=0; }
       document.getElementById('eel-rerollBtn').addEventListener('click', () => {
         if (state.resolving || rerollsLeft<=0) return;
@@ -952,7 +866,7 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
         document.getElementById('eel-modeScientific').classList.add('active');
         document.getElementById('eel-modeExploration').classList.remove('active');
         progression.mode = 'scientific';
-        if (state.running) { state.running=false; state.paused=false; stopLoop(); document.getElementById('eel-overlay').classList.remove('hidden'); document.getElementById('eel-overlayTitle').textContent='EVERA ESCALATION LAB'; document.getElementById('eel-overlayDesc').textContent=L.overlayDesc; document.getElementById('eel-startBtn').textContent=L.start; document.getElementById('eel-restartBtn').style.display='none'; setStatus(L.ready.replace(/^[^:]+: /,'')); }
+        if (state.running && CTX) { CTX.restart(); return; }
         state.activePool = progression.rollTargets(progression.tierIndex);
         renderHUD(); syncControls();
       });
@@ -962,15 +876,11 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
         document.getElementById('eel-modeExploration').classList.add('active');
         document.getElementById('eel-modeScientific').classList.remove('active');
         progression.mode = 'exploration';
-        if (state.running) { state.running=false; state.paused=false; stopLoop(); document.getElementById('eel-overlay').classList.remove('hidden'); document.getElementById('eel-overlayTitle').textContent='EVERA ESCALATION LAB'; document.getElementById('eel-overlayDesc').textContent=L.overlayDesc; document.getElementById('eel-startBtn').textContent=L.start; document.getElementById('eel-restartBtn').style.display='none'; setStatus(L.ready.replace(/^[^:]+: /,'')); }
+        if (state.running && CTX) { CTX.restart(); return; }
         state.activePool = progression.rollTargets(progression.tierIndex);
         renderHUD(); syncControls();
       });
 
-      document.getElementById('eel-tLeft').addEventListener('click', () => movePair(-1, 0));
-      document.getElementById('eel-tRight').addEventListener('click', () => movePair(1, 0));
-      document.getElementById('eel-tRotate').addEventListener('click', rotatePair);
-      document.getElementById('eel-tDrop').addEventListener('click', hardDrop);
 
       // =========================================================
       // 7. BUILT-IN SELF-TESTS (Kiểm thử các trường hợp cốt lõi)
@@ -1007,13 +917,39 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
 
       window.__eelSelfTest = runSelfTests;
 
-      // Khởi tạo trạng thái ban đầu
       state.activePool = progression.rollTargets(0);
       state.next = createPair();
       drawNext();
       renderHUD();
       renderBoard();
       syncControls(); syncReroll();
-    })();
-  
+      eelStart=function(){ rerollsLeft=3; syncReroll(); startSession(); };
+      eelStop=function(){ state.running=false; stopLoop(); };
+      window.__eelTouch=function(id){ if(id==='left')movePair(-1,0); else if(id==='right')movePair(1,0); else if(id==='rotate')rotatePair(); else if(id==='drop')hardDrop(); };
+    })(); }
+  function mount(ctx){
+    CTX=ctx;
+    if(mounted) return;
+    mounted=true;
+    var stage=ctx.canvas.parentNode;
+    ctx.canvas.style.display='none';
+    var holder=document.createElement('div'); holder.innerHTML=EEL_BOARD;
+    var ov=stage.querySelector?stage.querySelector('.ce-overlay'):null; if(ov&&stage.insertBefore)stage.insertBefore(holder.firstChild,ov); else stage.appendChild(holder.firstChild);
+    ctx.dom.innerHTML=EEL_SIDE;
+    ctx.touchButtons([
+      {id:'left',label:L.left,aria:L.left,onDown:function(){window.__eelTouch&&window.__eelTouch('left');}},
+      {id:'rotate',label:L.rotate,aria:L.rotate,onDown:function(){window.__eelTouch&&window.__eelTouch('rotate');}},
+      {id:'right',label:L.right,aria:L.right,onDown:function(){window.__eelTouch&&window.__eelTouch('right');}},
+      {id:'drop',label:L.drop,aria:L.drop,onDown:function(){window.__eelTouch&&window.__eelTouch('drop');}}
+    ]);
+    initGame();
+  }
+  function rulesHtml(lang){ var x=LALL[lang]||LALL.en; return '<p>'+x.overlayDesc+'</p><ol>'+x.how.map(function(step){return '<li>'+step+'</li>';}).join('')+'</ol><p>'+x.howNote+'</p>'; }
+  window.CE_GAME={
+    size:{w:800,h:500},
+    rules:{en:rulesHtml('en'),vi:rulesHtml('vi'),fr:rulesHtml('fr')},
+    create:function(ctx){ mount(ctx); return { start:function(){ if(eelStart)eelStart(); }, destroy:function(){ if(eelStop)eelStop(); } }; }
+  };
+
 })();
+
