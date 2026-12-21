@@ -1125,6 +1125,7 @@ host.innerHTML=`<div class="sd">
 
         updateAmbientStars(dt) {
           this.time += dt;
+          this.updateAstroTravelers(dt);
           for (const s of this.stars) {
             s.y += 18 * s.layer * dt;
             if (s.y > GAME_CONFIG.height) {
@@ -1769,9 +1770,10 @@ host.innerHTML=`<div class="sd">
         // Systematic astronomical backdrop per sector: real named bodies,
         // deterministic layout, gentle parallax, never obscures gameplay.
 
-        // 29 real astronomical objects drifting continuously down-screen
-        // (Star Hop style): hero + companions travel with parallax sway and
-        // a fresh random object enters at the top as each one leaves.
+        // 29 real astronomical objects crossing the screen continuously:
+        // each enters from a random edge and travels in a straight line at
+        // a random angle to a different edge, then a fresh random object
+        // enters in its place.
         ASTRO_CATALOG: [
           ['sun','Mặt Trời','Sun','Soleil','star','#fef9c3','#f59e0b'],
           ['mercury','Sao Thủy','Mercury','Mercure','rocky','#e7e5e4','#57534e'],
@@ -1803,18 +1805,72 @@ host.innerHTML=`<div class="sd">
           ['pulsar','Sao xung','Pulsar','Pulsar','pulsar','#e0f2fe','#0284c7'],
           ['blackhole','Hố đen','Black hole','Trou noir','blackhole','#fde68a','#7c2d12']
         ],
-        pickAstroScene() {
+        // Each astronomical object enters from a random one of the four
+        // edges and travels in a straight line at a random angle toward a
+        // random point on a different edge; when it leaves, a fresh random
+        // object from the 29-object catalog enters in its place.
+        spawnAstroTraveler(hero, R, initial) {
+          const W = GAME_CONFIG.width, H = GAME_CONFIG.height;
           const cat = this.ASTRO_CATALOG;
-          const prevHero = this.astroScene ? this.astroScene.hero : -1;
-          let hero = Math.floor(Math.random() * cat.length);
-          if (hero === prevHero) hero = (hero + 1 + Math.floor(Math.random() * (cat.length - 1))) % cat.length;
-          const used = new Set([hero]); const comps = [];
-          while (comps.length < 3) { const i = Math.floor(Math.random() * cat.length); if (!used.has(i)) { used.add(i); comps.push(i); } }
-          const slots = [[798,126],[152,118],[818,428],[140,438]];
-          const order = slots.map((_, i) => i).sort(() => Math.random() - 0.5);
-          this.astroPrev = this.astroScene || null;
-          this.astroFade = this.astroPrev ? 0 : 1;
-          this.astroScene = { hero, comps, heroSlot: order[0], compSlots: order.slice(1), born: this.time, seed: Math.floor(Math.random() * 1000000000) };
+          const used = new Set((this.astroTravelers || []).map(t => t.idx));
+          let idx = Math.floor(Math.random() * cat.length);
+          for (let k = 0; k < 40 && used.has(idx); k++) idx = Math.floor(Math.random() * cat.length);
+          const margin = hero ? 190 : 110;
+          const edgePoint = (edge) => {
+            if (edge === 0) return { x: Math.random() * W, y: -margin };
+            if (edge === 1) return { x: Math.random() * W, y: H + margin };
+            if (edge === 2) return { x: -margin, y: Math.random() * H };
+            return { x: W + margin, y: Math.random() * H };
+          };
+          let entry = null, exit = null;
+          for (let k = 0; k < 60; k++) {
+            const e1 = Math.floor(Math.random() * 4);
+            let e2 = Math.floor(Math.random() * 4);
+            if (e2 === e1) e2 = (e2 + 1 + Math.floor(Math.random() * 3)) % 4;
+            entry = edgePoint(e1); exit = edgePoint(e2);
+            // Keep the straight path crossing the visible field, not just
+            // clipping a corner: distance from screen centre to segment.
+            const dx = exit.x - entry.x, dy = exit.y - entry.y;
+            const len2 = dx * dx + dy * dy;
+            let t = ((W / 2 - entry.x) * dx + (H / 2 - entry.y) * dy) / len2;
+            t = Math.max(0, Math.min(1, t));
+            const cx = entry.x + dx * t, cy = entry.y + dy * t;
+            if (Math.hypot(W / 2 - cx, H / 2 - cy) < (hero ? 270 : 310)) break;
+          }
+          const dx = exit.x - entry.x, dy = exit.y - entry.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const speed = hero ? 24 + Math.random() * 8 : 14 + Math.random() * 8;
+          const progress = initial ? 0.12 + Math.random() * 0.55 : 0;
+          return {
+            idx, hero, R, margin,
+            x: entry.x + dx * progress, y: entry.y + dy * progress,
+            vx: dx / len * speed, vy: dy / len * speed,
+            exitX: exit.x, exitY: exit.y
+          };
+        },
+        pickAstroScene() {
+          this.astroTravelers = [];
+          this.astroTravelers.push(this.spawnAstroTraveler(true, 54, true));
+          [20, 27, 20].forEach(R => this.astroTravelers.push(this.spawnAstroTraveler(false, R, true)));
+          this.astroScene = { hero: this.astroTravelers[0].idx };
+          this.astroPrev = null;
+          this.astroFade = 1;
+        },
+        updateAstroTravelers(dt) {
+          if (!this.astroTravelers) return;
+          const f = (reducedMotion ? 0.25 : 1) * dt;
+          const next = [];
+          this.astroTravelers.forEach((t, i, all) => {
+            t.x += t.vx * f; t.y += t.vy * f;
+            const passed = (t.x - t.exitX) * t.vx + (t.y - t.exitY) * t.vy > 0;
+            if (passed) {
+              // Exclude objects already placed and those still travelling
+              // so the four on screen never duplicate in the same frame.
+              this.astroTravelers = next.concat(all.slice(i + 1));
+              next.push(this.spawnAstroTraveler(t.hero, t.R, false));
+            } else next.push(t);
+          });
+          this.astroTravelers = next;
         },
         drawAstro(cfg) {
           const W = GAME_CONFIG.width, H = GAME_CONFIG.height;
@@ -2002,37 +2058,9 @@ host.innerHTML=`<div class="sd">
               ctx.restore();
             }
           };
-          const slots = [[798,126],[152,118],[818,428],[140,438]];
-          const driftSpeed = reducedMotion ? 0.25 : 1;
-          const driftPos = (slot, speed) => {
-            const span = H + 340;
-            const travelled = slots[slot][1] + 170 + this.time * speed * driftSpeed;
-            const cycle = Math.floor(travelled / span);
-            const y = -170 + (travelled - cycle * span);
-            const x = slots[slot][0] + Math.sin(this.time * 0.11 + slot * 1.7) * 22;
-            return { x, y, cycle };
-          };
-          // Slot offsets of 7 keep the four on-screen objects distinct in
-          // every cycle; step 11 (coprime with 29) walks the whole catalog.
-          const cycledObject = (sc, slot, cycle) =>
-            (((sc.hero - sc.heroSlot * 7 + slot * 7 + cycle * 11) % cat.length) + cat.length) % cat.length;
-          const drawScene = (sc, alpha) => {
-            if (!sc || alpha <= 0) return;
-            ctx.save(); ctx.globalAlpha = alpha;
-            const hp = driftPos(sc.heroSlot, 24);
-            drawObject(cycledObject(sc, sc.heroSlot, hp.cycle), hp.x - px, hp.y - py, 54, true);
-            sc.comps.forEach((ci, i) => { const slot = sc.compSlots[i];
-              const cp = driftPos(slot, 13 + i * 4);
-              drawObject(cycledObject(sc, slot, cp.cycle), cp.x - px*1.5, cp.y - py*1.5, 20 + (i % 2) * 7, false); });
-            const cSpan = H + 140;
-            const cY = -70 + ((486 + 70 + this.time * 16 * driftSpeed) % cSpan);
-            cluster(480 + Math.sin(this.time * 0.09) * 30, cY, 22, 90, '#bae6fd');
-            ctx.restore();
-          };
+          if (!this.astroTravelers) this.pickAstroScene();
           ctx.save();
-          const fade = this.astroFade == null ? 1 : this.astroFade;
-          if (fade < 1 && this.astroPrev) drawScene(this.astroPrev, 1 - fade);
-          drawScene(this.astroScene, fade);
+          this.astroTravelers.forEach(t => drawObject(t.idx, t.x, t.y, t.R, t.hero));
           ctx.restore();
         },
         drawBackdropPlanet(cfg) {
@@ -2329,6 +2357,7 @@ host.innerHTML=`<div class="sd">
       })();
 
 })();
+
 
 
 
