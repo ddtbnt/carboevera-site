@@ -416,7 +416,7 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
         const active = state.running && !state.resolving;
         document.getElementById('eel-pauseBtn').disabled = !active;
         document.getElementById('eel-rerollBtn').disabled = state.resolving;
-        ['tLeft', 'tRight', 'tRotate', 'tDrop'].forEach(id => {
+        ['eel-tLeft', 'eel-tRight', 'eel-tRotate', 'eel-tDrop'].forEach(id => {
           document.getElementById(id).disabled = !active || state.paused;
         });
       }
@@ -1017,3 +1017,4 @@ host.innerHTML='<div class="eel">'+`<section class="howto"><h3>${L.howTitle}</h3
     })();
   
 })();
+
