@@ -1162,7 +1162,6 @@ host.innerHTML=`<div class="sd">
             if (this.stateTimer <= 0) {
               const cfg = SECTOR_CONFIG[this.sectorIdx];
               this.waveIdx++;
-              this.pickAstroScene();
               if (this.waveIdx < cfg.waves.length) {
                 this.waveQueue = [...cfg.waves[this.waveIdx]];
                 this.spawnTimer = 0.6;
@@ -1179,7 +1178,6 @@ host.innerHTML=`<div class="sd">
           }
 
           this.runTime += dt;
-          if (this.astroScene && this.time - this.astroScene.born > 28) this.pickAstroScene();
           if (this.astroFade < 1) this.astroFade = Math.min(1, this.astroFade + dt / 1.6);
           if (this.comboTimer > 0) { this.comboTimer -= dt; if (this.comboTimer <= 0) this.combo = 0; }
           if (input.specialQueued) { input.specialQueued = false; this.fireNova(); }
@@ -1771,8 +1769,9 @@ host.innerHTML=`<div class="sd">
         // Systematic astronomical backdrop per sector: real named bodies,
         // deterministic layout, gentle parallax, never obscures gameplay.
 
-        // 29 real astronomical objects; backdrop scene is re-rolled randomly
-        // (hero + companions) every sector / wave / ~28s with a crossfade.
+        // 29 real astronomical objects drifting continuously down-screen
+        // (Star Hop style): hero + companions travel with parallax sway and
+        // a fresh random object enters at the top as each one leaves.
         ASTRO_CATALOG: [
           ['sun','Mặt Trời','Sun','Soleil','star','#fef9c3','#f59e0b'],
           ['mercury','Sao Thủy','Mercury','Mercure','rocky','#e7e5e4','#57534e'],
@@ -1815,7 +1814,7 @@ host.innerHTML=`<div class="sd">
           const order = slots.map((_, i) => i).sort(() => Math.random() - 0.5);
           this.astroPrev = this.astroScene || null;
           this.astroFade = this.astroPrev ? 0 : 1;
-          this.astroScene = { hero, comps, heroSlot: order[0], compSlots: order.slice(1), born: this.time };
+          this.astroScene = { hero, comps, heroSlot: order[0], compSlots: order.slice(1), born: this.time, seed: Math.floor(Math.random() * 1000000000) };
         },
         drawAstro(cfg) {
           const W = GAME_CONFIG.width, H = GAME_CONFIG.height;
@@ -2004,14 +2003,30 @@ host.innerHTML=`<div class="sd">
             }
           };
           const slots = [[798,126],[152,118],[818,428],[140,438]];
+          const driftSpeed = reducedMotion ? 0.25 : 1;
+          const driftPos = (slot, speed) => {
+            const span = H + 340;
+            const travelled = slots[slot][1] + 170 + this.time * speed * driftSpeed;
+            const cycle = Math.floor(travelled / span);
+            const y = -170 + (travelled - cycle * span);
+            const x = slots[slot][0] + Math.sin(this.time * 0.11 + slot * 1.7) * 22;
+            return { x, y, cycle };
+          };
+          // Slot offsets of 7 keep the four on-screen objects distinct in
+          // every cycle; step 11 (coprime with 29) walks the whole catalog.
+          const cycledObject = (sc, slot, cycle) =>
+            (((sc.hero - sc.heroSlot * 7 + slot * 7 + cycle * 11) % cat.length) + cat.length) % cat.length;
           const drawScene = (sc, alpha) => {
             if (!sc || alpha <= 0) return;
             ctx.save(); ctx.globalAlpha = alpha;
-            const hs = slots[sc.heroSlot];
-            drawObject(sc.hero, hs[0] - px, hs[1] - py, 54, true);
-            sc.comps.forEach((ci, i) => { const cs = slots[sc.compSlots[i]];
-              drawObject(ci, cs[0] - px*1.5, cs[1] - py*1.5, 20 + (i % 2) * 7, false); });
-            cluster(480, 486, 22, 90, '#bae6fd');
+            const hp = driftPos(sc.heroSlot, 24);
+            drawObject(cycledObject(sc, sc.heroSlot, hp.cycle), hp.x - px, hp.y - py, 54, true);
+            sc.comps.forEach((ci, i) => { const slot = sc.compSlots[i];
+              const cp = driftPos(slot, 13 + i * 4);
+              drawObject(cycledObject(sc, slot, cp.cycle), cp.x - px*1.5, cp.y - py*1.5, 20 + (i % 2) * 7, false); });
+            const cSpan = H + 140;
+            const cY = -70 + ((486 + 70 + this.time * 16 * driftSpeed) % cSpan);
+            cluster(480 + Math.sin(this.time * 0.09) * 30, cY, 22, 90, '#bae6fd');
             ctx.restore();
           };
           ctx.save();
@@ -2314,6 +2329,7 @@ host.innerHTML=`<div class="sd">
       })();
 
 })();
+
 
 
 
