@@ -128,8 +128,14 @@ def link_library_pages(lang, route, chapter_link):
         path.write_text(current, encoding="utf-8")
 
 
+# The author closed the listening room on 2026-12-19 (see pages.yml); its link would be a 404.
+LISTENING_ROOM_OPEN = False
+
+
 def chapter_audio(lang, digest):
     if lang != "en":
+        return ""
+    if not LISTENING_ROOM_OPEN:
         return ""
     base = f"/audio/before-the-light/en-{digest}"
     for suffix, title in (("", "Listen to Chapter 1"), ("-sample", "Listen to the opening sample")):

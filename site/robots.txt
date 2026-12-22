@@ -1,35 +1,29 @@
-# CarboEvera welcomes readers and AI assistants. Nothing here blocks AI crawlers.
-# Site version: language polish 2026-12-03.
+# CarboEvera welcomes readers, search engines and AI assistants to its public pages.
+# robots.txt is a request to crawlers, not access control: nothing private is published here.
+# Policy and the reason for each group: AI_DISCOVERABILITY_STANDARD.md.
+# A crawler follows only its own group, so every group repeats the Disallow lines.
+
+# Everyone not named below
 User-agent: *
 Allow: /
 Disallow: /en/dashboard/
 Disallow: /vi/dashboard/
 Disallow: /fr/dashboard/
 
-User-agent: Google-Extended
-Allow: /
-Disallow: /en/dashboard/
-Disallow: /vi/dashboard/
-Disallow: /fr/dashboard/
-
-User-agent: GPTBot
-Allow: /
-Disallow: /en/dashboard/
-Disallow: /vi/dashboard/
-Disallow: /fr/dashboard/
-
-User-agent: ClaudeBot
-Allow: /
-Disallow: /en/dashboard/
-Disallow: /vi/dashboard/
-Disallow: /fr/dashboard/
-
+# Search indexes, including the ones AI search answers draw on
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
 User-agent: PerplexityBot
 Allow: /
 Disallow: /en/dashboard/
 Disallow: /vi/dashboard/
 Disallow: /fr/dashboard/
 
+# Model training and open web corpora (allowed on purpose since 2026-12-03)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
 User-agent: CCBot
 Allow: /
 Disallow: /en/dashboard/

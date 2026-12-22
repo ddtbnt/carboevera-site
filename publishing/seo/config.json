@@ -1,0 +1,54 @@
+{
+  "_comment": "Site-wide search settings, read by tools/apply_seo.py. See GLOBAL_SEO_STANDARD.md.",
+  "index_topic_outlines": false,
+  "index_public_review": true,
+  "placeholder_pages": [
+    "/ja/",
+    "/zh-Hans/"
+  ],
+  "public_review_pages": [
+    "/en/wiki/good-luck/",
+    "/en/wiki/bad-luck/",
+    "/en/wiki/good/",
+    "/en/wiki/bad/",
+    "/en/wiki/relative/",
+    "/en/wiki/absolute/",
+    "/en/wiki/reality/",
+    "/en/wiki/subject/",
+    "/vi/wiki/good-luck/",
+    "/vi/wiki/bad-luck/",
+    "/vi/wiki/good/",
+    "/vi/wiki/bad/",
+    "/vi/wiki/relative/",
+    "/vi/wiki/absolute/",
+    "/vi/wiki/reality/",
+    "/vi/wiki/subject/",
+    "/en/read/before-the-light/",
+    "/vi/read/before-the-light/",
+    "/fr/read/before-the-light/"
+  ],
+  "organization": {
+    "name": "CarboEvera",
+    "logo": "https://carboevera.com/icon-512.png",
+    "description": "CarboEvera is a free trilingual library in English, Vietnamese and French that brings together an original science-inspired story, an encyclopedia, learning material and browser games.",
+    "knowsAbout": [
+      "Astronomy",
+      "Earth history",
+      "Geography",
+      "Geology",
+      "Biology",
+      "Physics",
+      "Mathematics",
+      "Philosophy",
+      "Cognition"
+    ]
+  },
+  "descriptions": {
+    "/en/learn/math/": "The Mathematics Knowledge Tree: thirteen branches from the history and nature of mathematics to its open questions, with twelve published lessons to begin with.",
+    "/vi/learn/math/": "Cây tri thức Toán học: mười ba nhánh, từ lịch sử và bản chất của toán học đến những câu hỏi còn bỏ ngỏ, cùng mười hai bài học đã có để bắt đầu.",
+    "/fr/learn/math/": "L’arbre de connaissances des mathématiques : treize branches, de l’histoire et de la nature des mathématiques aux questions encore ouvertes, et douze leçons déjà publiées pour commencer.",
+    "/en/learn/chemistry/": "Chemistry in four chapters and twelve topics: atoms and elements, bonds and molecules, chemical reactions, and the chemistry of life and Earth.",
+    "/vi/learn/chemistry/": "Hóa học trong bốn chương và mười hai chủ đề: nguyên tử và nguyên tố, liên kết và phân tử, phản ứng hóa học, hóa học của sự sống và Trái Đất.",
+    "/fr/learn/chemistry/": "La chimie en quatre chapitres et douze sujets : atomes et éléments, liaisons et molécules, réactions chimiques, chimie du vivant et de la Terre."
+  }
+}
