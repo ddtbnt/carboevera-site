@@ -45,7 +45,7 @@ UI = {
   "lab": "Explore the parameters: change the two legs a, b",
   "paths_h": "Mathematics into other subjects",
   "empty": "No matching topic found.",
-  "count_note": "Real counts from the registry: chapters/topics/published articles. Framework topics are labelled honestly, never dressed up as deep articles."},
+  "count_note": "Counts of chapters, topics, and published articles. Topics that only have an outline are labeled as such."},
  "fr": {"eyebrow": "Arbre de connaissances mathématiques · V2.5 — Interdisciplinaire et pratique",
   "h1": "Mathématiques",
   "lead": "Les mathématiques sont le langage quantitatif et l'outil de modélisation qui traversent toutes les sciences. Treize branches, de l'histoire et de la nature des mathématiques à la frontière de l'inconnu — chaque sujet sera détaillé pas à pas : origine, connaissances, exemple résolu et quiz pratique.",
@@ -156,6 +156,9 @@ CSS = """
 @media(max-width:640px){.cehub-filters label,.cehub-filters select,.cehub-filters input{max-width:100%;min-width:0}}
 """
 
+LEARN_NAME = {"vi": "Học", "en": "Learn", "fr": "Apprendre"}
+
+
 def math_hub_body(lang, chapters, topics, subj_tabs_html, subject_names):
     """Physics-standard subject hub: subj-hero -> slim search/filter ->
     .bento grid of shared chapter cards. No collapsible panels, no status
@@ -203,7 +206,7 @@ def math_hub_body(lang, chapters, topics, subj_tabs_html, subject_names):
     return f"""
 <style>{_HUB_CSS}{_CHAP_CSS}{CSS}</style>
 <main><section class="block"><div class="wrap">
-<p><a href="/{lang}/learn/">← Learn</a></p>
+<p><a href="/{lang}/learn/">← {LEARN_NAME[lang]}</a></p>
 {subj_tabs_html}
 <div class="subj-hero"><div><span class="subj-kicker">📐 {u["h1"]}</span>
 <div class="subj-title">{u["eyebrow"]}</div><p class="subj-desc">{u["lead"]}</p></div>

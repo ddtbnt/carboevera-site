@@ -20,6 +20,7 @@ DISC = {"mathematics": "math"}
 STORED_TO_GRAPH = {"depends_on": ("PREREQUISITE_OF", True), "foundation_for": ("PREREQUISITE_OF", False),
                    "part_of": ("PART_OF", False), "applied_in": ("APPLIED_IN", False)}
 H1_RE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S)
+TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 TAG_RE = re.compile(r"<[^>]+>")
 
 
@@ -28,11 +29,13 @@ def jload(p):
 
 
 def page_title(path):
+    """The page's h1; lesson pages have none in the source, so use their <title> without the site name."""
     try:
-        m = H1_RE.search(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
     except FileNotFoundError:
         return None
-    return html.unescape(TAG_RE.sub("", m.group(1))).strip() if m else None
+    m = H1_RE.search(text) or TITLE_RE.search(text)
+    return html.unescape(TAG_RE.sub("", m.group(1))).split(" | CarboEvera")[0].strip() if m else None
 
 
 _CHAPTERS = {}
@@ -195,6 +198,8 @@ def build():
             nid = ref
             g.node(nid, "topic", subject=subj, url={l: f"/{l}/learn/{subj}/{slug}/" for l in LANGS},
                    label={l: page_title(SITE / l / "learn" / subj / slug / "index.html") for l in LANGS})
+            if not all(g.nodes[nid]["label"].values()):
+                g.errors.append(f"{nid}: page has no title")
             g.edge(f"subject:{subj}", "HAS_TOPIC", nid)
         else:
             return None
