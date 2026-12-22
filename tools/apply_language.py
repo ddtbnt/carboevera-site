@@ -18,6 +18,13 @@ META = re.compile(r'(<meta (?:name="description"|property="og:(?:title|descripti
 TAG = re.compile(r"(<[^>]*>)")
 NESTED = re.compile(r'(\btitle="[^"<]*)<a\b[^>]*?(?: title="[^"<]*")?>([^<]*)</a>')
 SLUG_LINK = re.compile(r'(<a href="(/(?:en|vi|fr)/learn/[^"#]*)(?:#[^"]*)?">)([a-z0-9 ]+)( →</a>)')
+RAW_BOLD = re.compile(r"(?<!\*)\*\*(?!\*)(?:(?!<h[1-6]\b|<div\b|<table\b|\*\*).)*(?<!\*)\*\*(?!\*)", re.S)
+PLANNED = re.compile(r"(?<![^\W\d_] )(?<![^\W\d_])([^\W\d_a-z]{3,}(?: [^\W\d_a-z]{3,})*) \((dự kiến|planned|prévue?)\)")
+WRITTEN = {
+    "EXISTENCE": "existence", "ENTITY": "entity", "OBJECT": "object", "RELATION": "relation", "COGNITION": "cognition",
+    "OBJECTIVITY": "objectivity", "SUBJECTIVITY": "subjectivity", "KHÁCH QUAN": "objectivity", "CHỦ QUAN": "subjectivity",
+    "OBJECTIVITÉ": "objectivity", "SUBJECTIVITÉ": "subjectivity",
+}
 H1 = re.compile(r"<h1\b[^>]*>(.*?)</h1>", re.S)
 
 NBSP, THIN = "\u00a0", "\u202f"
@@ -79,6 +86,34 @@ def flatten_titles(chunk):
     return chunk
 
 
+def repair_bold(chunk):
+    """Bold text that ran over a paragraph break kept its raw ** marks and flipped later bold on and off."""
+    def rebuild(m):
+        body = re.sub(r"</?strong>", "**", m.group(0))
+        body = re.sub(r"\b([A-D]\.)</p><p>", r"\1 ", body)
+        on, out = False, ""
+        for part in re.split(r"(\*\*|</p><p>)", body):
+            if part == "**":
+                on = not on
+                out += "<strong>" if on else "</strong>"
+            elif part == "</p><p>" and on:
+                out += "</strong></p><p><strong>"
+            else:
+                out += part
+        return out
+    return RAW_BOLD.sub(rebuild, chunk)
+
+
+def written_terms(chunk, lang):
+    """A concept marked as planned gets a link as soon as its article exists."""
+    def link(m):
+        slug = WRITTEN.get(m.group(1))
+        if not slug or not (SITE / lang / "wiki" / slug / "index.html").is_file():
+            return f"{m.group(1)} (prévu)" if lang == "fr" and m.group(2) == "planned" else m.group(0)
+        return f'<a href="/{lang}/wiki/{slug}/">{m.group(1)}</a>'
+    return PLANNED.sub(link, chunk)
+
+
 def main():
     rules = json.loads(SOURCE.read_text("utf-8"))
     changed = 0
@@ -95,7 +130,7 @@ def main():
             page = file.read_text("utf-8")
 
             def fix(chunk):
-                chunk = pattern.sub(reword, link_names(flatten_titles(chunk)))
+                chunk = pattern.sub(reword, link_names(flatten_titles(written_terms(repair_bold(chunk.replace("&amp;amp;", "&amp;")), lang))))
                 return french_typography(chunk) if lang == "fr" else chunk
 
             new = outside_code(page, fix)

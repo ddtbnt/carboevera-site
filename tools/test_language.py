@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from apply_language import LANGS, NESTED, SITE, outside_code
+from apply_language import LANGS, NESTED, SITE, outside_code, repair_bold, written_terms
 
 VIETNAMESE = re.compile(r"[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", re.I)
 MAY_QUOTE_VIETNAMESE = ("Tiếng Việt", "Việt Nam", "Việt / Français", "Tết")
@@ -25,6 +25,17 @@ class Language(unittest.TestCase):
     def test_no_link_inside_a_title(self):
         bad = [name for pages in self.pages.values() for name, page in pages.items() if NESTED.search(page)]
         self.assertFalse(bad[:10])
+
+    def test_bold_marks_are_repaired(self):
+        source = "a **One.</p><p>Two.** b <strong>c</strong>"
+        self.assertEqual(repair_bold(source), "a <strong>One.</strong></p><p><strong>Two.</strong> b <strong>c</strong>")
+        bad = [name for pages in self.pages.values() for name, page in pages.items()
+               if "/wiki/" in name and re.search(r"(?<!\*)\*\*(?!\*)", page)]
+        self.assertFalse(bad)
+
+    def test_planned_terms_link_once_written(self):
+        self.assertEqual(written_terms("ENTITY (planned)", "en"), '<a href="/en/wiki/entity/">ENTITY</a>')
+        self.assertEqual(written_terms("SOCIAL SUBJECT (planned)", "en"), "SOCIAL SUBJECT (planned)")
 
     def test_no_english_labels_in_vi_and_fr(self):
         bad = [f"{name}: {label}" for lang in ("vi", "fr") for name, page in self.pages[lang].items()
