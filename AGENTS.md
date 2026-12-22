@@ -43,3 +43,9 @@ family novel across 4.54 billion years of Earth history: 10 volumes, 30 sagas.
 - Keep stable existing route identifiers /en|vi|fr/ages/vol-XXX/ and /en|vi|fr/sagas/saga-XXX/. No fabricated completed chapters; Preface is not a Saga.
 - English titles are original, subject to approved literary localization. Human wisdom/plot notes are private editorial guidance, not public spoilers.
 - When changing the private canon registries, reconcile this public manifest and test all language views before publishing.
+
+## Mandatory content and SEO standard (author decision 2026-12-22)
+- Every new or changed public page, in every language, must follow `docs/standards/`. Start with `docs/standards/CONTENT_PUBLISHING_CHECKLIST.md` and paste the completed checklist into the PR.
+- This is the technical side of the charter supplement on content and SEO. Only the author may grant an exception, recorded in the PR with a reason and date.
+- `tools/apply_language.py`, `tools/apply_wiki_reading.py` and `tools/apply_seo.py` run last in the deployment and must stay in `.github/workflows/pages.yml`, with their tests. A failing test stops the release: fix the page, never the test.
+- Merging to `main` deploys the live site. Do not merge without the author's approval.

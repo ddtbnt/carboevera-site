@@ -22,6 +22,22 @@ from observatory_registry import DOMAINS, CONCEPT_SLUG, CONCEPT_LABEL, shard_rec
 
 E = lambda s: html.escape(str(s), quote=True)
 BASE = "https://carboevera.com"
+THEMES = {
+    "vi": {"accumulation": "Tích lũy", "adaptation": "Thích nghi", "change": "Thay đổi", "control": "Kiểm soát",
+           "decision": "Quyết định", "development": "Phát triển", "environment": "Môi trường", "erosion": "Xói mòn",
+           "evidence": "Bằng chứng", "generations": "Các thế hệ", "inheritance": "Kế thừa", "just-world": "Niềm tin vào thế giới công bằng",
+           "kindness": "Lòng tốt", "luck": "May rủi", "moral-luck": "May rủi đạo đức", "outcome-bias": "Thiên kiến kết quả",
+           "persistence": "Kiên trì", "perspective": "Góc nhìn", "planning": "Lập kế hoạch", "probability": "Xác suất",
+           "risk": "Rủi ro", "shadow": "Bóng", "skill": "Kỹ năng", "stability": "Ổn định",
+           "wind": "Gió"},
+    "fr": {"accumulation": "Accumulation", "adaptation": "Adaptation", "change": "Changement", "control": "Contrôle",
+           "decision": "Décision", "development": "Développement", "environment": "Environnement", "erosion": "Érosion",
+           "evidence": "Preuves", "generations": "Générations", "inheritance": "Héritage", "just-world": "Croyance en un monde juste",
+           "kindness": "Bonté", "luck": "Chance", "moral-luck": "Chance morale", "outcome-bias": "Biais de résultat",
+           "persistence": "Persévérance", "perspective": "Point de vue", "planning": "Planification", "probability": "Probabilité",
+           "risk": "Risque", "shadow": "Ombre", "skill": "Compétence", "stability": "Stabilité",
+           "wind": "Vent"},
+}
 IMAGE_MARKER = "[[OBS-IMAGE]]"  # own line in story md: illustration anchor
 L = {
  "vi": dict(name="Tản mạn", hero="Chuyện nhỏ quanh ta, muôn điều đáng ngẫm.",
@@ -251,7 +267,7 @@ def hub_page(out_site, lang, records):
 <label>{E(t['search_h'])}<input type="search" id="obsQ" list="obsSuggest" placeholder="{E(t['search'])}" autocomplete="off"></label>
 <datalist id="obsSuggest">{suggestions}</datalist>
 <label>{E(t['f_domain'])}<select id="obsDomain"><option value="">{E(t['all'])}</option>{opts(list(DOMAINS), lambda d: DOMAINS[d][lang][0]+f' ({counts[d]})')}</select></label>
-<label>{E(t['f_theme'])}<select id="obsTheme"><option value="">{E(t['all'])}</option>{opts(themes, lambda x: x)}</select></label>
+<label>{E(t['f_theme'])}<select id="obsTheme"><option value="">{E(t['all'])}</option>{opts(themes, lambda x: THEMES.get(lang, {}).get(x, x.replace("-", " ").capitalize()))}</select></label>
 <label>{E(t['f_concept'])}<select id="obsConcept"><option value="">{E(t['all'])}</option>{opts(concepts, lambda c: CONCEPT_LABEL[c][li])}</select></label>
 <label>{E(t['f_type'])}<select id="obsType"><option value="">{E(t['all'])}</option>{opts(types, lambda x: t.get('type_'+x, x))}</select></label>
 <label>{E(t['f_status'])}<select id="obsStatus"><option value="">{E(t['all'])}</option>{opts(statuses, lambda s: t['status_'+s])}</select></label>

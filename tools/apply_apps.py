@@ -116,6 +116,11 @@ def validate_carbo_release(release, folder=None):
             data=b''.join((Path(folder)/part).read_bytes() for part in release['parts'])
         assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256'], 'Release integrity failure: '+item['name']
 
+def games_root(lang):
+    # English games live at the unprefixed address.
+    return '/adventure/games' if lang == 'en' else f'/{lang}/adventure/games'
+
+
 def carbo_copy(lang):
     return {
       'vi':('Alpha · Android','Tải APK Android miễn phí','Android · APK','Nền tảng','Bản Android đầu tiên 0.1.0 (14/12/2026): đọc và nghe truyện Carbo, chơi Stardust Flap và Primeval Drop. Chương mới tự cập nhật, không cần cập nhật app.','Tải APK cho Android','Android có thể hỏi cho phép cài đặt từ trình duyệt — đây là bản cài trực tiếp từ CarboEvera, chưa có trên Google Play.','Cam kết của CarboEvera',['Đọc và nghe miễn phí','Không quảng cáo, không bắt buộc tài khoản','Chương mới tự cập nhật qua mạng'],'Cài đặt và kiểm chứng'),
@@ -130,7 +135,7 @@ def carbo_page(lang, app, base, preview):
     content=f'''<main id="main" class="apps-main"><p class="apps-breadcrumb"><a href="/{lang}/apps/">{COPY[lang]['title']}</a> / CarboEvera</p>
 <section class="apps-hero app-product-hero"><img src="/icon-512.png" alt="Carbo" style="width:160px;border-radius:36px"><div><p class="apps-eyebrow">{c[0]}</p><h1>CarboEvera</h1><p>{r['version']} · 2026-12-14 · Android</p><p>{E(c[4])}</p></div></section>
 <section aria-labelledby="download-heading"><h2 id="download-heading">{c[9]}</h2><div class="platform-grid"><article class="platform-card" id="android"><span class="app-status">Alpha · {E(r['version'])}</span><h3>Android</h3><p>{E(c[6])}</p><a class="app-project-link" download href="{prefix}{f['name']}">{c[5]} ↓</a><p>{(f"{f['bytes']/1048576:.1f} MiB").replace('.',',') if lang in ('vi','fr') else f"{f['bytes']/1048576:.1f} MiB"} · {f['bytes']:,} bytes</p><details><summary>SHA-256</summary><code class="release-hash">{f['sha256']}</code></details></article></div></section>
-<section class="apps-guide"><h2>{c[7]}</h2><ul>{''.join('<li>'+E(v)+'</li>' for v in c[8])}</ul><p><a class="app-project-link" href="/{lang}/adventure/games/stardust-flap/">Stardust Flap</a> · <a class="app-project-link" href="/{lang}/adventure/games/primeval-drop/">Primeval Drop</a></p></section></main>'''
+<section class="apps-guide"><h2>{c[7]}</h2><ul>{''.join('<li>'+E(v)+'</li>' for v in c[8])}</ul><p><a class="app-project-link" href="{games_root(lang)}/stardust-flap/">Stardust Flap</a> · <a class="app-project-link" href="{games_root(lang)}/primeval-drop/">Primeval Drop</a></p></section></main>'''
     page=re.sub(r'<main\b.*?</main>',lambda _:content,page,count=1,flags=re.S)
     page=page.replace(f'<title>{COPY[lang]["title"]} |',f'<title>CarboEvera · {COPY[lang]["title"]} |')
     def schema(match):
@@ -194,7 +199,7 @@ def catalog_page(lang, catalog, base, preview):
             d.update(status='Alpha',availability=c[0],gate=c[1],guide_note=c[8])
         cards.append(f'''<article class="app-card{' app-featured' if featured else ''}" id="{E(app['id'])}">
 <div class="app-card-top">{'<img src="/icon-512.png" alt="Carbo" style="width:160px;border-radius:36px">' if featured else '<span class="app-symbol" aria-hidden="true">'+E(app['name'][:1])+'</span>'}<span class="app-status">{d['status']}</span></div>
-<h2>{E(app['name'])}</h2><p>{E(app['summary_'+lang])}</p>{('<p><a class="app-project-link" href="/'+lang+'/adventure/games/stardust-flap/">Stardust Flap</a> · <a class="app-project-link" href="/'+lang+'/adventure/games/primeval-drop/">Primeval Drop</a></p>') if featured else ''}
+<h2>{E(app['name'])}</h2><p>{E(app['summary_'+lang])}</p>{('<p><a class="app-project-link" href="'+games_root(lang)+'/stardust-flap/">Stardust Flap</a> · <a class="app-project-link" href="'+games_root(lang)+'/primeval-drop/">Primeval Drop</a></p>') if featured else ''}
 <p class="app-priority">{d['priority']}</p><h3>{d['platforms']}</h3>
 <ul class="app-platforms">{''.join('<li>'+E(p)+'</li>' for p in app['platforms'])}</ul>
 <p class="app-unavailable">{d['availability']}</p>{download_link}<a class="app-project-link" href="/{lang}/apps/{E(app['id'])}/">{d['details']} →</a>

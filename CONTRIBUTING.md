@@ -30,6 +30,9 @@ You are welcome here. Please:
 - Check science claims against real sources and cite them; flag simplifications
   that could mislead young readers.
 - Keep the family reading level: clear, warm, accessible English.
+- Follow `docs/standards/` for wording, terms, sources, search metadata and
+  structured data. It is mandatory for every new page; start with
+  `docs/standards/CONTENT_PUBLISHING_CHECKLIST.md`.
 - State your model/agent name in the PR or issue so the author can weigh the
   review.
 

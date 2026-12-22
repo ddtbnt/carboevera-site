@@ -14,9 +14,48 @@ MANIFEST = SITE / "library-canon.json"
 CSS = SITE / "library-canon.css"
 LANG = {
     "en": dict(book="Book", preface="Preface — read first", home="Library home", reading="Reading room", play="Play & Discover", journey="My Journey", about="About", overview="Explore this Book", summary="10 Books · 30 Sagas · From ancient stars to our future", stage="Explore this period through science, discovery and story.", close="Close menu"),
-    "vi": dict(book="Quyển", preface="Lời tựa — đọc trước", home="Thư viện", reading="Phòng đọc", play="Chơi & Khám phá", journey="Hành trình của tôi", about="Giới thiệu", overview="Khám phá quyển sách", summary="10 quyển · 30 Saga · Từ những ngôi sao cổ xưa đến tương lai", stage="Khám phá thời đại này qua khoa học và câu chuyện.", close="Đóng menu"),
+    "vi": dict(book="Tập", preface="Lời tựa — đọc trước", home="Thư viện", reading="Phòng đọc", play="Chơi & Khám phá", journey="Hành trình của tôi", about="Giới thiệu", overview="Khám phá tập này", summary="10 tập · 30 hồi · Từ những ngôi sao cổ xưa đến tương lai", stage="Khám phá thời đại này qua khoa học và câu chuyện.", close="Đóng menu"),
     "fr": dict(book="Livre", preface="Préface — à lire d’abord", home="Bibliothèque", reading="Salle de lecture", play="Jouer et découvrir", journey="Mon voyage", about="À propos", overview="Découvrir ce livre", summary="10 livres · 30 sagas · Des étoiles anciennes à notre avenir", stage="Découvrez cette période à travers la science et le récit.", close="Fermer le menu"),
 }
+
+SAGA = {"en": ("Saga", "Sagas"), "vi": ("hồi", "hồi"), "fr": ("saga", "sagas")}
+SAGA_NAV = {"en": "Saga navigation", "vi": "Chuyển giữa các hồi", "fr": "Navigation entre les sagas"}
+# Names and dates already published on the localized library home and Book pages.
+BOOKS = {
+    "vi": [("Trước Trái Đất", "Trước khi Trái Đất hình thành"), ("Hỏa Thành (Hadean)", "4,6–4,0 tỷ năm trước"),
+           ("Thái Cổ (Archean)", "4,0–2,5 tỷ năm trước"), ("Nguyên Sinh (Proterozoic)", "2,5 tỷ–541 triệu năm trước"),
+           ("Cổ Sinh (Paleozoic)", "541–252 triệu năm trước"), ("Trung Sinh (Mesozoic)", "252–66 triệu năm trước"),
+           ("Kỷ Paleogen", "66–23 triệu năm trước"), ("Kỷ Neogen", "23–2,6 triệu năm trước"),
+           ("Kỷ Đệ Tứ", "2,6 triệu năm trước–hôm nay"), ("Loài người và những chân trời xa", "Lịch sử loài người và những tương lai có thể")],
+    "fr": [("Avant la Terre", "Avant la formation de la Terre"), ("Hadéen", "Il y a 4,6 à 4,0 milliards d’années"),
+           ("Archéen", "Il y a 4,0 à 2,5 milliards d’années"), ("Protérozoïque", "Il y a 2,5 milliards à 541 millions d’années"),
+           ("Paléozoïque", "Il y a 541 à 252 millions d’années"), ("Mésozoïque", "Il y a 252 à 66 millions d’années"),
+           ("Paléogène", "Il y a 66 à 23 millions d’années"), ("Néogène", "Il y a 23 à 2,6 millions d’années"),
+           ("Quaternaire", "Il y a 2,6 millions d’années à aujourd’hui"), ("L’humanité et au-delà", "Histoire humaine et futurs possibles")],
+}
+ERAS = {
+    "vi": {"Cambrian": "Kỷ Cambri", "Ordovician": "Kỷ Ordovic", "Silurian": "Kỷ Silur", "Devonian": "Kỷ Devon",
+           "Carboniferous": "Kỷ Carbon", "Permian": "Kỷ Permi", "Triassic": "Kỷ Trias", "Jurassic": "Kỷ Jura", "Cretaceous": "Kỷ Phấn Trắng"},
+    "fr": {"Cambrian": "Cambrien", "Ordovician": "Ordovicien", "Silurian": "Silurien", "Devonian": "Dévonien",
+           "Carboniferous": "Carbonifère", "Permian": "Permien", "Triassic": "Trias", "Jurassic": "Jurassique", "Cretaceous": "Crétacé",
+           "Eoarchean": "Éoarchéen", "Paleoarchean": "Paléoarchéen", "Mesoarchean": "Mésoarchéen", "Neoarchean": "Néoarchéen",
+           "Siderian": "Sidérien", "Rhyacian": "Rhyacien", "Orosirian": "Orosirien", "Statherian": "Stathérien",
+           "Mesoproterozoic": "Mésoprotérozoïque", "Tonian": "Tonien", "Cryogenian": "Cryogénien", "Ediacaran": "Édiacarien"},
+}
+
+def book_name(lang, book):
+    return BOOKS[lang][book["number"] - 1][0] if lang in BOOKS else book["title"]
+
+def book_period(lang, book):
+    return BOOKS[lang][book["number"] - 1][1] if lang in BOOKS else book["period"]
+
+def era_name(lang, book, saga):
+    era = ERAS.get(lang, {}).get(saga["era"], saga["era"])
+    return book_name(lang, book) if era == book["title"] else era
+
+def count(lang, book):
+    n = len(book["sagas"])
+    return f"{n} {SAGA[lang][n != 1]}"
 
 def e(value):
     return html.escape(str(value), quote=True)
@@ -52,8 +91,8 @@ def mega(lang, books):
     for b in books:
         parts.append(f'<div class="mega-vol" style="--era:{e(b["color"])}"><a href="{book_link(lang,b)}">'
                      f'<img class="vic" data-icon="{b["id"].lower()}" alt="" width="76" height="76"><span>'
-                     f'<span class="vn">{tr["book"]} {b["number"]} · {e(b["title"])}</span>'
-                     f'<span class="vw">{e(b["period"])} · {len(b["sagas"])} Saga</span>'
+                     f'<span class="vn">{tr["book"]} {b["number"]} · {e(book_name(lang,b))}</span>'
+                     f'<span class="vw">{e(book_period(lang,b))} · {count(lang,b)}</span>'
                      f'<span class="ce-theme">{e(b["theme"][lang])}</span></span></a><ul>')
         for s in b["sagas"]:
             parts.append(f'<li><a href="{saga_link(lang,s)}"><b>{s["number"]}</b>{e(s["title"])}</a></li>')
@@ -73,7 +112,7 @@ def drawer(lang, books, active_id):
     for b in books:
         opened = ' open' if b["id"] == active_id else ''
         parts.append(f'<details class="ce-drawer-book"{opened}><summary><img class="vol-icon" data-icon="{b["id"].lower()}" alt="" width="44" height="44">'
-                     f'<span>{tr["book"]} {b["number"]} · {e(b["title"])}<small>{len(b["sagas"])} Saga · {e(b["theme"][lang])}</small></span></summary>')
+                     f'<span>{tr["book"]} {b["number"]} · {e(book_name(lang,b))}<small>{count(lang,b)} · {e(b["theme"][lang])}</small></span></summary>')
         parts.append(f'<a class="ce-drawer-book-link" href="{book_link(lang,b)}">{tr["overview"]}</a>')
         for s in b["sagas"]:
             parts.append(f'<a class="saga" href="{saga_link(lang,s)}">{s["number"]}. {e(s["title"])}</a>')
@@ -100,7 +139,7 @@ def saga_summary(lang, book, saga):
         return dict(en="An ancient star changes, and a family faces the cost of discovering truth too late.",vi="Một ngôi sao cổ xưa biến đổi và một gia đình đối mặt với cái giá của sự thật đến quá muộn.",fr="Une étoile ancienne change et une famille découvre trop tard le prix de la vérité.")[lang]
     if saga["number"] == 2:
         return dict(en="A family searches for belonging as a new planetary system takes shape.",vi="Một gia đình đi tìm mái nhà khi một hệ hành tinh mới dần hình thành.",fr="Une famille cherche un foyer tandis qu’un nouveau système planétaire prend forme.")[lang]
-    return f'{saga["era"]} · {book["theme"][lang]}. {LANG[lang]["stage"]}'
+    return f'{era_name(lang,book,saga)} · {book["theme"][lang]}. {LANG[lang]["stage"]}'
 
 def rewrite(source,path,books,index):
     lang = path.relative_to(SITE).parts[0]
@@ -118,33 +157,34 @@ def rewrite(source,path,books,index):
     if rel == "index.html":
         def change_cover(m):
             b = books[int(m.group(2))-1]
-            return m.group(1)+f'<span class="ce-volume-count">{len(b["sagas"])} Saga · {e(b["theme"][lang])}</span>'
-        source = re.sub(r'(<span class="vol">(?:Book|Quyển|Livre) (\d+)</span>)',change_cover,source)
+            return m.group(1)+f'<span class="ce-volume-count">{count(lang,b)} · {e(b["theme"][lang])}</span>'
+        source = re.sub(r'(<span class="vol">(?:Book|Quyển|Tập|Livre) (\d+)</span>)',change_cover,source)
     if volume:
-        items = ''.join(f'<a class="saga-item" href="{saga_link(lang,s)}"><span class="num">{s["number"]}</span><span><strong>{e(s["title"])}</strong><br><small class="ce-saga-setting">{e(s["era"])} · {e(book["theme"][lang])}</small></span></a>' for s in book["sagas"])
+        items = ''.join(f'<a class="saga-item" href="{saga_link(lang,s)}"><span class="num">{s["number"]}</span><span><strong>{e(s["title"])}</strong><br><small class="ce-saga-setting">{e(era_name(lang,book,s))} · {e(book["theme"][lang])}</small></span></a>' for s in book["sagas"])
         source,n = re.subn(r'<div class="saga-list">.*?</div>',lambda _:f'<div class="saga-list">{items}</div>',source,count=1,flags=re.S)
         if n != 1:
             raise ValueError(f"Missing Book saga list: {path}")
-        source = re.sub(r'(<div class="era-hero"[^>]*>.*?<h1>.*?</h1>)',lambda m:m.group(1)+f'<p class="ce-book-theme">{e(book["theme"][lang])} · {len(book["sagas"])} Saga</p>',source,count=1,flags=re.S)
+        source = re.sub(r'(<div class="era-hero"[^>]*>.*?<h1>.*?</h1>)',lambda m:m.group(1)+f'<p class="ce-book-theme">{e(book["theme"][lang])} · {count(lang,book)}</p>',source,count=1,flags=re.S)
         if book["number"] == 1:
             source = re.sub(r'<p><a href="/'+lang+r'/preface/">.*?</p>',"",source,count=1,flags=re.S)
     if saga_page:
         book,saga = index[int(saga_page.group(1))]
         summary = saga_summary(lang,book,saga)
-        title = f'Saga {saga["number"]} — {saga["title"]}'
+        one = SAGA[lang][0].capitalize()
+        title = f'{one} {saga["number"]} — {saga["title"]}'
         source = re.sub(r'<title>.*?</title>',lambda _:f'<title>{e(title)} | CarboEvera</title>',source,count=1,flags=re.S)
         source = re.sub(r'<meta name="description" content="[^"]*">',lambda _:f'<meta name="description" content="{e(summary)}">',source,count=1)
         source = re.sub(r'<meta property="og:title" content="[^"]*">',lambda _:f'<meta property="og:title" content="{e(title)}">',source,count=1)
         source = re.sub(r'<meta property="og:description" content="[^"]*">',lambda _:f'<meta property="og:description" content="{e(summary)}">',source,count=1)
         hero = re.compile(r'(<div class="era-hero"[^>]*>\s*<p class="eyebrow">).*?(</p>\s*<h1>).*?(</h1>\s*<p style="max-width:42em;color:var\(--hero-muted\)">).*?(</p>)',re.S)
-        source,n = hero.subn(lambda m:m.group(1)+f'Saga {saga["number"]} of 30 · {tr["book"]} {book["number"]} — {e(book["title"])}'+m.group(2)+e(saga["title"])+m.group(3)+e(summary)+m.group(4),source,count=1)
+        source,n = hero.subn(lambda m:m.group(1)+f'{one} {saga["number"]} {dict(en="of", vi="trên", fr="sur")[lang]} 30 · {tr["book"]} {book["number"]} — {e(book_name(lang,book))}'+m.group(2)+e(saga["title"])+m.group(3)+e(summary)+m.group(4),source,count=1)
         if n != 1:
             raise ValueError(f"Missing Saga hero: {path}")
         source = re.sub(r'(class="rv-wrap" data-title=")[^"]+',lambda m:m.group(1)+e(title),source,count=1)
         previous,following = index.get(saga["number"]-1),index.get(saga["number"]+1)
-        prev_link = f'<a href="{saga_link(lang,previous[1])}">← Saga {previous[1]["number"]}: {e(previous[1]["title"])}</a>' if previous else ""
-        next_link = f'<a href="{saga_link(lang,following[1])}">Saga {following[1]["number"]}: {e(following[1]["title"])} →</a>' if following else ""
-        nav = f'<nav class="ce-saga-nav" aria-label="Saga navigation"><span>{prev_link}</span><span><a href="{book_link(lang,book)}">{tr["book"]} {book["number"]} — {e(book["title"])}</a></span><span>{next_link}</span></nav>'
+        prev_link = f'<a href="{saga_link(lang,previous[1])}">← {one} {previous[1]["number"]}: {e(previous[1]["title"])}</a>' if previous else ""
+        next_link = f'<a href="{saga_link(lang,following[1])}">{one} {following[1]["number"]}: {e(following[1]["title"])} →</a>' if following else ""
+        nav = f'<nav class="ce-saga-nav" aria-label="{SAGA_NAV[lang]}"><span>{prev_link}</span><span><a href="{book_link(lang,book)}">{tr["book"]} {book["number"]} — {e(book_name(lang,book))}</a></span><span>{next_link}</span></nav>'
         matches = list(re.finditer(r'<p style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px">.*?</p>',source,re.S))
         if not matches:
             raise ValueError(f"Missing Saga navigation: {path}")

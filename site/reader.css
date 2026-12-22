@@ -92,7 +92,7 @@ body[data-era="vol-008"]{--era-accent:#7FB3D5} body[data-era="vol-009"]{--era-ac
 
 /* Subject hubs (Math/Physics/Chemistry) — expert layout, 3-theme variables */
 .subj-hero{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:24px 28px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-.subj-kicker{display:inline-flex;gap:6px;font-size:11.5px;font-weight:700;color:var(--link);background:var(--surface-raised);border:1px solid var(--border);padding:4px 11px;border-radius:99px;margin-bottom:10px}
+.subj-kicker{display:inline-flex;gap:6px;font-size:11.5px;font-weight:700;color:var(--text);background:var(--surface-raised);border:1px solid var(--border);padding:4px 11px;border-radius:99px;margin-bottom:10px}
 .subj-title{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.5px;line-height:1.22;margin-bottom:8px;color:var(--heading)}
 .subj-desc{font-size:var(--ce-body-size);color:var(--text-muted);max-width:780px}
 .subj-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;min-width:260px}
@@ -530,3 +530,6 @@ a.ce-apps-nav,a[data-ce-apps-drawer],a[href="/vi/apps/"],a[href="/en/apps/"],a[h
 .drawer:not(.open){box-shadow:none}
 /* Header fits 320px phones without sideways scrolling. */
 @media(max-width:374px){.nav nav{gap:6px}.logo{font-size:1.2rem}.theme-btn,.flag-btn{padding:.4rem .5rem}.burger{padding:.45rem .6rem}}
+/* Page and chapter titles are real headings; keep the size they had as plain blocks. */
+h1.subj-title,h2.chap-title{margin-top:0}
+h2.chap-title{margin-bottom:0;font-family:inherit}

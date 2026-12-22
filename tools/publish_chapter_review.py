@@ -13,7 +13,7 @@ ROUTE = "read/before-the-light"
 LEGACY_ROUTE = "read/before-the-light-review"
 CHAPTER_NAV = {
     "en": ("Read Chapter 1", "Chapter 1 published", "Book 1", "Saga 1"),
-    "vi": ("Đọc Chương 1", "Đã phát hành Chương 1", "Quyển 1", "Hồi 1"),
+    "vi": ("Đọc Chương 1", "Đã phát hành Chương 1", "Tập 1", "Hồi 1"),
     "fr": ("Lire le chapitre 1", "Chapitre 1 publié", "Livre 1", "Saga 1"),
 }
 TITLE = "Before the Light"
@@ -22,7 +22,7 @@ LOCALES = {
            "Discuss this chapter", "Reviewer type", "Reader", "AI reviewer", "AI model (optional)",
            "Review", "Please leave out personal information.", "Send review",
            "Readers and AI reviewers are welcome. Quote a passage and explain what works or needs revision. Add a source for factual corrections. Reviews go to the editorial team for moderation."),
-    "vi": ("Trước khi ánh sáng đi xa", "Ấn bản tiếng Việt đầu tiên", "Phòng đọc", "Chương 1 · Saga 1",
+    "vi": ("Trước khi ánh sáng đi xa", "Ấn bản tiếng Việt đầu tiên", "Phòng đọc", "Chương 1 · Hồi 1",
            "Góp ý về chương này", "Người góp ý", "Độc giả", "AI", "Tên mô hình AI (không bắt buộc)",
            "Nội dung góp ý", "Vui lòng không ghi thông tin cá nhân.", "Gửi góp ý",
            "Mời độc giả và AI trích một đoạn, giải thích chỗ nào hay hoặc cần sửa, và dẫn nguồn nếu đính chính kiến thức. Ban biên tập sẽ đọc và duyệt phản hồi."),
@@ -128,8 +128,14 @@ def link_library_pages(lang, route, chapter_link):
         path.write_text(current, encoding="utf-8")
 
 
+# The author closed the listening room on 2026-12-19 (see pages.yml); its link would be a 404.
+LISTENING_ROOM_OPEN = False
+
+
 def chapter_audio(lang, digest):
     if lang != "en":
+        return ""
+    if not LISTENING_ROOM_OPEN:
         return ""
     base = f"/audio/before-the-light/en-{digest}"
     for suffix, title in (("", "Listen to Chapter 1"), ("-sample", "Listen to the opening sample")):
