@@ -529,7 +529,7 @@ a.ce-apps-nav,a[data-ce-apps-drawer],a[href="/vi/apps/"],a[href="/en/apps/"],a[h
 /* Closed drawer: its shadow used to darken the left edge of every page. */
 .drawer:not(.open){box-shadow:none}
 /* Header fits 320px phones without sideways scrolling. */
-@media(max-width:374px){.nav nav{gap:6px}.logo{font-size:1.2rem}.theme-btn,.flag-btn{padding:.4rem .5rem}.burger{padding:.45rem .6rem}}
+@media(max-width:374px){.nav{gap:8px}.nav nav{gap:5px}.logo{font-size:1.1rem}.theme-btn,.flag-btn{padding:.4rem;gap:.2rem;font-size:.9rem}.burger{padding:.45rem .5rem}}
 /* Page and chapter titles are real headings; keep the size they had as plain blocks. */
 h1.subj-title,h2.chap-title{margin-top:0}
 h2.chap-title{margin-bottom:0;font-family:inherit}

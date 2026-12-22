@@ -23,8 +23,14 @@ for(const engine of [chromium,firefox,webkit]){
      const themeState=await page.evaluate(()=>({actual:document.documentElement.dataset.theme,options:[...document.querySelectorAll('[data-theme-opt]')].map(el=>el.dataset.themeOpt)}));
      if(themeState.actual!==theme)errors.push({key,error:'theme mismatch',themeState});
      if(themeState.options.length && (themeState.options.length!==3||themeState.options.some(t=>!['blue','white','dark'].includes(t))))errors.push({key,error:'unexpected theme options',themeState});
-     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
-     if(overflow)errors.push({key,error:'horizontal overflow'});
+     // Name the elements that reach the far edge of the page, not only that something does.
+     const wide=await page.evaluate(()=>{
+      const edge=document.documentElement.scrollWidth;
+      if(edge<=innerWidth+2)return null;
+      return [...document.querySelectorAll('body *')].filter(el=>Math.abs(el.getBoundingClientRect().right-edge)<=1).slice(-3)
+       .map(el=>[el.tagName.toLowerCase()+[...el.classList].map(c=>'.'+c).join('')]);
+     });
+     if(wide)errors.push({key,error:'horizontal overflow',nodes:wide.length?wide:undefined});
      await page.screenshot({path:'qa-results/'+key+'.png',animations:'disabled',timeout:20000});
      if(width===390||width===1366){
       const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
