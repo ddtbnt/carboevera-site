@@ -888,6 +888,8 @@ def render_standalone_main(lang: str) -> str:
     html[data-theme="dark"] .bg-slate-50,html[data-theme="blue"] .bg-slate-50{background:var(--surface-raised)!important}
     html[data-theme="dark"] .text-slate-900,html[data-theme="blue"] .text-slate-900{color:var(--heading)!important}
     html[data-theme="dark"] .text-slate-600,html[data-theme="blue"] .text-slate-600,html[data-theme="dark"] .text-slate-500,html[data-theme="blue"] .text-slate-500{color:var(--text-muted)!important}
+    html[data-theme="dark"] .text-slate-800,html[data-theme="blue"] .text-slate-800,html[data-theme="dark"] .text-slate-700,html[data-theme="blue"] .text-slate-700{color:var(--text)!important}
+    html[data-theme="dark"] .bg-slate-100,html[data-theme="blue"] .bg-slate-100,html[data-theme="dark"] .bg-slate-100\\/90,html[data-theme="blue"] .bg-slate-100\\/90,html[data-theme="dark"] .bg-slate-50\\/60,html[data-theme="blue"] .bg-slate-50\\/60,html[data-theme="dark"] .bg-slate-50\\/70,html[data-theme="blue"] .bg-slate-50\\/70,html[data-theme="dark"] .bg-blue-50\\/80,html[data-theme="blue"] .bg-blue-50\\/80{background:var(--surface-raised)!important}
     html[data-theme="dark"] .border-slate-200,html[data-theme="blue"] .border-slate-200,html[data-theme="dark"] .border-slate-100,html[data-theme="blue"] .border-slate-100{border-color:var(--border)!important}
     </style>"""
     return '<main data-ce-kind="learn-hub-standalone">' + theme_css + body + "</main>"

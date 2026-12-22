@@ -5,9 +5,11 @@
 ## Tóm tắt
 
 - Các lỗi SEO kỹ thuật đo được trên những trang cho phép lập chỉ mục đã về 0. Mỗi lần xuất bản, máy kiểm tra lại và dừng nếu có lỗi.
-- 3.021 trong 3.663 trang là chủ đề Learn mới có tên, chưa có bài. Các trang này vẫn mở được nhưng được ẩn khỏi tìm kiếm theo lựa chọn của tác giả. Còn 556 trang có nội dung được lập chỉ mục.
+- 3.021 trong 3.663 trang là chủ đề Learn mới có tên, chưa có bài. Các trang này vẫn mở được nhưng được ẩn khỏi tìm kiếm theo lựa chọn của tác giả. Còn 554 trang có nội dung được phép lập chỉ mục.
 - Lỗi ngôn ngữ trong menu, trang Learn và phần dùng chung đã sửa. **Phần lớn bài Wiki, truyện và chương chưa được đọc kỹ từng câu**, nên chưa thể coi là đã đạt chuẩn ngôn ngữ.
-- Chưa xác minh được trên website thật: việc lập chỉ mục, chuyển hướng HTTP/www và số liệu người dùng thật.
+- Đã kiểm tra trên website thật sau khi phát hành ngày 22/12/2026: 554 trên 556 URL trong sitemap khi đó trả về 200, đúng canonical, không bị noindex và có một H1. Hai URL còn lại là trang thống kê riêng (`/vi/stats/`, `/fr/stats/`), nay đã bỏ khỏi sitemap. `www` và URL thiếu dấu gạch chéo cuối đều chuyển hướng 301 về đúng địa chỉ; URL không tồn tại trả về 404.
+- Chưa xác minh được: việc Google và Bing lập chỉ mục, chuyển hướng từ `http://`, số liệu người dùng thật.
+- Trang Học còn các thẻ màu và chữ nhỏ dưới chuẩn tương phản 4,5:1, cùng một số thẻ bấm lồng nhau. Vì vậy kiểm tra "visual" vẫn đỏ ở trang này.
 
 "Trước" là trạng thái trên `main` ngày 2026-12-22 trước khi bắt đầu. "Sau" là bản build của nhánh này, chưa phải website thật.
 
@@ -49,7 +51,7 @@
 | Hạng mục | Trước | Sau |
 |---|---:|---:|
 | Tệp HTML đã kiểm tra | 3.663 | 3.663 |
-| Trang được lập chỉ mục | 3.582 | 556 |
+| Trang được lập chỉ mục | 3.582 | 554 |
 | Trang `noindex` | 43 | 3.046 |
 | Trang thiếu mô tả | 9 | 0 |
 | Nhóm tiêu đề trùng | 105 (243 trang) | 0 |
@@ -112,7 +114,7 @@ Cột "Sau" tính trên các trang được lập chỉ mục. Trang cũ có can
 
 **Chưa làm:** kiểm tra lại từng nguồn dẫn; nén và đổi cỡ ảnh; sửa cấp tiêu đề phụ; thử câu hỏi với AI.
 
-**Cần quyền truy cập bên ngoài:** Google Search Console, Bing Webmaster Tools, Rich Results Test, số liệu Core Web Vitals thật; kiểm tra chuyển hướng HTTP, HTTPS và www trên website thật.
+**Cần quyền truy cập bên ngoài:** Google Search Console, Bing Webmaster Tools, Rich Results Test, số liệu Core Web Vitals thật; kiểm tra chuyển hướng từ `http://` trên website thật.
 
 **Cần tác giả quyết định**
 

@@ -533,3 +533,8 @@ a.ce-apps-nav,a[data-ce-apps-drawer],a[href="/vi/apps/"],a[href="/en/apps/"],a[h
 /* Page and chapter titles are real headings; keep the size they had as plain blocks. */
 h1.subj-title,h2.chap-title{margin-top:0}
 h2.chap-title{margin-bottom:0;font-family:inherit}
+
+/* Small gold and violet text was too faint on the blue and white themes (WCAG AA needs 4.5:1). */
+.preface-sec,main .preface-kicker,main .cehub-card .go,main .wiki-card .go,main .obs-wrap .go{color:var(--link)}
+html[data-theme="white"] .logo span{color:#A86F14}
+main .ce-about-kicker,main .ce-about-card-num{color:var(--link)}

@@ -3,7 +3,10 @@
   "index_topic_outlines": false,
   "index_public_review": true,
   "private_pages": [
-    "/stats/"
+    "/stats/",
+    "/en/stats/",
+    "/vi/stats/",
+    "/fr/stats/"
   ],
   "placeholder_pages": [
     "/ja/",
