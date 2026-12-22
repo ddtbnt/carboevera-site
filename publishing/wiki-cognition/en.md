@@ -29,22 +29,22 @@ For example:
 
 - An organism receives chemical signals in the environment and changes its biological activity in response.
 - An animal recognizes a sound, remembers the location of a food source, and changes its behaviour on the basis of experience.
-- A human being observes the sky, records the movement of celestial bodies, builds hypotheses, and uses mathematics to test models.
-- A scientist uses a telescope to collect data about a very distant galaxy, then analyses the signals to infer processes that cannot be observed directly.
+- A human being observes the sky, records the movement of celestial bodies, forms hypotheses, and uses mathematics to test models.
+- A scientist uses a telescope to collect data about a very distant galaxy, then analyzes the signals to infer processes that cannot be observed directly.
 
 These cases differ in degree and mechanism, but together they show the role of interaction between a system and its environment in forming information and adjusting activity.
 
-For human beings, Cognition has a distinctive role: it helps the Subject not only respond to what is happening, but also imagine situations that have not yet occurred, predict consequences, compare options, and proactively change action.
+For human beings, Cognition has a distinctive role: it helps the Subject not only respond to what is happening, but also imagine situations that have not yet occurred, predict consequences, compare options, and choose to act differently.
 
-Thanks to this, human beings can go beyond the limits of direct experience, expanding understanding through language, tools, social cooperation, and scientific method.
+In this way, human beings can go beyond the limits of direct experience, expanding their understanding through language, tools, social cooperation, and scientific method.
 
 ### 1.3. The scope of the concept of Cognition
 
 CarboEvera uses the concept of Cognition in a broad scope, but with distinctions of level.
 
-**Biological Cognition:** the capacities and processes of receiving signals, regulating, processing information, and responding to the environment in living systems. Some researchers call these basic forms minimal cognition or basal cognition. This remains a field with debate about the criteria for identification.
+**Biological Cognition:** the capacities and processes of receiving signals, regulating, processing information, and responding to the environment in living systems. Some researchers call these basic forms minimal cognition or basal cognition. The criteria for identifying them are still debated.
 
-**Cognition in animals:** processes such as sensation, perception, memory, learning, orientation, behavioural choice, problem-solving, and some forms of communication. The degree of manifestation varies greatly among species.
+**Cognition in animals:** processes such as sensation, perception, memory, learning, orientation, behavioural choice, problem-solving, and some forms of communication. How far each is developed varies greatly among species.
 
 **Cognition in human beings:** a system of capacities including sensing, perception, memory, learning, thinking, reasoning, language, imagination, self-awareness, and the ability to build systematic knowledge.
 
@@ -62,7 +62,7 @@ CarboEvera establishes three concepts that are related but not identical:
 
 Reality does not depend on whether a specific Subject recognizes it or not. Cognition does not create the whole of Reality; it forms understanding of Reality. Knowledge is not a complete copy of Reality, but a conditioned result of the process of Cognition.
 
-This relationship can be generalized:
+In general terms, the relationship is:
 
 **Reality → Interaction and reception → Cognition → Formation of understanding → Accumulation of knowledge.**
 
@@ -76,7 +76,7 @@ This is a general sequence for explaining the relationship among the concepts, n
 
 ### 2.1. From inorganic matter to complex chemical systems
 
-To understand the origin of Cognition, it must first be placed within the history of the formation and development of material Reality.
+To understand the origin of cognition, we must first place it within the history of the formation and development of material reality.
 
 The universe formed and evolved through physical processes lasting billions of years. Chemical elements were formed through many physical and astronomical mechanisms, then took part in the formation of stars, planets, and environments with diverse chemical conditions.
 
@@ -84,34 +84,34 @@ On Earth, elements such as carbon, hydrogen, oxygen, nitrogen, phosphorus, and s
 
 Inorganic systems can undergo chemical reactions, form structures, create new products, and be influenced by temperature, pressure, light, energy sources, and the composition of the environment.
 
-However, a chemical reaction or a complex molecular structure is not automatically life or Cognition. Material systems can react to the environment according to physical and chemical laws without any need to assume that they have feeling, understanding, or subjective experience.
+However, a chemical reaction or a complex molecular structure is not automatically life or cognition. Material systems can react to the environment according to physical and chemical laws without any need to assume that they have feeling, understanding, or subjective experience.
 
-What needs attention is which conditions and mechanisms can lead from non-living chemistry to systems capable of self-maintenance, exchange of matter and energy, retention of genetic information, reproduction, and evolution.
+The question is which conditions and mechanisms can lead from non-living chemistry to systems capable of self-maintenance, exchange of matter and energy, retention of genetic information, reproduction, and evolution.
 
 ### 2.2. Prebiotic chemistry and the prerequisites for the formation of life
 
 **Prebiotic Chemistry** studies the chemical reactions and processes that may have taken place before life appeared.
 
-Research shows that many organic compounds, including some molecules of biological significance, can form through abiotic processes under suitable conditions. Organic components may also have been brought to Earth from the extraterrestrial environment.
+Research shows that many organic compounds, including some molecules of biological significance, can form through abiotic processes under suitable conditions. Organic components may also have been brought to Earth from space.
 
-This shows that organic molecules do not necessarily have to be created by organisms. However, the presence of organic compounds is not enough to prove the existence of life.
+This shows that organic molecules do not have to be made by organisms. However, the presence of organic compounds is not enough to prove the existence of life.
 
-A prebiotic chemical system may need many coordinated features:
+A prebiotic chemical system may need several features working together:
 
 - Chemical reactions capable of creating and transforming the necessary molecules.
 - Catalytic mechanisms that allow reactions to proceed at a suitable rate and with suitable selectivity.
 - An energy source sustaining non-equilibrium processes.
 - Compartmentalizing structures or enclosures that help concentrate components and maintain a reaction environment.
-- A mechanism for retaining and transmitting information capable of creating inheritance.
+- A mechanism for retaining and passing on information, making inheritance possible.
 - The capacity to change and to create differences among systems across successive cycles.
 
-Research on the origin of life is considering many different explanatory directions, including the RNA World hypothesis, models prioritizing metabolic networks, the protocell hypothesis, and combined models.
+Research on the origin of life is exploring many possible explanations, including the RNA World hypothesis, metabolism-first models, the protocell hypothesis, and models that combine them.
 
-**The RNA World hypothesis:** proposes that RNA, or molecules with a similar function, may once have simultaneously undertaken part of the roles of information storage and reaction catalysis, before modern DNA–protein systems formed.
+**The RNA World hypothesis:** proposes that RNA, or molecules with a similar function, may once have both stored information and catalyzed reactions, before modern DNA–protein systems formed.
 
 **Metabolism-first hypotheses:** focus on the possibility that self-sustaining networks of chemical reactions could have appeared before complete genetic systems.
 
-**The protocell hypothesis:** studies compartmentalized structures with a membrane or physical boundary, helping to concentrate chemical components and create conditions for the formation of systems close to cells.
+**The protocell hypothesis:** studies compartmentalized structures with a membrane or physical boundary, helping to concentrate chemical components and allow cell-like systems to form.
 
 These research directions do not necessarily exclude one another. Some modern models seek to explain the simultaneous appearance of, or interaction among, metabolism, compartmentalization, and heredity.
 
@@ -130,13 +130,13 @@ At a general level, the important features include:
 - The capacity to reproduce or to create successor systems.
 - Variation and the capacity to evolve across generations.
 
-These features do not always appear simultaneously from the outset. The origin of life is studied as a complex transitional process, in which chemical systems gradually form organizational mechanisms capable of self-maintenance and inheritance.
+These features did not necessarily all appear at once. The origin of life is studied as a complex transitional process, in which chemical systems gradually form organizational mechanisms capable of self-maintenance and inheritance.
 
 When a system is capable of creating copies or succeeding generations that are similar but not completely identical, natural selection can act upon heritable differences. Over time, systems with features better suited to specific conditions of existence may leave more succeeding generations.
 
-From this, biological evolution can begin and open up the history of the diversification of life.
+From this point, biological evolution can begin, and with it the diversification of life.
 
-What is important for the article on Cognition is: **life creates a new form of organization of matter, in which the processes of receiving signals, regulating, and responding to the environment have a role bound up with maintaining the living system.**
+One point matters for understanding cognition: **life is a new form of organization of matter, in which receiving signals, regulating internal processes, and responding to the environment all help keep the living system going.**
 
 This is an important biological foundation for studying the appearance of early cognitive capacities.
 
@@ -144,7 +144,7 @@ This is an important biological foundation for studying the appearance of early 
 
 When life appears, living systems must continually interact with the environment in order to maintain the conditions necessary for their activity.
 
-Organisms can receive changes in temperature, light, chemical concentration, pH, osmotic pressure, nutrient sources, and many other factors.
+Organisms can detect changes in temperature, light, chemical concentration, pH, osmotic pressure, nutrient sources, and many other factors.
 
 **Biological Responsiveness** is the capacity of a living system to receive influences or signals and to create a response suited to the characteristics of its organization.
 
@@ -156,11 +156,11 @@ For example:
 - Some single-celled organisms can change their activity when environmental conditions change.
 - Animals can receive signals from the senses and adjust behaviour.
 
-Biological responsiveness must be distinguished from subjective feeling. A cell responding to a chemical signal does not mean that it experiences smell in the way a human being perceives smell.
+Biological responsiveness must be distinguished from subjective feeling. The fact that a cell responds to a chemical signal does not mean that it experiences smell as a human being does.
 
-Responsiveness is an important biological foundation, but it does not automatically prove that there is consciousness.
+Responsiveness is an important biological foundation, but it does not by itself prove consciousness.
 
-### 2.5. From biological regulation to information processing and early forms of Cognition
+### 2.5. From biological regulation to information processing and early forms of cognition
 
 In simple living systems, receptor molecules, signalling networks, and regulatory mechanisms can coordinate to create responses suited to different conditions.
 
@@ -170,49 +170,49 @@ This process may include:
 
 1. Receiving a chemical signal.
 2. Converting the signal into regulatory activity inside the cell.
-3. Adjusting the activity of the locomotor system.
+3. Adjusting the activity of the system that drives movement.
 4. Creating a change in the direction or pattern of movement.
 5. Changing the ability to access nutrient sources or avoid harmful agents.
 
-Some researchers regard such processes as manifestations of Minimal Cognition or Basal Cognition. This view extends the study of Cognition beyond the scope of animals with brains.
+Some researchers regard such processes as manifestations of minimal cognition or basal cognition. This view extends the study of cognition beyond the scope of animals with brains.
 
-However, there is no absolute consensus that every activity of biological regulation must be called Cognition. Some views accept the term Cognition only when a system has mechanisms for integrating information, flexibly adjusting behaviour, or using information in a way that goes beyond simple chemical reaction.
+However, there is no absolute consensus that every activity of biological regulation must be called cognition. Some views accept the term cognition only when a system has mechanisms for integrating information, flexibly adjusting behaviour, or using information in a way that goes beyond simple chemical reaction.
 
 CarboEvera acknowledges both approaches but clearly distinguishes:
 
 - **Biological regulation:** mechanisms that maintain and adjust living activity.
 - **Biological information processing:** receiving and converting signals in order to adjust the activity of the system.
-- **Minimal Cognition:** a theoretical interpretation holding that some mechanisms of information processing and adaptive adjustment in living systems can be regarded as an early form of Cognition.
-- **Complex Cognition:** capacities such as perception, memory, learning, reasoning, and problem-solving.
+- **Minimal cognition:** a theoretical interpretation holding that some mechanisms of information processing and adaptive adjustment in living systems can be regarded as an early form of cognition.
+- **Complex cognition:** capacities such as perception, memory, learning, reasoning, and problem-solving.
 
-This distinction helps avoid two extremes: regarding single-celled organisms as machines completely without any capacity for biologically meaningful information processing, or attributing to them conscious capacities similar to those of human beings.
+This distinction helps avoid two extremes: treating single-celled organisms as machines with no capacity for biologically meaningful information processing, or attributing to them conscious capacities similar to those of human beings.
 
 ### 2.6. The development of the nervous system and complex cognitive capacities
 
 In biological evolution, some groups of animals developed specialized cells capable of receiving and transmitting signals, thereby forming nervous systems with increasingly diverse structures.
 
-The nervous system creates conditions for coordinating information from many sources, controlling the activity of the body, and creating more flexible behaviour.
+The nervous system makes it possible to coordinate information from many sources, control the body, and behave more flexibly.
 
-Different nervous systems may undertake:
+Different nervous systems may be responsible for:
 
 - Receiving signals from the environment.
 - Integrating information from many senses.
 - Controlling movement.
 - Adjusting behaviour according to experience.
-- Remembering events and conditions that have been experienced.
+- Remembering past events and conditions.
 - Learning from the results of actions.
 - Choosing among different behaviours.
 - Predicting changes that may occur.
 
 In some animals, these capacities develop into problem-solving behaviour, tool use, social learning, and complex communication.
 
-The human brain has distinctive developmental features in scale, structure, and connectivity, supporting language, symbolic thinking, long-term planning, abstract reasoning, and self-reflection.
+The human brain is distinctive in its size, structure, and connectivity, which support language, symbolic thinking, long-term planning, abstract reasoning, and self-reflection.
 
 However, evolution is not a ladder with a predetermined destination. Species develop along different branches, adapting to different environments and conditions of survival. A more complex nervous system does not mean that a species is always better adapted than every other species.
 
-### 2.7. Scientific questions still unanswered concerning the origins of Cognition and consciousness
+### 2.7. Scientific questions still unanswered concerning the origins of cognition and consciousness
 
-The origin of life, the appearance of Cognition, and the nature of consciousness are related but not identical problems.
+The origin of life, the appearance of cognition, and the nature of consciousness are related but not identical problems.
 
 Some important questions are still being studied:
 
@@ -224,7 +224,7 @@ Some important questions are still being studied:
 - From what material activities, and by what means, does consciousness appear?
 - Can it be objectively determined whether a non-biological system has subjective experience?
 
-Science does not yet have complete answers to all of the above questions.
+Science does not yet have complete answers to these questions.
 
 CarboEvera distinguishes three levels of research:
 
@@ -232,31 +232,31 @@ CarboEvera distinguishes three levels of research:
 2. **The origin of cognitive capacity:** studying the formation and evolution of the mechanisms of responsiveness, regulation, information processing, learning, and behaviour.
 3. **The origin of consciousness:** studying the conditions and mechanisms related to subjective experience.
 
-Evidence about life must not be used to automatically conclude about consciousness, nor must the complexity of behaviour be used in place of studying the actual mechanisms.
+Evidence of life is not in itself evidence of consciousness, and complex behavior is no substitute for studying the actual mechanisms.
 
 ---
 
 ## 3. The relationship between Reality and Cognition
 
-### 3.1. Reality exists and takes place independently of the Cognition of a specific Subject
+### 3.1. Reality exists and takes place independently of the cognition of a specific subject
 
-According to the CarboEvera definition, Reality is all that truly exists and takes place. Cognition is the activity of a Subject aimed at approaching and forming understanding of that Reality.
+According to the CarboEvera definition, reality is all that truly exists and takes place. Cognition is the activity of a subject aimed at approaching and forming understanding of that reality.
 
 A star can form, shine, and end its life cycle before any human being observes it. The internal structure of the Earth existed before geology came into being. Microorganisms existed long before human beings discovered them.
 
-These examples show that the existence of an Object does not depend on whether human beings have recognized that Object or not.
+These examples show that the existence of an object does not depend on whether human beings have recognized that object or not.
 
-However, this does not mean that every phenomenon exists completely independently of the Subject. The feeling of pain, experiences of joy and sorrow, personal memories, and many social structures have aspects that depend on the Subject or on human activity.
+However, this does not mean that every phenomenon exists completely independently of the subject. The feeling of pain, experiences of joy and sorrow, personal memories, and many social structures have aspects that depend on the subject or on human activity.
 
-Therefore, the independence of objective Reality must be distinguished from phenomena whose conditions of existence are bound up with the Subject.
+Therefore, the independence of objective reality must be distinguished from phenomena whose conditions of existence are bound up with the subject.
 
-### 3.2. Cognition is the process by which a Subject approaches and forms understanding of Reality
+### 3.2. Cognition is the process by which a subject approaches and forms understanding of reality
 
-A Subject does not approach the whole of Reality directly and simultaneously.
+A Subject does not approach the whole of reality directly and simultaneously.
 
 A person observing a star receives only the light that reaches the eye or the observing instrument. From those data, the researcher can infer the temperature, chemical composition, distance, and physical processes of the star.
 
-Thus, Cognition can go from receivable signs to features that cannot be observed directly.
+Thus, cognition can move from signs we can detect to features that cannot be observed directly.
 
 This process may include:
 
@@ -268,30 +268,30 @@ This process may include:
 - Checking it through observation, measurement, or experiment.
 - Adjusting understanding when there is new evidence.
 
-Cognition is not a mirror perfectly reflecting Reality. It is the process by which a Subject forms representations and understanding through specific mechanisms and conditions.
+Cognition is not a mirror perfectly reflecting reality. It is the process by which a subject forms representations and understanding through specific mechanisms and conditions.
 
-### 3.3. The relationship between objective Reality and subjective experience
+### 3.3. The relationship between objective reality and subjective experience
 
-Objective Reality and subjective experience are two aspects that need to be distinguished but should not be absolutely separated.
+Objective reality and subjective experience are two aspects that need to be distinguished but should not be absolutely separated.
 
-A person can feel pain when injured. The experience of pain is an event that truly occurs for the Subject. However, the way that person interprets the cause, the degree of danger, or the consequences of the pain may be accurate or mistaken.
+A person can feel pain when injured. The experience of pain is an event that truly occurs for the subject. However, the way that person interprets the cause, the degree of danger, or the consequences of the pain may be accurate or mistaken.
 
 The following can be distinguished:
 
-- **The event of experience:** the state that the Subject truly undergoes.
-- **The content of experience:** what the Subject feels or recognizes.
-- **The interpretation of experience:** the way the Subject explains what they are undergoing.
-- **The judgement about the cause:** the Subject's conclusion about what caused the experience.
+- **The event of experience:** the state that the subject truly undergoes.
+- **The content of experience:** what the subject feels or recognizes.
+- **The interpretation of experience:** the way the subject explains what they are undergoing.
+- **The judgement about the cause:** the subject's conclusion about what caused the experience.
 
-For example, a person feeling abdominal pain is a real experience. But the belief that the cause is certainly food poisoning may be right or wrong, and needs to be checked with suitable information.
+For example, a person's abdominal pain is a real experience. But the belief that it is certainly caused by food poisoning may be right or wrong, and needs to be checked.
 
-The subjectivity of an experience does not make it unreal. However, the authenticity of an experience does not guarantee that every interpretation by the Subject of the cause and meaning of the experience is correct.
+The subjectivity of an experience does not make it unreal. However, the fact that an experience is real does not guarantee that the subject interprets its cause and meaning correctly.
 
-### 3.4. The difference between the actual Object and the image of the Object in Cognition
+### 3.4. The difference between the actual object and the image of the object in cognition
 
-When cognizing an Object, the Subject forms representations or mental images of that Object.
+When it comes to know an object, the subject forms representations or mental images of that object.
 
-The cognitive image is not the Object itself. It is the result of the process of receiving and processing information through the senses, memory, experience, language, and other cognitive mechanisms.
+The cognitive image is not the object itself. It is the result of the process of receiving and processing information through the senses, memory, experience, language, and other cognitive mechanisms.
 
 For example:
 
@@ -302,29 +302,29 @@ For example:
 
 Every image, description, or model has a scope and limits. A representation may be useful for one purpose but insufficient for another.
 
-### 3.5. The limits of the Subject are not identical with the limits of Reality
+### 3.5. The limits of the subject are not identical with the limits of reality
 
-Every Subject has limits in senses, biological structure, information-processing capacity, experience, and tools.
+Every subject has limits in senses, biological structure, information-processing capacity, experience, and tools.
 
 Human beings cannot directly see the whole electromagnetic spectrum, observe every process at the atomic level with the naked eye, or directly sense events occurring at distances of billions of light-years.
 
-But those limits do not prove that phenomena beyond human perceptual capacity do not exist.
+But those limits do not prove that nothing exists beyond human perception.
 
 Science expands cognitive capacity through measuring instruments, telescopes, microscopes, accelerators, sensors, algorithms, and methods of inference.
 
-The CarboEvera principle: **do not take the current cognitive limits of the Subject as the limits of Reality.**
+The CarboEvera principle: **do not mistake the subject's current cognitive limits for the limits of reality.**
 
-### 3.6. Cognition can change while the Object being cognized does not necessarily change
+### 3.6. Cognition can change without any change in its object
 
-An Object can be understood by human beings in many different ways at different times.
+An object can be understood by human beings in many different ways at different times.
 
 In the history of astronomy, models of the position and movement of the Earth, the Sun, and the planets have changed considerably. The change in the model does not mean that the celestial bodies changed their movement merely because human beings changed their way of explaining them.
 
-Conversely, the actual Object can also change while human Cognition has not yet caught up.
+Conversely, the actual object can also change while human cognition has not yet caught up.
 
 Therefore, the following must be distinguished:
 
-- Change in the Object.
+- Change in the object.
 - Change in the data collected.
 - Change in the way of interpreting the data.
 - Change in the model.
@@ -336,51 +336,51 @@ This distinction is a foundation for evaluating knowledge and developing science
 
 ## 4. The cognitive Subject and the Object of Cognition
 
-### 4.1. What is the cognitive Subject?
+### 4.1. What is the cognitive subject?
 
-The **Cognitive Subject** is a system capable of carrying out cognitive activities within a certain scope and to a certain degree.
+The **Cognitive subject** is a system capable of carrying out cognitive activities within a certain scope and to a certain degree.
 
-The Subject may be a living individual, a human being, a group of people, or a community participating in the activity of creating and developing knowledge.
+The subject may be a living individual, a human being, a group of people, or a community that takes part in creating and developing knowledge.
 
-The features and capacities of the Subject depend on the structure of its existence.
+The features and capacities of the subject depend on the structure of its existence.
 
-In human beings, the cognitive Subject is bound up with the whole body, the nervous system, the brain, the senses, memory, thinking activity, and the social environment.
+In human beings, the cognitive subject is bound up with the whole body, the nervous system, the brain, the senses, memory, thinking activity, and the social environment.
 
-In science, a research group can act as a collective cognitive Subject when its members together observe, exchange views, build hypotheses, check results, and critique one another.
+In science, a research group can act as a collective cognitive subject when its members together observe, exchange views, build hypotheses, check results, and critique one another.
 
-The cognitive Subject must be distinguished from a device that merely performs a measuring or data-recording function. A device can support the process of Cognition, but it does not thereby automatically become a Subject with experience or understanding.
+The cognitive subject must be distinguished from a device that merely performs a measuring or data-recording function. A device can support the process of cognition, but it does not thereby automatically become a subject with experience or understanding.
 
-### 4.2. What is the Object of Cognition?
+### 4.2. What is the object of cognition?
 
-The **Object of Cognition** is the Entity, attribute, state, event, process, Relation, or problem toward which the Subject directs cognitive activity.
+The **object of cognition** is the entity, attribute, state, event, process, relation, or problem toward which the subject directs cognitive activity.
 
-The Object may be:
+The object may be:
 
 - A natural object such as a planet, a star, or a molecule.
 - A living system such as a cell, a body, or an ecosystem.
 - A state such as temperature, pressure, or a psychological state.
 - A process such as evolution, a chemical reaction, or social development.
-- A Relation such as a causal Relation, an ecological interaction, or an economic Relation.
+- A Relation such as a causal relation, an ecological interaction, or an economic relation.
 - A social phenomenon such as money, law, language, or an organization.
-- An abstract Object such as numbers, a logical structure, or a mathematical model.
+- An abstract object such as numbers, a logical structure, or a mathematical model.
 
-The Object of Cognition does not necessarily have to be a tangible object. It may be a Relation, a process, or an abstract structure defined within the scope of research.
+The object of cognition does not necessarily have to be a tangible object. It may be a relation, a process, or an abstract structure defined within the scope of research.
 
-### 4.3. The relationship between Subject and Object
+### 4.3. The relationship between subject and object
 
-Cognition always has an Object or content toward which it is directed, and at the same time depends on the capacities and conditions of the Subject.
+Cognition always has an object or content toward which it is directed, and at the same time depends on the capacities and conditions of the subject.
 
-Subject and Object can be distinguished within a specific cognitive activity, but they are not two completely separate worlds.
+Subject and object can be distinguished within a specific cognitive activity, but they are not two completely separate worlds.
 
-Human beings are both part of Reality and able to study Reality. A biologist can study the human species itself; a psychologist can study their own and others' cognitive activity; a sociologist can study the community in which they participate.
+Human beings are both part of reality and able to study reality. A biologist can study the human species itself; a psychologist can study their own and others' cognitive activity; a sociologist can study the community in which they participate.
 
-Therefore, in a cognitive relationship, the roles of Subject and Object are determined according to the aim and scope of the research.
+Therefore, in a cognitive relationship, the roles of subject and object are determined according to the aim and scope of the research.
 
 ### 4.4. The role of the body, the senses, the nervous system, and the environment
 
-For Cognition in human beings and many animals, the body is an inseparable material foundation.
+For cognition in human beings and many animals, the body is an inseparable material foundation.
 
-The senses help receive different forms of stimulation. The nervous system takes part in processing, integrating, and coordinating information. The brain plays a central role in many cognitive activities in animals with brains, but cognitive activity cannot be explained merely by viewing the brain as a part separated from the body.
+The senses receive different kinds of stimulation. The nervous system helps in processing, integrating, and coordinating information. The brain plays a central role in many cognitive activities in animals with brains, but cognitive activity cannot be explained merely by viewing the brain as a part separated from the body.
 
 The body moves within the environment, creates experience, and receives back the effects of its own actions.
 
@@ -390,30 +390,30 @@ Cognition therefore has a close relationship with sensorimotor activity and envi
 
 ### 4.5. The role of tools, language, and community in cognitive activity
 
-In human beings, Cognition is not limited to the capacity of each individual.
+In human beings, cognition is not limited to the capacity of each individual.
 
 Tools help expand the capacity for observation and manipulation. Language helps express, store, and transmit understanding. Education and community help individuals access knowledge accumulated across many generations.
 
 For example:
 
 - The microscope expands the capacity to observe microscopic structures.
-- The telescope helps study celestial bodies at very great distances.
+- The telescope makes it possible to study very distant celestial bodies.
 - Computers support the analysis of data on a scale beyond manual calculation capacity.
 - Mathematical language helps describe quantitative relations.
 - Writing helps retain information across many generations.
-- The scientific community helps check and critique research results.
+- The scientific community checks and critiques research results.
 
 These tools do not automatically guarantee correct understanding. They expand cognitive capacity, but still require suitable methods of use, evaluation, and verification.
 
-### 4.6. Subject, Object, and the change of roles in cognitive relationships
+### 4.6. Subject, object, and the change of roles in cognitive relationships
 
-A Subject can become an Object in another cognitive activity.
+A Subject can become an object in another cognitive activity.
 
-For example, human beings can be the Subject when studying a planet, but become the Object when studied in anthropology, biology, or psychology.
+For example, human beings can be the subject when studying a planet, but become the object when studied in anthropology, biology, or psychology.
 
-A researcher can be the Subject when carrying out an experiment, and at the same time be an Object of analysis when studying the influence of personal expectations on the experimental results.
+A researcher can be the subject when carrying out an experiment, and at the same time be an object of analysis when studying the influence of personal expectations on the experimental results.
 
-Correctly identifying Subject, Object, and the scope of research helps avoid confusion between the observer, the observing tool, the data collected, and the actual Object.
+Correctly identifying the subject, the object, and the scope of research helps avoid confusing the observer, the observing instrument, the data collected, and the actual object.
 
 ---
 
@@ -423,7 +423,7 @@ Cognition is a system of activity with many connected components. The components
 
 ### 5.1. Receiving stimuli, signals, and information
 
-The process of Cognition usually begins from contact between the Subject and the environment, or from the internal activity of the Subject itself.
+The process of cognition usually begins from contact between the subject and the environment, or from the internal activity of the subject itself.
 
 In human beings, information can come from light, sound, pressure, temperature, chemicals, signals inside the body, or linguistic and symbolic representations.
 
@@ -435,13 +435,13 @@ Not every influence is received or processed in the same way. The capacity for r
 
 For example: perceiving colour, sound, temperature, pressure, taste, or smell.
 
-**Perception** is the process of organizing and interpreting sensory information into Objects, events, or structures that have meaning for the Subject.
+**Perception** is the process of organizing and interpreting sensory information into objects, events, or structures that have meaning for the subject.
 
 For example: lines, colours, and movement are organized into the image of a car approaching.
 
 Sensation and perception are closely related but not identical. Sensation provides the components of experience; perception organizes them into structured forms of recognition.
 
-Perception is also influenced by experience, expectation, context, and the state of the Subject.
+Perception is also influenced by experience, expectation, context, and the state of the subject.
 
 ### 5.3. Attention and the selection of information
 
@@ -449,7 +449,7 @@ Human beings cannot process all information in the environment with the same deg
 
 **Attention** is the process of prioritizing certain information or activities, while reducing the degree of processing of other information.
 
-Attention helps the Subject focus on a goal, recognize important signals, and allocate cognitive resources.
+Attention helps the subject focus on a goal, recognize important signals, and allocate cognitive resources.
 
 For example, when reading a system design, an engineer may focus on the data flow and the points of failure, while temporarily setting aside factors unrelated to the purpose of the check.
 
@@ -468,7 +468,7 @@ Several forms of memory can be distinguished:
 - Semantic memory: retaining knowledge, concepts, and meanings.
 - Procedural memory: retaining skills and ways of performing actions.
 
-Memory is not a completely accurate storehouse. Remembering and recalling can be influenced by time, emotion, context, and new information.
+Memory is not a perfectly accurate record. Remembering and recalling can be influenced by time, emotion, context, and new information.
 
 ### 5.5. Association and the connection of information
 
@@ -476,7 +476,7 @@ Association is the process of connecting representations, ideas, experiences, or
 
 A scent can evoke a memory; a natural phenomenon can evoke a connection with scientific knowledge; an unusual sign can lead a researcher to associate it with a mechanism not yet checked.
 
-Association helps expand the capacity to connect information, but not every association reflects an actual Relation.
+Association helps expand the capacity to connect information, but not every association reflects an actual relation.
 
 Association that generates an idea must be distinguished from reasoning that proves that idea.
 
@@ -492,7 +492,7 @@ Learning is not synonymous with rote memorization. A person may remember informa
 
 ### 5.7. Thinking, reasoning, and problem-solving
 
-**Thinking** is the activity of processing and organizing information at a general level, helping the Subject recognize relations, build ideas, explain phenomena, and find ways to solve problems.
+**Thinking** is the activity of processing and organizing information at a general level, helping the subject recognize relations, build ideas, explain phenomena, and find ways to solve problems.
 
 **Reasoning** is the process of using information, premises, and rules of argument to form a conclusion.
 
@@ -500,33 +500,33 @@ Some common forms of reasoning:
 
 - Deductive reasoning: from established premises and rules, drawing a conclusion.
 - Inductive reasoning: from many observed cases, forming a generalization with a degree of probability.
-- Explanatory reasoning: seeking a reasonable explanation for a phenomenon or for data whose cause is not yet clear.
+- Abductive reasoning: seeking a reasonable explanation for a phenomenon or for data whose cause is not yet clear.
 - Analogical reasoning: using the similarity among cases to form a hypothesis or prediction.
 
 Problem-solving is the process of identifying a goal, analysing conditions, choosing an option, carrying it out, and evaluating the result.
 
 ### 5.8. Imagination, prediction, and the formation of hypotheses
 
-**Imagination** is the capacity to form or transform mental representations without the Object needing to be directly present.
+**Imagination** is the capacity to form or transform mental representations without the object needing to be directly present.
 
 Imagination helps human beings:
 
 - Envision situations that have not yet occurred.
 - Combine known elements in a new way.
-- Design works and products.
+- Design structures and products.
 - Build future scenarios.
 - Propose scientific hypotheses.
 - Create works of art.
 
-**Prediction** is putting forward a judgement about a state or event that may occur, based on existing information and models.
+**Prediction** is a judgement about a state or event that may occur, based on existing information and models.
 
-**Hypothesis** is a judgement or explanation proposed in order to be checked by evidence and suitable methods.
+A **hypothesis** is a claim or explanation put forward to be tested by evidence and suitable methods.
 
 Imagination and hypotheses can open the way to discovery, but they do not automatically become reliable knowledge.
 
 ### 5.9. Evaluating, checking, and adjusting understanding
 
-A quality process of Cognition does not only create conclusions; it must also have the capacity to evaluate and adjust conclusions.
+Good cognition does not only reach conclusions; it must also be able to evaluate and adjust them.
 
 Human beings can compare results with evidence, check the consistency of an argument, evaluate the reliability of information sources, and consider other explanations.
 
@@ -536,19 +536,19 @@ Cognition can be adjusted when:
 
 - New evidence appears.
 - An error in method is discovered.
-- There is another, more suitable explanation.
+- A better explanation is found.
 - The current model cannot explain the data.
-- The initial assumptions are no longer sustained.
+- The initial assumptions no longer hold.
 
-### 5.10. The coordination among activities in the process of Cognition
+### 5.10. The coordination among activities in the process of cognition
 
 Cognitive activities do not operate as completely independent parts.
 
-When a person observes a phenomenon, sensation and perception help receive information; attention selects signals; memory connects with experience; thinking analyses relations; reasoning builds conclusions; checking compares the result with evidence.
+When a person observes a phenomenon, sensation and perception help receive information; attention selects signals; memory connects with experience; thinking analyzes relations; reasoning builds conclusions; checking compares the result with evidence.
 
-In that process, the result of Cognition can act back upon attention, the way of observing, and the selection of subsequent information.
+In that process, the result of cognition can act back upon attention, the way of observing, and the selection of subsequent information.
 
-Therefore, Cognition should be regarded as a system with interaction, feedback, and adjustment, rather than a simple linear chain.
+Therefore, cognition should be regarded as a system with interaction, feedback, and adjustment, rather than a simple linear chain.
 
 ---
 
@@ -560,7 +560,7 @@ These are basic forms of interaction between a living system and the environment
 
 The organism receives signals or environmental changes, then adjusts its biological activity. These responses can take place through receptors, signalling networks, metabolism, and regulatory mechanisms.
 
-Not every biological response is Cognition in the broad or narrow sense. Determining the boundary needs to be based on criteria concerning function, organization, information processing, and the capacity for adjustment.
+Not every biological response is cognition, in either a broad or a narrow sense. Where the boundary lies must be decided by criteria concerning function, organization, information processing, and the capacity for adjustment.
 
 ### 6.2. Receiving and processing information
 
@@ -572,71 +572,71 @@ Information can be processed at many levels, from molecular networks in the cell
 
 However, the existence of information processing does not automatically prove that a system has subjective experience or understanding in the human sense.
 
-### 6.3. Sensory Cognition
+### 6.3. Sensory cognition
 
-In the philosophical tradition, sensory Cognition is usually used to refer to forms of recognition bound up with sensation and perception.
+In the philosophical tradition, sensory cognition is usually used to refer to forms of recognition bound up with sensation and perception.
 
-It helps the Subject approach the specific features of an Object through direct experience or supporting tools.
+It helps the subject approach the specific features of an object through direct experience or supporting tools.
 
 For example: recognizing that an object has a certain colour, shape, size, or movement.
 
-Sensory Cognition provides important information, but can be limited by the senses, observation conditions, and perceptual distortion.
+Sensory cognition provides important information, but can be limited by the senses, observation conditions, and perceptual distortion.
 
-### 6.4. Rational Cognition
+### 6.4. Rational cognition
 
-Rational Cognition is the term used in some philosophical systems to refer to activities of recognition through concepts, judgements, reasoning, and generalization.
+Rational cognition is the term used in some philosophical systems to refer to activities of recognition through concepts, judgements, reasoning, and generalization.
 
-It helps the Subject go beyond superficial features in order to study structure, relations, causes, and mechanisms.
+It helps the subject go beyond superficial features in order to study structure, relations, causes, and mechanisms.
 
 For example, human beings do not only observe a falling object, but also build models to study movement and gravitational interaction.
 
-Rational Cognition does not replace experience and evidence. An argument that is rigorous in form can still lead to a wrong conclusion if the premises are not correct or do not fit Reality.
+Rational cognition does not replace experience and evidence. An argument that is rigorous in form can still lead to a wrong conclusion if the premises are not correct or do not fit reality.
 
-### 6.5. Direct and indirect Cognition
+### 6.5. Direct and indirect cognition
 
-**Direct Cognition** is the form of approaching an Object through relatively direct experience, observation, or interaction.
+**Direct cognition** is the form of approaching an object through relatively direct experience, observation, or interaction.
 
-**Indirect Cognition** is the form of forming understanding through signs, data, tools, documents, models, or inference.
+**Indirect cognition** forms understanding through signs, data, tools, documents, models, or inference.
 
 For example, human beings do not directly observe the Earth's core, but can study its internal structure through seismic waves and geophysical evidence.
 
-In modern science, indirect Cognition has a very large role, because many Objects lie beyond the capacity for direct sensing.
+In modern science, indirect cognition plays a very large role, because many objects lie beyond direct perception.
 
-### 6.6. Experiential Cognition and theoretical Cognition
+### 6.6. Empirical cognition and theoretical cognition
 
-**Experiential Cognition** is formed through experience, observation, practice, and accumulated results.
+**Empirical cognition** is formed through experience, observation, practice, and accumulated results.
 
-**Theoretical Cognition** uses concepts, principles, hypotheses, and models to explain or generalize phenomena.
+**Theoretical cognition** uses concepts, principles, hypotheses, and models to explain or generalize phenomena.
 
 These two forms are not absolutely opposed. Experience provides data and problems for theory; theory helps orient observation, design research, and explain experience.
 
-### 6.7. Individual Cognition and community Cognition
+### 6.7. Individual cognition and community cognition
 
-Individual Cognition is the cognitive activity taking place in each Subject.
+Individual cognition is the cognitive activity taking place in each subject.
 
-Community Cognition forms through communication, sharing of experience, education, social practice, collective research, and mechanisms for retaining knowledge.
+Community cognition forms through communication, sharing of experience, education, social practice, collective research, and mechanisms for retaining knowledge.
 
-An individual can create a new discovery, but for it to become knowledge widely recognized by the community, the result usually needs to be published, checked, critiqued, and confirmed by suitable methods.
+An individual can make a new discovery, but for it to become knowledge widely recognized by the community, the result usually needs to be published, checked, critiqued, and confirmed by suitable methods.
 
-Community Cognition does not mean that all members have the same understanding or the same viewpoint.
+Community cognition does not mean that all members have the same understanding or the same viewpoint.
 
-### 6.8. Ordinary Cognition and scientific Cognition
+### 6.8. Ordinary cognition and scientific cognition
 
-Ordinary Cognition forms from everyday experiences and activities. It helps human beings handle familiar situations and adapt to the living environment.
+Ordinary cognition forms from everyday experiences and activities. It helps human beings handle familiar situations and adapt to the living environment.
 
-Scientific Cognition is organized according to more systematic methods, using concepts, hypotheses, evidence, measurement, analysis, and verification.
+Scientific cognition is organized according to more systematic methods, using concepts, hypotheses, evidence, measurement, analysis, and verification.
 
-Not all ordinary Cognition is wrong, nor is every statement labelled scientific reliable. Reliability needs to be evaluated on the basis of actual method and evidence.
+Not all ordinary cognition is wrong, nor is every statement labelled scientific reliable. Reliability needs to be evaluated on the basis of actual method and evidence.
 
-### 6.9. Cognition of oneself and Cognition of the world
+### 6.9. Cognition of oneself and cognition of the world
 
-Cognition of the world is directed toward Objects and phenomena outside the Subject.
+Cognition of the world is directed toward objects and phenomena outside the subject.
 
-Cognition of oneself is directed toward the body, states, emotions, thoughts, memories, actions, and the position of the Subject itself within relationships.
+Cognition of oneself is directed toward the body, states, emotions, thoughts, memories, actions, and the position of the subject itself within relationships.
 
 These two aspects interact with each other. Understanding of oneself can help human beings adjust their actions; understanding of the world helps human beings evaluate themselves within a broader context.
 
-### 6.10. The differences among Cognition, consciousness, and subjective experience
+### 6.10. The differences among cognition, consciousness, and subjective experience
 
 These three concepts are related but not identical.
 
@@ -644,11 +644,11 @@ These three concepts are related but not identical.
 
 **Consciousness:** a term with many uses in philosophy and science, usually related to the state of wakefulness, awareness, or experience of a subjective nature.
 
-**Subjective Experience:** the aspect of a state being undergone from the viewpoint of the Subject itself, such as the feeling of pain, perceived colour, or emotion.
+**Subjective Experience:** the aspect of a state being undergone from the viewpoint of the subject itself, such as the feeling of pain, perceived colour, or emotion.
 
-Some cognitive processes can take place without being fully recognized by the Subject. On the other hand, the nature and conditions of appearance of subjective experience remain an open problem of research.
+Some cognitive processes can take place without being fully recognized by the subject. On the other hand, the nature and conditions of appearance of subjective experience remain an open problem of research.
 
-These three terms should not be used in place of one another.
+These three terms should not be used interchangeably.
 
 ---
 
@@ -662,13 +662,13 @@ The environment provides material resources, energy and the necessary conditions
 
 Living organisms also act back on the environment through metabolism, movement, growth, reproduction and ecological interaction.
 
-This relationship creates a two-way interactive system between living organisms and the environment.
+The two form a system of mutual interaction.
 
-### 7.2. Irritability, regulation and the maintenance of the living state
+### 7.2. Responsiveness, regulation and the maintenance of the living state
 
 Living organisms need to maintain certain internal conditions within suitable limits in order to continue functioning.
 
-In animals, this process is often studied through the concept of homeostasis (Homeostasis). Regulatory mechanisms help control temperature, ion concentration, blood sugar, pressure and many other parameters.
+In animals, this process is often studied through the concept of homeostasis. Regulatory mechanisms help control temperature, ion concentration, blood sugar, pressure and many other parameters.
 
 At the cellular level, molecular regulatory networks help adjust the activity of genes, enzymes and metabolism.
 
@@ -693,7 +693,7 @@ Learning allows some living organisms to change their behaviour based on experie
 
 For example, an animal can remember the location of a food source, recognise danger or change its foraging strategy after many trials.
 
-Learning helps behaviour not depend entirely on fixed responses. It creates the ability to adjust flexibly to environmental conditions.
+Learning frees behavior from complete dependence on fixed responses and allows it to adjust flexibly to environmental conditions.
 
 However, learning capacity varies greatly among species. It should not be inferred that all living organisms have memory, learning or consciousness through the same mechanism.
 
@@ -723,7 +723,7 @@ Cognition in animals is studied through many capacities:
 
 These capacities are unevenly distributed among species and do not necessarily develop at the same time.
 
-Birds, mammals, cephalopods and many other groups can display notable cognitive capacities, but each species and each task needs to be studied rather than placing all of them on a single scale.
+Birds, mammals, cephalopods and many other groups can display notable cognitive capacities, but each species and each task must be studied in its own right, not placed on a single scale.
 
 ### 7.7. The role of cognition in survival and reproduction
 
@@ -737,7 +737,7 @@ In evolution, whether a trait is maintained or develops depends on its overall e
 
 ### 7.8. The limits of interpreting organismal behaviour as cognition or consciousness
 
-Complex behaviour does not automatically prove that the subject has human-like thought or subjective experience.
+Complex behavior does not by itself prove that an organism has human-like thought or subjective experience.
 
 When studying cognition in living organisms, it is necessary to distinguish:
 
@@ -750,7 +750,7 @@ When studying cognition in living organisms, it is necessary to distinguish:
 
 These levels may be related to one another but cannot be identified with one another.
 
-CarboEvera prioritises describing mechanisms for which there is evidence before using concepts with strong implications such as consciousness, emotion or thought.
+CarboEvera prioritises describing mechanisms for which there is evidence before using loaded concepts such as consciousness, emotion or thought.
 
 ---
 
@@ -774,15 +774,15 @@ However, the whole mental life of a species cannot be inferred precisely from a 
 
 Ancient humans had to observe day–night cycles, weather, seasons, water sources, the movement of animals and the growth of plants.
 
-Through experience, humans could form knowledge about the timing of hunting, gathering, moving and choosing places to live.
+Through experience, humans learned when to hunt, gather and move, and where to live.
 
 This experience was often transmitted through observation, imitation, practice and forms of community communication.
 
-Experience is not always accurate or correctly explained in terms of its causes. However, it creates a practical foundation for humans to recognise recurring patterns and build initial understandings of the environment.
+Such experience is not always accurate, nor are its causes always understood. However, it gives humans a practical basis for recognizing recurring patterns and building a first understanding of the environment.
 
 ### 8.3. Tools, labour and the development of thinking capacity
 
-The making and use of tools created an important expansion in the relationship between humans and the environment.
+Making and using tools greatly expanded the relationship between humans and the environment.
 
 To make a tool, humans need to recognise the properties of materials, imagine the desired shape, choose a method of working and evaluate the result of its use.
 
@@ -861,9 +861,9 @@ As society developed, humans not only sought to solve practical problems but als
 - How was the world formed and how does it operate?
 - What truly exists?
 - What can humans know?
-- What creates cause and effect?
+- What makes one thing the cause of another?
 - What is right, wrong, good and evil?
-- What position and responsibility do humans have in the world?
+- What place and what responsibilities do humans have in the world?
 
 These questions were studied in many traditions of thought.
 
@@ -910,15 +910,15 @@ This was not a complete replacement of previous knowledge, but a process of inhe
 
 ### 8.11. Interdisciplinary science, digital technology, big data and artificial intelligence
 
-In recent centuries, science has developed strongly in the directions of specialisation and interdisciplinarity.
+In recent centuries, science has become both more specialized and more interdisciplinary.
 
 Physics, chemistry, biology, geology, astronomy, psychology, the social sciences and many other fields have developed specialised methods.
 
 The emergence of computers and digital technology has expanded the ability to collect, store, process and analyse data.
 
-Technologies such as modern telescopes, electron microscopes, gene sequencing, particle accelerators, digital simulation and artificial intelligence help humans study systems of large scale and complexity.
+Technologies such as modern telescopes, electron microscopes, gene sequencing, particle accelerators, digital simulation and artificial intelligence help humans study very large and complex systems.
 
-However, big data does not automatically amount to correct knowledge. Algorithms can detect patterns but can also produce biased results if the data, assumptions or methods are unsuitable.
+However, big data is not the same as correct knowledge. Algorithms can detect patterns but can also produce biased results if the data, assumptions or methods are unsuitable.
 
 Artificial intelligence can support some human cognitive activities such as searching, classifying, summarising, predicting and simulating. But a system's information-processing capacity does not automatically prove that it has subjective experience or consciousness.
 
@@ -937,7 +937,7 @@ Humans are still studying:
 - The relationship among biology, cognition and the environment.
 - Complex social and ecological systems.
 
-A mature system of knowledge is not a system that declares it knows everything, but a system that knows how to distinguish what has been established, what remains unclear and what needs further verification.
+A mature system of knowledge does not claim to know everything; it can distinguish what has been established, what remains unclear and what needs further verification.
 
 ---
 
@@ -947,9 +947,9 @@ A mature system of knowledge is not a system that declares it knows everything, 
 
 Information is data, signals or content that can be received and used within a system.
 
-However, having information does not amount to having understood that information.
+However, having information is not the same as understanding it.
 
-A person may read a physics formula but not yet understand the meaning of the quantities; may collect data about a phenomenon but not yet determine the relationship among the variables.
+A person may read a physics formula without understanding what the quantities mean, or collect data about a phenomenon without yet knowing how the variables are related.
 
 Understanding is formed when the subject can recognise the content, connect the information, explain the relationships and use them within a certain scope.
 
@@ -959,7 +959,7 @@ Lived experience is what the subject directly or indirectly undergoes.
 
 Experience is the understanding, skills or tendencies to act that are formed and accumulated through lived experience, practice and observation.
 
-Not every lived experience becomes useful experience. A lived experience may be forgotten, misunderstood or not drawn into a lesson.
+Not every lived experience becomes useful experience. It may be forgotten or misunderstood, or no lesson may be drawn from it.
 
 Reflection and evaluation of results help turn lived experience into more valuable experience.
 
@@ -991,7 +991,7 @@ In history, archaeology or astronomy, many hypotheses are evaluated through the 
 
 In the social sciences, methods may include surveys, interviews, qualitative research, statistical analysis and case comparison.
 
-Verification does not always prove a conclusion absolutely correct. It can increase or decrease the degree of reliability of the conclusion within a specific scope.
+Verification does not always prove a conclusion absolutely correct. It can raise or lower our confidence in that conclusion within a specific scope.
 
 ### 9.6. From research results to accumulated knowledge
 
@@ -1005,9 +1005,9 @@ A result may be accepted under a certain condition but need to change when new e
 
 Knowledge is transmitted through language, education, texts, tools, practice and social institutions.
 
-One generation does not have to start again from the beginning but can inherit the achievements of previous generations.
+Each generation does not have to start from scratch but can inherit the achievements of previous generations.
 
-Inheritance helps reduce the cost of rediscovery, but it also requires the capacity for criticism in order to avoid maintaining understandings that are mistaken or no longer suitable.
+Inheritance helps reduce the cost of rediscovery, but it also requires the capacity for criticism so that mistaken or outdated ideas are not simply kept.
 
 Knowledge develops when it is used, tested, expanded and adjusted under new conditions.
 
@@ -1019,9 +1019,9 @@ In science, these mechanisms include publishing research, peer review, independe
 
 The scientific community does not always reach consensus immediately. Debate may be prolonged and new conclusions may change previous understanding.
 
-### 9.9. The change and restructuring of the system of knowledge
+### 9.9. How systems of knowledge change and are restructured
 
-When there is new evidence, part of knowledge may be supplemented, adjusted or replaced.
+When new evidence appears, part of our knowledge may be supplemented, adjusted or replaced.
 
 Sometimes, change does not lie only in a single conclusion but also affects how objects are classified, how questions are posed or the explanatory model.
 
@@ -1045,11 +1045,11 @@ This is the basis for CarboEvera to regard knowledge as a system capable of deve
 
 **Fact**, within the scope of this article, refers to an event or state that truly exists or has occurred, which can be determined according to specific conditions and scope.
 
-**Belief** is the acceptance of, or holding that, a certain judgment is correct.
+**Belief** is accepting or holding that a certain claim is true.
 
 **Understanding** is the ability to grasp the content, relationships or mechanism of an issue to a certain degree.
 
-A person may believe a judgment but that judgment may be wrong. A person may by chance give a correct conclusion without sufficiently firm grounds. Therefore, a true belief does not automatically amount to reliable knowledge.
+A person may believe a claim that is false. A person may also reach a correct conclusion by chance, without firm grounds. Therefore, a true belief is not automatically reliable knowledge.
 
 ### 10.2. Objectivity and subjectivity in cognition
 
@@ -1059,15 +1059,15 @@ Subjectivity is shown in the role of the subject's experience, viewpoint, capaci
 
 Human cognition always has a subjective aspect, but that does not mean every conclusion is merely relative or cannot be verified.
 
-Through appropriate methods, measurement, comparison and independent checking, humans can reduce some deviation and increase the reliability of understanding.
+Through appropriate methods, measurement, comparison and independent checking, humans can reduce bias and make their understanding more reliable.
 
 ### 10.3. The accuracy, completeness and degree of reliability of understanding
 
-An understanding needs to be evaluated according to many criteria:
+Understanding needs to be evaluated by several criteria:
 
 - **Accuracy:** the degree of correspondence between the description and the object within a defined scope.
 - **Completeness:** the degree to which the important aspects of the issue are covered.
-- **Consistency:** the correspondence among the contents and arguments within a system.
+- **Consistency:** how well the contents and arguments within a system fit together.
 - **Explanatory power:** the degree to which related phenomena and relationships are explained.
 - **Predictive power:** the degree to which predictions correspond to observed results under defined conditions.
 - **Verifiability:** the degree to which it can be evaluated through evidence and appropriate methods.
@@ -1097,7 +1097,7 @@ Two mistakes need to be avoided:
 There are many approaches:
 
 - The correspondence conception: a statement is true when it corresponds to the reality it describes.
-- The coherence conception: emphasises the correspondence of a statement within a system of beliefs or propositions.
+- The coherence conception: emphasizes how well a statement fits within a system of beliefs or propositions.
 - The pragmatic conception: pays attention to the role of inquiry, practice and consequences in evaluating belief.
 - Other viewpoints: consider the role of discourse, cognitive conditions, conventions or context.
 
@@ -1109,7 +1109,7 @@ At the practical level, evaluating a statement requires clearly determining its 
 
 Cognition can be wrong due to sensory limits, incomplete data, distorted memory, insufficiently rigorous reasoning or the influence of prejudice.
 
-The possibility of error does not make cognition useless. It creates the requirement for methods of checking and adjustment.
+The possibility of error does not make cognition useless. It means that we need methods of checking and adjustment.
 
 A good cognitive system needs the ability to:
 
@@ -1120,23 +1120,23 @@ A good cognitive system needs the ability to:
 - Change conclusions when necessary.
 - Distinguish what is known from what is not known.
 
-### 10.7. The provisional character and developmental capacity of knowledge
+### 10.7. Knowledge as provisional and open to development
 
 Scientific knowledge is usually formed within a defined scope and conditions.
 
 A theory may be strongly supported by current evidence but may still be expanded or adjusted when new data appear.
 
-The developmental character of knowledge does not mean every conclusion is equally provisional. There are conclusions supported by much independent evidence with very high reliability; there are hypotheses that still contain much uncertainty.
+That knowledge develops does not mean every conclusion is equally provisional. Some conclusions are supported by many independent lines of evidence and are highly reliable; some hypotheses remain very uncertain.
 
 Degrees of certainty need to be distinguished rather than regarding every statement as having equal value.
 
 ### 10.8. The relationship between correctness and the scope of application of understanding
 
-A judgment may be correct under one condition but not correct under another condition.
+A claim may be correct under some conditions but not under others.
 
 For example, a physical model may describe motion very well within a certain scope but not be sufficient to explain phenomena at another scale or under other conditions.
 
-Therefore, a conclusion needs to be attached to:
+Therefore, a conclusion should always be stated together with:
 
 - The object studied.
 - The conditions of application.
@@ -1145,11 +1145,11 @@ Therefore, a conclusion needs to be attached to:
 - The method of collecting evidence.
 - The degree of uncertainty.
 
-CarboEvera does not evaluate correctness only by whether a judgment seems reasonable or is agreed with by many people. It is necessary to consider what grounds it has and whether it suits the actual scope.
+CarboEvera does not evaluate correctness only by whether a judgment seems reasonable or is agreed with by many people. What matters is the grounds for it and whether it holds within its actual scope.
 
 ---
 
-## 11. Factors influencing and limits of cognition
+## 11. Influences on cognition and its limits
 
 ### 11.1. Biological characteristics and neural structure
 
@@ -1175,15 +1175,15 @@ Emotion can affect attention, risk assessment and the selection of information.
 
 Psychological state, level of stress, motivation and expectation can affect the effectiveness of cognitive activity.
 
-This does not mean emotion always causes deviation. Emotion also plays an important role in orienting action and evaluating the meaning of experience.
+This does not mean emotion always distorts judgment. Emotion also plays an important role in orienting action and evaluating the meaning of experience.
 
-### 11.4. Experience and existing stock of knowledge
+### 11.4. Experience and prior knowledge
 
 Experience helps the subject recognise familiar situations and process information more quickly.
 
 However, old experience can become a source of bias when the subject applies a familiar explanation to a new situation without checking the conditions.
 
-The existing stock of knowledge both supports cognition and can limit the ability to see other explanations.
+Prior knowledge supports cognition but can also limit the ability to see other explanations.
 
 ### 11.5. Language, culture and the social environment
 
@@ -1199,7 +1199,7 @@ However, it should not be assumed that language or culture completely determines
 
 Economic conditions, education, technology and historical circumstances affect opportunities to access knowledge.
 
-A community may develop a field of research strongly because it has suitable needs, resources and conditions.
+A community may excel in a field of research because it has the need, the resources and the right conditions.
 
 Differences in conditions do not reflect a fixed hierarchy of cognitive capacity among communities.
 
@@ -1238,17 +1238,17 @@ These limits need to be regarded as research problems, not reasons to draw concl
 
 ---
 
-## 12. Deviations and obstacles in cognition
+## 12. Distortions and obstacles in cognition
 
-### 12.1. Hallucination and sensory deviation
+### 12.1. Hallucination and sensory distortion
 
 The senses can create experiences that do not accurately reflect external stimuli.
 
-Hallucination is a perceptual experience occurring without a corresponding stimulus in the usual way; illusion is a distorted interpretation or transformation of an actual stimulus.
+A hallucination is a perceptual experience that occurs without a corresponding external stimulus; an illusion is a distorted perception of an actual stimulus.
 
 These phenomena show that sensory experience is not always an exact copy of the object.
 
-### 12.2. Memory deviation
+### 12.2. Memory distortion
 
 Memory can be affected by time, emotion, new information and the way questions are posed.
 
@@ -1258,13 +1258,13 @@ Therefore, personal memory needs to be distinguished from independent evidence w
 
 ### 12.3. Cognitive bias
 
-**Cognitive Bias** refers to systematic tendencies in processing and evaluating information, which can lead to deviation under certain conditions.
+**Cognitive Bias** refers to systematic tendencies in processing and evaluating information, which can lead to error under certain conditions.
 
 For example:
 
 - Confirmation bias: prioritising information consistent with existing beliefs.
-- Availability bias: evaluating the likelihood of occurrence based on how easily examples are remembered.
-- Anchoring effect: being excessively influenced by information appearing initially.
+- Availability bias: judging how likely something is by how easily examples come to mind.
+- Anchoring effect: being overly influenced by the first information received.
 - Survivorship bias: observing only successful cases while overlooking failed cases.
 - Halo effect: allowing one prominent characteristic to affect overall evaluation.
 
@@ -1272,7 +1272,7 @@ Bias does not mean humans always think incorrectly. They are tendencies that may
 
 ### 12.4. Prejudice and entrenched beliefs
 
-Prejudice consists of evaluations or conceptions formed before there is sufficient appropriate information.
+Prejudice consists of judgments or ideas formed before enough relevant information is available.
 
 Entrenched beliefs can cause the subject to reject opposing evidence or interpret all data according to a pre-existing pattern.
 
@@ -1285,21 +1285,21 @@ Fallacies are errors or forms of argument that seem persuasive but do not ensure
 For example:
 
 - Attacking the person instead of considering the argument.
-- Relying on the majority to assert that something is correct.
-- Substituting concepts.
-- Creating a false choice.
+- Appealing to the majority to claim that something is correct.
+- Shifting the meaning of a term (equivocation).
+- Presenting a false choice.
 - Overgeneralising from a number of cases.
-- Equating temporal succession with a causal relationship.
+- Treating what comes after as caused by what came before.
 
 Recognising fallacies helps improve the quality of debate and the evaluation of knowledge.
 
 ### 12.6. Confusing correlation with a causal relationship
 
-Two phenomena may appear together or change at the same time but one phenomenon does not necessarily cause the other.
+Two phenomena may appear together or change at the same time without one causing the other.
 
 Correlation is a statistical relationship between variables. A causal relationship requires considering mechanisms, conditions, confounding factors and appropriate evidence.
 
-For example, two quantities increasing at the same time is not enough to prove that one quantity directly causes the increase of the other.
+For example, the fact that two quantities increase at the same time is not enough to prove that one directly causes the other to increase.
 
 ### 12.7. Generalising from incomplete evidence
 
@@ -1311,7 +1311,7 @@ To generalise, it is necessary to consider the method of sample selection, the s
 
 A hypothesis is an explanation that needs to be tested.
 
-Speculation is a judgment without sufficient grounds to be established.
+Speculation is a claim that does not yet have sufficient grounds.
 
 A conclusion is a judgment made after a process of evaluating evidence and methods.
 
@@ -1319,13 +1319,13 @@ A hypothesis should not be presented as a proven fact, nor should an unexplained
 
 ### 12.9. The influence of misleading information and cognitive manipulation
 
-Misleading information can be spread through fake content, edited images, quotations taken out of context or forms of presentation intentionally causing misunderstanding.
+Misleading information can be spread through fake content, edited images, quotations taken out of context or deliberately misleading presentation.
 
 Digital platforms can increase the speed at which information spreads and cause users to be repeatedly exposed to similar content.
 
 To evaluate information, it is necessary to check the source, time, context, original evidence and confirmation from independent sources.
 
-### 12.10. Methods for recognising and limiting deviation
+### 12.10. Methods for recognizing and limiting distortion
 
 Some practical principles:
 
@@ -1338,7 +1338,7 @@ Some practical principles:
 7. Use many methods or independent sources where appropriate.
 8. Record the degree of uncertainty.
 9. Be willing to revise one's viewpoint.
-10. Do not identify confidence with accuracy.
+10. Do not mistake confidence for accuracy.
 
 ---
 
@@ -1392,19 +1392,19 @@ According to Kant, cognition is not simply the passive reception of influences f
 
 Kant distinguished phenomenon — the object as known in experience — from the thing-in-itself, that is, the object considered apart from the way it appears to the subject.
 
-Its important contribution is to clarify the role of the conditions of cognition and the limits of human claims to understanding of the world.
+His important contribution was to clarify the role of the conditions of cognition and the limits of what human beings can claim to know about the world.
 
 Kant should not be interpreted as holding the view that the external world does not exist.
 
 ### 13.6. Dialectics and cognition in movement
 
-Dialectics examines things and phenomena in relation, in processes of movement and change.
+Dialectics examines things and phenomena in their relations and in their movement and change.
 
 In the tradition of Hegel, Marx and other thinkers, cognition is studied in relation to the development of thought, history and practice.
 
 The contribution of the dialectical approach is to emphasise studying an object in its conditions, relations and process, rather than considering only isolated states.
 
-CarboEvera accepts the value of relational and process thinking, while at the same time requiring that every generalisation be distinguished from a specific specialised mechanism. It does not assume that every phenomenon passes through a single sequence of change.
+CarboEvera accepts the value of relational and process thinking, while requiring that broad generalizations be kept distinct from the specific mechanisms studied by each science. It does not assume that every phenomenon passes through a single sequence of change.
 
 ### 13.7. Phenomenology and subjective experience
 
@@ -1424,7 +1424,7 @@ Thinkers such as Charles S. Peirce, William James and John Dewey developed diffe
 
 The contribution of pragmatism is to view knowledge in relation to practical activity and the capacity to solve problems.
 
-However, pragmatism should not be reduced to the view that whatever is useful or convenient is necessarily truth. Usefulness needs to be considered in specific conditions, purposes and evidence.
+However, pragmatism should not be reduced to the view that whatever is useful or convenient is necessarily truth. Usefulness needs to be weighed against specific conditions, purposes and evidence.
 
 ### 13.9. Scientific realism
 
@@ -1455,7 +1455,7 @@ These lines of research show that cognition is not only a problem of traditional
 
 ## 14. Cognition from the perspective of religions and traditions of thought
 
-Comparing traditions of thought requires distinguishing philosophy, religious doctrine, spiritual practice and scientific conclusions. Concepts that are all translated as cognition or consciousness do not necessarily have the same content.
+Comparing traditions of thought requires distinguishing philosophy, religious doctrine, spiritual practice and scientific conclusions. Concepts that are all translated as cognition or consciousness do not necessarily have the same meaning.
 
 ### 14.1. Buddhism: cognition, feeling, perception, formations, consciousness, dependent origination and ignorance
 
@@ -1495,7 +1495,7 @@ The concept of the Tao should not be turned into a physical entity or an establi
 
 Confucianism places learning and self-cultivation in an important position in the formation of the human being and of social order.
 
-Knowledge is not only for knowing information but also needs to be expressed through conduct, responsibility and ethical practice.
+Knowledge is not only a matter of having information; it must also be expressed through conduct, responsibility and ethical practice.
 
 In the Confucian tradition, learning, thinking, observation, questioning and practice are closely related.
 
@@ -1539,7 +1539,7 @@ Reason, observation and research had a role in many fields of philosophy, mathem
 
 Thinkers such as Al-Farabi, Avicenna and Averroes made important contributions to the history of philosophy and science.
 
-However, the Islamic world includes many different theological, philosophical and legal traditions. Not every view of knowledge in Islam can be regarded as the same.
+However, the Islamic world includes many different theological, philosophical and legal traditions. Views of knowledge in Islam are therefore not all the same.
 
 Philosophical and scientific research needs to be distinguished from claims based on faith and revelation.
 
@@ -1551,7 +1551,7 @@ The great traditions of thought may meet in some questions:
 - What are the limits of the senses and reasoning?
 - What role do experience and practice play?
 - How can correct and incorrect understanding be distinguished?
-- How is cognition related to ethics and the way of life?
+- How is cognition related to ethics and to how we live?
 - By what method can human beings attain deeper understanding?
 
 However, the answers of each tradition differ in ontological foundation, method, purpose and criteria for establishing understanding.
@@ -1578,7 +1578,7 @@ Neuroscientific research investigates mechanisms related to sensation, perceptio
 
 The brain does not function as a collection of completely independent parts. Many functions are carried out through distributed networks and coordination among brain regions, the peripheral nervous system and the body.
 
-However, finding a correlation between neural activity and an experience does not automatically explain fully the nature of that experience.
+However, finding a correlation between neural activity and an experience does not by itself fully explain the nature of that experience.
 
 ### 15.3. Cognitive psychology
 
@@ -1658,7 +1658,7 @@ However, it is necessary to distinguish:
 
 An AI system can produce a correct answer in a task without proving that it understands or experiences the content in the human way.
 
-This is an issue that needs to continue to be studied by both scientific methods and philosophical analysis.
+This question calls for further study through both scientific methods and philosophical analysis.
 
 ### 15.9. Debates about consciousness and subjective experience
 
@@ -1675,11 +1675,11 @@ Research focuses on:
 
 Many theories of consciousness have been proposed, but there is not yet a single theory that fully resolves every issue.
 
-CarboEvera does not determine in advance that one theory of consciousness is the final conclusion.
+CarboEvera does not treat any one theory of consciousness as the final word.
 
 ### 15.10. Open scientific issues
 
-Some issues need to continue to be studied:
+Some issues call for further study:
 
 - The origin and boundaries of biological cognition.
 - Mechanisms of memory formation and learning.
@@ -1714,7 +1714,7 @@ Some issues need to continue to be studied:
 
 10. **Cognition develops in a straight line from low to high:** Not correct. Biological evolution is branching in character; the history of human knowledge has also developed through many different civilisations and traditions.
 
-11. **Rational cognition is always more correct than sensory cognition:** Not correct. An argument can be wrong if its premises are not correct; perception can also provide important evidence. The two forms need to cooperate and check each other.
+11. **Rational cognition is always more accurate than sensory cognition:** Not correct. An argument can be wrong if its premises are not correct; perception can also provide important evidence. The two forms need to cooperate and check each other.
 
 12. **A model that explains some phenomena is reality itself:** Not correct. A model only selectively represents aspects of an object.
 
@@ -1768,11 +1768,11 @@ Issues still under debate include:
 - Mechanisms of formation of subjective experience.
 - The relationship between brain activity and consciousness.
 - The cognitive capacity of artificial systems.
-- Criteria for determining that a system has understanding or only simulates understanding behaviour.
+- Criteria for deciding whether a system truly understands or only simulates understanding.
 
-These issues need to be presented according to the state of evidence and the viewpoint of each field.
+On each of these issues, the state of the evidence and the views of each field still differ.
 
-### 17.5. Issues to be studied in separate terms
+### 17.5. Terms studied in their own right
 
 To avoid making the concept of Cognition too broad, CarboEvera devotes separate Wiki articles to terms with specialised content:
 
@@ -1802,10 +1802,10 @@ When there is new evidence or a new scientific approach, CarboEvera may consider
 - Clarifying distinguishing criteria.
 - Adjusting the wording.
 - Adding forms of cognition that have been studied.
-- Separating a content into a specialised term.
+- Turning part of the content into a separate, specialized term.
 - Updating the status of issues still under debate.
 
-Every change needs a clear reason, evidence or argument and to be recorded in the history of the definition.
+Every change needs a clear reason, evidence or argument, and must be recorded in the history of the definition.
 
 ---
 
@@ -1813,13 +1813,13 @@ Every change needs a clear reason, evidence or argument and to be recorded in th
 
 ### Principle 1. Respect reality
 
-Do not take human understanding as a condition for things and phenomena to exist.
+Do not make human understanding a condition for the existence of things and phenomena.
 
 Cognition is directed towards reality; it does not create the whole of reality.
 
 ### Principle 2. Distinguish subject and object
 
-Determine clearly who or what system is cognising, what object is being studied and under what conditions.
+Determine clearly which person or system is doing the knowing, what object is being studied, and under what conditions.
 
 Do not confuse the observer with the observed object, or a data-collection tool with the actual phenomenon.
 
@@ -1827,7 +1827,7 @@ Do not confuse the observer with the observed object, or a data-collection tool 
 
 Do not equate belief, speculation or intuition with tested understanding.
 
-The degree of assertion needs to correspond to the degree of evidence.
+The strength of a claim must match the strength of the evidence.
 
 ### Principle 4. Recognise conditionality
 
@@ -1935,7 +1935,7 @@ The goal is not to create an immutable system of terminology, but to build a str
 | CLASSIFICATION | Phân loại | Organizing objects according to criteria |
 | MODEL | Mô hình | A selective representation of objects and relations |
 
-### Terms That Need to Be Developed into Separate Wiki Articles
+### Terms with Their Own Scope
 
 - INFORMATION — Thông tin.
 - SENSATION — Cảm giác.
@@ -1947,7 +1947,7 @@ The goal is not to create an immutable system of terminology, but to build a str
 - KNOWLEDGE — Tri thức.
 - TRUTH — Chân lý.
 
-These terms need their own definitions and scopes to prevent the Cognition article from becoming a system covering too much content that is not at the same level.
+Each of these terms has its own definition and scope. The Cognition article shows how they are connected and does not try to cover them all.
 
 ---
 
@@ -1982,7 +1982,7 @@ These terms need their own definitions and scopes to prevent the Cognition artic
 - Prioritize academic research works, scientific review articles, and sources from reputable research organizations.
 - Distinguish original documents from interpretive documents.
 - Clearly state the year of publication and version when using online sources.
-- Do not use a single work to assert a matter that is still under debate.
+- Do not rely on a single work to settle a matter that is still under debate.
 - When sources hold different viewpoints, present the differences and the state of the evidence.
 - Update the references when new research changes the level of understanding of the issue.
 
@@ -2001,7 +2001,7 @@ You can join the discussion about:
 - How to compare schools of philosophy and traditions of thought.
 - New scientific evidence that could change current understanding.
 
-A valuable critical opinion needs to clearly state its thesis, grounds, scope of application, and the points that need to be examined.
+A useful critique clearly states its claim, its grounds, its scope, and the points that need to be examined.
 
 The goal of discussion is not to defend a viewpoint at all costs, but to raise the quality of understanding.
 

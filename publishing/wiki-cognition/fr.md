@@ -42,7 +42,7 @@ Grâce à cela, l'être humain peut dépasser les limites de l'expérience direc
 
 CarboEvera utilise le concept de Cognition dans un sens large, mais en distinguant les niveaux.
 
-**Cognition biologique :** les capacités et les processus de réception de signaux, de régulation, de traitement de l'information et de réponse à l'environnement chez les systèmes vivants. Certains chercheurs appellent ces formes élémentaires Cognition minimale ou Cognition basale. Il s'agit encore d'un domaine où les critères de détermination font débat.
+**Cognition biologique :** les capacités et les processus de réception de signaux, de régulation, de traitement de l'information et de réponse à l'environnement chez les systèmes vivants. Certains chercheurs appellent ces formes élémentaires Cognition minimale ou Cognition basale. Les critères permettant de les identifier font encore débat.
 
 **Cognition chez l'animal :** des processus tels que la sensation, la perception, la mémoire, l'apprentissage, l'orientation, le choix comportemental, la résolution de problèmes et certaines formes de communication. Leur degré de manifestation varie beaucoup selon les espèces.
 
@@ -66,7 +66,7 @@ Cette Relation peut être résumée ainsi :
 
 **Réalité → Interaction et réception → Cognition → Formation de la compréhension → Accumulation de la Connaissance.**
 
-Il s'agit d'un ordre général destiné à expliquer la Relation entre les concepts, et non d'une chaîne causale rigide. En réalité, la Connaissance déjà acquise peut orienter l'observation ; un modèle peut guider une expérience ; un résultat nouveau peut modifier la Cognition et ajuster la Connaissance antérieure.
+Il s'agit d'un ordre général destiné à expliquer la Relation entre les concepts, et non d'une chaîne causale rigide. En réalité, la Connaissance déjà acquise peut orienter l'observation ; un modèle peut guider une expérience ; un résultat nouveau peut modifier la Cognition et corriger la Connaissance antérieure.
 
 **Principe de CarboEvera :** la Réalité est l'Objet vers lequel la Cognition est orientée ; la Cognition est le processus par lequel le Sujet forme sa compréhension ; la Connaissance est le résultat accumulé et développé à partir de ces processus cognitifs. Il ne faut pas identifier la Réalité à la Cognition, la Cognition à la Connaissance, ni la Connaissance actuelle à la Réalité tout entière.
 
@@ -76,27 +76,27 @@ Il s'agit d'un ordre général destiné à expliquer la Relation entre les conce
 
 ### 2.1. De la matière inorganique aux systèmes chimiques complexes
 
-Pour comprendre l'origine de la Cognition, il faut d'abord la situer dans l'histoire de la formation et du développement de la Réalité matérielle.
+Pour comprendre l'origine de la cognition, il faut d'abord la situer dans l'histoire de la formation et du développement de la réalité matérielle.
 
 L'univers s'est formé et a évolué au fil de processus physiques s'étendant sur des milliards d'années. Les éléments chimiques se sont formés par de nombreux mécanismes physiques et astronomiques, puis ont participé à la formation des étoiles, des planètes et d'environnements aux conditions chimiques diverses.
 
-Sur la Terre, des éléments tels que le carbone, l'hydrogène, l'oxygène, l'azote, le phosphore et le soufre participent à la formation de nombreux composés différents. Le carbone peut former des structures de liaison très riches, constituant un fondement important pour la chimie organique et pour la diversité des molécules liées à la vie.
+Sur la Terre, des éléments tels que le carbone, l'hydrogène, l'oxygène, l'azote, le phosphore et le soufre participent à la formation de nombreux composés différents. Le carbone peut former des structures très variées, ce qui en fait une base importante pour la chimie organique et pour la diversité des molécules liées à la vie.
 
-Les systèmes inorganiques peuvent subir des réactions chimiques, former des structures, produire de nouveaux produits et être influencés par la température, la pression, la lumière, les sources d'énergie et la composition de l'environnement.
+Les systèmes inorganiques peuvent subir des réactions chimiques, former des structures, donner de nouveaux produits et subir l’influence de la température, la pression, la lumière, les sources d'énergie et la composition de l'environnement.
 
-Cependant, une réaction chimique ou une structure moléculaire complexe n'est pas automatiquement la vie ou la Cognition. Les systèmes matériels peuvent réagir à l'environnement selon les lois physiques et chimiques sans qu'il soit nécessaire de supposer qu'ils ont des sensations, une compréhension ou une expérience subjective.
+Cependant, une réaction chimique ou une structure moléculaire complexe n'est pas automatiquement la vie ou la cognition. Les systèmes matériels peuvent réagir à l'environnement selon les lois physiques et chimiques sans qu'il soit nécessaire de supposer qu'ils ont des sensations, une compréhension ou une expérience subjective.
 
-Ce qui importe, ce sont les conditions et les mécanismes susceptibles de conduire de la chimie non vivante à des systèmes capables de s'entretenir eux-mêmes, d'échanger matière et énergie, de conserver une information génétique, de se reproduire et d'évoluer.
+La question est de savoir quelles conditions et quels mécanismes sont susceptibles de conduire de la chimie non vivante à des systèmes capables de s'entretenir eux-mêmes, d'échanger matière et énergie, de conserver une information génétique, de se reproduire et d'évoluer.
 
 ### 2.2. Chimie prébiotique et conditions préalables à la formation de la vie
 
 **La chimie prébiotique (Prebiotic Chemistry)** étudie les réactions et les processus chimiques qui ont pu se dérouler avant l'apparition de la vie.
 
-Les recherches montrent que de nombreux composés organiques, y compris certaines molécules d'importance biologique, peuvent se former par des processus abiotiques dans des conditions appropriées. Des composants organiques peuvent également avoir été apportés sur la Terre depuis l'environnement extraterrestre.
+Les recherches montrent que de nombreux composés organiques, y compris certaines molécules d'importance biologique, peuvent se former par des processus abiotiques dans des conditions appropriées. Des composants organiques peuvent également avoir été apportés sur Terre depuis l’espace.
 
 Cela montre que les molécules organiques n'ont pas nécessairement été produites par des êtres vivants. Cependant, la présence de composés organiques ne suffit pas à prouver l'existence de la vie.
 
-Un système chimique prébiotique peut nécessiter de nombreuses caractéristiques coordonnées :
+Un système chimique prébiotique peut nécessiter plusieurs caractéristiques réunies :
 
 - Des réactions chimiques capables de produire et de transformer les molécules nécessaires.
 - Des mécanismes catalytiques permettant aux réactions de se dérouler avec une vitesse et une sélectivité appropriées.
@@ -105,9 +105,9 @@ Un système chimique prébiotique peut nécessiter de nombreuses caractéristiqu
 - Un mécanisme de conservation et de transmission de l'information capable de produire une hérédité.
 - La capacité de se modifier et de produire des différences entre systèmes au fil de cycles successifs.
 
-Les recherches sur l'origine de la vie examinent de nombreuses directions explicatives, parmi lesquelles l'hypothèse du Monde ARN, les modèles donnant la priorité aux réseaux métaboliques, l'hypothèse des protocellules et des modèles combinés.
+Les recherches sur l'origine de la vie explorent de nombreuses pistes, parmi lesquelles l’hypothèse du monde à ARN, les modèles donnant la priorité aux réseaux métaboliques, l'hypothèse des protocellules et des modèles combinés.
 
-**Hypothèse du Monde ARN (RNA World) :** elle propose que l'ARN ou des molécules de fonction analogue ont pu assumer simultanément une partie du rôle de stockage de l'information et de catalyse des réactions, avant la formation des systèmes modernes ADN – protéines.
+**Hypothèse du monde à ARN (RNA World) :** elle propose que l'ARN ou des molécules de fonction analogue ont pu assumer simultanément une partie du rôle de stockage de l'information et de catalyse des réactions, avant la formation des systèmes modernes ADN – protéines.
 
 **Hypothèses du métabolisme d'abord (Metabolism-first) :** elles se concentrent sur la possibilité que des réseaux de réactions chimiques auto-entretenus soient apparus avant des systèmes génétiques complets.
 
@@ -127,16 +127,16 @@ La vie n'est pas seulement un ensemble de molécules organiques. Un système viv
 - La capacité d'échanger matière et énergie avec l'environnement.
 - Des processus de maintien et de régulation de l'état interne.
 - La capacité de conserver et de transmettre une information génétique.
-- La capacité de se reproduire ou de produire un système héritier.
+- La capacité de se reproduire ou de donner naissance à un système qui lui succède.
 - Une variation et une capacité d'évolution au fil des générations.
 
-Ces caractéristiques n'apparaissent pas toujours simultanément dès le début. L'origine de la vie est étudiée comme un processus de transition complexe, au cours duquel les systèmes chimiques forment progressivement des mécanismes d'organisation capables d'auto-entretien et d'hérédité.
+Ces caractéristiques ne sont pas nécessairement apparues toutes en même temps. L'origine de la vie est étudiée comme un processus de transition complexe, au cours duquel les systèmes chimiques forment progressivement des mécanismes d'organisation capables d'auto-entretien et d'hérédité.
 
-Lorsqu'un système est capable de produire des copies ou des générations suivantes présentant un degré de similitude sans être entièrement identiques, la sélection naturelle peut agir sur les différences susceptibles d'être héritées. Avec le temps, les systèmes dont les caractéristiques sont mieux adaptées à des conditions d'existence déterminées peuvent laisser davantage de générations suivantes.
+Lorsqu'un système est capable de produire des copies ou des générations suivantes présentant un degré de similitude sans être entièrement identiques, la sélection naturelle peut agir sur les différences susceptibles d'être héritées. Avec le temps, les systèmes dont les caractéristiques sont mieux adaptées à des conditions d'existence déterminées peuvent laisser une descendance plus nombreuse.
 
-À partir de là, l'évolution biologique peut commencer et ouvrir l'histoire de la diversification de la vie.
+L’évolution biologique peut alors commencer, et avec elle la diversification de la vie.
 
-Ce qui est important pour l'article sur la Cognition, c'est ceci : **la vie crée une nouvelle forme d'organisation de la matière, dans laquelle les processus de réception de signaux, de régulation et de réponse à l'environnement jouent un rôle lié au maintien du système vivant.**
+Un point est essentiel pour comprendre la cognition : **la vie crée une nouvelle forme d'organisation de la matière, dans laquelle les processus de réception de signaux, de régulation et de réponse à l'environnement contribuent au maintien du système vivant.**
 
 C'est un fondement biologique important pour étudier l'apparition des capacités cognitives primitives.
 
@@ -144,7 +144,7 @@ C'est un fondement biologique important pour étudier l'apparition des capacité
 
 Lorsque la vie apparaît, les systèmes vivants doivent interagir continuellement avec l'environnement pour maintenir les conditions nécessaires à leur activité.
 
-Les êtres vivants peuvent recevoir les changements de température, de lumière, de concentration chimique, de pH, de pression osmotique, de ressources nutritives et de nombreux autres facteurs.
+Les êtres vivants peuvent détecter les changements de température, de lumière, de concentration chimique, de pH, de pression osmotique, de ressources nutritives et de nombreux autres facteurs.
 
 **La réactivité biologique (Biological Responsiveness)** est la capacité d'un système vivant à recevoir un effet ou un signal et à produire une réponse appropriée aux caractéristiques de son organisation.
 
@@ -156,11 +156,11 @@ Exemples :
 - Certains êtres vivants unicellulaires peuvent modifier leur activité lorsque les conditions environnementales changent.
 - Les animaux peuvent recevoir des signaux de leurs sens et ajuster leur comportement.
 
-Il faut distinguer la réactivité biologique de la sensation subjective. Le fait qu'une cellule réagisse à un signal chimique ne signifie pas qu'elle éprouve une odeur à la manière dont l'être humain perçoit une odeur.
+Il faut distinguer la réactivité biologique de la sensation subjective. Le fait qu'une cellule réagisse à un signal chimique ne signifie pas qu’elle perçoive une odeur comme le fait l’être humain.
 
 La réactivité est un fondement biologique important, mais elle ne prouve pas automatiquement l'existence d'une conscience.
 
-### 2.5. De la régulation biologique au traitement de l'information et aux formes primitives de Cognition
+### 2.5. De la régulation biologique au traitement de l'information et aux formes primitives de cognition
 
 Chez les systèmes vivants simples, les molécules réceptrices, les réseaux de signalisation et les mécanismes de régulation peuvent coopérer pour produire une réponse appropriée à des conditions différentes.
 
@@ -174,15 +174,15 @@ Ce processus peut comprendre :
 4. La production d'un changement de direction ou de mode de déplacement.
 5. La modification de la capacité d'accès aux ressources nutritives ou d'évitement des agents nocifs.
 
-Certains chercheurs considèrent de tels processus comme des manifestations de la Cognition minimale (Minimal Cognition) ou de la Cognition basale (Basal Cognition). Ce point de vue étend l'étude de la Cognition au-delà du domaine des animaux dotés d'un cerveau.
+Certains chercheurs considèrent de tels processus comme des manifestations de la cognition minimale (Minimal cognition) ou de la cognition basale (Basal cognition). Ce point de vue étend l'étude de la cognition au-delà du domaine des animaux dotés d'un cerveau.
 
-Cependant, il n'existe pas de consensus absolu selon lequel toute activité de régulation biologique doit être appelée Cognition. Certains points de vue n'acceptent le terme de Cognition que lorsque le système possède des mécanismes d'intégration de l'information, d'ajustement flexible du comportement ou d'utilisation de l'information dépassant une simple réaction chimique.
+Cependant, il n'existe pas de consensus absolu selon lequel toute activité de régulation biologique doit être appelée cognition. Certains points de vue n'acceptent le terme de cognition que lorsque le système possède des mécanismes d'intégration de l'information, d'ajustement flexible du comportement ou d'utilisation de l'information dépassant une simple réaction chimique.
 
 CarboEvera prend acte des deux approches, mais les distingue clairement :
 
 - **Régulation biologique :** mécanisme de maintien et d'ajustement de l'activité vitale.
 - **Traitement biologique de l'information :** réception et conversion de signaux afin d'ajuster l'activité du système.
-- **Cognition minimale :** interprétation théorique selon laquelle certains mécanismes de traitement de l'information et d'ajustement adaptatif chez les systèmes vivants peuvent être considérés comme une forme primitive de Cognition.
+- **Cognition minimale :** interprétation théorique selon laquelle certains mécanismes de traitement de l'information et d'ajustement adaptatif chez les systèmes vivants peuvent être considérés comme une forme primitive de cognition.
 - **Cognition complexe :** des capacités telles que la perception, la mémoire, l'apprentissage, le raisonnement et la résolution de problèmes.
 
 Cette distinction aide à éviter deux extrêmes : considérer les êtres vivants unicellulaires comme des machines totalement dépourvues de capacité de traitement d'une information biologiquement significative, ou leur attribuer des capacités de conscience semblables à celles de l'être humain.
@@ -210,14 +210,14 @@ Le cerveau humain présente des caractéristiques de développement particulièr
 
 Cependant, l'évolution n'est pas une échelle ayant une destination prédéterminée. Les espèces se développent selon des branches différentes, en s'adaptant à des environnements et à des conditions de survie différents. Un système nerveux plus complexe ne signifie pas qu'une espèce est toujours mieux adaptée que toutes les autres espèces.
 
-### 2.7. Questions scientifiques encore non résolues sur l'origine de la Cognition et de la conscience
+### 2.7. Questions scientifiques encore non résolues sur l'origine de la cognition et de la conscience
 
-L'origine de la vie, l'apparition de la Cognition et la nature de la conscience sont des problèmes liés mais non identiques.
+L'origine de la vie, l'apparition de la cognition et la nature de la conscience sont des problèmes liés mais non identiques.
 
 Certaines questions importantes sont encore à l'étude :
 
 - Par quel mécanisme les premiers systèmes chimiques capables d'auto-entretien se sont-ils formés ?
-- Quand les systèmes vivants ont-ils commencé à présenter des formes de traitement de l'information pouvant être considérées comme une Cognition minimale ?
+- Quand les systèmes vivants ont-ils commencé à présenter des formes de traitement de l'information pouvant être considérées comme une cognition minimale ?
 - Quels critères sont nécessaires pour distinguer une réaction biologique d'une activité cognitive ?
 - Quels mécanismes ont permis l'apparition de la mémoire et de l'apprentissage ?
 - Comment le système nerveux a-t-il évolué pour produire des formes d'expérience subjective ?
@@ -232,79 +232,79 @@ CarboEvera distingue trois niveaux de recherche :
 2. **Origine de la capacité cognitive :** étude de la formation et de l'évolution des mécanismes de réactivité, de régulation, de traitement de l'information, d'apprentissage et de comportement.
 3. **Origine de la conscience :** étude des conditions et des mécanismes liés à l'expérience subjective.
 
-Il ne faut pas utiliser les preuves concernant la vie pour conclure automatiquement à la conscience, ni utiliser la complexité du comportement pour remplacer l'étude du mécanisme réel.
+La présence de la vie ne permet pas de conclure à celle de la conscience, et la complexité d’un comportement ne dispense pas d’étudier son mécanisme réel.
 
 ---
 
 ## 3. Relation entre la Réalité et la Cognition
 
-### 3.1. La Réalité existe et se déploie indépendamment de la Cognition d'un Sujet déterminé
+### 3.1. La réalité existe et se déploie indépendamment de la cognition d'un sujet déterminé
 
-Selon la définition de CarboEvera, la Réalité est l'ensemble de tout ce qui existe et se produit réellement. La Cognition est l'activité du Sujet visant à accéder à cette Réalité et à en former une compréhension.
+Selon la définition de CarboEvera, la réalité est l'ensemble de tout ce qui existe et se produit réellement. La cognition est l'activité du sujet visant à accéder à cette réalité et à en former une compréhension.
 
 Une étoile peut se former, briller et achever son cycle de vie avant qu'aucun être humain ne l'observe. La structure interne de la Terre existait avant la naissance de la géologie. Les micro-organismes existaient très longtemps avant que l'être humain ne les découvre.
 
-Ces exemples montrent que l'existence de l'Objet ne dépend pas du fait que l'être humain ait ou non déjà connu cet Objet.
+Ces exemples montrent que l'existence de l'objet ne dépend pas du fait que l’être humain en ait ou non connaissance.
 
-Cependant, cela ne signifie pas que tout phénomène existe en totale indépendance du Sujet. La sensation de douleur, l'expérience de la joie et de la tristesse, la mémoire personnelle et de nombreuses structures sociales comportent des aspects qui dépendent du Sujet ou de l'activité humaine.
+Cependant, cela ne signifie pas que tout phénomène existe en totale indépendance du sujet. La sensation de douleur, l'expérience de la joie et de la tristesse, la mémoire personnelle et de nombreuses structures sociales comportent des aspects qui dépendent du sujet ou de l'activité humaine.
 
-Il faut donc distinguer l'indépendance de la Réalité objective des phénomènes dont les conditions d'existence sont liées au Sujet.
+Il faut donc distinguer l'indépendance de la réalité objective des phénomènes dont les conditions d'existence sont liées au sujet.
 
-### 3.2. La Cognition est le processus par lequel le Sujet accède à la Réalité et en forme une compréhension
+### 3.2. La cognition est le processus par lequel le sujet accède à la réalité et en forme une compréhension
 
-Le Sujet n'accède pas à la Réalité tout entière de manière directe et simultanée.
+Le sujet n'accède pas à la réalité tout entière de manière directe et simultanée.
 
 Une personne qui observe une étoile ne reçoit que la lumière qui parvient à son œil ou à son instrument d'observation. À partir de ces données, le chercheur peut inférer la température, la composition chimique, la distance et les processus physiques de l'étoile.
 
-Ainsi, la Cognition peut aller des signes recevables aux caractéristiques qui ne peuvent pas être observées directement.
+Ainsi, la cognition peut remonter des signes perceptibles aux caractéristiques qui ne peuvent pas être observées directement.
 
 Ce processus peut comprendre :
 
 - La réception de données ou d'une expérience.
 - La discrimination et la sélection de l'information.
-- La liaison avec l'expérience et la Connaissance déjà acquises.
+- La mise en relation avec l’expérience et la connaissance déjà acquises.
 - La construction d'une explication.
 - La formulation d'une hypothèse ou d'une conclusion.
 - La vérification par l'observation, la mesure ou l'expérience.
 - L'ajustement de la compréhension lorsque de nouvelles preuves apparaissent.
 
-La Cognition n'est pas un miroir reflétant parfaitement la Réalité. Elle est le processus par lequel le Sujet forme des représentations et une compréhension au moyen de mécanismes et de conditions déterminés.
+La cognition n'est pas un miroir reflétant parfaitement la réalité. Elle est le processus par lequel le sujet forme des représentations et une compréhension au moyen de mécanismes et de conditions déterminés.
 
-### 3.3. Relation entre la Réalité objective et l'expérience subjective
+### 3.3. Relation entre la réalité objective et l'expérience subjective
 
-La Réalité objective et l'expérience subjective sont deux aspects qu'il faut distinguer sans les séparer de manière absolue.
+La réalité objective et l'expérience subjective sont deux aspects qu'il faut distinguer sans les séparer de manière absolue.
 
-Une personne peut ressentir de la douleur lorsqu'elle est blessée. L'expérience de la douleur est un événement qui se produit réellement pour le Sujet. Cependant, la manière dont cette personne interprète la cause, le degré de danger ou les conséquences de la douleur peut être exacte ou erronée.
+Une personne peut ressentir de la douleur lorsqu'elle est blessée. L'expérience de la douleur est un événement qui se produit réellement pour le sujet. Cependant, la manière dont cette personne interprète la cause, le degré de danger ou les conséquences de la douleur peut être exacte ou erronée.
 
 On peut distinguer :
 
-- **L'événement d'expérience :** l'état que le Sujet traverse réellement.
-- **Le contenu de l'expérience :** ce que le Sujet ressent ou connaît.
-- **L'interprétation de l'expérience :** la manière dont le Sujet explique ce qu'il est en train de vivre.
-- **Le jugement sur la cause :** la conclusion du Sujet quant à ce qui a provoqué l'expérience.
+- **L'événement d'expérience :** l'état que le sujet traverse réellement.
+- **Le contenu de l'expérience :** ce que le sujet ressent ou connaît.
+- **L'interprétation de l'expérience :** la manière dont le sujet explique ce qu'il est en train de vivre.
+- **Le jugement sur la cause :** la conclusion du sujet quant à ce qui a provoqué l'expérience.
 
 Par exemple, le fait qu'une personne ressente une douleur abdominale est une expérience réelle. Mais le fait de considérer que la cause en est certainement une intoxication alimentaire peut être vrai ou faux, et doit être vérifié au moyen d'informations appropriées.
 
-Le caractère subjectif de l'expérience ne la rend pas irréelle. Cependant, l'authenticité de l'expérience ne garantit pas que toutes les interprétations du Sujet sur la cause et la signification de l'expérience soient correctes.
+Le caractère subjectif de l'expérience ne la rend pas irréelle. Cependant, l'authenticité de l'expérience ne garantit pas que toutes les interprétations du sujet sur la cause et la signification de l'expérience soient correctes.
 
-### 3.4. Différence entre l'Objet réel et l'image de l'Objet dans la Cognition
+### 3.4. Différence entre l'objet réel et l'image de l'objet dans la cognition
 
-Lorsqu'il connaît un Objet, le Sujet forme des représentations ou des images mentales de cet Objet.
+Lorsqu'il connaît un objet, le sujet forme des représentations ou des images mentales de cet objet.
 
-L'image cognitive n'est pas l'Objet lui-même. Elle est le résultat du processus de réception et de traitement de l'information au moyen des sens, de la mémoire, de l'expérience, du langage et d'autres mécanismes cognitifs.
+L'image cognitive n'est pas l'objet lui-même. Elle est le résultat du processus de réception et de traitement de l'information au moyen des sens, de la mémoire, de l'expérience, du langage et d'autres mécanismes cognitifs.
 
 Exemples :
 
 - Le ciel réel peut contenir de nombreux corps célestes que l'œil humain ne peut pas voir.
 - Une photographie astronomique ne montre qu'une partie des données recueillies dans des conditions d'observation déterminées.
-- La carte n'est pas le territoire, mais elle peut aider l'être humain à comprendre les positions et les Relations spatiales.
-- Le modèle de l'atome n'est pas un atome réel, mais une manière de représenter les caractéristiques et les Relations étudiées.
+- La carte n'est pas le territoire, mais elle peut aider l'être humain à comprendre les positions et les relations spatiales.
+- Le modèle de l'atome n'est pas un atome réel, mais une manière de représenter les caractéristiques et les relations étudiées.
 
 Chaque image, description ou modèle possède une portée et des limites. Une représentation peut être utile pour un objectif et insuffisante pour un autre.
 
-### 3.5. Les limites du Sujet ne sont pas identiques aux limites de la Réalité
+### 3.5. Les limites du sujet ne sont pas identiques aux limites de la réalité
 
-Chaque Sujet possède des limites quant à ses sens, à sa structure biologique, à sa capacité de traitement de l'information, à son expérience et à ses outils.
+Chaque sujet possède des limites quant à ses sens, à sa structure biologique, à sa capacité de traitement de l'information, à son expérience et à ses outils.
 
 L'être humain ne peut pas voir directement l'ensemble du spectre électromagnétique, observer à l'œil nu tous les processus au niveau atomique, ni ressentir directement des événements se produisant à des milliards d'années-lumière de distance.
 
@@ -312,47 +312,47 @@ Mais ces limites ne prouvent pas que les phénomènes dépassant la capacité de
 
 La science élargit la capacité cognitive au moyen d'instruments de mesure, de télescopes, de microscopes, d'accélérateurs, de capteurs, d'algorithmes et de méthodes d'inférence.
 
-Principe de CarboEvera : **ne pas prendre les limites cognitives actuelles du Sujet pour les limites de la Réalité.**
+Principe de CarboEvera : **ne pas prendre les limites cognitives actuelles du sujet pour les limites de la réalité.**
 
-### 3.6. La Cognition peut changer sans que l'Objet connu change nécessairement
+### 3.6. La cognition peut changer sans que l'objet connu change nécessairement
 
-Un Objet peut être compris par l'être humain de manières différentes à des moments différents.
+Un objet peut être compris par l'être humain de manières différentes à des moments différents.
 
 Dans l'histoire de l'astronomie, les modèles concernant la position et le mouvement de la Terre, du Soleil et des planètes ont considérablement changé. Le changement de modèle ne signifie pas que les corps célestes ont changé de mouvement simplement parce que l'être humain a changé sa manière de les interpréter.
 
-À l'inverse, l'Objet réel peut aussi changer alors que la Cognition humaine n'a pas encore été mise à jour.
+À l'inverse, l'objet réel peut aussi changer sans que la cognition humaine ait encore suivi.
 
 Il faut donc distinguer :
 
-- Le changement de l'Objet.
+- Le changement de l'objet.
 - Le changement des données recueillies.
 - Le changement dans la manière d'interpréter les données.
 - Le changement du modèle.
 - Le changement du degré de confiance accordé à une conclusion.
 
-Cette distinction est un fondement pour évaluer la Connaissance et développer la science.
+Cette distinction est un fondement pour évaluer la connaissance et développer la science.
 
 ---
 
 ## 4. Sujet cognitif et Objet de la Cognition
 
-### 4.1. Qu'est-ce que le Sujet cognitif ?
+### 4.1. Qu'est-ce que le sujet cognitif ?
 
-**Le Sujet cognitif (Cognitive Subject)** est un système capable d'accomplir des activités cognitives dans une portée et à un degré déterminés.
+**Le sujet cognitif (Cognitive Subject)** est un système capable d’accomplir des activités cognitives dans un domaine et à un degré déterminés.
 
-Le Sujet peut être un individu vivant, un être humain, un groupe de personnes ou une communauté participant à l'activité de création et de développement de la Connaissance.
+Le sujet peut être un individu vivant, un être humain, un groupe de personnes ou une communauté participant à l'activité de création et de développement de la connaissance.
 
-Les caractéristiques et les capacités du Sujet dépendent de sa structure d'existence.
+Les caractéristiques et les capacités du sujet dépendent de sa structure d'existence.
 
-Chez l'être humain, le Sujet cognitif est lié à l'ensemble du corps, au système nerveux, au cerveau, aux sens, à la mémoire, à l'activité de pensée et à l'environnement social.
+Chez l'être humain, le sujet cognitif est lié à l'ensemble du corps, au système nerveux, au cerveau, aux sens, à la mémoire, à l'activité de pensée et à l'environnement social.
 
-En science, une équipe de recherche peut agir comme un Sujet cognitif collectif lorsque ses membres observent ensemble, échangent, construisent des hypothèses, vérifient les résultats et se critiquent mutuellement.
+En science, une équipe de recherche peut agir comme un sujet cognitif collectif lorsque ses membres observent ensemble, échangent, construisent des hypothèses, vérifient les résultats et se critiquent mutuellement.
 
-Il faut distinguer le Sujet cognitif d'un instrument qui n'accomplit qu'une fonction de mesure ou d'enregistrement de données. L'instrument peut soutenir le processus de Cognition, mais il ne devient pas pour autant, de lui-même, un Sujet doté d'expérience ou de compréhension.
+Il faut distinguer le sujet cognitif d'un instrument qui n'accomplit qu'une fonction de mesure ou d'enregistrement de données. L'instrument peut soutenir le processus de cognition, mais il ne devient pas pour autant, de lui-même, un sujet doté d'expérience ou de compréhension.
 
-### 4.2. Qu'est-ce que l'Objet de la Cognition ?
+### 4.2. Qu'est-ce que l'objet de la cognition ?
 
-**L'Objet de la Cognition (Object of Cognition)** est l'Entité, la propriété, l'état, l'événement, le processus, la Relation ou le problème vers lequel le Sujet oriente son activité cognitive.
+**L'Objet de la cognition (Object of cognition)** est l'entité, la propriété, l'état, l'événement, le processus, la relation ou le problème vers lequel le sujet oriente son activité cognitive.
 
 L'Objet peut être :
 
@@ -360,74 +360,74 @@ L'Objet peut être :
 - Un système vivant tel qu'une cellule, un corps ou un écosystème.
 - Un état tel que la température, la pression ou un état psychologique.
 - Un processus tel que l'évolution, une réaction chimique ou le développement social.
-- Une Relation telle qu'une Relation causale, une interaction écologique ou une Relation économique.
+- Une relation telle qu'une relation causale, une interaction écologique ou une relation économique.
 - Un phénomène social tel que la monnaie, le droit, le langage ou une organisation.
-- Un Objet abstrait tel que les nombres, une structure logique ou un modèle mathématique.
+- Un objet abstrait tel que les nombres, une structure logique ou un modèle mathématique.
 
-L'Objet de la Cognition n'est pas nécessairement un objet tangible. Il peut s'agir d'une Relation, d'un processus ou d'une structure abstraite définie dans le cadre de la recherche.
+L'Objet de la cognition n'est pas nécessairement un objet tangible. Il peut s'agir d'une relation, d'un processus ou d'une structure abstraite définie dans le cadre de la recherche.
 
-### 4.3. Relation entre le Sujet et l'Objet
+### 4.3. Relation entre le sujet et l'objet
 
-La Cognition a toujours un Objet ou un contenu vers lequel elle est orientée, et elle dépend en même temps des capacités et des conditions du Sujet.
+La cognition a toujours un objet ou un contenu vers lequel elle est orientée, et elle dépend en même temps des capacités et des conditions du sujet.
 
-Le Sujet et l'Objet peuvent être distingués dans une activité cognitive déterminée, mais ils ne constituent pas deux mondes entièrement séparés.
+Le sujet et l'objet peuvent être distingués dans une activité cognitive déterminée, mais ils ne constituent pas deux mondes entièrement séparés.
 
-L'être humain est à la fois une partie de la Réalité et capable d'étudier la Réalité. Un biologiste peut étudier l'espèce humaine elle-même ; un psychologue peut étudier l'activité cognitive de lui-même et d'autrui ; un sociologue peut étudier la communauté à laquelle il participe.
+L'être humain est à la fois une partie de la réalité et capable d'étudier la réalité. Un biologiste peut étudier l'espèce humaine elle-même ; un psychologue peut étudier sa propre activité cognitive et celle d’autrui ; un sociologue peut étudier la communauté à laquelle il participe.
 
-C'est pourquoi, dans une Relation cognitive, les rôles de Sujet et d'Objet sont déterminés selon l'objectif et la portée de la recherche.
+C'est pourquoi, dans une relation cognitive, les rôles de sujet et d'objet sont déterminés selon l'objectif et la portée de la recherche.
 
 ### 4.4. Rôle du corps, des sens, du système nerveux et de l'environnement
 
-Pour la Cognition chez l'être humain et chez de nombreux animaux, le corps est un fondement matériel inséparable.
+Pour la cognition chez l'être humain et chez de nombreux animaux, le corps est un fondement matériel dont on ne peut faire abstraction.
 
-Les sens aident à recevoir différents types de stimuli. Le système nerveux participe au traitement, à l'intégration et à la coordination de l'information. Le cerveau joue un rôle central dans de nombreuses activités cognitives chez les animaux dotés d'un cerveau, mais l'activité cognitive ne peut pas être expliquée en considérant seulement le cerveau comme une partie séparée du corps.
+Les sens aident à recevoir différents types de stimuli. Le système nerveux participe au traitement, à l'intégration et à la coordination de l'information. Le cerveau joue un rôle central dans de nombreuses activités cognitives chez les animaux dotés d'un cerveau, mais l'activité cognitive ne peut pas être expliquée en considérant le cerveau comme une partie séparée du corps.
 
 Le corps se déplace dans l'environnement, produit de l'expérience et reçoit en retour les effets de sa propre action.
 
 Par exemple, une personne qui apprend à faire du vélo ne reçoit pas seulement des informations par les yeux ; elle doit aussi coordonner la sensation d'équilibre, le mouvement, les rétroactions du corps et l'ajustement continu de l'action.
 
-La Cognition est donc étroitement liée à l'activité sensori-motrice et aux conditions environnementales.
+La cognition est donc étroitement liée à l'activité sensori-motrice et aux conditions environnementales.
 
 ### 4.5. Rôle des outils, du langage et de la communauté dans l'activité cognitive
 
-Chez l'être humain, la Cognition ne se limite pas aux capacités de chaque individu.
+Chez l'être humain, la cognition ne se limite pas aux capacités de chaque individu.
 
-Les outils aident à élargir la capacité d'observation et de manipulation. Le langage aide à exprimer, à conserver et à transmettre la compréhension. L'éducation et la communauté aident l'individu à accéder aux Connaissances accumulées au fil de nombreuses générations.
+Les outils aident à élargir la capacité d'observation et de manipulation. Le langage aide à exprimer, à conserver et à transmettre la compréhension. L'éducation et la communauté aident l'individu à accéder aux connaissances accumulées au fil de nombreuses générations.
 
 Exemples :
 
 - Le microscope élargit la capacité d'observer les structures microscopiques.
 - Le télescope aide à étudier les corps célestes situés à très grande distance.
 - L'ordinateur soutient l'analyse de données à une échelle dépassant la capacité de calcul manuel.
-- Le langage mathématique aide à décrire les Relations quantitatives.
+- Le langage mathématique aide à décrire les relations quantitatives.
 - L'écriture aide à conserver l'information au fil de nombreuses générations.
 - La communauté scientifique aide à vérifier et à critiquer les résultats de recherche.
 
 Ces outils ne garantissent pas automatiquement une compréhension correcte. Ils élargissent la capacité cognitive, mais ils exigent encore des méthodes appropriées d'utilisation, d'évaluation et de vérification.
 
-### 4.6. Sujet, Objet et changement de rôle dans les Relations cognitives
+### 4.6. Sujet, objet et changement de rôle dans les relations cognitives
 
-Un Sujet peut devenir un Objet dans une autre activité cognitive.
+Un sujet peut devenir un objet dans une autre activité cognitive.
 
-Par exemple, l'être humain peut être Sujet lorsqu'il étudie une planète, mais devenir Objet lorsqu'il est étudié en anthropologie, en biologie ou en psychologie.
+Par exemple, l'être humain peut être sujet lorsqu'il étudie une planète, mais devenir objet lorsqu'il est étudié en anthropologie, en biologie ou en psychologie.
 
-Un chercheur peut être Sujet lorsqu'il réalise une expérience, et en même temps Objet d'analyse lorsque l'on étudie l'influence de ses attentes personnelles sur les résultats de l'expérience.
+Un chercheur peut être sujet lorsqu'il réalise une expérience, et en même temps objet d'analyse lorsque l'on étudie l'influence de ses attentes personnelles sur les résultats de l'expérience.
 
-La détermination correcte du Sujet, de l'Objet et de la portée de la recherche aide à éviter les confusions entre l'observateur, l'instrument d'observation, les données recueillies et l'Objet réel.
+La détermination correcte du sujet, de l'objet et de la portée de la recherche aide à éviter les confusions entre l'observateur, l'instrument d'observation, les données recueillies et l'objet réel.
 
 ---
 
 ## 5. Composantes et activités du processus de Cognition
 
-La Cognition est un système d'activités comportant de nombreuses composantes liées entre elles. Les composantes ci-dessous sont distinguées pour faciliter la recherche, ce qui ne signifie pas qu'elles se déroulent toujours selon un ordre fixe.
+La cognition est un système d'activités comportant de nombreuses composantes liées entre elles. Les composantes ci-dessous sont distinguées pour faciliter la recherche, ce qui ne signifie pas qu'elles se déroulent toujours selon un ordre fixe.
 
 ### 5.1. Réception des stimuli, des signaux et de l'information
 
-Le processus de Cognition commence généralement par le contact entre le Sujet et l'environnement, ou par l'activité interne du Sujet lui-même.
+Le processus de cognition commence généralement par le contact entre le sujet et l'environnement, ou par l'activité interne du sujet lui-même.
 
 Chez l'être humain, l'information peut provenir de la lumière, du son, de la pression, de la température, de substances chimiques, de signaux internes au corps, ou de représentations linguistiques et symboliques.
 
-Tous les effets ne sont pas reçus ni traités de la même manière. La capacité de réception dépend de la structure sensorielle, de l'état biologique, de l'attention et des conditions environnementales.
+Les stimuli ne sont pas tous reçus ni traités de la même manière. La capacité de réception dépend de la structure sensorielle, de l'état biologique, de l'attention et des conditions environnementales.
 
 ### 5.2. Sensation et perception
 
@@ -435,13 +435,13 @@ Tous les effets ne sont pas reçus ni traités de la même manière. La capacit�
 
 Exemples : ressentir une couleur, un son, une température, une pression, un goût ou une odeur.
 
-**La perception (Perception)** est le processus d'organisation et d'interprétation de l'information sensorielle en Objets, événements ou structures ayant une signification pour le Sujet.
+**La perception (Perception)** est le processus d'organisation et d'interprétation de l'information sensorielle en objets, événements ou structures ayant une signification pour le sujet.
 
 Exemple : les lignes, les couleurs et les mouvements sont organisés en l'image d'une voiture qui s'approche.
 
 La sensation et la perception sont étroitement liées mais non identiques. La sensation fournit les éléments de l'expérience ; la perception les organise en formes de connaissance structurées.
 
-La perception est également influencée par l'expérience, les attentes, le contexte et l'état du Sujet.
+La perception est également influencée par l'expérience, les attentes, le contexte et l'état du sujet.
 
 ### 5.3. Attention et sélection de l'information
 
@@ -449,7 +449,7 @@ L'être humain ne peut pas traiter toute l'information de l'environnement avec l
 
 **L'attention (Attention)** est le processus consistant à donner la priorité à certaines informations ou activités déterminées, tout en réduisant le degré de traitement accordé aux autres informations.
 
-L'attention aide le Sujet à se concentrer sur un objectif, à reconnaître les signaux importants et à répartir les ressources cognitives.
+L'attention aide le sujet à se concentrer sur un objectif, à reconnaître les signaux importants et à répartir les ressources cognitives.
 
 Par exemple, lorsqu'il lit un plan de conception d'un système, un ingénieur peut se concentrer sur le flux de données et sur les points de défaillance, tout en laissant temporairement de côté les éléments sans rapport avec l'objectif de contrôle.
 
@@ -465,24 +465,24 @@ On peut distinguer plusieurs formes de mémoire :
 - Mémoire à court terme et mémoire de travail : maintiennent et manipulent l'information pendant l'exécution d'une tâche.
 - Mémoire à long terme : conserve l'information pendant une longue durée.
 - Mémoire épisodique : se souvient des expériences ou des événements.
-- Mémoire sémantique : conserve les Connaissances, les concepts et les significations.
+- Mémoire sémantique : conserve les connaissances, les concepts et les significations.
 - Mémoire procédurale : conserve les habiletés et la manière d'accomplir une action.
 
-La mémoire n'est pas un dépôt parfaitement exact. La mémorisation et le rappel peuvent être influencés par le temps, les émotions, le contexte et les informations nouvelles.
+La mémoire n’est pas un enregistrement parfaitement fidèle. La mémorisation et le rappel peuvent être influencés par le temps, les émotions, le contexte et les informations nouvelles.
 
-### 5.5. Association et liaison de l'information
+### 5.5. Association et mise en relation de l’information
 
-L'association est le processus consistant à relier des représentations, des idées, des expériences ou des informations sur la base de similitudes, de Relations, de successions ou d'expériences déjà acquises.
+L'association est le processus consistant à relier des représentations, des idées, des expériences ou des informations sur la base de similitudes, de relations, de successions ou d'expériences déjà acquises.
 
-Un parfum peut rappeler un souvenir ; un phénomène naturel peut évoquer un lien avec une Connaissance scientifique ; un signe anormal peut conduire le chercheur à associer un mécanisme non encore vérifié.
+Un parfum peut rappeler un souvenir ; un phénomène naturel peut évoquer un lien avec une connaissance scientifique ; un signe anormal peut conduire le chercheur à penser à un mécanisme encore non vérifié.
 
-L'association aide à élargir la capacité de liaison de l'information, mais toutes les associations ne reflètent pas une Relation réelle.
+L’association aide à relier davantage d’informations entre elles, mais toutes les associations ne reflètent pas une relation réelle.
 
 Il faut distinguer l'association qui produit une idée du raisonnement qui démontre cette idée.
 
 ### 5.6. Apprentissage et formation de l'expérience
 
-**L'apprentissage (Learning)** est le processus de formation ou de modification relativement durable des Connaissances, des habiletés, du comportement ou de la manière de réagir, au moyen de l'expérience, de l'entraînement, de l'observation ou d'autres formes de réception d'information.
+**L'apprentissage (Learning)** est le processus de formation ou de modification relativement durable des connaissances, des habiletés, du comportement ou de la manière de réagir, au moyen de l'expérience, de l'entraînement, de l'observation ou d'autres formes de réception d'information.
 
 Chez l'animal, l'apprentissage peut se manifester par le conditionnement, la mémoire spatiale, l'apprentissage social ou la modification du comportement en fonction des résultats antérieurs.
 
@@ -492,7 +492,7 @@ L'apprentissage n'est pas synonyme de mémorisation mécanique. Une personne peu
 
 ### 5.7. Pensée, raisonnement et résolution de problèmes
 
-**La pensée (Thinking)** est l'activité de traitement et d'organisation de l'information à un niveau général, qui aide le Sujet à reconnaître des Relations, à construire des idées, à expliquer des phénomènes et à trouver des solutions aux problèmes.
+**La pensée (Thinking)** est l'activité de traitement et d'organisation de l'information à un niveau général, qui aide le sujet à reconnaître des relations, à construire des idées, à expliquer des phénomènes et à trouver des solutions aux problèmes.
 
 **Le raisonnement (Reasoning)** est le processus consistant à utiliser des informations, des prémisses et des règles d'argumentation pour former une conclusion.
 
@@ -500,14 +500,14 @@ Quelques formes courantes de raisonnement :
 
 - Raisonnement déductif : à partir de prémisses et de règles déterminées, tirer une conclusion.
 - Raisonnement inductif : à partir de nombreux cas observés, former une généralisation dotée d'un degré de probabilité.
-- Raisonnement explicatif : chercher une explication raisonnable d'un phénomène ou de données dont la cause n'est pas claire.
+- Raisonnement abductif : chercher une explication raisonnable d'un phénomène ou de données dont la cause n'est pas claire.
 - Raisonnement analogique : utiliser la similitude entre des cas pour former une hypothèse ou une prédiction.
 
 La résolution de problèmes est le processus consistant à déterminer un objectif, à analyser les conditions, à choisir une option, à la mettre en œuvre et à évaluer le résultat.
 
 ### 5.8. Imagination, prédiction et formation d'hypothèses
 
-**L'imagination (Imagination)** est la capacité de former ou de transformer des représentations mentales sans que l'Objet ait besoin d'être directement présent.
+**L'imagination (Imagination)** est la capacité de former ou de transformer des représentations mentales sans que l'objet ait besoin d'être directement présent.
 
 L'imagination aide l'être humain à :
 
@@ -522,17 +522,17 @@ L'imagination aide l'être humain à :
 
 **L'hypothèse (Hypothesis)** est un jugement ou une explication proposé pour être vérifié au moyen de preuves et de méthodes appropriées.
 
-L'imagination et l'hypothèse peuvent ouvrir une découverte, mais elles ne deviennent pas automatiquement une Connaissance fiable.
+L’imagination et l’hypothèse peuvent ouvrir la voie à une découverte, mais elles ne deviennent pas automatiquement une connaissance fiable.
 
 ### 5.9. Évaluation, vérification et ajustement de la compréhension
 
-Un processus de Cognition de qualité ne produit pas seulement une conclusion ; il doit aussi être capable d'évaluer et d'ajuster cette conclusion.
+Un processus de cognition de qualité ne produit pas seulement une conclusion ; il doit aussi être capable d'évaluer et d'ajuster cette conclusion.
 
 L'être humain peut comparer le résultat aux preuves, vérifier la cohérence de l'argumentation, évaluer la fiabilité des sources d'information et examiner d'autres explications.
 
 En science, ce processus s'accomplit au moyen de l'observation, de la mesure, de l'expérimentation, de l'analyse de données, de la critique et de la réplication des résultats lorsque cela est approprié.
 
-La Cognition peut être ajustée lorsque :
+La cognition peut être ajustée lorsque :
 
 - De nouvelles preuves apparaissent.
 - Une erreur est découverte dans la méthode.
@@ -540,15 +540,15 @@ La Cognition peut être ajustée lorsque :
 - Le modèle actuel n'explique pas les données.
 - Les hypothèses initiales ne sont plus défendables.
 
-### 5.10. Coordination entre les activités du processus de Cognition
+### 5.10. Coordination entre les activités du processus de cognition
 
 Les activités cognitives ne fonctionnent pas comme des parties entièrement indépendantes.
 
-Lorsqu'une personne observe un phénomène, la sensation et la perception aident à recevoir l'information ; l'attention sélectionne les signaux ; la mémoire relie à l'expérience ; la pensée analyse les Relations ; le raisonnement construit une conclusion ; la vérification confronte le résultat aux preuves.
+Lorsqu'une personne observe un phénomène, la sensation et la perception aident à recevoir l'information ; l'attention sélectionne les signaux ; la mémoire relie à l'expérience ; la pensée analyse les relations ; le raisonnement construit une conclusion ; la vérification confronte le résultat aux preuves.
 
 Au cours de ce processus, le résultat cognitif peut agir en retour sur l'attention, sur la manière d'observer et sur la sélection de l'information suivante.
 
-C'est pourquoi la Cognition doit être considérée comme un système comportant interaction, rétroaction et ajustement, plutôt que comme une simple chaîne linéaire.
+C'est pourquoi la cognition doit être considérée comme un système comportant interaction, rétroaction et ajustement, plutôt que comme une simple chaîne linéaire.
 
 ---
 
@@ -560,7 +560,7 @@ Ce sont les formes élémentaires de l'interaction entre le système vivant et l
 
 L'être vivant reçoit des signaux ou des changements de l'environnement, puis ajuste son activité biologique. Ces réponses peuvent se produire au moyen de récepteurs, de réseaux de signalisation, du métabolisme et de mécanismes de régulation.
 
-Toute réponse biologique n'est pas une Cognition au sens large ou au sens étroit. La détermination de la frontière doit reposer sur des critères concernant la fonction, l'organisation, le traitement de l'information et la capacité d'ajustement.
+Les réponses biologiques ne relèvent pas toutes de la cognition, que ce soit au sens large ou au sens étroit. La frontière doit être tracée selon des critères concernant la fonction, l'organisation, le traitement de l'information et la capacité d'ajustement.
 
 ### 6.2. Réception et traitement de l'information
 
@@ -574,69 +574,69 @@ Cependant, l'existence d'un traitement de l'information ne prouve pas automatiqu
 
 ### 6.3. Cognition sensible
 
-Dans la tradition philosophique, la Cognition sensible est généralement utilisée pour désigner les formes de connaissance liées à la sensation et à la perception.
+Dans la tradition philosophique, l’expression « cognition sensible » désigne généralement les formes de connaissance liées à la sensation et à la perception.
 
-Elle aide le Sujet à accéder aux caractéristiques concrètes de l'Objet au moyen de l'expérience directe ou d'instruments de soutien.
+Elle aide le sujet à accéder aux caractéristiques concrètes de l'objet au moyen de l’expérience directe ou à l’aide d’instruments.
 
 Exemple : reconnaître qu'un objet possède une couleur, une forme, une taille ou un mouvement déterminés.
 
-La Cognition sensible fournit une information importante, mais elle peut être limitée par les sens, par les conditions d'observation et par les écarts de perception.
+La cognition sensible fournit une information importante, mais elle peut être limitée par les sens, par les conditions d'observation et par les distorsions de la perception.
 
 ### 6.4. Cognition rationnelle
 
-La Cognition rationnelle est l'appellation utilisée dans certains systèmes philosophiques pour désigner les activités de connaissance au moyen de concepts, de jugements, de raisonnements et de généralisations.
+Certains systèmes philosophiques appellent « cognition rationnelle » les activités de connaissance au moyen de concepts, de jugements, de raisonnements et de généralisations.
 
-Elle aide le Sujet à dépasser les caractéristiques superficielles pour étudier la structure, les Relations, les causes et les mécanismes.
+Elle aide le sujet à dépasser les caractéristiques superficielles pour étudier la structure, les relations, les causes et les mécanismes.
 
 Par exemple, l'être humain ne se contente pas d'observer un objet qui tombe ; il construit aussi un modèle pour étudier le mouvement et l'interaction gravitationnelle.
 
-La Cognition rationnelle ne remplace ni l'expérience ni les preuves. Une argumentation formellement rigoureuse peut encore conduire à une conclusion fausse si les prémisses ne sont pas correctes ou ne sont pas appropriées à la Réalité.
+La cognition rationnelle ne remplace ni l'expérience ni les preuves. Une argumentation formellement rigoureuse peut encore conduire à une conclusion fausse si les prémisses ne sont pas correctes ou ne sont pas appropriées à la réalité.
 
 ### 6.5. Cognition directe et indirecte
 
-**La Cognition directe** est la forme d'accès à l'Objet au moyen d'une expérience, d'une observation ou d'une interaction relativement directe.
+**La cognition directe** est la forme d'accès à l'objet au moyen d'une expérience, d'une observation ou d'une interaction relativement directe.
 
-**La Cognition indirecte** est la forme consistant à former une compréhension au moyen de signes, de données, d'instruments, de documents, de modèles ou de raisonnements.
+**La cognition indirecte** forme une compréhension au moyen de signes, de données, d'instruments, de documents, de modèles ou de raisonnements.
 
 Par exemple, l'être humain n'observe pas directement le noyau de la Terre, mais il peut étudier sa structure interne au moyen des ondes sismiques et d'autres preuves géophysiques.
 
-Dans la science moderne, la Cognition indirecte joue un rôle très important, car de nombreux Objets se situent hors de la capacité de perception directe.
+Dans la science moderne, la cognition indirecte joue un rôle très important, car de nombreux objets se situent hors de la capacité de perception directe.
 
-### 6.6. Cognition empirique et Cognition théorique
+### 6.6. Cognition empirique et cognition théorique
 
-**La Cognition empirique** se forme au moyen de l'expérience, de l'observation, de la pratique et des résultats accumulés.
+**La cognition empirique** se forme au moyen de l'expérience, de l'observation, de la pratique et des résultats accumulés.
 
-**La Cognition théorique** utilise des concepts, des principes, des hypothèses et des modèles pour expliquer ou généraliser un phénomène.
+**La cognition théorique** utilise des concepts, des principes, des hypothèses et des modèles pour expliquer ou généraliser un phénomène.
 
 Ces deux formes ne s'opposent pas de manière absolue. L'expérience fournit des données et des problèmes à la théorie ; la théorie aide à orienter l'observation, à concevoir la recherche et à expliquer l'expérience.
 
-### 6.7. Cognition individuelle et Cognition communautaire
+### 6.7. Cognition individuelle et cognition collective
 
-La Cognition individuelle est l'activité cognitive qui se déroule chez chaque Sujet.
+La cognition individuelle est l'activité cognitive qui se déroule chez chaque sujet.
 
-La Cognition communautaire se forme par la communication, le partage d'expérience, l'éducation, la pratique sociale, la recherche collective et les mécanismes de conservation de la Connaissance.
+La cognition collective se forme par la communication, le partage d'expérience, l'éducation, la pratique sociale, la recherche collective et les mécanismes de conservation de la connaissance.
 
-Un individu peut produire une découverte nouvelle, mais pour qu'elle devienne une Connaissance largement reconnue par la communauté, le résultat doit généralement être publié, vérifié, critiqué et confirmé par des méthodes appropriées.
+Un individu peut produire une découverte nouvelle, mais pour qu'elle devienne une connaissance largement reconnue par la communauté, le résultat doit généralement être publié, vérifié, critiqué et confirmé par des méthodes appropriées.
 
-La Cognition communautaire ne signifie pas que tous les membres possèdent la même compréhension ou le même point de vue.
+La cognition collective ne signifie pas que tous les membres possèdent la même compréhension ou le même point de vue.
 
-### 6.8. Cognition ordinaire et Cognition scientifique
+### 6.8. Cognition ordinaire et cognition scientifique
 
-La Cognition ordinaire se forme à partir des expériences et des activités quotidiennes. Elle aide l'être humain à traiter les situations familières et à s'adapter à son environnement de vie.
+La cognition ordinaire se forme à partir des expériences et des activités quotidiennes. Elle aide l'être humain à traiter les situations familières et à s'adapter à son environnement de vie.
 
-La Cognition scientifique est organisée selon des méthodes plus systématiques, utilisant des concepts, des hypothèses, des preuves, des mesures, des analyses et des vérifications.
+La cognition scientifique est organisée selon des méthodes plus systématiques, utilisant des concepts, des hypothèses, des preuves, des mesures, des analyses et des vérifications.
 
-Toute Cognition ordinaire n'est pas fausse, et tout énoncé portant l'étiquette scientifique n'est pas fiable. La fiabilité doit être évaluée sur la base de la méthode et des preuves réelles.
+La cognition ordinaire n’est pas toujours fausse, et un énoncé présenté comme scientifique n’est pas toujours fiable. La fiabilité doit être évaluée sur la base de la méthode et des preuves réelles.
 
-### 6.9. Cognition de soi et Cognition du monde
+### 6.9. Cognition de soi et cognition du monde
 
-La Cognition du monde est orientée vers les Objets et les phénomènes extérieurs au Sujet.
+La cognition du monde est orientée vers les objets et les phénomènes extérieurs au sujet.
 
-La Cognition de soi est orientée vers le corps, l'état, les émotions, les pensées, les souvenirs, les actions et la position du Sujet lui-même dans les Relations.
+La cognition de soi est orientée vers le corps, l'état, les émotions, les pensées, les souvenirs, les actions et la position du sujet lui-même dans les relations.
 
-Ces deux aspects interagissent l'un avec l'autre. La compréhension de soi peut aider l'être humain à ajuster son action ; la compréhension du monde aide l'être humain à s'évaluer lui-même dans un contexte plus large.
+Ces deux aspects interagissent l'un avec l'autre. La compréhension de soi peut aider l'être humain à ajuster son action ; la compréhension du monde l’aide à se situer dans un contexte plus large.
 
-### 6.10. Différences entre Cognition, conscience et expérience subjective
+### 6.10. Différences entre cognition, conscience et expérience subjective
 
 Ces trois concepts sont liés mais non identiques.
 
@@ -644,11 +644,11 @@ Ces trois concepts sont liés mais non identiques.
 
 **Conscience (Consciousness) :** terme employé de nombreuses manières en philosophie et en science, généralement lié à l'état de veille, à la connaissance ou à l'expérience à caractère subjectif.
 
-**Expérience subjective (Subjective Experience) :** aspect selon lequel un état est vécu du point de vue du Sujet lui-même, par exemple la sensation de douleur, la couleur perçue ou une émotion.
+**Expérience subjective (Subjective Experience) :** aspect selon lequel un état est vécu du point de vue du sujet lui-même, par exemple la sensation de douleur, la couleur perçue ou une émotion.
 
-Certains processus cognitifs peuvent se dérouler sans être pleinement connus du Sujet. D'autre part, la nature et les conditions d'apparition de l'expérience subjective demeurent un problème de recherche ouvert.
+Certains processus cognitifs peuvent se dérouler sans être pleinement connus du sujet. D'autre part, la nature et les conditions d'apparition de l'expérience subjective demeurent un problème de recherche ouvert.
 
-Il ne faut pas utiliser ces trois termes les uns à la place des autres.
+Ces trois termes ne sont pas interchangeables.
 
 ---
 ## 7. La cognition, l'adaptation et l'évolution des êtres vivants
@@ -663,7 +663,7 @@ L'être vivant agit aussi en retour sur l'environnement par son métabolisme, se
 
 Cette relation crée un système d'interaction bidirectionnel entre l'être vivant et l'environnement.
 
-### 7.2. La sensibilité, la régulation et le maintien de l'état vivant
+### 7.2. La réactivité, la régulation et le maintien de l’état vivant
 
 Un être vivant doit maintenir certaines conditions internes dans des limites appropriées pour continuer à fonctionner.
 
@@ -692,7 +692,7 @@ L'apprentissage permet à certains êtres vivants de modifier leur comportement 
 
 Par exemple, un animal peut mémoriser l'emplacement d'une source de nourriture, reconnaître un danger ou modifier sa stratégie de recherche de nourriture après de nombreux essais.
 
-L'apprentissage fait que le comportement ne dépend pas entièrement de réactions fixes. Il crée une capacité d'ajustement flexible aux conditions de l'environnement.
+Grâce à l’apprentissage, le comportement ne dépend pas entièrement de réactions fixes et peut s’ajuster avec souplesse aux conditions de l’environnement.
 
 Cependant, la capacité d'apprentissage diffère beaucoup selon les espèces. Il ne faut pas en déduire que tous les êtres vivants possèdent la mémoire, l'apprentissage ou la conscience selon un même mécanisme.
 
@@ -717,7 +717,7 @@ La cognition chez les animaux est étudiée à travers de nombreuses capacités 
 - Résoudre des problèmes.
 - Utiliser des outils.
 - Apprendre socialement.
-- Communiquer et coordonner.
+- Communiquer et se coordonner.
 - Planifier dans certaines situations.
 
 Ces capacités sont réparties de manière inégale entre les espèces et ne se développent pas nécessairement en même temps.
@@ -749,7 +749,7 @@ Lorsqu'on étudie la cognition chez les êtres vivants, il faut distinguer :
 
 Ces niveaux peuvent être liés les uns aux autres, mais ils ne peuvent pas être confondus.
 
-CarboEvera privilégie la description des mécanismes étayés par des preuves avant d'utiliser des concepts à forte implication tels que la conscience, l'émotion ou la pensée.
+CarboEvera privilégie la description des mécanismes étayés par des preuves avant d’employer des concepts aussi lourds de sens que la conscience, l'émotion ou la pensée.
 
 ---
 
@@ -757,7 +757,7 @@ CarboEvera privilégie la description des mécanismes étayés par des preuves a
 
 L'histoire de la cognition humaine n'est pas seulement l'histoire du développement du cerveau. C'est aussi l'histoire de l'interaction entre la biologie, les outils, le langage, la société, la culture et l'accumulation des connaissances.
 
-### 8.1. La cognition primitive et l'activité de survie
+### 8.1. La cognition des premiers humains et la survie
 
 Dans l'histoire évolutive des ancêtres de l'humanité, la capacité de reconnaître l'environnement a joué un rôle important pour la survie.
 
@@ -771,17 +771,17 @@ Cependant, on ne peut pas déduire avec précision l'ensemble de la vie mentale 
 
 ### 8.2. L'observation de la nature et l'accumulation de l'expérience
 
-L'être humain ancien devait observer les cycles du jour et de la nuit, le temps qu'il fait, les saisons, les sources d'eau, les déplacements des animaux et la croissance des plantes.
+Les premiers humains devaient observer les cycles du jour et de la nuit, le temps qu'il fait, les saisons, les sources d'eau, les déplacements des animaux et la croissance des plantes.
 
-Par l'expérience, l'être humain pouvait former des expériences concernant le moment de chasser, de cueillir, de se déplacer et de choisir un lieu d'habitation.
+Par l’expérience, ils apprenaient à quel moment chasser, cueillir ou se déplacer, et où s’établir.
 
-Ces expériences étaient généralement transmises par l'observation, l'imitation, la pratique et les formes de communication communautaire.
+Ces acquis se transmettaient généralement par l’observation, l’imitation, la pratique et la communication au sein du groupe.
 
-L'expérience n'est pas toujours exacte ni correctement expliquée quant à ses causes. Cependant, elle crée un fondement pratique permettant à l'être humain de reconnaître les régularités répétées et de construire des connaissances initiales sur l'environnement.
+L’expérience n’est pas toujours exacte, et ses causes ne sont pas toujours bien comprises. Cependant, elle crée un fondement pratique permettant à l'être humain de reconnaître les régularités répétées et de construire des connaissances initiales sur l'environnement.
 
 ### 8.3. Les outils, le travail et le développement de la capacité de penser
 
-La fabrication et l'utilisation d'outils créent une extension importante dans la relation entre l'être humain et l'environnement.
+La fabrication et l'utilisation d'outils ont profondément élargi la relation entre l’être humain et l’environnement.
 
 Pour fabriquer un outil, l'être humain doit reconnaître les propriétés des matériaux, imaginer la forme souhaitée, choisir une méthode de façonnage et évaluer le résultat de l'utilisation.
 
@@ -821,7 +821,7 @@ Cette capacité soutient :
 
 La pensée abstraite n'est pas séparée de l'expérience réelle. Elle se développe par la combinaison de la perception, du langage, de la mémoire, de l'activité sociale et de la capacité de raisonnement.
 
-### 8.6. L'agriculture, la sédentarisation et les connaissances communautaires
+### 8.6. L’agriculture, la sédentarisation et les connaissances collectives
 
 Le développement de l'agriculture et des communautés sédentaires a profondément modifié les conditions de vie de l'être humain.
 
@@ -847,7 +847,7 @@ L'écriture crée un moyen de conserver l'information plus durable que la seule 
 
 Les plus anciens systèmes d'écriture connus sont apparus presque à la même époque en Mésopotamie et en Égypte, vers la fin du IVe millénaire avant notre ère, dans des contextes sociaux et historiques distincts.
 
-Au départ, de nombreuses formes d'enregistrement étaient liées à la gestion des marchandises, des biens, de la production et des activités administratives. Au fil du temps, l'écriture a développé la capacité de consigner le langage, les textes, l'histoire, les connaissances et les systèmes de pensée.
+Au départ, de nombreux écrits étaient liés à la gestion des marchandises, des biens, de la production et des activités administratives. Au fil du temps, l'écriture a développé la capacité de consigner le langage, les textes, l'histoire, les connaissances et les systèmes de pensée.
 
 L'écriture crée un changement important : les connaissances peuvent être conservées en dehors de la mémoire individuelle, transmises à travers la distance géographique et héritées à travers de nombreuses générations.
 
@@ -860,9 +860,9 @@ Elle crée aussi les conditions permettant de comparer différents enregistremen
 - Comment le monde s'est-il formé et comment fonctionne-t-il ?
 - Qu'est-ce qui existe réellement ?
 - Que peut connaître l'être humain ?
-- Qu'est-ce qui crée la cause et l'effet ?
+- Qu’est-ce qui fait qu’une chose en cause une autre ?
 - Qu'est-ce que le vrai, le faux, le bien et le mal ?
-- Quelle est la place et la responsabilité de l'être humain dans le monde ?
+- Quelles sont la place et la responsabilité de l’être humain dans le monde ?
 
 Ces questions sont étudiées dans de nombreuses traditions de pensée.
 
@@ -907,23 +907,23 @@ La science moderne met de plus en plus l'accent sur :
 
 Il ne s'agit pas d'un remplacement complet des connaissances antérieures, mais d'un processus d'héritage, d'ajustement et de réorganisation des méthodes de recherche.
 
-### 8.11. La science interdisciplinaire, la technologie numérique, les grandes données et l'intelligence artificielle
+### 8.11. La science interdisciplinaire, le numérique, les mégadonnées et l’intelligence artificielle
 
 Au cours des siècles récents, la science s'est fortement développée dans le sens de la spécialisation et de l'interdisciplinarité.
 
 La physique, la chimie, la biologie, la géologie, l'astronomie, la psychologie, les sciences sociales et de nombreuses autres disciplines ont développé des méthodes spécialisées.
 
-L'apparition de l'ordinateur et de la technologie numérique a élargi la capacité de collecter, de stocker, de traiter et d'analyser les données.
+L’apparition de l’ordinateur et du numérique a élargi la capacité de collecter, de stocker, de traiter et d'analyser les données.
 
 Des technologies telles que les télescopes modernes, les microscopes électroniques, le séquençage des gènes, les accélérateurs de particules, la simulation numérique et l'intelligence artificielle aident l'être humain à étudier des systèmes de grande échelle et d'une grande complexité.
 
-Cependant, les grandes données ne sont pas automatiquement synonymes de connaissances justes. Les algorithmes peuvent découvrir des motifs, mais ils peuvent aussi créer des résultats biaisés si les données, les hypothèses ou les méthodes ne sont pas appropriées.
+Cependant, les mégadonnées ne sont pas synonymes de connaissances justes. Les algorithmes peuvent découvrir des motifs, mais ils peuvent aussi créer des résultats biaisés si les données, les hypothèses ou les méthodes ne sont pas appropriées.
 
 L'intelligence artificielle peut soutenir certaines activités cognitives de l'être humain telles que la recherche, la classification, le résumé, la prévision et la simulation. Mais la capacité de traitement de l'information d'un système ne prouve pas automatiquement qu'il possède une expérience subjective ou une conscience.
 
 ### 8.12. La cognition humaine face aux questions non encore explorées
 
-Le développement des connaissances ne fait pas que toutes les questions soient résolues. Au contraire, chaque nouvelle découverte ouvre souvent de nouvelles questions.
+Le progrès des connaissances ne résout pas toutes les questions. Au contraire, chaque nouvelle découverte ouvre souvent de nouvelles questions.
 
 L'être humain étudie encore :
 
@@ -936,7 +936,7 @@ L'être humain étudie encore :
 - La relation entre la biologie, la cognition et l'environnement.
 - Les systèmes sociaux et écologiques complexes.
 
-Un système de connaissances mûr n'est pas un système qui déclare tout savoir, mais un système qui sait distinguer ce qui a été établi, ce qui reste incertain et ce qui doit continuer à être vérifié.
+Un système de connaissances mûr n'est pas un système qui déclare tout savoir, mais un système qui sait distinguer ce qui a été établi, ce qui reste incertain et ce qui reste à vérifier.
 
 ---
 
@@ -946,7 +946,7 @@ Un système de connaissances mûr n'est pas un système qui déclare tout savoir
 
 L'information désigne les données, les signaux ou les contenus qui peuvent être reçus et utilisés dans un système.
 
-Cependant, avoir de l'information n'est pas synonyme de comprendre cette information.
+Cependant, disposer d’une information ne veut pas dire la comprendre.
 
 Une personne peut lire une formule de physique sans encore comprendre la signification des grandeurs ; elle peut collecter des données sur un phénomène sans encore déterminer la relation entre les variables.
 
@@ -958,7 +958,7 @@ L'expérience vécue désigne ce que le sujet traverse directement ou indirectem
 
 L'expérience acquise désigne les connaissances, les compétences ou les tendances à agir qui se forment et s'accumulent à travers l'expérience vécue, l'entraînement et l'observation.
 
-Toutes les expériences vécues ne deviennent pas une expérience acquise utile. Une expérience vécue peut être oubliée, mal comprise ou ne pas être tirée en leçon.
+Toutes les expériences vécues ne deviennent pas une expérience acquise utile. Une expérience vécue peut être oubliée ou mal comprise, ou l’on peut n’en tirer aucune leçon.
 
 La réflexion et l'évaluation des résultats aident à transformer l'expérience vécue en une expérience acquise de plus grande valeur.
 
@@ -966,9 +966,9 @@ La réflexion et l'évaluation des résultats aident à transformer l'expérienc
 
 Lorsqu'il dispose de nombreuses expériences, le sujet peut comparer les cas pour reconnaître les points communs, les différences et les relations qui se répètent.
 
-À partir de là, l'être humain peut former des jugements généralisés.
+À partir de là, l’être humain peut formuler des généralisations.
 
-Cependant, généraliser à partir de quelques cas ne suffit pas à prouver une régularité universelle. Il faut examiner l'étendue de l'observation, les conditions d'apparition, les cas d'exception et les autres explications possibles.
+Cependant, généraliser à partir de quelques cas ne suffit pas à prouver une régularité universelle. Il faut examiner l'étendue de l'observation, les conditions d’apparition, les exceptions et les autres explications possibles.
 
 ### 9.4. De l'observation à l'hypothèse
 
@@ -1010,9 +1010,9 @@ L'héritage aide à réduire le coût de la redécouverte, mais il exige aussi u
 
 Les connaissances se développent lorsqu'elles sont utilisées, mises à l'épreuve, élargies et ajustées dans de nouvelles conditions.
 
-### 9.8. La relation entre la cognition individuelle et les connaissances communautaires
+### 9.8. La relation entre la cognition individuelle et les connaissances collectives
 
-Un individu peut former sa propre compréhension par l'expérience et la recherche. Cependant, les connaissances communautaires exigent des mécanismes de partage et d'évaluation.
+Un individu peut former sa propre compréhension par l'expérience et la recherche. Cependant, les connaissances collectives exigent des mécanismes de partage et d'évaluation.
 
 Dans la science, ces mécanismes comprennent la publication des recherches, l'évaluation par les pairs, la vérification indépendante, la reproduction des résultats et l'intégration des preuves de nombreux groupes de recherche.
 
@@ -1022,7 +1022,7 @@ La communauté scientifique n'atteint pas toujours immédiatement un consensus. 
 
 Lorsque de nouvelles preuves apparaissent, une partie des connaissances peut être complétée, ajustée ou remplacée.
 
-Parfois, le changement ne réside pas seulement dans une conclusion isolée, mais affecte aussi la manière de classer les objets, de poser les questions ou le modèle d'explication.
+Parfois, le changement ne réside pas seulement dans une conclusion isolée, mais touche aussi la manière de classer les objets et de poser les questions, ou le modèle explicatif lui-même.
 
 Le développement des connaissances peut donc se dérouler sous de nombreuses formes :
 
@@ -1044,11 +1044,11 @@ C'est le fondement sur lequel CarboEvera considère les connaissances comme un s
 
 **Le fait (Fact)**, dans le cadre de cet article, désigne un événement ou un état qui existe réellement ou s'est réellement produit, et qui peut être déterminé selon des conditions et une limite spécifiques.
 
-**La croyance (Belief)** est l'acceptation ou le fait de considérer qu'un jugement donné est juste.
+**La croyance (Belief)** consiste à accepter un énoncé ou à le tenir pour vrai.
 
 **La compréhension (Understanding)** est la capacité de saisir le contenu, les relations ou le mécanisme d'une question à un certain degré.
 
-Une personne peut croire un jugement alors que ce jugement est faux. Une personne peut parvenir par hasard à une conclusion juste sans fondement suffisamment solide. C'est pourquoi une croyance juste n'équivaut pas automatiquement à des connaissances fiables.
+Une personne peut croire à un énoncé faux. Une personne peut parvenir par hasard à une conclusion juste sans fondement suffisamment solide. C'est pourquoi une croyance juste n'équivaut pas automatiquement à des connaissances fiables.
 
 ### 10.2. L'objectivité et la subjectivité dans la cognition
 
@@ -1066,7 +1066,7 @@ Une compréhension doit être évaluée selon de nombreux critères :
 
 - **La précision :** le degré de correspondance entre la description et l'objet dans une limite déterminée.
 - **La complétude :** le degré de couverture des aspects importants de la question.
-- **La cohérence :** la correspondance entre les contenus et les arguments dans un système.
+- **La cohérence :** l’accord entre les contenus et les arguments d’un système.
 - **La capacité d'explication :** le degré auquel sont expliqués les phénomènes et les relations concernés.
 - **La capacité de prévision :** le degré auquel sont formulées des prévisions correspondant aux résultats observés dans des conditions déterminées.
 - **La capacité de vérification :** le degré auquel elle peut être évaluée par des preuves et des méthodes appropriées.
@@ -1096,7 +1096,7 @@ Il faut éviter deux erreurs :
 Il existe de nombreuses approches :
 
 - La conception de la correspondance : un énoncé est vrai lorsqu'il correspond à la réalité qu'il décrit.
-- La conception de la cohérence : elle met l'accent sur la correspondance d'un énoncé au sein d'un système de croyances ou de propositions.
+- La conception de la cohérence : elle met l’accent sur l’accord d’un énoncé avec un système de croyances ou de propositions.
 - La conception pragmatiste : elle prête attention au rôle de l'enquête, de la pratique et des conséquences dans l'évaluation des croyances.
 - D'autres points de vue : ils examinent le rôle du discours, des conditions de cognition, des conventions ou du contexte.
 
@@ -1108,7 +1108,7 @@ Au niveau pratique, l'évaluation d'un énoncé doit déterminer clairement son 
 
 La cognition peut être fausse en raison des limites des sens, de données incomplètes, d'une mémoire biaisée, d'un raisonnement insuffisamment rigoureux ou de l'influence des préjugés.
 
-La possibilité d'erreur ne rend pas la cognition inutile. Elle pose l'exigence d'avoir des méthodes de vérification et d'ajustement.
+La possibilité d'erreur ne rend pas la cognition inutile. Elle impose de disposer de méthodes de vérification et d’ajustement.
 
 Un bon système de cognition doit avoir la capacité de :
 
@@ -1131,7 +1131,7 @@ Il faut distinguer les degrés de certitude plutôt que de considérer tous les 
 
 ### 10.8. La relation entre la justesse et le domaine d'application de la compréhension
 
-Un jugement peut être juste dans une condition et ne pas l'être dans une autre condition.
+Un énoncé peut être juste dans certaines conditions et ne pas l’être dans d’autres.
 
 Par exemple, un modèle physique peut très bien décrire le mouvement dans une certaine limite, mais ne pas suffire à expliquer des phénomènes à une autre échelle ou dans d'autres conditions.
 
@@ -1144,7 +1144,7 @@ C'est pourquoi une conclusion doit être associée à :
 - La méthode de collecte des preuves.
 - Le degré d'incertitude.
 
-CarboEvera n'évalue pas la justesse seulement par le fait qu'un jugement semble raisonnable ou qu'il recueille l'accord de nombreuses personnes. Il faut examiner sur quel fondement il repose et s'il correspond ou non à la limite réelle.
+CarboEvera n'évalue pas la justesse seulement par le fait qu'un jugement semble raisonnable ou qu'il recueille l'accord de nombreuses personnes. Il faut examiner sur quoi il se fonde et s’il reste valable dans son domaine d’application réel.
 
 ---
 
@@ -1176,13 +1176,13 @@ L'état psychologique, le niveau de stress, la motivation et l'attente peuvent i
 
 Cela ne signifie pas que l'émotion crée toujours un biais. L'émotion joue aussi un rôle important dans l'orientation de l'action et l'évaluation de la signification de l'expérience.
 
-### 11.4. L'expérience et le capital de connaissances préexistant
+### 11.4. L’expérience et les connaissances préalables
 
 L'expérience aide le sujet à reconnaître les situations familières et à traiter l'information plus rapidement.
 
 Cependant, l'expérience ancienne peut devenir une source de biais lorsque le sujet applique une explication familière à une situation nouvelle sans en vérifier les conditions.
 
-Le capital de connaissances préexistant soutient à la fois la cognition et peut limiter la capacité à envisager d'autres explications.
+Les connaissances préalables soutiennent la cognition, mais peuvent aussi limiter la capacité à envisager d'autres explications.
 
 ### 11.5. Le langage, la culture et l'environnement social
 
@@ -1198,7 +1198,7 @@ Cependant, il ne faut pas penser que le langage ou la culture détermine entièr
 
 Les conditions économiques, l'éducation, la technologie et le contexte historique influencent les possibilités d'accès aux connaissances.
 
-Une communauté peut développer fortement un domaine de recherche parce qu'elle dispose de besoins, de ressources et de conditions appropriés.
+Une communauté peut développer fortement un domaine de recherche parce qu’elle en a le besoin, les ressources et les conditions favorables.
 
 La différence de conditions ne reflète pas une hiérarchie fixe de la capacité cognitive entre les communautés.
 
@@ -1243,7 +1243,7 @@ Ces limites doivent être considérées comme des questions de recherche, et non
 
 Les sens peuvent créer une expérience qui ne reflète pas avec exactitude le stimulus extérieur.
 
-L'hallucination est une expérience perceptive qui se produit sans stimulus correspondant de la manière habituelle ; l'illusion est une interprétation biaisée ou transformée d'un stimulus réel.
+L’hallucination est une expérience perceptive sans stimulus extérieur correspondant ; l’illusion est une perception déformée d’un stimulus réel.
 
 Ces phénomènes montrent que l'expérience sensorielle n'est pas toujours une copie exacte de l'objet.
 
@@ -1262,12 +1262,12 @@ C'est pourquoi le souvenir individuel doit être distingué des preuves indépen
 Par exemple :
 
 - Le biais de confirmation : privilégier les informations correspondant aux croyances préexistantes.
-- Le biais de disponibilité : évaluer la probabilité d'apparition sur la base du degré de facilité à se souvenir des exemples.
-- L'effet d'ancrage : être influencé de manière excessive par l'information apparue au départ.
-- Le biais du survivant : observer seulement les cas de réussite en laissant de côté les cas d'échec.
+- Le biais de disponibilité : juger de la probabilité d’un événement d’après la facilité avec laquelle des exemples viennent à l’esprit.
+- L'effet d'ancrage : se laisser trop influencer par la première information reçue.
+- Le biais du survivant : n’observer que les réussites en laissant de côté les échecs.
 - L'effet de halo : laisser une caractéristique saillante influencer l'évaluation globale.
 
-Les biais ne signifient pas que l'être humain pense toujours de manière fausse. Ce sont des tendances qui peuvent apparaître dans des conditions déterminées et qui doivent être reconnues.
+L’existence de ces biais ne signifie pas que l’être humain se trompe toujours. Ce sont des tendances qui peuvent apparaître dans des conditions déterminées et qui doivent être reconnues.
 
 ### 12.4. Les préjugés et les croyances figées
 
@@ -1275,7 +1275,7 @@ Les préjugés sont des évaluations ou des conceptions formées avant de dispos
 
 Les croyances figées peuvent amener le sujet à rejeter les preuves contraires ou à interpréter toutes les données selon un modèle préexistant.
 
-Conserver un point de vue n'est pas toujours faux. Le problème apparaît lorsque le sujet n'est plus disposé à examiner les preuves et les conditions réelles.
+Rester fidèle à un point de vue n’est pas toujours une erreur. Le problème apparaît lorsque le sujet n'est plus disposé à examiner les preuves et les conditions réelles.
 
 ### 12.5. Les sophismes et le raisonnement invalide
 
@@ -1284,9 +1284,9 @@ Les sophismes sont des erreurs ou des manières d'argumenter qui semblent convai
 Par exemple :
 
 - Attaquer la personne au lieu d'examiner l'argument.
-- S'appuyer sur le grand nombre pour affirmer qu'une chose est juste.
+- Invoquer l’opinion du plus grand nombre pour affirmer qu’une chose est juste.
 - Substituer un concept à un autre.
-- Créer un faux choix.
+- Présenter un faux dilemme.
 - Généraliser de manière excessive à partir de quelques cas.
 - Confondre la succession dans le temps avec la relation de cause à effet.
 
@@ -1304,7 +1304,7 @@ Par exemple, le fait que deux grandeurs augmentent en même temps ne suffit pas 
 
 Une conclusion peut être fausse lorsqu'elle est tirée d'un échantillon d'observation trop petit, non représentatif ou comprenant seulement des cas favorables.
 
-Pour généraliser, il faut examiner la manière de choisir l'échantillon, l'étendue de l'observation, les conditions d'apparition et les cas d'exception.
+Pour généraliser, il faut examiner la manière de choisir l'échantillon, l'étendue de l'observation, les conditions d’apparition et les exceptions.
 
 ### 12.8. La confusion entre l'hypothèse, la spéculation et la conclusion
 
@@ -1316,11 +1316,11 @@ La conclusion est un jugement formulé après le processus d'évaluation des pre
 
 Il ne faut pas présenter une hypothèse comme un fait déjà prouvé, ni considérer une question non encore expliquée comme une preuve en faveur d'une explication arbitraire.
 
-### 12.9. L'influence de la désinformation et de la manipulation de la cognition
+### 12.9. L’influence de la désinformation et de la manipulation cognitive
 
 La désinformation peut être diffusée par des contenus falsifiés, des images retouchées, des citations hors contexte ou des manières de présenter destinées à induire en erreur.
 
-Les plateformes numériques peuvent accélérer la diffusion de l'information et faire que les utilisateurs soient exposés de manière répétée à des contenus semblables.
+Les plateformes numériques peuvent accélérer la diffusion de l'information et exposer les utilisateurs de manière répétée à des contenus semblables.
 
 Pour évaluer l'information, il faut vérifier la source, le moment, le contexte, les preuves originales et la confirmation par des sources indépendantes.
 
@@ -1337,7 +1337,7 @@ Quelques principes pratiques :
 7. Utiliser de nombreuses méthodes ou sources indépendantes lorsque c'est approprié.
 8. Consigner le degré d'incertitude.
 9. Être disposé à modifier son point de vue.
-10. Ne pas confondre la confiance en soi avec la précision.
+10. Ne pas confondre assurance et exactitude.
 
 ---
 ## 13. La cognition sous l'angle des écoles philosophiques
@@ -1402,7 +1402,7 @@ Dans la tradition de Hegel, de Marx et d'autres penseurs, la cognition est étud
 
 L'apport de l'approche dialectique est de souligner l'étude de l'objet dans ses conditions, ses relations et ses processus, au lieu d'examiner seulement des états isolés.
 
-CarboEvera accueille la valeur de la pensée relationnelle et processuelle, tout en exigeant que chaque généralisation soit distinguée des mécanismes spécialisés concrets. Il ne faut pas supposer par défaut que tout phénomène traverse une seule et même séquence de transformation.
+CarboEvera reconnaît la valeur de la pensée relationnelle et processuelle, tout en exigeant que chaque généralisation soit distinguée des mécanismes spécialisés concrets. Il ne faut pas supposer par défaut que tout phénomène traverse une seule et même séquence de transformation.
 
 ### 13.7. La phénoménologie et l'expérience subjective
 
@@ -1461,17 +1461,17 @@ Dans le bouddhisme, la cognition est analysée à travers de nombreux systèmes 
 
 Un système important est celui des **Cinq Agrégats**, qui comprend :
 
-- **Forme (Sắc) :** la dimension matérielle et corporelle.
-- **Sensation (Thọ) :** la sensation agréable, désagréable ou neutre.
-- **Perception (Tưởng) :** la reconnaissance, l'enregistrement et la formation d'une représentation de l'objet.
-- **Formations (Hành) :** les activités psychiques et les tendances formatrices.
-- **Conscience (Thức) :** la connaissance ou la distinction de l'objet dans les conditions correspondantes.
+- **Forme (rūpa) :** la dimension matérielle et corporelle.
+- **Sensation (vedanā) :** la sensation agréable, désagréable ou neutre.
+- **Perception (saṃjñā) :** la reconnaissance, l'enregistrement et la formation d'une représentation de l'objet.
+- **Formations (saṃskāra) :** les activités psychiques et les tendances formatrices.
+- **Conscience (vijñāna) :** la connaissance ou la distinction de l'objet dans les conditions correspondantes.
 
 Les Cinq Agrégats ne doivent pas être compris comme cinq parties physiques séparées, mais comme une manière d'analyser les dimensions qui constituent l'expérience humaine selon la tradition bouddhique.
 
-La **production conditionnée (Duyên khởi, Dependent Origination)** souligne que les phénomènes naissent et existent en dépendance de causes, de conditions et de relations. La cognition n'apparaît pas non plus de manière isolée, mais elle est liée aux sens, à l'objet, aux conditions du contact et aux activités psychiques.
+La **production conditionnée (pratītyasamutpāda)** souligne que les phénomènes naissent et existent en dépendance de causes, de conditions et de relations. La cognition n'apparaît pas non plus de manière isolée, mais elle est liée aux sens, à l'objet, aux conditions du contact et aux activités psychiques.
 
-L'**ignorance (Vô minh, Ignorance)** n'est pas seulement un manque d'information. Dans de nombreuses traditions bouddhiques, elle est liée au fait de ne pas voir clairement la nature des phénomènes, ce qui donne naissance à l'attachement et aux jugements erronés.
+L'**ignorance (avidyā)** n'est pas seulement un manque d'information. Dans de nombreuses traditions bouddhiques, elle est liée au fait de ne pas voir clairement la nature des phénomènes, ce qui donne naissance à l'attachement et aux jugements erronés.
 
 L'apport important du bouddhisme est l'analyse de l'expérience, de la transformation des états psychiques, du rôle des conditions et de la possibilité d'observer l'activité cognitive.
 
@@ -1491,9 +1491,9 @@ Il ne faut pas transformer le concept de Tao en une entité physique ou en une f
 
 ### 14.3. Le confucianisme : l'apprentissage, la pensée, la pratique et le perfectionnement de soi
 
-Le confucianisme place l'apprentissage et le perfectionnement de soi à une place importante dans la formation de l'être humain et de l'ordre social.
+Le confucianisme accorde une place importante à l’apprentissage et au perfectionnement de soi dans la formation de l'être humain et de l'ordre social.
 
-La connaissance ne vise pas seulement à savoir des informations ; elle doit aussi s'exprimer dans la conduite, la responsabilité et la pratique morale.
+La connaissance ne consiste pas seulement à détenir des informations ; elle doit aussi s'exprimer dans la conduite, la responsabilité et la pratique morale.
 
 Dans la tradition confucéenne, l'apprentissage, la réflexion, l'observation, les questions et les réponses ainsi que la pratique sont étroitement liés.
 
@@ -1521,7 +1521,7 @@ Il ne faut pas regrouper toutes les écoles hindoues en un seul point de vue ni 
 
 Dans le christianisme, la cognition et la connaissance sont souvent discutées dans le rapport entre la raison, l'expérience, la foi et la révélation.
 
-De nombreuses traditions théologiques soutiennent que la raison a un rôle dans l'étude du monde, l'analyse des arguments et la recherche des questions concernant l'être humain et Dieu.
+De nombreuses traditions théologiques soutiennent que la raison a un rôle dans l'étude du monde, l’analyse des arguments et l’examen des questions concernant l’être humain et Dieu.
 
 La foi appartient au domaine de la religion et de la théologie, avec des modes d'établissement des croyances différents de la méthode empirique des sciences naturelles.
 
@@ -1531,7 +1531,7 @@ CarboEvera reconnaît le rôle historique et philosophique de ces points de vue,
 
 ### 14.6. L'islam : la connaissance, la raison, la réflexion et la foi
 
-Dans de nombreuses traditions islamiques, la connaissance est considérée comme une valeur importante liée à l'apprentissage, à la réflexion et à la recherche du monde.
+Dans de nombreuses traditions islamiques, la connaissance est considérée comme une valeur importante liée à l’apprentissage, à la réflexion et à l’étude du monde.
 
 La raison, l'observation et la recherche ont joué un rôle dans de nombreux domaines de la philosophie, des mathématiques, de l'astronomie, de la médecine et des sciences naturelles dans l'histoire de la civilisation islamique.
 
@@ -1766,11 +1766,11 @@ Les questions encore débattues comprennent :
 - Les mécanismes de formation de l'expérience subjective.
 - Le rapport entre l'activité du cerveau et la conscience.
 - La capacité cognitive des systèmes artificiels.
-- Le critère pour déterminer qu'un système comprend réellement ou qu'il simule seulement un comportement de compréhension.
+- Le critère permettant de dire si un système comprend réellement ou s’il simule seulement la compréhension.
 
-Ces questions doivent être présentées selon l'état des preuves et le point de vue de chaque domaine.
+Sur chacune de ces questions, l’état des preuves et les points de vue des disciplines diffèrent encore.
 
-### 17.5. Les questions à étudier dans des termes distincts
+### 17.5. Les termes étudiés séparément
 
 Pour éviter que le concept de Cognition ne devienne trop large, CarboEvera consacre des articles Wiki distincts aux termes ayant un contenu spécialisé :
 
@@ -1800,7 +1800,7 @@ Lorsqu'apparaissent de nouvelles preuves ou de nouvelles approches scientifiques
 - Clarifier les critères de distinction.
 - Ajuster la formulation.
 - Ajouter les formes de cognition qui ont été étudiées.
-- Séparer un contenu pour en faire un terme spécialisé.
+- Détacher une partie du contenu pour en faire un terme spécialisé.
 - Mettre à jour l'état des questions encore débattues.
 
 Tout changement doit avoir une raison, des preuves ou un argument clair, et être consigné dans l'historique de la définition.
@@ -1817,15 +1817,15 @@ La cognition s'oriente vers la réalité ; elle ne crée pas l'ensemble de la r�
 
 ### Principe 2. Distinguer le sujet et l'objet
 
-Déterminer clairement qui, ou quel système, est en train de connaître, quel objet est étudié et dans quelles conditions.
+Déterminer clairement quelle personne ou quel système connaît, quel objet est étudié et dans quelles conditions.
 
 Ne pas confondre l'observateur avec l'objet observé, ni l'instrument de collecte de données avec le phénomène réel.
 
 ### Principe 3. Respecter les preuves
 
-Ne pas identifier la croyance, la supposition ou l'intuition à une compréhension vérifiée.
+Ne pas confondre la croyance, la supposition ou l’intuition avec une compréhension vérifiée.
 
-Le degré d'affirmation doit correspondre au degré de preuve.
+La force d’une affirmation doit correspondre à celle des preuves.
 
 ### Principe 4. Reconnaître le caractère conditionné
 
@@ -1880,7 +1880,7 @@ Lorsque les preuves changent, la conclusion doit être réexaminée au lieu de d
 
 La cognition n'apparaît pas séparée de l'histoire de la réalité. Elle doit être étudiée dans sa relation avec la matière, la vie, le corps, l'environnement et le développement des systèmes capables de recevoir, de traiter et d'utiliser l'information.
 
-Des systèmes chimiques prébiotiques à la vie primitive, de la sensibilité biologique aux capacités complexes de traitement de l'information, l'histoire naturelle ouvre de nombreuses conditions permettant à différentes formes de cognition de se former et de se développer.
+Des systèmes chimiques prébiotiques à la vie primitive, de la sensibilité biologique aux capacités complexes de traitement de l'information, l’histoire naturelle a réuni les conditions permettant à différentes formes de cognition d’apparaître et de se développer.
 
 Au cours de l'évolution biologique, les organismes développent des mécanismes d'adaptation variés. Certains systèmes sont capables de recevoir des signaux et de réguler leur activité ; de nombreuses espèces animales développent la mémoire, l'apprentissage, la perception et des comportements flexibles ; les êtres humains développent en outre le langage, la pensée symbolique, le raisonnement abstrait et la capacité de mener des recherches systématiques.
 
@@ -1898,7 +1898,7 @@ CarboEvera considère la cognition comme un processus conditionné, limité, sus
 
 **Cognition → Concept → Définition → Classification → Modèle.**
 
-Il ne s'agit pas d'une chaîne d'activités fermée ni d'un processus qui se déroulerait uniquement dans un seul sens. Les concepts, les définitions, les classifications et les modèles peuvent revenir orienter la cognition, être éprouvés par de nouvelles preuves et être ajustés lorsque cela est nécessaire.
+Il ne s'agit pas d'une chaîne d'activités fermée ni d'un processus qui se déroulerait uniquement dans un seul sens. Les concepts, les définitions, les classifications et les modèles peuvent à leur tour orienter la cognition, être mis à l’épreuve par de nouvelles preuves et être ajustés lorsque cela est nécessaire.
 
 L'objectif n'est pas de créer un système terminologique immuable, mais de construire une structure de connaissances cohérente, capable d'établir des liens, vérifiable et susceptible de se développer.
 
@@ -1925,7 +1925,7 @@ L'objectif n'est pas de créer un système terminologique immuable, mais de cons
 | THINKING | Pensée | Traitement et organisation de l'information pour former des idées |
 | REASONING | Raisonnement | Dérivation d'une conclusion à partir de prémisses et de preuves |
 | IMAGINATION | Imagination | Formation de représentations sans que l'objet soit présent |
-| CONSCIOUSNESS | Conscience | État de connaissance ou d'expérience subjective |
+| CONSCIOUSNESS | Conscience | État d’éveil, de prise de conscience ou d’expérience subjective |
 | KNOWLEDGE | Connaissance | Compréhension formée et accumulée |
 | TRUTH | Vérité | Question de l'exactitude d'une affirmation |
 | CONCEPT | Concept | Unité de pensée servant à reconnaître et à généraliser |
@@ -1933,7 +1933,7 @@ L'objectif n'est pas de créer un système terminologique immuable, mais de cons
 | CLASSIFICATION | Classification | Organisation des objets selon des critères |
 | MODEL | Modèle | Représentation sélective d'un objet et de ses relations |
 
-### Termes à développer en articles Wiki distincts
+### Termes ayant leur propre portée
 
 - INFORMATION — Information.
 - SENSATION — Sensation.
@@ -1945,7 +1945,7 @@ L'objectif n'est pas de créer un système terminologique immuable, mais de cons
 - KNOWLEDGE — Connaissance.
 - TRUTH — Vérité.
 
-Ces termes doivent avoir leur propre définition et leur propre champ afin d'éviter que l'article sur la cognition ne devienne un système englobant trop de contenus qui ne se situent pas au même niveau.
+Chacun de ces termes a sa propre définition et sa propre portée. L’article sur la cognition montre comment ils sont liés, sans chercher à tous les traiter.
 
 ---
 
@@ -1980,7 +1980,7 @@ Ces termes doivent avoir leur propre définition et leur propre champ afin d'év
 - Privilégier les travaux de recherche académiques, les articles de synthèse scientifique et les sources provenant d'organismes de recherche réputés.
 - Distinguer les documents originaux des documents d'interprétation.
 - Indiquer clairement l'année de publication et la version lors de l'utilisation de sources en ligne.
-- Ne pas utiliser un seul travail pour affirmer une question encore débattue.
+- Ne pas s’appuyer sur un seul travail pour trancher une question encore débattue.
 - Lorsque les sources présentent des points de vue différents, présenter ces différences et l'état des preuves.
 - Mettre à jour les références lorsque de nouvelles recherches modifient le niveau de compréhension de la question.
 
