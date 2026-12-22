@@ -9,27 +9,30 @@
         combo: "Combo",
         lives: "Lives",
         tapHint: "Tap to shoot — hold Space to keep firing!",
-        shieldText: "Shield down!"
+        shieldText: "Shield down!",
+        bonusGold: "Golden saucer +150", bonusCrystal: "Crystal: rapid fire!", bonusComet: "Comet: double shot!", bonusDrone: "Repair drone: +1 life", bonusCore: "Shield core: shield on!", bonusSat: "Friendly satellite -100!", shieldBlock: "Shield blocked the hit!"
       },
       vi: {
         fireBtn: "BẮN",
         combo: "Chuỗi",
         lives: "Mạng",
         tapHint: "Chạm để bắn — giữ Space để bắn liên tục!",
-        shieldText: "Khiên đã vỡ!"
+        shieldText: "Khiên đã vỡ!",
+        bonusGold: "Đĩa vàng +150", bonusCrystal: "Pha lê: bắn nhanh!", bonusComet: "Sao chổi: đạn đôi!", bonusDrone: "Drone sửa chữa: +1 mạng", bonusCore: "Lõi khiên: bật khiên!", bonusSat: "Vệ tinh bạn -100!", shieldBlock: "Khiên đã chặn cú chạm!"
       },
       fr: {
         fireBtn: "FEU",
         combo: "Combo",
         lives: "Vies",
         tapHint: "Touche pour tirer — maintiens Espace pour tirer en continu !",
-        shieldText: "Bouclier brisé !"
+        shieldText: "Bouclier brisé !",
+        bonusGold: "Soucoupe dorée +150", bonusCrystal: "Cristal : tir rapide !", bonusComet: "Comète : tir double !", bonusDrone: "Drone réparateur : +1 vie", bonusCore: "Noyau : bouclier actif !", bonusSat: "Satellite ami -100 !", shieldBlock: "Le bouclier a bloqué le choc !"
       }
     },
     rules: {
-      en: "<p>Helios and Oxy guard Earth orbit. Blast the falling asteroids and the zigzag saucers before they reach Earth!</p><p><b>Controls:</b> Move with the <b>◀ ▶</b> arrow keys, drag on the canvas, or use the touch buttons. Hold <b>Space</b> or the <b>FIRE</b> button to keep firing — tapping the canvas also fires.</p><p>Big asteroids split into two fragments. Saucers with a glowing ring have a shield and need <b>2 hits</b>. Hits in a row without a missed shot raise your combo up to <b>x5</b>. You have <b>3 lives</b>: an asteroid or saucer that reaches Earth or hits your turret costs one life.</p><p><b>Stars:</b> score 200 for 1 star, 800 for 2 stars, and 2000 for 3 stars.</p>",
-      vi: "<p>Helios và Oxy bảo vệ quỹ đạo Trái Đất. Hãy bắn các thiên thạch rơi và đĩa bay zic-zac trước khi chúng chạm tới Trái Đất!</p><p><b>Điều khiển:</b> Di chuyển bằng phím mũi tên <b>◀ ▶</b>, kéo trên màn hình, hoặc dùng các nút cảm ứng. Giữ phím <b>Space</b> hoặc nút <b>BẮN</b> để bắn liên tục — chạm vào màn hình cũng bắn được.</p><p>Thiên thạch lớn vỡ thành hai mảnh. Đĩa bay có vòng sáng mang khiên chắn và cần <b>2 phát bắn</b>. Bắn trúng liên tiếp mà không hụt phát nào sẽ tăng chuỗi điểm tới <b>x5</b>. Bạn có <b>3 mạng</b>: thiên thạch hay đĩa bay chạm Trái Đất hoặc trúng tháp pháo sẽ mất một mạng.</p><p><b>Sao:</b> đạt 200 điểm được 1 sao, 800 điểm được 2 sao, và 2000 điểm được 3 sao.</p>",
-      fr: "<p>Helios et Oxy gardent l’orbite de la Terre. Détruis les astéroïdes qui tombent et les soucoupes volantes en zigzag avant qu’ils n’atteignent la Terre !</p><p><b>Commandes :</b> déplace-toi avec les flèches <b>◀ ▶</b>, fais glisser ton doigt sur l’écran ou utilise les boutons tactiles. Maintiens <b>Espace</b> ou le bouton <b>FEU</b> pour tirer en continu — toucher l’écran permet aussi de tirer.</p><p>Les gros astéroïdes se brisent en deux fragments. Les soucoupes entourées d’un anneau lumineux ont un bouclier et demandent <b>2 tirs</b>. Enchaîner les tirs sans rater fait grimper ton multiplicateur jusqu’à <b>x5</b>. Tu as <b>3 vies</b> : un astéroïde ou une soucoupe qui atteint la Terre ou touche ta tourelle te coûte une vie.</p><p><b>Étoiles :</b> 200 points pour 1 étoile, 800 points pour 2 étoiles et 2 000 points pour 3 étoiles.</p>"
+      en: "<p>Helios and Oxy guard Earth orbit. Blast the falling asteroids and the zigzag saucers before they reach Earth!</p><p><b>Controls:</b> Move with the <b>◀ ▶</b> arrow keys, drag on the canvas, or use the touch buttons. Hold <b>Space</b> or the <b>FIRE</b> button to keep firing — tapping the canvas also fires.</p><p>Big asteroids split into two fragments. Saucers with a glowing ring have a shield and need <b>2 hits</b>. Hits in a row without a missed shot raise your combo up to <b>x5</b>. You have <b>3 lives</b>: an asteroid or saucer that reaches Earth or hits your turret costs one life.</p><p><b>Bonus flybys:</b> shoot the golden saucer for +150, the crystal for rapid fire, the comet for double shot, the repair drone for +1 life, and the shield core for a temporary shield. Do <b>not</b> shoot the friendly satellite: -100 points and your combo resets.</p><p><b>Stars:</b> score 200 for 1 star, 800 for 2 stars, and 2000 for 3 stars.</p>",
+      vi: "<p>Helios và Oxy bảo vệ quỹ đạo Trái Đất. Hãy bắn các thiên thạch rơi và đĩa bay zic-zac trước khi chúng chạm tới Trái Đất!</p><p><b>Điều khiển:</b> Di chuyển bằng phím mũi tên <b>◀ ▶</b>, kéo trên màn hình, hoặc dùng các nút cảm ứng. Giữ phím <b>Space</b> hoặc nút <b>BẮN</b> để bắn liên tục — chạm vào màn hình cũng bắn được.</p><p>Thiên thạch lớn vỡ thành hai mảnh. Đĩa bay có vòng sáng mang khiên chắn và cần <b>2 phát bắn</b>. Bắn trúng liên tiếp mà không hụt phát nào sẽ tăng chuỗi điểm tới <b>x5</b>. Bạn có <b>3 mạng</b>: thiên thạch hay đĩa bay chạm Trái Đất hoặc trúng tháp pháo sẽ mất một mạng.</p><p><b>Đối tượng thưởng:</b> bắn đĩa vàng được +150, pha lê để bắn nhanh, sao chổi để đạn đôi, drone sửa chữa để +1 mạng, lõi khiên để bật khiên tạm. <b>Đừng</b> bắn vệ tinh bạn: bị trừ 100 điểm và mất chuỗi.</p><p><b>Sao:</b> đạt 200 điểm được 1 sao, 800 điểm được 2 sao, và 2000 điểm được 3 sao.</p>",
+      fr: "<p>Helios et Oxy gardent l’orbite de la Terre. Détruis les astéroïdes qui tombent et les soucoupes volantes en zigzag avant qu’ils n’atteignent la Terre !</p><p><b>Commandes :</b> déplace-toi avec les flèches <b>◀ ▶</b>, fais glisser ton doigt sur l’écran ou utilise les boutons tactiles. Maintiens <b>Espace</b> ou le bouton <b>FEU</b> pour tirer en continu — toucher l’écran permet aussi de tirer.</p><p>Les gros astéroïdes se brisent en deux fragments. Les soucoupes entourées d’un anneau lumineux ont un bouclier et demandent <b>2 tirs</b>. Enchaîner les tirs sans rater fait grimper ton multiplicateur jusqu’à <b>x5</b>. Tu as <b>3 vies</b> : un astéroïde ou une soucoupe qui atteint la Terre ou touche ta tourelle te coûte une vie.</p><p><b>Bonus volants :</b> vise la soucoupe dorée pour +150, le cristal pour le tir rapide, la comète pour le tir double, le drone réparateur pour +1 vie et le noyau pour un bouclier temporaire. Ne tire <b>pas</b> sur le satellite ami : -100 points et combo perdu.</p><p><b>Étoiles :</b> 200 points pour 1 étoile, 800 points pour 2 étoiles et 2 000 points pour 3 étoiles.</p>"
     },
     create: function (ctx) {
       var g = ctx.g, W = ctx.W, H = ctx.H;
@@ -40,6 +43,11 @@
       var spawnT = 0.5, saucerT = 5, fireT = 0, muzzleT = 0;
       var pointerDown = false, pointerX = null;
       var invulnT = 0, shakeT = 0, hintT = 3.5;
+      var bonuses = [], bonusT = 6, bonusBag = [];
+      var rapidT = 0, doubleT = 0, shieldT = 0, toast = null;
+      var reducedMotion = false;
+      try { reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+      var BONUS_KINDS = ["gold", "crystal", "comet", "drone", "core", "sat"];
       var lastLevel = "";
       var EARTH_Y = H - 16;
 
@@ -61,6 +69,9 @@
       }
       function syncHud() {
         var lv = ctx.t("combo") + " x" + mult + " · " + ctx.t("lives") + " " + hearts();
+        if (rapidT > 0) lv += " · ⚡" + Math.ceil(rapidT) + "s";
+        if (doubleT > 0) lv += " · ⫶" + Math.ceil(doubleT) + "s";
+        if (shieldT > 0) lv += " · 🛡" + Math.ceil(shieldT) + "s";
         if (lv !== lastLevel) { lastLevel = lv; ctx.setLevel(lv); }
       }
       function addPoints(n) {
@@ -117,8 +128,56 @@
           hp: shielded ? 2 : 1, shielded: shielded, dead: false
         });
       }
+      function spawnBonus(kind) {
+        if (!kind) {
+          if (!bonusBag.length) {
+            bonusBag = BONUS_KINDS.slice();
+            for (var i = bonusBag.length - 1; i > 0; i--) {
+              var j = Math.floor(ctx.rng() * (i + 1)), t = bonusBag[i];
+              bonusBag[i] = bonusBag[j]; bonusBag[j] = t;
+            }
+          }
+          kind = bonusBag.pop();
+        }
+        var dir = ctx.rng() < 0.5 ? 1 : -1;
+        var fast = kind === "comet";
+        bonuses.push({
+          kind: kind, x: dir > 0 ? -40 : W + 40,
+          baseY: 70 + ctx.rng() * 210, y: 120, r: kind === "gold" ? 24 : 19,
+          vx: dir * (fast ? 210 + ctx.rng() * 60 : 85 + ctx.rng() * 55),
+          vy: fast ? 55 : 0, phase: ctx.rng() * 6.28, amp: 10 + ctx.rng() * 12
+        });
+      }
+      function showToast(text, color) { toast = { text: text, life: 1.6, color: color || "#FFE9B0" }; }
+      function hitBonus(o) {
+        var colors = { gold: "#FFD24D", crystal: "#7DFFED", comet: "#FFB84D", drone: "#8DFF9E", core: "#6FE3FF", sat: "#FF8A8A" };
+        spawnParticles(o.x, o.y, colors[o.kind], reducedMotion ? 5 : 16, 150);
+        if (o.kind === "sat") {
+          addPoints(-Math.min(100, score));
+          resetCombo();
+          showToast(ctx.t("bonusSat"), "#FFB3B3");
+          ctx.sound("hit");
+          return;
+        }
+        registerHit();
+        if (o.kind === "gold") { addPoints(150); showToast(ctx.t("bonusGold"), "#FFD24D"); }
+        else if (o.kind === "crystal") { rapidT = 8; showToast(ctx.t("bonusCrystal"), "#7DFFED"); }
+        else if (o.kind === "comet") { doubleT = 8; showToast(ctx.t("bonusComet"), "#FFB84D"); }
+        else if (o.kind === "drone") {
+          if (lives < 3) lives++; else addPoints(100);
+          showToast(ctx.t("bonusDrone"), "#8DFF9E");
+        }
+        else if (o.kind === "core") { shieldT = 8; showToast(ctx.t("bonusCore"), "#6FE3FF"); }
+        ctx.sound("pickup");
+        syncHud();
+      }
       function fire() {
-        bullets.push({ x: turret.x, y: EARTH_Y - 42, vy: -540, r: 4, hit: false });
+        if (doubleT > 0) {
+          bullets.push({ x: turret.x - 8, y: EARTH_Y - 42, vx: -24, vy: -540, r: 4, hit: false });
+          bullets.push({ x: turret.x + 8, y: EARTH_Y - 42, vx: 24, vy: -540, r: 4, hit: false });
+        } else {
+          bullets.push({ x: turret.x, y: EARTH_Y - 42, vx: 0, vy: -540, r: 4, hit: false });
+        }
         muzzleT = 0.07;
         ctx.sound("shoot");
       }
@@ -158,8 +217,16 @@
         return true;
       }
       function loseLife(e) {
-        spawnParticles(e.x, Math.min(e.y, EARTH_Y - 6), "#FF9E7A", 16, 160);
+        spawnParticles(e.x, Math.min(e.y, EARTH_Y - 6), "#FF9E7A", reducedMotion ? 5 : 16, 160);
         if (invulnT > 0) return;
+        if (shieldT > 0) {
+          shieldT = 0;
+          invulnT = 1.3;
+          showToast(ctx.t("shieldBlock"), "#6FE3FF");
+          ctx.sound("pickup");
+          syncHud();
+          return;
+        }
         lives--;
         resetCombo();
         invulnT = 1.3;
@@ -179,6 +246,11 @@
         time += dt;
         elapsed += dt;
         hintT -= dt;
+        rapidT = Math.max(0, rapidT - dt);
+        doubleT = Math.max(0, doubleT - dt);
+        shieldT = Math.max(0, shieldT - dt);
+        if (toast) { toast.life -= dt; if (toast.life <= 0) toast = null; }
+        syncHud();
         invulnT -= dt;
         shakeT -= dt;
         muzzleT -= dt;
@@ -195,6 +267,18 @@
           spawnSaucer();
           saucerT = Math.max(3.8, 7.5 - elapsed * 0.03) * (0.8 + ctx.rng() * 0.4);
         }
+        bonusT -= dt;
+        if (bonusT <= 0) {
+          if (bonuses.length < 2) spawnBonus();
+          bonusT = 7 + ctx.rng() * 4;
+        }
+        for (i = bonuses.length - 1; i >= 0; i--) {
+          var bo = bonuses[i];
+          bo.x += bo.vx * dt;
+          bo.baseY += bo.vy * dt;
+          bo.y = bo.baseY + Math.sin(elapsed * 2 + bo.phase) * bo.amp;
+          if (bo.x < -70 || bo.x > W + 70 || bo.y > EARTH_Y - 30) bonuses.splice(i, 1);
+        }
 
         // Turret movement: keys, then pointer drag.
         if (ctx.keys.left) turret.x -= 350 * dt;
@@ -208,14 +292,35 @@
         fireT -= dt;
         if ((ctx.keys.action || pointerDown) && fireT <= 0) {
           fire();
-          fireT = 0.22;
+          fireT = rapidT > 0 ? 0.11 : 0.22;
         }
 
+        // Bonus flybys.
+        var bonusEmoji = { gold: "🛸", crystal: "💎", comet: "☄️", drone: "🤖", core: "🔮", sat: "🛰️" };
+        var bonusRing = { gold: "#FFD24D", crystal: "#7DFFED", comet: "#FFB84D", drone: "#8DFF9E", core: "#6FE3FF", sat: "#8DFF9E" };
+        for (i = 0; i < bonuses.length; i++) {
+          var bo3 = bonuses[i];
+          g.strokeStyle = bonusRing[bo3.kind];
+          g.lineWidth = 2.5;
+          g.setLineDash(bo3.kind === "sat" ? [5, 4] : []);
+          g.beginPath();
+          g.arc(bo3.x, bo3.y, bo3.r + 5 + Math.sin(time * 4 + bo3.phase) * 2, 0, 6.29);
+          g.stroke();
+          g.setLineDash([]);
+          if (bo3.kind === "gold") {
+            g.fillStyle = "rgba(255,210,77,0.25)";
+            g.beginPath(); g.arc(bo3.x, bo3.y, bo3.r + 5, 0, 6.29); g.fill();
+          }
+          g.textAlign = "center"; g.textBaseline = "middle";
+          g.font = "30px serif";
+          g.fillText(bonusEmoji[bo3.kind], bo3.x, bo3.y + 1);
+        }
         // Bullets.
         for (i = bullets.length - 1; i >= 0; i--) {
           var b = bullets[i];
+          b.x += (b.vx || 0) * dt;
           b.y += b.vy * dt;
-          if (b.y < -12) {
+          if (b.y < -12 || b.x < -16 || b.x > W + 16) {
             if (!b.hit) resetCombo(); // a missed shot breaks the combo
             bullets.splice(i, 1);
           }
@@ -263,6 +368,19 @@
               consumed = true;
               if (hitEnemy(e)) enemies.splice(j, 1);
               break;
+            }
+          }
+          if (!consumed) {
+            for (j = bonuses.length - 1; j >= 0; j--) {
+              var bo2 = bonuses[j];
+              var bdx = b.x - bo2.x, bdy = b.y - bo2.y;
+              if (bdx * bdx + bdy * bdy < (b.r + bo2.r) * (b.r + bo2.r)) {
+                b.hit = true;
+                consumed = true;
+                bonuses.splice(j, 1);
+                hitBonus(bo2);
+                break;
+              }
             }
           }
           if (consumed) bullets.splice(i, 1);
@@ -430,7 +548,7 @@
 
       function draw() {
         g.save();
-        if (shakeT > 0) {
+        if (shakeT > 0 && !reducedMotion) {
           g.translate(Math.sin(time * 70) * shakeT * 14, Math.cos(time * 63) * shakeT * 10);
         }
         drawBackground();
@@ -445,7 +563,7 @@
           g.strokeStyle = "rgba(255,243,176,0.6)";
           g.lineWidth = 3;
           g.beginPath();
-          g.moveTo(b.x, b.y + 12);
+          g.moveTo(b.x - (b.vx || 0) * 0.022, b.y + 12);
           g.lineTo(b.x, b.y);
           g.stroke();
           g.fillStyle = "#FFF3B0";
@@ -457,6 +575,27 @@
           g.shadowBlur = 0;
         }
         drawTurret();
+        if (shieldT > 0) {
+          g.strokeStyle = "rgba(111,227,255,0.85)";
+          g.lineWidth = 3;
+          g.beginPath();
+          g.arc(turret.x, EARTH_Y - 20, 44 + Math.sin(time * 5) * 2, Math.PI, 2 * Math.PI);
+          g.stroke();
+        }
+        if (toast) {
+          g.font = "700 17px system-ui, sans-serif";
+          var ttw = g.measureText(toast.text).width;
+          var tpw = ttw + 36, tpx = W / 2 - tpw / 2, tpy = hintT > 0 ? 58 : 14;
+          g.globalAlpha = clamp(toast.life, 0, 1);
+          g.fillStyle = "rgba(11,16,38,0.85)";
+          rr(tpx, tpy, tpw, 36, 18); g.fill();
+          g.strokeStyle = toast.color; g.lineWidth = 1.5;
+          rr(tpx, tpy, tpw, 36, 18); g.stroke();
+          g.fillStyle = toast.color;
+          g.textAlign = "center"; g.textBaseline = "middle";
+          g.fillText(toast.text, W / 2, tpy + 19);
+          g.globalAlpha = 1;
+        }
         // Particles.
         for (i = 0; i < particles.length; i++) {
           var p = particles[i];
@@ -496,6 +635,14 @@
         g.restore();
       }
 
+      if (/[?&]ce-test/.test(window.location.search)) {
+        window.CEOrbitalDebug = {
+          spawnBonus: function (kind) { spawnBonus(kind); var o = bonuses[bonuses.length - 1]; o.x = turret.x; o.baseY = 200; o.y = 200; o.vx = 0; o.vy = 0; o.amp = 0; },
+          state: function () { return { score: score, lives: lives, mult: mult, rapidT: rapidT, doubleT: doubleT, shieldT: shieldT, bonuses: bonuses.length, bullets: bullets.length, toast: toast ? toast.text : null }; },
+          protect: function () { lives = 3; invulnT = 999; },
+          hurt: function () { invulnT = 0; loseLife({ x: turret.x, y: EARTH_Y - 10 }); }
+        };
+      }
       ctx.onKey(function (e) {
         if (!alive || finished) return;
         if (e.down && e.key === "action") fireT = 0;
@@ -537,6 +684,10 @@
           turret = { x: W / 2 };
           bullets = [];
           enemies = [];
+          bonuses = [];
+          bonusT = 6;
+          bonusBag = [];
+          rapidT = 0; doubleT = 0; shieldT = 0; toast = null;
           particles = [];
           floats = [];
           makeStars();
