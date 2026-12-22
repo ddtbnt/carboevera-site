@@ -1,0 +1,122 @@
+/* Wiki reading layer. Presentation for /wiki/ articles and the shelves on Wiki home.
+   Built on the three site themes; reader settings (size, spacing, width, font) keep working. */
+.wr-page{--wr-text:#DDE6F6;--wr-soft:#A9BADB;--wr-bg:#132A5E;--wr-line:#2C4683;--wr-tint:#1A3570;--wr-link:#8ADCEB}
+html[data-theme="white"] .wr-page{--wr-text:#2B3139;--wr-soft:#5A6470;--wr-bg:#FBFAF6;--wr-line:#E4E1D8;--wr-tint:#F1F3EC;--wr-link:#0B5F86}
+html[data-theme="dark"] .wr-page{--wr-text:#CDD3DB;--wr-soft:#99A3B0;--wr-bg:#12161C;--wr-line:#2A313B;--wr-tint:#1A2028;--wr-link:#E3BC6B}
+body.wr-page,html[data-theme="blue"] body.wr-page{background:#0E2150}
+html[data-theme="dark"] body.wr-page{background:#07090D}
+html[data-theme="white"] body.wr-page{background:#F4F5F1}
+
+.wr-page .resume-banner[hidden]{display:none}
+.wr-page #main>section.block{padding:28px 0 72px}
+.wr-page .knowledge-kicker,.wr-page main .eyebrow{letter-spacing:.02em;text-transform:none;font-size:.95rem;font-weight:600;color:var(--wr-soft);margin:0 0 .3em}
+.wr-page main h1{font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.2;margin:0 0 .6em;text-wrap:balance;max-width:22em}
+.wr-crumbs{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 18px;font-size:.95rem}
+.wr-crumbs a{color:var(--wr-link);text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.wr-crumbs .wr-lang{color:var(--wr-soft)}
+
+/* Controls: one quiet row */
+.wr-page .controls{gap:8px;margin:0 0 18px;max-width:none}
+.wr-page .controls button{min-height:44px;padding:.4rem .9rem;font-size:.95rem;box-shadow:none}
+.wr-depth{display:inline-flex;gap:4px}
+.wr-page .progress{position:fixed;inset:0 0 auto 0;z-index:60;height:3px;margin:0;border-radius:0;max-width:none;background:transparent}
+.wr-page .progress i{background:var(--link)}
+
+/* Text block: about 65-72 characters a line at every size setting */
+.wr-page main .reader,.wr-page main .wr-toc+.reader{max-width:41em!important;margin:0;background:var(--wr-bg)!important;color:var(--wr-text);padding:clamp(20px,3.4vw,44px);border-radius:16px}
+html:has([data-rset="width"][data-rval="narrow"][aria-pressed="true"]) .wr-page main .reader{max-width:36em!important}
+html:has([data-rset="width"][data-rval="wide"][aria-pressed="true"]) .wr-page main .reader{max-width:56em!important}
+.wr-page{--read-size:calc(clamp(1.0625rem,.98rem + .35vw,1.1875rem)*var(--reader-scale))}
+.wr-page .book .page,.wr-page .comic-page{background:var(--wr-bg);color:var(--wr-text)}
+.wr-page .reader p{margin:0 0 1.05em;text-wrap:pretty}
+.wr-page .reader li{line-height:inherit;font-size:1em;margin:.45em 0}
+.wr-page .reader,.wr-toc{overflow-wrap:break-word}
+.wr-page .reader a{overflow-wrap:anywhere;color:var(--wr-link);text-decoration-thickness:1px;text-underline-offset:3px}
+.wr-page .reader strong{font-weight:650}
+.wr-page .reader hr{display:none}
+.wr-page .reader h2{font-size:1.45em;line-height:1.32;margin:2.3em 0 .75em;padding-top:1.5em;border-top:1px solid var(--wr-line);color:var(--heading);scroll-margin-top:84px;text-wrap:balance}
+.wr-page .reader>h2:first-child,.wr-page .reader .wr-status+h2,.wr-page .reader .wr-meta+h2{margin-top:.9em;padding-top:0;border-top:0}
+.wr-page .reader h3{font-size:1.14em;line-height:1.4;margin:1.9em 0 .5em;color:var(--heading);scroll-margin-top:84px}
+.wr-page .reader h4{font-size:1em;margin:1.5em 0 .4em}
+.wr-page .reader .wr-meta{font-size:.84em!important;line-height:1.55;color:var(--wr-soft)}
+.wr-page .reader .wr-meta strong{font-weight:600}
+.wr-page .reader .wr-status{font-size:.9em!important;line-height:1.6;color:var(--wr-text);background:var(--wr-tint);border-radius:12px;padding:.85em 1.1em}
+.wr-page .reader .wr-status strong{font-weight:500}
+.wr-page .reader .wr-definition{font-size:1.16em!important;line-height:1.62;color:var(--heading);margin:0 0 1.1em}
+.wr-page .reader blockquote{margin:1.4em 0;padding:1em 1.3em;background:var(--wr-tint);border-radius:12px}
+.wr-page .reader blockquote p:last-child{margin-bottom:0}
+.wr-page .reader blockquote p{font-size:1em;line-height:inherit}
+.wr-page .reader figure{margin:2em 0}
+.wr-page .reader figcaption{font-size:.88em;line-height:1.55;color:var(--wr-soft);margin-top:.6em}
+.wr-page .reader table{font-size:.92em;line-height:1.55}
+.wr-page .reader td,.wr-page .reader th{font-size:1em;line-height:inherit;border-color:var(--wr-line)}
+
+/* Contents */
+.wr-toc{color:var(--wr-text);margin:0 0 20px}
+.wr-toc p{margin:0;font-size:1rem}
+.wr-toc .wr-time{font-size:.9rem;color:var(--wr-soft)}
+.wr-toc ol{list-style:none;margin:10px 0 0;padding:0}
+.wr-toc li{margin:0;font-size:.95rem;line-height:1.4}
+.wr-toc a{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:9px;color:var(--wr-text);text-decoration:none}
+.wr-toc a:hover{background:var(--wr-tint)}
+.wr-toc a[aria-current]{background:var(--wr-tint);font-weight:650}
+.wr-toc small{flex:none;color:var(--wr-soft);font-size:.82rem;font-weight:400;font-variant-numeric:tabular-nums}
+.wr-toc small:empty{display:none}
+.wr-toc .wr-read small:not(:empty)::before{content:"✓ ";color:var(--success)}
+.wr-close{font:inherit;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--wr-line);background:transparent;color:inherit}
+
+/* Section bar */
+.wr-bar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;display:flex;max-width:calc(100vw - 24px);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;box-shadow:0 6px 22px rgba(8,20,48,.2);transition:transform .25s,opacity .25s}
+.wr-bar[hidden]{display:none}
+.wr-bar button{font:600 .9rem/1.2 var(--ce-body-font,system-ui),sans-serif;min-height:46px;min-width:46px;border:0;background:none;color:inherit;border-radius:999px;cursor:pointer}
+.wr-bar button:disabled{opacity:.35}
+.wr-bar #wrOpen{display:flex;gap:10px;align-items:center;padding:0 8px;white-space:nowrap}
+.wr-bar span{font-weight:400;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.wr-bar.wr-away:not(:focus-within){transform:translate(-50%,90px);opacity:0}
+
+/* Skim */
+.wr-cut{display:none!important}
+.wr-more{font:600 .95rem/1.3 var(--ce-body-font,system-ui),sans-serif;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--wr-line);background:var(--wr-tint);color:var(--wr-text);cursor:pointer}
+.wr-pause{margin:2.6em 0 0;padding:1.1em 1.3em;border-radius:12px;background:var(--wr-tint);font-size:.92em;line-height:1.6}
+.wr-pause strong{display:block}
+body.focus-mode .wr-toc,body.focus-mode .wr-bar,body.focus-mode .wr-crumbs{display:none!important}
+.focus-mode.wr-page main .reader{margin:0 auto}
+
+/* Page and picture layouts show one page at a time, so the section list would point nowhere. */
+.wr-page:has(#scrollReader[hidden]) .wr-toc{display:none!important}
+
+@media(min-width:1100px){
+ .wr-page #main .wrap{display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:44px;max-width:1160px;align-items:start}
+ .wr-page #main .wrap>*{grid-column:2;min-width:0}
+ .wr-page #main .wrap>.wr-toc{grid-column:1;grid-row:1/span 40;position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto;overscroll-behavior:contain;margin:0;padding-right:6px}
+ .wr-page:not(.focus-mode) .wr-bar{display:none}
+ .focus-mode.wr-page #main .wrap,.wr-page:has(#scrollReader[hidden]) #main .wrap{display:block}
+}
+@media(max-width:1099px){
+ .wr-page main .reader{margin:0 auto}
+ .wr-js .wr-toc{display:none}
+ .wr-js .wr-toc.wr-open{display:flex;flex-direction:column;position:fixed;inset:auto 0 0 0;z-index:70;margin:0 auto;max-width:640px;max-height:78vh;background:var(--wr-bg);border:1px solid var(--wr-line);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(8,20,48,.35);padding:16px 14px max(14px,env(safe-area-inset-bottom))}
+ .wr-open ol{overflow:auto;overscroll-behavior:contain}
+ .wr-open .wr-toc-head{display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 8px}
+ .wr-open .wr-close{grid-column:2;grid-row:1/span 2}
+ .wr-open a{min-height:44px;align-items:center}
+}
+@media(max-width:640px){
+ .wr-page main .reader,.wr-page main .wr-toc+.reader{margin:0 -4vw;border-radius:0;padding:24px 20px;max-width:none!important}
+ .wr-page #main>section.block{padding-top:18px}
+ .wr-page main>section .controls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4vw 16px;padding:3px 4vw}
+ .wr-page .controls button{flex:none}
+ .wr-page .controls .wr-depth{flex:none}
+}
+@media(prefers-reduced-motion:reduce){.wr-bar{transition:none}}
+@media print{.wr-toc,.wr-bar,.wr-crumbs,.wr-more,.wr-pause{display:none!important}.wr-cut{display:revert!important}.wr-page #main .wrap{display:block}.wr-page main .reader{max-width:none!important}}
+
+/* Shelves on Wiki home */
+.wr-shelves{margin:32px 0 44px}
+.wr-shelf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 36px;margin-top:18px}
+.wr-shelves h3{font-size:1.1rem;margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.wr-shelves ol{list-style:none;margin:0;padding:0}
+.wr-shelves li{margin:0;font-size:1rem;line-height:1.4}
+.wr-shelves a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px;padding:6px 0;color:var(--text);text-decoration:none}
+.wr-shelves a:hover span{text-decoration:underline;text-underline-offset:3px;color:var(--link)}
+.wr-shelves small{flex:none;color:var(--text-muted);font-size:.88rem}

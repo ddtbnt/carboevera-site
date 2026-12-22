@@ -78,6 +78,11 @@ jobs:
         run: |
           python3 -m py_compile tools/apply_footer_about.py
           python3 tools/apply_footer_about.py
+      - name: Apply and verify the Wiki reading layer
+        run: |
+          python3 -m py_compile tools/apply_wiki_reading.py
+          python3 tools/apply_wiki_reading.py
+          python3 tools/test_wiki_reading.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
