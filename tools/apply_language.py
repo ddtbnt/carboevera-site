@@ -20,6 +20,24 @@ NESTED = re.compile(r'(\btitle="[^"<]*)<a\b[^>]*?(?: title="[^"<]*")?>([^<]*)</a
 SLUG_LINK = re.compile(r'(<a href="(/(?:en|vi|fr)/learn/[^"#]*)(?:#[^"]*)?">)([a-z0-9 ]+)( →</a>)')
 H1 = re.compile(r"<h1\b[^>]*>(.*?)</h1>", re.S)
 
+# American spelling for the English pages. "analyses" is left alone: it is also the plural noun.
+AMERICAN = [(re.compile(r"\b" + old, re.I), new) for old, new in (
+    (r"((?:kilo|centi|milli|nano)?met)re(s?)\b", r"\1er\2"),
+    (r"(cent|fib|lit|theat)re(s?)\b", r"\1er\2"),
+    (r"(cent)red\b", r"\1ered"),
+    (r"((?:organ|recogn|emphas|general|special|minim|maxim|summar|real|character)i)s(e[sd]?|ing|ations?)\b", r"\1z\2"),
+    (r"(analy)s(e|ed|ing)\b", r"\1z\2"),
+    (r"((?:mis)?behavi|neighb|col|fav|hon|lab|harb|vap)our", r"\1or"),
+    (r"(m)ould", r"\1old"),
+    (r"(travel|model|label|signal|cancel)l(ed|ing|ers?)\b", r"\1\2"),
+    (r"(judg)ement", r"\1ment"),
+    (r"(program)me(s?)\b", r"\1\2"),
+    (r"(catalog)ue(s?|d)\b(?! of Life)", lambda m: m.group(1) + ("ed" if m.group(2) == "d" else m.group(2))),
+    (r"(art)efact", r"\1ifact"),
+    (r"(toward)s\b", r"\1"),
+    (r"(per) cent\b", r"\1cent"),
+)]
+
 NBSP, THIN = "\u00a0", "\u202f"
 
 
@@ -42,6 +60,17 @@ def french_typography(chunk):
     chunk = re.sub("&#x27;|&#39;|&rsquo;", "’", chunk)
     chunk = META.sub(lambda m: m.group(1) + french_text(m.group(2)), chunk)
     return "".join(p if i % 2 else french_text(p) for i, p in enumerate(TAG.split(chunk)))
+
+
+def american_text(text):
+    for old, new in AMERICAN:
+        text = old.sub(new, text)
+    return text
+
+
+def american_spelling(chunk):
+    chunk = META.sub(lambda m: m.group(1) + american_text(m.group(2)), chunk)
+    return "".join(p if i % 2 else american_text(p) for i, p in enumerate(TAG.split(chunk)))
 
 
 def plain(text):
@@ -96,7 +125,7 @@ def main():
 
             def fix(chunk):
                 chunk = pattern.sub(reword, link_names(flatten_titles(chunk)))
-                return french_typography(chunk) if lang == "fr" else chunk
+                return {"fr": french_typography, "en": american_spelling}.get(lang, str)(chunk)
 
             new = outside_code(page, fix)
             if new != page:
