@@ -16,10 +16,10 @@ HERE = Path(__file__).resolve().parents[1]
 HOOKS = (
     ('var EARTH_Y = H - 16;', 'var EARTH_Y = H - 16;\n      var encounter = window.CEBreakerEncounter.create(ctx, window.CEBreakerEncounterData);'),
     ('        // Bullets.\n        for (i = bullets.length - 1;', '        encounter.update(dt);\n\n        // Bullets.\n        for (i = bullets.length - 1;'),
-    ('          b.y += b.vy * dt;\n          if (b.y < -12) {', '          b.lastX = b.x; b.lastY = b.y;\n          b.x += (b.vx || 0) * dt;\n          b.y += b.vy * dt;\n          if (b.y < -12 || b.x < -12 || b.x > W + 12) {'),
+    ('          b.x += (b.vx || 0) * dt;\n          b.y += b.vy * dt;\n          if (b.y < -12 || b.x < -12 || b.x > W + 12) {', '          b.lastX = b.x; b.lastY = b.y;\n          b.x += (b.vx || 0) * dt;\n          b.y += b.vy * dt;\n          if (b.y < -12 || b.x < -12 || b.x > W + 12) {'),
     ('          if (consumed) bullets.splice(i, 1);', '          if (consumed) bullets.splice(i, 1);\n          else encounter.strike(b);'),
     ('        // Bullets.\n        for (i = 0;', '        encounter.draw();\n        // Bullets.\n        for (i = 0;'),
-    ('          g.moveTo(b.x, b.y + 12);', '          if (b.banked) {\n            g.strokeStyle = "#7DFFED";\n            g.lineWidth = 3.5;\n            g.moveTo(b.x - b.vx * 0.031, b.y - b.vy * 0.031);\n          } else g.moveTo(b.x, b.y + 12);'),
+    ('          g.moveTo(b.x - (b.vx || 0) * 0.022, b.y - b.vy * 0.022);', '          if (b.banked) {\n            g.strokeStyle = "#7DFFED";\n            g.lineWidth = 3.5;\n            g.moveTo(b.x - b.vx * 0.031, b.y - b.vy * 0.031);\n          } else g.moveTo(b.x - (b.vx || 0) * 0.022, b.y - b.vy * 0.022);'),
     ('          makeStars();\n          ctx.setScore(0);', '          makeStars();\n          encounter.start();\n          ctx.setScore(0);'),
 )
 
