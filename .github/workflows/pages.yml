@@ -72,6 +72,10 @@ jobs:
           python3 -m py_compile tools/language_explorer.py tools/vietnamese_curriculum.py
           python3 tools/language_explorer.py
           python3 tools/test_language_explorer.py
+      - name: Apply the reviewed wording in each language
+        run: |
+          python3 -m py_compile tools/apply_language.py
+          python3 tools/apply_language.py
       - name: Validate standalone HTML and refresh content index
         run: python3 tools/index_static_content.py
       - name: Ensure footer About item on every page
@@ -83,6 +87,7 @@ jobs:
           python3 -m py_compile tools/apply_wiki_reading.py
           python3 tools/apply_wiki_reading.py
           python3 tools/test_wiki_reading.py
+          python3 tools/test_language.py
       - name: Apply and verify search metadata, structured data and sitemaps
         run: |
           python3 -m py_compile tools/apply_seo.py

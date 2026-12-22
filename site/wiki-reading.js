@@ -3,8 +3,7 @@
   'use strict';
   var KEY = 'carboevera.wiki.v1', REST_EVERY = 10;
   var reader = document.getElementById('scrollReader'), toc = document.getElementById('wrToc');
-  if (!reader || !toc) return;
-  document.documentElement.classList.add('wr-js');
+  if (!reader || !toc) { document.documentElement.classList.remove('wr-js'); return; }
   var bar = document.getElementById('wrBar'), open = document.getElementById('wrOpen'), close = document.getElementById('wrClose');
   var prev = document.getElementById('wrPrev'), next = document.getElementById('wrNext'), where = document.getElementById('wrWhere');
   var links = Array.prototype.slice.call(toc.querySelectorAll('a'));

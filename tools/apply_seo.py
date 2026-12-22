@@ -138,6 +138,22 @@ def one_h1(page):
     page.html = html
 
 
+FONTS = re.compile(r'<link href="(https://fonts\.googleapis\.com/css2[^"]*)" rel="stylesheet">')
+
+
+def page_basics(page):
+    """The skip link needs a target, a page has one main region, and web fonts must not hold back the text."""
+    html = page.html
+    mains = list(re.finditer(r"<main\b[^>]*>", html))
+    if len(mains) == 2 and "</main>" not in html[mains[0].end():mains[1].start()]:
+        inner_end = html.index("</main>", mains[1].end())
+        html = html[:inner_end] + "</div>" + html[inner_end + 7:]
+        html = html[:mains[1].start()] + "<div" + html[mains[1].start() + 5:]
+    if 'href="#main"' in html and not re.search(r'\bid="main"', html):
+        html = re.sub(r"<main\b(?![^>]*\bid=)", '<main id="main" tabindex="-1"', html, count=1)
+    page.html = FONTS.sub(r'''<link rel="stylesheet" href="\1" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="\1"></noscript>''', html)
+
+
 def outline_text(page):
     pattern, wording = SOURCES[page.lang]
     page.html = re.sub(pattern, wording, page.html, count=1, flags=re.S)
@@ -460,7 +476,7 @@ def main():
             continue
         if p.url in config["public_review_pages"]:
             p.noindex = not config["index_public_review"]
-        if p.url in config["placeholder_pages"]:
+        if p.url in config["placeholder_pages"] + config["private_pages"]:
             p.noindex = True
         if is_outline(p):
             outlines += 1
@@ -475,6 +491,7 @@ def main():
         while not p.self_canonical and by_url.get(p.canonical) and by_url[p.canonical].refresh in by_url and hops < 5:
             p.canonical, hops = by_url[p.canonical].refresh, hops + 1
         one_h1(p)
+        page_basics(p)
         describe(p, config)
     dates(pages)
     live = {p.url: p for p in pages if p.indexable and p.url != "/"}

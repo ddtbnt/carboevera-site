@@ -102,7 +102,7 @@ class Search(unittest.TestCase):
     def test_robots_and_llms(self):
         robots = (SITE / "robots.txt").read_text("utf-8")
         self.assertIn(f"Sitemap: {HOST}/sitemap.xml", robots)
-        for agent in ("Googlebot", "Bingbot", "OAI-SearchBot", "GPTBot", "ClaudeBot", "PerplexityBot"):
+        for agent in ("Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "GPTBot", "ClaudeBot", "PerplexityBot"):
             self.assertIn(f"User-agent: {agent}\n", robots)
         for url in re.findall(rf"\]\({HOST}(/[^)]*)\)", (SITE / "llms.txt").read_text("utf-8")):
             self.assertTrue(url in self.live or url == "/sitemap.xml", url)
@@ -118,6 +118,12 @@ class Search(unittest.TestCase):
                 if not known[url]:
                     missing[url].add(p.url)
         self.assertFalse({k: sorted(v)[:3] for k, v in missing.items()})
+
+    def test_every_page_is_linked_from_another(self):
+        linked = set()
+        for p in self.pages:
+            linked |= {u for u in re.findall(r'<a\b[^>]*href="(?:https://carboevera\.com)?(/[^"#?]*)', p.html) if u != p.url}
+        self.assertFalse(sorted(set(self.live) - linked)[:15])
 
     def test_no_test_hosts(self):
         bad = [p.url for p in self.pages if DRAFT_HOSTS.search(p.html)]

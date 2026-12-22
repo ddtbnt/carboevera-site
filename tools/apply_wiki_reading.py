@@ -224,6 +224,8 @@ def steady_scroll(html):
     paint = ("document.querySelectorAll('[data-mode]').forEach(function(b)"
              "{b.setAttribute('aria-pressed',String(b.dataset.mode===mode));});")
     html = html.replace(opening, f"\nif(mode==='continuous'){{{paint}}}else setMode(mode,false);\n", 1)
+    # Leaving the paged view has to bring the scrolling text back.
+    html = html.replace("});gotoAnchor(a);saveReading();", "});if(mode==='continuous')render();gotoAnchor(a);saveReading();", 1)
     resize = "var rz;window.addEventListener('resize',function(){clearTimeout(rz);"
     return html.replace(resize, "var rz,rw=window.innerWidth;window.addEventListener('resize',function(){"
                         "if(mode==='continuous'&&window.innerWidth===rw)return;rw=window.innerWidth;clearTimeout(rz);", 1)
@@ -279,7 +281,9 @@ def article(html, loc, slug, version):
     body_tag = re.search(r"<body\b[^>]*>", html)[0]
     html = html.replace(body_tag, add_class(body_tag, "wr-page"), 1)
     html = html.replace("</head>", f'<link rel="stylesheet" href="/wiki-reading.css?v={version}">'
-                        f'<script src="/wiki-reading.js?v={version}" defer></script></head>', 1)
+                        # Set before the first paint, so the phone layout does not jump when the script arrives.
+                        "<script>document.documentElement.classList.add('wr-js')</script>"
+                        f'<script src="/wiki-reading.js?v={version}" defer onerror="document.documentElement.classList.remove(\'wr-js\')"></script></head>', 1)
     return html.replace("</body>", bar(loc) + "</body>", 1)
 
 
@@ -326,6 +330,11 @@ def main():
                 done += 1
         home = root / "index.html"
         home.write_text(shelves(home.read_text("utf-8"), loc, version), "utf-8")
+    # The Preface and the chapters share the reader script, and the same jump on opening.
+    for file in sorted(p for loc in TEXT for part in ("preface", "read") for p in (BASE / "site" / loc / part).rglob("index.html")):
+        html = file.read_text("utf-8")
+        if (fixed := steady_scroll(html)) != html:
+            file.write_text(fixed, "utf-8")
     print(f"Wiki reading layer: {done} articles, {len(LOCALES)} home pages")
 
 

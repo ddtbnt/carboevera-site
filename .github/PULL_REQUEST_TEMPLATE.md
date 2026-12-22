@@ -16,6 +16,7 @@
 - [ ] Science claims sourced or flagged as simplified fiction
 - [ ] Reading level suitable for family readers (clear, warm, no gratuitous content)
 - [ ] No locked charter/master-bible content altered
+- [ ] New or changed pages meet `docs/standards/CONTENT_PUBLISHING_CHECKLIST.md`
 - [ ] Site changes tested on mobile and desktop widths
 
 ## Notes for the author

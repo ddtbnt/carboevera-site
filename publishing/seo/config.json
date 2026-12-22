@@ -1,7 +1,10 @@
 {
-  "_comment": "Site-wide search settings, read by tools/apply_seo.py. See GLOBAL_SEO_STANDARD.md.",
+  "_comment": "Site-wide search settings, read by tools/apply_seo.py. See docs/standards/GLOBAL_SEO_STANDARD.md.",
   "index_topic_outlines": false,
   "index_public_review": true,
+  "private_pages": [
+    "/stats/"
+  ],
   "placeholder_pages": [
     "/ja/",
     "/zh-Hans/"
