@@ -825,8 +825,8 @@ STANDALONE_I18N = {
   "Stepped Developmental Flow (Click any step)":"Hành trình từng bước (chạm để chọn)","Selected:":"Đã chọn:",
   "Stage-by-Stage Subject Harmony Table (STEP 01 – STEP 06)":"Bảng môn học theo giai đoạn (BƯỚC 01 – 06)","Click a row or subject chip to inspect":"Chạm hàng hoặc thẻ môn để xem",
   "Step &amp; Age":"Bước & tuổi","Stage &amp; Code":"Giai đoạn & mã","Educational Purpose &amp; Entry Approach":"Mục đích & cách bắt đầu","Recommended Subjects":"Môn gợi ý",
-  "Each circle in the hub-and-spoke tree represents an independent learning world—including":"Mỗi vòng tròn là một thế giới học tập độc lập — gồm",
-  "structured systematically like":"được tổ chức có hệ thống như","Hover or tap a circle for an introduction; double-click it to open its learning pathway.":"Di chuột hoặc chạm vào vòng tròn để xem giới thiệu; kích đúp để mở lộ trình môn học.",
+  "Each circle in the hub-and-spoke tree represents an independent learning world—including":"Mỗi vòng tròn là một thế giới học tập độc lập, trong đó có",
+  "Hover or tap a circle for an introduction; double-click it to open its learning pathway.":"Di chuột hoặc chạm vào vòng tròn để xem giới thiệu; kích đúp để mở lộ trình môn học.",
   "Show All Subjects Equally":"Hiện mọi môn như nhau","Interactive Subject Tree (9 Nodes)":"Cây môn học tương tác (9 nút)","Highlighting:":"Đang nổi bật:",
   "Quick Jump to Any Subject Circle":"Chuyển nhanh tới môn học","Discover the World":"Khám phá thế giới","Build Thinking":"Hình thành tư duy",
   "Understand the World":"Hiểu thế giới","Explore Science":"Khám phá khoa học","Design & Innovate":"Thiết kế & sáng tạo","Research & Contribute":"Nghiên cứu & đóng góp",
@@ -835,6 +835,21 @@ STANDALONE_I18N = {
   "Apply knowledge, build models and develop projects":"Ứng dụng tri thức, xây mô hình và làm dự án","Develop expertise, conduct research and contribute":"Phát triển chuyên môn, nghiên cứu và đóng góp",
   "Languages & Concepts":"Ngôn ngữ & khái niệm","Mathematics":"Toán học","Biology":"Sinh học","Geography":"Địa lý","Astronomy":"Thiên văn học","Physics":"Vật lý","Chemistry":"Hóa học","Computer Science":"Khoa học máy tính","All Disciplines":"Mọi môn học",
   "Showing all 9 subject circles equally":"Đang hiện cả 9 môn như nhau","Exploring":"Đang khám phá","Open":"Mở","STEP":"BƯỚC",
+  "Tap, listen and play with a parent—no reading needed. Start from concrete objects, colours, shapes, animals, and counting 1–10.":"Chạm, nghe và chơi cùng bố mẹ, chưa cần biết đọc. Bắt đầu từ đồ vật quen thuộc, màu sắc, hình dạng, con vật và đếm từ 1 đến 10.",
+  "Guided play, visual pattern spotting, spatial comparisons, and short parent-supported or early-reader explorations.":"Chơi có hướng dẫn, tìm quy luật bằng hình ảnh, so sánh vị trí và kích thước, đọc những bài khám phá ngắn cùng bố mẹ hoặc tự đọc.",
+  "Start from a 'Why / How' question, visual explanation, or interactive simulation, then connect concepts across subjects.":"Bắt đầu từ một câu hỏi ‘Vì sao / Như thế nào’, một hình minh họa hoặc một mô phỏng tương tác, rồi nối các khái niệm giữa các môn.",
+  "Enter through a discipline knowledge tree or laboratory—test hypotheses, vary parameters, and inspect evidence.":"Bắt đầu từ cây kiến thức của môn học hoặc phòng thí nghiệm: kiểm tra giả thuyết, thay đổi thông số và xem xét bằng chứng.",
+  "Combine concepts across disciplines into computational simulations, prototypes, structured problem sets, and projects.":"Kết hợp khái niệm của nhiều môn trong mô phỏng máy tính, mẫu thử, bài tập có hệ thống và dự án.",
+  "Enter advanced knowledge nodes directly, examine formal models, open scientific questions, and contribute original work.":"Vào thẳng các chủ đề nâng cao, xem xét mô hình lý thuyết và câu hỏi khoa học còn bỏ ngỏ, rồi đóng góp công trình của mình.",
+  '"LANGUAGES"':'"NGÔN NGỮ"','"& Concepts"':'"& khái niệm"',
+  '"MATHEMATICS"':'"TOÁN HỌC"','"Numbers & Logic"':'"Số & logic"',
+  '"BIOLOGY"':'"SINH HỌC"','"Living Systems"':'"Thế giới sống"',
+  '"GEOGRAPHY"':'"ĐỊA LÝ"','"Earth & Space"':'"Trái Đất"',
+  '"ASTRONOMY"':'"THIÊN VĂN"','"Cosmos & Orbits"':'"Vũ trụ & quỹ đạo"',
+  '"PHYSICS"':'"VẬT LÝ"','"Motion & Energy"':'"Lực & năng lượng"',
+  '"CHEMISTRY"':'"HÓA HỌC"','"Matter & Atoms"':'"Chất & nguyên tử"',
+  '"COMPUTER SCI"':'"TIN HỌC"','"Logic & Systems"':'"Logic & hệ thống"',
+  ">LEARN</text>":">HỌC</text>",">SUBJECTS</text>":">CÁC MÔN</text>",
  },
  "fr": {
   "Learning Journeys (Lộ trình phát triển)":"Parcours d’apprentissage","Explore Subjects (Khám phá môn học)":"Explorer les matières",
@@ -844,8 +859,8 @@ STANDALONE_I18N = {
   "Stepped Developmental Flow (Click any step)":"Parcours en étapes (touchez pour choisir)","Selected:":"Choisi :",
   "Stage-by-Stage Subject Harmony Table (STEP 01 – STEP 06)":"Tableau des matières par étape (ÉTAPES 01–06)","Click a row or subject chip to inspect":"Touchez une ligne ou une matière",
   "Step &amp; Age":"Étape et âge","Stage &amp; Code":"Étape et code","Educational Purpose &amp; Entry Approach":"Objectif et entrée","Recommended Subjects":"Matières conseillées",
-  "Each circle in the hub-and-spoke tree represents an independent learning world—including":"Chaque cercle est un monde d’apprentissage indépendant — dont",
-  "structured systematically like":"organisé comme","Hover or tap a circle for an introduction; double-click it to open its learning pathway.":"Survolez ou touchez un cercle pour sa présentation ; double-cliquez pour ouvrir son parcours.",
+  "Each circle in the hub-and-spoke tree represents an independent learning world—including":"Chaque cercle est un monde d’apprentissage indépendant, y compris",
+  "Hover or tap a circle for an introduction; double-click it to open its learning pathway.":"Survolez ou touchez un cercle pour sa présentation ; double-cliquez pour ouvrir son parcours.",
   "Show All Subjects Equally":"Afficher toutes les matières","Interactive Subject Tree (9 Nodes)":"Arbre interactif des matières (9 nœuds)","Highlighting:":"En évidence :",
   "Quick Jump to Any Subject Circle":"Accès rapide aux matières","Discover the World":"Découvrir le monde","Build Thinking":"Construire la pensée",
   "Understand the World":"Comprendre le monde","Explore Science":"Explorer les sciences","Design & Innovate":"Concevoir et innover","Research & Contribute":"Rechercher et contribuer",
@@ -854,6 +869,21 @@ STANDALONE_I18N = {
   "Apply knowledge, build models and develop projects":"Appliquer, modéliser et réaliser des projets","Develop expertise, conduct research and contribute":"Développer l’expertise, chercher et contribuer",
   "Languages & Concepts":"Langues et concepts","Mathematics":"Mathématiques","Biology":"Biologie","Geography":"Géographie","Astronomy":"Astronomie","Physics":"Physique","Chemistry":"Chimie","Computer Science":"Informatique","All Disciplines":"Toutes les matières",
   "Showing all 9 subject circles equally":"Les 9 matières sont affichées également","Exploring":"Exploration :","Open":"Ouvrir","STEP":"ÉTAPE",
+  "Tap, listen and play with a parent—no reading needed. Start from concrete objects, colours, shapes, animals, and counting 1–10.":"Toucher, écouter et jouer avec un parent, sans savoir lire. Partir d’objets concrets, des couleurs, des formes, des animaux et du comptage de 1 à 10.",
+  "Guided play, visual pattern spotting, spatial comparisons, and short parent-supported or early-reader explorations.":"Jeux guidés, repérage de motifs, comparaisons dans l’espace et courtes explorations à lire seul ou avec un parent.",
+  "Start from a 'Why / How' question, visual explanation, or interactive simulation, then connect concepts across subjects.":"Partir d’une question « Pourquoi / Comment », d’une explication en images ou d’une simulation interactive, puis relier les notions entre les matières.",
+  "Enter through a discipline knowledge tree or laboratory—test hypotheses, vary parameters, and inspect evidence.":"Commencer par l’arbre des connaissances d’une matière ou par un laboratoire : tester des hypothèses, faire varier des paramètres et examiner les preuves.",
+  "Combine concepts across disciplines into computational simulations, prototypes, structured problem sets, and projects.":"Combiner les notions de plusieurs matières dans des simulations, des prototypes, des séries d’exercices et des projets.",
+  "Enter advanced knowledge nodes directly, examine formal models, open scientific questions, and contribute original work.":"Accéder directement aux notions avancées, examiner des modèles formels et des questions scientifiques ouvertes, et apporter une contribution originale.",
+  '"LANGUAGES"':'"LANGUES"','"& Concepts"':'"et concepts"',
+  '"MATHEMATICS"':'"MATHS"','"Numbers & Logic"':'"Nombres et logique"',
+  '"BIOLOGY"':'"BIOLOGIE"','"Living Systems"':'"Le vivant"',
+  '"GEOGRAPHY"':'"GÉOGRAPHIE"','"Earth & Space"':'"La Terre"',
+  '"ASTRONOMY"':'"ASTRONOMIE"','"Cosmos & Orbits"':'"Cosmos et orbites"',
+  '"PHYSICS"':'"PHYSIQUE"','"Motion & Energy"':'"Forces et énergie"',
+  '"CHEMISTRY"':'"CHIMIE"','"Matter & Atoms"':'"Matière et atomes"',
+  '"COMPUTER SCI"':'"INFORMATIQUE"','"Logic & Systems"':'"Logique et systèmes"',
+  ">LEARN</text>":">APPRENDRE</text>",">SUBJECTS</text>":">LES MATIÈRES</text>",
  },
 }
 
@@ -876,6 +906,8 @@ def render_standalone_main(lang: str) -> str:
     script = script.replace('subjectIds: ["languages", "math"]', 'subjectIds: ["little", "languages", "math"]', 1)
     script = re.sub(r"    // Download standalone HTML file.*?    // Redraw zigzag", "    // Redraw zigzag", script, flags=re.S)
     body = style + main + script
+    # The supplied text showed readers a raw page address here.
+    body = re.sub(r" structured systematically like <span[^>]*>/en/learn/math/</span>\.", ".", body)
     body = body.replace("/en/learn/", f"/{lang}/learn/").replace('href="/en/"', f'href="/{lang}/"')
     for a, b in sorted(STANDALONE_I18N.get(lang, {}).items(), key=lambda x: -len(x[0])):
         body = body.replace(a, b)
@@ -883,6 +915,8 @@ def render_standalone_main(lang: str) -> str:
         body = body.replace("Little Ones + Parent", "Bé khám phá + bố mẹ").replace("LITTLE ONES", "BÉ KHÁM PHÁ").replace("With a Parent", "Cùng bố mẹ")
     if lang == "fr":
         body = body.replace("Little Ones + Parent", "Petits explorateurs + parent").replace("LITTLE ONES", "PETITS").replace("With a Parent", "Avec un parent")
+    if lang == "en":
+        body = body.replace("colours", "colors")  # scripts are skipped by the American spelling step
     theme_css = """<style>
     html[data-theme="dark"] .bg-white,html[data-theme="blue"] .bg-white{background:var(--surface)!important}
     html[data-theme="dark"] .bg-slate-50,html[data-theme="blue"] .bg-slate-50{background:var(--surface-raised)!important}
