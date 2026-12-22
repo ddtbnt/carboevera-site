@@ -240,7 +240,7 @@
             <svg
               id="subjects-radial-svg"
               viewBox="0 0 880 800"
-              role="img"
+              role="group"
               aria-label="Radial hub and spoke diagram of CarboEvera subjects around the central Learning Hub"
               class="mx-auto h-auto w-full max-w-[880px] select-none"
             ></svg>
@@ -269,8 +269,8 @@
         entryGuide: "Tap, listen and play with a parent—no reading needed. Start from concrete objects, colours, shapes, animals, and counting 1–10.",
         subjects: ["Little Ones + Parent", "Languages & Concepts", "Mathematics"], subjectRoutes: ["/en/learn/little/", "/en/learn/languages/", "/en/learn/math/"],
         subjectIds: ["languages", "math"],
-        primaryColor: "#0ea5e9",
-        ribbonColor: "#0284c7",
+        primaryColor: "#0e7490",
+        ribbonColor: "#155e75",
         badgeBg: "bg-sky-50 text-sky-900 border-sky-200",
         iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8a14 14 0 0 0-14 14c0 5.2 2.8 9.7 7 12.1V38h14v-3.9c4.2-2.4 7-6.9 7-12.1A14 14 0 0 0 24 8Z"/><path d="M19 22a5 5 0 0 1 10 0c0 2.5-2 3.5-2 6h-6c0-2.5-2-3.5-2-6Z"/><path d="M19 42h10"/></svg>`
       },
@@ -283,8 +283,8 @@
         entryGuide: "Guided play, visual pattern spotting, spatial comparisons, and short parent-supported or early-reader explorations.",
         subjects: ["Mathematics", "Biology", "Geography", "Astronomy"], subjectRoutes: ["/en/learn/math/", "/en/learn/biology/", "/en/learn/geography/", "/en/learn/astronomy/"],
         subjectIds: ["math", "biology", "geography", "astronomy"],
-        primaryColor: "#0284c7",
-        ribbonColor: "#0369a1",
+        primaryColor: "#0369a1",
+        ribbonColor: "#075985",
         badgeBg: "bg-blue-50 text-blue-900 border-blue-200",
         iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h26a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H10a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z"/><path d="M6 20h32M6 26h32M28 14v8l3-2 3 2v-8"/></svg>`
       },
@@ -297,8 +297,8 @@
         entryGuide: "Start from a 'Why / How' question, visual explanation, or interactive simulation, then connect concepts across subjects.",
         subjects: ["Physics", "Astronomy", "Biology", "Geography", "Mathematics"], subjectRoutes: ["/en/learn/physics/", "/en/learn/astronomy/", "/en/learn/biology/", "/en/learn/geography/", "/en/learn/math/"],
         subjectIds: ["physics", "astronomy", "biology", "geography", "math"],
-        primaryColor: "#2563eb",
-        ribbonColor: "#1d4ed8",
+        primaryColor: "#1d4ed8",
+        ribbonColor: "#1e40af",
         badgeBg: "bg-indigo-50 text-indigo-900 border-indigo-200",
         iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 24 10l16 12"/><path d="M12 20v18h24V20"/><path d="M21 38V28h6v10"/><path d="M16 24h2M30 24h2"/></svg>`
       },
@@ -311,8 +311,8 @@
         entryGuide: "Enter through a discipline knowledge tree or laboratory—test hypotheses, vary parameters, and inspect evidence.",
         subjects: ["Physics", "Chemistry", "Biology", "Astronomy", "Computer Science"], subjectRoutes: ["/en/learn/physics/", "/en/learn/chemistry/", "/en/learn/biology/", "/en/learn/astronomy/", "/en/learn/computer-science/"],
         subjectIds: ["physics", "chemistry", "biology", "astronomy", "cs"],
-        primaryColor: "#1d4ed8",
-        ribbonColor: "#1e40af",
+        primaryColor: "#4338ca",
+        ribbonColor: "#3730a3",
         badgeBg: "bg-blue-50 text-blue-950 border-blue-300",
         iconSvg: `<svg viewBox="0 0 48 48" class="h-10 w-10 stroke-white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19 24 11l18 8-18 8-18-8Z"/><path d="M13 22.5V31c0 3 5 5.5 11 5.5s11-2.5 11-5.5v-8.5"/><path d="M40 20v11"/></svg>`
       },
@@ -480,6 +480,7 @@
 
     function showToast(message) {
       const toast = document.getElementById("status-toast");
+      if (!toast) return; // the published Learn page carries only <main>, without the toast
       toast.textContent = message;
       toast.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
@@ -504,11 +505,10 @@
         return `
           <div class="flex flex-col md:flex-row ${isEven ? "md:justify-start" : "md:justify-end"}">
             <div
-              role="button" tabindex="0"
               data-step-card="${idx}"
               style="--bubble-color: ${st.primaryColor};"
               class="step-bubble-tail group relative flex w-full cursor-pointer items-stretch overflow-visible rounded-3xl text-left text-white shadow-lg transition duration-200 md:w-[94%] ${
-                isSelected ? "ring-4 ring-amber-400/90 scale-[1.01]" : "opacity-95 hover:opacity-100"
+                isSelected ? "ring-4 ring-amber-400/90 scale-[1.01]" : ""
               }"
             >
               <!-- Main Colored Body -->
@@ -518,23 +518,24 @@
               >
                 <!-- Left Ribbon Badge + Text -->
                 <div class="flex flex-col items-start gap-5 sm:flex-row sm:gap-7">
-                  <div
+                  <button
+                    type="button" aria-pressed="${isSelected}"
                     style="background-color: ${st.ribbonColor};"
                     class="flex shrink-0 flex-col items-center justify-center rounded-b-2xl rounded-t-lg px-5 py-4 text-center shadow-inner"
                   >
-                    <span class="text-xs font-extrabold tracking-[0.22em] uppercase opacity-90">STEP</span>
+                    <span class="text-xs font-extrabold tracking-[0.22em] uppercase">STEP</span>
                     <span class="text-3xl font-extrabold leading-none">0${idx + 1}</span>
-                    <span class="mt-2 rounded-md bg-white/20 px-2.5 py-1 text-xs font-bold tracking-wide">${st.age}</span>
-                  </div>
+                    <span class="mt-2 rounded-md bg-black/20 px-2.5 py-1 text-xs font-bold tracking-wide">${st.age}</span>
+                  </button>
 
                   <div>
                     <div class="flex flex-wrap items-center gap-3">
                       <h3 class="text-xl font-extrabold tracking-wide sm:text-3xl">${st.name}</h3>
-                      <span class="rounded-lg bg-white/15 px-3 py-1 font-mono text-sm font-semibold tracking-wide">
+                      <span class="rounded-lg bg-black/20 px-3 py-1 font-mono text-sm font-semibold tracking-wide">
                         ${st.code}
                       </span>
                     </div>
-                    <p class="mt-3 text-base font-medium leading-relaxed tracking-wide text-white/95 sm:text-lg">${st.purpose}</p>
+                    <p class="mt-3 text-base font-medium leading-relaxed tracking-wide text-white sm:text-lg">${st.purpose}</p>
                     <div class="mt-4 flex flex-wrap gap-2">
                       ${st.subjects.map((sub, i) => `
                         <a href="${st.subjectRoutes[i]}" class="rounded-lg bg-black/20 px-3.5 py-1.5 text-sm font-medium tracking-wide text-white transition hover:bg-black/40 hover:underline">
@@ -643,7 +644,7 @@
             </td>
             <td class="whitespace-nowrap px-4 py-4 align-top">
               <div class="font-bold text-slate-900">${st.name}</div>
-              <div class="mt-0.5 font-mono text-xs text-slate-500">${st.code}</div>
+              <div class="mt-0.5 font-mono text-xs text-slate-600">${st.code}</div>
             </td>
             <td class="max-w-md px-4 py-4 align-top">
               <div class="font-semibold text-slate-800">${st.purpose}</div>
@@ -970,13 +971,11 @@
       if (e.target.closest("a")) return; // subject chip: follow its link
       const card = e.target.closest("[data-step-card]");
       if (!card) return;
-      selectStage(Number(card.getAttribute("data-step-card")));
-    });
-    document.getElementById("zigzag-steps-container").addEventListener("keydown", e => {
-      if (e.target.closest("a")) return;
-      const card = e.target.closest("[data-step-card]");
-      if (!card || (e.key !== "Enter" && e.key !== " ")) return;
-      e.preventDefault(); selectStage(Number(card.getAttribute("data-step-card")));
+      const index = card.getAttribute("data-step-card");
+      const fromButton = e.target.closest("button");
+      selectStage(Number(index));
+      // The cards were drawn again, so give keyboard users their place back.
+      if (fromButton) document.querySelector(`[data-step-card="${index}"] button`).focus({ preventScroll: true });
     });
 
     // Click handlers for 6-Step Matrix Table rows and subject chips

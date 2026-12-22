@@ -14,11 +14,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: |
-          cp publishing/library-canon.json site/library-canon.json
-          cp publishing/library-canon.css site/library-canon.css
-          python3 tools/apply_library.py
-          python3 tools/apply_knowledge_review.py
+      - name: Build the site as the Pages workflow does
+        run: |
+          python3 -c "import yaml" || pip install --quiet pyyaml
+          python3 qa/build_site.py
       - run: |
           npm install --no-save playwright @axe-core/playwright
           npx playwright install --with-deps
