@@ -318,9 +318,8 @@
         // Bullets.
         for (i = bullets.length - 1; i >= 0; i--) {
           var b = bullets[i];
-          b.x += (b.vx || 0) * dt;
           b.y += b.vy * dt;
-          if (b.y < -12 || b.x < -16 || b.x > W + 16) {
+          if (b.y < -12) {
             if (!b.hit) resetCombo(); // a missed shot breaks the combo
             bullets.splice(i, 1);
           }
@@ -563,7 +562,7 @@
           g.strokeStyle = "rgba(255,243,176,0.6)";
           g.lineWidth = 3;
           g.beginPath();
-          g.moveTo(b.x - (b.vx || 0) * 0.022, b.y + 12);
+          g.moveTo(b.x, b.y + 12);
           g.lineTo(b.x, b.y);
           g.stroke();
           g.fillStyle = "#FFF3B0";
