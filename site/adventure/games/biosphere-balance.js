@@ -62,7 +62,7 @@ window.CE_GAME = {
       winMsg: "🌍 Một thế giới sống động và cân bằng sau 20 chu kỳ!",
       extremeMsg: "💔 Sinh quyển sụp đổ — một thước đo đã đi quá xa!",
       unbalancedMsg: "🌫️ Thế giới sống sót, nhưng mất cân bằng ở cuối hành trình.",
-      evDust: "Bụi tiểu hành tinh làm mát hành tinh", evFlare: "Bùng phát mặt trời sưởi ấm bầu trời",
+      evDust: "Bụi tiểu hành tinh làm mát hành tinh", evFlare: "Bùng phát Mặt Trời sưởi ấm bầu trời",
       evRain: "Mưa nhẹ gột sạch không khí", evBloom: "Sinh vật phù du đại dương nở rộ",
       evVolc: "Một ngọn núi lửa lặng lẽ phun khói", evIce: "Băng sáng phản chiếu ánh nắng",
       leverHint: "Dùng − và + (hoặc ← → chọn cần, ↑ ↓ chỉnh, Space sang chu kỳ tiếp). Coi chừng: tác động đến chậm!",
