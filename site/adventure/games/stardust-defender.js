@@ -747,7 +747,7 @@ host.innerHTML=`<div class="sd">
           this.initStars();
           this.syncAudioLabel();
           this.syncSectorSelector();
-          this.syncHUD();
+          this.syncHUD(true);
           this.bindUI();
           this.lastFrameTime = performance.now();
           this.rafId = requestAnimationFrame((ts) => this.loop(ts));
@@ -871,7 +871,7 @@ host.innerHTML=`<div class="sd">
           dom.readySectorDesc.textContent = `${cfg.name} — ${cfg.subtitle}`;
           this.stateTimer = 1.5;
           this.setState('READY');
-          this.syncHUD();
+          this.syncHUD(true);
         },
 
         spawnUfo(type) {
@@ -934,8 +934,9 @@ host.innerHTML=`<div class="sd">
 
         addParticles(x, y, count, colors, speed = 170) {
           count = Math.max(2, Math.floor(count * (reducedMotion ? 0.35 : (this.quality || 1))));
+          const overflow = this.particles.length + count - GAME_CONFIG.maxParticles;
+          if (overflow > 0) this.particles.splice(0, overflow);
           for (let i = 0; i < count; i++) {
-            if (this.particles.length >= GAME_CONFIG.maxParticles) this.particles.shift();
             const ang = Math.random() * Math.PI * 2;
             const spd = 25 + Math.random() * speed;
             this.particles.push({
@@ -951,6 +952,7 @@ host.innerHTML=`<div class="sd">
         },
 
         addPopup(x, y, text, color = '#fde047') {
+          if (this.popups.length >= 24) this.popups.shift();
           this.popups.push({ x, y, text, color, life: 0.85 });
         },
 
@@ -1102,7 +1104,7 @@ host.innerHTML=`<div class="sd">
             astroFatal ? 300 : 210);
           if (astroFatal) {
             // Expanding shockwave ring of sparks around the wreck
-            for (let i = 0; i < 26; i++) {
+            for (let i = 0; i < 26 && this.particles.length < GAME_CONFIG.maxParticles; i++) {
               const a = (i / 26) * Math.PI * 2;
               this.particles.push({ x: p.x + Math.cos(a) * 10, y: p.y + Math.sin(a) * 10,
                 vx: Math.cos(a) * 240, vy: Math.sin(a) * 240,
@@ -1117,23 +1119,38 @@ host.innerHTML=`<div class="sd">
         },
 
         loop(ts) {
-          const rawDt = Math.max(0, (ts - this.lastFrameTime) / 1000);
-          this.lastFrameTime = ts;
-          const clampedDt = Math.min(GAME_CONFIG.maxDt, rawDt);
-          if (rawDt > 0) { this.fpsAcc += rawDt; this.fpsN++; if (this.fpsN >= 90) { const avg = this.fpsAcc / this.fpsN; this.quality = avg > 0.024 ? 0.45 : avg > 0.019 ? 0.7 : 1; this.fpsAcc = 0; this.fpsN = 0; } }
-
-          if (this.state === 'PLAYING' || this.state === 'READY' || this.state === 'WAVE_CLEAR') {
-            this.accumulator += clampedDt;
-            while (this.accumulator >= GAME_CONFIG.fixedDt) {
-              this.update(GAME_CONFIG.fixedDt);
-              this.accumulator -= GAME_CONFIG.fixedDt;
-            }
-          } else {
-            this.updateAmbientStars(clampedDt);
-          }
-
-          this.render();
+          // Schedule the next frame first: an exception in update/render
+          // must never kill the rAF chain and freeze the game for good.
           this.rafId = requestAnimationFrame((t) => this.loop(t));
+          try {
+            if (!isFinite(ts)) ts = performance.now();
+            if (!isFinite(this.lastFrameTime) || this.lastFrameTime <= 0) this.lastFrameTime = ts;
+            const rawDt = Math.max(0, (ts - this.lastFrameTime) / 1000);
+            this.lastFrameTime = ts;
+            const clampedDt = Math.min(GAME_CONFIG.maxDt, rawDt);
+            if (rawDt > 0) { this.fpsAcc += rawDt; this.fpsN++; if (this.fpsN >= 90) { const avg = this.fpsAcc / this.fpsN; this.quality = avg > 0.024 ? 0.45 : avg > 0.019 ? 0.7 : 1; this.fpsAcc = 0; this.fpsN = 0; } }
+
+            if (this.state === 'PLAYING' || this.state === 'READY' || this.state === 'WAVE_CLEAR') {
+              this.accumulator += clampedDt;
+              // Hard cap: at most 3 fixed steps per frame, then drop the
+              // backlog. Without this a slow frame makes the next frame
+              // simulate even more (spiral of death = apparent freeze).
+              let steps = 0;
+              while (this.accumulator >= GAME_CONFIG.fixedDt && steps < 3) {
+                this.update(GAME_CONFIG.fixedDt);
+                this.accumulator -= GAME_CONFIG.fixedDt;
+                steps++;
+              }
+              if (this.accumulator >= GAME_CONFIG.fixedDt) this.accumulator = 0;
+            } else {
+              this.accumulator = 0;
+              this.updateAmbientStars(clampedDt);
+            }
+            this.render();
+          } catch (err) {
+            this.accumulator = 0;
+            if (!this._loopErrLogged) { this._loopErrLogged = true; console.error('Stardust Defender frame error (recovered):', err); }
+          }
         },
 
         updateAmbientStars(dt) {
@@ -1284,8 +1301,7 @@ host.innerHTML=`<div class="sd">
           if (input.mouse.active) targetAngle = Math.atan2(input.mouse.y - p.y, input.mouse.x - p.x);
           else if (p.thrusting) targetAngle = Math.atan2(mv.y, mv.x);
           let dAng = targetAngle - p.angle;
-          while (dAng > Math.PI) dAng -= Math.PI * 2;
-          while (dAng < -Math.PI) dAng += Math.PI * 2;
+          dAng = Math.atan2(Math.sin(dAng), Math.cos(dAng));
           p.angle += dAng * (1 - Math.exp(-16 * dt));
 
           // Trường hấp dẫn (Gravity Anomaly)
@@ -1373,7 +1389,7 @@ host.innerHTML=`<div class="sd">
             // Inward pull + tangential swirl around the accretion disk
             p.vx += (ux * accel - uy * accel * 0.42 * t.spin) * dt;
             p.vy += (uy * accel + ux * accel * 0.42 * t.spin) * dt;
-            if (Math.random() < 0.55) {
+            if (Math.random() < 0.55 && this.particles.length < GAME_CONFIG.maxParticles) {
               this.particles.push({ x: p.x + (Math.random() - 0.5) * 22, y: p.y + (Math.random() - 0.5) * 22,
                 vx: ux * 190, vy: uy * 190, life: 0.4, maxLife: 0.4, size: 2.4,
                 color: t.surge > 0 ? '#f59e0b' : '#fde68a' });
@@ -1707,8 +1723,8 @@ host.innerHTML=`<div class="sd">
         // =========================================================
         render() {
           const cfg = SECTOR_CONFIG[this.sectorIdx];
-          const dpr = Math.min(2, window.devicePixelRatio || 1);
-          if (canvas.width !== GAME_CONFIG.width * dpr) { canvas.width = GAME_CONFIG.width * dpr; canvas.height = GAME_CONFIG.height * dpr; }
+          const dpr = Math.min(this.quality < 0.7 ? 1.25 : 2, window.devicePixelRatio || 1);
+          if (canvas.width !== Math.round(GAME_CONFIG.width * dpr)) { canvas.width = Math.round(GAME_CONFIG.width * dpr); canvas.height = Math.round(GAME_CONFIG.height * dpr); }
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.save();
 
@@ -2309,7 +2325,13 @@ host.innerHTML=`<div class="sd">
         // =========================================================
         // 7. HUD & UI BINDINGS
         // =========================================================
-        syncHUD() {
+        syncHUD(force = false) {
+          // Throttle DOM writes to 10x/s: syncHUD used to run on every
+          // fixed step (up to 180x/s), rebuilding the lives icons and
+          // reading offsetParent (forced layout) each time.
+          const nowMs = performance.now();
+          if (!force && this._hudAt && nowMs - this._hudAt < 100) return;
+          this._hudAt = nowMs;
           const cfg = SECTOR_CONFIG[this.sectorIdx];
           const ufoLeft = this.waveQueue.length + this.ufos.length + (this.boss ? 1 : 0);
           const waveText = `${this.waveIdx + 1} / ${cfg.waves.length}`;
@@ -2332,6 +2354,8 @@ host.innerHTML=`<div class="sd">
           dom.dStationBar.style.width = `${this.stationHp}%`;
           dom.dStationText.textContent = `${this.stationHp}%`;
 
+          if (this._hudLives !== this.lives) {
+          this._hudLives = this.lives;
           dom.dLivesIcons.innerHTML = '';
           for (let i = 0; i < this.lives; i++) {
             const ship = document.createElement('span');
@@ -2339,12 +2363,14 @@ host.innerHTML=`<div class="sd">
             ship.style.clipPath = 'polygon(50% 0%, 100% 100%, 50% 75%, 0% 100%)';
             dom.dLivesIcons.appendChild(ship);
           }
+          }
 
-          const sb = document.getElementById('sd-dShieldBar'); if (sb) sb.style.width = (p && p.shieldTimer > 0 ? Math.min(100, p.shieldTimer / 9 * 100) : 0) + '%';
-          const eb = document.getElementById('sd-dEnergyBar'); if (eb) eb.style.width = this.energy + '%';
-          const cb = document.getElementById('sd-dCombo'); if (cb) cb.textContent = 'x' + Math.min(5, 1 + Math.floor(this.combo / 4)) + (this.energy >= 50 ? ' • ' + LX.novaReady : '');
-          const rc = document.getElementById('sd-radar');
-          if (rc && rc.offsetParent !== null) { const r = rc.getContext('2d'); r.fillStyle = 'rgba(2,6,23,.9)'; r.fillRect(0, 0, 196, 70); const dot = (x, y, c, s2) => { r.fillStyle = c; r.fillRect(x / GAME_CONFIG.width * 196 - s2/2, y / GAME_CONFIG.height * 70 - s2/2, s2, s2); }; this.ufos.forEach(u => dot(u.x, u.y, u.color, 4)); if (this.boss) dot(this.boss.x, this.boss.y, '#fb7185', 7); this.asteroids.forEach(a => dot(a.x, a.y, '#78716c', 3)); if (p) dot(p.x, p.y, '#22d3ee', 5); }
+          if (!this._hudEls) this._hudEls = { sb: document.getElementById('sd-dShieldBar'), eb: document.getElementById('sd-dEnergyBar'), cb: document.getElementById('sd-dCombo'), rc: document.getElementById('sd-radar') };
+          const sb = this._hudEls.sb; if (sb) sb.style.width = (p && p.shieldTimer > 0 ? Math.min(100, p.shieldTimer / 9 * 100) : 0) + '%';
+          const eb = this._hudEls.eb; if (eb) eb.style.width = this.energy + '%';
+          const cb = this._hudEls.cb; if (cb) cb.textContent = 'x' + Math.min(5, 1 + Math.floor(this.combo / 4)) + (this.energy >= 50 ? ' • ' + LX.novaReady : '');
+          const rc = this._hudEls.rc;
+          if (rc && window.innerWidth >= 768) { const r = rc.getContext('2d'); r.fillStyle = 'rgba(2,6,23,.9)'; r.fillRect(0, 0, 196, 70); const dot = (x, y, c, s2) => { r.fillStyle = c; r.fillRect(x / GAME_CONFIG.width * 196 - s2/2, y / GAME_CONFIG.height * 70 - s2/2, s2, s2); }; this.ufos.forEach(u => dot(u.x, u.y, u.color, 4)); if (this.boss) dot(this.boss.x, this.boss.y, '#fb7185', 7); this.asteroids.forEach(a => dot(a.x, a.y, '#78716c', 3)); if (p) dot(p.x, p.y, '#22d3ee', 5); }
           dom.mScore.textContent = String(this.score);
           dom.mHiScore.textContent = String(this.hiScore);
           dom.mLives.textContent = String(this.lives);
