@@ -112,7 +112,7 @@ Cùng một chiếc bóng, vì sao mỗi người thấy một sinh vật khác 
 
 Cả nhóm làm ba việc khác nhau mà không phân biệt: **quan sát** (vùng tối hình lạ trên tường — ai cũng đúng), **diễn giải** (giống quái vật, chim, cây hay rồng — mỗi người một khác) và **niềm tin** ("rõ ràng là rồng!"). Tranh cãi nổ ra ở lớp thứ ba, trong khi bằng chứng mới có ở lớp thứ nhất. Mẹ Hydra không tranh luận về con rồng; mẹ hỏi nguyên nhân của bóng — đưa cả nhóm về quan sát và kiểm chứng.
 
-Thị giác không ghi hình như máy ảnh; nó đối chiếu liên tục với mẫu đã biết, nhất là khuôn mặt và sinh vật. Thấy mặt hay hình quen trong vật vô tri gọi là *pareidolia*: nghiên cứu thần kinh cho thấy mặt ảo trong đồ vật kích hoạt vùng xử lý khuôn mặt gần như mặt thật trong những khoảnh khắc đầu [2][3]. Bóng trong vườn không có mặt, nhưng nguyên lý tương tự: hình mơ hồ, mép mờ, thiếu thông tin — não lấp khoảng trống bằng mẫu gần nhất kinh nghiệm gợi ra. Mỗi cách nhìn nói điều gì đó về người nhìn, không chỉ về chiếc bóng. Giới hạn cần rõ: pareidolia được nghiên cứu với mặt ảo; dùng nó giải thích mọi nhầm lẫn là quá đà. Nhận diện mẫu nhanh là tính năng, không phải khiếm khuyết — chỉ cần kiểm chứng khi kết luận quan trọng. Kỳ vọng cũng vậy: trong giờ quang học, đa số sẽ nói ngay "cành cây".
+Thị giác không ghi hình như máy ảnh; nó đối chiếu liên tục với mẫu đã biết, nhất là khuôn mặt và sinh vật. Thấy mặt hay hình quen trong vật vô tri gọi là *pareidolia*: nghiên cứu thần kinh cho thấy mặt ảo trong đồ vật kích hoạt vùng xử lý khuôn mặt gần như mặt thật trong những khoảnh khắc đầu [2][3]. Bóng trong vườn không có mặt, nhưng nguyên lý tương tự: hình mơ hồ, mép mờ, thiếu thông tin — não lấp khoảng trống bằng mẫu gần nhất kinh nghiệm gợi ra. Mỗi cách nhìn nói điều gì đó về người nhìn, không chỉ về chiếc bóng. Giới hạn cần rõ: pareidolia được nghiên cứu với mặt ảo; dùng nó giải thích mọi nhầm lẫn là quá đà. Nhận diện mẫu nhanh là một khả năng hữu ích, không phải khiếm khuyết — chỉ cần kiểm chứng khi kết luận quan trọng. Kỳ vọng cũng vậy: trong giờ quang học, đa số sẽ nói ngay "cành cây".
 
 ## 05 · Góc nhìn triết học và văn hóa
 
@@ -143,7 +143,7 @@ Lần tới khi chắc chắn mình đang thấy một điều gì — trên tư
 - [Tuyệt đối](/vi/wiki/absolute/) — điều ổn định, kiểm chứng được trong một phạm vi xác định.
 - [Tốt](/vi/wiki/good/) và [Xấu](/vi/wiki/bad/) — lớp đánh giá người xem gán cho cùng một sự việc.
 - [May mắn](/vi/wiki/good-luck/) và [Xui xẻo](/vi/wiki/bad-luck/) — khi kết quả được xét theo nhu cầu, hoàn cảnh của chủ thể.
-- Khái niệm dự kiến, chưa có bài Wiki: Objectivity, Subjectivity, Perception, Pareidolia, Sampling Bias, Inductive Reasoning.
+- Khái niệm dự kiến, chưa có bài Wiki: tri giác, pareidolia, thiên kiến lấy mẫu, suy luận quy nạp.
 
 ## Nguồn tham khảo
 

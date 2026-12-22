@@ -1,6 +1,6 @@
 ## 01 · Câu chuyện
 
-*Observatory · Tính ổn định, sự thay đổi và điều kiện duy trì*
+*Tản mạn · Tính ổn định, sự thay đổi và điều kiện duy trì*
 
 Một buổi chiều, Carbo cùng Nitro, Byte, Oxy và Gravix chơi bên một con suối nhỏ gần khu vườn.
 

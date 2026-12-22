@@ -2,7 +2,7 @@
 
 Un matin, Carbo apporta deux graines de haricot identiques dans le jardin.
 
-« Aujourd'hui, essayons une expérience ! » dit Carbo avec enthousiasme. « Je veux voir comment deux graines de haricot identiques grandissent. »
+« Aujourd’hui, faisons une expérience ! dit Carbo avec enthousiasme. Je veux voir comment deux graines de haricot identiques grandissent. »
 
 Byte prépara aussitôt deux petits pots.
 
@@ -16,7 +16,7 @@ Oxy regarda les deux pots et demanda :
 
 Carbo réfléchit un moment :
 
-« Si nous voulons savoir comment les conditions de vie font une différence, nous devons noter ce qui se passe dans chaque pot. »
+« Si nous voulons savoir quel est l’effet des conditions de vie, nous devons noter ce qui se passe dans chaque pot. »
 
 Le groupe convint d'arroser chaque jour selon le plan établi, d'observer et de noter les changements.
 
@@ -68,11 +68,11 @@ Carbo secoua la tête :
 
 « Qu'est-ce que cela veut dire, Maman ? »
 
-« Autrefois, les gens observaient qu'une chose molle peut changer de forme selon le moule ou le récipient qui la contient. De là, le proverbe a servi à parler de la façon dont les personnes et les choses sont souvent influencées par leur entourage. »
+« Autrefois, les gens observaient qu'une chose molle peut changer de forme selon le moule ou le récipient qui la contient. De là, le proverbe a servi à parler de la façon dont les personnes et les choses sont souvent influencées par leur environnement. »
 
 Gravix regarda les deux pots :
 
-« Alors, vivre quelque part signifie-t-il que nous devenons comme cet endroit ? »
+« Alors, est-ce qu’on finit par ressembler à l’endroit où l’on vit ? »
 
 Mère Hydra répondit doucement :
 
@@ -102,13 +102,13 @@ Carbo regarda les deux pots :
 
 Mère Hydra hocha la tête :
 
-« Exactement. Alors, quand nous voyons une personne ou une chose avec un résultat différent, ne concluons pas trop vite que c'est seulement à cause d'elle-même. Essayons de comprendre les conditions dans lesquelles elle vit et se développe. »
+« Exactement. Alors, quand une personne ou une chose obtient un résultat différent, ne concluons pas trop vite que la cause est seulement en elle. Essayons de comprendre les conditions dans lesquelles elle vit et se développe. »
 
 Oxy regarda les deux pots et demanda :
 
 « Alors, si nous voulons qu'une plante grandisse bien, il faut lui trouver un environnement adapté ? »
 
-« C'est un bon début ! » répondit Mère Hydra. « Et il en va de même pour les personnes. Un bon environnement peut nous aider à apprendre, à mûrir et à développer nos capacités. Mais nous devons aussi savoir choisir, contribuer et construire ensemble cet environnement. »
+« C’est un bon début ! répondit Mère Hydra. Et il en va de même pour les personnes. Un bon environnement peut nous aider à apprendre, à mûrir et à développer nos capacités. Mais nous devons aussi savoir choisir, contribuer et construire ensemble cet environnement. »
 
 Gravix rit :
 
@@ -124,7 +124,7 @@ Deux graines identiques grandissent différemment : est-ce la graine elle-même,
 
 ## 03 · Le niveau biologique : les conditions rendent les plantes différentes
 
-La lumière, l'eau, les nutriments, la température et la terre décident comment une plante fait sa photosynthèse, absorbe l'eau et construit sa tige et ses feuilles. Une expérience équitable garde les autres variables identiques et ne change qu'une condition à la fois ; dans l'histoire, la lumière et la terre diffèrent toutes deux, donc on ne peut pas encore dire quel facteur compte le plus — le carnet de Byte et le test de rempotage sont l'étape de vérification suivante. Une prudence : une plante en manque de lumière n'est pas toujours plus basse. Dans l'obscurité, elle peut allonger une tige longue et faible pour chercher la lumière (étiolement) ; sous un couvert de feuilles, un rapport plus faible entre lumière rouge et rouge lointain déclenche aussi la réponse d'évitement de l'ombre et un allongement rapide [1][2]. La hauteur n'est donc pas synonyme de santé : il faut regarder les feuilles, la tige, et si la plante peut continuer à vivre.
+La lumière, l'eau, les nutriments, la température et la terre décident comment une plante fait sa photosynthèse, absorbe l'eau et construit sa tige et ses feuilles. Une expérience bien contrôlée garde les autres variables identiques et ne change qu'une condition à la fois ; dans l'histoire, la lumière et la terre diffèrent toutes deux, donc on ne peut pas encore dire quel facteur compte le plus — le carnet de Byte et le test de rempotage sont l'étape de vérification suivante. Une précision : une plante en manque de lumière n'est pas toujours plus basse. Dans l'obscurité, elle peut allonger une tige longue et faible pour chercher la lumière (étiolement) ; sous un couvert de feuilles, un rapport plus faible entre lumière rouge et rouge lointain déclenche aussi la réponse d'évitement de l'ombre et un allongement rapide [1][2]. La hauteur n'est donc pas synonyme de santé : il faut regarder les feuilles, la tige, et si la plante peut continuer à vivre.
 
 ## 04 · Les niveaux humain et philosophique : individu ↔ environnement
 
@@ -133,7 +133,7 @@ La famille, l'école, la communauté, la culture et les conditions socio-économ
 ## 05 · La limite : ce que l'histoire ne prouve pas
 
 - **L'environnement ne décide pas seul.** Les caractéristiques propres de chaque graine et de chaque personne comptent toujours ; dans le même jardin, toutes les plantes ne grandissent pas pareil.
-- **Ne jugez pas une personne entière à son environnement.** Les circonstances expliquent une part, pas un verdict sur les capacités ou le caractère.
+- **Ne jugez pas une personne entière à son environnement.** Les circonstances expliquent une partie des choses ; elles ne sont pas un verdict sur les capacités ou le caractère.
 - **Changer les conditions ne garantit pas le résultat.** Le plant de haricot s'est rétabli peu à peu, pas immédiatement au niveau de son voisin ; le passé laisse des traces.
 
 ## 06 · Réflexion

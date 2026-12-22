@@ -8,7 +8,7 @@ Byte immediately prepared two small pots.
 
 The first pot was placed where there was plenty of light, loose soil and enough water.
 
-The second pot was placed in a hidden corner, with less light. The soil in that pot was rather dry, too.
+The second pot was placed in an out-of-the-way corner with less light. Its soil was rather dry, too.
 
 Oxy looked at the two pots and asked:
 
@@ -40,7 +40,7 @@ Gravix looked at the small bean plant in the second pot:
 
 Oxy shook her head:
 
-"But we don't know that! Maybe it simply hasn't been living in suitable conditions yet."
+"But we don't know that! Maybe it just hasn't had the right conditions yet."
 
 Just then, Mother Hydra arrived.
 
@@ -58,7 +58,7 @@ Nitro answered quickly:
 
 Byte was more careful:
 
-"Maybe. But we have to try to find out."
+"Maybe. But we have to try it to find out."
 
 Mother Hydra smiled:
 
@@ -72,7 +72,7 @@ Carbo shook his head:
 
 Gravix looked at the two pots:
 
-"So does living somewhere mean we become like that place?"
+"So does that mean we become like the place we live in?"
 
 Mother Hydra answered gently:
 
@@ -102,13 +102,13 @@ Carbo looked at the two pots:
 
 Mother Hydra nodded:
 
-"Exactly. So when we see a person or a thing with a different outcome, we should not rush to conclude that it is only because of themselves. Let's try to understand the conditions in which they live and develop."
+"Exactly. So when we see a person or a thing with a different outcome, we shouldn't rush to conclude that the cause lies only in them. Let's try to understand the conditions in which they live and develop."
 
 Oxy looked at the two pots and asked:
 
 "So if we want a plant to grow well, we have to find it a suitable environment?"
 
-"That is a good beginning!" Mother Hydra replied. "And the same goes for people. A good environment can help us learn, mature and develop our abilities. But we also need to know how to choose, contribute, and build that environment together."
+"That is a good beginning!" Mother Hydra replied. "And the same goes for people. A good environment can help us learn, mature and develop our abilities. But we also need to learn to choose that environment, contribute to it, and build it together."
 
 Gravix laughed:
 
@@ -124,7 +124,7 @@ Two identical seeds grow differently: is it the seed itself, the garden — or t
 
 ## 03 · The Biology Layer: Conditions Make Plants Differ
 
-Light, water, nutrients, temperature and soil decide how a plant photosynthesises, absorbs water and builds its stem and leaves. A fair experiment keeps the other variables the same and changes one condition at a time; in the story, both light and soil differ, so we cannot yet tell which factor matters most — Byte's notebook and the repotting test are the next step of checking. One caution: a plant short of light is not always shorter. In darkness, a plant may stretch a long, weak stem to reach for light (etiolation); under a leaf canopy, a lower red to far-red light ratio also triggers the shade-avoidance response and rapid elongation [1][2]. Height is therefore not the same as health: look at the leaves, the stem, and whether the plant can keep living.
+Light, water, nutrients, temperature and soil decide how a plant photosynthesizes, absorbs water and builds its stem and leaves. A fair experiment keeps the other variables the same and changes one condition at a time; in the story, both light and soil differ, so we cannot yet tell which factor matters most — Byte's notebook and the repotting test are the next step of checking. One caution: a plant short of light is not always shorter. In darkness, a plant may stretch a long, weak stem to reach for light (etiolation); under a leaf canopy, a lower red to far-red light ratio also triggers the shade-avoidance response and rapid elongation [1][2]. Height is therefore not the same as health: look at the leaves, the stem, and whether the plant can keep living.
 
 ## 04 · The Human and Philosophical Layers: Individual ↔ Environment
 
@@ -132,8 +132,8 @@ Family, school, community, culture and socio-economic conditions shape habits, a
 
 ## 05 · The Boundary: What the Story Does Not Prove
 
-- **Environment is not the only decider.** Each seed's and each person's own characteristics still matter; in the same garden, not every plant grows alike.
-- **Do not judge a whole person by their environment.** Circumstances explain a part, not a verdict on ability or character.
+- **Environment is not the only factor.** Each seed's and each person's own characteristics still matter; in the same garden, not every plant grows alike.
+- **Do not judge a whole person by their environment.** Circumstances explain part of the picture; they are not a verdict on ability or character.
 - **Changing conditions does not guarantee the outcome.** The bean plant recovered gradually, not instantly to match its neighbour; the past leaves traces.
 
 ## 06 · Reflection

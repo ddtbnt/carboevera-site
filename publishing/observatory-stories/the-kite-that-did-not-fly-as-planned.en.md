@@ -4,11 +4,11 @@ One fine morning, Carbo, Nitro, Byte, Oxy and Gravix decided to hold a kite-flyi
 
 Nitro announced excitedly:
 
-— This time I am definitely going to make the highest-flying kite!
+— This time I'm definitely going to make the highest-flying kite!
 
 Byte immediately took out paper, a ruler and a pencil:
 
-— We have to design carefully. A kite must be balanced, the frame must be strong, the string must be long enough. I will calculate everything!
+— We have to design it carefully. The kite has to be balanced, the frame has to be strong, and the string has to be long enough. I'll calculate everything!
 
 Oxy chose brightly coloured paper for decoration. Gravix took charge of holding the spool of string.
 
@@ -32,11 +32,11 @@ Nitro tried again. Still nothing.
 
 Byte checked the kite frame:
 
-— Impossible! I calculated so carefully!
+— That's impossible! I calculated everything so carefully!
 
 Oxy looked up at the leaves on the trees:
 
-— It seems there is no wind today.
+— It looks like there's no wind today.
 
 Gravix tugged at the spool:
 
@@ -46,15 +46,15 @@ The group tried running. One ran in front, another held the string behind. Some 
 
 Nitro panted:
 
-— It is not fair! We prepared for so long!
+— It's not fair! We spent so long getting ready!
 
 Carbo looked at the sky:
 
-— Maybe we cannot make the wind blow just because we want it to.
+— Maybe we can't make the wind blow just because we want it to.
 
 Just then, Mother Hydra came over.
 
-— What difficulty have you run into?
+— What seems to be the trouble?
 
 Byte told her the whole plan and the disappointing result.
 
@@ -68,13 +68,13 @@ Carbo answered:
 
 — We chose the paper, built the frames, tied the strings and checked every kite!
 
-— And were those things within your ability?
+— And were those things you could do yourselves?
 
-— Yes! — Byte replied. — We could make and check them ourselves.
+— Yes! — Byte replied. — We could make the kites and check them ourselves.
 
 Mother Hydra looked up at the motionless treetops:
 
-— And the wind? Can you order the wind to blow exactly when you want?
+— And the wind? Can you order it to blow exactly when you want?
 
 The group burst out laughing.
 
@@ -84,7 +84,7 @@ Nitro said:
 
 Mother Hydra laughed too:
 
-— That reminds me of a saying the old people often quote: **"Man proposes, Heaven disposes"** — *Mưu sự tại nhân, thành sự tại thiên*.
+— That reminds me of an old saying: **"Man proposes, Heaven disposes"** — *Mưu sự tại nhân, thành sự tại thiên*.
 
 Carbo asked curiously:
 
@@ -98,21 +98,21 @@ Nitro thought for a moment, then asked:
 
 Mother Hydra shook her head:
 
-— Not exactly. If there is no wind today, we can watch the weather, find a better moment, or adjust the plan. Not being able to control the wind does not mean we can do nothing.
+— Not exactly. If there is no wind today, we can watch the weather, find a better moment, or adjust the plan. Not being able to control the wind doesn't mean there's nothing we can do.
 
 Byte looked at his kite again:
 
-— So some things we can actively do, and some things we must wait for the right conditions?
+— So there are some things we can do ourselves, and others where we have to wait for the right conditions?
 
 — Exactly! — Mother Hydra replied. — People cannot control everything, but they can learn to prepare better and adapt when circumstances change.
 
 Carbo looked up at the drifting clouds:
 
-— I understand now! We can make a really good kite, but we cannot make the sky have wind. If it cannot fly today, we can try another day.
+— I understand now! We can make a really good kite, but we can't make the wind blow. If it won't fly today, we can try another day.
 
 Nitro jumped up at once:
 
-— Then tomorrow we compete again! But this time we check the weather forecast first!
+— Then let's compete again tomorrow! But this time, we check the weather forecast first!
 
 Gravix laughed loudly:
 
@@ -122,11 +122,11 @@ The whole group burst out laughing.
 
 Mother Hydra looked at the kites lying on the lawn:
 
-— Remember, planning and trying are our part. And when circumstances do not unfold as expected, calmly find a way to adapt. Sometimes knowing when to change is itself part of success.
+— Remember, planning and trying are up to us. And when things don't go as expected, stay calm and find a way to adapt. Sometimes knowing when to change is itself part of success.
 
 Carbo carefully wound up his kite string:
 
-— Tomorrow, we will try again!
+— We'll try again tomorrow!
 
 The sky was still blue, the clouds still drifting quietly. Today's contest had not gone as expected, but the group had discovered something new: not everything is within reach, and that is exactly why we need to learn to prepare, observe and adapt.
 
@@ -146,7 +146,7 @@ Was the calm morning [bad luck](/en/wiki/bad-luck/), or simply a [bad](/en/wiki/
 
 ## 05 · The Saying "Man Proposes, Heaven Disposes"
 
-The saying spread widely through the novel *Romance of the Three Kingdoms*: in chapter 103, Zhuge Liang traps Sima Yi in Shangfang Valley with a fire ambush, rain falls and douses the flames, and he sighs, "Man proposes, Heaven disposes; it cannot be forced" [2]. To be precise: this is a literary allusion, not a verified historical event — the historical record *Records of the Three Kingdoms* does not contain that fire ambush [2]. The saying's value lies in the experience it distils, not in the anecdote's factuality.
+The saying spread widely through the novel *Romance of the Three Kingdoms*: in chapter 103, Zhuge Liang traps Sima Yi in Shangfang Valley with a fire ambush, rain falls and douses the flames, and he sighs, "Man proposes, Heaven disposes; it cannot be forced" [2]. To be precise: this is a literary allusion, not a verified historical event — the historical record *Records of the Three Kingdoms* does not contain that fire ambush [2]. The saying's value lies in the experience it distills, not in whether the anecdote is true.
 
 ## 06 · The Boundary: What the Story Does Not Prove
 
@@ -156,7 +156,7 @@ The saying spread widely through the novel *Romance of the Three Kingdoms*: in c
 
 ## 07 · Reflection
 
-The kite on the grass does not prove the group did wrong, nor that effort is useless. It only shows the boundary: which part is ours, and which part belongs to that day's sky. In what you are working on, what is the "kite frame" you control, what is the "wind" you can only observe and await — and how will you change the plan while the wind has not yet come?
+The kite on the grass proves neither that the group did something wrong nor that effort is useless. It only shows the boundary: which part is ours, and which part belongs to that day's sky. In what you are working on, what is the "kite frame" you control, what is the "wind" you can only observe and await — and how will you change the plan while the wind has not yet come?
 
 ## 08 · Explore Further
 

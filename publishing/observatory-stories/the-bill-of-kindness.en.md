@@ -40,11 +40,11 @@ That day, Uncle Henry had also promised to take the group to the hilltop observi
 
 Oxy looked at Nitro.
 
-“Last week you arrived after the whole session.”
+“Last week you showed up after the whole session was over.”
 
 “Because it started earlier than expected.”
 
-“The schedule was written clearly the day before.”
+“The time had been on the schedule since the day before.”
 
 “Then I was late compared with the schedule, not late compared with my own expectation.”
 
@@ -62,7 +62,7 @@ A strong gust shrieked.
 
 Then the rain poured down.
 
-The storm did not last long, but when everyone stepped outside, the garden had changed completely. Part of the greenhouse roof had been torn away. Many plant trays had tipped over, soil spilling onto the path. A long-grown young tree had snapped in half. The wooden seed cabinet was soaked with rainwater.
+The storm did not last long, but when everyone stepped outside, the garden had changed completely. Part of the greenhouse roof had been torn away. Many plant trays had tipped over, soil spilling onto the path. A tree Uncle Henry had tended for years had snapped in half. The wooden seed cabinet was soaked with rainwater.
 
 Uncle Henry stood silently before the cabinet.
 
@@ -280,7 +280,7 @@ Carbo looked at the sky brightening after the storm.
 
 “Yes!” Oxy replied.
 
-“I'm coming too. But this time I'll bring cake.” Nitro said.
+“I'm coming too. But this time I'll bring cake,” Nitro said.
 
 Carbo laughed:
 
@@ -296,7 +296,7 @@ No one objected.
 
 The seed packet in Carbo's hand was very small. It could not bring the broken tree back to life, nor replace the damaged seeds. But tomorrow, it might begin something new.
 
-And Carbo suddenly thought: perhaps kindness is not a commodity we hand over while waiting to receive an equivalent one in return.
+And a thought came to Carbo: perhaps kindness is not something we hand over while waiting to get something of equal value in return.
 
 But without kindness, after a storm, would there still be anyone willing to rebuild the garden together?
 

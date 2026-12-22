@@ -12,7 +12,7 @@ Nitro se tenait à côté de lui, un arrosoir plus grand que son bras à la main
 
 « Non. Je les numérote seulement pour ne pas les confondre. »
 
-« Alors si la plante numéro 27 pousse une feuille de plus, elle devient la numéro 28 ? »
+« Alors, si la plante numéro 27 fait une feuille de plus, elle devient la numéro 28 ? »
 
 Carbo leva les yeux vers Nitro.
 
@@ -34,13 +34,13 @@ Il avait seulement souri :
 
 Ce jour-là, l'oncle Henri avait aussi promis d'emmener le groupe, l'après-midi, au site d'observation sur la colline. Un nouveau télescope y avait été installé, et ils pourraient voir un amas d'étoiles que Carbo attendait depuis des semaines.
 
-« Souvenez-vous, personne en retard cet après-midi ! » rappela Carbo à Nitro.
+« N’oubliez pas : que personne ne soit en retard cet après-midi ! » rappela Carbo à Nitro.
 
 « Je ne suis jamais en retard. »
 
 Oxy regarda Nitro.
 
-« La semaine dernière, tu es arrivé après toute la séance. »
+« La semaine dernière, tu es arrivé quand la séance était finie. »
 
 « Parce qu'elle a commencé plus tôt que prévu. »
 
@@ -62,7 +62,7 @@ Une forte rafale siffla.
 
 Puis la pluie tomba à verse.
 
-L'orage ne dura pas longtemps, mais quand tout le monde ressortit, le jardin avait complètement changé. Une partie du toit de la serre avait été arrachée. De nombreux plateaux de plantes s'étaient renversés, la terre se répandant sur l'allée. Un jeune arbre planté depuis longtemps s'était cassé en deux. L'armoire en bois des graines était trempée d'eau de pluie.
+L'orage ne dura pas longtemps, mais quand tout le monde ressortit, le jardin avait complètement changé. Une partie du toit de la serre avait été arrachée. De nombreux plateaux de plantes s'étaient renversés, et la terre s’était répandue sur l’allée. Un arbre que l’oncle Henri soignait depuis des années s’était cassé en deux. L'armoire en bois des graines était trempée d'eau de pluie.
 
 L'oncle Henri se tint immobile devant l'armoire.
 
@@ -90,7 +90,7 @@ L'oncle Henri sourit, mais son sourire semblait fatigué.
 
 À ce moment-là, quelqu'un qui travaillait à proximité passa, regarda les dégâts et lâcha :
 
-« Une bonne personne, et ça lui arrive quand même ? Je croyais que qui fait le bien reçoit le bien ! »
+« Une bonne personne, et ça lui arrive quand même ? Moi qui croyais que « qui fait le bien reçoit le bien » ! »
 
 Cette remarque fit se retourner Carbo.
 
@@ -180,7 +180,7 @@ Byte regarda la planche qui penchait dans les mains de Nitro.
 
 Cette fois, même l'oncle Henri rit.
 
-En fin d'après-midi, ils avaient reconstruit une partie du toit. Les plateaux survivants avaient été déplacés dans un endroit sec. Certaines graines furent séchées avec soin, mais beaucoup de sachets ne pouvaient plus être utilisés.
+En fin d'après-midi, ils avaient reconstruit une partie du toit. Les plateaux épargnés avaient été mis au sec. Certaines graines furent séchées avec soin, mais beaucoup de sachets ne pouvaient plus être utilisés.
 
 L'oncle Henri regarda l'armoire en bois déformée.
 
@@ -242,7 +242,7 @@ Carbo regarda le sachet de graines dans sa main.
 
 L'oncle Henri sourit.
 
-« Certaines bonnes actions n'apportent aucune récompense immédiate. Certaines ne sont jamais remboursées comme on l'attend. Mais cela ne les rend pas inutiles. »
+« Certaines bonnes actions n'apportent aucune récompense immédiate. D’autres ne sont jamais récompensées comme on l’espérait. Mais cela ne les rend pas inutiles. »
 
 Sur le chemin du retour, Nitro réfléchissait encore.
 
@@ -280,7 +280,7 @@ Carbo regarda le ciel qui s'éclaircissait après l'orage.
 
 « Oui ! » répondit Oxy.
 
-« Je viens aussi. Mais cette fois, j'apporterai du gâteau. » dit Nitro.
+« Je viens aussi. Mais cette fois, j’apporterai du gâteau », dit Nitro.
 
 Carbo rit :
 
@@ -296,7 +296,7 @@ Personne ne s'y opposa.
 
 Le sachet de graines dans la main de Carbo était très petit. Il ne pouvait pas ramener l'arbre cassé à la vie, ni remplacer les graines abîmées. Mais demain, il pourrait commencer quelque chose de nouveau.
 
-Et Carbo pensa soudain : peut-être que la gentillesse n'est pas une marchandise que l'on remet en attendant d'en recevoir une équivalente en retour.
+Et Carbo pensa soudain : peut-être que la gentillesse n'est pas une marchandise que l’on donne en attendant de recevoir l’équivalent en retour.
 
 Mais sans gentillesse, après un orage, y aurait-il encore quelqu'un prêt à reconstruire le jardin ensemble ?
 

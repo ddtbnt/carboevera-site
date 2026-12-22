@@ -16,7 +16,7 @@ Byte leva sa loupe d'observation :
 
 « Je ne crois pas. Sa forme ressemble à un arbre avec beaucoup de branches. »
 
-Gravix s'avança depuis derrière :
+Gravix, qui se tenait derrière, s’avança :
 
 « Vous avez tous tort ! Regardez cette ombre : on dirait clairement un dragon ! »
 
@@ -38,7 +38,7 @@ Le groupe se regarda.
 
 « Pas encore ! » répondit Carbo.
 
-« Alors essayons de le trouver », proposa Mère Hydra.
+« Alors, cherchons ensemble », proposa Mère Hydra.
 
 Ils commencèrent à suivre la direction de la lumière. Après un moment, Byte découvrit une branche sèche, de forme très étrange, posée entre la lampe et le mur.
 
@@ -80,9 +80,9 @@ Mère Hydra demanda doucement :
 
 Carbo regarda la branche dans sa main, puis le mur :
 
-« Je crois que pas encore ! Chacun a peut-être remarqué quelque chose de réel, mais s'appuyer sur une petite partie ne garantit pas de comprendre l'ensemble. »
+« Je ne crois pas ! Chacun a peut-être remarqué quelque chose de réel, mais s'appuyer sur une petite partie ne garantit pas de comprendre l'ensemble. »
 
-« Tu as remarqué quelque chose de très intéressant », dit Mère Hydra. « Mais je suis encore curieuse : la prochaine fois que tu rencontreras une situation où chacun voit les choses différemment, que feras-tu ? »
+« Tu as remarqué quelque chose de très intéressant, dit Mère Hydra. Mais je suis encore curieuse : la prochaine fois que tu rencontreras une situation où chacun voit les choses différemment, que feras-tu ? »
 
 Carbo sourit :
 
@@ -110,9 +110,9 @@ Pourquoi la même ombre ressemble-t-elle à une créature différente pour chaqu
 
 ## 04 · Comment les humains comprennent ce phénomène
 
-Les amis ont fait trois choses différentes sans les distinguer : **observer** (une zone sombre de forme étrange — tout le monde avait raison), **interpréter** (cela ressemble à un monstre, un oiseau, un arbre, un dragon — chacun différait) et **croire** (« c'est clairement un dragon ! »). La dispute est née à la troisième couche, alors que les preuves n'existaient qu'à la première. Maman Hydra n'a pas discuté du dragon ; elle a demandé la cause de l'ombre, ramenant le groupe à l'observation et à la vérification.
+Les amis ont fait trois choses différentes sans les distinguer : **observer** (une zone sombre de forme étrange — tout le monde avait raison), **interpréter** (cela ressemble à un monstre, un oiseau, un arbre, un dragon — chacun différait) et **croire** (« c'est clairement un dragon ! »). La dispute est née à la troisième couche, alors que les preuves n'existaient qu'à la première. Mère Hydra n’a pas discuté du dragon ; elle a demandé la cause de l'ombre, ramenant le groupe à l'observation et à la vérification.
 
-La vision n'enregistre pas les images comme un appareil photo ; elle les compare sans cesse à des motifs connus, surtout les visages et les êtres vivants. Voir des visages ou des formes familières dans des objets inanimés s'appelle la *paréidolie* : les visages illusoires activent les régions cérébrales du traitement des visages presque comme de vrais visages, dans les premiers instants [2][3]. L'ombre du jardin n'avait pas de visage, mais le principe est proche : forme ambiguë, bord flou, information manquante — et le cerveau comble le vide avec le motif le plus proche que suggère l'expérience. Chaque lecture dit quelque chose de l'observateur, pas seulement de l'ombre. La limite compte : la paréidolie est étudiée expérimentalement avec des visages illusoires, et l'étendre à toute erreur d'identification serait excessif. Reconnaître vite des motifs est une fonction, pas un défaut ; il faut simplement vérifier quand la conclusion importe. L'attente aussi : en cours d'optique, la plupart diraient aussitôt « une branche ».
+La vision n'enregistre pas les images comme un appareil photo ; elle les compare sans cesse à des motifs connus, surtout les visages et les êtres vivants. Voir des visages ou des formes familières dans des objets inanimés s'appelle la *paréidolie* : les visages illusoires activent les régions cérébrales du traitement des visages presque comme de vrais visages, dans les premiers instants [2][3]. L'ombre du jardin n'avait pas de visage, mais le principe est proche : forme ambiguë, bord flou, information manquante — et le cerveau comble le vide avec le motif le plus proche que suggère l'expérience. Chaque lecture dit quelque chose de l'observateur, pas seulement de l'ombre. La limite compte : la paréidolie est étudiée expérimentalement avec des visages illusoires, et l'étendre à toute erreur d'identification serait excessif. Reconnaître vite des motifs est une fonction, pas un défaut ; il faut simplement vérifier quand la conclusion importe. Les attentes comptent aussi : en cours d’optique, la plupart diraient aussitôt « une branche ».
 
 ## 05 · Regards philosophiques et culturels
 
@@ -124,18 +124,18 @@ La vision n'enregistre pas les images comme un appareil photo ; elle les compare
 
 ## 06 · La limite : ce que l'histoire ne prouve pas
 
-- **Une partie n'est pas le tout**, mais elle n'est pas sans valeur : chaque ami détenait un vrai morceau de donnée ; le problème est la portée de la conclusion.
+- **Une partie n'est pas le tout**, mais elle n'est pas sans valeur : chaque ami détenait une part d’information réelle ; le problème est la portée de la conclusion.
 - **Des points de vue différents ne rendent pas toutes les conclusions égales.** « Branche » explique pourquoi l'ombre a disparu quand on a soulevé la branche, pourquoi elle grandissait près de la lampe, et prévoit l'effet d'une rotation ; « monstre » et « dragon » ne font rien de tout cela. Respecter les points de vue ne remplace pas la vérification.
 - **Une projection ne détermine pas l'objet de façon unique** ; il faut d'autres points de vue, d'autres conditions, ou une intervention directe.
 - **Une histoire n'est pas une preuve.** Les récits ouvrent des questions ; les preuves du mécanisme viennent de l'optique et de la recherche sur la perception.
 
-En langage Wiki : la forme de l'ombre est [relative](/fr/wiki/relative/) à la relation lampe–objet–mur ; « c'est l'ombre d'une branche sèche dans ces conditions d'éclairage » est stable et vérifiable dans un périmètre défini — proche de l'[Absolu](/fr/wiki/absolute/) dans un périmètre, pas une vérité inconditionnelle. Qu'elle ait été effrayante ou délicieuse, [bonne](/fr/wiki/good/) ou [mauvaise](/fr/wiki/bad/) pour le jeu de l'après-midi, relève d'une autre couche d'évaluation, selon l'observateur et les circonstances.
+En langage Wiki : la forme de l'ombre est [relative](/fr/wiki/relative/) à la relation lampe–objet–mur ; « c'est l'ombre d'une branche sèche dans ces conditions d'éclairage » est stable et vérifiable dans un périmètre défini — proche de l'[Absolu](/fr/wiki/absolute/) dans un périmètre, pas une vérité inconditionnelle. Qu’elle ait été effrayante ou amusante, [bonne](/fr/wiki/good/) ou [mauvaise](/fr/wiki/bad/) pour le jeu de l'après-midi, relève d'une autre couche d'évaluation, selon l'observateur et les circonstances.
 
 ## 07 · Réflexion
 
 Quand Carbo a soulevé la branche, l'ombre a disparu, mais sa question non. Chacun apportait des motifs et des attentes différents pour combler le vide d'une projection en deux dimensions. L'ombre appartenait à la branche ; le monstre, l'oiseau et le dragon appartenaient aux observateurs.
 
-La prochaine fois que vous serez certain de voir quelque chose — sur un mur, en ligne ou dans une dispute — essayez le geste de Maman Hydra : ne discutez pas encore du dragon. Demandez ce qui projette l'ombre, et ce qui se passerait si les conditions changeaient. Vous tournerez-vous vers la lampe, ou continuerez-vous à discuter de la forme sur le mur ?
+La prochaine fois que vous serez certain de voir quelque chose — sur un mur, en ligne ou dans une dispute — faites comme Mère Hydra : ne discutez pas encore du dragon. Demandez ce qui projette l'ombre, et ce qui se passerait si les conditions changeaient. Vous tournerez-vous vers la lampe, ou continuerez-vous à discuter de la forme sur le mur ?
 
 ## 08 · Explorer plus loin
 
@@ -143,7 +143,7 @@ La prochaine fois que vous serez certain de voir quelque chose — sur un mur, e
 - [Absolu](/fr/wiki/absolute/) — ce qui est stable et vérifiable dans un périmètre défini.
 - [Le bien](/fr/wiki/good/) et [Le mal](/fr/wiki/bad/) — l'évaluation qu'un observateur attribue au même événement.
 - [La chance](/fr/wiki/good-luck/) et [La malchance](/fr/wiki/bad-luck/) — quand un résultat est jugé selon les besoins et les circonstances d'un sujet.
-- Concepts prévus, pas encore d'article Wiki : Objectivity, Subjectivity, Perception, Pareidolia, Sampling Bias, Inductive Reasoning.
+- Concepts prévus, pas encore d'article Wiki : perception, paréidolie, biais d’échantillonnage, raisonnement inductif.
 
 ## Références
 

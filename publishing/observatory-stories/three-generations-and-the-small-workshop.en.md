@@ -70,7 +70,7 @@ Carbo asked:
 
 The man smiled:
 
-"I started from what my grandfather taught: make products solidly, carefully, and never cheat. But I also realized I could not do everything the old way. I learned new designs, studied what customers needed, tried selling online, and made wooden toy kits children could assemble themselves."
+"I started from what my grandfather taught: make things solid, work carefully, and never cheat. But I also realized I could not do everything the old way. I learned new designs, studied what customers needed, tried selling online, and made wooden toy kits children could assemble themselves."
 
 Oxy picked up a toy kit from the shelf:
 
@@ -108,11 +108,11 @@ Nitro suddenly remembered:
 
 The man nodded:
 
-"It can be understood that way. The saying reminds us that being rich or poor is not guaranteed forever. A family can build achievements, but if it does not maintain and develop them, they can be lost. A family in difficulty can also gradually improve its life through learning, work and suitable opportunities."
+"You could take it that way. The saying reminds us that being rich or poor is not guaranteed forever. A family can build achievements, but if it does not maintain and develop them, they can be lost. A family in difficulty can also gradually improve its life through learning, work and suitable opportunities."
 
 Gravix asked further:
 
-"So after three generations, does rich always turn poor, or poor turn rich?"
+"So after three generations, do the rich always become poor, or the poor become rich?"
 
 The man burst out laughing:
 
@@ -132,7 +132,7 @@ Oxy added:
 
 The man smiled:
 
-"You have seen many sides of the story already."
+"You've already seen many sides of the story."
 
 Nitro picked up the toy kit:
 

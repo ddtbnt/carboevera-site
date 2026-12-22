@@ -24,7 +24,7 @@ L'homme montra une vieille table en bois dans un coin de l'atelier :
 
 — Autrefois, mon grand-père a commencé ce métier avec seulement une petite table, quelques outils à main et une maison louée. Il fabriquait chaque objet un par un, en économisant ce qu'il gagnait. Certains jours, il travaillait tout l'après-midi sans rien vendre.
 
-Nitro, étonné :
+Nitro s’étonna :
 
 — A-t-il abandonné ?
 
@@ -56,7 +56,7 @@ L'homme ne répondit pas tout de suite. Il prit une boîte en bois sur l'étagè
 
 Il ouvrit la boîte. À l'intérieur, quelques vieux jouets en bois, certains ébréchés, d'autres fissurés.
 
-— Après un temps, l'atelier a rencontré des difficultés. Le prix des matériaux a augmenté, les goûts des clients ont changé, beaucoup de nouveaux produits sont apparus sur le marché. Mon père voulait toujours produire autant qu'avant, mais l'ancienne façon ne convenait plus. L'atelier accumulait les stocks, les coûts augmentaient, et il a dû réduire son activité.
+— Après un temps, l'atelier a rencontré des difficultés. Le prix des matériaux a augmenté, les goûts des clients ont changé, beaucoup de nouveaux produits sont apparus sur le marché. Mon père voulait toujours produire autant qu'avant, mais l’ancienne façon de faire ne convenait plus. L'atelier accumulait les stocks, les coûts augmentaient, et il a dû réduire son activité.
 
 Nitro écarquilla les yeux :
 
@@ -70,7 +70,7 @@ Carbo demanda :
 
 L'homme sourit :
 
-— Je suis parti de ce que mon grand-père m'avait enseigné : fabriquer des produits solides, avec soin, et ne jamais tromper. Mais j'ai aussi compris que je ne pouvais pas tout faire à l'ancienne. J'ai appris de nouveaux designs, étudié les besoins des clients, essayé la vente en ligne et fabriqué des jeux en bois que les enfants peuvent assembler eux-mêmes.
+— Je suis parti de ce que mon grand-père m'avait enseigné : fabriquer des produits solides, avec soin, et ne jamais tromper le client. Mais j'ai aussi compris que je ne pouvais pas tout faire à l'ancienne. J’ai appris à concevoir de nouveaux modèles, étudié les besoins des clients, essayé la vente en ligne et fabriqué des jeux en bois que les enfants peuvent assembler eux-mêmes.
 
 Oxy prit un jeu sur l'étagère :
 
@@ -94,7 +94,7 @@ Gravix réfléchit puis demanda :
 
 L'homme rit :
 
-— Parce que ce qui est juste à un moment ne convient pas forcément à un autre. L'expérience ancienne est précieuse, mais si l'on s'appuie seulement sur elle sans apprendre du nouveau, on peut être laissé derrière.
+— Parce que ce qui est juste à un moment ne convient pas forcément à un autre. L'expérience ancienne est précieuse, mais si l'on s'appuie seulement sur elle sans rien apprendre de nouveau, on risque d’être dépassé.
 
 Carbo regarda la vieille table, les machines et les nouveaux jeux :
 
@@ -124,7 +124,7 @@ Byte écrivit dans son carnet :
 
 Carbo regarda le jeu en bois et dit :
 
-— Je pense que l'important n'est pas de savoir si une famille commence riche ou pauvre, mais ce que chaque génération fait de ce qu'elle hérite.
+— Je pense que l'important n'est pas de savoir si une famille commence riche ou pauvre, mais ce que chaque génération fait de ce dont elle hérite.
 
 Oxy ajouta :
 
@@ -132,7 +132,7 @@ Oxy ajouta :
 
 L'homme sourit :
 
-— Vous avez déjà vu plusieurs faces de l'histoire.
+— Vous avez déjà saisi plusieurs facettes de l’histoire.
 
 Nitro prit le jeu :
 
@@ -163,7 +163,7 @@ Comment une famille peut-elle maintenir ses réussites sur de nombreuses génér
 - **Accumulation** — connaissances, savoir-faire, biens et expérience formés par un long travail : le grand-père a accumulé métier, clients fidèles et économies, un objet à la fois.
 - **Héritage** — la génération suivante reçoit les ressources et les réussites de la précédente : le père a reçu l'atelier et le métier ; le fils a reçu à la fois la technique du grand-père et les machines du père. L'héritage n'est pas que de l'argent ; ce sont aussi des habitudes de travail et des leçons tirées des échecs.
 - **Entretien** — les réussites doivent être protégées, bien utilisées et développées ; elles ne se maintiennent pas toutes seules. Quand le prix des matériaux a augmenté et que les goûts des clients ont changé, l'ancienne façon de produire a rempli l'atelier de stocks et l'a forcé à réduire.
-- **Renouvellement** — des conditions qui changent exigent d'apprendre et d'ajuster les méthodes : nouveaux designs, vente en ligne, jeux à assembler. La persévérance n'est pas le conservatisme ; l'artisan a gardé le savoir-faire et l'esprit du métier de son grand-père, mais changé les produits, le processus et la façon d'atteindre les clients. C'est un héritage sélectif, pas une copie inchangée.
+- **Renouvellement** — des conditions qui changent exigent d'apprendre et d'ajuster les méthodes : nouveaux modèles, vente en ligne, jeux à assembler. La persévérance n'est pas le conservatisme ; l'artisan a gardé le savoir-faire et l'esprit du métier de son grand-père, mais changé les produits, le processus et la façon d'atteindre les clients. C'est un héritage sélectif, pas une copie inchangée.
 
 ## 04 · Lien avec l'histoire 04, et preuves
 
@@ -174,7 +174,7 @@ La recherche sur la mobilité sociale montre que le milieu familial a une influe
 ## 05 · Limites : le nombre trois n'est pas une loi
 
 - **Il n'y a pas d'échéance de trois générations.** Le proverbe est une expérience populaire sur le changement des conditions, pas une loi scientifique ni une prophétie : certaines familles restent à l'aise pendant de nombreuses générations, d'autres connaissent des difficultés durables, d'autres changent en une seule génération.
-- **Aucune promesse que « fais des efforts et tu réussiras ».** Travail et apprentissage augmentent les chances d'amélioration, mais occasions, institutions, santé et événements hors de contrôle comptent toujours ; un atelier n'est pas une preuve pour toutes les familles.
+- **Aucune promesse du genre « fais des efforts et tu réussiras ».** Travail et apprentissage augmentent les chances d'amélioration, mais occasions, institutions, santé et événements hors de contrôle comptent toujours ; un atelier n'est pas une preuve pour toutes les familles.
 - **L'héritage ne devient pas automatiquement une capacité.** Recevoir des biens sans apprendre à les entretenir et à les renouveler fait quand même perdre la réussite ; inversement, commencer dans la difficulté ne signifie pas y être enfermé pour toujours.
 
 ## 06 · Le message de clôture des cinq histoires

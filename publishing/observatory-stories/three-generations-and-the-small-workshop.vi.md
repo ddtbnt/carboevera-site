@@ -1,6 +1,6 @@
 ## 01 · Câu chuyện
 
-*Observatory · Sự tích lũy, kế thừa và biến đổi qua các thế hệ*
+*Tản mạn · Sự tích lũy, kế thừa và biến đổi qua các thế hệ*
 
 Một buổi sáng, Carbo cùng Nitro, Byte, Oxy và Gravix đến thăm một xưởng làm đồ gỗ nhỏ ở cuối phố.
 
@@ -56,7 +56,7 @@ Người đàn ông không trả lời ngay. Chú lấy một chiếc hộp gỗ
 
 Chú mở chiếc hộp. Bên trong là một vài món đồ chơi gỗ cũ, có món đã sứt cạnh, có món bị nứt.
 
-— Sau một thời gian, xưởng gặp khó khăn. Giá nguyên liệu tăng, khách hàng thay đổi sở thích, nhiều sản phẩm mới xuất hiện trên thị trường. Bố chú vẫn muốn sản xuất thật nhiều như trước, nhưng cách làm cũ không còn phù hợp. Xưởng tồn kho, chi phí tăng và phải thu hẹp hoạt động.
+— Sau một thời gian, xưởng gặp khó khăn. Giá nguyên liệu tăng, khách hàng thay đổi sở thích, nhiều sản phẩm mới xuất hiện trên thị trường. Bố chú vẫn muốn sản xuất thật nhiều như trước, nhưng cách làm cũ không còn phù hợp. Hàng tồn kho chất đống, chi phí tăng và xưởng phải thu hẹp hoạt động.
 
 Nitro tròn mắt:
 
@@ -104,7 +104,7 @@ Carbo nhìn chiếc bàn cũ, những chiếc máy và bộ đồ chơi mới:
 
 Nitro chợt nhớ ra:
 
-— Tớ từng nghe người lớn nói câu “Không ai giàu ba họ, không ai khó ba đời”. Có phải câu ấy nói về chuyện này không ạ?
+— Cháu từng nghe người lớn nói câu “Không ai giàu ba họ, không ai khó ba đời”. Có phải câu ấy nói về chuyện này không chú?
 
 Người đàn ông gật đầu:
 
@@ -124,7 +124,7 @@ Byte ghi vào sổ:
 
 Carbo nhìn bộ đồ chơi gỗ rồi nói:
 
-— Con nghĩ điều quan trọng không phải là gia đình bắt đầu giàu hay nghèo, mà là mỗi thế hệ đã làm gì với những điều mình được thừa hưởng.
+— Cháu nghĩ điều quan trọng không phải là gia đình bắt đầu giàu hay nghèo, mà là mỗi thế hệ đã làm gì với những điều mình được thừa hưởng.
 
 Oxy tiếp lời:
 
@@ -136,7 +136,7 @@ Người đàn ông mỉm cười:
 
 Nitro cầm bộ đồ chơi lên:
 
-— Vậy nếu con muốn làm một con tàu gỗ thật đẹp, con phải kiên trì học từng bước, nhưng cũng phải chịu khó sửa nếu làm sai đúng không ạ?
+— Vậy nếu cháu muốn làm một con tàu gỗ thật đẹp, cháu phải kiên trì học từng bước, nhưng cũng phải chịu khó sửa nếu làm sai đúng không ạ?
 
 Carbo bật cười:
 
@@ -162,7 +162,7 @@ Một gia đình có thể duy trì thành quả qua nhiều thế hệ bằng c
 
 - **Tích lũy** — kiến thức, kỹ năng, tài sản và kinh nghiệm hình thành qua lao động lâu dài: ông nội tích lũy tay nghề, khách quen và tiền dành dụm từng món đồ một.
 - **Kế thừa** — thế hệ sau nhận lại nguồn lực và thành quả của thế hệ trước: bố nhận xưởng và tay nghề, chú nhận cả kỹ thuật của ông lẫn máy móc của bố. Kế thừa không chỉ là tiền; còn là thói quen làm việc và bài học từ thất bại.
-- **Duy trì** — thành quả cần được bảo vệ, sử dụng hợp lý và tiếp tục phát triển; nó không tự tồn tại. Khi giá nguyên liệu tăng và sở thích khách hàng đổi, cách sản xuất cũ làm xưởng tồn kho và thu hẹp.
+- **Duy trì** — thành quả cần được bảo vệ, sử dụng hợp lý và tiếp tục phát triển; nó không tự tồn tại. Khi giá nguyên liệu tăng và sở thích khách hàng đổi, cách sản xuất cũ khiến hàng tồn kho chất đống và xưởng phải thu hẹp.
 - **Đổi mới** — điều kiện thay đổi đòi hỏi học hỏi và điều chỉnh phương pháp: thiết kế mới, bán hàng trực tuyến, đồ chơi lắp ráp. Kiên trì không đồng nghĩa bảo thủ; người thợ giữ kỹ năng và tinh thần làm nghề của ông, nhưng thay sản phẩm, quy trình và cách tiếp cận khách hàng. Đó là kế thừa có chọn lọc, không phải sao chép nguyên trạng.
 
 ## 04 · Liên hệ bài 04 và bằng chứng
