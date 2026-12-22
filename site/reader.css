@@ -526,3 +526,7 @@ a.ce-apps-nav,a[data-ce-apps-drawer],a[href="/vi/apps/"],a[href="/en/apps/"],a[h
   .ce-about .ce-about-kicker{font-size:1.2rem}
   .ce-about .ce-about-head h2{font-size:clamp(1.4rem,2.3vw,2rem)}
 }
+/* Closed drawer: its shadow used to darken the left edge of every page. */
+.drawer:not(.open){box-shadow:none}
+/* Header fits 320px phones without sideways scrolling. */
+@media(max-width:374px){.nav nav{gap:6px}.logo{font-size:1.2rem}.theme-btn,.flag-btn{padding:.4rem .5rem}.burger{padding:.45rem .6rem}}
