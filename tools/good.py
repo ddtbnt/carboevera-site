@@ -188,7 +188,7 @@ VI = {
                ["Xấu", "Điều gì làm một điều có giá trị tiêu cực?"],
                ["May mắn", "Vì sao một kết quả thực tế lại may mắn đối với chủ thể?"],
                ["Xui xẻo", "Vì sao một kết quả thực tế lại xui xẻo đối với chủ thể?"]]),
-    ("p", "Chuỗi logic: **TỐT** (đánh giá tích cực) → **kết quả tốt** (được đánh giá là tốt, không nhất thiết có vai trò của ngẫu nhiên) → **May mắn** (kết quả tốt có đóng góp đáng kể của ngẫu nhiên hoặc yếu tố ngoài kiểm soát). Xấu là mặt đối lập tiêu cực của Tốt; bài đầy đủ về Xấu đang được lên kế hoạch và sẽ được nối link tại đây khi xuất bản."),
+    ("p", "Chuỗi logic: **TỐT** (đánh giá tích cực) → **kết quả tốt** (được đánh giá là tốt, không nhất thiết có vai trò của ngẫu nhiên) → **May mắn** (kết quả tốt có đóng góp đáng kể của ngẫu nhiên hoặc yếu tố ngoài kiểm soát). Xấu là mặt đối lập tiêu cực của Tốt."),
   ]),
   ("11. Ví dụ và phản ví dụ", [
     ("ul", [
@@ -214,7 +214,7 @@ VI = {
  "related": "13. Tri thức liên quan",
  "good_luck": "May mắn", "bad_luck": "Xui xẻo", "bad": "Xấu",
  "wiki_hub": "Hệ tri thức Wiki", "learn_math": "Học Toán",
- "related_core": "Khái niệm cốt lõi: May mắn · Xui xẻo · Xấu (đang lên kế hoạch) · Giá trị · Đức hạnh · Công lý · Hạnh phúc · Trách nhiệm · Ngẫu nhiên · Nhân quả.",
+ "related_core": "Khái niệm cốt lõi: May mắn · Xui xẻo · Xấu · Giá trị · Đức hạnh · Công lý · Hạnh phúc · Trách nhiệm · Ngẫu nhiên · Nhân quả.",
  "related_disc": "Lĩnh vực liên quan — Triết học: Đạo đức học, Giá trị học, Siêu đạo đức học. Tâm lý học: Phán đoán và thiên kiến. Xã hội học: Chuẩn mực và thể chế. Khoa học: Bằng chứng và mô hình.",
  "references": "14. Tham khảo",
  "discussion": "Tham gia thảo luận",
