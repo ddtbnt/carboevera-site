@@ -22,11 +22,8 @@ html[data-theme="white"] body.wr-page{background:#F4F5F1}
 .wr-page .progress{position:fixed;inset:0 0 auto 0;z-index:60;height:3px;margin:0;border-radius:0;max-width:none;background:transparent}
 .wr-page .progress i{background:var(--link)}
 
-/* Text block: about 65-72 characters a line at every size setting */
-.wr-page main .reader,.wr-page main .wr-toc+.reader{max-width:41em!important;margin:0;background:var(--wr-bg)!important;color:var(--wr-text);padding:clamp(20px,3.4vw,44px);border-radius:16px}
-html:has([data-rset="width"][data-rval="narrow"][aria-pressed="true"]) .wr-page main .reader{max-width:36em!important}
-html:has([data-rset="width"][data-rval="wide"][aria-pressed="true"]) .wr-page main .reader{max-width:56em!important}
-.wr-page{--read-size:calc(clamp(1.0625rem,.98rem + .35vw,1.1875rem)*var(--reader-scale))}
+/* Text block: the site's shared content width; the reader's width setting narrows or widens it */
+.wr-page main .reader,.wr-page main .wr-toc+.reader{max-width:var(--reader-width)!important;margin:0 auto;background:var(--wr-bg)!important;color:var(--wr-text);padding:clamp(20px,3.4vw,44px);border-radius:16px}
 .wr-page .book .page,.wr-page .comic-page{background:var(--wr-bg);color:var(--wr-text)}
 .wr-page .reader p{margin:0 0 1.05em;text-wrap:pretty}
 .wr-page .reader li{line-height:inherit;font-size:1em;margin:.45em 0}
@@ -63,7 +60,7 @@ html:has([data-rset="width"][data-rval="wide"][aria-pressed="true"]) .wr-page ma
 .wr-toc small{flex:none;color:var(--wr-soft);font-size:.82rem;font-weight:400;font-variant-numeric:tabular-nums}
 .wr-toc small:empty{display:none}
 .wr-toc .wr-read small:not(:empty)::before{content:"✓ ";color:var(--success)}
-.wr-close{font:inherit;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--wr-line);background:transparent;color:inherit}
+.wr-close{font:inherit;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--wr-line);background:transparent;color:inherit}
 
 /* Section bar */
 .wr-bar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;display:flex;max-width:calc(100vw - 24px);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;box-shadow:0 6px 22px rgba(8,20,48,.2);transition:transform .25s,opacity .25s}
@@ -80,20 +77,27 @@ html:has([data-rset="width"][data-rval="wide"][aria-pressed="true"]) .wr-page ma
 .wr-pause{margin:2.6em 0 0;padding:1.1em 1.3em;border-radius:12px;background:var(--wr-tint);font-size:.92em;line-height:1.6}
 .wr-pause strong{display:block}
 body.focus-mode .wr-toc,body.focus-mode .wr-bar,body.focus-mode .wr-crumbs{display:none!important}
-.focus-mode.wr-page main .reader{margin:0 auto}
 
 /* Page and picture layouts show one page at a time, so the section list would point nowhere. */
 .wr-page:has(#scrollReader[hidden]) .wr-toc{display:none!important}
 
 @media(min-width:1100px){
- .wr-page #main .wrap{display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:44px;max-width:1160px;align-items:start}
+ html:has([data-rset="width"][data-rval="wide"][aria-pressed="true"]) .wr-page #main .wrap{width:max(var(--ce-content-width),min(92vw,1400px))}
+ .wr-page #main .wrap{display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:36px;align-items:start}
  .wr-page #main .wrap>*{grid-column:2;min-width:0}
  .wr-page #main .wrap>.wr-toc{grid-column:1;grid-row:1/span 40;position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto;overscroll-behavior:contain;margin:0;padding-right:6px}
- .wr-page:not(.focus-mode) .wr-bar{display:none}
- .focus-mode.wr-page #main .wrap,.wr-page:has(#scrollReader[hidden]) #main .wrap{display:block}
+ .wr-toc-head{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}
+ .wr-toc-head .wr-close{grid-column:2;grid-row:1/span 2;padding:0 14px;font-size:.9rem}
+ .wr-page #main .wrap>.reader{width:100%}
+ /* Contents hidden by the reader: the text takes the whole content width */
+ .wr-notoc .wr-toc{display:none}
+ html:not(.wr-notoc) .wr-bar{display:none}
+ .wr-notoc .wr-page #main .wrap,.focus-mode.wr-page #main .wrap,.wr-page:has(#scrollReader[hidden]) #main .wrap{display:block}
 }
+/* Small laptops: the column may use the margins, so opening the contents does not squeeze the text */
+@media(min-width:1100px) and (max-width:1279px){html:not(.wr-notoc) .wr-page:not(.focus-mode) #main .wrap{width:92vw}}
 @media(max-width:1099px){
- .wr-page main .reader{margin:0 auto}
+ .wr-page{--read-size:calc(clamp(1.0625rem,.98rem + .35vw,1.1875rem)*var(--reader-scale))}
  .wr-js .wr-toc{display:none}
  .wr-js .wr-toc.wr-open{display:flex;flex-direction:column;position:fixed;inset:auto 0 0 0;z-index:70;margin:0 auto;max-width:640px;max-height:78vh;background:var(--wr-bg);border:1px solid var(--wr-line);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(8,20,48,.35);padding:16px 14px max(14px,env(safe-area-inset-bottom))}
  .wr-open ol{overflow:auto;overscroll-behavior:contain}
@@ -109,7 +113,7 @@ body.focus-mode .wr-toc,body.focus-mode .wr-bar,body.focus-mode .wr-crumbs{displ
  .wr-page .controls .wr-depth{flex:none}
 }
 @media(prefers-reduced-motion:reduce){.wr-bar{transition:none}}
-@media print{.wr-toc,.wr-bar,.wr-crumbs,.wr-more,.wr-pause{display:none!important}.wr-cut{display:revert!important}.wr-page #main .wrap{display:block}.wr-page main .reader{max-width:none!important}}
+@media print{.wr-toc,#wrToggle,.wr-bar,.wr-crumbs,.wr-more,.wr-pause{display:none!important}.wr-cut{display:revert!important}.wr-page #main .wrap{display:block}.wr-page main .reader{max-width:none!important}}
 
 /* Shelves on Wiki home */
 .wr-shelves{margin:32px 0 44px}

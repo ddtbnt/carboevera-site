@@ -125,16 +125,52 @@
   prev.addEventListener('click', function () { go(current - 1); });
   next.addEventListener('click', function () { go(current + 1); });
 
+  /* Section list: a column beside the text on wide screens (open unless the reader hid it),
+     a sheet over the text on phones and tablets (closed until asked for). */
+  var root = document.documentElement, wide = matchMedia('(min-width: 1100px)'), toggle = document.getElementById('wrToggle');
+  function shown() { return wide.matches ? !root.classList.contains('wr-notoc') : toc.classList.contains('wr-open'); }
+  function paintToc() {
+    var on = shown(), label = on ? toc.dataset.hideToc : toc.dataset.showToc;
+    [open, toggle].forEach(function (b) { if (b) b.setAttribute('aria-expanded', String(on)); });
+    if (toggle) { toggle.hidden = false; toggle.textContent = '☰ ' + label; }
+    close.hidden = !on; close.textContent = wide.matches ? toc.dataset.hide : toc.dataset.close;
+    close.setAttribute('aria-label', toc.dataset.hideToc);
+  }
+  /* The text reflows when its width changes; keep the line being read where it was. */
+  function column(on) {
+    var mark = null, top = 0;
+    Array.prototype.some.call(reader.children, function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.height && r.bottom > 90) { mark = el; top = r.top; return true; }
+    });
+    root.classList.toggle('wr-notoc', !on);
+    store.toc = on ? 'shown' : 'hidden'; save(); paintToc();
+    if (mark && scrollY > 0) scrollBy({ top: mark.getBoundingClientRect().top - top, behavior: 'instant' });
+    track();
+  }
+  function toggleToc(e) {
+    var on = !shown();
+    if (!wide.matches) { sheet(on); return; }
+    column(on);
+    if (on && e.currentTarget === open) (links[Math.max(0, current)] || close).focus({ preventScroll: true });
+  }
   function sheet(on) {
-    toc.classList.toggle('wr-open', on); close.hidden = !on; open.setAttribute('aria-expanded', String(on));
+    toc.classList.toggle('wr-open', on); paintToc();
     if (on) (links[Math.max(0, current)] || close).focus(); else open.focus({ preventScroll: true });
   }
-  open.addEventListener('click', function () { sheet(!toc.classList.contains('wr-open')); });
-  close.addEventListener('click', function () { sheet(false); });
+  open.addEventListener('click', toggleToc);
+  if (toggle) toggle.addEventListener('click', toggleToc);
+  close.addEventListener('click', function () {
+    if (!wide.matches) { sheet(false); return; }
+    column(false);
+    (toggle && toggle.getBoundingClientRect().bottom > 0 ? toggle : open).focus({ preventScroll: true });
+  });
+  wide.addEventListener('change', function () { toc.classList.remove('wr-open'); paintToc(); });
+  paintToc();
   toc.addEventListener('click', function (e) { if (e.target.closest('a') && toc.classList.contains('wr-open')) sheet(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && toc.classList.contains('wr-open')) sheet(false); });
   document.addEventListener('click', function (e) {
-    if (toc.classList.contains('wr-open') && !toc.contains(e.target) && !bar.contains(e.target)) { toc.classList.remove('wr-open'); close.hidden = true; open.setAttribute('aria-expanded', 'false'); }
+    if (toc.classList.contains('wr-open') && !toc.contains(e.target) && !bar.contains(e.target) && !(toggle && toggle.contains(e.target))) { toc.classList.remove('wr-open'); paintToc(); }
   });
 
   var y = scrollY, queued = false;

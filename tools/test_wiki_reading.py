@@ -60,6 +60,7 @@ class Site(unittest.TestCase):
                 html = page.read_text("utf-8")
                 found = Ids(html)
                 self.assertEqual(html.count('id="wrToc"'), 1)
+                self.assertEqual(html.count('id="wrToggle"'), 1)
                 self.assertEqual(found.h1, 1)
                 self.assertEqual(len(found.ids), len(set(found.ids)))
                 nav = html[html.index('id="wrToc"'):html.index('id="scrollReader"')]
