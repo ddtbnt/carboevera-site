@@ -11,6 +11,7 @@ Mọi trang công khai mới phải tuân theo bộ chuẩn này, theo phụ l�
 | [MULTILINGUAL_METADATA_STANDARD](MULTILINGUAL_METADATA_STANDARD.md) | Tiêu đề, mô tả, canonical, hreflang khai báo thế nào? |
 | [STRUCTURED_DATA_STANDARD](STRUCTURED_DATA_STANDARD.md) | Dùng loại Schema.org nào? |
 | [AI_DISCOVERABILITY_STANDARD](AI_DISCOVERABILITY_STANDARD.md) | Làm sao để AI hiểu và dẫn đúng nguồn? |
+| [ADVERTISING_READINESS_STANDARD](ADVERTISING_READINESS_STANDARD.md) | Viết thế nào để sau này đủ điều kiện xin AdSense? |
 
 Công cụ thực thi, chạy ở mỗi lần xuất bản: `tools/apply_language.py`, `tools/apply_wiki_reading.py`, `tools/apply_seo.py`, và các bộ kiểm tra `tools/test_language.py`, `tools/test_wiki_reading.py`, `tools/test_seo.py`. Một bộ kiểm tra báo lỗi thì việc xuất bản dừng lại.
 
