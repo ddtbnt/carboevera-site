@@ -8,6 +8,7 @@ added to, removed from or reworded in an article. What it does per article:
 * a section list with an estimated reading time per section, usable without JavaScript;
 * quiet styling hooks for the record line, the knowledge status and the definition;
 * long paragraphs broken at sentence ends (see split_paragraph);
+* a button that shows or hides the section list (open on desktop, closed on phones);
 * localized breadcrumb, compact reading controls, wiki-reading.css / wiki-reading.js.
 
 It also adds the reading shelves to the three Wiki home pages. Idempotent.
@@ -26,21 +27,21 @@ SPEED = {"en": 200, "fr": 200, "vi": 260}
 SPLIT_ABOVE = {"en": 90, "fr": 90, "vi": 110}
 
 TEXT = {
-    "en": dict(wiki="Encyclopedia", astro="Astronomy Library", crumbs="Breadcrumb", contents="Contents",
+    "en": dict(wiki="Encyclopedia", astro="Astronomy Library", crumbs="Breadcrumb", contents="Contents", hide="Hide", show_toc="Show contents", hide_toc="Hide contents",
                total="About {m} min · {n} sections", minute="{m} min", skim="Skim", full="Read in full",
                layout="Layout", prev="Previous section", next="Next section", close="Close", top="Top",
                more="Continue this section · {m} min", left="about {m} min left", done="Read",
                rest="A good place to pause", rest_text="You have reached section {i} of {n}. Rest your eyes for a moment; your place on this device is saved automatically.",
                lang={"vi": "Tiếng Việt", "fr": "Français"},
                shelves="Where would you like to start?", shelves_text="Pick a shelf by the time you have. Reading times are estimates."),
-    "vi": dict(wiki="Bách khoa tri thức", astro="Kho thiên văn", crumbs="Đường dẫn", contents="Mục lục",
+    "vi": dict(wiki="Bách khoa tri thức", astro="Kho thiên văn", crumbs="Đường dẫn", contents="Mục lục", hide="Ẩn", show_toc="Mở mục lục", hide_toc="Ẩn mục lục",
                total="Khoảng {m} phút · {n} phần", minute="{m} phút", skim="Lướt nhanh", full="Đọc đầy đủ",
                layout="Cách trình bày", prev="Phần trước", next="Phần sau", close="Đóng", top="Đầu trang",
                more="Đọc tiếp phần này · {m} phút", left="còn khoảng {m} phút", done="Đã đọc",
                rest="Có thể nghỉ ở đây", rest_text="Bạn đã đến phần {i} trên {n}. Hãy cho mắt nghỉ một chút; chỗ đang đọc được tự động lưu trên thiết bị này.",
                lang={"en": "English", "fr": "Français"},
                shelves="Hôm nay bạn muốn đọc gì?", shelves_text="Chọn theo thời gian bạn có. Số phút chỉ là ước tính."),
-    "fr": dict(wiki="Encyclopédie", astro="Bibliothèque d’astronomie", crumbs="Fil d’Ariane", contents="Sommaire",
+    "fr": dict(wiki="Encyclopédie", astro="Bibliothèque d’astronomie", crumbs="Fil d’Ariane", contents="Sommaire", hide="Masquer", show_toc="Afficher le sommaire", hide_toc="Masquer le sommaire",
                total="Environ {m} min · {n} parties", minute="{m} min", skim="Survoler", full="Tout lire",
                layout="Présentation", prev="Partie précédente", next="Partie suivante", close="Fermer", top="Haut de page",
                more="Lire la suite de cette partie · {m} min", left="encore {m} min environ", done="Lu",
@@ -197,7 +198,7 @@ def navigation(loc, sections, total):
                     + (f'<small>{t["minute"].format(m=minutes(count, loc))}</small>' if long else "<small></small>")
                     + '</a></li>' for k, title, count in sections)
     summary = t["total"].format(m=minutes(total, loc), n=len(sections))
-    data = "".join(f' data-{key}="{escape(t[key])}"' for key in ("more", "left", "done", "rest", "close"))
+    data = "".join(f' data-{key}="{escape(t[key])}"' for key in ("more", "left", "done", "rest", "close", "hide", "show_toc", "hide_toc")).replace("_toc=", "-toc=")
     data += f' data-speed="{SPEED[loc]}" data-rest-text="{escape(t["rest_text"])}"'
     return (f'<nav class="wr-toc" id="wrToc" aria-labelledby="wrTocTitle"{data}>'
             f'<div class="wr-toc-head"><p id="wrTocTitle"><strong>{t["contents"]}</strong></p>'
@@ -267,7 +268,7 @@ def article(html, loc, slug, version):
     modes = re.search(r'<span class="mode-switch".*?</span>\s*', html, re.S)
     t = TEXT[loc]
     if modes:
-        html = html.replace(modes[0], f'<span class="wr-depth" role="group"><button type="button" data-wr-depth="full" aria-pressed="true">{t["full"]}</button>'
+        html = html.replace(modes[0], f'<button type="button" id="wrToggle" aria-controls="wrToc" aria-expanded="false" hidden>☰ {t["contents"]}</button>\n<span class="wr-depth" role="group"><button type="button" data-wr-depth="full" aria-pressed="true">{t["full"]}</button>'
                             f'<button type="button" data-wr-depth="skim" aria-pressed="false">{t["skim"]}</button></span>\n', 1)
         html = re.sub(r'(<div class="settings-panel"[^>]*>\s*)',
                       lambda m: m[1] + f'<div class="row"><span class="lbl">{t["layout"]}</span>{modes[0].strip()}</div>\n', html, count=1)
@@ -282,7 +283,7 @@ def article(html, loc, slug, version):
     html = html.replace(body_tag, add_class(body_tag, "wr-page"), 1)
     html = html.replace("</head>", f'<link rel="stylesheet" href="/wiki-reading.css?v={version}">'
                         # Set before the first paint, so the phone layout does not jump when the script arrives.
-                        "<script>document.documentElement.classList.add('wr-js')</script>"
+                        "<script>(function(r){r.classList.add('wr-js');try{if(JSON.parse(localStorage.getItem('carboevera.wiki.v1')).toc==='hidden')r.classList.add('wr-notoc')}catch(e){}})(document.documentElement)</script>"
                         f'<script src="/wiki-reading.js?v={version}" defer onerror="document.documentElement.classList.remove(\'wr-js\')"></script></head>', 1)
     return html.replace("</body>", bar(loc) + "</body>", 1)
 
