@@ -94,6 +94,8 @@ jobs:
           python3 -m py_compile tools/apply_seo.py
           python3 tools/apply_seo.py
           python3 tools/test_seo.py
+          python3 tools/test_ad_readiness.py
+          python3 tools/ad_readiness.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

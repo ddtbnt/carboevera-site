@@ -28,6 +28,16 @@ Chép danh sách này vào mô tả pull request và đánh dấu từng mục. 
 - [ ] Canonical, hreflang, sitemap, dữ liệu cấu trúc khớp. (máy)
 - [ ] Hình có mô tả thay thế và kích thước.
 
+## Sẵn sàng cho quảng cáo
+
+Quảng cáo đang tắt. Các mục này giữ cho bài đủ điều kiện về sau, xem [ADVERTISING_READINESS_STANDARD](ADVERTISING_READINESS_STANDARD.md).
+
+- [ ] Bài nguyên bản; phần có AI hỗ trợ đã được người đọc, kiểm chứng và sửa.
+- [ ] Bài học hoặc bài Wiki đủ ý, từ 300 từ (EN, FR) hoặc 400 tiếng (VI). Trang chưa có nội dung để `noindex`.
+- [ ] Hình, nhạc, video có quyền dùng cho mục đích thương mại, có ghi nguồn.
+- [ ] Nội dung hợp với trẻ em và gia đình.
+- [ ] Không có lời kêu gọi bấm quảng cáo.
+
 ## Hiển thị
 
 - [ ] Đã xem trên điện thoại (320 và 390 px), máy tính bảng và máy tính.
