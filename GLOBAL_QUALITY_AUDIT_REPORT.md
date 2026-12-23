@@ -6,7 +6,7 @@
 
 - Các lỗi SEO kỹ thuật đo được trên những trang cho phép lập chỉ mục đã về 0. Mỗi lần xuất bản, máy kiểm tra lại và dừng nếu có lỗi.
 - 3.021 trong 3.663 trang là chủ đề Learn mới có tên, chưa có bài. Các trang này vẫn mở được nhưng được ẩn khỏi tìm kiếm theo lựa chọn của tác giả. Còn 554 trang có nội dung được phép lập chỉ mục.
-- Lỗi ngôn ngữ trong menu, trang Learn và phần dùng chung đã sửa. **Phần lớn bài Wiki, truyện và chương chưa được đọc kỹ từng câu**, nên chưa thể coi là đã đạt chuẩn ngôn ngữ.
+- Lỗi ngôn ngữ trong menu, trang Learn và phần dùng chung đã sửa. Wiki, truyện, chương, bài học và lời thoại trò chơi nay đã được đọc từng câu; các chỗ sửa nằm trong PR 64, 65 và 67, **chưa lên website** tại thời điểm cập nhật (22/12/2026).
 - Đã kiểm tra trên website thật sau khi phát hành ngày 22/12/2026: 554 trên 556 URL trong sitemap khi đó trả về 200, đúng canonical, không bị noindex và có một H1. Hai URL còn lại là trang thống kê riêng (`/vi/stats/`, `/fr/stats/`), nay đã bỏ khỏi sitemap. `www` và URL thiếu dấu gạch chéo cuối đều chuyển hướng 301 về đúng địa chỉ; URL không tồn tại trả về 404.
 - Chưa xác minh được: việc Google và Bing lập chỉ mục, chuyển hướng từ `http://`, số liệu người dùng thật.
 - Trang Học còn các thẻ màu và chữ nhỏ dưới chuẩn tương phản 4,5:1, cùng một số thẻ bấm lồng nhau. Vì vậy kiểm tra "visual" vẫn đỏ ở trang này.
@@ -25,6 +25,7 @@
 - Những câu dùng lại nhiều nhất trong menu, chân trang, nút và biểu mẫu. Bản VI được rà nhiều hơn bản EN và FR.
 - 36 bài Learn có nội dung, đọc hết ở cả ba ngôn ngữ.
 - Quét máy trên mọi trang để tìm chữ sai ngôn ngữ và liên kết vỡ trong chú thích.
+- Đọc từng câu ở cả ba ngôn ngữ (cập nhật 22/12/2026): 100 bài Wiki, truyện Tản mạn, Saga, Kỷ nguyên, Chương 1 và 2, các bài học, và lời thoại trò chơi. Người đọc là Claude, chưa có người bản ngữ duyệt.
 
 **Đã sửa**
 
@@ -37,14 +38,19 @@
 - Câu khoa học nói quá: "prove continents were joined" thành "are strong evidence"; cách giải thích thang pH.
 - Dấu câu tiếng Pháp: khoảng cách trước `: ; ! ?`, dấu nháy cong.
 
+**Đã sửa, chờ phát hành**
+
+- PR 64: ký hiệu `**` lộ ra ở bài Hiện thực và Chủ thể; khoảng 70 câu tiếng Pháp cụt ở La chance và La malchance.
+- PR 65: câu chữ Wiki, truyện và trang giới thiệu; 964 đoạn tiếng Pháp có bảng đối chiếu.
+- PR 67: mã nội bộ hiện ra ở trang Khám phá liên môn; câu vỡ ở bài định luật Kepler; thuật ngữ, chữ hoa và tên chủ đề còn tiếng Anh ở trang Học; lời thoại trò chơi; hai trò chơi bị tràn khung trên điện thoại.
+
 **Còn tồn đọng**
 
-- Chưa đọc kỹ từng câu phần lớn 100 bài Wiki, 163 trang truyện và chương, Lời tựa, trang Tập và trang Giới thiệu.
-- Bản VI và FR nên có người bản ngữ duyệt lần cuối.
+- Người có tiếng Pháp bản ngữ chưa duyệt PR 64 và PR 65.
 - Trang Learn FR xen kẽ xưng hô *tu* và *vous* ở một số trang.
 - Nhật ký phiên bản ở vài bài Wiki nhắc tên riêng của tác giả và mã nội bộ.
 
-**Điểm từng ngôn ngữ: chưa chấm.** Một con số lúc này sẽ gây hiểu nhầm, vì phần đã đọc kỹ còn nhỏ so với toàn bộ nội dung.
+**Điểm từng ngôn ngữ: chưa chấm.** Điểm nên do người duyệt độc lập đưa ra; người đã sửa câu chữ không nên tự chấm phần mình sửa.
 
 ## B. SEO kỹ thuật
 

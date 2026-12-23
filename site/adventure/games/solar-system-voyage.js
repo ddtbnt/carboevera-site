@@ -53,7 +53,7 @@ var DICTIONARY={
   vi:{
     sun:"Mặt Trời",mercury:"Sao Thủy",venus:"Sao Kim",earth:"Trái Đất",moon:"Mặt Trăng",mars:"Sao Hỏa",vesta:"Tiểu hành tinh Vesta",jupiter:"Sao Mộc",europa:"Europa",saturn:"Sao Thổ",titan:"Titan",uranus:"Sao Thiên Vương",neptune:"Sao Hải Vương",
     leg:"Chuyến",angle:"Góc phóng",power:"Lực phóng",launch:"Phóng tàu",preview:"Ngắm vào vị trí tương lai của đích. Đường chấm dự đoán đường bay.",
-    direct:"Vào đích trực tiếp +100",assisted:"Được trọng lực kéo vào +55",missed:"Tàu đã bay quá xa đích.",crashed:"Tàu va vào một thiên thể trên đường bay.",
+    direct:"Vào đích trực tiếp +100",assisted:"Được lực hấp dẫn kéo vào +55",missed:"Tàu đã bay quá xa đích.",crashed:"Tàu va vào một thiên thể trên đường bay.",
     next:"Đến đích tiếp theo",stop:"Kết thúc hành trình",visited:"Số chuyến hoàn thành",guide:"Gợi ý góc và lực",noGuide:"Chưa tìm thấy đường bay thuận lợi. Nếu có vật cản, hãy đợi nó đi qua.",orbit:"Tàu vào quỹ đạo. Sao Thổ và các hành tinh khổng lồ khác không có bề mặt rắn để đáp.",
     model:"Mô hình giản lược. Quỹ đạo, thời gian, lực hấp dẫn và cơ chế tự bắt vào quỹ đạo được điều chỉnh cho trò chơi."
   },
@@ -71,9 +71,9 @@ var FACTS={
     stormWarning:"Comet shower ahead!",stormHit:"A comet shower destroyed the probe.",
     enter:"Play now", starts:"Starts in", aimFor:"Aim time", directFlight:"Aim at the moving destination.", warn:"Watch for", crossing:"Crossing the flight path", comet:"Comet", asteroid:"Asteroid", hitFlyby:"Collision with", detail:"Angle and power", preparing:"Preparing the map…",
     explore:"Explore a world", moons:"Selected moons", noMoons:"No natural moons", parent:"Orbits",
-    mercury:"The smallest planet, and closest to the Sun.",venus:"The hottest planet. Its thick atmosphere traps heat.",earth:"A rocky world with oceans of liquid water.",mars:"Iron-rich dust gives Mars its rusty colour.",
+    mercury:"The smallest planet, and closest to the Sun.",venus:"The hottest planet. Its thick atmosphere traps heat.",earth:"A rocky world with oceans of liquid water.",mars:"Iron-rich dust gives Mars its rusty color.",
     jupiter:"The largest planet, a gas giant with a long-lived storm.",saturn:"A gas giant with bright rings made mainly of ice and rock.",uranus:"An ice giant that rotates on its side.",neptune:"The outermost planet, an ice giant with very fast winds.",
-    sun:"The star at the centre of the Solar System.",vesta:"A rocky asteroid in the main belt between Mars and Jupiter.",moon:"Earth’s natural satellite.",europa:"An icy moon of Jupiter with a subsurface ocean.",titan:"Saturn’s largest moon. It has a thick atmosphere.",
+    sun:"The star at the center of the Solar System.",vesta:"A rocky asteroid in the main belt between Mars and Jupiter.",moon:"Earth’s natural satellite.",europa:"An icy moon of Jupiter with a subsurface ocean.",titan:"Saturn’s largest moon. It has a thick atmosphere.",
     nextRoute:"Show next route",retry:"Try this route again",near:"Near",mid:"Medium route",far:"Far",timeLeft:"Preparation",expired:"Launch window missed",unavailable:"No safe route found. Try again or end the voyage.",congrats:"🎉 Trip {n} complete: {route}! Ready for the next one?",flightHint:"Tap the map to aim. Use the planet selector to learn about an object."
   },
   vi:{

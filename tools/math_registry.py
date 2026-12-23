@@ -102,7 +102,7 @@ def make_records():
             topics.append({
                 "id": f"CE-MATH-{n:06d}", "code": tcode, "chapter": code,
                 "slug": article or _slugify(name_vi),
-                "title": {"vi": name_vi, "en": t_i18n.get("en", name_vi),
+                "title": {"vi": t_i18n.get("vi", name_vi), "en": t_i18n.get("en", name_vi),
                           "fr": t_i18n.get("fr", name_vi)},
                 "status": "published" if article else "framework",
                 "featured": tcode in FEATURED,
