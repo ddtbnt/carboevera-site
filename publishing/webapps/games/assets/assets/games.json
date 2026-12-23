@@ -1,0 +1,182 @@
+[
+ {
+  "id": "biosphere-balance",
+  "topic": "earth",
+  "added": "2026-12-03",
+  "title": {
+   "en": "Biosphere Balance",
+   "vi": "Cân bằng sinh quyển",
+   "fr": "Équilibre de la biosphère"
+  },
+  "summary": {
+   "en": "Balance oxygen, CO₂ and temperature for 20 cycles. Every choice echoes a few cycles later.",
+   "vi": "Cân bằng oxi, CO₂ và nhiệt độ trong 20 chu kỳ. Mỗi lựa chọn vọng lại sau vài chu kỳ.",
+   "fr": "Équilibre l’oxygène, le CO₂ et la température pendant 20 cycles. Chaque choix résonne quelques cycles plus tard."
+  }
+ },
+ {
+  "id": "cosmic-army-runner",
+  "topic": "thinking",
+  "added": "2026-12-18",
+  "title": {
+   "en": "Cosmic Army Runner",
+   "vi": "Đội quân vũ trụ",
+   "fr": "Cosmic Army Runner — Armée cosmique"
+  },
+  "summary": {
+   "en": "Lead your cosmic army through 15–30 math gates per level, choosing the best operation each time to build enough firepower to defeat the Boss. Five elemental heroes, five levels, and an endless mode await.",
+   "vi": "Dẫn đội quân vũ trụ qua 15–30 cổng toán mỗi màn, chọn phép tính có lợi nhất để tích đủ đạn hạ Boss. Năm hero nguyên tố, năm màn chơi và chế độ vòng lặp vô hạn đang chờ bạn.",
+   "fr": "Guide ton armée cosmique à travers 15 à 30 portails de maths par niveau et choisis à chaque fois l’opération la plus avantageuse pour accumuler assez de munitions et vaincre le boss. Cinq héros élémentaires, cinq niveaux et un mode infini t’attendent."
+  }
+ },
+ {
+  "id": "element-fusion-2048",
+  "topic": "matter",
+  "added": "2026-12-03",
+  "title": {
+   "en": "Element Fusion 2048",
+   "vi": "Hợp nhất nguyên tố 2048",
+   "fr": "Fusion d’éléments 2048"
+  },
+  "summary": {
+   "en": "Slide and merge elements: H → He → C → O → Si → Fe. Build the heart of a star!",
+   "vi": "Trượt và gộp nguyên tố: H → He → C → O → Si → Fe. Dựng nên trái tim của một ngôi sao!",
+   "fr": "Glisse et fusionne les éléments : H → He → C → O → Si → Fe. Construis le cœur d’une étoile !"
+  }
+ },
+ {
+  "id": "evera-escalation-lab",
+  "topic": "matter",
+  "added": "2026-12-21",
+  "title": {
+   "en": "Evera Escalation Lab",
+   "vi": "Phòng thí nghiệm leo bậc Evera",
+   "fr": "Laboratoire d’escalade Evera"
+  },
+  "summary": {
+   "en": "Drop pairs of atoms and build connected clusters matching real chemical formulas, from 2 to 6 atoms across five tiers. Scientific Mode uses verified formulas; Exploration Mode adds clearly labelled simulated clusters.",
+   "vi": "Thả từng cặp nguyên tử và ghép cụm liên thông khớp công thức hóa học thật, từ 2 đến 6 nguyên tử qua năm bậc. Scientific Mode dùng công thức đã xác minh; Exploration Mode thêm cụm giả lập gắn nhãn rõ.",
+   "fr": "Lâche des paires d’atomes et forme des groupes connectés correspondant à de vraies formules chimiques, de 2 à 6 atomes sur cinq paliers. Le Mode Scientifique utilise des formules vérifiées ; le Mode Exploration ajoute des groupes simulés clairement étiquetés."
+  }
+ },
+ {
+  "id": "genetic-code-breaker",
+  "topic": "life",
+  "added": "2026-12-03",
+  "title": {
+   "en": "Genetic Code Breaker",
+   "vi": "Giải mã chuỗi sự sống",
+   "fr": "Le code de la vie"
+  },
+  "summary": {
+   "en": "Crack the hidden molecule code. Each guess tells you what is right",
+   "vi": "Phá mã phân tử bí ẩn. Mỗi lượt đoán cho biết điều gì đúng",
+   "fr": "Perce le code secret des molécules. Chaque essai te dit ce qui est juste"
+  }
+ },
+ {
+  "id": "gravity-slingshot",
+  "topic": "space",
+  "added": "2026-12-03",
+  "title": {
+   "en": "Gravity Slingshot",
+   "vi": "Quỹ đạo hấp dẫn",
+   "fr": "Fronde gravitationnelle"
+  },
+  "summary": {
+   "en": "Launch a probe and let planetary gravity bend its path into the target ring.",
+   "vi": "Phóng tàu thăm dò và để trọng lực hành tinh bẻ cong đường bay vào vòng đích.",
+   "fr": "Lance une sonde et laisse la gravité des planètes courber sa trajectoire jusqu’à l’anneau cible."
+  }
+ },
+ {
+  "id": "orbital-saucer-breaker",
+  "topic": "space",
+  "added": "2026-12-03",
+  "title": {
+   "en": "Orbital Saucer Breaker",
+   "vi": "Tuần tra quỹ đạo",
+   "fr": "Gardiens de l’orbite"
+  },
+  "summary": {
+   "en": "Guard Earth's orbit: blast falling asteroids and zigzag saucers. Chain hits for combo points!",
+   "vi": "Bảo vệ quỹ đạo Trái Đất: bắn thiên thạch rơi và đĩa bay zic-zac. Bắn liên tiếp để nhân điểm!",
+   "fr": "Protège l’orbite de la Terre : pulvérise les astéroïdes qui tombent et les soucoupes volantes en zigzag. Enchaîne les tirs pour multiplier les points !"
+  }
+ },
+ {
+  "id": "primeval-drop",
+  "topic": "earth",
+  "added": "2026-12-03",
+  "title": {
+   "en": "Primeval Drop",
+   "vi": "Giọt nước nguyên thủy",
+   "fr": "La première goutte"
+  },
+  "summary": {
+   "en": "An endless fall: start with 100% water, catch small droplets, and dodge suns, meteors, rocks and black holes. How deep can you go?",
+   "vi": "Rơi vô hạn: bắt đầu với 100% nước, hứng giọt nước nhỏ, né Mặt Trời, thiên thạch, đá bay và hố đen. Bạn xuống sâu được bao nhiêu?",
+   "fr": "Une chute sans fin : commence avec 100 % d’eau, attrape les gouttelettes et évite soleils, météorites, rochers et trous noirs. Jusqu’où descendras-tu ?"
+  }
+ },
+ {
+  "id": "solar-flare-dash",
+  "topic": "space",
+  "added": "2026-12-03",
+  "title": {
+   "en": "Solar Flare Dash",
+   "vi": "Vượt bão Mặt Trời",
+   "fr": "Ruée des éruptions solaires"
+  },
+  "summary": {
+   "en": "Dodge solar flare columns. Watch the warning flashes and hide in magnetic shield zones!",
+   "vi": "Né các cột bùng phát của Mặt Trời. Canh đèn cảnh báo và nấp trong vùng che chắn từ trường!",
+   "fr": "Esquive les éruptions solaires. Guette les éclairs d’alerte et réfugie-toi dans les zones protégées par le bouclier magnétique !"
+  }
+ },
+ {
+  "id": "solar-system-voyage",
+  "topic": "space",
+  "added": "2026-12-05",
+  "title": {
+   "en": "Solar System Voyage",
+   "vi": "Du hành Hệ Mặt Trời",
+   "fr": "Voyage dans le Système solaire"
+  },
+  "summary": {
+   "en": "Launch from Earth to Saturn, then pilot your probe between planets, moons and the asteroid Vesta.",
+   "vi": "Phóng tàu từ Trái Đất đến Sao Thổ, rồi lần lượt khám phá các hành tinh, vệ tinh và tiểu hành tinh Vesta.",
+   "fr": "Pars de la Terre vers Saturne, puis pilote ta sonde entre les planètes, leurs lunes et l’astéroïde Vesta."
+  }
+ },
+ {
+  "id": "stardust-defender",
+  "topic": "space",
+  "added": "2026-12-21",
+  "title": {
+   "en": "Stardust Defender",
+   "vi": "Vệ Binh Vũ Trụ — Stardust Defender",
+   "fr": "Stardust Defender — Gardien de l’univers"
+  },
+  "summary": {
+   "en": "Pilot your ship through 5 sectors",
+   "vi": "Điều khiển phi thuyền qua 5 khu vực",
+   "fr": "Pilote ton vaisseau à travers 5 secteurs"
+  }
+ },
+ {
+  "id": "stardust-flap",
+  "topic": "space",
+  "added": "2026-12-03",
+  "title": {
+   "en": "Stardust Flap",
+   "vi": "Cú nhảy bụi sao",
+   "fr": "Vol de poussière d’étoiles"
+  },
+  "summary": {
+   "en": "Catch streaming stars, drift through nebula clouds, and escape black holes whose gravity pulls harder the brighter their rings glow!",
+   "vi": "Bắt các ngôi sao bay tới, trôi qua mây tinh vân và thoát khỏi hố đen. Trong trò chơi, vòng cảnh báo đánh dấu vùng hút; độ sáng không cho biết lực hút ngoài đời.",
+   "fr": "Attrape les étoiles qui filent, traverse les nuages de nébuleuse et échappe aux trous noirs : plus leurs anneaux brillent, plus leur gravité t’attire !"
+  }
+ }
+]

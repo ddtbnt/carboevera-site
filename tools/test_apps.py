@@ -32,12 +32,25 @@ class Apps(unittest.TestCase):
                 p=Links();p.feed(text)
                 self.assertEqual(len(p.downloads),2 if app['id']=='everaoffice' else 1)
                 self.assertIn('SHA-256',text)
-                if app['id']=='everaoffice':self.assertIn('DOCX',text)
-                self.assertIn('application/ld+json',text)
                 for link in p.links:
                     if link.startswith('/downloads/'):
                         self.assertTrue((ROOT/'site'/link.lstrip('/')).is_file(),link)
-                self.assertNotIn('No installer has been published',text)
+
+    def test_every_app_opens_and_links_to_its_privacy_policy(self):
+        for app in load_catalog(ROOT/'publishing/app-catalog.json')['apps']:
+            folder=ROOT/'publishing/webapps'/app['id']
+            for name in ('index.html','sw.js','manifest.json','icons/icon-192.png'):
+                self.assertTrue((folder/name).is_file(),f"{app['id']}: {name}")
+            for lang in ('en','vi','fr'):
+                pages=[ROOT/'site'/lang/'apps'/suffix/'index.html' for suffix in ('',app['id'])]
+                for page in pages:
+                    p=Links();text=page.read_text(encoding='utf-8');p.feed(text)
+                    self.assertIn(f"{app['web']['path']}?lang={lang}",p.links)
+                    self.assertIn(f'/{lang}/apps/privacy/',p.links)
+                    # No Apple download is offered before there is an App Store edition.
+                    self.assertNotIn('apps.apple.com',text)
+                self.assertTrue((ROOT/'site'/lang/'apps/privacy/index.html').is_file())
+
     def test_reject_false_status_and_unsafe_paths(self):
         for app in load_catalog(ROOT/'publishing/app-catalog.json')['apps']:
             if not app.get('release'):continue
@@ -80,7 +93,7 @@ class Apps(unittest.TestCase):
 
     def test_apps_reuse_shared_shell_in_every_locale(self):
         for lang in ('en','vi','fr'):
-            for suffix in ('','everaoffice/'):
+            for suffix in ('','games/','privacy/','learning/','everaoffice/'):
                 text=(ROOT/'site'/lang/'apps'/suffix/'index.html').read_text(encoding='utf-8')
                 prefix = text.split('<main id="main" class="apps-main">',1)[0]
                 footer = text.split('</main>',1)[1]

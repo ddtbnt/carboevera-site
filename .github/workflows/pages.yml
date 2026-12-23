@@ -91,8 +91,9 @@ jobs:
           python3 tools/test_language.py
       - name: Apply and verify search metadata, structured data and sitemaps
         run: |
-          python3 -m py_compile tools/apply_seo.py
+          python3 -m py_compile tools/apply_seo.py tools/publish_webapps.py
           python3 tools/apply_seo.py
+          python3 tools/publish_webapps.py
           python3 tools/test_seo.py
       - uses: actions/upload-pages-artifact@v3
         with:

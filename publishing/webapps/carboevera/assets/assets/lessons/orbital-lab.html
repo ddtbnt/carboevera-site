@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file: 'unsafe-inline' 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; connect-src 'none'">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARBOEVERA · Astronomy Lab — 10 Quỹ Đạo Chuẩn</title>
+  <script src="./tailwind.js"></script>
+  
+  
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obs: {
+              bg: '#060a14',
+              panel: '#0d1424',
+              elevated: '#131d33',
+              border: '#1e293b',
+              cyan: '#38bdf8',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              rose: '#f43f5e'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #060a14;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #060a14; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    .glass-panel {
+      background: rgba(13, 20, 36, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(30, 41, 59, 0.9);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 999px;
+      background: #1e293b;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 15px;
+      width: 15px;
+      border-radius: 50%;
+      background: #38bdf8;
+      margin-top: -5px;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+      border: 2px solid #060a14;
+    }
+
+    .orbit-card-active {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16) 0%, rgba(13, 20, 36, 0.9) 100%);
+      border-color: rgba(56, 189, 248, 0.55) !important;
+    }
+  </style>
+<meta property="og:title" content="CARBOEVERA · Astronomy Lab — 10 Quỹ Đạo Chuẩn"><meta property="og:type" content="website"><meta property="og:site_name" content="CarboEvera"><meta property="og:url" content="https://carboevera.com/learn/simulations/orbital-lab.html"><meta property="og:image" content="https://carboevera.com/og-carbo.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Carbo, đứa trẻ của những vì sao màu xanh đội mũ phi hành gia, bay cạnh hố đen"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CARBOEVERA · Astronomy Lab — 10 Quỹ Đạo Chuẩn"><meta name="twitter:description" content=""><meta name="twitter:image" content="https://carboevera.com/og-carbo.jpg"><meta name="twitter:image:alt" content="Carbo, đứa trẻ của những vì sao màu xanh đội mũ phi hành gia, bay cạnh hố đen"></head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- ======================================================================= -->
+  <!-- TOP OBSERVATORY BAR                                                     -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-[#060a14]/95 backdrop-blur-md border-b border-slate-800/90">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button onclick="toggleLeftPanel()" class="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white" title="Danh sách 10 quỹ đạo">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h12M4 18h16"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-emerald-400 p-[1.5px] shadow-lg shadow-sky-500/20">
+          <div class="w-full h-full bg-[#060a14] rounded-[10px] flex items-center justify-center">
+            <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="2.8" fill="currentColor"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)" stroke-width="1.6"/>
+              <circle cx="19.5" cy="7.5" r="1.4" fill="#10b981"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-wider text-xs sm:text-sm text-white">CARBOEVERA</span>
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 hidden sm:inline">ASTRONOMY LAB</span>
+          </div>
+          <p class="text-[11px] font-mono text-emerald-400">10 QUỸ ĐẠO CHUẨN · CƠ HỌC THIÊN THỂ</p>
+        </div>
+      </div>
+
+      <!-- Cross-Cutting Tool Toggles (Toán học & Ngôn ngữ học) -->
+      <div class="hidden xl:flex items-center gap-2">
+        <button id="btnToggleMath" onclick="toggleCrossTool('math')" class="px-3 py-1.5 rounded-xl text-xs font-mono bg-sky-500/15 text-sky-300 border border-sky-500/40 hover:bg-sky-500/25 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span>∑ Toán học: Kepler & Vis-Viva</span>
+        </button>
+        <button id="btnToggleLang" onclick="toggleCrossTool('lang')" class="px-3 py-1.5 rounded-xl text-xs font-mono bg-indigo-500/15 text-indigo-300 border border-indigo-500/40 hover:bg-indigo-500/25 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+          <span>⌘ Ngôn ngữ: Thuật ngữ Thiên văn</span>
+        </button>
+      </div>
+
+      <!-- Right Controls: Depth Selector (L0-L5) & Inspector Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center bg-slate-900/95 border border-slate-700/80 rounded-xl px-2 py-1" title="Độ sâu học tập L0–L5: Cùng một sự thật khoa học, thích ứng cách diễn đạt">
+          <span class="text-[10px] font-mono text-slate-400 pr-1.5 hidden sm:inline">ĐỘ SÂU:</span>
+          <select id="depthSelector" onchange="changeDepth(this.value)" class="bg-transparent text-xs font-mono font-bold text-amber-300 outline-none cursor-pointer">
+            <option value="L0" class="bg-slate-900 text-white">L0 · Mầm non</option>
+            <option value="L1" class="bg-slate-900 text-white">L1 · Tiểu học</option>
+            <option value="L2" class="bg-slate-900 text-white" selected>L2 · THCS</option>
+            <option value="L3" class="bg-slate-900 text-white">L3 · THPT</option>
+            <option value="L4" class="bg-slate-900 text-white">L4 · Đại học</option>
+            <option value="L5" class="bg-slate-900 text-white">L5 · Nghiên cứu</option>
+          </select>
+        </div>
+
+        <button onclick="toggleInspector()" class="p-2 rounded-xl bg-slate-900 border border-slate-700/80 text-sky-400 hover:bg-slate-800 transition" title="Ẩn/Hiện Knowledge Inspector">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN 3-PANE OBSERVATORY WORKSPACE                                       -->
+  <!-- ======================================================================= -->
+  <div class="flex-1 flex flex-col lg:flex-row max-w-[1680px] w-full mx-auto relative">
+
+    <!-- ===================================================================== -->
+    <!-- PANE 1: LEFT NAVIGATION — 10 STANDARD ORBITS CATALOG                  -->
+    <!-- ===================================================================== -->
+    <aside id="leftOrbitNav" class="w-full lg:w-80 xl:w-[340px] shrink-0 bg-[#090f1d] border-b lg:border-b-0 lg:border-r border-slate-800/90 p-3.5 space-y-3 overflow-y-auto max-h-[420px] lg:max-h-[calc(100vh-4rem)]">
+      <div class="flex items-center justify-between px-1">
+        <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">DANH MỤC 10 QUỸ ĐẠO CHUẨN</span>
+        <span class="font-mono text-[10px] text-sky-400">NASA JPL / IAU</span>
+      </div>
+
+      <div id="orbitCatalogList" class="space-y-2">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- PANE 2: CENTER INTERACTIVE SIMULATION & LEARNING STAGE                -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 flex flex-col min-w-0 bg-[#060a14]">
+      
+      <!-- Stage Title & 3 Learning Layer Tabs -->
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-800/90 bg-[#0a101f] flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="stageCategoryBadge" class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">HỆ MẶT TRỜI</span>
+            <span id="stageDepthBadge" class="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">L2 · THCS</span>
+          </div>
+          <h1 id="stageOrbitTitle" class="text-base sm:text-xl font-bold text-white mt-1 leading-snug">1. Quỹ đạo Trái Đất quanh Mặt Trời (1 AU & Độ nghiêng trục 23.44°)</h1>
+        </div>
+
+        <!-- 3 Learning Tabs -->
+        <div class="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-800 self-start xl:self-auto overflow-x-auto max-w-full">
+          <button onclick="switchStageTab('sim')" id="tab-sim" class="stage-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 whitespace-nowrap transition">
+            1. Trải nghiệm & Mô phỏng
+          </button>
+          <button onclick="switchStageTab('math')" id="tab-math" class="stage-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap transition">
+            2. Phương trình & Toán (Vis-Viva)
+          </button>
+          <button onclick="switchStageTab('provenance')" id="tab-provenance" class="stage-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap transition">
+            3. Giả định, Sai số & Nguồn NASA
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: INTERACTIVE CANVAS SIMULATION -->
+      <div id="view-tab-sim" class="flex-1 p-3.5 sm:p-5 space-y-4 overflow-y-auto">
+        
+        <!-- High-DPI Canvas Container -->
+        <div class="rounded-2xl bg-[#04070f] border border-slate-800 overflow-hidden shadow-2xl relative flex flex-col">
+          
+          <!-- Top Canvas Toolbar -->
+          <div class="px-3.5 py-2.5 bg-[#0d1424]/95 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="font-mono text-[11px] text-slate-300" id="simEngineModeLabel">KEPLERIAN 3D PROJECTION ENGINE</span>
+            </div>
+
+            <!-- Preset-Specific Action Buttons -->
+            <div id="specialActionsBar" class="flex flex-wrap items-center gap-1.5">
+              <!-- Populated dynamically per selected orbit -->
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button onclick="resetSimulation()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-[11px] transition">
+                ↺ Đặt lại
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas Viewport -->
+          <div class="relative w-full h-[380px] sm:h-[460px] lg:h-[490px] select-none cursor-grab active:cursor-grabbing" id="canvasWrapper">
+            <canvas id="orbitalCanvas" class="w-full h-full block"></canvas>
+
+            <!-- Top-Left Real-Time Telemetry HUD -->
+            <div class="absolute top-3 left-3 glass-panel rounded-xl p-3 font-mono text-[11px] space-y-1 pointer-events-none max-w-[260px] sm:max-w-xs">
+              <div class="text-[10px] text-sky-400 uppercase tracking-wider font-bold border-b border-slate-800 pb-1 mb-1">DỮ LIỆU ĐO LƯỜNG TỨC THỜI</div>
+              <div class="flex justify-between gap-3"><span class="text-slate-400">Bán trục lớn (a):</span><span id="hudA" class="text-white font-semibold">1.000 AU</span></div>
+              <div class="flex justify-between gap-3"><span class="text-slate-400">Độ lệch tâm (e):</span><span id="hudE" class="text-amber-300 font-semibold">0.0167</span></div>
+              <div class="flex justify-between gap-3"><span class="text-slate-400">Khoảng cách (r):</span><span id="hudR" class="text-sky-300 font-semibold">149.6M km</span></div>
+              <div class="flex justify-between gap-3"><span class="text-slate-400">Vận tốc quỹ đạo (v):</span><span id="hudV" class="text-emerald-400 font-semibold">29.78 km/s</span></div>
+              <div class="flex justify-between gap-3"><span class="text-slate-400">Chu kỳ (T):</span><span id="hudT" class="text-indigo-300 font-semibold">365.256 ngày</span></div>
+              <div id="hudExtraRow" class="pt-1 border-t border-slate-800/80 text-[10px] text-amber-300"></div>
+            </div>
+
+            <!-- Top-Right Cross-Cutting Live Overlay (Math / Language) -->
+            <div id="canvasCrossOverlay" class="hidden sm:block absolute top-3 right-3 glass-panel rounded-xl p-3 max-w-[270px] space-y-2 pointer-events-none">
+              <div id="overlayMathBlock" class="space-y-1">
+                <div class="font-mono text-[10px] text-sky-400 font-bold">∑ PHƯƠNG TRÌNH VIS-VIVA</div>
+                <div id="overlayMathEq" class="font-mono text-[11px] text-white bg-slate-950/80 px-2 py-1 rounded border border-slate-800">v² = μ (2/r - 1/a)</div>
+              </div>
+              <div id="overlayLangBlock" class="space-y-1 pt-1 border-t border-slate-800">
+                <div class="font-mono text-[10px] text-indigo-400 font-bold">⌘ THUẬT NGỮ CHUẨN</div>
+                <div id="overlayLangText" class="text-[11px] text-slate-300 leading-snug"></div>
+              </div>
+            </div>
+
+            <!-- Bottom-Left Camera Drag Hint -->
+            <div class="absolute bottom-2.5 left-3 font-mono text-[10px] text-slate-400 bg-[#060a14]/80 px-2.5 py-1 rounded-lg border border-slate-800/80 pointer-events-none">
+              Kéo chuột / Chạm để nghiêng góc nhìn 3D (Độ nghiêng quỹ đạo i°) · Cuộn để Zoom
+            </div>
+          </div>
+
+          <!-- Bottom Simulation Control Deck -->
+          <div class="p-3.5 sm:p-4 bg-[#0d1424] border-t border-slate-800 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            
+            <!-- Time Warp Controls (5 cols) -->
+            <div class="md:col-span-5 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-mono text-[11px] text-slate-400">TỐC ĐỘ THỜI GIAN (TIME WARP)</span>
+                <span id="timeWarpLabel" class="font-mono text-xs font-bold text-emerald-400">1.0× Chuẩn</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="togglePause()" id="btnPausePlay" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono text-xs font-bold hover:bg-sky-500/30 transition">
+                  ⏸ Dừng
+                </button>
+                <button onclick="setTimeScale(0.25, '0.25× Chậm')" class="tw-btn px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-mono text-slate-300">0.25×</button>
+                <button onclick="setTimeScale(1.0, '1.0× Chuẩn')" class="tw-btn px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-mono">1×</button>
+                <button onclick="setTimeScale(3.0, '3.0× Nhanh')" class="tw-btn px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-mono text-slate-300">3×</button>
+                <button onclick="setTimeScale(8.0, '8.0× Siêu tốc')" class="tw-btn px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-mono text-slate-300">8×</button>
+              </div>
+            </div>
+
+            <!-- 3D Tilt & Zoom Sliders (4 cols) -->
+            <div class="md:col-span-4 grid grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-mono">
+                  <span class="text-slate-400">Góc nghiêng 3D</span>
+                  <span id="tiltValLabel" class="text-sky-300">28°</span>
+                </div>
+                <input id="tiltSlider" type="range" min="0" max="88" step="1" value="28" oninput="updateCameraFromSliders()" class="w-full" />
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[11px] font-mono">
+                  <span class="text-slate-400">Thu phóng (Zoom)</span>
+                  <span id="zoomValLabel" class="text-sky-300">1.0×</span>
+                </div>
+                <input id="zoomSlider" type="range" min="0.45" max="2.4" step="0.05" value="1.0" oninput="updateCameraFromSliders()" class="w-full" />
+              </div>
+            </div>
+
+            <!-- Vector & Marker Toggles (3 cols) -->
+            <div class="md:col-span-3 flex flex-wrap gap-x-3 gap-y-1.5 text-xs">
+              <label class="flex items-center gap-1.5 cursor-pointer text-slate-300">
+                <input id="chkVelocity" type="checkbox" checked class="accent-emerald-400" />
+                <span>Vector <span class="font-mono text-emerald-400">v⃗</span></span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer text-slate-300">
+                <input id="chkGravity" type="checkbox" checked class="accent-amber-400" />
+                <span>Vector <span class="font-mono text-amber-400">g⃗</span></span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer text-slate-300">
+                <input id="chkApsides" type="checkbox" checked class="accent-rose-400" />
+                <span>Cận/Viễn điểm</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer text-slate-300">
+                <input id="chkPlane" type="checkbox" checked class="accent-sky-400" />
+                <span>Lưới mặt phẳng</span>
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom Phenomenon Summary Card (Calibrated to L0-L5) -->
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-sky-400 font-semibold">GIẢI THÍCH HIỆN TƯỢNG THEO ĐỘ SÂU (<span class="depth-text-indicator">L2 · THCS</span>)</span>
+            <span id="phenomenonHighlightTag" class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Cân bằng động lực học</span>
+          </div>
+          <p id="stageDepthExplanation" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+        </div>
+
+      </div>
+
+      <!-- TAB 2: MATHEMATICAL EQUATIONS & KEPLER/VIS-VIVA MODEL -->
+      <div id="view-tab-math" class="hidden flex-1 p-4 sm:p-6 overflow-y-auto space-y-5 max-w-4xl">
+        <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-800 pb-3 flex items-center justify-between">
+            <span class="font-mono text-xs text-sky-400 uppercase font-bold">MÔ HÌNH TOÁN HỌC & CÁC ĐỊNH LUẬT CHI PHỐI</span>
+            <span class="font-mono text-xs text-amber-300">Toán học là công cụ định lượng</span>
+          </div>
+          <div id="mathTabBody" class="space-y-4 text-xs sm:text-sm text-slate-200 leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ASSUMPTIONS, UNCERTAINTIES & NASA JPL PROVENANCE -->
+      <div id="view-tab-provenance" class="hidden flex-1 p-4 sm:p-6 overflow-y-auto space-y-5 max-w-4xl">
+        <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-800 pb-3 flex items-center justify-between">
+            <span class="font-mono text-xs text-emerald-400 uppercase font-bold">GIẢ ĐỊNH MÔ HÌNH, NHIỄU LOẠN & NGUỒN DỮ LIỆU GỐC</span>
+            <span class="font-mono text-xs text-slate-400">CarboEvera Charter §8–9</span>
+          </div>
+          <div id="provenanceTabBody" class="space-y-4 text-xs sm:text-sm text-slate-200 leading-relaxed"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PANE 3: RIGHT KNOWLEDGE INSPECTOR                                     -->
+    <!-- ===================================================================== -->
+    <aside id="rightKnowledgeInspector" class="w-full lg:w-80 xl:w-[370px] shrink-0 bg-[#090f1d] border-t lg:border-t-0 lg:border-l border-slate-800/90 p-4 space-y-4 overflow-y-auto lg:max-h-[calc(100vh-4rem)]">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-white">Knowledge Inspector</span>
+        </div>
+        <button onclick="toggleInspector()" class="text-[11px] font-mono text-slate-400 hover:text-white px-2 py-0.5 rounded bg-slate-800">Ẩn</button>
+      </div>
+
+      <div id="inspectorContent" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT: 10 STANDARD ORBITS DATABASE, 3D PROJECTION & PHYSICS ENGINE   -->
+  <!-- ========================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. COMPREHENSIVE SCIENTIFIC DATABASE FOR 10 STANDARD ORBITS
+    // -------------------------------------------------------------------------
+    const ORBITS_DB = [
+      {
+        id: 'earth_sun',
+        num: '01',
+        category: 'HỆ MẶT TRỜI · HÀNH TINH',
+        shortTitle: 'Trái Đất quanh Mặt Trời (1 AU)',
+        subtitle: 'Độ nghiêng trục 23.44° · Cận nhật & Viễn nhật',
+        fullTitle: '1. Quỹ đạo Trái Đất quanh Mặt Trời (1 AU & Độ nghiêng trục 23.44°)',
+        canonicalName: 'Earth Heliocentric Orbit & Axial Obliquity',
+        ipa: '/ɜːrθ ˌhiːlioʊˈsɛntrɪk ˈɔːrbɪt/',
+        highlightTag: 'Bốn mùa do trục nghiêng 23.44°, không phải do khoảng cách!',
+        params: {
+          a: '1.000 AU (149,597,870 km)',
+          e: '0.0167 (Gần tròn)',
+          i: '0.00° (Mặt phẳng Hoàng đạo) · Trục nghiêng 23.44°',
+          T: '365.256 ngày (Năm sao)',
+          v: '29.78 km/s (29.29 – 30.29 km/s)'
+        },
+        depths: {
+          L0: 'Trái Đất vừa tự quay như con quay vừa đi vòng quanh Mặt Trời mất trọn 1 năm. Vì Trái Đất hơi nghiêng đầu nên có mùa Xuân, Hạ, Thu, Đông.',
+          L1: 'Trái Đất quay quanh Mặt Trời theo một vòng gần tròn mất 365 ngày. Trục Trái Đất nghiêng 23.44° làm cho nửa cầu Bắc và Nam nhận ánh nắng nhiều ít khác nhau tạo ra 4 mùa.',
+          L2: 'Quỹ đạo Trái Đất là hình elip có độ lệch tâm rất nhỏ (e = 0.0167). Điểm gần Mặt Trời nhất (Cận nhật, ~3/1) cách 147.1 triệu km và xa nhất (Viễn nhật, ~4/7) cách 152.1 triệu km. Nguyên nhân chính gây ra các mùa là độ nghiêng trục quay 23.44° so với pháp tuyến mặt phẳng hoàng đạo.',
+          L3: 'Theo định luật II Kepler, vận tốc quỹ đạo Trái Đất đạt cực đại tại điểm cận nhật (30.29 km/s) và cực tiểu tại điểm viễn nhật (29.29 km/s), khiến mùa hè ở Bắc Bán Cầu dài hơn mùa đông vài ngày.',
+          L4: 'Mặt phẳng quỹ đạo Trái Đất định nghĩa mặt phẳng Hoàng đạo chuẩn (J2000.0). Chu kỳ Milankovitch mô tả biến thiên dài hạn của độ lệch tâm (100 kyr), độ nghiêng trục (41 kyr) và tiến động điểm xuân phân (26 kyr) chi phối kỷ băng hà.',
+          L5: 'Sử dụng lịch thiên văn NASA JPL DE440; tâm khối hệ Trái Đất–Mặt Trăng (EMB) mới là điểm chuyển động trên quỹ đạo Kepler thuần túy quanh khối tâm Hệ Mặt Trời.'
+        },
+        math: {
+          equation: 'r(θ) = a(1 - e²) / (1 + e·cos θ)  |  v = √[μ(2/r - 1/a)]',
+          details: 'Với a = 1 AU = 1.4959787 × 10¹¹ m và e = 0.0167086, chênh lệch khoảng cách cận–viễn nhật chỉ là 3.3%, làm bức xạ Mặt Trời thay đổi ~6.7% — quá nhỏ để gây ra các mùa so với góc chiếu sáng do trục nghiêng 23.44°.'
+        },
+        language: {
+          term: 'Hoàng đạo (Ecliptic) · Điểm Cận nhật (Perihelion) · Điểm Viễn nhật (Aphelion)',
+          note: 'Hiểu lầm phổ biến cần tránh: "Mùa hè nóng vì Trái Đất ở gần Mặt Trời hơn". Thực tế Bắc Bán Cầu đang vào mùa đông khi Trái Đất ở điểm cận nhật vào đầu tháng Giêng!'
+        },
+        relationships: [
+          { type: 'orbits', target: 'Mặt Trời (Khối tâm Hệ Mặt Trời)' },
+          { type: 'causes', target: 'Chu kỳ 4 mùa & sự thay đổi độ dài ngày đêm theo vĩ độ' },
+          { type: 'measured_by', target: 'Đơn vị Thiên văn chuẩn IAU 2012 (1 AU = 149,597,870,700 m)' }
+        ],
+        provenance: {
+          model: 'Bài toán hai vật Keplerian + Hiệu chỉnh tâm khối Trái Đất–Mặt Trăng',
+          assumptions: 'Bỏ qua nhiễu loạn hấp dẫn nhỏ từ Sao Mộc và Sao Kim (~vài nghìn km).',
+          source: 'NASA JPL Horizons System / IAU 2012 Resolution B2'
+        }
+      },
+      {
+        id: 'earth_moon',
+        num: '02',
+        category: 'HỆ HÀNH TINH – VỆ TINH',
+        shortTitle: 'Hệ Trái Đất – Mặt Trăng (i = 5.14°)',
+        subtitle: 'Mặt phẳng Bạch đạo · Nút giao & Nhật/Nguyệt thực',
+        fullTitle: '2. Hệ Trái Đất – Mặt Trăng & Mặt phẳng Bạch đạo (Độ nghiêng 5.14°)',
+        canonicalName: 'Earth–Moon System & Lunar Orbital Inclination',
+        ipa: '/ˈluːnər ˌɪnklɪˈneɪʃən/',
+        highlightTag: 'Góc nghiêng 5.14° giải thích vì sao không có nhật thực mỗi tháng!',
+        params: {
+          a: '384,400 km (60.27 bán kính Trái Đất)',
+          e: '0.0549 (Elip nhẹ)',
+          i: '5.145° so với mặt phẳng Hoàng đạo',
+          T: '27.322 ngày (Chu kỳ sao) · 29.53 ngày (Chu kỳ giao hội)',
+          v: '1.022 km/s (0.97 – 1.08 km/s)'
+        },
+        depths: {
+          L0: 'Mặt Trăng bay quanh Trái Đất theo một vòng hơi nghiêng lên xuống. Chỉ khi nào Mặt Trăng đi ngang đúng đường thẳng nối Mặt Trời và Trái Đất thì mới có nhật thực.',
+          L1: 'Mặt Trăng mất gần 1 tháng để quay quanh Trái Đất. Vì đường bay của Mặt Trăng nghiêng 5° so với đường bay của Trái Đất nên đa số các tháng bóng Mặt Trăng trượt lên trên hoặc xuống dưới Trái Đất.',
+          L2: 'Mặt phẳng quỹ đạo Mặt Trăng (Bạch đạo) nghiêng 5.14° so với mặt phẳng Hoàng đạo. Hai mặt phẳng cắt nhau tại hai điểm gọi là Nút lên và Nút xuống. Nhật thực hoặc nguyệt thực chỉ xảy ra khi Trăng non/Trăng tròn nằm gần hai nút này.',
+          L3: 'Phân biệt chu kỳ sao (27.32 ngày — quay đủ 360° so với sao) và chu kỳ giao hội/tuần trăng (29.53 ngày — do Trái Đất cũng đã di chuyển ~27° quanh Mặt Trời). Đường nối hai nút tiến động ngược chiều với chu kỳ 18.6 năm (chu kỳ Saros).',
+          L4: 'Mô-men lực thủy triều truyền mô-men động lượng từ chuyển động tự quay của Trái Đất sang quỹ đạo Mặt Trăng, làm Trái Đất quay chậm lại (~2.3 ms/thế kỷ) và Mặt Trăng rời xa Trái Đất 3.82 cm/năm.',
+          L5: 'Dữ liệu phản xạ laser Mặt Trăng (Lunar Laser Ranging - LLR) từ các gương phản xạ Apollo 11, 14, 15 đo khoảng cách với độ chính xác milimet, kiểm chứng nguyên lý tương đương mạnh.'
+        },
+        math: {
+          equation: '1/T_giao_hội = 1/T_Mặt_Trăng - 1/T_Trái_Đất  ⇒  T_giao_hội ≈ 29.53 ngày',
+          details: 'Khoảng cách 384,400 km bằng khoảng 30 lần đường kính Trái Đất. Tỷ lệ đường kính Mặt Trời / Mặt Trăng (~400) xấp xỉ tỷ lệ khoảng cách (~389), tạo nên hiện tượng nhật thực toàn phần hiếm có.'
+        },
+        language: {
+          term: 'Bạch đạo (Lunar Orbit) · Nút giao quỹ đạo (Orbital Nodes) · Khóa thủy triều (Tidal Locking)',
+          note: 'Mặt Trăng có tự quay quanh trục của nó! Chu kỳ tự quay bằng đúng chu kỳ quỹ đạo (27.32 ngày) nên nó luôn hướng một mặt về phía Trái Đất.'
+        },
+        relationships: [
+          { type: 'orbits', target: 'Khối tâm hệ Trái Đất – Mặt Trăng (cách tâm Trái Đất ~4,671 km)' },
+          { type: 'causes', target: 'Thủy triều bán nhật triều, Nhật thực, Nguyệt thực & ổn định trục nghiêng Trái Đất' },
+          { type: 'measured_by', target: 'Trạm đo khoảng cách Laser Mặt Trăng (LLR)' }
+        ],
+        provenance: {
+          model: 'Quỹ đạo elip nghiêng 5.145° (Bật góc nghiêng 3D để quan sát nút giao)',
+          assumptions: 'Bỏ qua tiến động nút 18.6 năm trong khung thời gian mô phỏng ngắn.',
+          source: 'NASA Planetary Fact Sheet / Apollo LLR Experiment'
+        }
+      },
+      {
+        id: 'solar_system_8',
+        num: '03',
+        category: 'HỆ MẶT TRỜI · ĐỊNH LUẬT KEPLER',
+        shortTitle: 'Toàn cảnh 8 Hành tinh Hệ Mặt Trời',
+        subtitle: 'Định luật III Kepler (T² ∝ a³) · Tỷ lệ Thực vs Logarit',
+        fullTitle: '3. Toàn cảnh 8 Hành tinh Hệ Mặt Trời (Định luật III Kepler)',
+        canonicalName: 'Solar System Planetary Architecture & Kepler\'s Third Law',
+        ipa: '/ˈsoʊlər ˈsɪstəm ˈɑːrkɪtɛktʃər/',
+        highlightTag: 'Hành tinh càng xa Mặt Trời chuyển động càng chậm: T² = a³',
+        params: {
+          a: '0.387 AU (Thủy) → 30.07 AU (Hải Vương)',
+          e: '0.007 (Kim) → 0.206 (Thủy)',
+          i: '0.00° (Trái Đất) → 7.00° (Sao Thủy)',
+          T: '88 ngày (Thủy) → 164.8 năm (Hải Vương)',
+          v: '47.36 km/s (Thủy) → 5.43 km/s (Hải Vương)'
+        },
+        depths: {
+          L0: 'Có 8 hành tinh cùng chạy vòng quanh Mặt Trời: 4 hành tinh đá nhỏ ở gần và 4 hành tinh khí khổng lồ ở xa.',
+          L1: 'Thứ tự từ Mặt Trời ra ngoài: Thủy, Kim, Trái Đất, Hỏa (nhóm đất đá) và Mộc, Thổ, Thiên Vương, Hải Vương (nhóm khí và băng khổng lồ).',
+          L2: 'Các hành tinh cùng quay ngược chiều kim đồng hồ (nhìn từ cực Bắc hoàng đạo) trên một mặt phẳng gần trùng nhau do hình thành từ đĩa tiền hành tinh quay. Hành tinh càng xa có quỹ đạo càng dài và vận tốc càng nhỏ.',
+          L3: 'Định luật III Kepler: Bình phương chu kỳ quay tỷ lệ thuận với lập phương bán trục lớn (T² / a³ = const). Ví dụ: Sao Mộc ở 5.2 AU có chu kỳ √(5.2³) ≈ 11.86 năm.',
+          L4: 'Dạng tổng quát Newton: T² = 4π²a³ / G(M_☉ + m_p). Các cộng hưởng chuyển động trung bình (như cộng hưởng 1:2:4 hoặc 3:2 của Hải Vương Tinh – Diêm Vương Tinh) định hình cấu trúc vành đai tiểu hành tinh và Kuiper.',
+          L5: 'Tích phân số dài hạn cho thấy Hệ Mặt Trời có tính hỗn loạn yếu (Lyapunov time ~5 triệu năm), chủ yếu do cộng hưởng thế kỷ giữa Sao Thủy và Sao Mộc.'
+        },
+        math: {
+          equation: 'T² (năm²) = a³ (AU³)  |  v_tròn = 29.78 / √a (km/s)',
+          details: 'Lưu ý trực quan hóa: Vì Hải Vương Tinh xa gấp 77 lần Sao Thủy, chế độ "Tỷ lệ Logarit" giúp quan sát đồng thời cả 8 hành tinh, trong khi "Tỷ lệ Thực tế" cho thấy sự trống trải khổng lồ của Hệ Mặt Trời.'
+        },
+        language: {
+          term: 'Hành tinh Đất đá (Terrestrial) · Hành tinh Khí khổng lồ (Gas/Ice Giants) · Đồng phẳng (Coplanar)',
+          note: 'Diêm Vương Tinh (Pluto) được IAU phân loại lại là "Hành tinh lùn" (Dwarf Planet) năm 2006 vì chưa dọn sạch vùng lân cận quỹ đạo của nó trong vành đai Kuiper.'
+        },
+        relationships: [
+          { type: 'formed_from', target: 'Đĩa tiền hành tinh nguyên thủy (4.567 tỷ năm trước)' },
+          { type: 'modeled_by', target: 'Ba định luật chuyển động hành tinh của Johannes Kepler (1609–1619)' }
+        ],
+        provenance: {
+          model: 'Quỹ đạo Keplerian 8 hành tinh (Hỗ trợ chuyển đổi tỷ lệ Thực tế / Logarit)',
+          assumptions: 'Bỏ qua tương tác hấp dẫn lẫn nhau giữa các hành tinh để hiển thị chu kỳ chuẩn.',
+          source: 'NASA JPL Planetary Fact Sheets / IAU 2006 Resolution B5'
+        }
+      },
+      {
+        id: 'geo_satellite',
+        num: '04',
+        category: 'VỆ TINH NHÂN TẠO · VIỄN THÔNG',
+        shortTitle: 'Vệ tinh Địa tĩnh (GEO — 35,786 km)',
+        subtitle: 'Chu kỳ 23h56m04s · Đứng yên trên xích đạo (VINASAT)',
+        fullTitle: '4. Vệ tinh Địa tĩnh (GEO — Độ cao 35,786 km trên Xích đạo)',
+        canonicalName: 'Geostationary Earth Orbit (GEO)',
+        ipa: '/ˌdʒiːoʊˈsteɪʃəˌnɛri ˈɔːrbɪt/',
+        highlightTag: 'Quay đồng nhịp với Trái Đất: Đứng yên trên bầu trời tại một kinh độ!',
+        params: {
+          a: '42,164 km (Độ cao 35,786 km từ mặt biển)',
+          e: '0.000 (Tròn lý tưởng)',
+          i: '0.00° (Nằm ngay trên mặt phẳng Xích đạo)',
+          T: '23 giờ 56 phút 04 giây (1 Ngày sao - Sidereal Day)',
+          v: '3.075 km/s'
+        },
+        depths: {
+          L0: 'Vệ tinh địa tĩnh bay cao tít và quay đúng bằng tốc độ xoay của Trái Đất nên nhìn từ mặt đất ta thấy nó đứng yên một chỗ trên trời.',
+          L1: 'Các vệ tinh truyền hình và Internet (như VINASAT-1 của Việt Nam) bay ở độ cao 35,786 km ngay trên đường xích đạo để chảo thu sóng không cần xoay theo.',
+          L2: 'Ở độ cao 35,786 km, lực hấp dẫn yếu đi vừa đủ để chu kỳ quỹ đạo bằng đúng 1 ngày sao (23h 56m 04s). Vì bay cùng chiều tự quay của Trái Đất trên mặt phẳng xích đạo (i = 0°), vệ tinh luôn treo cố định phía trên một kinh độ.',
+          L3: 'Giải phương trình cân bằng hướng tâm: ω²·r = G·M_⊕ / r², với ω = 2π / 86164 s, ta thu được bán kính quỹ đạo duy nhất r = 42,164 km (h = r - R_⊕ = 35,786 km).',
+          L4: 'Nếu i ≠ 0° hoặc e ≠ 0, quỹ đạo trở thành Địa đồng bộ (Geosynchronous) và vết chiếu mặt đất vẽ thành hình số 8 (Analemma). Lực hấp dẫn không đều của Trái Đất và Mặt Trăng/Mặt Trời đòi hỏi vệ tinh đốt nhiên liệu giữ vị trí (Station-keeping).',
+          L5: 'Vành đai Clarke là tài nguyên quỹ đạo hữu hạn được Liên minh Viễn thông Quốc tế (ITU) phân bổ khe kinh độ; vệ tinh hết hạn phải nâng lên quỹ đạo nghĩa địa cao hơn ~300 km.'
+        },
+        math: {
+          equation: 'r = ∛(G·M_⊕ · T_sao² / 4π²) = 42,164 km  ⇒  h = 35,786 km',
+          details: 'Lưu ý quan trọng: Chu kỳ địa tĩnh phải dùng Ngày sao (86,164 giây), KHÔNG dùng Ngày Mặt Trời (86,400 giây), vì Trái Đất quay thêm ~0.986° quanh Mặt Trời mỗi ngày.'
+        },
+        language: {
+          term: 'Địa tĩnh (Geostationary) vs Địa đồng bộ (Geosynchronous) · Ngày sao (Sidereal Day)',
+          note: 'Mọi quỹ đạo Địa tĩnh đều là Địa đồng bộ, nhưng quỹ đạo Địa đồng bộ có độ nghiêng i > 0° sẽ dao động Bắc–Nam chứ không đứng yên một điểm.'
+        },
+        relationships: [
+          { type: 'orbits', target: 'Trái Đất (Mặt phẳng Xích đạo, kinh độ cố định ví dụ 132°E VINASAT-1)' },
+          { type: 'causes', target: 'Phủ sóng liên tục 1/3 bề mặt Trái Đất (trừ vùng cực)' }
+        ],
+        provenance: {
+          model: 'Vành đai Clarke đồng bộ với chuyển động tự quay Trái Đất',
+          assumptions: 'Giả định Trái Đất hình cầu đồng nhất; bỏ qua nhiễu loạn J2 và áp suất bức xạ Mặt Trời.',
+          source: 'Arthur C. Clarke (1945) / ITU Space Radiocommunication / VINASAT Telemetry'
+        }
+      },
+      {
+        id: 'leo_iss',
+        num: '05',
+        category: 'VỆ TINH NHÂN TẠO · QUỸ ĐẠO TẦM THẤP',
+        shortTitle: 'Quỹ đạo Tầm thấp LEO & Trạm ISS (~408 km)',
+        subtitle: 'Vận tốc 7.66 km/s · Chu kỳ 92.6 phút · Độ nghiêng 51.6°',
+        fullTitle: '5. Quỹ đạo Tầm thấp & Trạm Vũ trụ Quốc tế (LEO / ISS — ~408 km)',
+        canonicalName: 'Low Earth Orbit (LEO) & International Space Station',
+        ipa: '/loʊ ɜːrθ ˈɔːrbɪt/',
+        highlightTag: 'Bay 15.5 vòng mỗi ngày với tốc độ 27,600 km/h (gấp 22 lần tốc độ âm thanh)!',
+        params: {
+          a: '6,786 km (Độ cao ~408 km trên mặt biển)',
+          e: '0.0004 (Gần tròn)',
+          i: '51.64° so với mặt phẳng Xích đạo',
+          T: '92.68 phút (15.54 vòng/ngày)',
+          v: '7.66 km/s (27,580 km/h)'
+        },
+        depths: {
+          L0: 'Trạm vũ trụ ISS bay rất sát Trái Đất nên phải chạy siêu nhanh để không bị rơi xuống. Các phi hành gia nhìn thấy 16 lần mặt trời mọc mỗi ngày!',
+          L1: 'Trạm Vũ trụ Quốc tế (ISS) bay cách mặt đất chỉ khoảng 408 km (bằng khoảng cách Hà Nội – Quảng Bình) với vận tốc 7.66 km mỗi giây, hết 1 vòng quanh Trái Đất chỉ trong 93 phút.',
+          L2: 'Vì ở rất gần Trái Đất, lực hấp dẫn tại độ cao 408 km vẫn mạnh bằng ~89% trên mặt đất! Các phi hành gia lơ lửng không phải vì hết trọng lực, mà vì trạm ISS và họ đang cùng rơi tự do liên tục quanh Trái Đất.',
+          L3: 'Vận tốc quỹ đạo tầm thấp v = √(GM/(R_⊕ + h)) ≈ 7.66 km/s. Độ nghiêng 51.6° được chọn để tên lửa phóng từ bãi phóng Baikonur (Kazakhstan, 46°N) và Cape Canaveral (Mỹ, 28.5°N) đều có thể tiếp cận an toàn.',
+          L4: 'Do Trái Đất tự quay bên dưới trong khi mặt phẳng quỹ đạo ISS giữ hướng trong không gian quán tính (cộng tiến động nút ~5°/ngày), vết chiếu mặt đất của ISS dịch chuyển ~22.9° về phía Tây sau mỗi vòng.',
+          L5: 'Ở độ cao 400 km vẫn tồn tại khí quyển tầng nhiệt loãng gây lực cản khí động học (Atmospheric Drag), khiến ISS mất ~2 km độ cao mỗi tháng và phải kích hoạt động cơ nâng quỹ đạo định kỳ.'
+        },
+        math: {
+          equation: 'v = √(GM_⊕ / (R_⊕ + h)) = 7.66 km/s  |  g(408 km) = 8.67 m/s² (88.4% g₀)',
+          details: 'Sai lầm kinh điển: "Trong trạm ISS không có trọng lực". Thực tế lực hấp dẫn ở đó vẫn rất lớn; trạng thái "vi trọng lực" (microgravity) sinh ra do chuyển động rơi tự do theo quỹ đạo.'
+        },
+        language: {
+          term: 'Vi trọng lực (Microgravity) · Rơi tự do quỹ đạo (Orbital Free-fall) · Vết chiếu mặt đất (Ground Track)',
+          note: 'Tránh dùng cụm từ "môi trường không trọng lực" (zero gravity) khi giảng dạy khoa học chính xác ở bậc THCS trở lên; hãy dùng "vi trọng lực" hoặc "trạng thái rơi tự do".'
+        },
+        relationships: [
+          { type: 'orbits', target: 'Trái Đất (Vùng quỹ đạo tầm thấp LEO: 160 – 2,000 km)' },
+          { type: 'interacts_with', target: 'Tầng nhiệt khí quyển (gây suy giảm độ cao do lực cản)' }
+        ],
+        provenance: {
+          model: 'Quỹ đạo tầm thấp nghiêng 51.64° với chuyển động tự quay Trái Đất',
+          assumptions: 'Bỏ qua lực cản khí quyển tức thời; hiển thị cả quỹ đạo 3D và đường vết chiếu mặt đất.',
+          source: 'NASA ISS Trajectory Data / ESA Space Debris Office'
+        }
+      },
+      {
+        id: 'sso_orbit',
+        num: '06',
+        category: 'VỆ TINH QUAN SÁT · NHIỄU LOẠN J2',
+        shortTitle: 'Quỹ đạo Đồng bộ Mặt Trời (SSO · i ≈ 98°)',
+        subtitle: 'Tiến động 0.9856°/ngày · Chụp ảnh Trái Đất cùng giờ nắng',
+        fullTitle: '6. Quỹ đạo Đồng bộ Mặt Trời (SSO — ~700 km, Độ nghiêng nghịch hành ~98.2°)',
+        canonicalName: 'Sun-Synchronous Orbit (SSO)',
+        ipa: '/sʌn ˈsɪŋkrənəs ˈɔːrbɪt/',
+        highlightTag: 'Lợi dụng chỗ phình xích đạo của Trái Đất (J2) để mặt phẳng quỹ đạo xoay 360°/năm!',
+        params: {
+          a: '7,078 km (Độ cao ~700 km)',
+          e: '0.001 (Tròn)',
+          i: '98.18° (Quỹ đạo gần cực, hơi nghịch hành)',
+          T: '98.77 phút (14.6 vòng/ngày)',
+          v: '7.50 km/s'
+        },
+        depths: {
+          L0: 'Vệ tinh chụp ảnh bản đồ bay qua hai cực Bắc và Nam của Trái Đất, luôn đi qua mỗi thành phố vào đúng một giờ nắng cố định để ảnh chụp rõ đẹp.',
+          L1: 'Các vệ tinh quan sát Trái Đất (như VNREDSat-1 của Việt Nam) bay theo quỹ đạo Đồng bộ Mặt Trời để mỗi lần bay qua Việt Nam đều vào khoảng 10h30 sáng, giúp bóng nắng các tòa nhà luôn giống nhau.',
+          L2: 'Nếu mặt phẳng quỹ đạo đứng yên trong không gian, sau 6 tháng vệ tinh sẽ bay từ vùng ban ngày sang vùng nửa đêm. Nhờ nghiêng 98.2°, lực hút từ phần phình xích đạo Trái Đất làm mặt phẳng quỹ đạo xoay đúng 0.9856° mỗi ngày, khớp với tốc độ Trái Đất quay quanh Mặt Trời!',
+          L3: 'Trái Đất không phải hình cầu hoàn hảo mà hơi dẹt ở hai cực và phình ở xích đạo (hệ số điều hòa cầu J₂ = 1.08263 × 10⁻³). Mô-men lực hấp dẫn từ phần phình này gây ra sự tiến động nút lên (Nodal Precession).',
+          L4: 'Tốc độ tiến động nút: dΩ/dt = -3/2 · n · J₂ · (R_⊕/p)² · cos(i). Để dΩ/dt = +0.9856°/ngày (360°/365.25 ngày), cos(i) phải âm ⇒ i > 90° (nghịch hành nhẹ, khoảng 97°–99° tùy độ cao).',
+          L5: 'Quỹ đạo bình minh – hoàng hôn (Dawn–Dusk SSO, LTAN 06:00/18:00) cho phép vệ tinh nhận ánh nắng liên tục cho pin mặt trời mà không bao giờ đi vào vùng tối của Trái Đất.'
+        },
+        math: {
+          equation: 'dΩ/dt = -1.5 · n · J₂ · (R_⊕ / a)² · cos(i) = +0.9856°/ngày',
+          details: 'Đây là ví dụ kinh điển của kỹ thuật vũ trụ: biến một "nhiễu loạn" vật lý (độ dẹt Trái Đất J₂) thành công cụ điều khiển quỹ đạo tự nhiên mà không tốn nhiên liệu.'
+        },
+        language: {
+          term: 'Đồng bộ Mặt Trời (Sun-Synchronous) · Tiến động nút (Nodal Precession) · Hệ số J₂',
+          note: 'Phân biệt "Đồng bộ Mặt Trời" (giữ góc cố định với Mặt Trời) với "Địa đồng bộ" (giữ chu kỳ bằng 1 ngày tự quay của Trái Đất).'
+        },
+        relationships: [
+          { type: 'orbits', target: 'Trái Đất (Gần cực, độ cao 600–800 km)' },
+          { type: 'modeled_by', target: 'Thế hấp dẫn Trái Đất có điều hòa cầu bậc hai J₂' }
+        ],
+        provenance: {
+          model: 'Quỹ đạo gần cực 98.2° với mô phỏng tiến động mặt phẳng quỹ đạo theo Mặt Trời',
+          assumptions: 'Tốc độ tiến động được phóng đại trực quan để thấy góc mặt phẳng luôn hướng về Mặt Trời.',
+          source: 'NASA Landsat / ESA Sentinel-2 / VNREDSat-1 Orbital Parameters'
+        }
+      },
+      {
+        id: 'hohmann_mars',
+        num: '07',
+        category: 'DU HÀNH LIÊN HÀNH TINH',
+        shortTitle: 'Quỹ đạo Chuyển tiếp Hohmann (Trái Đất → Hỏa)',
+        subtitle: 'Tiết kiệm năng lượng tối đa · Cửa sổ phóng 26 tháng · 259 ngày',
+        fullTitle: '7. Quỹ đạo Chuyển tiếp Hohmann (Hành trình Trái Đất → Sao Hỏa)',
+        canonicalName: 'Hohmann Transfer Orbit (Earth to Mars)',
+        ipa: '/ˈhoʊmən ˈtrænsfɜːr ˈɔːrbɪt/',
+        highlightTag: 'Không bay đường thẳng! Tàu bay theo nửa hình elip tiếp tuyến với cả hai quỹ đạo.',
+        params: {
+          a: '1.262 AU = (1.000 + 1.524) / 2',
+          e: '0.2076',
+          i: '1.85° (Độ nghiêng quỹ đạo Sao Hỏa)',
+          T: '258.9 ngày (Thời gian bay 1 chiều = ½ chu kỳ elip)',
+          v: 'Δv₁ = +2.94 km/s (rời Trái Đất) · Δv₂ = +2.65 km/s (nhập Sao Hỏa)'
+        },
+        depths: {
+          L0: 'Để bay sang Sao Hỏa, tàu vũ trụ không phóng thẳng tới chỗ Sao Hỏa đang đứng, mà phóng đón đầu theo một đường cong hình bầu dục để gặp Sao Hỏa sau gần 9 tháng.',
+          L1: 'Vì cả Trái Đất và Sao Hỏa đều đang chạy quanh Mặt Trời, tàu vũ trụ phải phóng đúng lúc Sao Hỏa đi trước Trái Đất một góc 44° để cả hai gặp nhau ở phía bên kia Mặt Trời.',
+          L2: 'Quỹ đạo Hohmann (Walter Hohmann đề xuất năm 1925) là quỹ đạo elip tiết kiệm nhiên liệu nhất nối hai quỹ đạo tròn: điểm cận nhật chạm quỹ đạo Trái Đất (1.0 AU) và điểm viễn nhật chạm quỹ đạo Sao Hỏa (1.524 AU).',
+          L3: 'Tàu thực hiện 2 lần đốt động cơ (Two-impulse burn): lần 1 (Δv₁) tăng tốc tại quỹ đạo Trái Đất để chuyển sang elip; sau 259 ngày khi đến điểm viễn nhật, tàu đang bay chậm hơn Sao Hỏa nên cần đốt lần 2 (Δv₂) để bắt kịp vận tốc Sao Hỏa.',
+          L4: 'Cửa sổ phóng (Launch Window) lặp lại theo chu kỳ giao hội S = 1 / (1/T_⊕ - 1/T_♂) ≈ 779.9 ngày (~26 tháng), khi góc pha Sao Hỏa dẫn trước Trái Đất là θ = 180° - ω_♂·t_bay ≈ 44.3°.',
+          L5: 'Trong thực tế, quỹ đạo Sao Hỏa có độ lệch tâm e = 0.0934 và nghiêng 1.85°, nên các sứ mệnh NASA sử dụng biểu đồ "Porkchop Plot" để tối ưu tổng C3 năng lượng phóng theo từng ngày cụ thể.'
+        },
+        math: {
+          equation: 'a_trans = (r₁ + r₂) / 2 = 1.262 AU  |  t_bay = π·√(a_trans³ / μ_☉) ≈ 259 ngày',
+          details: 'Nhấn nút "Phóng tàu (Hohmann Burn)" trên thanh công cụ mô phỏng để quan sát lần đốt Δv₁ tại Trái Đất và Δv₂ khi gặp Sao Hỏa!'
+        },
+        language: {
+          term: 'Chuyển tiếp Hohmann (Hohmann Transfer) · Cửa sổ phóng (Launch Window) · Góc pha (Phase Angle)',
+          note: 'Trong du hành vũ trụ, nhiên liệu tính bằng "Delta-v (Δv)" — tổng mức thay đổi vận tốc mà động cơ tên lửa có thể tạo ra, không tính bằng quãng đường km.'
+        },
+        relationships: [
+          { type: 'modeled_by', target: 'Phương trình Vis-Viva & Bài toán Lambert hai biên' },
+          { type: 'occurs_during', target: 'Cửa sổ phóng mỗi 26 tháng (Góc pha 44.3°)' }
+        ],
+        provenance: {
+          model: 'Chuyển tiếp elip đồng phẳng lý tưởng (Có nút kích hoạt phóng tàu tương tác)',
+          assumptions: 'Xấp xỉ quỹ đạo Trái Đất (1.0 AU) và Sao Hỏa (1.524 AU) là đồng tâm, đồng phẳng.',
+          source: 'Walter Hohmann (1925) / NASA Mars Exploration Program'
+        }
+      },
+      {
+        id: 'galileo_moons',
+        num: '08',
+        category: 'HỆ VỆ TINH · CỘNG HƯỞNG QUỸ ĐẠO',
+        shortTitle: 'Hệ Vệ tinh Galileo (Cộng hưởng Laplace 1:2:4)',
+        subtitle: 'Io · Europa · Ganymede · Callisto quanh Sao Mộc',
+        fullTitle: '8. Hệ Vệ tinh Galileo của Sao Mộc (Cộng hưởng Laplace 1 : 2 : 4)',
+        canonicalName: 'Galilean Moons & Laplace Orbital Resonance',
+        ipa: '/ˈlæplɑːs ˈrɛzənəns/',
+        highlightTag: 'Cứ Io quay 4 vòng thì Europa quay 2 vòng và Ganymede quay đúng 1 vòng!',
+        params: {
+          a: 'Io: 421.7k km · Europa: 670.9k km · Ganymede: 1,070k km · Callisto: 1,883k km',
+          e: 'Io: 0.0041 (Được duy trì bởi cộng hưởng!)',
+          i: '< 0.5° so với mặt phẳng xích đạo Sao Mộc',
+          T: '1.769d : 3.551d : 7.155d (Tỷ lệ 1 : 2 : 4) · Callisto: 16.689d',
+          v: 'Io: 17.33 km/s · Europa: 13.74 km/s · Ganymede: 10.88 km/s'
+        },
+        depths: {
+          L0: 'Sao Mộc có 4 mặt trăng lớn nhảy múa theo nhịp trống rất đều: bạn nhỏ ở trong chạy 4 vòng thì bạn giữa chạy 2 vòng và bạn ngoài chạy 1 vòng.',
+          L1: 'Năm 1610, Galileo Galilei dùng kính thiên văn phát hiện 4 vệ tinh lớn quay quanh Sao Mộc (Io, Europa, Ganymede, Callisto), chứng minh không phải mọi thứ đều quay quanh Trái Đất.',
+          L2: 'Ba vệ tinh trong cùng khóa nhịp theo tỷ lệ chu kỳ 1 : 2 : 4 (Cộng hưởng Laplace). Vì chúng thường xuyên thẳng hàng ở cùng một vị trí, lực hấp dẫn kéo qua lại làm quỹ đạo Io hơi méo, gây ma sát thủy triều biến Io thành thiên thể nhiều núi lửa nhất Hệ Mặt Trời.',
+          L3: 'Quan hệ kinh độ trung bình trong cộng hưởng Laplace: λ_Io - 3·λ_Europa + 2·λ_Ganymede = 180°. Điều này ngăn không cho cả ba vệ tinh cùng hội tụ thẳng hàng về một phía của Sao Mộc cùng lúc.',
+          L4: 'Năng lượng tiêu tán thủy triều (Tidal Heating) trên Io đạt ~100 Terawatt, duy trì hoạt động núi lửa silicat và giữ cho đại dương nước lỏng bên dưới lớp vỏ băng của Europa không bị đóng băng.',
+          L5: 'Callisto nằm ngoài chuỗi cộng hưởng 1:2:4 nên giữ nguyên bề mặt hố va chạm cổ đại >4 tỷ năm tuổi, tạo nên sự tương phản địa chất rõ rệt giữa 4 vệ tinh Galileo.'
+        },
+        math: {
+          equation: 'n_Io - 3·n_Europa + 2·n_Ganymede = 0  |  T_Io : T_Eur : T_Gan = 1 : 2.007 : 4.045',
+          details: 'Quan sát trên mô phỏng: Mỗi khi Io và Europa thẳng hàng (giao hội), một vòng sáng cộng hưởng nhấp nháy minh họa xung lực hấp dẫn định kỳ!'
+        },
+        language: {
+          term: 'Cộng hưởng quỹ đạo (Orbital Resonance) · Nung nóng thủy triều (Tidal Heating)',
+          note: 'Đây là phát hiện lịch sử năm 1610 của Galileo Galilei, cung cấp bằng chứng quan sát trực tiếp đầu tiên ủng hộ mô hình nhật tâm Copernicus.'
+        },
+        relationships: [
+          { type: 'orbits', target: 'Sao Mộc (Jupiter)' },
+          { type: 'causes', target: 'Núi lửa lưu huỳnh trên Io & đại dương ngầm dưới băng Europa' },
+          { type: 'evidence_for', target: 'Thuyết Nhật tâm & Định luật III Kepler ngoài Hệ Mặt Trời' }
+        ],
+        provenance: {
+          model: 'Hệ 4 vệ tinh Galileo khóa pha cộng hưởng Laplace 1:2:4',
+          assumptions: 'Bỏ qua độ lệch tâm nhỏ (0.004) trên hình vẽ nhưng hiển thị tín hiệu xung cộng hưởng.',
+          source: 'Galileo Galilei (Sidereus Nuncius, 1610) / NASA Juno & Europa Clipper'
+        }
+      },
+      {
+        id: 'halley_comet',
+        num: '09',
+        category: 'TIỂU HÀNH TINH & SAO CHỔI',
+        shortTitle: 'Sao chổi Halley (e = 0.967, Nghịch hành 162°)',
+        subtitle: 'Elip cực dẹt · Bay ngược chiều · Định luật II Kepler',
+        fullTitle: '9. Sao chổi Halley — Quỹ đạo Elip Dẹt & Nghịch hành (e = 0.967, i = 162.3°)',
+        canonicalName: '1P/Halley Retrograde Highly Eccentric Orbit',
+        ipa: '/ˈhæli ˈkɒmɪt ˈrɛtrəˌɡreɪd/',
+        highlightTag: 'Bay cực nhanh ở Cận nhật (54.6 km/s) và cực chậm ở Viễn nhật (0.91 km/s)!',
+        params: {
+          a: '17.834 AU (Từ 0.586 AU đến 35.08 AU)',
+          e: '0.9671 (Elip rất dẹt)',
+          i: '162.26° (Chuyển động nghịch hành - Retrograde)',
+          T: '75.32 năm (Lần tới: Tháng 7/2061)',
+          v: '54.55 km/s (Cận nhật) ↔ 0.91 km/s (Viễn nhật)'
+        },
+        depths: {
+          L0: 'Sao chổi Halley giống như quả cầu tuyết bẩn đi theo đường bầu dục rất dài, thỉnh thoảng ghé thăm Mặt Trời và mọc chiếc đuôi sáng rực rồi lại đi xa hàng chục năm.',
+          L1: 'Cứ khoảng 75–76 năm, sao chổi Halley lại bay gần Mặt Trời một lần. Khi lại gần, sức nóng Mặt Trời làm băng bốc hơi tạo thành cái đuôi dài hàng triệu kilomet luôn hướng ra xa Mặt Trời.',
+          L2: 'Quỹ đạo của Halley có hai đặc điểm lạ: rất dẹt (e = 0.967, đi từ bên trong quỹ đạo Sao Kim ra tận ngoài quỹ đạo Sao Hải Vương) và bay ngược chiều với tất cả các hành tinh (độ nghiêng i = 162.3°).',
+          L3: 'Minh họa xuất sắc Định luật II Kepler (bảo toàn mô-men động lượng L = r × mv): ở cận nhật (0.586 AU) sao chổi lao đi với tốc độ 54.6 km/s; ở viễn nhật (35.1 AU) nó trôi chậm chạp chỉ 0.91 km/s — gấp 60 lần chênh lệch tốc độ!',
+          L4: 'Đuôi sao chổi gồm hai thành phần: đuôi ion (màu xanh, bị gió Mặt Trời đẩy thẳng xuyên tâm) và đuôi bụi (màu trắng vàng, hơi cong theo quỹ đạo do áp suất bức xạ). Đuôi KHÔNG bay phía sau hướng chuyển động mà luôn hướng ra xa Mặt Trời.',
+          L5: 'Năm 1705, Edmond Halley áp dụng cơ học Newton để chứng minh các sao chổi năm 1531, 1607 và 1682 là cùng một thiên thể và dự báo chính xác sự trở lại năm 1758 — chiến thắng vĩ đại của vật lý tiên đoán.'
+        },
+        math: {
+          equation: 'r_min = a(1 - e) = 0.586 AU  |  r_max = a(1 + e) = 35.08 AU  |  v_max / v_min = (1+e)/(1-e) ≈ 59.8',
+          details: 'Giải phương trình Kepler M = E - e·sin(E) bằng phương pháp lặp Newton-Raphson với e = 0.967 đòi hỏi độ hội tụ cao ở vùng cận nhật.'
+        },
+        language: {
+          term: 'Nghịch hành (Retrograde) · Độ lệch tâm (Eccentricity) · Đuôi Ion & Đuôi Bụi',
+          note: 'Hiểu lầm phổ biến: "Đuôi sao chổi luôn kéo dài phía sau lưng sao chổi". Thực tế khi sao chổi bay ra xa Mặt Trời, chiếc đuôi lại bay ở PHÍA TRƯỚC đầu sao chổi!'
+        },
+        relationships: [
+          { type: 'orbits', target: 'Mặt Trời (Nguồn gốc từ Vành đai Kuiper / Đĩa phân tán)' },
+          { type: 'causes', target: 'Mưa sao băng Orionids (tháng 10) và Eta Aquariids (tháng 5)' },
+          { type: 'evidence_for', target: 'Sức mạnh tiên đoán của Định luật Vạn vật hấp dẫn Newton' }
+        ],
+        provenance: {
+          model: 'Nghiệm số phương trình Kepler với e = 0.9671, i = 162.26° (Nghiêng 3D để thấy quỹ đạo nghịch hành)',
+          assumptions: 'Hiển thị vector hướng đuôi đẩy ra xa Mặt Trời bởi gió Mặt Trời & áp suất bức xạ.',
+          source: 'ESA Giotto Mission (1986) / NASA JPL Small-Body Database (1P/Halley)'
+        }
+      },
+      {
+        id: 'lagrange_l1_l2',
+        num: '10',
+        category: 'CƠ HỌC 3 VẬT THỂ · KÍNH VIỄN VỌNG',
+        shortTitle: 'Điểm Lagrange L1 & L2 (Quỹ đạo Halo JWST)',
+        subtitle: 'Cân bằng 3 vật thể · James Webb (L2) & SOHO (L1)',
+        fullTitle: '10. Điểm Lagrange L1 & L2 Hệ Mặt Trời – Trái Đất (Quỹ đạo Halo)',
+        canonicalName: 'Sun–Earth Lagrange Points (L1, L2) & Halo Orbits',
+        ipa: '/ləˈɡrɑːndʒ pɔɪnts/',
+        highlightTag: 'Lực hấp dẫn Mặt Trời + Trái Đất cân bằng lực ly tâm: Vệ tinh đồng hành cùng Trái Đất!',
+        params: {
+          a: 'L1 & L2 cách Trái Đất ~1,500,000 km (~0.01 AU)',
+          e: 'Quỹ đạo Halo 3D quanh điểm L2 (bán kính ~250k–800k km)',
+          i: 'Quỹ đạo Lissajous / Halo vuông góc mặt phẳng Hoàng đạo',
+          T: '365.256 ngày (Đồng bộ chu kỳ 1 năm với Trái Đất)',
+          v: '~30.08 km/s quanh Mặt Trời (cùng vận tốc góc với Trái Đất)'
+        },
+        depths: {
+          L0: 'Có những chỗ đậu xe đặc biệt trong vũ trụ cách Trái Đất 1.5 triệu km, nơi kính thiên văn James Webb có thể bay song song với Trái Đất suốt cả năm.',
+          L1: 'Điểm L1 nằm giữa Mặt Trời và Trái Đất (nơi đặt vệ tinh quan sát bão Mặt Trời), còn điểm L2 nằm phía sau bóng Trái Đất (nơi đặt kính thiên văn James Webb để tránh ánh nắng chói).',
+          L2: 'Thông thường vật ở xa Mặt Trời hơn Trái Đất sẽ quay chậm hơn. Nhưng tại điểm L2 (cách Trái Đất 1.5 triệu km về phía đêm), lực hút cộng thêm của Trái Đất kéo kính thiên văn chạy nhanh hơn, giúp nó hoàn thành 1 vòng quanh Mặt Trời trong đúng 365.25 ngày!',
+          L3: 'Trong Bài toán Ba vật thể Hạn chế Tròn (CR3BP), hệ quy chiếu quay cùng Trái Đất có 5 điểm cân bằng (L1–L5). L1, L2, L3 là điểm yên ngựa không bền, nên kính James Webb bay theo quỹ đạo Halo 3D quanh L2 để luôn nhận nắng cho pin mặt trời.',
+          L4: 'Vị trí L1, L2 xấp xỉ r ≈ R · ∛(M_⊕ / 3M_☉) ≈ 1.496 × 10⁶ km (bán kính đồi Hill). Kính JWST sử dụng tấm chắn nắng 5 lớp hướng về phía Mặt Trời–Trái Đất–Mặt Trăng cùng lúc để làm lạnh gương xuống dưới 50 K.',
+          L5: 'Tính chất đa tạp bất ổn (Unstable Manifolds) quanh L2 giúp thiết kế quỹ đạo chuyển tiếp tiết kiệm nhiên liệu và đòi hỏi hiệu chỉnh quỹ đạo (station-keeping) mỗi ~21 ngày.'
+        },
+        math: {
+          equation: 'G·M_☉/(R + r)² + G·M_⊕/r² = ω²·(R + r)  ⇒  r ≈ R · ∛(M_⊕ / 3M_☉) ≈ 1.50 triệu km',
+          details: 'Quan sát trong mô phỏng: Bạn có thể chuyển đổi giữa "Hệ quy chiếu Quán tính" (thấy L1, L2 cùng quay 1 vòng/năm với Trái Đất) và "Hệ quy chiếu Đồng quay" (thấy JWST vẽ quỹ đạo Halo quanh L2)!'
+        },
+        language: {
+          term: 'Điểm Lagrange (Lagrange Points) · Quỹ đạo Halo (Halo Orbit) · Hệ quy chiếu Đồng quay (Co-rotating Frame)',
+          note: 'Kính James Webb KHÔNG nằm cố định tại điểm toán học L2 (vì sẽ bị Trái Đất che khuất Mặt Trời làm mất điện pin mặt trời), mà bay quanh L2 theo quỹ đạo Halo rộng lớn.'
+        },
+        relationships: [
+          { type: 'orbits', target: 'Mặt Trời (đồng bộ với hệ Trái Đất – Mặt Trời)' },
+          { type: 'modeled_by', target: 'Bài toán Ba vật thể Hạn chế Tròn (CR3BP — Euler & Lagrange 1772)' }
+        ],
+        provenance: {
+          model: 'Hệ 3 vật thể Mặt Trời – Trái Đất – L1/L2 (Hỗ trợ chuyển Hệ quy chiếu Quán tính / Đồng quay)',
+          assumptions: 'Khoảng cách L1/L2 (0.01 AU) được phóng đại tỷ lệ trực quan để dễ quan sát quỹ đạo Halo.',
+          source: 'NASA JWST Mission Design / ESA SOHO & Gaia Flight Dynamics'
+        }
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. APPLICATION STATE & CAMERA PROJECTION
+    // -------------------------------------------------------------------------
+    const state = {
+      activeOrbitId: 'earth_sun',
+      activeTab: 'sim',         // 'sim' | 'math' | 'provenance'
+      depth: 'L2',
+      showMathOverlay: true,
+      showLangOverlay: true,
+      inspectorOpen: true,
+      leftPanelOpen: true,
+
+      // Simulation Runtime State
+      paused: false,
+      timeScale: 1.0,
+      simTime: 0,               // Master simulation clock (radians / days scaled)
+      
+      // 3D Camera State (Yaw & Pitch Tilt + Zoom)
+      camTiltDeg: 28,           // 0 = Top-down Ecliptic, 90 = Edge-on side view
+      camYawDeg: -20,
+      camZoom: 1.0,
+      isDragging: false,
+      lastMouseX: 0,
+      lastMouseY: 0,
+
+      // Special Interactive Modes per Preset
+      solarScaleMode: 'log',    // 'log' | 'real' (for Orbit 03)
+      hohmannLaunched: false,   // (for Orbit 07)
+      hohmannProgress: 0,       // 0 to 1
+      hohmannPhaseMsg: 'Chờ cửa sổ phóng (Góc pha 44.3°)...',
+      lagrangeFrame: 'rotating' // 'rotating' | 'inertial' (for Orbit 10)
+    };
+
+    // -------------------------------------------------------------------------
+    // 3. INITIALIZATION & EVENT LISTENERS
+    // -------------------------------------------------------------------------
+    window.onload = function () {
+      renderOrbitCatalog();
+      selectOrbit('earth_sun');
+      setupCanvasInteractions();
+      requestAnimationFrame(mainSimulationLoop);
+    };
+
+    function setupCanvasInteractions() {
+      const canvas = document.getElementById('orbitalCanvas');
+      const wrapper = document.getElementById('canvasWrapper');
+
+      function resizeCanvas() {
+        const rect = wrapper.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      // Mouse Drag for 3D Tilt & Yaw
+      canvas.addEventListener('mousedown', (e) => {
+        state.isDragging = true;
+        state.lastMouseX = e.clientX;
+        state.lastMouseY = e.clientY;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!state.isDragging) return;
+        const dx = e.clientX - state.lastMouseX;
+        const dy = e.clientY - state.lastMouseY;
+        state.lastMouseX = e.clientX;
+        state.lastMouseY = e.clientY;
+
+        state.camYawDeg = (state.camYawDeg + dx * 0.45) % 360;
+        state.camTiltDeg = Math.max(0, Math.min(89, state.camTiltDeg + dy * 0.4));
+        document.getElementById('tiltSlider').value = Math.round(state.camTiltDeg);
+        document.getElementById('tiltValLabel').textContent = `${Math.round(state.camTiltDeg)}°`;
+      });
+      window.addEventListener('mouseup', () => { state.isDragging = false; });
+
+      // Touch Drag for Mobile
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          state.isDragging = true;
+          state.lastMouseX = e.touches[0].clientX;
+          state.lastMouseY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (!state.isDragging || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - state.lastMouseX;
+        const dy = e.touches[0].clientY - state.lastMouseY;
+        state.lastMouseX = e.touches[0].clientX;
+        state.lastMouseY = e.touches[0].clientY;
+        state.camYawDeg = (state.camYawDeg + dx * 0.45) % 360;
+        state.camTiltDeg = Math.max(0, Math.min(89, state.camTiltDeg + dy * 0.4));
+        document.getElementById('tiltSlider').value = Math.round(state.camTiltDeg);
+        document.getElementById('tiltValLabel').textContent = `${Math.round(state.camTiltDeg)}°`;
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => { state.isDragging = false; });
+
+      // Mouse Wheel Zoom
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY > 0 ? -0.08 : 0.08;
+        state.camZoom = Math.max(0.45, Math.min(2.4, state.camZoom + delta));
+        document.getElementById('zoomSlider').value = state.camZoom.toFixed(2);
+        document.getElementById('zoomValLabel').textContent = `${state.camZoom.toFixed(2)}×`;
+      }, { passive: false });
+    }
+
+    function updateCameraFromSliders() {
+      state.camTiltDeg = parseFloat(document.getElementById('tiltSlider').value);
+      state.camZoom = parseFloat(document.getElementById('zoomSlider').value);
+      document.getElementById('tiltValLabel').textContent = `${Math.round(state.camTiltDeg)}°`;
+      document.getElementById('zoomValLabel').textContent = `${state.camZoom.toFixed(2)}×`;
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. UI RENDERING & NAVIGATION CONTROLS
+    // -------------------------------------------------------------------------
+    function renderOrbitCatalog() {
+      const container = document.getElementById('orbitCatalogList');
+      container.innerHTML = ORBITS_DB.map(orb => `
+        <button onclick="selectOrbit('${orb.id}')" id="card-${orb.id}"
+          class="orbit-card w-full text-left p-3 rounded-xl bg-[#0d1424] hover:bg-[#131d33] border border-slate-800/90 transition flex items-start gap-2.5 group">
+          <span class="font-mono text-xs font-bold px-2 py-1 rounded-lg bg-slate-900 text-sky-400 border border-slate-800 shrink-0">${orb.num}</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-[10px] font-mono text-slate-400 truncate">${orb.category}</div>
+            <div class="text-xs font-bold text-slate-100 group-hover:text-sky-300 transition leading-snug mt-0.5">${orb.shortTitle}</div>
+            <div class="text-[11px] text-slate-400 truncate mt-0.5">${orb.subtitle}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectOrbit(orbitId) {
+      state.activeOrbitId = orbitId;
+      const orb = ORBITS_DB.find(o => o.id === orbitId);
+      if (!orb) return;
+
+      // Highlight Left Catalog Card
+      document.querySelectorAll('.orbit-card').forEach(el => el.classList.remove('orbit-card-active'));
+      const activeCard = document.getElementById(`card-${orbitId}`);
+      if (activeCard) activeCard.classList.add('orbit-card-active');
+
+      // Set optimal default camera tilt per orbit so inclinations shine immediately
+      if (orbitId === 'earth_moon') {
+        setCameraPreset(68, 1.15); // Show 5.14° Lunar inclination clearly
+      } else if (orbitId === 'sso_orbit' || orbitId === 'leo_iss') {
+        setCameraPreset(58, 1.1);
+      } else if (orbitId === 'halley_comet') {
+        setCameraPreset(45, 0.85);
+      } else if (orbitId === 'solar_system_8') {
+        setCameraPreset(32, 0.95);
+      } else {
+        setCameraPreset(28, 1.0);
+      }
+
+      // Reset special states
+      state.simTime = 0;
+      state.hohmannLaunched = false;
+      state.hohmannProgress = 0;
+
+      // Update Stage Headers & Tabs
+      document.getElementById('stageCategoryBadge').textContent = orb.category;
+      document.getElementById('stageOrbitTitle').textContent = orb.fullTitle;
+      document.getElementById('phenomenonHighlightTag').textContent = orb.highlightTag;
+      document.getElementById('overlayMathEq').textContent = orb.math.equation;
+      document.getElementById('overlayLangText').textContent = orb.language.term;
+
+      // Render Special Actions Bar per Orbit
+      renderSpecialActions(orb);
+
+      // Update Text Content for Current Depth (L0-L5)
+      updateDepthContent();
+    }
+
+    function setCameraPreset(tilt, zoom) {
+      state.camTiltDeg = tilt;
+      state.camZoom = zoom;
+      document.getElementById('tiltSlider').value = tilt;
+      document.getElementById('tiltValLabel').textContent = `${tilt}°`;
+      document.getElementById('zoomSlider').value = zoom;
+      document.getElementById('zoomValLabel').textContent = `${zoom.toFixed(2)}×`;
+    }
+
+    function renderSpecialActions(orb) {
+      const bar = document.getElementById('specialActionsBar');
+      if (orb.id === 'earth_moon') {
+        bar.innerHTML = `
+          <button onclick="setCameraPreset(85, 1.25)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono text-[11px] hover:bg-amber-500/30">
+            👁 Góc nhìn ngang 85° (Soi độ nghiêng 5.14°)
+          </button>
+          <button onclick="setCameraPreset(12, 1.1)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono text-[11px] hover:bg-slate-700">
+            Góc nhìn từ trên xuống
+          </button>
+        `;
+      } else if (orb.id === 'solar_system_8') {
+        bar.innerHTML = `
+          <button onclick="toggleSolarScale('log')" id="btnScaleLog" class="px-2.5 py-1 rounded-lg font-mono text-[11px] ${state.solarScaleMode === 'log' ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40' : 'bg-slate-800 text-slate-300'}">
+            Tỷ lệ Logarit (Trực quan)
+          </button>
+          <button onclick="toggleSolarScale('real')" id="btnScaleReal" class="px-2.5 py-1 rounded-lg font-mono text-[11px] ${state.solarScaleMode === 'real' ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40' : 'bg-slate-800 text-slate-300'}">
+            Tỷ lệ Khoảng cách Thực (AU)
+          </button>
+        `;
+      } else if (orb.id === 'hohmann_mars') {
+        bar.innerHTML = `
+          <button onclick="triggerHohmannLaunch()" class="px-3 py-1 rounded-lg bg-emerald-500/25 text-emerald-300 border border-emerald-500/50 font-mono text-[11px] font-bold hover:bg-emerald-500/35 animate-pulse">
+            🚀 Phóng tàu Hohmann (Đốt Δv₁)
+          </button>
+        `;
+      } else if (orb.id === 'lagrange_l1_l2') {
+        bar.innerHTML = `
+          <button onclick="toggleLagrangeFrame('rotating')" id="btnLagRot" class="px-2.5 py-1 rounded-lg font-mono text-[11px] ${state.lagrangeFrame === 'rotating' ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40' : 'bg-slate-800 text-slate-300'}">
+            Hệ Đồng quay (Soi quỹ đạo Halo JWST)
+          </button>
+          <button onclick="toggleLagrangeFrame('inertial')" id="btnLagIne" class="px-2.5 py-1 rounded-lg font-mono text-[11px] ${state.lagrangeFrame === 'inertial' ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40' : 'bg-slate-800 text-slate-300'}">
+            Hệ Quán tính (Quay 1 năm quanh Mặt Trời)
+          </button>
+        `;
+      } else if (orb.id === 'geo_satellite' || orb.id === 'leo_iss' || orb.id === 'sso_orbit') {
+        bar.innerHTML = `
+          <button onclick="setCameraPreset(5, 1.15)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono text-[11px] hover:bg-slate-700">
+            Cực Bắc (5°)
+          </button>
+          <button onclick="setCameraPreset(78, 1.15)" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono text-[11px] hover:bg-sky-500/30">
+            Mặt phẳng Xích đạo (78°)
+          </button>
+        `;
+      } else {
+        bar.innerHTML = `<span class="font-mono text-[11px] text-slate-400">Kéo chuột trên màn hình để xoay góc nhìn 3D</span>`;
+      }
+    }
+
+    function toggleSolarScale(mode) {
+      state.solarScaleMode = mode;
+      renderSpecialActions(ORBITS_DB.find(o => o.id === 'solar_system_8'));
+    }
+
+    function triggerHohmannLaunch() {
+      state.hohmannLaunched = true;
+      state.hohmannProgress = 0;
+    }
+
+    function toggleLagrangeFrame(frame) {
+      state.lagrangeFrame = frame;
+      renderSpecialActions(ORBITS_DB.find(o => o.id === 'lagrange_l1_l2'));
+    }
+
+    function changeDepth(newDepth) {
+      state.depth = newDepth;
+      updateDepthContent();
+    }
+
+    function updateDepthContent() {
+      const orb = ORBITS_DB.find(o => o.id === state.activeOrbitId);
+      const d = state.depth;
+      const depthNames = {
+        L0: 'L0 · Mầm non',
+        L1: 'L1 · Tiểu học',
+        L2: 'L2 · THCS',
+        L3: 'L3 · THPT',
+        L4: 'L4 · Đại học',
+        L5: 'L5 · Nghiên cứu'
+      };
+
+      document.getElementById('stageDepthBadge').textContent = depthNames[d];
+      document.querySelectorAll('.depth-text-indicator').forEach(el => el.textContent = depthNames[d]);
+      document.getElementById('stageDepthExplanation').textContent = orb.depths[d];
+
+      // Tab 2: Math
+      document.getElementById('mathTabBody').innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-950 border border-sky-500/30 font-mono text-sm text-sky-300">
+          ${orb.math.equation}
+        </div>
+        <p>${orb.math.details}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="font-mono text-[10px] text-slate-400 uppercase">Bán trục lớn (a) & Độ lệch tâm (e)</div>
+            <div class="font-mono text-xs text-white mt-1">${orb.params.a} · e = ${orb.params.e}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+            <div class="font-mono text-[10px] text-slate-400 uppercase">Chu kỳ quỹ đạo (T) & Vận tốc (v)</div>
+            <div class="font-mono text-xs text-emerald-400 mt-1">${orb.params.T} · ${orb.params.v}</div>
+          </div>
+        </div>
+      `;
+
+      // Tab 3: Provenance
+      document.getElementById('provenanceTabBody').innerHTML = `
+        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+          <div class="font-mono text-[10px] text-emerald-400 uppercase">Mô hình vật lý đang chạy</div>
+          <div class="font-semibold text-white">${orb.provenance.model}</div>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-950/20 border border-amber-500/30 space-y-1">
+          <div class="font-mono text-[10px] text-amber-400 uppercase">Giả định & Giới hạn mô phỏng (CarboEvera Charter §8)</div>
+          <div class="text-slate-200">${orb.provenance.assumptions}</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+          <div class="font-mono text-[10px] text-sky-400 uppercase">Nguồn dữ liệu chuẩn (Provenance)</div>
+          <div class="font-mono text-xs text-slate-300">${orb.provenance.source}</div>
+        </div>
+      `;
+
+      // Right Knowledge Inspector
+      document.getElementById('inspectorContent').innerHTML = `
+        <div class="space-y-1">
+          <div class="font-mono text-[10px] text-sky-400 uppercase">${orb.category}</div>
+          <h2 class="text-sm font-bold text-white leading-snug">${orb.shortTitle}</h2>
+          <div class="text-xs text-slate-400">${orb.canonicalName}</div>
+          <div class="font-mono text-[11px] text-slate-500">${orb.ipa}</div>
+        </div>
+
+        <!-- Key Orbital Parameters Table -->
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3 space-y-2 text-xs">
+          <div class="font-mono text-[10px] text-amber-400 uppercase border-b border-slate-800 pb-1">THAM SỐ QUỸ ĐẠO CHUẨN</div>
+          <div class="space-y-1.5 text-[11px]">
+            <div><span class="text-slate-400">Bán trục lớn (a):</span> <span class="font-mono text-white">${orb.params.a}</span></div>
+            <div><span class="text-slate-400">Độ lệch tâm (e):</span> <span class="font-mono text-amber-300">${orb.params.e}</span></div>
+            <div><span class="text-slate-400">Độ nghiêng (i):</span> <span class="font-mono text-sky-300">${orb.params.i}</span></div>
+            <div><span class="text-slate-400">Chu kỳ (T):</span> <span class="font-mono text-indigo-300">${orb.params.T}</span></div>
+            <div><span class="text-slate-400">Vận tốc (v):</span> <span class="font-mono text-emerald-400">${orb.params.v}</span></div>
+          </div>
+        </div>
+
+        <!-- Depth Calibrated Definition -->
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+          <div class="font-mono text-[10px] text-emerald-400 uppercase">Giải thích (${depthNames[d]})</div>
+          <p class="text-xs text-slate-200 leading-relaxed">${orb.depths[d]}</p>
+        </div>
+
+        <!-- Cross-Disciplinary Language Note -->
+        <div class="p-3 rounded-xl bg-indigo-950/25 border border-indigo-500/30 space-y-1">
+          <div class="font-mono text-[10px] text-indigo-400 uppercase">⌘ Ngôn ngữ & Thuật ngữ</div>
+          <div class="text-[11px] font-semibold text-indigo-200">${orb.language.term}</div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">${orb.language.note}</p>
+        </div>
+
+        <!-- Typed Knowledge Relationships -->
+        <div class="space-y-1.5">
+          <div class="font-mono text-[10px] text-slate-400 uppercase">Đồ thị quan hệ tri thức</div>
+          ${orb.relationships.map(r => `
+            <div class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-[11px]">
+              <span class="font-mono text-[10px] text-sky-400">${r.type} → </span>
+              <span class="text-slate-200">${r.target}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Provenance Footer -->
+        <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[10px] text-slate-400">
+          Nguồn: <span class="text-slate-200">${orb.provenance.source}</span>
+        </div>
+      `;
+    }
+
+    function switchStageTab(tabName) {
+      state.activeTab = tabName;
+      ['sim', 'math', 'provenance'].forEach(t => {
+        document.getElementById(`view-tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-500/30', 'font-semibold');
+        btn.classList.add('text-slate-400', 'font-medium');
+      });
+      document.getElementById(`view-tab-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.add('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-500/30', 'font-semibold');
+      activeBtn.classList.remove('text-slate-400', 'font-medium');
+    }
+
+    function toggleCrossTool(tool) {
+      if (tool === 'math') {
+        state.showMathOverlay = !state.showMathOverlay;
+        const btn = document.getElementById('btnToggleMath');
+        btn.classList.toggle('opacity-40', !state.showMathOverlay);
+        document.getElementById('overlayMathBlock').classList.toggle('hidden', !state.showMathOverlay);
+      } else {
+        state.showLangOverlay = !state.showLangOverlay;
+        const btn = document.getElementById('btnToggleLang');
+        btn.classList.toggle('opacity-40', !state.showLangOverlay);
+        document.getElementById('overlayLangBlock').classList.toggle('hidden', !state.showLangOverlay);
+      }
+      const box = document.getElementById('canvasCrossOverlay');
+      if (!state.showMathOverlay && !state.showLangOverlay) box.classList.add('sm:hidden');
+      else box.classList.remove('sm:hidden');
+    }
+
+    function toggleLeftPanel() {
+      state.leftPanelOpen = !state.leftPanelOpen;
+      document.getElementById('leftOrbitNav').classList.toggle('hidden', !state.leftPanelOpen);
+    }
+
+    function toggleInspector() {
+      state.inspectorOpen = !state.inspectorOpen;
+      document.getElementById('rightKnowledgeInspector').classList.toggle('hidden', !state.inspectorOpen);
+    }
+
+    function togglePause() {
+      state.paused = !state.paused;
+      const btn = document.getElementById('btnPausePlay');
+      btn.textContent = state.paused ? '▶ Tiếp tục' : '⏸ Dừng';
+      btn.className = state.paused
+        ? 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono text-xs font-bold'
+        : 'px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono text-xs font-bold';
+    }
+
+    function setTimeScale(scale, label) {
+      state.timeScale = scale;
+      document.getElementById('timeWarpLabel').textContent = label;
+      document.querySelectorAll('.tw-btn').forEach(b => {
+        b.classList.remove('bg-emerald-500/20', 'text-emerald-300', 'border', 'border-emerald-500/40');
+        b.classList.add('bg-slate-800', 'text-slate-300');
+      });
+      event.target.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border', 'border-emerald-500/40');
+      event.target.classList.remove('bg-slate-800', 'text-slate-300');
+    }
+
+    function resetSimulation() {
+      state.simTime = 0;
+      state.hohmannLaunched = false;
+      state.hohmannProgress = 0;
+      if (state.paused) togglePause();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. KEPLERIAN SOLVER & 3D PERSPECTIVE PROJECTION ENGINE
+    // -------------------------------------------------------------------------
+    // Solves Kepler's Equation M = E - e * sin(E) using Newton-Raphson
+    function solveKepler(M, e) {
+      let E = M;
+      for (let iter = 0; iter < 12; iter++) {
+        const dE = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+        E -= dE;
+        if (Math.abs(dE) < 1e-7) break;
+      }
+      return E;
+    }
+
+    // Computes 3D orbital position (x, y, z) from Keplerian elements (a, e, incDeg, omegaDeg, M)
+    function getKepler3D(a, e, incDeg, omegaDeg, M) {
+      const E = solveKepler(M, e);
+      const cosE = Math.cos(E);
+      const sinE = Math.sin(E);
+      const sqrt1me2 = Math.sqrt(1 - e * e);
+
+      // Orbital plane coordinates (focus at origin)
+      const xOrb = a * (cosE - e);
+      const yOrb = a * sqrt1me2 * sinE;
+
+      // Rotate by argument of periapsis (omega) and inclination (inc)
+      const om = (omegaDeg * Math.PI) / 180;
+      const inc = (incDeg * Math.PI) / 180;
+
+      const x1 = xOrb * Math.cos(om) - yOrb * Math.sin(om);
+      const y1 = xOrb * Math.sin(om) + yOrb * Math.cos(om);
+
+      const x3d = x1;
+      const y3d = y1 * Math.cos(inc);
+      const z3d = y1 * Math.sin(inc);
+
+      const r = Math.sqrt(x3d * x3d + y3d * y3d + z3d * z3d);
+      return { x: x3d, y: y3d, z: z3d, r, E };
+    }
+
+    // Projects 3D space coordinates (x, y, z) onto 2D Canvas (sx, sy) with Camera Yaw, Tilt & Zoom
+    function project3D(x, y, z, cx, cy) {
+      const yaw = (state.camYawDeg * Math.PI) / 180;
+      const tilt = (state.camTiltDeg * Math.PI) / 180;
+
+      // Rotate around Z axis (Yaw)
+      const x1 = x * Math.cos(yaw) - y * Math.sin(yaw);
+      const y1 = x * Math.sin(yaw) + y * Math.cos(yaw);
+      const z1 = z;
+
+      // Tilt around X axis (0 deg = top-down, 90 deg = side-on)
+      const sx = cx + x1 * state.camZoom;
+      const sy = cy + (y1 * Math.cos(tilt) - z1 * Math.sin(tilt)) * state.camZoom;
+      const depth = y1 * Math.sin(tilt) + z1 * Math.cos(tilt);
+      return { sx, sy, depth };
+    }
+
+    // Helper: Draw 3D Ellipse Loop
+    function drawOrbitLoop3D(ctx, a, e, incDeg, omegaDeg, cx, cy, color, lineWidth = 1.6, dashed = false) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth;
+      if (dashed) ctx.setLineDash([5, 5]);
+      const steps = 140;
+      for (let s = 0; s <= steps; s++) {
+        const M = (s / steps) * Math.PI * 2;
+        const p3 = getKepler3D(a, e, incDeg, omegaDeg, M);
+        const p2 = project3D(p3.x, p3.y, p3.z, cx, cy);
+        if (s === 0) ctx.moveTo(p2.sx, p2.sy);
+        else ctx.lineTo(p2.sx, p2.sy);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Helper: Draw Vector Arrow
+    function drawVector2D(ctx, x1, y1, x2, y2, color, label) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.sqrt(dx * dx + dy * dy);
+      if (len < 4) return;
+      const angle = Math.atan2(dy, dx);
+      ctx.save();
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.lineTo(x2 - 7 * Math.cos(angle - Math.PI / 6), y2 - 7 * Math.sin(angle - Math.PI / 6));
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 7 * Math.cos(angle + Math.PI / 6), y2 - 7 * Math.sin(angle + Math.PI / 6));
+      ctx.stroke();
+
+      if (label) {
+        ctx.fillStyle = color;
+        ctx.font = 'bold 11px "JetBrains Mono", monospace';
+        ctx.fillText(label, x2 + 5, y2 + 4);
+      }
+      ctx.restore();
+    }
+
+    // Helper: Draw Glowing Celestial Body
+    function drawBody(ctx, sx, sy, radius, innerColor, outerColor, label = '') {
+      ctx.save();
+      const grad = ctx.createRadialGradient(sx - radius * 0.25, sy - radius * 0.25, radius * 0.1, sx, sy, radius);
+      grad.addColorStop(0, innerColor);
+      grad.addColorStop(1, outerColor);
+      ctx.beginPath();
+      ctx.fillStyle = grad;
+      ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (label) {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 11px "Inter", sans-serif';
+        ctx.fillText(label, sx + radius + 6, sy + 4);
+      }
+      ctx.restore();
+    }
+
+    // Helper: Draw Reference Ecliptic/Equatorial Plane Grid
+    function drawReferencePlane(ctx, cx, cy, maxR, label) {
+      if (!document.getElementById('chkPlane').checked) return;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.11)';
+      ctx.lineWidth = 1;
+      for (let r = maxR * 0.33; r <= maxR; r += maxR * 0.33) {
+        ctx.beginPath();
+        for (let a = 0; a <= 72; a++) {
+          const ang = (a / 72) * Math.PI * 2;
+          const p = project3D(r * Math.cos(ang), r * Math.sin(ang), 0, cx, cy);
+          if (a === 0) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+      }
+      // Cross axes
+      const ax1 = project3D(-maxR, 0, 0, cx, cy);
+      const ax2 = project3D(maxR, 0, 0, cx, cy);
+      const ay1 = project3D(0, -maxR, 0, cx, cy);
+      const ay2 = project3D(0, maxR, 0, cx, cy);
+      ctx.beginPath();
+      ctx.moveTo(ax1.sx, ax1.sy); ctx.lineTo(ax2.sx, ax2.sy);
+      ctx.moveTo(ay1.sx, ay1.sy); ctx.lineTo(ay2.sx, ay2.sy);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillText(label, ax2.sx - 80, ax2.sy - 6);
+      ctx.restore();
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. MAIN 60FPS RENDER LOOP & 10 SPECIFIC ORBITAL RENDERERS
+    // -------------------------------------------------------------------------
+    let lastTimestamp = 0;
+    function mainSimulationLoop(timestamp) {
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000 || 0.016);
+      lastTimestamp = timestamp;
+
+      if (!state.paused) {
+        state.simTime += dt * state.timeScale;
+      }
+
+      const canvas = document.getElementById('orbitalCanvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      const ctx = canvas.getContext('2d');
+      const cx = w / 2;
+      const cy = h / 2;
+
+      // Deep Space Starfield Background
+      ctx.fillStyle = '#04070f';
+      ctx.fillRect(0, 0, w, h);
+      drawStaticStars(ctx, w, h);
+
+      // Dispatch to active orbit simulation
+      switch (state.activeOrbitId) {
+        case 'earth_sun':      renderEarthSun(ctx, cx, cy); break;
+        case 'earth_moon':     renderEarthMoon(ctx, cx, cy); break;
+        case 'solar_system_8': renderSolarSystem8(ctx, cx, cy); break;
+        case 'geo_satellite':  renderGeoSatellite(ctx, cx, cy); break;
+        case 'leo_iss':        renderLeoIss(ctx, cx, cy); break;
+        case 'sso_orbit':      renderSsoOrbit(ctx, cx, cy); break;
+        case 'hohmann_mars':   renderHohmannMars(ctx, cx, cy, dt); break;
+        case 'galileo_moons':  renderGalileoMoons(ctx, cx, cy); break;
+        case 'halley_comet':   renderHalleyComet(ctx, cx, cy); break;
+        case 'lagrange_l1_l2': renderLagrangeL1L2(ctx, cx, cy); break;
+      }
+
+      requestAnimationFrame(mainSimulationLoop);
+    }
+
+    // Deterministic subtle background stars
+    function drawStaticStars(ctx, w, h) {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      for (let i = 0; i < 65; i++) {
+        const sx = ((i * 197 + 43) % 1000) / 1000 * w;
+        const sy = ((i * 353 + 91) % 1000) / 1000 * h;
+        const r = (i % 3 === 0) ? 1.3 : 0.7;
+        ctx.fillRect(sx, sy, r, r);
+      }
+    }
+
+    // --- ORBIT 01: EARTH AROUND SUN (1 AU & 23.44° AXIAL TILT) ---
+    function renderEarthSun(ctx, cx, cy) {
+      drawReferencePlane(ctx, cx, cy, 180, 'MẶT PHẲNG HOÀNG ĐẠO (0°)');
+      const a = 155;
+      const e = 0.08; // Slightly exaggerated visually from 0.0167 so apsides are distinguishable
+      const M = state.simTime * 0.85;
+
+      drawOrbitLoop3D(ctx, a, e, 0, 0, cx, cy, 'rgba(56, 189, 248, 0.55)', 2);
+
+      // Sun at focus (0,0,0)
+      const sun2d = project3D(0, 0, 0, cx, cy);
+      drawBody(ctx, sun2d.sx, sun2d.sy, 22, '#fef08a', '#f59e0b', 'Mặt Trời');
+
+      // Apsides Markers
+      if (document.getElementById('chkApsides').checked) {
+        const peri = project3D(a * (1 - e), 0, 0, cx, cy);
+        const aphe = project3D(-a * (1 + e), 0, 0, cx, cy);
+        ctx.fillStyle = '#f43f5e';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText('● Cận nhật (147.1M km · Tháng 1)', peri.sx + 6, peri.sy);
+        ctx.fillText('● Viễn nhật (152.1M km · Tháng 7)', aphe.sx - 135, aphe.sy);
+      }
+
+      // Earth position
+      const p3 = getKepler3D(a, e, 0, 0, M);
+      const p2 = project3D(p3.x, p3.y, p3.z, cx, cy);
+
+      // Draw 23.44° Axial Tilt Line fixed in inertial space (+X direction)
+      const tiltRad = (23.44 * Math.PI) / 180;
+      const axisLen = 22;
+      const top3 = project3D(p3.x + Math.sin(tiltRad) * axisLen, p3.y, p3.z + Math.cos(tiltRad) * axisLen, cx, cy);
+      const bot3 = project3D(p3.x - Math.sin(tiltRad) * axisLen, p3.y, p3.z - Math.cos(tiltRad) * axisLen, cx, cy);
+      ctx.beginPath();
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2;
+      ctx.moveTo(bot3.sx, bot3.sy);
+      ctx.lineTo(top3.sx, top3.sy);
+      ctx.stroke();
+
+      drawBody(ctx, p2.sx, p2.sy, 10, '#38bdf8', '#0284c7', 'Trái Đất (23.44°)');
+
+      // Vectors
+      const nextP = getKepler3D(a, e, 0, 0, M + 0.04);
+      const next2 = project3D(nextP.x, nextP.y, nextP.z, cx, cy);
+      if (document.getElementById('chkVelocity').checked) {
+        drawVector2D(ctx, p2.sx, p2.sy, p2.sx + (next2.sx - p2.sx) * 8, p2.sy + (next2.sy - p2.sy) * 8, '#10b981', 'v⃗');
+      }
+      if (document.getElementById('chkGravity').checked) {
+        drawVector2D(ctx, p2.sx, p2.sy, p2.sx + (sun2d.sx - p2.sx) * 0.25, p2.sy + (sun2d.sy - p2.sy) * 0.25, '#f59e0b', 'g⃗');
+      }
+
+      // Real-time Telemetry Update (using true e = 0.0167)
+      const rTrueAU = 1.0 * (1 - 0.0167 * Math.cos(p3.E));
+      const vTrue = 29.78 * Math.sqrt(2 / rTrueAU - 1);
+      const deg = ((M * 180 / Math.PI) % 360 + 360) % 360;
+      let season = 'Mùa Xuân (Bắc Bán Cầu)';
+      if (deg >= 90 && deg < 180) season = 'Mùa Hạ (Bắc Bán Cầu)';
+      else if (deg >= 180 && deg < 270) season = 'Mùa Thu (Bắc Bán Cầu)';
+      else if (deg >= 270) season = 'Mùa Đông (Bắc Bán Cầu)';
+
+      updateHUD('1.000 AU', '0.0167', `${(rTrueAU * 149.598).toFixed(2)}M km`, `${vTrue.toFixed(2)} km/s`, '365.256 ngày', `Mùa hiện tại: ${season}`);
+    }
+
+    // --- ORBIT 02: EARTH-MOON SYSTEM (5.14° INCLINATION & NODES) ---
+    function renderEarthMoon(ctx, cx, cy) {
+      drawReferencePlane(ctx, cx, cy, 175, 'MẶT PHẲNG HOÀNG ĐẠO (0°)');
+      const a = 150;
+      const e = 0.0549;
+      const inc = 5.145; // True 5.145° inclination
+      const M = state.simTime * 1.1;
+
+      // Dashed Ecliptic Reference Ring at same radius
+      drawOrbitLoop3D(ctx, a, 0, 0, 0, cx, cy, 'rgba(148, 163, 184, 0.22)', 1, true);
+      // Inclined Lunar Orbit (Bạch đạo)
+      drawOrbitLoop3D(ctx, a, e, inc, 0, cx, cy, 'rgba(56, 189, 248, 0.75)', 2.2);
+
+      // Line of Nodes (Ascending & Descending Nodes where z = 0)
+      const ascNode = project3D(a * (1 - e), 0, 0, cx, cy);
+      const descNode = project3D(-a * (1 + e), 0, 0, cx, cy);
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = 'rgba(244, 63, 94, 0.65)';
+      ctx.moveTo(ascNode.sx, ascNode.sy);
+      ctx.lineTo(descNode.sx, descNode.sy);
+      ctx.stroke();
+      ctx.fillStyle = '#fb7185';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillText('☊ Nút lên (Node)', ascNode.sx + 6, ascNode.sy);
+      ctx.fillText('☋ Nút xuống', descNode.sx - 68, descNode.sy);
+      ctx.restore();
+
+      const earth2d = project3D(0, 0, 0, cx, cy);
+      drawBody(ctx, earth2d.sx, earth2d.sy, 18, '#38bdf8', '#0369a1', 'Trái Đất');
+
+      const p3 = getKepler3D(a, e, inc, 0, M);
+      const p2 = project3D(p3.x, p3.y, p3.z, cx, cy);
+      drawBody(ctx, p2.sx, p2.sy, 7, '#f8fafc', '#94a3b8', 'Mặt Trăng (i=5.14°)');
+
+      const nextP = getKepler3D(a, e, inc, 0, M + 0.04);
+      const next2 = project3D(nextP.x, nextP.y, nextP.z, cx, cy);
+      if (document.getElementById('chkVelocity').checked) {
+        drawVector2D(ctx, p2.sx, p2.sy, p2.sx + (next2.sx - p2.sx) * 8, p2.sy + (next2.sy - p2.sy) * 8, '#10b981', 'v⃗');
+      }
+      if (document.getElementById('chkGravity').checked) {
+        drawVector2D(ctx, p2.sx, p2.sy, p2.sx + (earth2d.sx - p2.sx) * 0.25, p2.sy + (earth2d.sy - p2.sy) * 0.25, '#f59e0b', 'g⃗');
+      }
+
+      const rTrue = 384400 * (1 - e * Math.cos(p3.E));
+      const vTrue = 1.022 * Math.sqrt(2 * 384400 / rTrue - 1);
+      const nearNode = Math.abs(p3.z) < 2.2;
+      updateHUD('384,400 km', '0.0549', `${Math.round(rTrue).toLocaleString()} km`, `${vTrue.toFixed(3)} km/s`, '27.322 ngày', nearNode ? '⚡ Gần nút giao: Đủ điều kiện Nhật/Nguyệt thực!' : 'Lệch mặt phẳng hoàng đạo (Không có thực)');
+    }
+
+    // --- ORBIT 03: ALL 8 PLANETS OF THE SOLAR SYSTEM ---
+    const PLANETS_8 = [
+      { name: 'Thủy', aAU: 0.387, e: 0.206, i: 7.0, T: 0.241, r: 3.5, c1: '#cbd5e1', c2: '#64748b' },
+      { name: 'Kim', aAU: 0.723, e: 0.007, i: 3.4, T: 0.615, r: 5, c1: '#fde68a', c2: '#d97706' },
+      { name: 'Trái Đất', aAU: 1.000, e: 0.017, i: 0.0, T: 1.000, r: 5.5, c1: '#38bdf8', c2: '#0284c7' },
+      { name: 'Hỏa', aAU: 1.524, e: 0.093, i: 1.85, T: 1.881, r: 4.2, c1: '#fb7185', c2: '#be123c' },
+      { name: 'Mộc', aAU: 5.204, e: 0.049, i: 1.3, T: 11.86, r: 10, c1: '#fed7aa', c2: '#c2410c' },
+      { name: 'Thổ', aAU: 9.582, e: 0.056, i: 2.48, T: 29.45, r: 8.5, c1: '#fef08a', c2: '#a16207', ring: true },
+      { name: 'Thiên Vương', aAU: 19.20, e: 0.046, i: 0.77, T: 84.02, r: 6.5, c1: '#a5f3fc', c2: '#0891b2' },
+      { name: 'Hải Vương', aAU: 30.05, e: 0.010, i: 1.77, T: 164.8, r: 6.5, c1: '#818cf8', c2: '#3730a3' }
+    ];
+
+    function renderSolarSystem8(ctx, cx, cy) {
+      drawReferencePlane(ctx, cx, cy, 210, 'MẶT PHẲNG HOÀNG ĐẠO HỆ MẶT TRỜI');
+      const sun2d = project3D(0, 0, 0, cx, cy);
+      drawBody(ctx, sun2d.sx, sun2d.sy, state.solarScaleMode === 'log' ? 13 : 6, '#fef08a', '#f59e0b');
+
+      PLANETS_8.forEach((pl, idx) => {
+        const displayA = state.solarScaleMode === 'log'
+          ? 24 + idx * 23.5
+          : pl.aAU * 6.8;
+        const M = (state.simTime * 1.4) / pl.T + idx * 0.9;
+
+        drawOrbitLoop3D(ctx, displayA, pl.e, pl.i, idx * 35, cx, cy, 'rgba(148, 163, 184, 0.25)', 1.1);
+        const p3 = getKepler3D(displayA, pl.e, pl.i, idx * 35, M);
+        const p2 = project3D(p3.x, p3.y, p3.z, cx, cy);
+
+        if (pl.ring) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(253, 224, 71, 0.6)';
+          ctx.lineWidth = 2;
+          ctx.ellipse(p2.sx, p2.sy, pl.r * 2.1, pl.r * 0.7, -0.3, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        drawBody(ctx, p2.sx, p2.sy, pl.r, pl.c1, pl.c2, pl.name);
+      });
+
+      updateHUD('0.39 – 30.05 AU', '0.007 – 0.206', '8 Hành tinh (T² = a³)', '47.4 → 5.43 km/s', '88d – 164.8 năm', `Chế độ tỷ lệ: ${state.solarScaleMode === 'log' ? 'Logarit trực quan' : 'Khoảng cách thực (AU)'}`);
+    }
+
+    // --- ORBIT 04: GEOSTATIONARY SATELLITE (35,786 km) ---
+    function renderGeoSatellite(ctx, cx, cy) {
+      drawReferencePlane(ctx, cx, cy, 195, 'MẶT PHẲNG XÍCH ĐẠO TRÁI ĐẤT (0°)');
+      const earthR = 32;
+      const geoR = 175; // True ratio: 42,164 / 6,371 ≈ 6.61 × Earth Radius!
+      const angle = state.simTime * 0.7;
+
+      drawOrbitLoop3D(ctx, geoR, 0, 0, 0, cx, cy, 'rgba(16, 185, 129, 0.6)', 2);
+
+      // Draw Earth + Rotating Meridian Line locked to Satellite!
+      const earth2d = project3D(0, 0, 0, cx, cy);
+      drawBody(ctx, earth2d.sx, earth2d.sy, earthR, '#38bdf8', '#0369a1');
+
+      // Sub-satellite point on Earth's equator rotating at exact same angular speed
+      const sub3 = project3D(earthR * Math.cos(angle), earthR * Math.sin(angle), 0, cx, cy);
+      const sat3 = project3D(geoR * Math.cos(angle), geoR * Math.sin(angle), 0, cx, cy);
+
+      // Line of Sight beam (Vệ tinh luôn treo trên đúng kinh độ 132°E)
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.75)';
+      ctx.lineWidth = 1.5;
+      ctx.moveTo(sub3.sx, sub3.sy);
+      ctx.lineTo(sat3.sx, sat3.sy);
+      ctx.stroke();
+      ctx.restore();
+
+      drawBody(ctx, sub3.sx, sub3.sy, 4, '#f43f5e', '#be123c', 'Trạm mặt đất (132°E)');
+      drawBody(ctx, sat3.sx, sat3.sy, 7, '#10b981', '#047857', 'Vệ tinh GEO (VINASAT)');
+
+      if (document.getElementById('chkVelocity').checked) {
+        const vx = -Math.sin(angle) * 36;
+        const vy = Math.cos(angle) * 36;
+        const vEnd = project3D(geoR * Math.cos(angle) + vx, geoR * Math.sin(angle) + vy, 0, cx, cy);
+        drawVector2D(ctx, sat3.sx, sat3.sy, vEnd.sx, vEnd.sy, '#10b981', 'v = 3.07 km/s');
+      }
+
+      updateHUD('42,164 km (h=35,786)', '0.000', '42,164 km (6.61 R⊕)', '3.075 km/s', '23h 56m 04s (Ngày sao)', 'Tốc độ góc vệ tinh = Tốc độ tự quay Trái Đất');
+    }
+
+    // --- ORBIT 05: LEO & ISS (408 km, i = 51.6°) ---
+    function renderLeoIss(ctx, cx, cy) {
+      drawReferencePlane(ctx, cx, cy, 150, 'MẶT PHẲNG XÍCH ĐẠO (0°)');
+      const earthR = 72;
+      const leoR = 84; // Scaled slightly for clear separation above surface
+      const inc = 51.64;
+      const M = state.simTime * 2.4;
+
+      drawOrbitLoop3D(ctx, leoR, 0, inc, 0, cx, cy, 'rgba(56, 189, 248, 0.75)', 2);
+      const earth2d = project3D(0, 0, 0, cx, cy);
+      drawBody(ctx, earth2d.sx, earth2d.sy, earthR, '#38bdf8', '#0c4a6e', 'Trái Đất');
+
+      const p3 = getKepler3D(leoR, 0, inc, 0, M);
+      const p2 = project3D(p3.x, p3.y, p3.z, cx, cy);
+      drawBody(ctx, p2.sx, p2.sy, 6.5, '#f8fafc', '#38bdf8', 'Trạm ISS (~408 km)');
+
+      const nextP = getKepler3D(leoR, 0, inc, 0, M + 0.05);
+      const next2 = project3D(nextP.x, nextP.y, nextP.z, cx, cy);
+      if (document.getElementById('chkVelocity').checked) {
+        drawVector2D(ctx, p2.sx, p2.sy, p2.sx + (next2.sx - p2.sx) * 7, p2.sy + (next2.sy - p2.sy) * 7, '#10b981', '7.66 km/s');
+      }
+
+      updateHUD('6,786 km (h=408 km)', '0.0004', '6,786 km', '7.66 km/s', '92.68 phút (15.5 vòng/ngày)', 'Độ nghiêng 51.64° phủ sóng từ 51.6°N đến 51.6°S');
+    }
+
+    // --- ORBIT 06: SUN-SYNCHRONOUS ORBIT (SSO, i ≈ 98.2°, J2 Precession) ---
+    function renderSsoOrbit(ctx, cx, cy) {
+      drawReferencePlane(ctx, cx, cy, 165, 'MẶT PHẲNG XÍCH ĐẠO');
+      const earthR = 64;
+      const ssoR = 82;
+      const inc = 98.2; // Retrograde near-polar
+      // Precessing ascending node omega rotates slowly to keep plane perpendicular/constant to Sun ray
+      const sunAngle = state.simTime * 0.25;
+      const omegaDeg = (sunAngle * 180) / Math.PI;
+      const M = state.simTime * 2.2;
+
+      // Incoming Sun Rays indicator
+      const sunRayStart = project3D(195 * Math.cos(sunAngle), 195 * Math.sin(sunAngle), 0, cx, cy);
+      const earth2d = project3D(0, 0, 0, cx, cy);
+      drawVector2D(ctx, sunRayStart.sx, sunRayStart.sy, earth2d.sx + (sunRayStart.sx - earth2d.sx) * 0.45, earth2d.sy + (sunRayStart.sy - earth2d.sy) * 0.45, '#f59e0b', '☀ Hướng Mặt Trời');
+
+      drawOrbitLoop3D(ctx, ssoR, 0, inc, omegaDeg, cx, cy, 'rgba(245, 158, 11, 0.8)', 2);
+      drawBody(ctx, earth2d.sx, earth2d.sy, earthR, '#38bdf8', '#0c4a6e', 'Trái Đất (Dẹt J₂)');
+
+      const p3 = getKepler3D(ssoR, 0, inc, omegaDeg, M);
+      const p2 = project3D(p3.x, p3.y, p3.z, cx, cy);
+      drawBody(ctx, p2.sx, p2.sy, 6.5, '#fbbf24', '#b45309', 'Vệ tinh SSO (i=98.2°)');
+
+      updateHUD('7,078 km (h=700 km)', '0.001', '7,078 km', '7.50 km/s', '98.77 phút', 'Tiến động nút +0.9856°/ngày khóa góc chiếu Mặt Trời');
+    }
+
+    // --- ORBIT 07: HOHMANN TRANSFER ORBIT (EARTH -> MARS) ---
+    function renderHohmannMars(ctx, cx, cy, dt) {
+      drawReferencePlane(ctx, cx, cy, 185, 'MẶT PHẲNG HOÀNG ĐẠO');
+      const rEarth = 105;
+      const rMars = 160; // 1.524 AU ratio
+      const aTrans = (rEarth + rMars) / 2;
+      const eTrans = (rMars - rEarth) / (rMars + rEarth);
+
+      drawOrbitLoop3D(ctx, rEarth, 0, 0, 0, cx, cy, 'rgba(56, 189, 248, 0.45)', 1.5);
+      drawOrbitLoop3D(ctx, rMars, 0, 0, 0, cx, cy, 'rgba(244, 63, 94, 0.45)', 1.5);
+      // Planned Hohmann Transfer Ellipse
+      drawOrbitLoop3D(ctx, aTrans, eTrans, 0, 0, cx, cy, 'rgba(16, 185, 129, 0.35)', 1.3, true);
+
+      const sun2d = project3D(0, 0, 0, cx, cy);
+      drawBody(ctx, sun2d.sx, sun2d.sy, 16, '#fef08a', '#f59e0b', 'Mặt Trời');
+
+      let earthAngle, marsAngle, shipPos3, statusText;
+
+      if (!state.hohmannLaunched) {
+        // Maintain optimal 44.3° phase angle before launch so user can launch anytime cleanly
+        earthAngle = state.simTime * 0.7;
+        marsAngle = earthAngle + (44.3 * Math.PI) / 180;
+        shipPos3 = { x: rEarth * Math.cos(earthAngle), y: rEarth * Math.sin(earthAngle), z: 0 };
+        statusText = 'Sẵn sàng tại cửa sổ phóng (Góc pha Hỏa–Trái Đất = 44.3°)';
+      } else {
+        if (!state.paused) {
+          state.hohmannProgress = Math.min(1, state.hohmannProgress + dt * state.timeScale * 0.28);
+        }
+        const prog = state.hohmannProgress; // 0 to 1 (half ellipse: M from 0 to PI)
+        const M_trans = prog * Math.PI;
+        const pTrans = getKepler3D(aTrans, eTrans, 0, 0, M_trans);
+        shipPos3 = pTrans;
+
+        // Planets advance accurately during 259-day flight (Earth moves ~255°, Mars moves ~135.7°)
+        earthAngle = prog * (255 * Math.PI / 180);
+        marsAngle = (44.3 * Math.PI / 180) + prog * (135.7 * Math.PI / 180);
+
+        if (prog < 0.05) statusText = '🔥 Đốt động cơ Δv₁ (+2.94 km/s) rời quỹ đạo Trái Đất!';
+        else if (prog < 0.98) statusText = `🚀 Đang bay chuyển tiếp Hohmann (${Math.round(prog * 259)} / 259 ngày)`;
+        else statusText = '🔥 Đốt động cơ Δv₂ (+2.65 km/s) nhập quỹ đạo Sao Hỏa thành công!';
+      }
+
+      const e2 = project3D(rEarth * Math.cos(earthAngle), rEarth * Math.sin(earthAngle), 0, cx, cy);
+      const m2 = project3D(rMars * Math.cos(marsAngle), rMars * Math.sin(marsAngle), 0, cx, cy);
+      const s2 = project3D(shipPos3.x, shipPos3.y, 0, cx, cy);
+
+      drawBody(ctx, e2.sx, e2.sy, 8, '#38bdf8', '#0284c7', 'Trái Đất (1.0 AU)');
+      drawBody(ctx, m2.sx, m2.sy, 6.5, '#fb7185', '#be123c', 'Sao Hỏa (1.524 AU)');
+      drawBody(ctx, s2.sx, s2.sy, 5, '#10b981', '#047857', 'Tàu Hohmann');
+
+      updateHUD('1.262 AU', '0.2076', state.hohmannLaunched ? `${(1.0 + state.hohmannProgress * 0.524).toFixed(2)} AU` : '1.00 AU', state.hohmannLaunched ? `${(32.73 - state.hohmannProgress * 11.24).toFixed(2)} km/s` : '29.78 km/s', '258.9 ngày (1 chiều)', statusText);
+    }
+
+    // --- ORBIT 08: GALILEAN MOONS OF JUPITER (1:2:4 LAPLACE RESONANCE) ---
+    function renderGalileoMoons(ctx, cx, cy) {
+      drawReferencePlane(ctx, cx, cy, 195, 'MẶT PHẲNG XÍCH ĐẠO SAO MỘC');
+      const jup2d = project3D(0, 0, 0, cx, cy);
+      drawBody(ctx, jup2d.sx, jup2d.sy, 20, '#fed7aa', '#c2410c', 'Sao Mộc');
+
+      // Exact 1 : 2 : 4 angular velocity ratio (4 : 2 : 1)
+      const wGanymede = state.simTime * 0.55;
+      const moons = [
+        { name: 'Io (4×)', r: 52, ang: wGanymede * 4, sz: 5.5, c1: '#fef08a', c2: '#eab308' },
+        { name: 'Europa (2×)', r: 82, ang: wGanymede * 2 + Math.PI, sz: 5, c1: '#e0f2fe', c2: '#38bdf8' },
+        { name: 'Ganymede (1×)', r: 125, ang: wGanymede, sz: 7.5, c1: '#cbd5e1', c2: '#475569' },
+        { name: 'Callisto', r: 178, ang: wGanymede * 0.428 + 1.2, sz: 6.5, c1: '#94a3b8', c2: '#334155' }
+      ];
+
+      moons.forEach(m => {
+        drawOrbitLoop3D(ctx, m.r, 0, 0, 0, cx, cy, 'rgba(148, 163, 184, 0.25)', 1.2);
+        const p2 = project3D(m.r * Math.cos(m.ang), m.r * Math.sin(m.ang), 0, cx, cy);
+        drawBody(ctx, p2.sx, p2.sy, m.sz, m.c1, m.c2, m.name);
+      });
+
+      // Highlight Resonance Conjunction Pulse between Io and Europa
+      const diffAngle = Math.abs(Math.sin((moons[0].ang - moons[1].ang) / 2));
+      const aligned = diffAngle < 0.14;
+      if (aligned) {
+        const io2 = project3D(moons[0].r * Math.cos(moons[0].ang), moons[0].r * Math.sin(moons[0].ang), 0, cx, cy);
+        const eu2 = project3D(moons[1].r * Math.cos(moons[1].ang), moons[1].r * Math.sin(moons[1].ang), 0, cx, cy);
+        ctx.save();
+        ctx.beginPath();
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.5;
+        ctx.moveTo(jup2d.sx, jup2d.sy);
+        ctx.lineTo(eu2.sx, eu2.sy);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      updateHUD('421.7k – 1,883k km', '0.0041 (Io)', 'Tỷ lệ chu kỳ 1 : 2 : 4', '17.33 → 8.20 km/s', '1.77d : 3.55d : 7.15d', aligned ? '⚡ Giao hội cộng hưởng Io–Europa (Nung nóng thủy triều!)' : 'Khóa pha Laplace: λ_Io - 3λ_Eur + 2λ_Gan = 180°');
+    }
+
+    // --- ORBIT 09: HALLEY'S COMET (e = 0.967, RETROGRADE 162.3°) ---
+    function renderHalleyComet(ctx, cx, cy) {
+      drawReferencePlane(ctx, cx, cy, 190, 'MẶT PHẲNG HOÀNG ĐẠO (Các hành tinh quay ngược chiều kim đồng hồ)');
+      const a = 115;
+      const e = 0.88; // Visualized at 0.88 (true 0.967) so perihelion pass around Sun is super clear
+      const inc = 162.26; // Retrograde!
+      const M = state.simTime * 0.65;
+
+      // Earth reference orbit (1 AU)
+      drawOrbitLoop3D(ctx, 22, 0, 0, 0, cx, cy, 'rgba(56, 189, 248, 0.45)', 1.2);
+      // Halley's eccentric retrograde orbit
+      drawOrbitLoop3D(ctx, a, e, inc, 20, cx, cy, 'rgba(167, 139, 250, 0.75)', 2);
+
+      const sun2d = project3D(0, 0, 0, cx, cy);
+      drawBody(ctx, sun2d.sx, sun2d.sy, 11, '#fef08a', '#f59e0b', 'Mặt Trời');
+
+      const p3 = getKepler3D(a, e, inc, 20, M);
+      const p2 = project3D(p3.x, p3.y, p3.z, cx, cy);
+
+      // Draw Comet Tail ALWAYS pointing radially AWAY from the Sun!
+      const dx = p2.sx - sun2d.sx;
+      const dy = p2.sy - sun2d.sy;
+      const dist2d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const tailLen = Math.max(12, Math.min(75, 2200 / dist2d));
+      ctx.save();
+      const tailGrad = ctx.createLinearGradient(p2.sx, p2.sy, p2.sx + (dx / dist2d) * tailLen, p2.sy + (dy / dist2d) * tailLen);
+      tailGrad.addColorStop(0, 'rgba(165, 243, 252, 0.9)');
+      tailGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.beginPath();
+      ctx.strokeStyle = tailGrad;
+      ctx.lineWidth = 5;
+      ctx.moveTo(p2.sx, p2.sy);
+      ctx.lineTo(p2.sx + (dx / dist2d) * tailLen, p2.sy + (dy / dist2d) * tailLen);
+      ctx.stroke();
+      ctx.restore();
+
+      drawBody(ctx, p2.sx, p2.sy, 5.5, '#e0f2fe', '#6366f1', 'Sao chổi Halley');
+
+      // True Keplerian distance & speed
+      const rTrueAU = 17.834 * (1 - 0.9671 * Math.cos(p3.E));
+      const vTrue = 29.78 * Math.sqrt(2 / rTrueAU - 1 / 17.834);
+      updateHUD('17.834 AU', '0.9671 (Rất dẹt)', `${rTrueAU.toFixed(2)} AU`, `${vTrue.toFixed(2)} km/s`, '75.32 năm', 'Nghịch hành 162.3° · Đuôi luôn hướng ra xa Mặt Trời');
+    }
+
+    // --- ORBIT 10: LAGRANGE POINTS L1 & L2 (HALO ORBIT) ---
+    function renderLagrangeL1L2(ctx, cx, cy) {
+      const isRotating = state.lagrangeFrame === 'rotating';
+      drawReferencePlane(ctx, cx, cy, 195, isRotating ? 'HỆ QUY CHIẾU ĐỒNG QUAY (Mặt Trời – Trái Đất đứng yên)' : 'HỆ QUY CHIẾU QUÁN TÍNH (Quay 1 vòng/năm)');
+
+      const rEarth = 125;
+      const dLag = 36; // Exaggerated from 0.01 AU (1.5M km) so L1, L2 & Halo orbit are clearly visible
+      const sysAngle = isRotating ? 0 : state.simTime * 0.55;
+      const haloPhase = state.simTime * 2.2;
+
+      if (!isRotating) {
+        drawOrbitLoop3D(ctx, rEarth, 0, 0, 0, cx, cy, 'rgba(56, 189, 248, 0.35)', 1.2);
+      }
+
+      const sun2d = project3D(0, 0, 0, cx, cy);
+      drawBody(ctx, sun2d.sx, sun2d.sy, 18, '#fef08a', '#f59e0b', 'Mặt Trời');
+
+      // Earth, L1, L2 coordinates
+      const ex = rEarth * Math.cos(sysAngle);
+      const ey = rEarth * Math.sin(sysAngle);
+      const l1x = (rEarth - dLag) * Math.cos(sysAngle);
+      const l1y = (rEarth - dLag) * Math.sin(sysAngle);
+      const l2x = (rEarth + dLag) * Math.cos(sysAngle);
+      const l2y = (rEarth + dLag) * Math.sin(sysAngle);
+
+      // Sun-Earth-L2 Alignment Axis
+      const e2 = project3D(ex, ey, 0, cx, cy);
+      const l1_2 = project3D(l1x, l1y, 0, cx, cy);
+      const l2_2 = project3D(l2x, l2y, 0, cx, cy);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.moveTo(sun2d.sx, sun2d.sy);
+      ctx.lineTo(l2_2.sx, l2_2.sy);
+      ctx.stroke();
+      ctx.restore();
+
+      drawBody(ctx, e2.sx, e2.sy, 10, '#38bdf8', '#0284c7', 'Trái Đất');
+      drawBody(ctx, l1_2.sx, l1_2.sy, 4.5, '#f59e0b', '#b45309', 'L1 (SOHO)');
+
+      // Draw 3D Halo Orbit Loop around L2
+      ctx.save();
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(129, 140, 248, 0.7)';
+      ctx.lineWidth = 1.8;
+      for (let s = 0; s <= 64; s++) {
+        const a = (s / 64) * Math.PI * 2;
+        const hx = l2x - Math.sin(sysAngle) * (18 * Math.cos(a));
+        const hy = l2y + Math.cos(sysAngle) * (18 * Math.cos(a));
+        const hz = 16 * Math.sin(a);
+        const hp = project3D(hx, hy, hz, cx, cy);
+        if (s === 0) ctx.moveTo(hp.sx, hp.sy);
+        else ctx.lineTo(hp.sx, hp.sy);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // L2 Center Cross & JWST Satellite moving on 3D Halo Orbit
+      ctx.fillStyle = '#f43f5e';
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.fillText('✕ L2', l2_2.sx + 6, l2_2.sy + 4);
+
+      const jwstX = l2x - Math.sin(sysAngle) * (18 * Math.cos(haloPhase));
+      const jwstY = l2y + Math.cos(sysAngle) * (18 * Math.cos(haloPhase));
+      const jwstZ = 16 * Math.sin(haloPhase);
+      const jwst2 = project3D(jwstX, jwstY, jwstZ, cx, cy);
+      drawBody(ctx, jwst2.sx, jwst2.sy, 6, '#a5f3fc', '#6366f1', 'Kính James Webb (JWST)');
+
+      updateHUD('1.01 AU (L2) / 0.99 AU (L1)', 'Quỹ đạo Halo 3D', 'Cách Trái Đất 1.50M km', '~30.08 km/s', '365.256 ngày (Đồng bộ)', 'Cân bằng 3 vật thể: Lực hút (Mặt Trời + Trái Đất) = Lực ly tâm');
+    }
+
+    function updateHUD(a, e, r, v, T, extra) {
+      document.getElementById('hudA').textContent = a;
+      document.getElementById('hudE').textContent = e;
+      document.getElementById('hudR').textContent = r;
+      document.getElementById('hudV').textContent = v;
+      document.getElementById('hudT').textContent = T;
+      document.getElementById('hudExtraRow').textContent = extra;
+    }
+  </script>
+<script>if(location.search.indexOf('embed=1')>-1){var st=document.createElement('style');st.textContent='header,#leftOrbitNav,#rightKnowledgeInspector,#view-tab-math,#view-tab-provenance{display:none!important}main>div:first-child{display:none!important}html,body{height:100%!important;overflow:hidden!important;margin:0!important;background:#04070f!important}body{min-height:0!important}body>div{max-width:none!important;width:100%!important;height:100vh!important}main{height:100vh!important;width:100%!important;margin:0!important}#view-tab-sim{padding:0!important;overflow:hidden!important;height:100vh!important;display:flex!important;flex-direction:column!important}#view-tab-sim>div:first-child{flex:1!important;display:flex!important;flex-direction:column!important;min-height:0!important;border-radius:0!important;border:0!important;background:#04070f!important}#view-tab-sim>div:last-child{display:none!important}#view-tab-sim>div:first-child>div:first-child{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:10px 14px!important;background:#0d1424!important;border-bottom:1px solid #1e293b!important;color:#e2e8f0!important;font:12px Inter,system-ui,sans-serif!important}#specialActionsBar{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important}#view-tab-sim button{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:5px 10px;font:11px "JetBrains Mono",monospace;cursor:pointer}#canvasWrapper{flex:1!important;height:auto!important;min-height:420px!important;width:100%!important;position:relative!important;overflow:hidden!important;background:#04070f!important}#orbitalCanvas{width:100%!important;height:100%!important;display:block!important}#canvasWrapper>div:nth-of-type(1){position:absolute!important;top:12px!important;left:12px!important;z-index:3;background:rgba(13,20,36,.88)!important;border:1px solid rgba(30,41,59,.9)!important;border-radius:12px!important;padding:12px!important;font:11px "JetBrains Mono",monospace!important;color:#cbd5e1!important;max-width:270px!important;pointer-events:none!important}#canvasWrapper>div:nth-of-type(1)>div{display:flex!important;justify-content:space-between!important;gap:14px!important;padding:1px 0!important}#canvasCrossOverlay{position:absolute!important;top:12px!important;right:12px!important;z-index:3;background:rgba(13,20,36,.88)!important;border:1px solid rgba(30,41,59,.9)!important;border-radius:12px!important;padding:12px!important;max-width:270px!important;color:#cbd5e1!important;font:11px Inter,system-ui,sans-serif!important;pointer-events:none!important}#canvasWrapper>div:nth-of-type(3){position:absolute!important;bottom:10px!important;left:12px!important;z-index:3;font:10px "JetBrains Mono",monospace!important;color:#94a3b8!important;background:rgba(6,10,20,.8)!important;padding:5px 10px!important;border-radius:8px!important;border:1px solid #1e293b!important;pointer-events:none!important}#view-tab-sim>div:first-child>div:last-child{display:grid!important;grid-template-columns:5fr 4fr 3fr!important;gap:16px!important;align-items:center!important;padding:14px 16px!important;background:#0d1424!important;border-top:1px solid #1e293b!important;color:#cbd5e1!important;font:12px Inter,system-ui,sans-serif!important}#view-tab-sim>div:first-child>div:last-child>div{min-width:0!important}#view-tab-sim label{color:#cbd5e1!important}@media(max-width:1200px){#canvasCrossOverlay{display:none!important}}@media(max-width:760px){#canvasWrapper>div:nth-of-type(1){transform:scale(.82);transform-origin:top left}#canvasWrapper>div:nth-of-type(3){display:none!important}#view-tab-sim>div:first-child>div:last-child{grid-template-columns:1fr!important;gap:8px!important;padding:10px 12px!important}}';document.head.appendChild(st);document.documentElement.lang=(new URLSearchParams(location.search).get('lang')||'vi');}
+var CE_LANG=(new URLSearchParams(location.search).get('lang')||'vi').toLowerCase();
+var CE_DICT={
+en:[['Kéo chuột trên màn hình để xoay góc nhìn 3D','Drag to rotate the 3D view'],['Kéo chuột / Chạm để nghiêng góc nhìn 3D (Độ nghiêng quỹ đạo i°) · Cuộn để Zoom','Drag / touch to tilt the 3D view · Scroll to zoom'],['↺ Đặt lại','↺ Reset'],['DỮ LIỆU ĐO LƯỜNG TỨC THỜI','LIVE MEASUREMENTS'],['Bán trục lớn (a):','Semi-major axis (a):'],['Độ lệch tâm (e):','Eccentricity (e):'],['Khoảng cách (r):','Distance (r):'],['Vận tốc quỹ đạo (v):','Orbital speed (v):'],['Chu kỳ (T):','Period (T):'],['∑ PHƯƠNG TRÌNH VIS-VIVA','∑ VIS-VIVA EQUATION'],['⌘ THUẬT NGỮ CHUẨN','⌘ STANDARD TERMS'],['TỐC ĐỘ THỜI GIAN (TIME WARP)','TIME WARP'],['1.0× Chuẩn','1.0× Normal'],['0.25× Chậm','0.25× Slow'],['3.0× Nhanh','3.0× Fast'],['8.0× Siêu tốc','8.0× Very fast'],['⏸ Dừng','⏸ Pause'],['▶ Chạy','▶ Play'],['Góc nghiêng 3D','3D tilt'],['Thu phóng (Zoom)','Zoom'],['Cận/Viễn điểm','Apsides'],['Lưới mặt phẳng','Reference plane'],
+['MẶT PHẲNG HOÀNG ĐẠO HỆ MẶT TRỜI','SOLAR SYSTEM ECLIPTIC PLANE'],['MẶT PHẲNG HOÀNG ĐẠO (Các hành tinh quay ngược chiều kim đồng hồ)','ECLIPTIC PLANE (planets orbit counter-clockwise)'],['MẶT PHẲNG HOÀNG ĐẠO (0°)','ECLIPTIC PLANE (0°)'],['MẶT PHẲNG HOÀNG ĐẠO','ECLIPTIC PLANE'],['MẶT PHẲNG XÍCH ĐẠO TRÁI ĐẤT (0°)','EARTH EQUATORIAL PLANE (0°)'],['MẶT PHẲNG XÍCH ĐẠO SAO MỘC','JUPITER EQUATORIAL PLANE'],['MẶT PHẲNG XÍCH ĐẠO (0°)','EQUATORIAL PLANE (0°)'],['MẶT PHẲNG XÍCH ĐẠO','EQUATORIAL PLANE'],['HỆ QUY CHIẾU ĐỒNG QUAY (Mặt Trời – Trái Đất đứng yên)','CO-ROTATING FRAME (Sun–Earth fixed)'],['HỆ QUY CHIẾU QUÁN TÍNH (Quay 1 vòng/năm)','INERTIAL FRAME (one orbit per year)'],
+['● Cận nhật (147.1M km · Tháng 1)','● Perihelion (147.1M km · January)'],['● Viễn nhật (152.1M km · Tháng 7)','● Aphelion (152.1M km · July)'],['☊ Nút lên (Node)','☊ Ascending node'],['☋ Nút xuống','☋ Descending node'],['Trái Đất (23.44°)','Earth (23.44°)'],['Mặt Trăng (i=5.14°)','Moon (i=5.14°)'],['Trạm mặt đất (132°E)','Ground station (132°E)'],['Vệ tinh GEO (VINASAT)','GEO satellite (VINASAT)'],['Trạm ISS (~408 km)','ISS station (~408 km)'],['☀ Hướng Mặt Trời','☀ Sun direction'],['Trái Đất (Dẹt J₂)','Earth (J₂ oblateness)'],['Vệ tinh SSO (i=98.2°)','SSO satellite (i=98.2°)'],['Trái Đất (1.0 AU)','Earth (1.0 AU)'],['Sao Hỏa (1.524 AU)','Mars (1.524 AU)'],['Tàu Hohmann','Hohmann craft'],['Sao chổi Halley','Halley’s comet'],['Kính James Webb (JWST)','James Webb Telescope (JWST)'],['Thiên Vương','Uranus'],['Hải Vương','Neptune'],['Trái Đất','Earth'],['Mặt Trời','Sun'],['Sao Mộc','Jupiter'],['Thủy','Mercury'],['Hỏa','Mars'],['Mộc','Jupiter'],['Thổ','Saturn'],['Kim','Venus'],
+['Mùa hiện tại: Mùa Xuân (Bắc Bán Cầu)','Current season: Spring (Northern Hemisphere)'],['Mùa hiện tại: Mùa Hạ (Bắc Bán Cầu)','Current season: Summer (Northern Hemisphere)'],['Mùa hiện tại: Mùa Thu (Bắc Bán Cầu)','Current season: Autumn (Northern Hemisphere)'],['Mùa hiện tại: Mùa Đông (Bắc Bán Cầu)','Current season: Winter (Northern Hemisphere)'],['365.256 ngày','365.256 days'],['27.322 ngày','27.322 days'],['88d – 164.8 năm','88d – 164.8 years'],['92.68 phút (15.5 vòng/ngày)','92.68 minutes (15.5 orbits/day)'],['98.77 phút','98.77 minutes'],['258.9 ngày (1 chiều)','258.9 days (one way)'],['75.32 năm','75.32 years'],['365.256 ngày (Đồng bộ)','365.256 days (synchronous)'],['23h 56m 04s (Ngày sao)','23h 56m 04s (sidereal day)'],
+['⚡ Gần nút giao: Đủ điều kiện Nhật/Nguyệt thực!','⚡ Near a node: eclipse conditions met!'],['Lệch mặt phẳng hoàng đạo (Không có thực)','Off the ecliptic plane (no eclipse)'],['8 Hành tinh (T² = a³)','8 planets (T² = a³)'],['Chế độ tỷ lệ: Logarit trực quan','Scale mode: visual logarithm'],['Chế độ tỷ lệ: Khoảng cách thực (AU)','Scale mode: true distance (AU)'],['Tốc độ góc vệ tinh = Tốc độ tự quay Trái Đất','Satellite angular speed = Earth rotation speed'],['Độ nghiêng 51.64° phủ sóng từ 51.6°N đến 51.6°S','51.64° inclination covers 51.6°N to 51.6°S'],['Tiến động nút +0.9856°/ngày khóa góc chiếu Mặt Trời','Nodal precession +0.9856°/day locks the Sun angle'],['Sẵn sàng tại cửa sổ phóng (Góc pha Hỏa–Trái Đất = 44.3°)','Ready at the launch window (Mars–Earth phase angle = 44.3°)'],['🔥 Đốt động cơ Δv₁ (+2.94 km/s) rời quỹ đạo Trái Đất!','🔥 Δv₁ burn (+2.94 km/s) leaving Earth orbit!'],['🔥 Đốt động cơ Δv₂ (+2.65 km/s) nhập quỹ đạo Sao Hỏa thành công!','🔥 Δv₂ burn (+2.65 km/s) entering Mars orbit!'],['Tỷ lệ chu kỳ 1 : 2 : 4','Period ratio 1 : 2 : 4'],['⚡ Giao hội cộng hưởng Io–Europa (Nung nóng thủy triều!)','⚡ Io–Europa resonance conjunction (tidal heating!)'],['Khóa pha Laplace: λ_Io - 3λ_Eur + 2λ_Gan = 180°','Laplace phase lock: λ_Io - 3λ_Eur + 2λ_Gan = 180°'],['0.9671 (Rất dẹt)','0.9671 (very elongated)'],['Nghịch hành 162.3° · Đuôi luôn hướng ra xa Mặt Trời','Retrograde 162.3° · Tail always points away from the Sun'],['Quỹ đạo Halo 3D','3D halo orbit'],['Cách Trái Đất 1.50M km','1.50M km from Earth'],['Cân bằng 3 vật thể: Lực hút (Mặt Trời + Trái Đất) = Lực ly tâm','Three-body balance: Sun + Earth gravity = centrifugal force'],
+['👁 Góc nhìn ngang 85° (Soi độ nghiêng 5.14°)','👁 Edge-on view 85° (see the 5.14° tilt)'],['Góc nhìn từ trên xuống','Top-down view'],['Tỷ lệ Logarit (Trực quan)','Logarithmic scale (visual)'],['Tỷ lệ Khoảng cách Thực (AU)','True distance scale (AU)'],['🚀 Phóng tàu Hohmann (Đốt Δv₁)','🚀 Launch Hohmann craft (Δv₁ burn)'],['Hệ Đồng quay (Soi quỹ đạo Halo JWST)','Co-rotating frame (JWST halo orbit)'],['Hệ Quán tính (Quay 1 năm quanh Mặt Trời)','Inertial frame (one year around the Sun)'],['Cực Bắc (5°)','North pole (5°)'],['Mặt phẳng Xích đạo (78°)','Equatorial plane (78°)'],
+['Hoàng đạo (Ecliptic) · Điểm Cận nhật (Perihelion) · Điểm Viễn nhật (Aphelion)','Ecliptic · Perihelion · Aphelion'],['Bạch đạo (Lunar Orbit) · Nút giao quỹ đạo (Orbital Nodes) · Khóa thủy triều (Tidal Locking)','Lunar orbit · Orbital nodes · Tidal locking'],['Hành tinh Đất đá (Terrestrial) · Hành tinh Khí khổng lồ (Gas/Ice Giants) · Đồng phẳng (Coplanar)','Terrestrial planets · Gas/ice giants · Coplanar'],['Địa tĩnh (Geostationary) vs Địa đồng bộ (Geosynchronous) · Ngày sao (Sidereal Day)','Geostationary vs geosynchronous · Sidereal day'],['Vi trọng lực (Microgravity) · Rơi tự do quỹ đạo (Orbital Free-fall) · Vết chiếu mặt đất (Ground Track)','Microgravity · Orbital free-fall · Ground track'],['Đồng bộ Mặt Trời (Sun-Synchronous) · Tiến động nút (Nodal Precession) · Hệ số J₂','Sun-synchronous · Nodal precession · J₂ coefficient'],['Chuyển tiếp Hohmann (Hohmann Transfer) · Cửa sổ phóng (Launch Window) · Góc pha (Phase Angle)','Hohmann transfer · Launch window · Phase angle'],['Cộng hưởng quỹ đạo (Orbital Resonance) · Nung nóng thủy triều (Tidal Heating)','Orbital resonance · Tidal heating'],['Nghịch hành (Retrograde) · Độ lệch tâm (Eccentricity) · Đuôi Ion & Đuôi Bụi','Retrograde · Eccentricity · Ion and dust tails'],['Điểm Lagrange (Lagrange Points) · Quỹ đạo Halo (Halo Orbit) · Hệ quy chiếu Đồng quay (Co-rotating Frame)','Lagrange points · Halo orbit · Co-rotating frame']],
+fr:[['Kéo chuột trên màn hình để xoay góc nhìn 3D','Glisser pour tourner la vue 3D'],['Kéo chuột / Chạm để nghiêng góc nhìn 3D (Độ nghiêng quỹ đạo i°) · Cuộn để Zoom','Glisser / toucher pour incliner la vue 3D · Molette pour zoomer'],['↺ Đặt lại','↺ Réinitialiser'],['DỮ LIỆU ĐO LƯỜNG TỨC THỜI','MESURES EN DIRECT'],['Bán trục lớn (a):','Demi-grand axe (a) :'],['Độ lệch tâm (e):','Excentricité (e) :'],['Khoảng cách (r):','Distance (r) :'],['Vận tốc quỹ đạo (v):','Vitesse orbitale (v) :'],['Chu kỳ (T):','Période (T) :'],['∑ PHƯƠNG TRÌNH VIS-VIVA','∑ ÉQUATION VIS-VIVA'],['⌘ THUẬT NGỮ CHUẨN','⌘ TERMES STANDARD'],['TỐC ĐỘ THỜI GIAN (TIME WARP)','VITESSE DU TEMPS'],['1.0× Chuẩn','1,0× Normal'],['0.25× Chậm','0,25× Lent'],['3.0× Nhanh','3,0× Rapide'],['8.0× Siêu tốc','8,0× Très rapide'],['⏸ Dừng','⏸ Pause'],['▶ Chạy','▶ Lecture'],['Góc nghiêng 3D','Inclinaison 3D'],['Thu phóng (Zoom)','Zoom'],['Cận/Viễn điểm','Apsides'],['Lưới mặt phẳng','Plan de référence'],
+['MẶT PHẲNG HOÀNG ĐẠO HỆ MẶT TRỜI','PLAN ÉCLIPTIQUE DU SYSTÈME SOLAIRE'],['MẶT PHẲNG HOÀNG ĐẠO (Các hành tinh quay ngược chiều kim đồng hồ)','PLAN ÉCLIPTIQUE (planètes en sens antihoraire)'],['MẶT PHẲNG HOÀNG ĐẠO (0°)','PLAN ÉCLIPTIQUE (0°)'],['MẶT PHẲNG HOÀNG ĐẠO','PLAN ÉCLIPTIQUE'],['MẶT PHẲNG XÍCH ĐẠO TRÁI ĐẤT (0°)','PLAN ÉQUATORIAL TERRESTRE (0°)'],['MẶT PHẲNG XÍCH ĐẠO SAO MỘC','PLAN ÉQUATORIAL DE JUPITER'],['MẶT PHẲNG XÍCH ĐẠO (0°)','PLAN ÉQUATORIAL (0°)'],['MẶT PHẲNG XÍCH ĐẠO','PLAN ÉQUATORIAL'],['HỆ QUY CHIẾU ĐỒNG QUAY (Mặt Trời – Trái Đất đứng yên)','RÉFÉRENTIEL TOURNANT (Soleil–Terre fixe)'],['HỆ QUY CHIẾU QUÁN TÍNH (Quay 1 vòng/năm)','RÉFÉRENTIEL INERTIEL (une orbite par an)'],
+['● Cận nhật (147.1M km · Tháng 1)','● Périhélie (147,1 M km · janvier)'],['● Viễn nhật (152.1M km · Tháng 7)','● Aphélie (152,1 M km · juillet)'],['☊ Nút lên (Node)','☊ Nœud ascendant'],['☋ Nút xuống','☋ Nœud descendant'],['Trái Đất (23.44°)','Terre (23,44°)'],['Mặt Trăng (i=5.14°)','Lune (i=5,14°)'],['Trạm mặt đất (132°E)','Station au sol (132°E)'],['Vệ tinh GEO (VINASAT)','Satellite GEO (VINASAT)'],['Trạm ISS (~408 km)','Station ISS (~408 km)'],['☀ Hướng Mặt Trời','☀ Direction du Soleil'],['Trái Đất (Dẹt J₂)','Terre (aplatissement J₂)'],['Vệ tinh SSO (i=98.2°)','Satellite SSO (i=98,2°)'],['Trái Đất (1.0 AU)','Terre (1,0 UA)'],['Sao Hỏa (1.524 AU)','Mars (1,524 UA)'],['Tàu Hohmann','Vaisseau Hohmann'],['Sao chổi Halley','Comète de Halley'],['Kính James Webb (JWST)','Télescope James Webb (JWST)'],['Thiên Vương','Uranus'],['Hải Vương','Neptune'],['Trái Đất','Terre'],['Mặt Trời','Soleil'],['Sao Mộc','Jupiter'],['Thủy','Mercure'],['Hỏa','Mars'],['Mộc','Jupiter'],['Thổ','Saturne'],['Kim','Vénus'],
+['Mùa hiện tại: Mùa Xuân (Bắc Bán Cầu)','Saison actuelle : printemps (hémisphère nord)'],['Mùa hiện tại: Mùa Hạ (Bắc Bán Cầu)','Saison actuelle : été (hémisphère nord)'],['Mùa hiện tại: Mùa Thu (Bắc Bán Cầu)','Saison actuelle : automne (hémisphère nord)'],['Mùa hiện tại: Mùa Đông (Bắc Bán Cầu)','Saison actuelle : hiver (hémisphère nord)'],['365.256 ngày','365,256 jours'],['27.322 ngày','27,322 jours'],['88d – 164.8 năm','88 j – 164,8 ans'],['92.68 phút (15.5 vòng/ngày)','92,68 minutes (15,5 orbites/jour)'],['98.77 phút','98,77 minutes'],['258.9 ngày (1 chiều)','258,9 jours (aller simple)'],['75.32 năm','75,32 ans'],['365.256 ngày (Đồng bộ)','365,256 jours (synchronisée)'],['23h 56m 04s (Ngày sao)','23 h 56 min 04 s (jour sidéral)'],
+['⚡ Gần nút giao: Đủ điều kiện Nhật/Nguyệt thực!','⚡ Près d’un nœud : conditions d’éclipse réunies !'],['Lệch mặt phẳng hoàng đạo (Không có thực)','Hors du plan écliptique (pas d’éclipse)'],['8 Hành tinh (T² = a³)','8 planètes (T² = a³)'],['Chế độ tỷ lệ: Logarit trực quan','Échelle : logarithmique visuelle'],['Chế độ tỷ lệ: Khoảng cách thực (AU)','Échelle : distance réelle (UA)'],['Tốc độ góc vệ tinh = Tốc độ tự quay Trái Đất','Vitesse angulaire du satellite = rotation terrestre'],['Độ nghiêng 51.64° phủ sóng từ 51.6°N đến 51.6°S','Inclinaison 51,64° : couverture de 51,6°N à 51,6°S'],['Tiến động nút +0.9856°/ngày khóa góc chiếu Mặt Trời','Précession nodale +0,9856°/jour : angle solaire verrouillé'],['Sẵn sàng tại cửa sổ phóng (Góc pha Hỏa–Trái Đất = 44.3°)','Prêt à la fenêtre de lancement (angle de phase Mars–Terre = 44,3°)'],['🔥 Đốt động cơ Δv₁ (+2.94 km/s) rời quỹ đạo Trái Đất!','🔥 Allumage Δv₁ (+2,94 km/s) : départ de l’orbite terrestre !'],['🔥 Đốt động cơ Δv₂ (+2.65 km/s) nhập quỹ đạo Sao Hỏa thành công!','🔥 Allumage Δv₂ (+2,65 km/s) : entrée en orbite martienne !'],['Tỷ lệ chu kỳ 1 : 2 : 4','Rapport des périodes 1 : 2 : 4'],['⚡ Giao hội cộng hưởng Io–Europa (Nung nóng thủy triều!)','⚡ Conjonction de résonance Io–Europe (chauffage par marée !)'],['Khóa pha Laplace: λ_Io - 3λ_Eur + 2λ_Gan = 180°','Verrouillage de Laplace : λ_Io - 3λ_Eur + 2λ_Gan = 180°'],['0.9671 (Rất dẹt)','0,9671 (très allongée)'],['Nghịch hành 162.3° · Đuôi luôn hướng ra xa Mặt Trời','Rétrograde 162,3° · Queue toujours opposée au Soleil'],['Quỹ đạo Halo 3D','Orbite halo 3D'],['Cách Trái Đất 1.50M km','À 1,50 M km de la Terre'],['Cân bằng 3 vật thể: Lực hút (Mặt Trời + Trái Đất) = Lực ly tâm','Équilibre à trois corps : gravité Soleil + Terre = force centrifuge'],
+['👁 Góc nhìn ngang 85° (Soi độ nghiêng 5.14°)','👁 Vue par la tranche 85° (inclinaison 5,14°)'],['Góc nhìn từ trên xuống','Vue du dessus'],['Tỷ lệ Logarit (Trực quan)','Échelle logarithmique (visuelle)'],['Tỷ lệ Khoảng cách Thực (AU)','Échelle de distance réelle (UA)'],['🚀 Phóng tàu Hohmann (Đốt Δv₁)','🚀 Lancer le vaisseau Hohmann (Δv₁)'],['Hệ Đồng quay (Soi quỹ đạo Halo JWST)','Référentiel tournant (halo du JWST)'],['Hệ Quán tính (Quay 1 năm quanh Mặt Trời)','Référentiel inertiel (un an autour du Soleil)'],['Cực Bắc (5°)','Pôle Nord (5°)'],['Mặt phẳng Xích đạo (78°)','Plan équatorial (78°)'],
+['Hoàng đạo (Ecliptic) · Điểm Cận nhật (Perihelion) · Điểm Viễn nhật (Aphelion)','Écliptique · Périhélie · Aphélie'],['Bạch đạo (Lunar Orbit) · Nút giao quỹ đạo (Orbital Nodes) · Khóa thủy triều (Tidal Locking)','Orbite lunaire · Nœuds orbitaux · Verrouillage par marée'],['Hành tinh Đất đá (Terrestrial) · Hành tinh Khí khổng lồ (Gas/Ice Giants) · Đồng phẳng (Coplanar)','Planètes telluriques · Géantes gazeuses/glacées · Coplanaires'],['Địa tĩnh (Geostationary) vs Địa đồng bộ (Geosynchronous) · Ngày sao (Sidereal Day)','Géostationnaire vs géosynchrone · Jour sidéral'],['Vi trọng lực (Microgravity) · Rơi tự do quỹ đạo (Orbital Free-fall) · Vết chiếu mặt đất (Ground Track)','Microgravité · Chute libre orbitale · Trace au sol'],['Đồng bộ Mặt Trời (Sun-Synchronous) · Tiến động nút (Nodal Precession) · Hệ số J₂','Héliosynchrone · Précession nodale · Coefficient J₂'],['Chuyển tiếp Hohmann (Hohmann Transfer) · Cửa sổ phóng (Launch Window) · Góc pha (Phase Angle)','Transfert de Hohmann · Fenêtre de lancement · Angle de phase'],['Cộng hưởng quỹ đạo (Orbital Resonance) · Nung nóng thủy triều (Tidal Heating)','Résonance orbitale · Chauffage par marée'],['Nghịch hành (Retrograde) · Độ lệch tâm (Eccentricity) · Đuôi Ion & Đuôi Bụi','Rétrograde · Excentricité · Queues ionique et de poussière'],['Điểm Lagrange (Lagrange Points) · Quỹ đạo Halo (Halo Orbit) · Hệ quy chiếu Đồng quay (Co-rotating Frame)','Points de Lagrange · Orbite halo · Référentiel tournant']]
+};
+Object.keys(CE_DICT).forEach(function(k){CE_DICT[k].sort(function(a,b){return b[0].length-a[0].length;});});
+function ceTr(t){if(!t||CE_LANG==='vi'||!CE_DICT[CE_LANG])return t;var o=t;CE_DICT[CE_LANG].forEach(function(p){if(o.indexOf(p[0])>-1)o=o.split(p[0]).join(p[1]);});return o;}
+function ceTranslateDom(root){if(CE_LANG==='vi')return;var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){var v=ceTr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}}
+if(CE_LANG!=='vi'&&window.CanvasRenderingContext2D){var _ft=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,x,y,m){return _ft.call(this,ceTr(String(t)),x,y,m);};}
+
+function cePatch(){if(CE_LANG==='vi')return;
+ if(window.updateHUD&&!window.__ceHud){window.__ceHud=1;var _uh=window.updateHUD;window.updateHUD=function(a,e,r,v,t,x){_uh(ceTr(a),ceTr(e),ceTr(r),ceTr(v),ceTr(t),ceTr(x));};}
+ if(window.renderSpecialActions&&!window.__ceSa){window.__ceSa=1;var _rs=window.renderSpecialActions;window.renderSpecialActions=function(o){_rs(o);var b=document.getElementById('specialActionsBar');if(b)ceTranslateDom(b);};}
+ if(window.togglePause&&!window.__ceTp){window.__ceTp=1;var _tp=window.togglePause;window.togglePause=function(){_tp();var b=document.getElementById('btnPausePlay');if(b)b.textContent=ceTr(b.textContent);};}
+ if(window.setTimeScale&&!window.__ceTs){window.__ceTs=1;var _ts=window.setTimeScale;window.setTimeScale=function(sc,lb){_ts(sc,ceTr(lb));};}
+}
+var CE_RMAX={earth_sun:180,earth_moon:175,solar_system_8:210,geo_satellite:195,leo_iss:150,sso_orbit:165,hohmann_mars:185,galileo_moons:195,halley_comet:205,lagrange_l1_l2:195};
+var ceManualZoom=false;
+function ceFitOrbit(force){try{var w=document.getElementById('canvasWrapper');if(!w||typeof state==='undefined')return;if(ceManualZoom&&!force)return;var r=w.getBoundingClientRect();if(r.width<50||r.height<50)return;var R=CE_RMAX[state.activeOrbitId]||190;var tilt=Math.max(.35,Math.cos((state.camTiltDeg||28)*Math.PI/180));var z=Math.min(r.width*.88/(2*R),r.height*.96/(2*R*tilt));z=Math.max(.4,Math.min(3.4,z));state.camZoom=z;var sl=document.getElementById('zoomSlider');if(sl){sl.max='3.4';sl.value=z.toFixed(2);}var lb=document.getElementById('zoomValLabel');if(lb)lb.textContent=z.toFixed(2)+'\u00d7';if(!window.__ceFitting){window.__ceFitting=1;window.dispatchEvent(new Event('resize'));setTimeout(function(){window.__ceFitting=0;},200);}}catch(e){}}
+window.addEventListener('load',function(){cePatch();var h=location.hash.slice(1);if(h&&typeof selectOrbit==='function')selectOrbit(h);ceTranslateDom();setTimeout(function(){ceFitOrbit(true);ceTranslateDom();},60);setTimeout(function(){ceFitOrbit(true);ceTranslateDom();},400);if(CE_LANG!=='vi'){var _sb=document.getElementById('specialActionsBar');if(_sb)new MutationObserver(function(){ceTranslateDom(_sb);}).observe(_sb,{childList:true,subtree:true});setInterval(function(){['hudExtraRow','hudT','hudR','overlayLangText','timeWarpLabel','btnPausePlay'].forEach(function(id){var e=document.getElementById(id);if(e){var v=ceTr(e.textContent);if(v!==e.textContent)e.textContent=v;}});},400);}var zs=document.getElementById('zoomSlider');if(zs)zs.addEventListener('input',function(){ceManualZoom=true;});var cw=document.getElementById('canvasWrapper');if(cw)cw.addEventListener('wheel',function(){ceManualZoom=true;},{passive:true});});window.addEventListener('resize',function(){if(window.__ceFitting)return;clearTimeout(window.__ceFitT);window.__ceFitT=setTimeout(function(){ceFitOrbit(false);},120);});document.addEventListener('fullscreenchange',function(){ceManualZoom=false;setTimeout(function(){ceFitOrbit(true);},150);setTimeout(function(){ceFitOrbit(true);},500);});</script></body>
+</html>

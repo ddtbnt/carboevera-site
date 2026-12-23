@@ -4,13 +4,10 @@
     {
       "id": "carboevera",
       "name": "CarboEvera",
-      "status": "public-alpha",
-      "platforms": [
-        "Android"
-      ],
-      "summary_en": "The official app: read and listen to Carbo's story, play Stardust Flap and Primeval Drop. New chapters arrive automatically, no app update needed.",
-      "summary_vi": "Ứng dụng chính thức: đọc và nghe truyện Carbo, chơi Stardust Flap và Primeval Drop. Chương mới tự cập nhật, không cần cập nhật app.",
-      "summary_fr": "L'application officielle : lisez et écoutez l'histoire de Carbo, jouez à Stardust Flap et Primeval Drop. Nouveaux chapitres automatiques.",
+      "web": {
+        "path": "/app/carboevera/",
+        "version": "0.4.0"
+      },
       "release": {
         "version": "0.1.0",
         "channel": "public-alpha",
@@ -39,24 +36,20 @@
       }
     },
     {
+      "id": "games",
+      "name": "CarboEvera Games",
+      "web": {
+        "path": "/app/games/",
+        "version": "0.4.0"
+      }
+    },
+    {
       "id": "everaoffice",
       "name": "EveraOffice",
-      "status": "public-alpha",
-      "platforms": [
-        "Windows",
-        "Android",
-        "Linux",
-        "macOS",
-        "iOS / iPadOS"
-      ],
-      "summary_en": "Free experimental TXT/Markdown alpha: edit and save a copy on Windows, read-only on Android. PDF and Office formats are not supported.",
-      "summary_vi": "Bản alpha TXT/Markdown miễn phí: sửa và lưu bản sao trên Windows, chỉ đọc trên Android. Chưa hỗ trợ PDF và định dạng Office.",
-      "summary_fr": "Alpha TXT/Markdown gratuite : modification et enregistrement d’une copie sous Windows, lecture seule sous Android. PDF et formats Office non pris en charge.",
-      "planned_ui_languages": [
-        "en",
-        "vi",
-        "fr"
-      ],
+      "web": {
+        "path": "/app/everaoffice/",
+        "version": "0.2.0"
+      },
       "release": {
         "version": "0.1.0-alpha.1",
         "application_version": "0.1.0",
@@ -144,18 +137,6 @@
         },
         "quality": "Experimental text alpha, not production-qualified; no PDF/CSV/Office support; final native Ribbon acceptance incomplete"
       }
-    },
-    {
-      "id": "learning",
-      "name": "Learning Apps",
-      "status": "development",
-      "platforms": [
-        "Android",
-        "Web"
-      ],
-      "summary_en": "Study companions woven into the story. Coming soon.",
-      "summary_vi": "Bạn đồng hành học tập đan vào mạch truyện. Sắp có.",
-      "summary_fr": "Compagnons d'étude tissés dans l'histoire. Bientôt disponible."
     }
   ]
 }
