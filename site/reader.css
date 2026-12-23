@@ -516,11 +516,6 @@ html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[da
 html[data-theme="dark"] .theme-menu{background:#10141B;box-shadow:0 22px 48px rgba(0,0,0,.65)}
 html[data-theme="dark"] footer.site{background:#05070B;border-top:1px solid #232A34}
 
-/* SHOW_APPS=False (Tho 2026-12-17): hide all Apps entry points until content ready.
-   Pages/files kept; remove this block to restore. */
-a.ce-apps-nav,a[data-ce-apps-drawer],a[href="/vi/apps/"],a[href="/en/apps/"],a[href="/fr/apps/"],a[href="https://carboevera.com/vi/apps/"],a[href="https://carboevera.com/en/apps/"],a[href="https://carboevera.com/fr/apps/"]{display:none!important}
-
-
 /* About page — desktop section hierarchy refinement (2026-12-20). */
 @media (min-width:761px){
   .ce-about .ce-about-kicker{font-size:1.2rem}

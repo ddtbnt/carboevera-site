@@ -1,0 +1,1487 @@
+[
+ {
+  "id": "learn-day-night",
+  "subject": "first-steps",
+  "path": "learn/day-night",
+  "title": {
+   "en": "Why are there day and night?",
+   "vi": "Vì sao có ngày và đêm?",
+   "fr": "Pourquoi y a-t-il le jour et la nuit ?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-shadow-sun",
+  "subject": "first-steps",
+  "path": "learn/shadow-sun",
+  "title": {
+   "en": "Why does a shadow change with the Sun?",
+   "vi": "Vì sao bóng thay đổi theo vị trí Mặt Trời?",
+   "fr": "Pourquoi l’ombre change-t-elle avec le Soleil ?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-measure-classroom",
+  "subject": "first-steps",
+  "path": "learn/measure-classroom",
+  "title": {
+   "en": "Measuring size and distance in the classroom",
+   "vi": "Đo kích thước và khoảng cách trong lớp học",
+   "fr": "Mesurer tailles et distances dans la classe"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-why-fall",
+  "subject": "first-steps",
+  "path": "learn/why-fall",
+  "title": {
+   "en": "Why do things fall?",
+   "vi": "Vì sao các vật rơi?",
+   "fr": "Pourquoi les objets tombent-ils ?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-water-journey",
+  "subject": "first-steps",
+  "path": "learn/water-journey",
+  "title": {
+   "en": "How does water travel through Earth?",
+   "vi": "Nước đi qua hệ Trái Đất ra sao?",
+   "fr": "Comment l’eau voyage-t-elle à travers la Terre ?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-mountains-quakes",
+  "subject": "first-steps",
+  "path": "learn/mountains-quakes",
+  "title": {
+   "en": "Why are there mountains and earthquakes?",
+   "vi": "Vì sao có núi và động đất?",
+   "fr": "Pourquoi y a-t-il des montagnes et des séismes ?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-continents-move",
+  "subject": "first-steps",
+  "path": "learn/continents-move",
+  "title": {
+   "en": "How have the continents moved?",
+   "vi": "Các lục địa đã di chuyển thế nào?",
+   "fr": "Comment les continents ont-ils bougé ?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-pangaea",
+  "subject": "first-steps",
+  "path": "learn/pangaea",
+  "title": {
+   "en": "Earth in the time of Pangaea",
+   "vi": "Trái Đất thời Pangaea",
+   "fr": "La Terre au temps de la Pangée"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-periodic-carbon",
+  "subject": "first-steps",
+  "path": "learn/periodic-carbon",
+  "title": {
+   "en": "The periodic table and carbon",
+   "vi": "Bảng tuần hoàn và Carbon",
+   "fr": "Le tableau périodique et le carbone"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-star-elements",
+  "subject": "first-steps",
+  "path": "learn/star-elements",
+  "title": {
+   "en": "How does a star make elements?",
+   "vi": "Một ngôi sao tạo ra nguyên tố thế nào?",
+   "fr": "Comment une étoile fabrique-t-elle les éléments ?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-cell-works",
+  "subject": "first-steps",
+  "path": "learn/cell-works",
+  "title": {
+   "en": "How does a cell work?",
+   "vi": "Một tế bào hoạt động như thế nào?",
+   "fr": "Comment fonctionne une cellule ?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-read-map-evidence",
+  "subject": "first-steps",
+  "path": "learn/read-map-evidence",
+  "title": {
+   "en": "Reading a map and judging evidence",
+   "vi": "Đọc một bản đồ và đánh giá bằng chứng",
+   "fr": "Lire une carte et juger les preuves"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-basic-probability",
+  "subject": "math",
+  "path": "learn/math/basic-probability",
+  "title": {
+   "en": "Basic probability",
+   "vi": "Xác suất cơ bản",
+   "fr": "Probabilités de base"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-circles-pi",
+  "subject": "math",
+  "path": "learn/math/circles-pi",
+  "title": {
+   "en": "Circles and π",
+   "vi": "Đường tròn và π",
+   "fr": "Cercles et π"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-functions-graphs",
+  "subject": "math",
+  "path": "learn/math/functions-graphs",
+  "title": {
+   "en": "Functions and graphs",
+   "vi": "Hàm số và đồ thị",
+   "fr": "Fonctions et graphiques"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-judging-evidence-numbers",
+  "subject": "math",
+  "path": "learn/math/judging-evidence-numbers",
+  "title": {
+   "en": "Judging evidence with numbers",
+   "vi": "Đánh giá bằng chứng bằng số",
+   "fr": "Juger les preuves par les nombres"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-linear-equations",
+  "subject": "math",
+  "path": "learn/math/linear-equations",
+  "title": {
+   "en": "Linear equations",
+   "vi": "Phương trình bậc nhất",
+   "fr": "Équations linéaires"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-maps-and-scale",
+  "subject": "math",
+  "path": "learn/math/maps-and-scale",
+  "title": {
+   "en": "Reading maps and scale",
+   "vi": "Đọc bản đồ và tỉ lệ",
+   "fr": "Lire une carte et l’échelle"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-mean-spread-charts",
+  "subject": "math",
+  "path": "learn/math/mean-spread-charts",
+  "title": {
+   "en": "Mean, spread and charts",
+   "vi": "Trung bình, độ phân tán và biểu đồ",
+   "fr": "Moyenne, dispersion et graphiques"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-measuring-size-distance",
+  "subject": "math",
+  "path": "learn/math/measuring-size-distance",
+  "title": {
+   "en": "Measuring size and distance",
+   "vi": "Đo kích thước và khoảng cách",
+   "fr": "Mesurer tailles et distances"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-numbers-fractions-decimals",
+  "subject": "math",
+  "path": "learn/math/numbers-fractions-decimals",
+  "title": {
+   "en": "Natural numbers, fractions and decimals",
+   "vi": "Số tự nhiên, phân số và số thập phân",
+   "fr": "Entiers, fractions et décimaux"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-ratios-percentages",
+  "subject": "math",
+  "path": "learn/math/ratios-percentages",
+  "title": {
+   "en": "Ratios and percentages",
+   "vi": "Tỉ lệ và phần trăm",
+   "fr": "Proportions et pourcentages"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-triangles-pythagoras",
+  "subject": "math",
+  "path": "learn/math/triangles-pythagoras",
+  "title": {
+   "en": "Triangles and the Pythagorean theorem",
+   "vi": "Tam giác và định lý Pythagoras",
+   "fr": "Triangles et théorème de Pythagore"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-math-units-measurement-error",
+  "subject": "math",
+  "path": "learn/math/units-measurement-error",
+  "title": {
+   "en": "Units and measurement error",
+   "vi": "Đơn vị và sai số đo",
+   "fr": "Unités et erreurs de mesure"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-acids-bases-ph",
+  "subject": "chemistry",
+  "path": "learn/chemistry/acids-bases-ph",
+  "title": {
+   "en": "Acids, bases and pH",
+   "vi": "Axit, bazơ và pH",
+   "fr": "Acides, bases et pH"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-equations-balancing",
+  "subject": "chemistry",
+  "path": "learn/chemistry/equations-balancing",
+  "title": {
+   "en": "Equations and balancing",
+   "vi": "Phương trình và cân bằng",
+   "fr": "Équations et équilibrage"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-how-a-cell-works",
+  "subject": "chemistry",
+  "path": "learn/chemistry/how-a-cell-works",
+  "title": {
+   "en": "How a cell works",
+   "vi": "Một tế bào hoạt động thế nào",
+   "fr": "Comment fonctionne une cellule"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-ionic-covalent-bonds",
+  "subject": "chemistry",
+  "path": "learn/chemistry/ionic-covalent-bonds",
+  "title": {
+   "en": "Ionic and covalent bonds",
+   "vi": "Liên kết ion và cộng hóa trị",
+   "fr": "Liaisons ioniques et covalentes"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-isotopes-atomic-mass",
+  "subject": "chemistry",
+  "path": "learn/chemistry/isotopes-atomic-mass",
+  "title": {
+   "en": "Isotopes and atomic mass",
+   "vi": "Đồng vị và khối lượng nguyên tử",
+   "fr": "Isotopes et masse atomique"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-organic-compounds",
+  "subject": "chemistry",
+  "path": "learn/chemistry/organic-compounds",
+  "title": {
+   "en": "Basic organic compounds",
+   "vi": "Hợp chất hữu cơ cơ bản",
+   "fr": "Composés organiques de base"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-oxidation-reduction",
+  "subject": "chemistry",
+  "path": "learn/chemistry/oxidation-reduction",
+  "title": {
+   "en": "Oxidation and reduction",
+   "vi": "Oxi hóa – khử",
+   "fr": "Oxydation et réduction"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-periodic-table-carbon",
+  "subject": "chemistry",
+  "path": "learn/chemistry/periodic-table-carbon",
+  "title": {
+   "en": "The periodic table and carbon",
+   "vi": "Bảng tuần hoàn và Carbon",
+   "fr": "Tableau périodique et carbone"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-stars-make-elements",
+  "subject": "chemistry",
+  "path": "learn/chemistry/stars-make-elements",
+  "title": {
+   "en": "How stars make elements",
+   "vi": "Ngôi sao tạo nguyên tố thế nào",
+   "fr": "Comment les étoiles créent les éléments"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-the-mole",
+  "subject": "chemistry",
+  "path": "learn/chemistry/the-mole",
+  "title": {
+   "en": "The mole and reaction ratios",
+   "vi": "Mol và tỉ lệ phản ứng",
+   "fr": "La mole et les proportions"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-water-earth-system",
+  "subject": "chemistry",
+  "path": "learn/chemistry/water-earth-system",
+  "title": {
+   "en": "Water through the Earth system",
+   "vi": "Nước đi qua hệ Trái Đất",
+   "fr": "L’eau dans le système Terre"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-chemistry-water-strange-molecule",
+  "subject": "chemistry",
+  "path": "learn/chemistry/water-strange-molecule",
+  "title": {
+   "en": "Water: the strange molecule",
+   "vi": "Nước: phân tử kỳ lạ",
+   "fr": "L’eau : molécule étrange"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-astronomy-earth-sun-orbit",
+  "subject": "orbits",
+  "path": "learn/astronomy/earth-sun-orbit",
+  "title": {
+   "en": "Earth around the Sun (1 AU)",
+   "vi": "Quỹ đạo Trái Đất quanh Mặt Trời (1 AU & Độ nghiêng trục 23.44°)",
+   "fr": "La Terre autour du Soleil (1 UA)"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 5,
+   "fr": 4
+  },
+  "simulation": "earth_sun"
+ },
+ {
+  "id": "learn-astronomy-earth-moon-orbit",
+  "subject": "orbits",
+  "path": "learn/astronomy/earth-moon-orbit",
+  "title": {
+   "en": "The Earth–Moon system (i = 5.14°)",
+   "vi": "Hệ Trái Đất – Mặt Trăng & Mặt phẳng Bạch đạo (Độ nghiêng 5.14°)",
+   "fr": "Le système Terre–Lune (i = 5,14°)"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 5,
+   "fr": 4
+  },
+  "simulation": "earth_moon"
+ },
+ {
+  "id": "learn-astronomy-eight-planets-kepler",
+  "subject": "orbits",
+  "path": "learn/astronomy/eight-planets-kepler",
+  "title": {
+   "en": "The eight planets and Kepler's third law",
+   "vi": "Toàn cảnh 8 Hành tinh Hệ Mặt Trời (Định luật III Kepler)",
+   "fr": "Les huit planètes et la troisième loi de Kepler"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 6,
+   "fr": 4
+  },
+  "simulation": "solar_system_8"
+ },
+ {
+  "id": "learn-astronomy-geostationary-orbit",
+  "subject": "orbits",
+  "path": "learn/astronomy/geostationary-orbit",
+  "title": {
+   "en": "Geostationary orbit (GEO, 35,786 km)",
+   "vi": "Vệ tinh Địa tĩnh (GEO — Độ cao 35,786 km trên Xích đạo)",
+   "fr": "Orbite géostationnaire (GEO, 35 786 km)"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 5,
+   "fr": 4
+  },
+  "simulation": "geo_satellite"
+ },
+ {
+  "id": "learn-astronomy-leo-iss-orbit",
+  "subject": "orbits",
+  "path": "learn/astronomy/leo-iss-orbit",
+  "title": {
+   "en": "Low Earth orbit and the ISS (~408 km)",
+   "vi": "Quỹ đạo Tầm thấp & Trạm Vũ trụ Quốc tế (LEO / ISS — ~408 km)",
+   "fr": "Orbite terrestre basse et l’ISS (~408 km)"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 5,
+   "fr": 4
+  },
+  "simulation": "leo_iss"
+ },
+ {
+  "id": "learn-astronomy-sun-synchronous-orbit",
+  "subject": "orbits",
+  "path": "learn/astronomy/sun-synchronous-orbit",
+  "title": {
+   "en": "Sun-synchronous orbit (SSO, i ≈ 98°)",
+   "vi": "Quỹ đạo Đồng bộ Mặt Trời (SSO — ~700 km, Độ nghiêng nghịch hành ~98.2°)",
+   "fr": "Orbite héliosynchrone (SSO, i ≈ 98°)"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 6,
+   "fr": 4
+  },
+  "simulation": "sso_orbit"
+ },
+ {
+  "id": "learn-astronomy-hohmann-transfer-mars",
+  "subject": "orbits",
+  "path": "learn/astronomy/hohmann-transfer-mars",
+  "title": {
+   "en": "Hohmann transfer to Mars",
+   "vi": "Quỹ đạo Chuyển tiếp Hohmann (Hành trình Trái Đất → Sao Hỏa)",
+   "fr": "Transfert de Hohmann vers Mars"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 6,
+   "fr": 5
+  },
+  "simulation": "hohmann_mars"
+ },
+ {
+  "id": "learn-astronomy-galilean-moons-resonance",
+  "subject": "orbits",
+  "path": "learn/astronomy/galilean-moons-resonance",
+  "title": {
+   "en": "Galilean moons: Laplace resonance 1:2:4",
+   "vi": "Hệ Vệ tinh Galileo của Sao Mộc (Cộng hưởng Laplace 1 : 2 : 4)",
+   "fr": "Lunes galiléennes : résonance de Laplace 1:2:4"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 6,
+   "fr": 4
+  },
+  "simulation": "galileo_moons"
+ },
+ {
+  "id": "learn-astronomy-halley-comet-orbit",
+  "subject": "orbits",
+  "path": "learn/astronomy/halley-comet-orbit",
+  "title": {
+   "en": "Halley's comet (e = 0.967, retrograde)",
+   "vi": "Sao chổi Halley — Quỹ đạo Elip Dẹt & Nghịch hành (e = 0.967, i = 162.3°)",
+   "fr": "Comète de Halley (e = 0,967, rétrograde)"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 5,
+   "fr": 4
+  },
+  "simulation": "halley_comet"
+ },
+ {
+  "id": "learn-astronomy-lagrange-l1-l2-halo",
+  "subject": "orbits",
+  "path": "learn/astronomy/lagrange-l1-l2-halo",
+  "title": {
+   "en": "Lagrange points L1 and L2 (JWST halo orbit)",
+   "vi": "Điểm Lagrange L1 & L2 Hệ Mặt Trời – Trái Đất (Quỹ đạo Halo)",
+   "fr": "Points de Lagrange L1 et L2 (orbite halo du JWST)"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 6,
+   "fr": 4
+  },
+  "simulation": "lagrange_l1_l2"
+ },
+ {
+  "id": "wiki-astronomy-asteroids-and-comets",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/asteroids-and-comets",
+  "title": {
+   "en": "Asteroids and comets: clues from leftovers",
+   "vi": "Tiểu hành tinh và sao chổi: manh mối từ vật liệu còn sót"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-cosmic-microwave-background",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/cosmic-microwave-background",
+  "title": {
+   "en": "The oldest light we can map",
+   "vi": "Ánh sáng cổ nhất ta lập được bản đồ"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-cosmic-redshift",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/cosmic-redshift",
+  "title": {
+   "en": "What redshift measures",
+   "vi": "Độ dịch đỏ cho biết gì?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-dark-matter",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/dark-matter",
+  "title": {
+   "en": "How dark matter leaves clues",
+   "vi": "Vật chất tối để lại dấu vết thế nào?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-disk-snow-line",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/disk-snow-line",
+  "title": {
+   "en": "The water snow line",
+   "vi": "Ranh giới đóng băng của nước"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-element-recycling",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/element-recycling",
+  "title": {
+   "en": "How stars enrich the next generation",
+   "vi": "Sao làm giàu nguyên tố cho thế hệ sau thế nào?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-expanding-universe",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/expanding-universe",
+  "title": {
+   "en": "The expanding universe",
+   "vi": "Vũ trụ giãn nở"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-first-stars",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/first-stars",
+  "title": {
+   "en": "The first stars",
+   "vi": "Những ngôi sao đầu tiên"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-galaxy-formation",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/galaxy-formation",
+  "title": {
+   "en": "How galaxies grow",
+   "vi": "Thiên hà lớn lên bằng cách nào?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-galaxy-mergers",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/galaxy-mergers",
+  "title": {
+   "en": "What happens when galaxies meet?",
+   "vi": "Chuyện gì xảy ra khi hai thiên hà gặp nhau?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-galaxy-shapes",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/galaxy-shapes",
+  "title": {
+   "en": "Why galaxies have different shapes",
+   "vi": "Vì sao thiên hà có nhiều hình dạng?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-how-giant-planets-form",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/how-giant-planets-form",
+  "title": {
+   "en": "Why some planets become giants",
+   "vi": "Vì sao một số hành tinh trở thành khổng lồ?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-milky-way",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/milky-way",
+  "title": {
+   "en": "Mapping the Milky Way from inside",
+   "vi": "Vẽ bản đồ Ngân Hà từ bên trong"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-moon-formation",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/moon-formation",
+  "title": {
+   "en": "How Earth got its moon",
+   "vi": "Mặt Trăng của Trái Đất ra đời thế nào?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-planet-building-blocks",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/planet-building-blocks",
+  "title": {
+   "en": "From dust to planetesimals",
+   "vi": "Từ hạt bụi đến mầm hành tinh"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-primordial-nucleosynthesis",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/primordial-nucleosynthesis",
+  "title": {
+   "en": "The first light nuclei",
+   "vi": "Những hạt nhân nhẹ đầu tiên"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-protoplanetary-disks",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/protoplanetary-disks",
+  "title": {
+   "en": "Planet-forming disks",
+   "vi": "Đĩa tạo hành tinh"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-reionization",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/reionization",
+  "title": {
+   "en": "How early galaxies changed the gas around them",
+   "vi": "Thiên hà sơ khai làm đổi khí xung quanh ra sao?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-solar-system-formation",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/solar-system-formation",
+  "title": {
+   "en": "How our solar system began",
+   "vi": "Hệ Mặt Trời hình thành thế nào?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-astronomy-star-formation",
+  "subject": "astronomy",
+  "path": "wiki/astronomy/star-formation",
+  "title": {
+   "en": "How a cloud becomes a star",
+   "vi": "Đám mây khí trở thành sao thế nào?"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1
+  }
+ },
+ {
+  "id": "wiki-absolute",
+  "subject": "concepts",
+  "path": "wiki/absolute",
+  "title": {
+   "en": "Absolute",
+   "vi": "Tuyệt đối",
+   "fr": "Absolu"
+  },
+  "minutes": {
+   "en": 14,
+   "vi": 20,
+   "fr": 16
+  }
+ },
+ {
+  "id": "wiki-bad",
+  "subject": "concepts",
+  "path": "wiki/bad",
+  "title": {
+   "en": "Bad",
+   "vi": "Xấu",
+   "fr": "Le mal"
+  },
+  "minutes": {
+   "en": 21,
+   "vi": 30,
+   "fr": 24
+  }
+ },
+ {
+  "id": "wiki-bad-luck",
+  "subject": "concepts",
+  "path": "wiki/bad-luck",
+  "title": {
+   "en": "Bad luck",
+   "vi": "Xui xẻo",
+   "fr": "La malchance"
+  },
+  "minutes": {
+   "en": 9,
+   "vi": 13,
+   "fr": 10
+  }
+ },
+ {
+  "id": "wiki-cognition",
+  "subject": "concepts",
+  "path": "wiki/cognition",
+  "title": {
+   "en": "Cognition",
+   "vi": "Nhận thức",
+   "fr": "Cognition"
+  },
+  "minutes": {
+   "en": 74,
+   "vi": 105,
+   "fr": 88
+  }
+ },
+ {
+  "id": "wiki-cosmology",
+  "subject": "concepts",
+  "path": "wiki/cosmology",
+  "title": {
+   "en": "Cosmology",
+   "vi": "Vũ trụ học",
+   "fr": "Cosmologie"
+  },
+  "minutes": {
+   "en": 6,
+   "vi": 17,
+   "fr": 6
+  }
+ },
+ {
+  "id": "wiki-entity",
+  "subject": "concepts",
+  "path": "wiki/entity",
+  "title": {
+   "en": "Entity",
+   "vi": "Thực thể",
+   "fr": "Entité"
+  },
+  "minutes": {
+   "en": 22,
+   "vi": 29,
+   "fr": 24
+  }
+ },
+ {
+  "id": "wiki-existence",
+  "subject": "concepts",
+  "path": "wiki/existence",
+  "title": {
+   "en": "Existence",
+   "vi": "Tồn tại",
+   "fr": "Existence"
+  },
+  "minutes": {
+   "en": 24,
+   "vi": 34,
+   "fr": 27
+  }
+ },
+ {
+  "id": "wiki-geography",
+  "subject": "concepts",
+  "path": "wiki/geography",
+  "title": {
+   "en": "Geography",
+   "vi": "Địa lý học",
+   "fr": "Géographie"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 12,
+   "fr": 4
+  }
+ },
+ {
+  "id": "wiki-geology",
+  "subject": "concepts",
+  "path": "wiki/geology",
+  "title": {
+   "en": "Geology",
+   "vi": "Địa chất học",
+   "fr": "Géologie"
+  },
+  "minutes": {
+   "en": 8,
+   "vi": 14,
+   "fr": 8
+  }
+ },
+ {
+  "id": "wiki-good",
+  "subject": "concepts",
+  "path": "wiki/good",
+  "title": {
+   "en": "Good",
+   "vi": "Tốt",
+   "fr": "Le bien"
+  },
+  "minutes": {
+   "en": 9,
+   "vi": 13,
+   "fr": 11
+  }
+ },
+ {
+  "id": "wiki-good-luck",
+  "subject": "concepts",
+  "path": "wiki/good-luck",
+  "title": {
+   "en": "Good luck",
+   "vi": "May mắn",
+   "fr": "La chance"
+  },
+  "minutes": {
+   "en": 14,
+   "vi": 19,
+   "fr": 14
+  }
+ },
+ {
+  "id": "wiki-object",
+  "subject": "concepts",
+  "path": "wiki/object",
+  "title": {
+   "en": "Object",
+   "vi": "Đối tượng",
+   "fr": "Objet"
+  },
+  "minutes": {
+   "en": 30,
+   "vi": 41,
+   "fr": 33
+  }
+ },
+ {
+  "id": "wiki-objectivity",
+  "subject": "concepts",
+  "path": "wiki/objectivity",
+  "title": {
+   "en": "Objectivity",
+   "vi": "Khách quan",
+   "fr": "Objectivité"
+  },
+  "minutes": {
+   "en": 29,
+   "vi": 40,
+   "fr": 33
+  }
+ },
+ {
+  "id": "wiki-planetary-science",
+  "subject": "concepts",
+  "path": "wiki/planetary-science",
+  "title": {
+   "en": "Planetary Science",
+   "vi": "Khoa học hành tinh",
+   "fr": "Science planétaire"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 9,
+   "fr": 4
+  }
+ },
+ {
+  "id": "wiki-reality",
+  "subject": "concepts",
+  "path": "wiki/reality",
+  "title": {
+   "en": "Reality",
+   "vi": "Hiện thực",
+   "fr": "Réalité"
+  },
+  "minutes": {
+   "en": 23,
+   "vi": 33,
+   "fr": 27
+  }
+ },
+ {
+  "id": "wiki-relation",
+  "subject": "concepts",
+  "path": "wiki/relation",
+  "title": {
+   "en": "Relation",
+   "vi": "Mối quan hệ",
+   "fr": "Relation"
+  },
+  "minutes": {
+   "en": 22,
+   "vi": 31,
+   "fr": 25
+  }
+ },
+ {
+  "id": "wiki-relative",
+  "subject": "concepts",
+  "path": "wiki/relative",
+  "title": {
+   "en": "Relative",
+   "vi": "Tương đối",
+   "fr": "Relatif"
+  },
+  "minutes": {
+   "en": 25,
+   "vi": 35,
+   "fr": 32
+  }
+ },
+ {
+  "id": "wiki-subject",
+  "subject": "concepts",
+  "path": "wiki/subject",
+  "title": {
+   "en": "Subject",
+   "vi": "Chủ thể",
+   "fr": "Sujet"
+  },
+  "minutes": {
+   "en": 17,
+   "vi": 23,
+   "fr": 19
+  }
+ },
+ {
+  "id": "wiki-subjectivity",
+  "subject": "concepts",
+  "path": "wiki/subjectivity",
+  "title": {
+   "en": "Subjectivity",
+   "vi": "Chủ quan",
+   "fr": "Subjectivité"
+  },
+  "minutes": {
+   "en": 19,
+   "vi": 26,
+   "fr": 22
+  }
+ },
+ {
+  "id": "learn-wiki-aphelion",
+  "subject": "glossary",
+  "path": "learn/wiki/aphelion",
+  "title": {
+   "en": "Aphelion",
+   "vi": "Điểm viễn nhật",
+   "fr": "Aphélie"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-astronomical-unit",
+  "subject": "glossary",
+  "path": "learn/wiki/astronomical-unit",
+  "title": {
+   "en": "Astronomical unit (AU)",
+   "vi": "Đơn vị thiên văn (AU)",
+   "fr": "Unité astronomique (UA)"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-eccentricity",
+  "subject": "glossary",
+  "path": "learn/wiki/eccentricity",
+  "title": {
+   "en": "Eccentricity",
+   "vi": "Độ lệch tâm",
+   "fr": "Excentricité"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-ecliptic",
+  "subject": "glossary",
+  "path": "learn/wiki/ecliptic",
+  "title": {
+   "en": "Ecliptic",
+   "vi": "Hoàng đạo",
+   "fr": "Écliptique"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-geostationary-orbit",
+  "subject": "glossary",
+  "path": "learn/wiki/geostationary-orbit",
+  "title": {
+   "en": "Geostationary orbit",
+   "vi": "Quỹ đạo địa tĩnh",
+   "fr": "Orbite géostationnaire"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-gravity",
+  "subject": "glossary",
+  "path": "learn/wiki/gravity",
+  "title": {
+   "en": "Gravity",
+   "vi": "Hấp dẫn",
+   "fr": "Gravité"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-hohmann-transfer",
+  "subject": "glossary",
+  "path": "learn/wiki/hohmann-transfer",
+  "title": {
+   "en": "Hohmann transfer",
+   "vi": "Chuyển tiếp Hohmann",
+   "fr": "Transfert de Hohmann"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-inclination",
+  "subject": "glossary",
+  "path": "learn/wiki/inclination",
+  "title": {
+   "en": "Orbital inclination",
+   "vi": "Độ nghiêng quỹ đạo",
+   "fr": "Inclinaison orbitale"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-keplers-laws",
+  "subject": "glossary",
+  "path": "learn/wiki/keplers-laws",
+  "title": {
+   "en": "Kepler's laws",
+   "vi": "Định luật Kepler",
+   "fr": "Lois de Kepler"
+  },
+  "minutes": {
+   "en": 7,
+   "vi": 9,
+   "fr": 7
+  }
+ },
+ {
+  "id": "learn-wiki-lagrange-point",
+  "subject": "glossary",
+  "path": "learn/wiki/lagrange-point",
+  "title": {
+   "en": "Lagrange point",
+   "vi": "Điểm Lagrange",
+   "fr": "Point de Lagrange"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-low-earth-orbit",
+  "subject": "glossary",
+  "path": "learn/wiki/low-earth-orbit",
+  "title": {
+   "en": "Low Earth orbit (LEO)",
+   "vi": "Quỹ đạo tầm thấp (LEO)",
+   "fr": "Orbite terrestre basse (LEO)"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-orbit",
+  "subject": "glossary",
+  "path": "learn/wiki/orbit",
+  "title": {
+   "en": "Orbit",
+   "vi": "Quỹ đạo",
+   "fr": "Orbite"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-orbital-resonance",
+  "subject": "glossary",
+  "path": "learn/wiki/orbital-resonance",
+  "title": {
+   "en": "Orbital resonance",
+   "vi": "Cộng hưởng quỹ đạo",
+   "fr": "Résonance orbitale"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-perihelion",
+  "subject": "glossary",
+  "path": "learn/wiki/perihelion",
+  "title": {
+   "en": "Perihelion",
+   "vi": "Điểm cận nhật",
+   "fr": "Périhélie"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-retrograde",
+  "subject": "glossary",
+  "path": "learn/wiki/retrograde",
+  "title": {
+   "en": "Retrograde motion",
+   "vi": "Chuyển động nghịch hành",
+   "fr": "Mouvement rétrograde"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ },
+ {
+  "id": "learn-wiki-tidal-locking",
+  "subject": "glossary",
+  "path": "learn/wiki/tidal-locking",
+  "title": {
+   "en": "Tidal locking",
+   "vi": "Khóa thủy triều",
+   "fr": "Rotation synchrone"
+  },
+  "minutes": {
+   "en": 1,
+   "vi": 1,
+   "fr": 1
+  }
+ }
+]

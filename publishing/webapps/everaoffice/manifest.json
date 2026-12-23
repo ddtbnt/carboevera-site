@@ -1,0 +1,26 @@
+{
+  "id": "/app/everaoffice/",
+  "name": "EveraOffice",
+  "short_name": "EveraOffice",
+  "description": "Write Word, TXT and Markdown documents on your own device, online or offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8ecf0",
+  "theme_color": "#17283C",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
+        "text/plain": [".txt"],
+        "text/markdown": [".md", ".markdown"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+/* App-only adjustments on top of the site styles. */
+body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:var(--canvas)}
+section.block{padding:12px 0}
+.wrap{padding-left:12px;padding-right:12px}
+.eyebrow,.ce-backwrap{display:none}
+/* A WebView can neither open the share sheet nor save the picture, so only "copy link" stays. */
+#ceShare,#ceDownload{display:none}

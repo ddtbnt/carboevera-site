@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/app/games/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Twelve science games that work without a connection.">
+<meta name="theme-color" content="#07111D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="CarboEvera Games">
+<link rel="canonical" href="https://carboevera.com/en/apps/games/">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<title>CarboEvera Games</title>
+<style>
+html,body{margin:0;height:100%;background:#07111D;color:#E9C792;font-family:system-ui,sans-serif}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#loading img{width:96px;height:96px;border-radius:22px}
+</style>
+</head>
+<body>
+<div id="loading" role="status"><img src="icons/icon-192.png" alt=""><strong>CarboEvera Games</strong></div>
+<noscript>CarboEvera Games needs JavaScript. The same content is on <a href="https://carboevera.com/">carboevera.com</a>.</noscript>
+<script>
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+}
+addEventListener('flutter-first-frame', () => document.getElementById('loading').remove());
+</script>
+<script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

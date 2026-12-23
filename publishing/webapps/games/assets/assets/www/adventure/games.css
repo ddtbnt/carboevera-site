@@ -1,0 +1,251 @@
+/* CarboEvera Play & Discover — hub + game pages. Chrome uses site theme tokens; playfield stays dark by design. */
+.ce-hub .daily-banner{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--hero-text);border:1px solid var(--hero-line);border-radius:var(--radius);padding:18px 20px;margin:18px 0}
+.ce-hub .daily-banner h3{margin:.1em 0 .3em;font-family:var(--font-display)}
+.ce-hub .daily-banner p{color:var(--hero-muted);margin:.2em 0 .6em}
+.catalog-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.catalog-tools input[type="search"],.catalog-tools select{font:inherit;padding:.55rem .8rem;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);min-height:44px}
+.catalog-tools input[type="search"]{flex:1 1 220px}
+.catalog-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.catalog-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.catalog-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1400px){.catalog-grid{grid-template-columns:repeat(4,1fr)}}
+.game-card2{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 18px rgba(11,16,38,.06)}
+.game-card2 .gc-top{display:flex;gap:12px;align-items:center}
+.game-card2 .gc-icon{font-size:2rem;line-height:1}
+.game-card2 h3{font-family:var(--font-display);margin:0;font-size:1.08rem}
+.game-card2 .gc-sub{color:var(--muted);font-size:.82rem}
+.game-card2 p{color:var(--muted);margin:0;font-size:.93rem;flex:1}
+.gc-meta{display:flex;gap:6px;flex-wrap:wrap;font-size:.78rem}
+.gc-meta span{border:1px solid var(--border);border-radius:999px;padding:.15rem .55rem;color:var(--text-muted);background:var(--surface)}
+.gc-score{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;color:var(--text-muted)}
+.gc-stars{color:var(--gold2);letter-spacing:.1em;font-size:1rem}
+.gc-play{align-self:flex-start}
+.codex-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.codex-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.codex-grid{grid-template-columns:repeat(5,1fr)}}
+.codex-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.codex-card img{width:96px;height:96px;object-fit:contain}
+.codex-card h3{font-family:var(--font-display);margin:.3em 0 .1em}
+.codex-card .forms{display:flex;gap:4px;justify-content:center;font-size:1.05rem;margin-top:4px}
+.codex-card .forms .locked{opacity:.3;filter:grayscale(1)}
+.form-row{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--surface)}
+.form-row img{width:56px;height:56px;object-fit:contain}
+.form-row.locked{opacity:.65}
+.form-row .st{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gold2)}
+.timeline-strip{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scroll-snap-type:x mandatory}
+.tl-anchor{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;text-align:left;min-width:128px}
+.tl-anchor[aria-pressed="true"]{outline:2px solid var(--gold2)}
+.tl-anchor .dot{font-size:1.2rem}
+.tl-anchor .vn{display:block;font-weight:700;font-family:var(--font-display);font-size:.92rem}
+.tl-anchor .vw{display:block;color:var(--text-muted);font-size:.78rem}
+.tl-anchor .seen{color:var(--gold2);font-size:.75rem;font-weight:700}
+.el-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:760px){.el-grid{grid-template-columns:repeat(6,1fr)}}
+.el-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.el-card .sym{font-family:var(--font-display);font-size:1.7rem;font-weight:800}
+.el-card small{color:var(--muted);display:block}
+.el-card.locked{opacity:.55}
+/* Game shell */
+.ce-game{max-width:1120px;margin:0 auto}
+.ce-hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 10px;margin-bottom:10px}
+.ce-hud .stat2{font-weight:700;font-size:.95rem}
+.ce-hud .stat2 small{display:block;font-weight:600;color:var(--text-muted);font-size:.68rem;letter-spacing:.08em}
+.ce-hud .spacer{flex:1}
+.ce-hud button{font:inherit;font-weight:600;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);border-radius:10px;padding:.45rem .7rem;cursor:pointer;min-height:44px;min-width:44px}
+.ce-stage{position:relative;background:#0B1026;border-radius:18px;overflow:hidden;border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.ce-stage canvas{display:block;max-width:100%;touch-action:none}
+.ce-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,8,20,.72);padding:14px;overflow:hidden}
+.ce-overlay[hidden]{display:none}
+/* End-of-run celebratory modal: floats over the whole viewport, never scrolls the stage */
+.ce-overlay.ce-modal{position:fixed;inset:0;z-index:80;background:rgba(5,8,20,.66);backdrop-filter:blur(3px);padding:14px}
+.ce-panel.ce-endpanel{max-width:800px;max-height:94dvh;overflow-y:auto;animation:cePop .45s cubic-bezier(.2,1.4,.4,1);border:2px solid var(--gold2);background:linear-gradient(180deg,var(--surface-raised),var(--surface));padding:14px 18px}
+.ce-endpanel .btnrow{margin-top:8px}
+/* End-of-run action bar: always visible at the popup bottom (Play again,
+   Share, Download, Copy, Exit) — the exit path is never scrolled away. */
+.ce-endactions{position:sticky;bottom:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--surface);border-top:1px solid var(--border);padding:10px 2px calc(6px + env(safe-area-inset-bottom));margin:12px -2px 0;z-index:3}
+.ce-endactions .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+.btn-exit{border:2px solid var(--gold2)!important;background:color-mix(in srgb,var(--gold) 14%,var(--surface-raised));color:var(--text);font-weight:800}
+.btn-exit:hover,.btn-exit:focus-visible{outline:2px solid var(--gold2);outline-offset:1px}
+.ce-panel .btnrow a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+/* Desktop HUD exit carries its text label; small screens keep the ✕ icon */
+@media(min-width:681px){#ceExit::after{content:" " attr(data-label);font-size:.82rem;font-weight:700}}
+.ce-endcards .ce-science{font-size:.86rem;line-height:1.42;padding:9px 12px}
+@keyframes cePop{from{transform:scale(.85) translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.ce-endhead h2{color:var(--gold2);margin:.1em 0}
+.ce-endcards{text-align:left;display:grid;gap:10px;margin-top:12px}
+.ce-endcards .ce-science{margin-top:0;font-size:.9rem;line-height:1.5;padding:11px 13px}
+@media(min-width:720px){
+ .ce-endpanel{display:grid;grid-template-columns:300px 1fr;column-gap:18px;align-items:start}
+ .ce-endhead{grid-column:1/-1}
+ .ce-endcards{margin-top:0}
+ .ce-endactions{grid-column:1/-1}
+}
+.ce-bigscore{font-family:var(--font-display);font-size:2.35rem;font-weight:800;line-height:1.05;color:var(--gold2)}
+.ce-scorelabel{margin:.1em 0;color:var(--text-muted);font-weight:700}
+.ce-endpanel .stars-big{font-size:2.3rem;text-shadow:0 2px 16px rgba(232,179,75,.5)}
+.ce-rank{margin:.15em 0 .3em;font-family:var(--font-display);font-size:1.05rem}
+.ce-cause{display:flex;gap:9px;align-items:flex-start;text-align:left;background:color-mix(in srgb,var(--gold) 14%,var(--surface));border:1px solid var(--gold2);border-radius:14px;padding:8px 11px;margin:8px 0 2px}
+.ce-cause-icon{font-size:1.45rem;line-height:1.1}
+.ce-cause-text b{font-family:var(--font-display);font-size:.98rem}
+.ce-cause-text p{margin:.2em 0 0;font-size:.85rem;line-height:1.4;color:var(--text-muted)}
+.ce-endpanel .stars-big{font-size:1.9rem}
+.ce-endpanel .ce-stat{padding:5px 11px}
+.ce-endpanel .ce-stat b{font-size:1.1rem}
+.ce-stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
+.ce-stat{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:7px 14px;min-width:92px}
+.ce-stat b{display:block;font-size:1.25rem;font-family:var(--font-display)}
+.ce-stat small{color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;font-size:.66rem;font-weight:700}
+/* True fullscreen: HUD stays visible, stage flexes to fill the screen */
+#ceGame:fullscreen{background:var(--bg,#0B1026);display:flex;flex-direction:column;padding:10px;box-sizing:border-box}
+#ceGame:fullscreen .ce-stage{flex:1 1 auto;min-height:0}
+#ceGame:fullscreen .ce-keys,#ceGame:fullscreen .ce-backwrap{display:none}
+#catMore[hidden]{display:none}
+.ce-panel{background:var(--surface-raised);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:20px;max-width:520px;width:100%;text-align:center;box-shadow:var(--shadow);margin:auto;max-height:100%;overflow-y:auto;scrollbar-width:thin}
+@media(max-width:640px){.ce-panel{padding:14px}.ce-panel .sprite{width:64px;height:64px}.ce-panel h2{font-size:1.15rem}.ce-panel p{font-size:.92rem}}
+.ce-panel h2{font-family:var(--font-display);margin:.2em 0}
+.ce-panel .sprite{width:110px;height:110px;object-fit:contain}
+.ce-panel .stars-big{font-size:2rem;color:var(--gold2);letter-spacing:.15em}
+.ce-panel .btnrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.ce-science{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:.94rem}
+.ce-science h3{margin:.1em 0 .4em;font-family:var(--font-display)}
+.ce-challenge{background:color-mix(in srgb,var(--gold) 22%,var(--surface));border:1px solid var(--gold2);border-radius:12px;padding:8px 12px;font-weight:700;margin:8px 0}
+.ce-keys{color:var(--text-muted);font-size:.85rem;text-align:center;margin-top:8px}
+@media(pointer:coarse){.ce-keys{display:none}}
+.ce-touch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.ce-touch button{font:inherit;font-weight:700;font-size:1.05rem;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);border-radius:14px;padding:.8rem 1.2rem;min-height:56px;min-width:64px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.ce-touch button:active{outline:2px solid var(--gold2)}
+.ce-touch button.ce-speed{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:.45rem .3rem;font-size:.95rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;border-width:2px;color:#fff}
+.ce-touch button.ce-speed svg{width:40px;height:28px;flex:0 0 auto}
+.ce-touch button.ce-speed-slow{background:#08698c;border-color:#7dd3fc}
+.ce-touch button.ce-speed-fast{background:#be3708;border-color:#fdba74}
+.ce-dom{margin-top:10px}
+.ce-dom .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:6px 0}
+.ce-dom button{font:inherit;font-weight:600;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);border-radius:10px;padding:.5rem .8rem;cursor:pointer;min-height:44px}
+.ce-dom button[aria-pressed="true"]{outline:2px solid var(--gold2)}
+.ce-rules{text-align:left;font-size:.95rem}
+.ce-rules h3{font-family:var(--font-display)}
+.ce-back{display:inline-block;margin:10px 0}
+/* ---- Mobile / Duo game experience ---- */
+.ce-stage{-webkit-touch-callout:none}
+.ce-stage canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ce-game button{touch-action:manipulation}
+.ce-mobilebar{display:none}
+.ce-touchhint{display:none;color:var(--text-muted);font-size:.85rem;text-align:center;margin:8px 0 0}
+.ce-rotate{display:block;margin:10px auto 0;font:inherit;font-weight:700;font-size:.9rem;border:1px solid var(--gold2);background:color-mix(in srgb,var(--gold) 16%,var(--surface));color:var(--text);border-radius:999px;padding:.6rem 1rem;min-height:44px;cursor:pointer}
+.ce-rotate[hidden]{display:none}
+.ce-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);font-size:1.05rem;cursor:pointer;z-index:2}
+.ce-panel{position:relative}
+body.ce-playing{overflow:hidden;overscroll-behavior:none}
+@media(pointer:coarse){.ce-touchhint{display:block}.ce-immersive .ce-touchhint{display:none}}
+/* Compact one-row HUD + bottom thumb bar on small screens */
+.ce-small .ce-hud{flex-wrap:nowrap;gap:6px;padding:6px 8px;margin-bottom:8px}
+.ce-small .ce-hud .stat2{font-size:.85rem;line-height:1.15;white-space:nowrap}
+.ce-small .ce-hud .stat2 small{font-size:.58rem}
+.ce-small #ceScore{font-size:1.35rem;font-weight:800}
+.ce-small .ce-hud button{min-width:44px;min-height:44px;padding:.3rem .45rem}
+.ce-small .ce-mobilebar{display:flex;gap:8px;margin-top:8px}
+.ce-small .ce-mobilebar button{flex:1 1 0;font:inherit;font-weight:700;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);border-radius:14px;min-height:56px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:1.05rem}
+.ce-small .ce-mobilebar button::after{content:attr(data-label);font-size:.62rem;font-weight:600;color:var(--text-muted)}
+.ce-small .ce-mobilebar button:active{outline:2px solid var(--gold2)}
+.ce-small .ce-touch{margin-top:8px}
+.ce-small .ce-touch button{flex:1 1 0;min-height:64px;font-size:1.15rem}
+.ce-small .ce-dom button{min-height:48px;padding:.6rem .9rem}
+/* Start / rules / pause overlays get the whole screen on phones */
+.ce-small .ce-overlay{position:fixed;inset:0;z-index:70;background:rgba(5,8,20,.78);padding:12px}
+.ce-small .ce-overlay .ce-panel{max-height:94dvh;width:100%}
+.ce-small .ce-panel .sprite{width:64px;height:64px}
+.ce-small .ce-panel .btnrow .btn{flex:1 1 44%;min-height:52px}
+/* End-of-run popup becomes a bottom sheet with sticky thumb actions */
+@media(max-width:680px){
+ .ce-overlay.ce-modal{align-items:flex-end;padding:0}
+ .ce-panel.ce-endpanel{display:flex;flex-direction:column;max-width:100%;width:100%;max-height:94dvh;border-radius:22px 22px 0 0;border-bottom:0;padding:16px 16px calc(8px + env(safe-area-inset-bottom))}
+ .ce-endpanel .ce-endmain{display:contents}
+ .ce-endpanel .ce-endcards{order:5}
+ .ce-endpanel .ce-endactions{order:10;padding:10px 2px calc(4px + env(safe-area-inset-bottom));margin:10px -2px 0}
+ /* Secondary actions share the top row; Play again + Exit sit in the
+    bottom thumb row so both primary paths are one tap from the thumb. */
+ .ce-endpanel .ce-endactions .btn{flex:1 1 31%;min-height:54px;font-size:.92rem}
+ .ce-endpanel .ce-endactions #ceAgain{order:10;flex:1 1 44%;font-size:1rem}
+ .ce-endpanel .ce-endactions .btn-exit{order:11;flex:1 1 44%;min-height:56px;font-size:1.02rem}
+ .ce-endpanel .ce-bigscore{font-size:2.6rem}
+ .ce-endpanel .ce-stats{gap:6px}
+ .ce-endpanel .ce-stat{min-width:0;flex:1 1 28%;padding:6px 6px}
+}
+/* Immersive play mode: the game owns the screen */
+.ce-game.ce-immersive{position:fixed;inset:0;z-index:60;max-width:none;background:var(--bg,#0B1026);display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));box-sizing:border-box}
+.ce-game.ce-immersive .ce-stage{flex:1 1 auto;min-height:0}
+.ce-game.ce-immersive .ce-keys,.ce-game.ce-immersive .ce-backwrap{display:none}
+.ce-game.ce-immersive .ce-overlay{position:absolute}
+.ce-game.ce-immersive .ce-overlay.ce-modal{position:fixed;inset:0}
+.ce-exitbtn{border-color:var(--gold2)!important;font-weight:800}
+/* Short landscape screens (phones sideways, Duo spanned) */
+@media(max-height:520px){
+ .ce-small .ce-hud{padding:4px 8px;margin-bottom:6px}
+ .ce-small .ce-hud .stat2 small{display:none}
+ .ce-small #ceScore{font-size:1.15rem}
+ .ce-small .ce-mobilebar button{min-height:46px}
+ .ce-small .ce-mobilebar button::after{display:none}
+ .ce-small .ce-touch button{min-height:48px}
+ .ce-small .ce-touch{margin-top:4px}
+ .ce-game.ce-immersive{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+}
+@media(max-height:520px) and (min-width:681px){.ce-small .ce-mobilebar{display:none}}
+/* Surface Duo / foldables: keep HUD, panels and actions clear of the hinge.
+   The stage may span both screens; text panels live on the first segment. */
+.ce-fold .ce-hud{justify-content:space-between}
+.ce-fold .ce-overlay{justify-content:flex-start}
+.ce-fold .ce-overlay .ce-panel{max-width:min(560px,46vw);margin-left:0;margin-right:auto}
+.ce-fold .ce-overlay.ce-modal{justify-content:flex-start}
+.ce-fold .ce-panel.ce-endpanel{max-width:min(640px,46vw);margin-left:0;margin-right:auto;max-height:94dvh;grid-template-columns:1fr}
+.ce-fold .ce-endcards{margin-top:12px}
+.ce-fold .ce-touch{justify-content:space-between}
+@media(horizontal-viewport-segments:2){
+ .ce-fold .ce-overlay .ce-panel{max-width:calc(env(viewport-segment-width 0 0) - 20px)}
+ .ce-fold .ce-panel.ce-endpanel{max-width:calc(env(viewport-segment-width 0 0) - 20px)}
+ .ce-fold .ce-hud{padding-left:calc(env(viewport-segment-left 0 0) + 8px);padding-right:calc(env(viewport-segment-width 1 0) - env(viewport-segment-width 1 0) + 8px)}
+}
+/* Classic hub games on touch screens */
+#board{touch-action:manipulation}
+#board .tile{min-width:48px;min-height:48px}
+#gameCanvas{max-width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+/* ---- Rules overlay: a full-screen reading layer above everything ---- */
+.ce-rules-overlay{position:fixed;inset:0;z-index:95;background:rgba(5,8,20,.78);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+.ce-rules-overlay[hidden]{display:none}
+.ce-rules-panel{position:relative;background:var(--surface-raised);color:var(--text);border:1px solid var(--border);border-radius:18px;width:100%;max-width:760px;max-height:94dvh;display:flex;flex-direction:column;box-shadow:var(--shadow);animation:cePop .35s cubic-bezier(.2,1.4,.4,1);overflow:hidden}
+.ce-rules-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);background:var(--surface)}
+.ce-rules-head h2{flex:1;margin:0;font-family:var(--font-display);font-size:1.25rem;text-align:left}
+.ce-rules-close{font:inherit;font-weight:800;border:2px solid var(--gold2);background:color-mix(in srgb,var(--gold) 14%,var(--surface-raised));color:var(--text);border-radius:12px;padding:.55rem .9rem;min-height:48px;min-width:48px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ce-rules-close:hover,.ce-rules-close:focus-visible{outline:2px solid var(--gold2);outline-offset:1px}
+.ce-rules-body{overflow-y:auto;padding:16px 22px 20px;font-size:1.06rem;line-height:1.65;text-align:left;-webkit-overflow-scrolling:touch}
+.ce-rules-body p{margin:.55em 0}
+.ce-rules-body h3{font-family:var(--font-display);margin:1em 0 .35em}
+.ce-rules-body ul,.ce-rules-body ol{margin:.4em 0 .8em;padding-left:1.4em}
+.ce-rules-body li{margin:.3em 0}
+.ce-rules-foot{border-top:1px solid var(--border);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;background:var(--surface)}
+.ce-rules-foot .btn{min-height:52px;min-width:min(320px,100%);font-size:1.02rem}
+body.ce-rules-open{overflow:hidden}
+@media(max-width:680px){
+ .ce-rules-overlay{padding:0;align-items:stretch}
+ .ce-rules-panel{max-width:100%;max-height:100dvh;height:100dvh;border-radius:0;border:0}
+ .ce-rules-body{font-size:1.04rem;padding:14px 18px 18px}
+ .ce-rules-head h2{font-size:1.12rem}
+}
+.ce-fold .ce-rules-overlay{justify-content:flex-start}
+.ce-fold .ce-rules-panel{max-width:min(640px,46vw)}
+@media(horizontal-viewport-segments:2){.ce-rules-panel{max-width:calc(env(viewport-segment-width 0 0) - 20px)}}
+/* ---- Fullscreen / immersive play: floating control bar over the stage ---- */
+#ceGame:fullscreen{position:relative}
+.ce-game.ce-immersive .ce-hud,#ceGame:fullscreen .ce-hud{position:absolute;top:calc(6px + env(safe-area-inset-top));left:calc(6px + env(safe-area-inset-left));right:calc(6px + env(safe-area-inset-right));z-index:6;margin:0;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(4px);box-shadow:0 4px 18px rgba(5,8,20,.25)}
+.ce-game.ce-immersive .ce-stage,#ceGame:fullscreen .ce-stage{flex:1 1 auto;min-height:0}
+.ce-hud{transition:background .35s ease}
+.ce-hud button,.ce-hud .stat2,.ce-mobilebar button{transition:opacity .35s ease}
+.ce-game.ce-hud-idle .ce-hud{background:color-mix(in srgb,var(--surface) 45%,transparent)}
+.ce-game.ce-hud-idle .ce-hud button,.ce-game.ce-hud-idle .ce-hud .stat2{opacity:.38}
+.ce-game.ce-hud-idle .ce-hud #ceExit{opacity:1}
+.ce-game.ce-hud-idle .ce-mobilebar button{opacity:.45}
+.ce-game.ce-hud-idle .ce-mobilebar #ceFull{opacity:1}
+@media(pointer:coarse) and (min-width:681px){.ce-hud button{min-height:48px;min-width:48px;padding:.55rem .85rem}}
+/* Classic hub games: fullscreen panel */
+#classicPanel:fullscreen{background:var(--bg,#0B1026);color:var(--text);overflow-y:auto;padding:14px;box-sizing:border-box}
+#classicPanel.ce-classic-immersive{position:fixed;inset:0;z-index:60;background:var(--bg,#0B1026);overflow-y:auto;padding:12px;box-sizing:border-box}
+#classicPanel:fullscreen #board,#classicPanel.ce-classic-immersive #board{min-height:58dvh}

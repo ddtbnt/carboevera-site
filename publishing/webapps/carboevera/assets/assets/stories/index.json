@@ -1,0 +1,206 @@
+[
+ {
+  "id": "preface",
+  "shelf": "novel",
+  "path": "preface",
+  "game": "stardust-flap",
+  "title": {
+   "en": "A Small Story in an Infinite Universe",
+   "vi": "Một câu chuyện nhỏ giữa vũ trụ bao la",
+   "fr": "Une petite histoire dans un univers immense"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 7,
+   "fr": 5
+  }
+ },
+ {
+  "id": "ch-000-001",
+  "shelf": "novel",
+  "path": "read/before-the-light",
+  "game": "element-fusion-2048",
+  "title": {
+   "en": "Before the Light",
+   "vi": "Trước khi ánh sáng đi xa",
+   "fr": "Avant la lumière"
+  },
+  "minutes": {
+   "en": 34,
+   "vi": 37,
+   "fr": 35
+  }
+ },
+ {
+  "id": "ch-000-002",
+  "shelf": "novel",
+  "path": "read/the-girl-who-wandered",
+  "game": "element-fusion-2048",
+  "title": {
+   "en": "The Girl Who Wandered"
+  },
+  "minutes": {
+   "en": 47
+  }
+ },
+ {
+  "id": "obs-000001",
+  "shelf": "observatory",
+  "path": "observatory/story-001",
+  "game": "stardust-flap",
+  "title": {
+   "en": "Nitro and the Day the Universe Got Mad",
+   "vi": "Nitro và ngày vũ trụ nổi giận",
+   "fr": "Nitro et le jour où l’univers s’est fâché"
+  },
+  "minutes": {
+   "en": 5,
+   "vi": 6,
+   "fr": 6
+  }
+ },
+ {
+  "id": "obs-000002",
+  "shelf": "observatory",
+  "path": "observatory/story-002",
+  "game": "solar-system-voyage",
+  "title": {
+   "en": "Carbo and the Ship That Lost Its Way",
+   "vi": "Carbo và con tàu đi lạc",
+   "fr": "Carbo et le vaisseau qui s’est égaré"
+  },
+  "minutes": {
+   "en": 11,
+   "vi": 12,
+   "fr": 11
+  }
+ },
+ {
+  "id": "obs-000021",
+  "shelf": "observatory",
+  "path": "observatory/the-strange-shadow-in-the-garden",
+  "game": "genetic-code-breaker",
+  "title": {
+   "en": "The Strange Shadow in the Garden",
+   "vi": "Chiếc bóng kỳ lạ trong khu vườn",
+   "fr": "L’ombre étrange dans le jardin"
+  },
+  "minutes": {
+   "en": 2,
+   "vi": 3,
+   "fr": 3
+  }
+ },
+ {
+  "id": "obs-000022",
+  "shelf": "observatory",
+  "path": "observatory/the-kite-that-did-not-fly-as-planned",
+  "game": "gravity-slingshot",
+  "title": {
+   "en": "The Kite That Did Not Fly as Planned",
+   "vi": "Cánh diều không bay theo kế hoạch",
+   "fr": "Le cerf-volant qui n’a pas volé comme prévu"
+  },
+  "minutes": {
+   "en": 3,
+   "vi": 4,
+   "fr": 4
+  }
+ },
+ {
+  "id": "obs-000023",
+  "shelf": "observatory",
+  "path": "observatory/two-beans-and-two-gardens",
+  "game": "biosphere-balance",
+  "title": {
+   "en": "Two Beans and Two Gardens",
+   "vi": "Hai hạt đậu và hai khu vườn",
+   "fr": "Deux haricots et deux jardins"
+  },
+  "minutes": {
+   "en": 4,
+   "vi": 4,
+   "fr": 4
+  }
+ },
+ {
+  "id": "obs-000024",
+  "shelf": "observatory",
+  "path": "observatory/the-small-stream-and-the-large-rock",
+  "game": "primeval-drop",
+  "title": {
+   "en": "The Small Stream and the Large Rock",
+   "vi": "Dòng nước nhỏ và tảng đá lớn",
+   "fr": "Le petit ruisseau et le grand rocher"
+  },
+  "minutes": {
+   "en": 3,
+   "vi": 4,
+   "fr": 4
+  }
+ },
+ {
+  "id": "obs-000025",
+  "shelf": "observatory",
+  "path": "observatory/three-generations-and-the-small-workshop",
+  "game": "evera-escalation-lab",
+  "title": {
+   "en": "Three Generations and the Small Workshop",
+   "vi": "Ba thế hệ và cái xưởng nhỏ",
+   "fr": "Trois générations et le petit atelier"
+  },
+  "minutes": {
+   "en": 5,
+   "vi": 6,
+   "fr": 6
+  }
+ },
+ {
+  "id": "obs-000026",
+  "shelf": "observatory",
+  "path": "observatory/an-unexpected-victory",
+  "game": "orbital-saucer-breaker",
+  "title": {
+   "en": "An Unexpected Victory",
+   "vi": "Một chiến thắng không ngờ tới",
+   "fr": "Une victoire inattendue"
+  },
+  "minutes": {
+   "en": 7,
+   "vi": 7,
+   "fr": 7
+  }
+ },
+ {
+  "id": "obs-000027",
+  "shelf": "observatory",
+  "path": "observatory/nitros-perfect-plan",
+  "game": "gravity-slingshot",
+  "title": {
+   "en": "Nitro's Perfect Plan",
+   "vi": "Kế hoạch hoàn hảo của Nitro",
+   "fr": "Le plan parfait de Nitro"
+  },
+  "minutes": {
+   "en": 8,
+   "vi": 9,
+   "fr": 10
+  }
+ },
+ {
+  "id": "obs-000028",
+  "shelf": "observatory",
+  "path": "observatory/the-bill-of-kindness",
+  "game": "biosphere-balance",
+  "title": {
+   "en": "The Bill of Kindness",
+   "vi": "Hóa đơn của lòng tốt",
+   "fr": "La facture de la gentillesse"
+  },
+  "minutes": {
+   "en": 8,
+   "vi": 9,
+   "fr": 9
+  }
+ }
+]
