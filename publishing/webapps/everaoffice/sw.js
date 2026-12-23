@@ -1,6 +1,6 @@
 // Written by tool/build_web.py. Keeps the whole app on the device so it opens without a connection.
-const VERSION = 'everaoffice-a407fa867bd5';
-const FILES = ["assets/index-Bj2youGC.css","assets/index-Dl2X5OSM.js","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","./","manifest.json"];
+const VERSION = 'everaoffice-a90d0649f0f5';
+const FILES = ["assets/index-1s4ei-Bc.css","assets/index-COagIjnL.js","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","./","manifest.json"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
