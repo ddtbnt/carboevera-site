@@ -92,6 +92,8 @@ localStorage.setItem(key,JSON.stringify(saved)); }catch(e){}})();
     for path in ('en/read','en/ages/vol-000','en/sagas/saga-001'):
         f=ROOT/path/'index.html'
         f.write_text(replace_once(f.read_text(encoding='utf-8'),r'<aside id="chapter-two-public-review".*?</aside>',card,re.S),encoding='utf-8')
+    f=ROOT/'en/ages/vol-000/index.html'
+    f.write_text(replace_once(f.read_text(encoding='utf-8'),r'<span class="pill pill-live">Chapter 1 published</span>','<span class="pill pill-live">Chapters 1 and 2 published</span>'),encoding='utf-8')
     f=ROOT/'en/read/before-the-light/index.html'
     chapter=f.read_text(encoding='utf-8')
     chapter=replace_once(chapter,r'(<section class="ce-reading-end" id="reading-next"[^>]*>\s*<h2[^>]*>[^<]+</h2>\s*)<p><strong>[^<]+</strong></p>',
@@ -100,7 +102,7 @@ localStorage.setItem(key,JSON.stringify(saved)); }catch(e){}})();
     for locale, label in [('vi','Đọc Chương 2 (bản tiếng Anh)'),('fr','Lire le chapitre 2 en anglais')]:
         f=ROOT/locale/'read/index.html'
         f.write_text(replace_once(f.read_text(encoding='utf-8'),r'<aside id="chapter-two-public-review".*?</aside>',
-                                 f'<aside id="chapter-two-published" class="kr"><p><a href="{ROUTE}" lang="{locale}">{label} : <span lang="en">{TITLE}</span></a></p></aside>',re.S),encoding='utf-8')
+                                 f'<aside id="chapter-two-published" class="kr"><p><a href="{ROUTE}" lang="{locale}">{label}{': ' if locale == 'vi' else ' : '}<span lang="en">{TITLE}</span></a></p></aside>',re.S),encoding='utf-8')
     f=ROOT/LEGACY.strip('/')/'index.html'
     archive=f.read_text(encoding='utf-8').replace('Review this chapter</a>', 'Review this draft</a>',1)
     archive=archive.replace('Public review draft · English ·','Archived review draft · English ·',1).replace('<div class="review-introduction"><p>','<div class="review-introduction"><p><a href="'+ROUTE+'">Read the published English edition →</a></p><p>',1)

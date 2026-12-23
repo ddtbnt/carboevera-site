@@ -78,7 +78,7 @@ Carbo bent over the stream:
 
 The stonemason smiled:
 
-"You observe quite well!"
+"You have a good eye!"
 
 Oxy looked at the groove and said:
 
@@ -90,11 +90,11 @@ The stonemason looked at the stream:
 
 Nitro asked at once:
 
-"Does that mean if we keep doing something forever, we are sure to succeed?"
+"Does that mean that if we just keep at something, we're sure to succeed?"
 
 The stonemason shook his head:
 
-"Not necessarily. If we keep doing something the wrong way, we may only waste time. To create change, we need a suitable method, suitable conditions, and enough sustained time."
+"Not necessarily. If we keep doing something the wrong way, we may only waste time. To create change, we need a suitable method, suitable conditions, and enough time."
 
 Byte opened a notebook:
 
@@ -104,7 +104,7 @@ Byte opened a notebook:
 
 Carbo looked back at the stone the group had placed under the current:
 
-"Perhaps we cannot see the change after one afternoon. But if we watch longer, we may notice things we never paid attention to before."
+"Maybe we can't see the change after one afternoon. But if we watch longer, we may notice things we never paid attention to before."
 
 Gravix laughed:
 
@@ -118,9 +118,9 @@ The whole group burst out laughing.
 
 The stonemason laughed too:
 
-"If you remember that appointment, good. But don't forget: some changes need a very long time. What matters is understanding what you are doing and why you keep doing it."
+"Good, as long as you remember the appointment. But don't forget: some changes need a very long time. What matters is understanding what you are doing and why you keep doing it."
 
-On the stream, the water kept quietly flowing over the flat stones.
+In the stream, the water kept flowing quietly over the flat stones.
 
 Carbo watched it and wondered:
 

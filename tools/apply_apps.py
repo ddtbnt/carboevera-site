@@ -197,6 +197,8 @@ def catalog_page(lang, catalog, base, preview):
         elif app.get('release'):
             c=release_copy(lang)
             d.update(status='Alpha',availability=c[0],gate=c[1],guide_note=c[8])
+        if app['id']!='everaoffice' and not app.get('release'):  # the local-documents promise is EveraOffice's own
+            d.update(principles=carbo_copy(lang)[7],values=d['values'][:2])
         cards.append(f'''<article class="app-card{' app-featured' if featured else ''}" id="{E(app['id'])}">
 <div class="app-card-top">{'<img src="/icon-512.png" alt="Carbo" style="width:160px;border-radius:36px">' if featured else '<span class="app-symbol" aria-hidden="true">'+E(app['name'][:1])+'</span>'}<span class="app-status">{d['status']}</span></div>
 <h2>{E(app['name'])}</h2><p>{E(app['summary_'+lang])}</p>{('<p><a class="app-project-link" href="'+games_root(lang)+'/stardust-flap/">Stardust Flap</a> · <a class="app-project-link" href="'+games_root(lang)+'/primeval-drop/">Primeval Drop</a></p>') if featured else ''}

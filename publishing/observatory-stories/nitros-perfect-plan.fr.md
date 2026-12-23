@@ -56,7 +56,7 @@ Nitro répondit aussitôt :
 
 « Moi, j'aime les défis, Mme Elena ! »
 
-« C'est bien. Souviens-toi seulement qu'un défi ne signifie pas qu'on saute les vérifications. »
+« C'est bien. Souviens-toi seulement qu’un défi ne dispense pas de vérifier. »
 
 Nitro était prêt. Il plaça le véhicule sur la ligne de départ, régla les roues avant, puis appuya sur le bouton de commande.
 
@@ -114,11 +114,11 @@ Nitro jeta un œil au carnet :
 
 Mme Elena s'approcha, regarda le véhicule et demanda :
 
-« Voulez-vous essayer une autre fois ? »
+« Voulez-vous faire un autre essai ? »
 
 Nitro hocha aussitôt la tête.
 
-« Bien sûr ! Cette fois, je vais battre un nouveau record. »
+« Bien sûr ! Cette fois, je vais établir un nouveau record. »
 
 Mme Elena ne répondit pas tout de suite. Elle modifia quelques conditions de l'essai : elle plaça un petit bloc de pierre sur le pont, régla la surface pour qu'elle offre moins de frottement et ajouta un colis de marchandises au véhicule.
 
@@ -164,7 +164,7 @@ Rien n'était cassé. Seul le colis avait bougé de sa place.
 
 Nitro resta immobile.
 
-« Hein... La fois précédente, il ne s'était rien passé ? »
+« Hein... Pourtant, la première fois, tout s’était bien passé ! »
 
 Byte regarda son carnet :
 
@@ -280,13 +280,13 @@ Carbo rit :
 
 Nitro réfléchit :
 
-« Grâce à... au pont, qui était de bonne humeur ce jour-là ! »
+« Grâce à... au pont, qui était de bonne humeur tout à l’heure ! »
 
 Oxy éclata de rire :
 
 « Les ponts aussi ont leurs bons et leurs mauvais jours ? »
 
-« Bien sûr ! Aujourd'hui, il n'avait pas envie de coopérer avec moi ! »
+« Bien sûr ! Ensuite, il n’a plus voulu coopérer avec moi ! »
 
 Byte regarda son carnet :
 
@@ -360,4 +360,4 @@ Prendre un risque n'est pas toujours une erreur : choisir le chemin court peut �
 
 ## 06 · Pour aller plus loin
 
-Lisez aussi [Chance](/fr/wiki/good-luck/), [Malchance](/fr/wiki/bad-luck/) et [Relatif](/fr/wiki/relative/) dans le Wiki CarboEvera. La série Chance – Malchance : épisode 01 [Nitro et le jour où l'univers s'est mis en colère](/fr/observatory/story-001/), épisode 02 [Carbo et le vaisseau égaré](/fr/observatory/story-002/), épisode 03 [Une victoire inattendue](/fr/observatory/an-unexpected-victory/). Les concepts de risque, de probabilité, de biais de résultat et de maîtrise sont prévus comme articles Wiki à part entière.
+Lisez aussi [Chance](/fr/wiki/good-luck/), [Malchance](/fr/wiki/bad-luck/) et [Relatif](/fr/wiki/relative/) dans le Wiki CarboEvera. La série Chance – Malchance : épisode 01 [Nitro et le jour où l’univers s’est fâché](/fr/observatory/story-001/), épisode 02 [Carbo et le vaisseau qui s’est égaré](/fr/observatory/story-002/), épisode 03 [Une victoire inattendue](/fr/observatory/an-unexpected-victory/). Les concepts de risque, de probabilité, de biais de résultat et de maîtrise sont prévus comme articles Wiki à part entière.

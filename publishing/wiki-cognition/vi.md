@@ -29,7 +29,7 @@ Ví dụ:
 
 - Một sinh vật tiếp nhận tín hiệu hóa học trong môi trường và thay đổi hoạt động sinh học để đáp ứng.
 - Một con vật nhận biết âm thanh, ghi nhớ vị trí nguồn thức ăn và thay đổi hành vi dựa trên kinh nghiệm.
-- Một con người quan sát bầu trời, ghi nhận sự chuyển động của các thiên thể, xây dựng giả thuyết và sử dụng toán học để kiểm tra mô hình.
+- Một người quan sát bầu trời, ghi nhận sự chuyển động của các thiên thể, xây dựng giả thuyết và sử dụng toán học để kiểm tra mô hình.
 - Một nhà khoa học sử dụng kính thiên văn để thu nhận dữ liệu về một thiên hà ở rất xa, sau đó phân tích tín hiệu để suy luận về những quá trình không thể quan sát trực tiếp.
 
 Những trường hợp trên có mức độ và cơ chế khác nhau, nhưng cùng cho thấy vai trò của sự tương tác giữa hệ thống và môi trường trong việc hình thành thông tin và điều chỉnh hoạt động.
@@ -136,7 +136,7 @@ Khi một hệ thống có khả năng tạo ra những bản sao hoặc thế h
 
 Từ đó, tiến hóa sinh học có thể bắt đầu và mở ra lịch sử đa dạng hóa của sự sống.
 
-Điều quan trọng đối với bài Nhận thức là: **sự sống tạo ra một dạng tổ chức mới của vật chất, trong đó các quá trình tiếp nhận tín hiệu, điều hòa và đáp ứng môi trường có vai trò gắn liền với việc duy trì hệ thống sống.**
+Để hiểu nhận thức, cần lưu ý một điều: **sự sống tạo ra một dạng tổ chức mới của vật chất, trong đó các quá trình tiếp nhận tín hiệu, điều hòa và đáp ứng môi trường có vai trò gắn liền với việc duy trì hệ thống sống.**
 
 Đây là nền tảng sinh học quan trọng để nghiên cứu sự xuất hiện của những năng lực nhận thức sơ khai.
 
@@ -1380,7 +1380,7 @@ Chủ nghĩa duy lý nhấn mạnh vai trò của lý trí trong việc hình th
 
 Descartes, Spinoza và Leibniz là những nhân vật tiêu biểu trong lịch sử duy lý cận đại, dù quan điểm của họ không hoàn toàn giống nhau.
 
-Duy lý cho thấy con người có thể sử dụng suy luận, diễn dịch và những nguyên tắc tư duy để phát triển hiểu biết vượt khỏi những gì được quan sát trực tiếp.
+Chủ nghĩa duy lý cho thấy con người có thể sử dụng suy luận, diễn dịch và những nguyên tắc tư duy để phát triển hiểu biết vượt khỏi những gì được quan sát trực tiếp.
 
 Giới hạn là suy luận không tự động đảm bảo kết luận đúng nếu tiền đề hoặc giả định không phù hợp với hiện thực.
 
@@ -1770,7 +1770,7 @@ Các vấn đề còn tranh luận bao gồm:
 - Khả năng nhận thức của hệ thống nhân tạo.
 - Tiêu chí xác định một hệ thống có hiểu biết hay chỉ mô phỏng hành vi hiểu biết.
 
-Những vấn đề này cần được trình bày theo trạng thái bằng chứng và quan điểm của từng lĩnh vực.
+Với mỗi vấn đề, mức độ bằng chứng và quan điểm của từng lĩnh vực còn khác nhau.
 
 ### 17.5. Những vấn đề cần được nghiên cứu trong các thuật ngữ riêng
 
@@ -1936,7 +1936,7 @@ Mục tiêu không phải tạo ra một hệ thống thuật ngữ bất biến
 | CLASSIFICATION | Phân loại | Tổ chức đối tượng theo tiêu chí |
 | MODEL | Mô hình | Biểu diễn có chọn lọc đối tượng và quan hệ |
 
-### Các thuật ngữ cần phát triển thành bài Wiki riêng
+### Những thuật ngữ có phạm vi riêng
 
 - INFORMATION — Thông tin.
 - SENSATION — Cảm giác.
@@ -1948,7 +1948,7 @@ Mục tiêu không phải tạo ra một hệ thống thuật ngữ bất biến
 - KNOWLEDGE — Tri thức.
 - TRUTH — Chân lý.
 
-Các thuật ngữ này cần có định nghĩa và phạm vi riêng để tránh việc bài Nhận thức trở thành một hệ thống bao trùm quá nhiều nội dung không cùng cấp độ.
+Mỗi thuật ngữ này có định nghĩa và phạm vi riêng. Bài Nhận thức chỉ nêu mối liên hệ giữa chúng, không trình bày thay.
 
 ---
 

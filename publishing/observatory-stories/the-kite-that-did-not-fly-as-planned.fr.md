@@ -8,7 +8,7 @@ Nitro annonça avec enthousiasme :
 
 Byte sortit aussitôt du papier, une règle et un crayon :
 
-— Il faut concevoir avec soin. Le cerf-volant doit être équilibré, l'armature solide, la ficelle assez longue. Je vais tout calculer !
+— Il faut bien le concevoir. Le cerf-volant doit être équilibré, l'armature solide, la ficelle assez longue. Je vais tout calculer !
 
 Oxy choisit des papiers aux couleurs éclatantes pour la décoration. Gravix se chargea de tenir la bobine de ficelle.
 
@@ -44,9 +44,9 @@ Gravix tira sur la bobine :
 
 Le groupe essaya de courir. L'un courait devant, l'autre tenait la ficelle derrière. Certains cerfs-volants montèrent quelques secondes, puis vacillèrent et retombèrent.
 
-Nitro, essoufflé :
+Nitro était essoufflé :
 
-— Ce n'est pas juste ! Nous avons préparé si longtemps !
+— Ce n'est pas juste ! Nous nous sommes préparés si longtemps !
 
 Carbo regarda le ciel :
 
@@ -54,7 +54,7 @@ Carbo regarda le ciel :
 
 À ce moment, Maman Hydra arriva.
 
-— Quelle difficulté avez-vous rencontrée ?
+— Que se passe-t-il, les enfants ?
 
 Byte lui raconta tout le plan et le résultat décevant.
 
@@ -70,7 +70,7 @@ Carbo répondit :
 
 — Et ces choses étaient-elles en votre pouvoir ?
 
-— Oui ! — répondit Byte. — Nous pouvions les faire et les vérifier nous-mêmes.
+— Oui ! répondit Byte. Nous pouvions les faire et les vérifier nous-mêmes.
 
 Maman Hydra leva les yeux vers la cime immobile des arbres :
 
@@ -84,17 +84,17 @@ Nitro dit :
 
 Maman Hydra rit aussi :
 
-— Cela me rappelle un dicton que les anciens citent souvent : **« L'homme propose, le Ciel dispose »** — *Mưu sự tại nhân, thành sự tại thiên*.
+— Cela me rappelle un vieux dicton : **« L'homme propose, le Ciel dispose »** — *Mưu sự tại nhân, thành sự tại thiên*.
 
 Carbo demanda, curieux :
 
 — Qu'est-ce que cela veut dire, Maman ?
 
-— « L'homme propose » signifie que les humains peuvent réfléchir, planifier et essayer de faire ce qu'ils souhaitent. « Le Ciel dispose » nous rappelle que le résultat ne dépend pas toujours seulement de l'effort humain. Parfois, il est aussi façonné par des conditions que nous ne pouvons pas décider.
+— « L'homme propose » signifie que les humains peuvent réfléchir, planifier et essayer de faire ce qu'ils souhaitent. « Le Ciel dispose » nous rappelle que le résultat ne dépend pas toujours seulement de l'effort humain. Parfois, il est aussi façonné par des conditions qui ne dépendent pas de nous.
 
 Nitro réfléchit un moment, puis demanda :
 
-— Alors si tout dépend du vent, nous n'avons qu'à attendre assis ?
+— Alors si tout dépend du vent, il ne nous reste qu’à attendre ?
 
 Maman Hydra secoua la tête :
 
@@ -102,13 +102,13 @@ Maman Hydra secoua la tête :
 
 Byte regarda de nouveau son cerf-volant :
 
-— Alors certaines choses, nous pouvons les faire activement, et d'autres, il faut attendre les bonnes conditions ?
+— Alors, il y a des choses que nous pouvons faire nous-mêmes, et d’autres pour lesquelles il faut attendre les bonnes conditions ?
 
-— Exactement ! — répondit Maman Hydra. — Les humains ne peuvent pas tout contrôler, mais ils peuvent apprendre à mieux se préparer et à s'adapter quand les circonstances changent.
+— Exactement ! répondit Mère Hydra. Les humains ne peuvent pas tout contrôler, mais ils peuvent apprendre à mieux se préparer et à s'adapter quand les circonstances changent.
 
 Carbo leva les yeux vers les nuages qui dérivaient :
 
-— Je comprends ! Nous pouvons faire un très bon cerf-volant, mais nous ne pouvons pas obliger le ciel à avoir du vent. S'il ne peut pas voler aujourd'hui, nous pouvons réessayer un autre jour.
+— Je comprends ! Nous pouvons faire un très bon cerf-volant, mais nous ne pouvons pas commander au vent. S'il ne peut pas voler aujourd'hui, nous pouvons réessayer un autre jour.
 
 Nitro se leva aussitôt :
 
@@ -122,13 +122,13 @@ Tout le groupe éclata de rire.
 
 Maman Hydra regarda les cerfs-volants posés sur la pelouse :
 
-— Souvenez-vous : planifier et essayer, c'est notre part. Et quand les circonstances ne se déroulent pas comme prévu, trouvez calmement un moyen de vous adapter. Parfois, savoir changer au bon moment fait partie du succès.
+— Souvenez-vous : planifier et essayer, cela dépend de nous. Et quand les choses ne se passent pas comme prévu, trouvez calmement un moyen de vous adapter. Parfois, savoir changer au bon moment fait partie du succès.
 
 Carbo enroula soigneusement la ficelle de son cerf-volant :
 
 — Demain, nous réessaierons !
 
-Le ciel était toujours bleu, les nuages dérivaient toujours tranquillement. Le concours d'aujourd'hui ne s'était pas déroulé comme prévu, mais le groupe venait de découvrir quelque chose de nouveau : tout n'est pas à portée de main, et c'est exactement pourquoi il faut apprendre à préparer, observer et s'adapter.
+Le ciel était toujours bleu, les nuages dérivaient toujours tranquillement. Le concours d'aujourd'hui ne s'était pas déroulé comme prévu, mais le groupe venait de découvrir quelque chose de nouveau : tout n'est pas à portée de main, et c'est exactement pourquoi il faut apprendre à se préparer, à observer et à s’adapter.
 
 ## 02 · La question centrale
 
@@ -146,17 +146,17 @@ La matinée calme était-elle de la [malchance](/fr/wiki/bad-luck/), ou simpleme
 
 ## 05 · Le dicton « L'homme propose, le Ciel dispose »
 
-Le dicton s'est largement répandu par le roman *Les Trois Royaumes* : au chapitre 103, Zhuge Liang piège Sima Yi dans la vallée de Shangfang par une embuscade de feu, la pluie tombe et éteint les flammes, et il soupire : « L'homme propose, le Ciel dispose ; on ne peut pas le forcer » [2]. Précisons : c'est une allusion littéraire, pas un événement historique vérifié — la chronique historique *Chroniques des Trois Royaumes* ne contient pas cette embuscade [2]. La valeur du dicton tient à l'expérience qu'il distille, non à la factualité de l'anecdote.
+Le dicton s'est largement répandu par le roman *Les Trois Royaumes* : au chapitre 103, Zhuge Liang piège Sima Yi dans la vallée de Shangfang par une embuscade de feu, la pluie tombe et éteint les flammes, et il soupire : « L'homme propose, le Ciel dispose ; on ne peut pas le forcer » [2]. Précisons : c'est une allusion littéraire, pas un événement historique vérifié — la chronique historique *Chroniques des Trois Royaumes* ne contient pas cette embuscade [2]. La valeur du dicton tient à l’expérience qu’il condense, non à la véracité de l’anecdote.
 
 ## 06 · La limite : ce que l'histoire ne prouve pas
 
-- **Ne pas attendre la chance assis.** « Le Ciel dispose » ne signifie pas attendre sans rien faire : le groupe observe encore, change le moment et consulte les prévisions — c'est la part humaine.
+- **Ne pas attendre la chance les bras croisés.** « Le Ciel dispose » ne signifie pas attendre sans rien faire : le groupe observe encore, change le moment et consulte les prévisions — c'est la part humaine.
 - **Ne pas blâmer le Ciel.** Un plan manqué peut aussi venir d'une mauvaise préparation ; avant d'invoquer des conditions hors de portée, vérifiez votre part, comme Byte a vérifié l'armature.
 - **S'adapter n'est pas abandonner.** Déplacer le concours à un autre jour ajuste les conditions ; cela n'abandonne pas le but.
 
 ## 07 · Réflexion
 
-Le cerf-volant sur l'herbe ne prouve ni que le groupe a mal fait, ni que l'effort est inutile. Il montre seulement la frontière : quelle part est la nôtre, et quelle part appartient au ciel de ce jour-là. Dans ce que vous faites, quelle est « l'armature » que vous contrôlez, quel est le « vent » que vous pouvez seulement observer et attendre — et comment changerez-vous le plan tant que le vent n'est pas venu ?
+Le cerf-volant sur l'herbe ne prouve ni que le groupe s’y est mal pris, ni que l'effort est inutile. Il montre seulement la frontière : quelle part est la nôtre, et quelle part appartient au ciel de ce jour-là. Dans ce que vous faites, quelle est « l'armature » que vous contrôlez, quel est le « vent » que vous pouvez seulement observer et attendre — et comment changerez-vous le plan tant que le vent n'est pas venu ?
 
 ## 08 · Explorer plus loin
 

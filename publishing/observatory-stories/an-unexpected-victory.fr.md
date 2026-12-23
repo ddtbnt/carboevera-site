@@ -1,6 +1,6 @@
 ## 01 · L'histoire
 
-*« Chó ngáp phải ruồi » — un coup de chance inattendu : une victoire inattendue.*
+*« Un chien bâille et attrape une mouche » — un coup de chance inattendu : une victoire inattendue.*
 
 À la fête de la science de l'observatoire, il y avait un stand de jeu toujours plein de monde. Sur la table, cinq boîtes identiques. L'une contenait un vrai morceau de météorite, les quatre autres de simples pierres. Chaque joueur ne pouvait choisir qu'une seule boîte. Celui qui trouvait la bonne recevait un badge spécial.
 
@@ -46,15 +46,15 @@ Carbo resta bouche bée :
 
 Nitro regarda la boîte, puis Carbo. Il secoua la tête :
 
-— Oh là là ! Chó ngáp phải ruồi !
+— Oh là là ! Un chien bâille et attrape une mouche !
 
 Carbo se retourna d'un coup :
 
 — Tu viens de me traiter de chien, là ?
 
-— Je disais un proverbe ! « Chó ngáp phải ruồi », c'est avoir un coup de chance inattendu, réussir sans rien calculer.
+— Je disais un proverbe ! « Un chien bâille et attrape une mouche », c’est avoir un coup de chance inattendu, réussir sans rien calculer.
 
-Carbo regarda le morceau de météorite, puis essaya de bâiller encore une fois.
+Carbo regarda le morceau de météorite, puis essaya de bâiller à son tour.
 
 Nitro fronça les sourcils :
 
@@ -76,7 +76,7 @@ Byte referma son carnet :
 
 — Pas de deuxième échantillon. Pas assez de données pour conclure.
 
-— Ne jette pas une douche froide comme ça ! dit Carbo, puis il accrocha joyeusement le badge à sa chemise.
+— Ne gâche pas mon plaisir ! dit Carbo, puis il accrocha joyeusement le badge à sa chemise.
 
 L'oncle Tùng regarda le badge :
 
@@ -184,11 +184,11 @@ Carbo regarda l'échantillon numéro trois :
 
 L'oncle Tùng prit le deuxième échantillon et le fit tourner doucement dans sa main :
 
-— Cela me rappelle les devins qui examinent un éléphant.
+— Cela me rappelle les devins aveugles et l’éléphant.
 
-Carbo, curieux, demanda :
+Curieux, Carbo demanda :
 
-— Quel rapport entre des devins qui examinent un éléphant et des pierres ?
+— Quel rapport entre des devins, un éléphant et des pierres ?
 
 — Certains ne touchent qu'une partie de l'éléphant et affirment que l'éléphant ressemble à un éventail ; d'autres touchent un autre endroit et disent qu'il ressemble à un pilier. Chacun a une partie de l'information, mais chacun croit tout savoir.
 
@@ -250,7 +250,7 @@ Carbo hocha la tête :
 
 Byte referma son carnet :
 
-— Cette phrase mérite davantage d'être notée que ton bâillement.
+— Voilà une phrase qui mérite plus d’être notée que ton bâillement.
 
 L'oncle Tùng regarda tout le groupe :
 
@@ -258,13 +258,13 @@ L'oncle Tùng regarda tout le groupe :
 
 Nitro passa un bras autour des épaules de Carbo :
 
-— Allez, allons manger du gâteau. Qui sait, aujourd'hui tu auras encore de la chance.
+— Allez, on va manger du gâteau. Qui sait, aujourd'hui tu auras encore de la chance.
 
 Carbo se leva aussitôt :
 
 — Allons-y ! Cette fois, je ne choisirai pas au hasard. Je vais observer quel gâteau est le plus gros.
 
-— Pour ça, pas besoin de faire des recherches ! éclata de rire Oxy.
+— Pour ça, pas besoin de faire des recherches ! s’esclaffa Oxy.
 
 Byte marchait en dernier, son carnet toujours à la main :
 
@@ -280,7 +280,7 @@ Tout le groupe quitta le stand en riant. Carbo portait toujours son badge sur sa
 
 Une personne qui obtient un bon résultat grâce à la chance est-elle forcément compétente ? Et une personne qui échoue manque-t-elle forcément de capacité ?
 
-## 03 · Ce que dit « Chó ngáp phải ruồi »
+## 03 · Ce que dit « Un chien bâille et attrape une mouche »
 
 Le proverbe désigne un bon résultat qui arrive de façon inattendue, presque sans calcul ni capacité. Carbo choisit l'une de cinq boîtes identiques : s'il choisit complètement au hasard, sa chance de tomber juste est d'une sur cinq. Réussir une fois montre que le résultat a eu lieu, mais ne montre pas encore une méthode — car Carbo ne sait pas pourquoi cette boîte était la bonne, et le choix suivant repart de zéro.
 
@@ -290,7 +290,7 @@ C'est l'histoire 03 d'une série de cinq sur La chance – La malchance. L'histo
 
 - **Gagner par chance ne prouve pas qu'on est compétent :** le badge dit « Explorateur chanceux », pas « Spécialiste du choix de boîtes ». Pour savoir qui choisit bien les boîtes, il faut observer de nombreux choix et les raisons derrière chacun d'eux.
 - **Échouer ne prouve pas qu'on est incapable :** Nitro pèse, observe, essaie l'aimant et donne une raison — mais il se trompe quand même, parce qu'un seul indice (les grains métalliques, la réaction magnétique) ne suffit pas pour conclure. La démarche peut aller dans la bonne direction alors que le résultat rate quand même.
-- **Une partie de l'information n'est pas le tout :** comme les devins qui examinent un éléphant, voir un indice puis affirmer est précipité. L'indice aide à poser une question ; vérifier davantage aide à répondre.
+- **Une partie de l'information n'est pas le tout :** comme les devins aveugles devant l’éléphant, voir un indice puis affirmer est précipité. L'indice aide à poser une question ; vérifier davantage aide à répondre.
 
 Juger une personne uniquement d'après le résultat final — louer le gagnant comme compétent, blâmer le perdant comme incapable —, c'est laisser de côté la part de hasard et la part du processus. Il est plus juste de demander : que savait-elle, qu'a-t-elle fait, et le résultat peut-il se répéter ?
 
@@ -300,4 +300,4 @@ Reconnaître qu'on a eu de la chance ne signifie pas qu'il faille refuser la joi
 
 ## 06 · Explorer plus loin
 
-Lire aussi [La chance](/fr/wiki/good-luck/), [La malchance](/fr/wiki/bad-luck/) et [Relatif](/fr/wiki/relative/) dans le Wiki CarboEvera. La série La chance – La malchance : histoire 01 [Nitro et le jour où l'univers s'est mis en colère](/fr/observatory/story-001/), histoire 02 [Carbo et le bateau égaré](/fr/observatory/story-002/). Les concepts de hasard, de probabilité, de biais de résultat et d'attribution sont prévus comme de futurs articles du Wiki.
+Lire aussi [La chance](/fr/wiki/good-luck/), [La malchance](/fr/wiki/bad-luck/) et [Relatif](/fr/wiki/relative/) dans le Wiki CarboEvera. La série La chance – La malchance : histoire 01 [Nitro et le jour où l’univers s’est fâché](/fr/observatory/story-001/), histoire 02 [Carbo et le vaisseau qui s’est égaré](/fr/observatory/story-002/). Les concepts de hasard, de probabilité, de biais de résultat et d'attribution sont prévus comme de futurs articles du Wiki.

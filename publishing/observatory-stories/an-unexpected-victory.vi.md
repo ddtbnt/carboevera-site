@@ -164,7 +164,7 @@ Chú Tùng xem kết quả:
 
 — Vậy chúng ta kiểm tra tiếp nhé.
 
-Ông đưa mẫu đá đến thiết bị phân tích. Một lúc sau, kết quả hiện ra: mẫu thứ hai có nguồn gốc từ Trái Đất.
+Chú đưa mẫu đá đến thiết bị phân tích. Một lúc sau, kết quả hiện ra: mẫu thứ hai có nguồn gốc từ Trái Đất.
 
 Nitro nhìn màn hình:
 
@@ -212,7 +212,7 @@ Byte ngẩng lên:
 
 Lần này đến cả chú Tùng cũng phải bật cười.
 
-Ông đưa cả nhóm sang mẫu thứ tư. Mẫu này có lớp vỏ nóng chảy, thường hình thành khi vật thể đi qua khí quyển. Các thông tin thành phần đi kèm cũng phù hợp với một mẫu thiên thạch.
+Chú đưa cả nhóm sang mẫu thứ tư. Mẫu này có lớp vỏ nóng chảy, thường hình thành khi vật thể đi qua khí quyển. Các thông tin thành phần đi kèm cũng phù hợp với một mẫu thiên thạch.
 
 — Đây mới là mẫu cần tìm — chú Tùng nói.
 

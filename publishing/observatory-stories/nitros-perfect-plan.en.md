@@ -10,7 +10,7 @@ One path looped around in a wide arc — easy to travel, but slow. The other was
 
 Nitro stood in front of the terrain model, hands on hips, looking thoroughly confident.
 
-“The long way round is for people who like going the long way round. I'm taking the steep bridge!”
+“The long way around is for people who like going the long way around. I'm taking the steep bridge!”
 
 Oxy bent down to examine the bridge.
 
@@ -142,11 +142,11 @@ Carbo tilted his head:
 
 “But the conditions aren't the same as last time, are they?”
 
-Nitro was growing impatient. He didn't want to waste time checking. If he took the long way round, another team might overtake them. If he took the steep bridge, he still had a chance of keeping the best score.
+Nitro was growing impatient. He didn't want to waste time checking. If he took the long way around, another team might overtake them. If he took the steep bridge, he still had a chance of keeping the best score.
 
 “All or nothing!” Nitro declared. “I'm still taking the steep bridge!”
 
-Oxy shook his head:
+Oxy shook her head:
 
 “You can choose the hard route. But you should at least know what you're gambling on.”
 
@@ -164,7 +164,7 @@ Nothing was broken. Only the cargo had shifted out of place.
 
 Nitro stood still.
 
-“Huh... Nothing went wrong last time?”
+“Huh... It was fine last time!”
 
 Byte looked at the notebook:
 
@@ -280,13 +280,13 @@ Carbo laughed:
 
 Nitro thought it over:
 
-“By... the bridge being in an easy-going mood that day!”
+“By... the bridge being in an easygoing mood earlier!”
 
 Oxy burst out laughing:
 
 “Do bridges have good days and bad days too?”
 
-“Of course! Today it didn't feel like cooperating with me!”
+“Of course! Then it stopped cooperating with me!”
 
 Byte looked at the notebook:
 
@@ -294,7 +294,7 @@ Byte looked at the notebook:
 
 Nitro sighed:
 
-“You really won't let anyone enjoy a moment in full, will you!”
+“You really can't let anyone enjoy the moment, can you?”
 
 Ms. Elena looked at the whole group:
 
@@ -356,8 +356,8 @@ This is part 04 in the five-part Luck – Bad Luck series. Part 03 asked whether
 
 ## 05 · Limits
 
-Taking a risk is not always wrong: choosing the short route can be reasonable if the risks have been identified, weighed, and can be responded to. Conversely, preparing carefully does not guarantee success either — it only helps us know which risks we are accepting and what to do when things don't go as expected. Luck can get us to the finish once; understanding and preparation help us know how to keep going the next times.
+Taking a risk is not always wrong: choosing the short route can be reasonable if the risks have been identified, weighed, and can be responded to. Conversely, preparing carefully does not guarantee success either — it only helps us know which risks we are accepting and what to do when things don't go as expected. Luck can get us to the finish once; understanding and preparation help us know how to keep going after that.
 
 ## 06 · Explore Further
 
-Read more about [Good Luck](/en/wiki/good-luck/), [Bad Luck](/en/wiki/bad-luck/), and [Relative](/en/wiki/relative/) in the CarboEvera Wiki. The Luck – Bad Luck series: part 01 [Nitro and the Day the Universe Lost Its Temper](/en/observatory/story-001/), part 02 [Carbo and the Lost Ship](/en/observatory/story-002/), part 03 [An Unexpected Victory](/en/observatory/an-unexpected-victory/). The concepts of risk, probability, outcome bias, and control are planned as their own Wiki articles.
+Read more about [Good Luck](/en/wiki/good-luck/), [Bad Luck](/en/wiki/bad-luck/), and [Relative](/en/wiki/relative/) in the CarboEvera Wiki. The Luck – Bad Luck series: part 01 [Nitro and the Day the Universe Got Mad](/en/observatory/story-001/), part 02 [Carbo and the Ship That Lost Its Way](/en/observatory/story-002/), part 03 [An Unexpected Victory](/en/observatory/an-unexpected-victory/). The concepts of risk, probability, outcome bias, and control are planned as their own Wiki articles.

@@ -20,7 +20,7 @@ Gravix stepped forward from behind:
 
 "You're all wrong! Look at that shadow — it clearly looks like a dragon!"
 
-The group began to argue. Everyone was sure they had seen it right.
+The group began to argue. Everyone was sure they were right.
 
 Carbo did not rush to agree with anyone. He looked at the wall, then around the garden.
 
@@ -28,7 +28,7 @@ Carbo did not rush to agree with anyone. He looked at the wall, then around the 
 
 Just then, Mother Hydra came out.
 
-"What interesting thing are you exploring?"
+"What are you exploring that's so interesting?"
 
 Nitro quickly told her. Mother Hydra looked at the shadow and asked:
 
@@ -80,7 +80,7 @@ Mother Hydra asked gently:
 
 Carbo looked at the branch in his hand, then at the wall:
 
-"I think not yet! Each person may have noticed something real, but relying on one small part does not guarantee understanding the whole."
+"I don't think so! Each person may have noticed something real, but knowing one small part doesn't mean you understand the whole."
 
 "You have noticed something very interesting," Mother Hydra said. "But I am still curious: next time you meet a situation where everyone sees things differently, what will you do?"
 
@@ -112,7 +112,7 @@ Why does the same shadow look like a different creature to each viewer — and h
 
 The friends did three different things without distinguishing them: **observation** (a dark region of strange shape — everyone was right), **interpretation** (it looks like a monster, a bird, a tree, a dragon — everyone differed) and **belief** ("it clearly is a dragon!"). The argument arose at the third layer, while the evidence existed only at the first. Mother Hydra did not argue about the dragon; she asked about the shadow's cause, bringing the group back to observation and testing.
 
-Vision does not record images like a camera; it constantly matches them against known patterns, especially faces and living creatures. Seeing faces or familiar forms in inanimate objects is *pareidolia*: illusory faces activate the brain's face-processing regions much like real faces in the first moments [2][3]. The garden shadow had no face, but the principle is similar: an ambiguous shape, a soft edge, missing information — and the brain fills the gap with the nearest pattern experience suggests. Each reading says something about the viewer, not only about the shadow. The limit matters: pareidolia is studied experimentally with illusory faces, and stretching it to explain every mistaken identity is an overextension. Fast pattern recognition is a feature, not a flaw; it simply needs checking when the conclusion matters. Expectation too: in an optics lesson, most would say "branch" at once.
+Vision does not record images like a camera; it constantly matches them against known patterns, especially faces and living creatures. Seeing faces or familiar forms in inanimate objects is *pareidolia*: illusory faces activate the brain's face-processing regions much like real faces in the first moments [2][3]. The garden shadow had no face, but the principle is similar: an ambiguous shape, a soft edge, missing information — and the brain fills the gap with the nearest pattern experience suggests. Each reading says something about the viewer, not only about the shadow. The limit matters: pareidolia is studied experimentally with illusory faces, and stretching it to explain every mistaken identity is an overextension. Fast pattern recognition is a feature, not a flaw; it simply needs checking when the conclusion matters. Expectation matters too: in an optics lesson, most would say "branch" at once.
 
 ## 05 · Philosophical and Cultural Perspectives
 
@@ -143,7 +143,7 @@ Next time you are certain you are seeing something — on a wall, online, or in 
 - [Absolute](/en/wiki/absolute/) — what is stable and testable within a defined scope.
 - [Good](/en/wiki/good/) and [Bad](/en/wiki/bad/) — the evaluation a viewer assigns to the same event.
 - [Good Luck](/en/wiki/good-luck/) and [Bad Luck](/en/wiki/bad-luck/) — when an outcome is judged by a subject's needs and circumstances.
-- Planned concepts, no Wiki article yet: Objectivity, Subjectivity, Perception, Pareidolia, Sampling Bias, Inductive Reasoning.
+- Planned concepts, no Wiki article yet: perception, pareidolia, sampling bias, inductive reasoning.
 
 ## References
 

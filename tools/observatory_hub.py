@@ -21,6 +21,7 @@ from pathlib import Path
 from observatory_registry import DOMAINS, CONCEPT_SLUG, CONCEPT_LABEL, shard_records, manifest
 
 E = lambda s: html.escape(str(s), quote=True)
+LEARN_LABEL = {"vi": "Học", "en": "Learn", "fr": "Apprendre"}
 BASE = "https://carboevera.com"
 THEMES = {
     "vi": {"accumulation": "Tích lũy", "adaptation": "Thích nghi", "change": "Thay đổi", "control": "Kiểm soát",
@@ -72,7 +73,7 @@ L = {
      "Explication — quels concepts, mécanismes et conditions aident ?","Limite — qu'est-ce qui reste à prouver ?"),
    boundary_text="Cette histoire ouvre une question ; elle ne prouve pas à elle seule une règle universelle.",
    planned="concept prévu, pas encore d'article Wiki", minutes="min de lecture", review="édition courte en relecture",
-   fr_note="Les autres histoires sont en cours de traduction française.", domains="Six fenêtres sur la vie quotidienne", eyebrow="Observatoire CarboEvera", popular="Populaire :", search_h="Recherche et filtres", f_domain="Domaine", f_theme="Thème", f_concept="Concept Wiki", f_type="Type", f_status="Statut", f_sort="Tri", reset="Réinitialiser les filtres", sort_featured="À la une d'abord", sort_recent="Mises à jour récentes", sort_title="Titre A–Z", explore_lead="Parcourir par domaine. Une histoire appartient à chaque domaine qu'elle touche, avec un seul enregistrement canonique.", discovery="Parcours de découverte", discovery_lead="D'une histoire à un concept Wiki puis à Apprendre — suis une chaîne de liens.", recent="Mis à jour récemment", open="Lire l'histoire", updated="Mis à jour", type_story="Histoire", status_published="Publié", status_review="Édition courte en relecture", part1="Partie I · L'histoire", part2="Partie II · Explication et exploration", end_story="— Fin de l'histoire —", print_story="Imprimer / Télécharger l'histoire en PDF", print_note="Observatoire CarboEvera", note="Les histoires ouvrent des questions ; elles ne prouvent pas les conclusions d'avance : le Wiki définit, Apprendre et les laboratoires vérifient."),
+   fr_note="", domains="Six fenêtres sur la vie quotidienne", eyebrow="Observatoire CarboEvera", popular="Populaire :", search_h="Recherche et filtres", f_domain="Domaine", f_theme="Thème", f_concept="Concept Wiki", f_type="Type", f_status="Statut", f_sort="Tri", reset="Réinitialiser les filtres", sort_featured="À la une d'abord", sort_recent="Mises à jour récentes", sort_title="Titre A–Z", explore_lead="Parcourir par domaine. Une histoire appartient à chaque domaine qu'elle touche, avec un seul enregistrement canonique.", discovery="Parcours de découverte", discovery_lead="D'une histoire à un concept Wiki puis à Apprendre — suis une chaîne de liens.", recent="Mis à jour récemment", open="Lire l'histoire", updated="Mis à jour", type_story="Histoire", status_published="Publié", status_review="Édition courte en relecture", part1="Partie I · L'histoire", part2="Partie II · Explication et exploration", end_story="— Fin de l'histoire —", print_story="Imprimer / Télécharger l'histoire en PDF", print_note="Observatoire CarboEvera", note="Les histoires ouvrent des questions ; elles ne prouvent pas les conclusions d'avance : le Wiki définit, Apprendre et les laboratoires vérifient."),
 }
 CSS = """
 .obs-wrap{width:var(--ce-content-width);margin:0 auto;font-family:var(--ce-body-font);font-size:var(--ce-body-size);line-height:var(--ce-body-lh)}
@@ -231,7 +232,7 @@ def hub_page(out_site, lang, records):
         chain = [f'<a href="{r["i18n"][lang]["url"]}">{E(r["i18n"][lang]["title"])}</a>']
         chain += [f'<a href="/{lang}/wiki/{CONCEPT_SLUG[c]}/">{E(CONCEPT_LABEL[c][li])}</a>'
                   for c in cids if c in r["wiki_concepts"]]
-        chain.append(f'<a href="/{lang}/learn/">Learn</a>')
+        chain.append(f'<a href="/{lang}/learn/">{LEARN_LABEL[lang]}</a>')
         path_html += (f'<div class="cehub-path"><h3>{E(DOMAINS[r["primary_domain"]][lang][0])}</h3>'
                       f'<p>{" → ".join(chain)}</p></div>')
     recent = sorted(mine, key=lambda r: (r["updated"], r["id"]), reverse=True)[:4]
@@ -283,7 +284,7 @@ def hub_page(out_site, lang, records):
 <div class="cehub-disc">{disc_cards}</div>
 <h2 class="sec">{E(t['discovery'])}</h2><p class="sub">{E(t['discovery_lead'])}</p>
 <div class="cehub-paths">{path_html}</div>
-<p><a href="/{lang}/wiki/">Wiki →</a> · <a href="/{lang}/learn/">Learn →</a></p>
+<p><a href="/{lang}/wiki/">Wiki →</a> · <a href="/{lang}/learn/">{LEARN_LABEL[lang]} →</a></p>
 <h2 class="sec">{E(t['recent'])}</h2>
 <div class="cehub-grid obs-grid3">{recent_html}</div>
 <p style="color:var(--text-muted)">{E(t['note'])}</p>
@@ -442,7 +443,7 @@ function applyObs(){document.getElementById('obsArticle').style.fontSize=
 <h2>03 · {E(t['deeper'])}</h2>{layers}
 <h2>04 · {E(t['ideas'])}</h2><p>{concepts}</p>{planned}
 <h2>05 · {E(t['boundary'])}</h2><div class="obs-boundary"><p>{E(t['boundary_text'])}</p></div>
-<h2>06 · {E(t['explore'])}</h2><p>{concepts} · <a href="/{lang}/learn/">Learn</a> · <a href="/{lang}/wiki/">Wiki</a></p>
+<h2>06 · {E(t['explore'])}</h2><p>{concepts} · <a href="/{lang}/learn/">{LEARN_LABEL[lang]}</a> · <a href="/{lang}/wiki/">Wiki</a></p>
 </section><h3>{E(t['related'])}</h3><ul>{rel}</ul>
 <nav class="obs-nav">{nav}</nav></div></main>
 <script>let obsScale=parseFloat(localStorage.getItem('ce-obs-scale')||'1');

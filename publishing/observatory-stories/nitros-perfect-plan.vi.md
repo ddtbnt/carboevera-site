@@ -280,13 +280,13 @@ Carbo cười:
 
 Nitro ngẫm nghĩ:
 
-“Nhờ... chiếc cầu hôm đó dễ tính!”
+“Nhờ... chiếc cầu lúc nãy dễ tính!”
 
 Oxy bật cười:
 
 “Cầu cũng có ngày vui ngày buồn à?”
 
-“Chứ sao! Hôm nay nó không hợp tác với tớ!”
+“Chứ sao! Sau đó thì nó không chịu hợp tác với tớ nữa!”
 
 Byte nhìn vào cuốn sổ:
 

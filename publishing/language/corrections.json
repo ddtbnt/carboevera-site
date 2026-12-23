@@ -94,7 +94,13 @@
     "Từ để gọi tên": "Từ cần biết",
     "canonical registry record; article content inherited unchanged.": "bổ sung bản ghi khái niệm; nội dung bài không đổi.",
     "Học · Physics": "Vật lý",
-    "</a> hút các khối lượng. Gần Trái Đất mọi vật tăng tốc rơi khoảng 9,8 m/s²; sức cản không khí làm lông rơi chậm. Rơi ngang đủ nhanh sẽ thành <a": "</a> kéo các vật có khối lượng lại gần nhau. Gần mặt đất, mọi vật rơi với gia tốc khoảng 9,8 m/s²; chiếc lông rơi chậm vì sức cản không khí. Một vật bay ngang đủ nhanh sẽ rơi vòng quanh Trái Đất, tức là đi vào <a"
+    "</a> hút các khối lượng. Gần Trái Đất mọi vật tăng tốc rơi khoảng 9,8 m/s²; sức cản không khí làm lông rơi chậm. Rơi ngang đủ nhanh sẽ thành <a": "</a> kéo các vật có khối lượng lại gần nhau. Gần mặt đất, mọi vật rơi với gia tốc khoảng 9,8 m/s²; chiếc lông rơi chậm vì sức cản không khí. Một vật bay ngang đủ nhanh sẽ rơi vòng quanh Trái Đất, tức là đi vào <a",
+    "· kỷ Paleogen": "· Kỷ Paleogen",
+    "— kỷ Paleogen": "— Kỷ Paleogen",
+    "· kỷ Neogen": "· Kỷ Neogen",
+    "— kỷ Neogen": "— Kỷ Neogen",
+    "· kỷ Đệ Tứ": "· Kỷ Đệ Tứ",
+    "— kỷ Đệ Tứ": "— Kỷ Đệ Tứ"
   },
   "fr": {
     "Click a subject chip to open its pathway": "Touchez une matière pour ouvrir son parcours",
@@ -156,6 +162,7 @@
     "Canonical term:": "Terme canonique :",
     "Vietnamese term:": "Terme vietnamien :",
     "Status: Proposed": "Statut : proposition",
-    "Nous distinguons fait, modèle, hypothèse et fiction.": "Nous signalons ce qui relève du fait, du modèle, de l’hypothèse ou de la fiction."
+    "Nous distinguons fait, modèle, hypothèse et fiction.": "Nous signalons ce qui relève du fait, du modèle, de l’hypothèse ou de la fiction.",
+    "Il y a 4,54 à 4,0 milliards": "Il y a 4,6 à 4,0 milliards"
   }
 }

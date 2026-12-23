@@ -62,7 +62,7 @@ Một tiếng gió rít mạnh vang lên.
 
 Rồi mưa trút xuống.
 
-Cơn giông không kéo dài quá lâu, nhưng khi mọi người bước ra ngoài, khu vườn đã khác hẳn. Một phần mái nhà ươm bị bật tung. Nhiều khay cây đổ nghiêng, đất tràn ra lối đi. Một cây non lâu năm bị gãy ngang thân. Chiếc tủ gỗ đựng hạt giống bị nước mưa ngấm vào.
+Cơn giông không kéo dài quá lâu, nhưng khi mọi người bước ra ngoài, khu vườn đã khác hẳn. Một phần mái nhà ươm bị bật tung. Nhiều khay cây đổ nghiêng, đất tràn ra lối đi. Một cây bác chăm đã nhiều năm bị gãy ngang thân. Chiếc tủ gỗ đựng hạt giống bị nước mưa ngấm vào.
 
 Bác Henry đứng lặng trước chiếc tủ.
 
@@ -86,7 +86,7 @@ Nitro cúi xuống nhặt một chiếc khay vỡ.
 
 Bác Henry mỉm cười, nhưng nụ cười có vẻ mệt mỏi.
 
-— Thời tiết đâu có biết ai chăm sóc khu vườn tốt hay không đâu cháu.
+— Thời tiết đâu có biết ai chăm vườn tốt hay không hả cháu.
 
 Đúng lúc ấy, một người làm việc gần đó đi ngang qua, nhìn đống đổ nát rồi buột miệng:
 

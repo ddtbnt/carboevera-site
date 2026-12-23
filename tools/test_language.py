@@ -26,6 +26,11 @@ class Language(unittest.TestCase):
         bad = [name for pages in self.pages.values() for name, page in pages.items() if NESTED.search(page)]
         self.assertFalse(bad[:10])
 
+    def test_english_pages_use_american_spelling(self):
+        british = re.compile(r"\b(?:(?:kilo|centi)?metres?|centres?|behaviours?|colours?|favourable|recognised?|organised?|per cent)\b", re.I)
+        bad = [f"{name}: {m.group()}" for name, page in self.pages["en"].items() if (m := british.search(re.sub(r"<[^>]*>", " ", page)))]
+        self.assertFalse(bad[:10])
+
     def test_no_english_labels_in_vi_and_fr(self):
         bad = [f"{name}: {label}" for lang in ("vi", "fr") for name, page in self.pages[lang].items()
                for label in ENGLISH_LABELS if label in page]

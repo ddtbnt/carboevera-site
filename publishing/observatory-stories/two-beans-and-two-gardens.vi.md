@@ -18,7 +18,7 @@ Carbo suy nghĩ một lúc:
 
 — Nếu muốn biết điều kiện sống ảnh hưởng thế nào, chúng ta cần ghi lại những gì xảy ra ở mỗi chậu.
 
-Cả nhóm thống nhất mỗi ngày đều tưới nước theo kế hoạch đã đặt ra, quan sát và ghi chép sự thay đổi.
+Cả nhóm thống nhất mỗi ngày tưới nước theo kế hoạch, quan sát và ghi lại những thay đổi.
 
 Vài ngày sau, những mầm đậu đầu tiên xuất hiện.
 
@@ -86,7 +86,7 @@ Cả nhóm cẩn thận đưa cây đậu thứ hai sang một chiếc chậu c�
 
 Những ngày tiếp theo, cả nhóm đều đặn quan sát.
 
-Cây đậu không lập tức trở nên khỏe mạnh như cây bên cạnh. Nhưng sau một thời gian, nó bắt đầu xuất hiện những chiếc lá mới và thân cây cũng dần cứng cáp hơn.
+Cây đậu không lập tức trở nên khỏe mạnh như cây bên cạnh. Nhưng sau một thời gian, nó bắt đầu ra lá mới và thân cây cũng dần cứng cáp hơn.
 
 Nitro reo lên:
 
@@ -102,7 +102,7 @@ Carbo nhìn hai chậu cây:
 
 Mẹ Hydra gật đầu:
 
-— Đúng vậy. Vì thế, khi thấy một người hay một sự vật có kết quả khác biệt, chúng ta đừng vội kết luận rằng đó chỉ là do bản thân họ. Hãy thử tìm hiểu xem họ đang sống và phát triển trong những điều kiện nào.
+— Đúng vậy. Vì thế, khi thấy một người hay một sự vật có kết quả khác biệt, chúng ta đừng vội kết luận rằng nguyên nhân chỉ nằm ở bản thân họ. Hãy thử tìm hiểu xem họ đang sống và phát triển trong những điều kiện nào.
 
 Oxy nhìn hai chậu cây rồi hỏi:
 

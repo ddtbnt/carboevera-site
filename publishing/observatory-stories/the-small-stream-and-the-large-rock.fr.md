@@ -1,6 +1,6 @@
 ## 01 · L'histoire
 
-*Observatory · Stabilité, changement et conditions qui les entretiennent*
+*Observatoire · Stabilité, changement et conditions qui les entretiennent*
 
 Un après-midi, Carbo, Nitro, Byte, Oxy et Gravix jouaient près d'un petit ruisseau, non loin du jardin.
 
@@ -78,7 +78,7 @@ Carbo se pencha sur le ruisseau :
 
 Le tailleur de pierre sourit :
 
-« Tu observes plutôt bien ! »
+« Tu as le sens de l’observation ! »
 
 Oxy regarda la rainure et dit :
 
@@ -94,13 +94,13 @@ Nitro demanda aussitôt :
 
 Le tailleur de pierre secoua la tête :
 
-« Pas forcément. Si l'on fait sans arrêt quelque chose de la mauvaise manière, on peut seulement perdre du temps. Pour créer un changement, il faut une méthode adaptée, des conditions favorables et assez de temps entretenu. »
+« Pas forcément. Si l'on fait sans arrêt quelque chose de la mauvaise manière, on risque seulement de perdre son temps. Pour créer un changement, il faut une méthode adaptée, des conditions favorables et suffisamment de temps. »
 
 Byte ouvrit son carnet :
 
 « La répétition seule ne suffit donc pas. Il faut aussi vérifier si chaque essai produit vraiment un effet ? »
 
-« Exactement ! » dit le vieil homme. « Et parfois il faut de la patience, car les résultats n'apparaissent pas sous nos yeux. »
+« Exactement ! dit le vieil homme. Et parfois il faut de la patience, car les résultats n’apparaissent pas tout de suite. »
 
 Carbo regarda la pierre que le groupe avait placée sous le courant :
 

@@ -41,7 +41,7 @@ L = {
     "vi": Labels(
         "Phòng đọc", "Lộ trình đọc", "Lời tựa", "Tác giả giới thiệu câu chuyện và cách đọc cùng con. Bạn có thể bỏ qua để vào truyện ngay.",
         "Chương 1", "Đọc Chương 1", "Vào thẳng Chương 1 →", "Đọc tiếp chỗ dở", "Mục lục Tập 1",
-        "Chương 2 chưa phát hành. Mục lục sẽ có đường dẫn khi chương mới lên.",
+        "Chương 2 hiện chỉ có bản tiếng Anh. Mục lục sẽ có đường dẫn khi bản tiếng Việt phát hành.",
         "Bạn có thể đọc lời tựa trước, hoặc vào thẳng chương đầu của câu chuyện.",
         "Đọc bản đã phát hành. Có chế độ Cuộn, Lật trang và Tranh, cùng bản in cho gia đình.",
         "Xem bản đọc thử trước đây", "Bạn đã đến cuối Chương 1", "Đọc chú giải khoa học ↓",
@@ -53,7 +53,7 @@ L = {
     "en": Labels(
         "Reading room", "Reading path", "Preface", "Meet the story and find ideas for reading together. You can skip straight to the story.",
         "Chapter 1", "Read Chapter 1", "Skip to Chapter 1 →", "Resume Chapter 1", "Book 1 contents",
-        "Chapter 2 hasn’t been released yet. The link will appear in the book’s contents when it’s available.",
+        "Chapter 3 hasn’t been released yet. The link will appear in the book’s contents when it’s available.",
         "Start with the preface, or jump straight into the story.",
         "Read the published edition. Choose a scrolling, paged, or comic-style layout, or print a copy for your family.",
         "View the earlier preview", "You’ve reached the end of Chapter 1", "Read the science notes ↓",
@@ -65,7 +65,7 @@ L = {
     "fr": Labels(
         "Salle de lecture", "Parcours de lecture", "Préface", "Découvrez le récit et quelques idées pour lire en famille. Vous pouvez aussi passer directement à l’histoire.",
         "Chapitre 1", "Lire le chapitre 1", "Passer au chapitre 1 →", "Reprendre la lecture", "Sommaire du livre 1",
-        "Le chapitre 2 n’est pas encore publié. Le lien apparaîtra dans le sommaire dès sa parution.",
+        "Le chapitre 2 n’existe pour l’instant qu’en anglais. Le lien apparaîtra dans le sommaire dès la parution de la version française.",
         "Commencez par la préface ou entrez directement dans l’histoire.",
         "Lisez l’édition publiée. Choisissez le défilement, la lecture page par page ou le mode BD, ou imprimez le chapitre pour le lire en famille.",
         "Voir l’ancien extrait", "Vous êtes à la fin du chapitre 1", "Lire les notes scientifiques ↓",

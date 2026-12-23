@@ -1,6 +1,6 @@
 ## 01 · The Story
 
-*A lucky fluke – An unexpected victory.*
+*A dog yawns and catches a fly – An unexpected victory.*
 
 The science festival at the observatory had one game booth that was always crowded. On the table were five identical boxes. One contained a real piece of a meteorite, and the other four contained ordinary rocks. Each player could choose only one box. Anyone who found the right one would receive a special badge.
 
@@ -46,15 +46,15 @@ Carbo's mouth fell open:
 
 Nitro looked at the box, then at Carbo. He shook his head:
 
-— Good grief! A lucky fluke!
+— Good grief! A dog yawns and catches a fly!
 
 Carbo spun around:
 
-— Did you just call me lucky, or...?
+— Did you just call me a dog?
 
-— I'm talking about the saying! “A lucky fluke” means getting lucky out of nowhere — you didn't plan anything, and you still hit the mark.
+— I'm talking about the saying! “A dog yawns and catches a fly” means getting lucky out of nowhere: you didn't plan a thing, and you still hit the mark.
 
-Carbo looked at the piece of meteorite, then tried yawning once more.
+Carbo looked at the piece of meteorite, then tried a big yawn.
 
 Nitro frowned:
 
@@ -106,13 +106,13 @@ Oxy looked at him:
 
 Nitro raised an eyebrow:
 
-— Are you really planning to sit there with your mouth open, waiting for good luck to drop in?
+— Are you really planning to sit there with your mouth open, waiting for a fig to drop in?
 
 Carbo looked around:
 
-— Is there a tree like that around here?
+— Is there a fig tree around here?
 
-— No. But even if there were, I don't think the fruit would fly into your mouth on its own.
+— No. But even if there were, I don't think a fig would fly into your mouth on its own.
 
 Carbo grinned:
 
@@ -184,11 +184,11 @@ Carbo looked at rock sample number three:
 
 Uncle Tung picked up the second rock sample and turned it gently in his hand:
 
-— This reminds me of the blind men and the elephant.
+— This reminds me of the blind fortune-tellers and the elephant.
 
 Carbo was curious:
 
-— What do blind men and an elephant have to do with rocks?
+— What do fortune-tellers and an elephant have to do with rocks?
 
 — Some of them could only touch one part of the elephant and then insisted the elephant was like a fan, while others touched a different part and said it was like a pillar. Each person had part of the information, but each thought they knew everything.
 
@@ -196,11 +196,11 @@ Nitro looked at the magnet in his hand:
 
 — You mean I only saw that the magnet attracted it, so I was too quick to think it was a meteorite?
 
-— Exactly. One sign can help us ask a question, but it isn't enough to draw a conclusion. I don't want you to become a blind man examining rocks!
+— Exactly. One sign can help us ask a question, but it isn't enough to draw a conclusion. I don't want you turning into a rock fortune-teller!
 
 Carbo giggled:
 
-— So what if there were a blind man examining meteorites?
+— So what if there were a fortune-teller for meteorites?
 
 Nitro answered at once:
 
@@ -246,7 +246,7 @@ Oxy looked at him:
 
 Carbo nodded:
 
-— I get it now. Last time I chose correctly without knowing why. This time I want to know why I'm choosing.
+— I get it now. Last time I chose correctly without knowing why. This time I want to know why I'm choosing what I choose.
 
 Byte closed his notebook:
 
@@ -280,7 +280,7 @@ The whole group left the exhibit booth laughing. Carbo was still wearing the bad
 
 If a person gets a good result through luck, does that mean the person is skilled? And if a person fails, does that necessarily mean they lack ability?
 
-## 03 · What “A Lucky Fluke” Means
+## 03 · What “A Dog Yawns and Catches a Fly” Means
 
 The saying refers to a good result that comes unexpectedly, almost without any planning or ability. Carbo chose one of five identical boxes: if the choice was completely random, the chance of hitting the right one was one in five. Hitting it once shows that the result happened, but it does not yet show a method — because Carbo did not know why that box was the right one, and the next choice would still start over from the beginning.
 
@@ -290,7 +290,7 @@ This is story 03 in the five-story Luck – Bad Luck series. Story 01 asks why u
 
 - **Winning through luck does not prove skill:** the badge says “Lucky Explorer,” not “Box-Choosing Expert.” To know who is good at choosing boxes, we would need to see many choices and the reasons behind each one.
 - **Failure does not prove a lack of ability:** Nitro weighed, observed, tried a magnet, and was able to give reasons — but he was still wrong, because one sign (metal grains, a magnetic response) was not enough to draw a conclusion. The approach can be headed in the right direction while the result still misses.
-- **Part of the information is not the whole:** like the blind men and the elephant, seeing one sign and then insisting on a conclusion is hasty. A sign helps us ask a question; further testing helps us answer it.
+- **Part of the information is not the whole:** like the blind fortune-tellers and the elephant, seeing one sign and then insisting on a conclusion is hasty. A sign helps us ask a question; further testing helps us answer it.
 
 Judging a person only by the final result — praising them as skilled when they win and criticizing them as lacking ability when they lose — ignores the part played by chance and the part played by the process. A fairer way is to ask: what did they know, what did they do, and can the result be repeated?
 

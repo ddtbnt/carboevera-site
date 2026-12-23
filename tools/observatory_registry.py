@@ -19,7 +19,7 @@ DOMAINS = {
   "en":("Time & Change","Why do things move, grow, decline or stay stable?"),
   "fr":("Temps & changement","Pourquoi les choses évoluent-elles ou restent-elles stables ?")},
  "VALUES": {"vi":("Giá trị & đánh giá","Dựa trên tiêu chí nào ta gọi điều gì là tốt, xấu, đúng, sai hay công bằng?"),
-  "en":("Values & Judgement","By what criteria do we call something good, bad, right, wrong or fair?"),
+  "en":("Values & Judgment","By what criteria do we call something good, bad, right, wrong or fair?"),
   "fr":("Valeurs & jugement","Selon quels critères jugeons-nous le bien, le mal, le juste ?")},
  "SYSTEMS": {"vi":("Hệ thống & môi trường","Điều kiện, cấu trúc và môi trường định hình kết quả như thế nào?"),
   "en":("Systems & Environment","How do conditions, structures and environments shape outcomes?"),
