@@ -26,9 +26,35 @@ def load_catalog(path):
         if app.get('release'):
             assert app['id'] in ('everaoffice','carboevera')
             (validate_release if app['id']=='everaoffice' else validate_carbo_release)(app['release'])
+        if app.get('apk'):
+            validate_apk(app['id'], app['apk'])
         assert not app.get('downloads') and not app.get('releases'), 'Unverified release links'
         assert app['name']
     return catalog
+
+# The owner's signing certificates. They never change: Android refuses an update signed with another key.
+CERTIFICATES = {
+    'carboevera': 'a455b2bc5e4ed54e8fab15cc961efdd04c7e6b2f2c82897e80fb16c260be22d6',
+    'games': '9200412acfd8b68fd66186084c242c35af877f3ffe22d5f379735865e627518c',
+    'everaoffice': '31e11d95e94a7dae232d686e9db1d7ff6c903816c0b5f6763c034715a83b3701',
+}
+
+
+def validate_apk(app_id, apk):
+    assert re.fullmatch(r'\d+\.\d+\.\d+', apk['version']) and apk['file'] == f"{app_id}-{apk['version']}.apk"
+    assert re.fullmatch('[0-9a-f]{64}', apk['sha256']) and 0 < apk['bytes'] < 200_000_000 and 0 < apk['parts'] < 100
+    assert apk['certificate'] == CERTIFICATES[app_id], 'Signed with another key: ' + app_id
+    assert re.fullmatch(r'\d+(\.\d+)?', apk['min_android'])
+
+
+def join_apk(root, app):
+    """An APK is kept in parts, because GitHub limits the size of one file."""
+    apk = app['apk']
+    folder = Path(root)/'publishing/apps'/app['id']/apk['version']
+    data = b''.join((folder/f"{apk['file']}.part{i:02d}").read_bytes() for i in range(apk['parts']))
+    assert len(data) == apk['bytes'] and hashlib.sha256(data).hexdigest() == apk['sha256'], 'Damaged file: ' + apk['file']
+    return data
+
 
 RELEASE_NAMES = {'everaoffice-windows-x64.zip','everaoffice-android-arm64.apk','source.zip','third-party-notices.zip','third-party-sources.zip','sbom.json','security.json','license.txt','README.txt','ribbon.png','checksums.sha256'}
 
@@ -223,6 +249,10 @@ def integrate(root, out, catalog_path=None, css_path=None):
     root, out = Path(root), Path(out)
     catalog = load_catalog(catalog_path or root/'apps/web/app-catalog.json')
     for app in catalog['apps']:
+        if app.get('apk'):
+            target = out/app_pages.apk_url(app).lstrip('/')
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(join_apk(root, app))
         if not app.get('release'):continue
         release=app['release']
         source=root/'publishing/apps'/app['id']/release['version']

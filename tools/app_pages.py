@@ -24,6 +24,26 @@ T = {
                       'This edition runs in the browser and can be installed like any app, with its own icon. The first start needs a connection.',
                       'Cette version fonctionne dans le navigateur et s’installe comme une application, avec sa propre icône. Le premier démarrage nécessite une connexion.'),
     'android': ('Điện thoại, máy tính bảng Android', 'Android phones and tablets', 'Téléphones et tablettes Android'),
+    'apk': ('Tải cho Android', 'Download for Android', 'Télécharger pour Android'),
+    'apk_needs': ('Dành cho Android {0} trở lên', 'For Android {0} or later', 'Pour Android {0} ou version ultérieure'),
+    'apk_steps': (
+        ('Bấm “Tải cho Android” và chờ tải xong.', 'Tap “Download for Android” and wait for the download to finish.',
+         'Touchez « Télécharger pour Android » et attendez la fin du téléchargement.'),
+        ('Mở tệp vừa tải. Nếu điện thoại hỏi, cho phép trình duyệt cài ứng dụng cho lần này.',
+         'Open the downloaded file. If the phone asks, allow the browser to install apps this time.',
+         'Ouvrez le fichier téléchargé. Si le téléphone le demande, autorisez le navigateur à installer des applications pour cette fois.'),
+        ('Bấm “Cài đặt”. Xong, bạn có thể tắt quyền cài ứng dụng của trình duyệt.',
+         'Tap “Install”. Afterwards you can turn the browser’s install permission off again.',
+         'Touchez « Installer ». Vous pourrez ensuite retirer cette autorisation au navigateur.')),
+    'apk_trial': ('Nếu máy đang có bản thử cũ, hãy gỡ bản đó trước khi cài.',
+                  'If an earlier trial is on the phone, remove it before installing.',
+                  'Si une ancienne version d’essai est installée, désinstallez-la d’abord.'),
+    'apk_updates': ('Bản tải từ trang này không tự cập nhật. Khi có bản mới, tải và cài đè lên, dữ liệu vẫn giữ nguyên.',
+                    'Copies from this page do not update themselves. Install a newer file over the old one and your data stays.',
+                    'Les versions téléchargées ici ne se mettent pas à jour seules. Installez le nouveau fichier par-dessus l’ancien : vos données sont conservées.'),
+    'apk_check': ('Kiểm tra tệp (dành cho người rành kỹ thuật)', 'Check the file (for technical readers)', 'Vérifier le fichier (pour les personnes averties)'),
+    'apk_certificate': ('Chứng chỉ ký, SHA-256', 'Signing certificate, SHA-256', 'Certificat de signature, SHA-256'),
+    'web_install': ('Cài bản web', 'Install the web edition', 'Installer la version web'),
     'android_how': ('Mở ứng dụng bằng Chrome, bấm nút ba chấm, rồi chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.',
                     'Open the app in Chrome, tap the three dots, then choose “Install app” or “Add to Home screen”.',
                     'Ouvrez l’application dans Chrome, touchez les trois points, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».'),
@@ -41,9 +61,9 @@ T = {
              'L’application conserve ses données dans le navigateur de votre appareil. Les effacer dans le navigateur les supprime.'),
     'policy_link': ('Quyền riêng tư của các ứng dụng', 'Privacy policy for the apps', 'Politique de confidentialité des applications'),
     'older': ('Bản tải về trước đây', 'Earlier download', 'Ancien téléchargement'),
-    'older_note': ('Các tệp này là bản thử cũ, ít chức năng hơn bản ở trên và ký bằng khóa thử nghiệm. Khi có bản Android chính thức, bạn sẽ phải gỡ bản thử trước khi cài.',
-                   'These files are an older trial with fewer features than the app above, signed with a test key. When the official Android edition arrives, the trial has to be removed first.',
-                   'Ces fichiers correspondent à un ancien essai, moins complet que l’application ci-dessus et signé avec une clé de test. Il faudra le désinstaller avant d’installer la version Android officielle.'),
+    'older_note': ('Các tệp này là bản thử cũ, ít chức năng hơn bản ở trên và ký bằng khóa thử nghiệm. Hãy gỡ bản thử trước khi cài bản Android chính thức.',
+                   'These files are an older trial with fewer features than the app above, signed with a test key. Remove the trial before installing the official Android edition.',
+                   'Ces fichiers correspondent à un ancien essai, moins complet que l’application ci-dessus et signé avec une clé de test. Désinstallez-le avant d’installer la version Android officielle.'),
     'download': ('Tải', 'Download', 'Télécharger'),
     'source': ('Mã nguồn và giấy phép của bản cũ', 'Source code and licenses of the earlier version', 'Code source et licences de l’ancienne version'),
     'privacy_note': ('Không quảng cáo, không theo dõi, không thu thập dữ liệu.', 'No advertising, no tracking, no data collection.', 'Sans publicité, sans suivi, sans collecte de données.'),
@@ -111,6 +131,10 @@ APPS = {
             ('Chưa mở được tệp .doc đời cũ, bảng tính và PDF.',
              'Older .doc files, spreadsheets and PDF files cannot be opened yet.',
              'Les anciens fichiers .doc, les feuilles de calcul et les PDF ne s’ouvrent pas encore.')),
+        'apk_limits': (
+            ('Bản cài Android chưa in và chưa xuất PDF được. Khi cần, hãy dùng bản web.',
+             'The Android edition cannot print or export PDF yet. Use the web edition for that.',
+             'La version Android ne permet pas encore d’imprimer ni d’exporter en PDF. Utilisez pour cela la version web.'),),
     },
 }
 
@@ -219,6 +243,30 @@ def older(app, lang):
     return f'<details><summary>{t(T["older"])}</summary><p>{t(T["older_note"])}</p><ul>{rows}</ul></details>'
 
 
+def apk_button(app, lang):
+    apk = app.get('apk')
+    if not apk:
+        return ''
+    t = pick(lang)
+    return f' <a class="app-project-link" download href="{apk_url(app)}">{t(T["apk"])} ({size(apk["bytes"], lang)})</a>'
+
+
+def apk_url(app):
+    return f'/downloads/apps/{app["id"]}/{app["apk"]["version"]}/{app["apk"]["file"]}'
+
+
+def apk_guide(app, lang):
+    apk = app.get('apk')
+    if not apk:
+        return ''
+    t = pick(lang)
+    notes = ([T['apk_trial']] if app.get('release') else []) + [T['apk_updates']]
+    return f'''<section class="apps-guide"><h2>{t(T['apk'])}</h2><p>{t(T['apk_needs']).format(apk['min_android'])} · {apk['version']}</p>
+<ol>{''.join(f'<li>{E(t(step))}</li>' for step in T['apk_steps'])}</ol>{''.join(f'<p>{E(t(note))}</p>' for note in notes)}
+<details><summary>{t(T['apk_check'])}</summary><p>SHA-256: <code class="release-hash">{apk['sha256']}</code></p>
+<p>{t(T['apk_certificate'])}: <code class="release-hash">{apk['certificate']}</code></p></details></section>'''
+
+
 def detail(lang, app):
     t = pick(lang)
     words = APPS[app['id']]
@@ -227,11 +275,12 @@ def detail(lang, app):
     pictures = ''.join(f'<img src="/app-pictures/{app["id"]}-{lang}-{n}.webp" alt="{E(text[LANGS.index(lang)])}" width="{app["pictures"]["width"]}" height="{app["pictures"]["height"]}" loading="lazy">'
                        for n, text in enumerate(app['pictures']['alt'], 1)) if app.get('pictures') else ''
     main = f'''{trail}<section class="apps-hero app-product-hero">{icon(app)}<div><h1>{E(app['name'])}</h1><p>{E(summary)}</p>
-<p class="app-actions"><a class="app-open" href="{open_link(app, lang)}">{t(T['open'])}</a></p></div></section>
+<p class="app-actions"><a class="app-open" href="{open_link(app, lang)}">{t(T['open'])}</a>{apk_button(app, lang)}</p></div></section>
 {f'<div class="app-pictures">{pictures}</div>' if pictures else ''}
 <section class="apps-guide"><h2>{t(T['inside'])}</h2><ul>{''.join(f'<li>{E(t(item))}</li>' for item in words['inside'])}</ul></section>
-<section class="apps-guide"><h2>{t(T['install'])}</h2><p>{t(T['install_intro'])}</p><dl>{''.join(f'<dt>{t(T[k])}</dt><dd>{t(T[k + "_how"])}</dd>' for k in ('android', 'computer', 'apple'))}</dl></section>
-<section class="apps-guide"><h2>{t(T['limits'])}</h2><ul>{''.join(f'<li>{E(t(item))}</li>' for item in (*words['limits'], T['stay']))}</ul>
+{apk_guide(app, lang)}
+<section class="apps-guide"><h2>{t(T['web_install'] if app.get('apk') else T['install'])}</h2><p>{t(T['install_intro'])}</p><dl>{''.join(f'<dt>{t(T[k])}</dt><dd>{t(T[k + "_how"])}</dd>' for k in ('android', 'computer', 'apple'))}</dl></section>
+<section class="apps-guide"><h2>{t(T['limits'])}</h2><ul>{''.join(f'<li>{E(t(item))}</li>' for item in (*words['limits'], *(words.get('apk_limits', ()) if app.get('apk') else ()), T['stay']))}</ul>
 <p>{t(T['privacy_note'])} <a href="/{lang}/apps/privacy/">{t(T['policy_link'])}</a></p>{older(app, lang)}</section>'''
     return page(lang, app['id'] + '/', app['name'], summary, main, {'@type': 'WebPage', 'breadcrumb': trail_data, 'about': {
         '@type': 'WebApplication', 'name': app['name'], 'description': summary, 'url': BASE + app['web']['path'], 'applicationCategory': words['category'],
