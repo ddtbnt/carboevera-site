@@ -110,7 +110,17 @@
       "name": "EveraOffice",
       "web": {
         "path": "/app/everaoffice/",
-        "version": "0.2.1"
+        "version": "0.2.2"
+      },
+      "apk": {
+        "version": "0.4.1",
+        "file": "everaoffice-0.4.1.apk",
+        "bytes": 44544670,
+        "sha256": "762c0a9fca146368de47a31d0bf32c39aac03204c56b82054eac0d1114c0f287",
+        "certificate": "31e11d95e94a7dae232d686e9db1d7ff6c903816c0b5f6763c034715a83b3701",
+        "min_android": "7.0",
+        "date": "2026-12-25",
+        "parts": 3
       },
       "release": {
         "version": "0.1.0-alpha.1",
