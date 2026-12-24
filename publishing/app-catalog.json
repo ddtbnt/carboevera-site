@@ -8,6 +8,16 @@
         "path": "/app/carboevera/",
         "version": "0.4.0"
       },
+      "apk": {
+        "version": "0.4.0",
+        "file": "carboevera-0.4.0.apk",
+        "bytes": 53878906,
+        "sha256": "47fc056ebea68a1103051e6e7e12c4669a6cf9e2ff82759420ef3c4a6bbf4d0d",
+        "certificate": "a455b2bc5e4ed54e8fab15cc961efdd04c7e6b2f2c82897e80fb16c260be22d6",
+        "min_android": "7.0",
+        "date": "2026-12-24",
+        "parts": 3
+      },
       "release": {
         "version": "0.1.0",
         "channel": "public-alpha",
@@ -62,6 +72,16 @@
       "web": {
         "path": "/app/games/",
         "version": "0.4.0"
+      },
+      "apk": {
+        "version": "0.4.0",
+        "file": "games-0.4.0.apk",
+        "bytes": 49620216,
+        "sha256": "73652f707775efe1f466d7b01402f2a2bd32093166360e099838906aae267698",
+        "certificate": "9200412acfd8b68fd66186084c242c35af877f3ffe22d5f379735865e627518c",
+        "min_android": "7.0",
+        "date": "2026-12-24",
+        "parts": 3
       },
       "pictures": {
         "width": 540,

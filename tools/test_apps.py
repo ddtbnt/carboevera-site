@@ -5,9 +5,9 @@ import unittest
 from pathlib import Path
 from html.parser import HTMLParser
 try:
-    from apply_apps import load_catalog, validate_release, validate_carbo_release, add_navigation
+    from apply_apps import load_catalog, validate_release, validate_carbo_release, validate_apk, join_apk, add_navigation
 except ImportError:
-    from integrate_apps import load_catalog, validate_release, validate_carbo_release, add_navigation
+    from integrate_apps import load_catalog, validate_release, validate_carbo_release, validate_apk, join_apk, add_navigation
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -30,11 +30,24 @@ class Apps(unittest.TestCase):
             for lang in ('en','vi','fr'):
                 text=(ROOT/'site'/lang/'apps'/app['id']/'index.html').read_text(encoding='utf-8')
                 p=Links();p.feed(text)
-                self.assertEqual(len(p.downloads),2 if app['id']=='everaoffice' else 1)
+                self.assertEqual(len(p.downloads),(2 if app['id']=='everaoffice' else 1)+bool(app.get('apk')))
                 self.assertIn('SHA-256',text)
                 for link in p.links:
                     if link.startswith('/downloads/'):
                         self.assertTrue((ROOT/'site'/link.lstrip('/')).is_file(),link)
+
+    def test_android_files_match_the_page_and_the_owners_key(self):
+        for app in load_catalog(ROOT/'publishing/app-catalog.json')['apps']:
+            apk=app.get('apk')
+            if not apk:continue
+            link=f"/downloads/apps/{app['id']}/{apk['version']}/{apk['file']}"
+            self.assertEqual((ROOT/'site'/link.lstrip('/')).read_bytes(),join_apk(ROOT,app))
+            for lang in ('en','vi','fr'):
+                text=(ROOT/'site'/lang/'apps'/app['id']/'index.html').read_text(encoding='utf-8')
+                p=Links();p.feed(text)
+                self.assertIn(link,p.downloads);self.assertIn(apk['sha256'],text);self.assertIn(apk['certificate'],text)
+            for change in ({'certificate':'0'*64},{'file':'../x.apk'},{'sha256':'x'}):
+                with self.assertRaises(AssertionError):validate_apk(app['id'],{**apk,**change})
 
     def test_every_app_opens_and_links_to_its_privacy_policy(self):
         for app in load_catalog(ROOT/'publishing/app-catalog.json')['apps']:
