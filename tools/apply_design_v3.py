@@ -95,7 +95,7 @@ COPY = {
         "theme": "Theme", "light": "Light", "dark": "Dark", "language": "Language",
         "menu": "Menu", "open_menu": "Open menu", "close": "Close", "main_nav": "Main",
         "home_eyebrow": "CarboEvera · The Child of Stars",
-        "home_h1": "Love Mother Earth, nurture the dream of reaching for the stars.",
+        "home_h1": "“Love Mother Earth, nurture the dream of reaching for the stars.”",
         "home_lead": "Follow Carbo through 4.54 billion years of Earth history, then keep going: "
                      "science you can explore, games you can play, and knowledge that connects.",
         "home_cta_read": "Start reading", "home_cta_learn": "Enter the Academy",
@@ -161,7 +161,7 @@ COPY = {
         "theme": "Giao diện", "light": "Sáng", "dark": "Tối", "language": "Ngôn ngữ",
         "menu": "Menu", "open_menu": "Mở menu", "close": "Đóng", "main_nav": "Chính",
         "home_eyebrow": "CarboEvera · Đứa trẻ của những vì sao",
-        "home_h1": "Yêu thương Mẹ Trái Đất, nuôi dưỡng khát vọng vươn tới những vì sao.",
+        "home_h1": "“Yêu thương Mẹ Trái Đất, nuôi dưỡng khát vọng vươn tới những vì sao.”",
         "home_lead": "Theo Carbo qua 4,54 tỷ năm lịch sử Trái Đất, rồi đi tiếp: khoa học để khám phá, "
                      "trò chơi để trải nghiệm, và tri thức nối liền nhau.",
         "home_cta_read": "Bắt đầu đọc", "home_cta_learn": "Vào Học viện",
@@ -228,7 +228,7 @@ COPY = {
         "theme": "Thème", "light": "Clair", "dark": "Sombre", "language": "Langue",
         "menu": "Menu", "open_menu": "Ouvrir le menu", "close": "Fermer", "main_nav": "Principal",
         "home_eyebrow": "CarboEvera · L'Enfant des étoiles",
-        "home_h1": "Aimons notre Terre-Mère et nourrissons le rêve d'atteindre les étoiles.",
+        "home_h1": "« Aimons notre Terre-Mère et nourrissons le rêve d'atteindre les étoiles. »",
         "home_lead": "Suivez Carbo à travers 4,54 milliards d'années d'histoire de la Terre, puis "
                      "continuez : une science à explorer, des jeux à jouer, des savoirs reliés.",
         "home_cta_read": "Commencer à lire", "home_cta_learn": "Entrer dans l'Académie",
@@ -544,13 +544,13 @@ def transform_page(site: Path, path: Path, page: str) -> str:
     lang = rel.split("/")[0] if rel.split("/")[0] in LANGS else "en"
     # Assets + theme normalizer, once.
     page = re.sub(r"<!--ce-v3:assets-->.*?<!--/ce-v3:assets-->", "", page, flags=re.S)
-    assets = ('<!--ce-v3:assets--><link rel="stylesheet" href="/design-v3/design-v3.css?v=20261225-megafull1">'
+    assets = ('<!--ce-v3:assets--><link rel="stylesheet" href="/design-v3/design-v3.css?v=20261225-sloganquote1">'
               + THEME_INIT + '<!--/ce-v3:assets-->')
     assert "</head>" in page, rel
     page = page.replace("</head>", assets + "</head>", 1)
     page = re.sub(r'<script src="/design-v3/design-v3\.js[^"]*"[^>]*></script>', "", page)
     assert "</body>" in page, rel
-    page = page.replace("</body>", '<script src="/design-v3/design-v3.js?v=20261225-megafull1" defer></script></body>', 1)
+    page = page.replace("</body>", '<script src="/design-v3/design-v3.js?v=20261225-sloganquote1" defer></script></body>', 1)
     # Header + drawer replacement (marked region on re-runs).
     header = header_html(site, lang, rel)
     if "<!--ce-v3:header-->" in page:

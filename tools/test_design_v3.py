@@ -85,10 +85,12 @@ def main() -> None:
         assert "<!--ce-v3:home-->" in home, lang
         assert len(re.findall(r"<h1\b", home)) == 1, f"{lang} home h1 count"
         assert f'rel="canonical" href="https://carboevera.com/{lang}/"' in home, lang
-        slogans = {"en": "Love Mother Earth, nurture the dream of reaching for the stars.",
-                   "vi": "Yêu thương Mẹ Trái Đất, nuôi dưỡng khát vọng vươn tới những vì sao.",
-                   "fr": "Aimons notre Terre-Mère et nourrissons le rêve d'atteindre les étoiles."}
+        slogans = {"en": "“Love Mother Earth, nurture the dream of reaching for the stars.”",
+                   "vi": "“Yêu thương Mẹ Trái Đất, nuôi dưỡng khát vọng vươn tới những vì sao.”",
+                   "fr": "« Aimons notre Terre-Mère et nourrissons le rêve d'atteindre les étoiles. »"}
         assert slogans[lang] in html_lib.unescape(home), f"{lang} home slogan"
+        css = read("design-v3/design-v3.css")
+        assert "font-size:clamp(1.3rem,2.2vw,2rem)" in css and "max-width:none;width:100%" in css
         for gone in ("Choose your way in", "Chọn lối vào của bạn", "Choisissez votre entrée",
                      "ce-v3-legacy-note", "One story. A whole universe",
                      "Một câu chuyện. Cả vũ trụ để hiểu.", "Une histoire. Tout un univers"):
@@ -109,8 +111,8 @@ def main() -> None:
         assert academy.count("data-ce-subject data-status") == 8, f"{lang} subject directory"
         assert academy.count("data-ce-circle-node=") == 9, f"{lang} nine-subject circle"
         assert "data-ce-subject-circle" in academy and "ceCircleTitle" in academy, lang
-        assert "design-v3.css?v=20261225-megafull1" in academy, f"{lang} css cache bust"
-        assert "design-v3.js?v=20261225-megafull1" in academy, f"{lang} js cache bust"
+        assert "design-v3.css?v=20261225-sloganquote1" in academy, f"{lang} css cache bust"
+        assert "design-v3.js?v=20261225-sloganquote1" in academy, f"{lang} js cache bust"
         assert 'id="ceDirSearch"' in academy and 'id="ceDirStatus"' in academy, lang
         assert "L0" in academy and "L7" in academy, lang
         assert f'rel="canonical" href="https://carboevera.com/{lang}/learn/"' in academy, lang

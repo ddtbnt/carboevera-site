@@ -148,8 +148,8 @@ header.site.ce-v3-header{position:sticky;top:0;z-index:200;background:var(--head
   padding:clamp(40px,7vw,84px) 0 clamp(32px,5vw,56px);border-bottom:1px solid var(--hero-line)}
 .ce-v3-eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;
   color:var(--hero-accent);margin:0 0 10px}
-.ce-v3-hero h1{font-family:var(--font-display);font-size:clamp(2.1rem,5.4vw,3.8rem);
-  line-height:1.06;margin:0 0 16px;color:var(--hero-text);max-width:16ch}
+.ce-v3-hero h1{font-family:var(--font-display);font-size:clamp(1.3rem,2.2vw,2rem);
+  line-height:1.25;margin:0 0 16px;color:var(--hero-text);max-width:none;width:100%;text-wrap:normal}
 .ce-v3-lead{font-size:clamp(1.02rem,1.7vw,1.25rem);line-height:1.6;color:var(--hero-muted);
   max-width:62ch;margin:0 0 24px}
 .ce-v3-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
