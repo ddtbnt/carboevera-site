@@ -1,0 +1,477 @@
+{
+  "version": "2026-12-25",
+  "groups": [
+    {
+      "id": 1,
+      "titles": {
+        "vi": "Nền tảng sự sống",
+        "en": "Foundations of Life",
+        "fr": "Fondements du vivant"
+      }
+    },
+    {
+      "id": 2,
+      "titles": {
+        "vi": "Cơ thể và các dạng sự sống",
+        "en": "Bodies and Forms of Life",
+        "fr": "Corps et formes de vie"
+      }
+    },
+    {
+      "id": 3,
+      "titles": {
+        "vi": "Tiến hóa và hệ sinh thái",
+        "en": "Evolution and Ecosystems",
+        "fr": "Évolution et écosystèmes"
+      }
+    },
+    {
+      "id": 4,
+      "titles": {
+        "vi": "Ứng dụng, lịch sử và tương lai",
+        "en": "Applications, History and the Future",
+        "fr": "Applications, histoire et avenir"
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "code": "BIO01",
+      "slug": "bio01",
+      "group": 1,
+      "legacy_prefixes": [
+        "00",
+        "01"
+      ],
+      "levels": [
+        0,
+        5
+      ],
+      "titles": {
+        "vi": "Bản chất, lịch sử và phương pháp sinh học",
+        "en": "Nature, History and Methods of Biology",
+        "fr": "Nature, histoire et méthodes de la biologie"
+      },
+      "descriptions": {
+        "vi": "Sự sống là gì, sinh học hình thành ra sao và nhà khoa học quan sát, thí nghiệm, phân tích dữ liệu thế nào.",
+        "en": "What life is, how biology developed, and how scientists observe, experiment and analyse data.",
+        "fr": "Ce qu'est la vie, comment la biologie s'est formée et comment les scientifiques observent, expérimentent et analysent les données."
+      },
+      "tree_links": []
+    },
+    {
+      "code": "BIO02",
+      "slug": "bio02",
+      "group": 1,
+      "legacy_prefixes": [
+        "02"
+      ],
+      "levels": [
+        1,
+        5
+      ],
+      "titles": {
+        "vi": "Hóa sinh học",
+        "en": "Biochemistry",
+        "fr": "Biochimie"
+      },
+      "descriptions": {
+        "vi": "Nước, carbohydrate, lipid, protein, enzyme, acid nucleic, ATP và hóa học duy trì sự sống.",
+        "en": "Water, carbohydrates, lipids, proteins, enzymes, nucleic acids, ATP and the chemistry of life.",
+        "fr": "Eau, glucides, lipides, protéines, enzymes, acides nucléiques, ATP et chimie du vivant."
+      },
+      "tree_links": []
+    },
+    {
+      "code": "BIO03",
+      "slug": "bio03",
+      "group": 1,
+      "legacy_prefixes": [
+        "03"
+      ],
+      "levels": [
+        0,
+        5
+      ],
+      "titles": {
+        "vi": "Sinh học tế bào",
+        "en": "Cell Biology",
+        "fr": "Biologie cellulaire"
+      },
+      "descriptions": {
+        "vi": "Tế bào nhân sơ và nhân thực, bào quan, màng, chuyển hóa, phân chia và biệt hóa.",
+        "en": "Prokaryotic and eukaryotic cells, organelles, membranes, metabolism, division and differentiation.",
+        "fr": "Cellules procaryotes et eucaryotes, organites, membranes, métabolisme, division et différenciation."
+      },
+      "tree_links": [
+        "bacteria",
+        "archaea",
+        "eukaryota"
+      ]
+    },
+    {
+      "code": "BIO04",
+      "slug": "bio04",
+      "group": 1,
+      "legacy_prefixes": [
+        "04"
+      ],
+      "levels": [
+        1,
+        5
+      ],
+      "titles": {
+        "vi": "Di truyền học, sinh học phân tử và hệ gene",
+        "en": "Genetics, Molecular Biology and Genomics",
+        "fr": "Génétique, biologie moléculaire et génomique"
+      },
+      "descriptions": {
+        "vi": "DNA, RNA, gene, nhiễm sắc thể, biểu hiện gene, đột biến, biểu sinh và hệ gene.",
+        "en": "DNA, RNA, genes, chromosomes, gene expression, mutation, epigenetics and genomes.",
+        "fr": "ADN, ARN, gènes, chromosomes, expression génique, mutations, épigénétique et génomes."
+      },
+      "tree_links": []
+    },
+    {
+      "code": "BIO05",
+      "slug": "bio05",
+      "group": 1,
+      "legacy_prefixes": [
+        "05"
+      ],
+      "levels": [
+        0,
+        5
+      ],
+      "titles": {
+        "vi": "Sinh học phát triển và sinh sản",
+        "en": "Developmental Biology and Reproduction",
+        "fr": "Biologie du développement et reproduction"
+      },
+      "descriptions": {
+        "vi": "Giao tử, thụ tinh, phôi, hình thành cơ quan, sinh trưởng, lão hóa và tái sinh.",
+        "en": "Gametes, fertilisation, embryos, organ formation, growth, ageing and regeneration.",
+        "fr": "Gamètes, fécondation, embryons, formation des organes, croissance, vieillissement et régénération."
+      },
+      "tree_links": []
+    },
+    {
+      "code": "BIO06",
+      "slug": "bio06",
+      "group": 2,
+      "legacy_prefixes": [
+        "06"
+      ],
+      "levels": [
+        0,
+        5
+      ],
+      "titles": {
+        "vi": "Giải phẫu học và sinh lý học",
+        "en": "Anatomy and Physiology",
+        "fr": "Anatomie et physiologie"
+      },
+      "descriptions": {
+        "vi": "Mô, cơ quan và các hệ cơ thể; vận động, tiêu hóa, hô hấp, tuần hoàn, thần kinh, nội tiết, miễn dịch và cân bằng nội môi.",
+        "en": "Tissues, organs and body systems; movement, digestion, breathing, circulation, nerves, hormones, immunity and homeostasis.",
+        "fr": "Tissus, organes et systèmes du corps ; mouvement, digestion, respiration, circulation, nerfs, hormones, immunité et homéostasie."
+      },
+      "tree_links": [
+        "eukaryota/amorphea/obazoa/opisthokonta/animalia"
+      ]
+    },
+    {
+      "code": "BIO07",
+      "slug": "bio07",
+      "group": 2,
+      "legacy_prefixes": [
+        "07"
+      ],
+      "levels": [
+        0,
+        5
+      ],
+      "titles": {
+        "vi": "Sinh học thực vật",
+        "en": "Plant Biology",
+        "fr": "Biologie végétale"
+      },
+      "descriptions": {
+        "vi": "Rễ, thân, lá, hoa, quang hợp, vận chuyển, hormone, sinh sản và thích nghi của thực vật.",
+        "en": "Roots, stems, leaves, flowers, photosynthesis, transport, hormones, reproduction and plant adaptation.",
+        "fr": "Racines, tiges, feuilles, fleurs, photosynthèse, transport, hormones, reproduction et adaptation des plantes."
+      },
+      "tree_links": [
+        "eukaryota/archaeplastida"
+      ]
+    },
+    {
+      "code": "BIO08",
+      "slug": "bio08",
+      "group": 2,
+      "legacy_prefixes": [
+        "08"
+      ],
+      "levels": [
+        0,
+        5
+      ],
+      "titles": {
+        "vi": "Sinh học động vật",
+        "en": "Animal Biology",
+        "fr": "Biologie animale"
+      },
+      "descriptions": {
+        "vi": "Cơ thể, chức năng, hành vi và thích nghi của động vật không xương sống và có xương sống.",
+        "en": "Bodies, functions, behaviour and adaptations of invertebrate and vertebrate animals.",
+        "fr": "Corps, fonctions, comportements et adaptations des animaux invertébrés et vertébrés."
+      },
+      "tree_links": [
+        "eukaryota/amorphea/obazoa/opisthokonta/animalia"
+      ]
+    },
+    {
+      "code": "BIO09",
+      "slug": "bio09",
+      "group": 2,
+      "legacy_prefixes": [
+        "09"
+      ],
+      "levels": [
+        1,
+        5
+      ],
+      "titles": {
+        "vi": "Vi sinh vật học và sinh học virus",
+        "en": "Microbiology and Virology",
+        "fr": "Microbiologie et virologie"
+      },
+      "descriptions": {
+        "vi": "Vi khuẩn, cổ khuẩn, vi sinh vật nhân thực, cộng đồng vi sinh vật, tác nhân gây bệnh và virus.",
+        "en": "Bacteria, archaea, microbial eukaryotes, microbial communities, pathogens and viruses.",
+        "fr": "Bactéries, archées, eucaryotes microbiens, communautés microbiennes, pathogènes et virus."
+      },
+      "tree_links": [
+        "bacteria",
+        "archaea"
+      ]
+    },
+    {
+      "code": "BIO10",
+      "slug": "bio10",
+      "group": 2,
+      "legacy_prefixes": [
+        "10"
+      ],
+      "levels": [
+        0,
+        5
+      ],
+      "titles": {
+        "vi": "Nấm học",
+        "en": "Mycology",
+        "fr": "Mycologie"
+      },
+      "descriptions": {
+        "vi": "Sợi nấm, nấm men, nấm mốc, các nhóm nấm, sinh sản, cộng sinh, phân giải và ứng dụng.",
+        "en": "Hyphae, yeasts, moulds, fungal groups, reproduction, symbiosis, decomposition and applications.",
+        "fr": "Hyphes, levures, moisissures, groupes de champignons, reproduction, symbiose, décomposition et applications."
+      },
+      "tree_links": [
+        "eukaryota/amorphea/obazoa/opisthokonta/fungi"
+      ]
+    },
+    {
+      "code": "BIO11",
+      "slug": "bio11",
+      "group": 3,
+      "legacy_prefixes": [
+        "11"
+      ],
+      "levels": [
+        1,
+        5
+      ],
+      "titles": {
+        "vi": "Sinh học tiến hóa và phát sinh chủng loại",
+        "en": "Evolutionary Biology and Phylogenetics",
+        "fr": "Biologie évolutive et phylogénétique"
+      },
+      "descriptions": {
+        "vi": "Chọn lọc tự nhiên, phiêu bạt di truyền, dòng gene, hình thành loài và quan hệ họ hàng tiến hóa.",
+        "en": "Natural selection, genetic drift, gene flow, speciation and evolutionary relationships.",
+        "fr": "Sélection naturelle, dérive génétique, flux de gènes, spéciation et relations évolutives."
+      },
+      "tree_links": [
+        "tree-of-life"
+      ]
+    },
+    {
+      "code": "BIO12",
+      "slug": "bio12",
+      "group": 3,
+      "legacy_prefixes": [
+        "12"
+      ],
+      "levels": [
+        0,
+        5
+      ],
+      "titles": {
+        "vi": "Sinh thái học, đa dạng sinh học và bảo tồn",
+        "en": "Ecology, Biodiversity and Conservation",
+        "fr": "Écologie, biodiversité et conservation"
+      },
+      "descriptions": {
+        "vi": "Quần thể, quần xã, hệ sinh thái, lưới thức ăn, dòng năng lượng, đa dạng sinh học và bảo tồn.",
+        "en": "Populations, communities, ecosystems, food webs, energy flow, biodiversity and conservation.",
+        "fr": "Populations, communautés, écosystèmes, réseaux trophiques, flux d'énergie, biodiversité et conservation."
+      },
+      "tree_links": []
+    },
+    {
+      "code": "BIO13",
+      "slug": "bio13",
+      "group": 3,
+      "legacy_prefixes": [
+        "15"
+      ],
+      "levels": [
+        0,
+        5
+      ],
+      "titles": {
+        "vi": "Sinh học biển và sinh học môi trường",
+        "en": "Marine and Environmental Biology",
+        "fr": "Biologie marine et environnementale"
+      },
+      "descriptions": {
+        "vi": "Sinh vật biển, phù du, rạn san hô, biển sâu, nước ngọt, đất ngập nước, ô nhiễm và phục hồi môi trường.",
+        "en": "Marine life, plankton, coral reefs, the deep sea, fresh waters, wetlands, pollution and restoration.",
+        "fr": "Vie marine, plancton, récifs coralliens, abysses, eaux douces, zones humides, pollution et restauration."
+      },
+      "tree_links": []
+    },
+    {
+      "code": "BIO14",
+      "slug": "bio14",
+      "group": 4,
+      "legacy_prefixes": [
+        "13"
+      ],
+      "levels": [
+        0,
+        5
+      ],
+      "titles": {
+        "vi": "Sinh học con người và sức khỏe",
+        "en": "Human Biology and Health",
+        "fr": "Biologie humaine et santé"
+      },
+      "descriptions": {
+        "vi": "Tiến hóa, giải phẫu, sinh lý, di truyền, hệ vi sinh vật, miễn dịch, bệnh học, dinh dưỡng và sức khỏe cộng đồng.",
+        "en": "Human evolution, anatomy, physiology, genetics, microbiome, immunity, disease, nutrition and public health.",
+        "fr": "Évolution humaine, anatomie, physiologie, génétique, microbiote, immunité, maladies, nutrition et santé publique."
+      },
+      "tree_links": [
+        "eukaryota/amorphea/obazoa/opisthokonta/animalia/homo/homo-sapiens"
+      ]
+    },
+    {
+      "code": "BIO15",
+      "slug": "bio15",
+      "group": 4,
+      "legacy_prefixes": [
+        "14"
+      ],
+      "levels": [
+        2,
+        5
+      ],
+      "titles": {
+        "vi": "Công nghệ sinh học, tin sinh học và sinh học tổng hợp",
+        "en": "Biotechnology, Bioinformatics and Synthetic Biology",
+        "fr": "Biotechnologie, bioinformatique et biologie de synthèse"
+      },
+      "descriptions": {
+        "vi": "PCR, giải trình tự, CRISPR, công nghệ tế bào, omics, mô hình hóa và thiết kế hệ thống sinh học.",
+        "en": "PCR, sequencing, CRISPR, cell technology, omics, modelling and designing biological systems.",
+        "fr": "PCR, séquençage, CRISPR, technologies cellulaires, omiques, modélisation et conception de systèmes biologiques."
+      },
+      "tree_links": []
+    },
+    {
+      "code": "BIO16",
+      "slug": "bio16",
+      "group": 4,
+      "legacy_prefixes": [
+        "16"
+      ],
+      "levels": [
+        0,
+        5
+      ],
+      "titles": {
+        "vi": "Cổ sinh vật học và lịch sử sự sống",
+        "en": "Palaeontology and the History of Life",
+        "fr": "Paléontologie et histoire de la vie"
+      },
+      "descriptions": {
+        "vi": "Hóa thạch, địa tầng, sự kiện oxy hóa lớn, bùng nổ Cambri, tuyệt chủng và lịch sử sinh giới.",
+        "en": "Fossils, stratigraphy, the Great Oxidation Event, the Cambrian explosion, extinctions and life's history.",
+        "fr": "Fossiles, stratigraphie, grande oxydation, explosion cambrienne, extinctions et histoire du vivant."
+      },
+      "tree_links": [
+        "tree-of-life"
+      ]
+    },
+    {
+      "code": "BIO17",
+      "slug": "bio17",
+      "group": 4,
+      "legacy_prefixes": [
+        "17"
+      ],
+      "levels": [
+        1,
+        5
+      ],
+      "titles": {
+        "vi": "Nguồn gốc sự sống và sinh học vũ trụ",
+        "en": "Origin of Life and Astrobiology",
+        "fr": "Origine de la vie et astrobiologie"
+      },
+      "descriptions": {
+        "vi": "Hóa học tiền sinh học, thế giới RNA, tiền tế bào, môi trường cực hạn và sự sống ngoài Trái Đất.",
+        "en": "Prebiotic chemistry, the RNA world, protocells, extreme environments and life beyond Earth.",
+        "fr": "Chimie prébiotique, monde à ARN, protocellules, milieux extrêmes et vie au-delà de la Terre."
+      },
+      "tree_links": []
+    },
+    {
+      "code": "BIO18",
+      "slug": "bio18",
+      "group": 4,
+      "legacy_prefixes": [
+        "18"
+      ],
+      "levels": [
+        2,
+        5
+      ],
+      "titles": {
+        "vi": "Biên giới sinh học và những câu hỏi chưa có lời giải",
+        "en": "Frontiers of Biology and Open Questions",
+        "fr": "Frontières de la biologie et questions ouvertes"
+      },
+      "descriptions": {
+        "vi": "LUCA, nguồn gốc nhân thực, virus trong tiến hóa, chuyển gene ngang, ý thức, lão hóa, ung thư và sự sống nhân tạo.",
+        "en": "LUCA, eukaryote origins, viruses in evolution, horizontal gene transfer, consciousness, ageing, cancer and artificial life.",
+        "fr": "LUCA, origine des eucaryotes, virus dans l'évolution, transfert horizontal de gènes, conscience, vieillissement, cancer et vie artificielle."
+      },
+      "tree_links": [
+        "tree-of-life"
+      ]
+    }
+  ]
+}
