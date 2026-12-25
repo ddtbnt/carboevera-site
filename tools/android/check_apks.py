@@ -114,7 +114,11 @@ def everaoffice():
     time.sleep(3)
     picture('everaoffice-4-system')
     tap('^save$', kind='Button')
-    find('Saved', 30)
+    # The file itself is the proof: Android 11 keeps reporting the closed dialog as being on screen.
+    end = time.time() + 30
+    while '.docx' not in adb('shell', 'ls', '/sdcard/Download') and time.time() < end:
+        time.sleep(1)
+    time.sleep(2)
     picture('everaoffice-5-saved')
     adb('pull', '/sdcard/Download', OUT / 'saved')
     files = list((OUT / 'saved').rglob('*.docx'))
@@ -132,7 +136,8 @@ def everaoffice():
     tap('^Open file', kind='Button')
     time.sleep(3)
     picture('everaoffice-7-choose')
-    tap(re.escape(files[0].stem))
+    # The whole name: Android 16 also has a "Preview the file …" button on each file.
+    tap(f'^{re.escape(files[0].name)}$')
     find('Study plan for December', 60)
     picture('everaoffice-8-opened')
 
