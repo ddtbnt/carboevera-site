@@ -1,0 +1,377 @@
+{
+  "tree_id": "ce-tree-of-life-display-v1",
+  "version": "2026-12-25",
+  "note": "Display topology only. Branch lengths/support values absent (null) until a versioned source tree is pinned. Polytomies mean unresolved.",
+  "nodes": [
+    {
+      "node_id": "cellular-life",
+      "parent_node_id": null,
+      "taxon_id": null,
+      "label": "Cellular life (root, unresolved)",
+      "placement_status": "unresolved",
+      "evidence_reference": "Deep relationships remain debated; two-domain models place eukaryotes within/near archaeal lineages.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria-stem",
+      "parent_node_id": "cellular-life",
+      "taxon_id": "ce:domain:bacteria",
+      "label": "Bacteria",
+      "placement_status": "provisional",
+      "evidence_reference": "GTDB / phylogenomics (version to pin)",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "archaeal-eukaryotic-stem",
+      "parent_node_id": "cellular-life",
+      "taxon_id": null,
+      "label": "Archaeal–eukaryotic stem",
+      "placement_status": "provisional",
+      "evidence_reference": "Two-domain phylogenomic models; exact topology debated.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "archaea-groups",
+      "parent_node_id": "archaeal-eukaryotic-stem",
+      "taxon_id": "ce:domain:archaea",
+      "label": "Archaea (major lineages)",
+      "placement_status": "unresolved",
+      "evidence_reference": "LPSN / GTDB cross-check pending",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "eukaryota-stem",
+      "parent_node_id": "archaeal-eukaryotic-stem",
+      "taxon_id": "ce:domain:eukaryota",
+      "label": "Eukaryota (nested near Asgard-related lineages in two-domain models)",
+      "placement_status": "provisional",
+      "evidence_reference": "Phylogenomics of Asgard archaea; not three equal sister domains.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:bacillati",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:bacillati",
+      "label": "Bacillati",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:pseudomonadati",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:pseudomonadati",
+      "label": "Pseudomonadati",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:fusobacteriati",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:fusobacteriati",
+      "label": "Fusobacteriati",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:thermotogati",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:thermotogati",
+      "label": "Thermotogati",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:chloroflexota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:chloroflexota",
+      "label": "Chloroflexota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:chlorobiota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:chlorobiota",
+      "label": "Chlorobiota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:acidobacteriota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:acidobacteriota",
+      "label": "Acidobacteriota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:aquificota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:aquificota",
+      "label": "Aquificota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:deinococcota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:deinococcota",
+      "label": "Deinococcota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:nitrospirota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:nitrospirota",
+      "label": "Nitrospirota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:planctomycetota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:planctomycetota",
+      "label": "Planctomycetota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:verrucomicrobiota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:verrucomicrobiota",
+      "label": "Verrucomicrobiota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:chlamydiota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:chlamydiota",
+      "label": "Chlamydiota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:myxococcota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:myxococcota",
+      "label": "Myxococcota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:gemmatimonadota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:gemmatimonadota",
+      "label": "Gemmatimonadota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "bacteria:elusimicrobiota",
+      "parent_node_id": "bacteria-stem",
+      "taxon_id": "ce:bacteria:elusimicrobiota",
+      "label": "Elusimicrobiota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "archaea:nanobdellati",
+      "parent_node_id": "archaea-groups",
+      "taxon_id": "ce:archaea:nanobdellati",
+      "label": "Nanobdellati",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "archaea:thermoproteati",
+      "parent_node_id": "archaea-groups",
+      "taxon_id": "ce:archaea:thermoproteati",
+      "label": "Thermoproteati",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "archaea:promethearchaeati",
+      "parent_node_id": "archaea-groups",
+      "taxon_id": "ce:archaea:promethearchaeati",
+      "label": "Promethearchaeati",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "archaea:methanogen-lineages",
+      "parent_node_id": "archaea-groups",
+      "taxon_id": "ce:archaea:methanogen-lineages",
+      "label": "Methanogen lineages",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "archaea:hadarchaeota",
+      "parent_node_id": "archaea-groups",
+      "taxon_id": "ce:archaea:hadarchaeota",
+      "label": "Hadarchaeota",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "archaea:microcaldota",
+      "parent_node_id": "archaea-groups",
+      "taxon_id": "ce:archaea:microcaldota",
+      "label": "Microcaldota",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "archaea:thermoplasmatota",
+      "parent_node_id": "archaea-groups",
+      "taxon_id": "ce:archaea:thermoplasmatota",
+      "label": "Thermoplasmatota",
+      "placement_status": "accepted",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "eukaryota:amorphea",
+      "parent_node_id": "eukaryota-stem",
+      "taxon_id": "ce:eukaryota:amorphea",
+      "label": "Amorphea",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "eukaryota:tsar",
+      "parent_node_id": "eukaryota-stem",
+      "taxon_id": "ce:eukaryota:tsar",
+      "label": "TSAR",
+      "placement_status": "disputed",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "eukaryota:archaeplastida",
+      "parent_node_id": "eukaryota-stem",
+      "taxon_id": "ce:eukaryota:archaeplastida",
+      "label": "Archaeplastida",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "eukaryota:discoba",
+      "parent_node_id": "eukaryota-stem",
+      "taxon_id": "ce:eukaryota:discoba",
+      "label": "Discoba",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "eukaryota:metamonada",
+      "parent_node_id": "eukaryota-stem",
+      "taxon_id": "ce:eukaryota:metamonada",
+      "label": "Metamonada",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "eukaryota:crums",
+      "parent_node_id": "eukaryota-stem",
+      "taxon_id": "ce:eukaryota:crums",
+      "label": "CRuMs",
+      "placement_status": "disputed",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "eukaryota:haptista",
+      "parent_node_id": "eukaryota-stem",
+      "taxon_id": "ce:eukaryota:haptista",
+      "label": "Haptista",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "eukaryota:cryptista",
+      "parent_node_id": "eukaryota-stem",
+      "taxon_id": "ce:eukaryota:cryptista",
+      "label": "Cryptista",
+      "placement_status": "provisional",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    },
+    {
+      "node_id": "eukaryota:disparia",
+      "parent_node_id": "eukaryota-stem",
+      "taxon_id": "ce:eukaryota:disparia",
+      "label": "Disparia",
+      "placement_status": "disputed",
+      "evidence_reference": "Polytomy in display = unresolved order, not simultaneous divergence.",
+      "branch_length": null,
+      "support_value": null
+    }
+  ]
+}
