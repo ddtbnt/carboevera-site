@@ -95,24 +95,12 @@ COPY = {
         "theme": "Theme", "light": "Light", "dark": "Dark", "language": "Language",
         "menu": "Menu", "open_menu": "Open menu", "close": "Close", "main_nav": "Main",
         "home_eyebrow": "CarboEvera · The Child of Stars",
-        "home_h1": "One story. A whole universe to understand.",
+        "home_h1": "Love Mother Earth, nurture the dream of reaching for the stars.",
         "home_lead": "Follow Carbo through 4.54 billion years of Earth history, then keep going: "
                      "science you can explore, games you can play, and knowledge that connects.",
         "home_cta_read": "Start reading", "home_cta_learn": "Enter the Academy",
         "stats": [("10", "books · 30 sagas"), ("4.54", "billion years of Earth"),
                   ("11", "science games"), ("3", "languages · EN · VI · FR")],
-        "ways_h": "Choose your way in",
-        "ways_lead": "Every door leads to the same universe. Pick the one that fits today — "
-                     "your progress is kept on this device.",
-        "ways": [("read", "Read the story", "Ten books from before Earth to humanity and beyond, "
-                  "with a reading room that remembers your place.", "{l}/read/", "Open the reading room"),
-                 ("learn", "Learn with Carbo", "Six age-guided stages, subject trees and laboratories "
-                  "from first questions to research depth (L0–L7).", "{l}/learn/", "Open the Academy"),
-                 ("discovery", "Play & Discover", "Eleven gentle science games: fly, drop, sling, defend "
-                  "and build through the ages of Earth.", "{l}/adventure/", "Play the games"),
-                 ("discovery", "Explore knowledge", "The encyclopedia and the observatory connect "
-                  "concepts, stories and evidence across subjects.", "{l}/wiki/", "Open the encyclopedia")],
-        "legacy_home": "Everything that was here before is still here, unchanged, below.",
         "academy_eyebrow": "CarboEvera Learning Academy",
         "academy_h1": "From curiosity to discovery",
         "academy_lead": "Explore the world. Build knowledge. Learn to think. Create the future. "
@@ -173,24 +161,12 @@ COPY = {
         "theme": "Giao diện", "light": "Sáng", "dark": "Tối", "language": "Ngôn ngữ",
         "menu": "Menu", "open_menu": "Mở menu", "close": "Đóng", "main_nav": "Chính",
         "home_eyebrow": "CarboEvera · Đứa trẻ của những vì sao",
-        "home_h1": "Một câu chuyện. Cả vũ trụ để hiểu.",
+        "home_h1": "Yêu thương Mẹ Trái Đất, nuôi dưỡng khát vọng vươn tới những vì sao.",
         "home_lead": "Theo Carbo qua 4,54 tỷ năm lịch sử Trái Đất, rồi đi tiếp: khoa học để khám phá, "
                      "trò chơi để trải nghiệm, và tri thức nối liền nhau.",
         "home_cta_read": "Bắt đầu đọc", "home_cta_learn": "Vào Học viện",
         "stats": [("10", "quyển · 30 hồi"), ("4,54", "tỷ năm Trái Đất"),
                   ("11", "trò chơi khoa học"), ("3", "ngôn ngữ · EN · VI · FR")],
-        "ways_h": "Chọn lối vào của bạn",
-        "ways_lead": "Mọi cánh cửa đều dẫn tới cùng một vũ trụ. Chọn cánh cửa hợp với hôm nay — "
-                     "tiến trình được giữ trên thiết bị này.",
-        "ways": [("read", "Đọc câu chuyện", "Mười quyển từ trước Trái Đất tới nhân loại và xa hơn, "
-                  "với phòng đọc nhớ chỗ bạn đang đọc.", "{l}/read/", "Mở phòng đọc"),
-                 ("learn", "Học cùng Carbo", "Sáu giai đoạn theo tuổi, cây môn học và phòng thí nghiệm "
-                  "từ câu hỏi đầu tiên tới độ sâu nghiên cứu (L0–L7).", "{l}/learn/", "Mở Học viện"),
-                 ("discovery", "Chơi & Khám phá", "Mười một trò chơi khoa học nhẹ nhàng: bay, rơi, ném, "
-                  "phòng thủ và xây dựng qua các thời đại.", "{l}/adventure/", "Chơi ngay"),
-                 ("discovery", "Khám phá tri thức", "Bách khoa và đài quan sát nối khái niệm, câu chuyện "
-                  "và bằng chứng giữa các môn.", "{l}/wiki/", "Mở bách khoa")],
-        "legacy_home": "Mọi nội dung trước đây vẫn còn nguyên, không đổi, ở phía dưới.",
         "academy_eyebrow": "Học viện CarboEvera",
         "academy_h1": "Từ tò mò tới khám phá",
         "academy_lead": "Khám phá thế giới. Xây dựng tri thức. Học cách tư duy. Kiến tạo tương lai. "
@@ -252,24 +228,12 @@ COPY = {
         "theme": "Thème", "light": "Clair", "dark": "Sombre", "language": "Langue",
         "menu": "Menu", "open_menu": "Ouvrir le menu", "close": "Fermer", "main_nav": "Principal",
         "home_eyebrow": "CarboEvera · L'Enfant des étoiles",
-        "home_h1": "Une histoire. Tout un univers à comprendre.",
+        "home_h1": "Aimons notre Terre-Mère et nourrissons le rêve d'atteindre les étoiles.",
         "home_lead": "Suivez Carbo à travers 4,54 milliards d'années d'histoire de la Terre, puis "
                      "continuez : une science à explorer, des jeux à jouer, des savoirs reliés.",
         "home_cta_read": "Commencer à lire", "home_cta_learn": "Entrer dans l'Académie",
         "stats": [("10", "livres · 30 sagas"), ("4,54", "milliards d'années de Terre"),
                   ("11", "jeux de science"), ("3", "langues · EN · VI · FR")],
-        "ways_h": "Choisissez votre entrée",
-        "ways_lead": "Chaque porte mène au même univers. Choisissez celle d'aujourd'hui — "
-                     "votre progression reste sur cet appareil.",
-        "ways": [("read", "Lire l'histoire", "Dix livres d'avant la Terre à l'humanité et au-delà, "
-                  "avec une salle de lecture qui retient votre place.", "{l}/read/", "Ouvrir la salle de lecture"),
-                 ("learn", "Apprendre avec Carbo", "Six étapes guidées par l'âge, des arbres de matières "
-                  "et des laboratoires, des premières questions à la recherche (L0–L7).", "{l}/learn/", "Ouvrir l'Académie"),
-                 ("discovery", "Jouer et découvrir", "Onze jeux de science doux : voler, tomber, lancer, "
-                  "défendre et construire à travers les âges.", "{l}/adventure/", "Jouer"),
-                 ("discovery", "Explorer les savoirs", "L'encyclopédie et l'observatoire relient notions, "
-                  "histoires et preuves entre matières.", "{l}/wiki/", "Ouvrir l'encyclopédie")],
-        "legacy_home": "Tout ce qui était ici avant y est toujours, inchangé, ci-dessous.",
         "academy_eyebrow": "Académie CarboEvera",
         "academy_h1": "De la curiosité à la découverte",
         "academy_lead": "Explorer le monde. Construire des savoirs. Apprendre à penser. Créer l'avenir. "
@@ -451,22 +415,13 @@ def home_block(site: Path, lang: str) -> str:
     c = COPY[lang]
     stats = "".join(f'<div class="ce-v3-stat"><b>{E(n)}</b><span>{E(label)}</span></div>'
                     for n, label in c["stats"])
-    ways = "".join(
-        f'<article class="ce-v3-card"><p class="ce-v3-meta">{E(c["groups"][group])}</p>'
-        f'<h3>{E(title)}</h3><p>{E(desc)}</p>'
-        f'<a class="ce-v3-go" href="{href(site, route, lang)}">{E(go)} →</a></article>'
-        for group, title, desc, route, go in c["ways"])
     return (
         f'<!--ce-v3:home--><section class="ce-v3-hero"><div class="ce-v3-wrap">'
         f'<p class="ce-v3-eyebrow">{E(c["home_eyebrow"])}</p><h1>{E(c["home_h1"])}</h1>'
         f'<p class="ce-v3-lead">{E(c["home_lead"])}</p><div class="ce-v3-ctas">'
         f'<a class="ce-v3-btn ce-v3-btn-main" href="{href(site, "{l}/preface/", lang)}">{E(c["home_cta_read"])}</a>'
         f'<a class="ce-v3-btn" href="{href(site, "{l}/learn/", lang)}">{E(c["home_cta_learn"])}</a></div>'
-        f'<div class="ce-v3-stats">{stats}</div></div></section>'
-        f'<section class="ce-v3-section"><div class="ce-v3-wrap">'
-        f'<h2 class="ce-v3-sec-h">{E(c["ways_h"])}</h2><p class="ce-v3-sec-lead">{E(c["ways_lead"])}</p>'
-        f'<div class="ce-v3-grid">{ways}</div>'
-        f'<p class="ce-v3-legacy-note">{E(c["legacy_home"])}</p></div></section><!--/ce-v3:home-->')
+        f'<div class="ce-v3-stats">{stats}</div></div></section><!--/ce-v3:home-->')
 
 
 def academy_block(site: Path, lang: str, legacy_main: str = "") -> str:

@@ -8,6 +8,7 @@ and that canonical/hreflang and progress keys survived untouched.
 """
 from __future__ import annotations
 
+import html as html_lib
 import json
 import re
 from pathlib import Path
@@ -84,6 +85,14 @@ def main() -> None:
         assert "<!--ce-v3:home-->" in home, lang
         assert len(re.findall(r"<h1\b", home)) == 1, f"{lang} home h1 count"
         assert f'rel="canonical" href="https://carboevera.com/{lang}/"' in home, lang
+        slogans = {"en": "Love Mother Earth, nurture the dream of reaching for the stars.",
+                   "vi": "Yêu thương Mẹ Trái Đất, nuôi dưỡng khát vọng vươn tới những vì sao.",
+                   "fr": "Aimons notre Terre-Mère et nourrissons le rêve d'atteindre les étoiles."}
+        assert slogans[lang] in html_lib.unescape(home), f"{lang} home slogan"
+        for gone in ("Choose your way in", "Chọn lối vào của bạn", "Choisissez votre entrée",
+                     "ce-v3-legacy-note", "One story. A whole universe",
+                     "Một câu chuyện. Cả vũ trụ để hiểu.", "Une histoire. Tout un univers"):
+            assert gone not in home, f"{lang} home still has {gone}"
         academy = read(f"{lang}/learn/index.html")
         assert "<!--ce-v3:academy-->" in academy, lang
         assert len(re.findall(r"<h1\b", academy)) == 1, f"{lang} academy h1 count"
