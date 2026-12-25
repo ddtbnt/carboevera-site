@@ -396,10 +396,10 @@ def header_html(site: Path, lang: str, page_rel: str) -> str:
             f'aria-expanded="false" aria-controls="ceMega-{key}" '
             f'aria-label="{E(label)}"><span aria-hidden="true">▾</span></button>'
             f'<div class="ce-v3-mega" id="ceMega-{key}" role="menu" aria-label="{E(label)}">'
-            f'<div class="ce-v3-mega-intro"><p class="ce-v3-eyebrow">{E(label)}</p>'
+            f'<div class="ce-v3-mega-inner"><div class="ce-v3-mega-intro"><p class="ce-v3-eyebrow">{E(label)}</p>'
             f'<h2>{E(intro["heading"][lang])}</h2><p>{E(intro["description"][lang])}</p>'
             f'<p class="ce-v3-mega-support">{E(intro["supporting"][lang])}</p></div>'
-            f'<div class="ce-v3-mega-grid">{columns}</div></div></div>')
+            f'<div class="ce-v3-mega-grid">{columns}</div></div></div></div>')
         drawer_links = "".join(
             f'<a href="{href(site, item["route"], lang)}">{icon_svg(item["icon"])}'
             f'<span><b>{E(item["title"][lang])}</b>'
@@ -418,10 +418,10 @@ def header_html(site: Path, lang: str, page_rel: str) -> str:
         f'<nav class="ce-v3-groups" aria-label="{E(c["main_nav"])}">{"".join(groups)}</nav>'
         f'<div class="ce-v3-tools">'
         f'<button type="button" class="ce-v3-iconbtn" data-ce-search-open aria-label="{E(c["search_label"])}">'
-        f'<span aria-hidden="true">⌕</span><span>{E(c["search"])}</span></button>'
+        f'<svg class="ce-v3-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>{E(c["search"])}</span></button>'
         f'<button type="button" class="ce-v3-iconbtn" data-ce-theme-toggle aria-pressed="true" '
         f'aria-label="{E(c["theme"])}" data-label-light="{E(c["light"])}" data-label-dark="{E(c["dark"])}">'
-        f'<span aria-hidden="true">◐</span><span data-ce-theme-label>{E(c["dark"])}</span></button>'
+        f'<svg class="ce-v3-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg><span data-ce-theme-label>{E(c["dark"])}</span></button>'
         f'<div class="ce-v3-langwrap"><button type="button" class="ce-v3-iconbtn" aria-haspopup="true" '
         f'aria-expanded="false" aria-label="{E(c["language"])}">{lang.upper()} <span aria-hidden="true">▾</span></button>'
         f'<div class="ce-v3-menu ce-v3-langmenu" role="menu" aria-label="{E(c["language"])}">{lang_links}</div></div>'
@@ -589,13 +589,13 @@ def transform_page(site: Path, path: Path, page: str) -> str:
     lang = rel.split("/")[0] if rel.split("/")[0] in LANGS else "en"
     # Assets + theme normalizer, once.
     page = re.sub(r"<!--ce-v3:assets-->.*?<!--/ce-v3:assets-->", "", page, flags=re.S)
-    assets = ('<!--ce-v3:assets--><link rel="stylesheet" href="/design-v3/design-v3.css?v=20261225-menu3">'
+    assets = ('<!--ce-v3:assets--><link rel="stylesheet" href="/design-v3/design-v3.css?v=20261225-megafull1">'
               + THEME_INIT + '<!--/ce-v3:assets-->')
     assert "</head>" in page, rel
     page = page.replace("</head>", assets + "</head>", 1)
     page = re.sub(r'<script src="/design-v3/design-v3\.js[^"]*"[^>]*></script>', "", page)
     assert "</body>" in page, rel
-    page = page.replace("</body>", '<script src="/design-v3/design-v3.js?v=20261225-menu3" defer></script></body>', 1)
+    page = page.replace("</body>", '<script src="/design-v3/design-v3.js?v=20261225-megafull1" defer></script></body>', 1)
     # Header + drawer replacement (marked region on re-runs).
     header = header_html(site, lang, rel)
     if "<!--ce-v3:header-->" in page:

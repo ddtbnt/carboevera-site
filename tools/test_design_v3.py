@@ -33,6 +33,12 @@ def main() -> None:
     assert 'html[data-theme="light"]' in css and 'html[data-theme="dark"]' in css
     for key in ("carboevera.reading.v1", "ce-learn-v1", "ce-activity-v1"):
         assert key not in js or "never touched" in js, key
+    # CryptoEvera-style presentation: nav beside brand, full-width outer
+    # menu flush under the header, centered inner container.
+    assert ".ce-v3-nav{display:flex;align-items:center;gap:36px" in css
+    assert ".ce-v3-tools{display:flex;align-items:center;gap:2px;margin-left:auto}" in css
+    assert ".ce-v3-mega{position:absolute;top:100%;left:0;right:0;width:100%;" in css
+    assert ".ce-v3-mega-inner{width:var(--ce-container);margin-inline:auto" in css
     reader = read("reader.js")
     assert "THEMES=['light','dark']" in reader, "reader.js must offer exactly Light/Dark"
     assert "blue:'dark'" in reader and "white:'light'" in reader
@@ -51,6 +57,7 @@ def main() -> None:
         # Header groups + drawer sections: exactly Read/Learn/Discovery, twice.
         assert primaries == list(GROUPS) * 2, (rel, primaries)
         assert page.count("ce-v3-mega-intro") == 3, rel
+        assert page.count("ce-v3-mega-inner") == 3, rel
         assert page.count("data-ce-menu-column=") == 9, rel
         assert page.count("data-ce-menu-item=") == 26, rel
         read_items = re.findall(r'data-ce-menu-item="(preface|book-\d+)"', page)
@@ -93,8 +100,8 @@ def main() -> None:
         assert academy.count("data-ce-subject data-status") == 8, f"{lang} subject directory"
         assert academy.count("data-ce-circle-node=") == 9, f"{lang} nine-subject circle"
         assert "data-ce-subject-circle" in academy and "ceCircleTitle" in academy, lang
-        assert "design-v3.css?v=20261225-menu3" in academy, f"{lang} css cache bust"
-        assert "design-v3.js?v=20261225-menu3" in academy, f"{lang} js cache bust"
+        assert "design-v3.css?v=20261225-megafull1" in academy, f"{lang} css cache bust"
+        assert "design-v3.js?v=20261225-megafull1" in academy, f"{lang} js cache bust"
         assert 'id="ceDirSearch"' in academy and 'id="ceDirStatus"' in academy, lang
         assert "L0" in academy and "L7" in academy, lang
         assert f'rel="canonical" href="https://carboevera.com/{lang}/learn/"' in academy, lang

@@ -76,14 +76,21 @@
       btn.setAttribute('aria-expanded', String(open));
     });
     if (group.classList.contains('ce-v3-group')) {
+      var closeTimer = null;
       group.addEventListener('pointerenter', function (event) {
         if (event.pointerType === 'touch' || window.innerWidth <= 900) return;
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
         closeGroups(group); group.classList.add('open');
         btn.setAttribute('aria-expanded', 'true');
       });
       group.addEventListener('pointerleave', function (event) {
         if (event.pointerType === 'touch') return;
-        group.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+        /* Short intent delay: moving label -> full-width menu (or across
+           to a neighbouring group) must not flicker; Escape and outside
+           click still close immediately. */
+        closeTimer = setTimeout(function () {
+          group.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+        }, 140);
       });
       group.addEventListener('focusin', function () {
         closeGroups(group); group.classList.add('open');
