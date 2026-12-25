@@ -131,6 +131,7 @@ COPY = {
         "age": "Ages", "levels": "Depth", "start_here": "Start here", "themes": "Themes", "outcomes": "Outcomes",
         "s2_h": "Explore Subjects", "s2_lead": "Every subject in the registry with its real status "
                 "and published page count. Search or filter — planned subjects are labelled, never disguised.",
+        "circle_center": "Learn", "circle_hint": "Hover, tap or focus a circle — click to open its pathway.",
         "s3_h": "3 · Subject Directory", "s3_lead": "Every subject in the registry with its real status "
                 "and published page count. Search or filter — planned subjects are labelled, never disguised.",
         "dir_search": "Search subjects", "dir_status": "Status", "all": "All",
@@ -209,6 +210,7 @@ COPY = {
         "age": "Tuổi", "levels": "Độ sâu", "start_here": "Bắt đầu tại đây", "themes": "Chủ đề", "outcomes": "Kết quả",
         "s2_h": "Khám phá môn học", "s2_lead": "Mọi môn trong sổ đăng ký với trạng thái và số trang "
                 "đã xuất bản thật. Tìm hoặc lọc — môn đang lên kế hoạch được ghi rõ, không che giấu.",
+        "circle_center": "Học tập", "circle_hint": "Di chuột, chạm hoặc chọn một vòng tròn — bấm để mở lộ trình môn học.",
         "s3_h": "3 · Danh mục môn học", "s3_lead": "Mọi môn trong sổ đăng ký với trạng thái và số trang "
                 "đã xuất bản thật. Tìm hoặc lọc — môn đang lên kế hoạch được ghi rõ, không che giấu.",
         "dir_search": "Tìm môn học", "dir_status": "Trạng thái", "all": "Tất cả",
@@ -288,6 +290,7 @@ COPY = {
         "age": "Âges", "levels": "Profondeur", "start_here": "Commencer ici", "themes": "Thèmes", "outcomes": "Résultats",
         "s2_h": "Explorer les matières", "s2_lead": "Chaque matière du registre avec son statut réel "
                 "et son nombre de pages publiées. Recherchez ou filtrez — les matières prévues sont étiquetées.",
+        "circle_center": "Apprendre", "circle_hint": "Survolez, touchez ou sélectionnez un cercle — cliquez pour ouvrir son parcours.",
         "s3_h": "3 · Annuaire des matières", "s3_lead": "Chaque matière du registre avec son statut réel "
                 "et son nombre de pages publiées. Recherchez ou filtrez — les matières prévues sont étiquetées.",
         "dir_search": "Rechercher une matière", "dir_status": "Statut", "all": "Toutes",
@@ -469,6 +472,7 @@ def academy_block(site: Path, lang: str, legacy_main: str = "") -> str:
             f'<a class="ce-v3-go" href="{href(site, "{l}/" + journey["start"], lang)}">{E(c["start_here"])} →</a>'
             f'</div></article></li>')
     subject_cards = []
+    subject_info = {}
     for disc in stages_data["disciplines"]:
         slug = disc["slug"]
         route = disc.get("route") or f"learn/{slug}/"
@@ -481,6 +485,7 @@ def academy_block(site: Path, lang: str, legacy_main: str = "") -> str:
             for rid in disc.get("related_disciplines", [])[:4])
         levels = " ".join(disc.get("available_stages", []))
         search_text = " ".join([disc["name"][lang], slug, status, levels])
+        subject_info[slug] = (disc, status, pages, related)
         subject_cards.append(
             f'<article class="ce-v3-card" data-ce-subject data-status="{E(status)}" '
             f'data-levels="{E(levels)}" data-search="{E(search_text)}">'
@@ -488,6 +493,40 @@ def academy_block(site: Path, lang: str, legacy_main: str = "") -> str:
             f'<h3>{E(disc["icon"])} {E(disc["name"][lang])}</h3>'
             f'<p>{E(c["related"])}: {E(related)}</p>'
             f'<a class="ce-v3-go" href="{href(site, "{l}/" + route, lang)}">{E(c["open_subject"])} →</a></article>')
+
+    # Restored 2026-12-25: the nine-subject circle (Little Explorers + the
+    # eight registry disciplines) lives inside Explore Subjects, above the
+    # directory/filter. Single click/tap opens the pathway; hover/focus
+    # previews purpose + status in the centre.
+    circle_nodes_data = [("little", "🧸", "#F59E0B", "learn/little/", c["little"], c["little_d"])]
+    circle_colors = {"math": "#2563EB", "physics": "#7C3AED", "chemistry": "#059669",
+                     "astronomy": "#0EA5E9", "biology": "#16A34A", "geography": "#D97706",
+                     "computer-science": "#DB2777", "languages": "#0891B2"}
+    circle_routes = {"computer-science": "learn/computer-science/",
+                     "languages": "learn/roadmap/#ladder-language"}
+    for disc in stages_data["disciplines"]:
+        slug = disc["slug"]
+        _d, status, pages, related = subject_info[slug]
+        info = f'{c[status]} · {pages} {c["pages"]} · {c["related"]}: {related}'
+        circle_nodes_data.append((slug, disc["icon"], circle_colors[slug],
+                                  circle_routes.get(slug, disc.get("route") or f"learn/{slug}/"),
+                                  disc["name"][lang], info))
+    assert len(circle_nodes_data) == 9, len(circle_nodes_data)
+    circle_nodes = "".join(
+        f'<a class="ce-v3-snode n{i}" style="--c:{color}" data-ce-circle-node="{E(slug)}" '
+        f'href="{href(site, "{l}/" + route, lang)}" title="{E(label)} — {E(info)}" '
+        f'aria-label="{E(label)} — {E(info)}" data-ce-circle-label="{E(label)}" '
+        f'data-ce-circle-info="{E(info)}">'
+        f'<span class="ce-v3-sico" aria-hidden="true">{icon}</span><b>{E(label)}</b></a>'
+        for i, (slug, icon, color, route, label, info) in enumerate(circle_nodes_data))
+    subject_circle = (
+        f'<div class="ce-v3-subject-circle" data-ce-subject-circle role="group" '
+        f'aria-label="{E(c["s2_h"])}: 9">'
+        f'<div class="ce-v3-circle-ring" aria-hidden="true"></div>'
+        f'<div class="ce-v3-circle-center" aria-live="polite">'
+        f'<span aria-hidden="true">🌏</span><b id="ceCircleTitle">{E(c["circle_center"])}</b>'
+        f'<small id="ceCircleInfo">{E(c["circle_hint"])}</small></div>'
+        f'{circle_nodes}</div>')
     return (
         f'<!--ce-v3:academy-->'
         f'<section class="ce-v3-section ce-v3-learn-frame" id="learning-journeys">'
@@ -504,6 +543,7 @@ def academy_block(site: Path, lang: str, legacy_main: str = "") -> str:
         f'<section class="ce-v3-section ce-v3-learn-frame" id="explore-subjects">'
         f'<span id="subject-directory" class="ce-v3-anchor"></span><div class="ce-v3-wrap">'
         f'<h2 class="ce-v3-sec-h">{E(c["s2_h"])}</h2><p class="ce-v3-sec-lead">{E(c["s2_lead"])}</p>'
+        f'{subject_circle}'
         f'<form class="ce-v3-filters" role="search" onsubmit="return false">'
         f'<label>{E(c["dir_search"])}<input id="ceDirSearch" type="search" autocomplete="off"></label>'
         f'<label>{E(c["dir_status"])}<select id="ceDirStatus">'
@@ -519,13 +559,13 @@ def transform_page(site: Path, path: Path, page: str) -> str:
     lang = rel.split("/")[0] if rel.split("/")[0] in LANGS else "en"
     # Assets + theme normalizer, once.
     page = re.sub(r"<!--ce-v3:assets-->.*?<!--/ce-v3:assets-->", "", page, flags=re.S)
-    assets = ('<!--ce-v3:assets--><link rel="stylesheet" href="/design-v3/design-v3.css">'
+    assets = ('<!--ce-v3:assets--><link rel="stylesheet" href="/design-v3/design-v3.css?v=20261225-circle9">'
               + THEME_INIT + '<!--/ce-v3:assets-->')
     assert "</head>" in page, rel
     page = page.replace("</head>", assets + "</head>", 1)
-    page = re.sub(r'<script src="/design-v3/design-v3\.js"[^>]*></script>', "", page)
+    page = re.sub(r'<script src="/design-v3/design-v3\.js[^"]*"[^>]*></script>', "", page)
     assert "</body>" in page, rel
-    page = page.replace("</body>", '<script src="/design-v3/design-v3.js" defer></script></body>', 1)
+    page = page.replace("</body>", '<script src="/design-v3/design-v3.js?v=20261225-circle9" defer></script></body>', 1)
     # Header + drawer replacement (marked region on re-runs).
     header = header_html(site, lang, rel)
     if "<!--ce-v3:header-->" in page:

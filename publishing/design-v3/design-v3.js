@@ -177,6 +177,33 @@
     }
   });
 
+
+  /* Explore Subjects nine-subject circle: hover/focus/touch previews in
+     the centre; a single click/tap still opens the pathway. */
+  var circleNodes = Array.prototype.slice.call(document.querySelectorAll('[data-ce-circle-node]'));
+  var circleTitle = document.getElementById('ceCircleTitle');
+  var circleInfo = document.getElementById('ceCircleInfo');
+  if (circleNodes.length && circleTitle && circleInfo) {
+    var circleHome = { title: circleTitle.textContent, info: circleInfo.textContent };
+    function previewCircle(node) {
+      circleNodes.forEach(function (n) { n.classList.toggle('is-on', n === node); });
+      circleTitle.textContent = node.dataset.ceCircleLabel || circleHome.title;
+      circleInfo.textContent = node.dataset.ceCircleInfo || circleHome.info;
+    }
+    function resetCircle() {
+      circleNodes.forEach(function (n) { n.classList.remove('is-on'); });
+      circleTitle.textContent = circleHome.title;
+      circleInfo.textContent = circleHome.info;
+    }
+    circleNodes.forEach(function (node) {
+      node.addEventListener('pointerenter', function () { previewCircle(node); });
+      node.addEventListener('focus', function () { previewCircle(node); });
+      node.addEventListener('touchstart', function () { previewCircle(node); }, { passive: true });
+      node.addEventListener('pointerleave', resetCircle);
+      node.addEventListener('blur', resetCircle);
+    });
+  }
+
   /* Academy subject directory filter (real metadata in data attributes). */
   var dirSearch = document.getElementById('ceDirSearch');
   var dirStatus = document.getElementById('ceDirStatus');

@@ -70,7 +70,11 @@ def main() -> None:
             assert gone not in academy, f"{lang} academy still has {gone}"
         assert academy.count("ce-v3-tree-node") == 6, f"{lang} journey tree nodes"
         assert academy.count("data-ce-stage-check") == 6, f"{lang} journey progress"
-        assert academy.count("data-ce-subject") == 8, f"{lang} subject directory"
+        assert academy.count("data-ce-subject data-status") == 8, f"{lang} subject directory"
+        assert academy.count("data-ce-circle-node=") == 9, f"{lang} nine-subject circle"
+        assert "data-ce-subject-circle" in academy and "ceCircleTitle" in academy, lang
+        assert "design-v3.css?v=20261225-circle9" in academy, f"{lang} css cache bust"
+        assert "design-v3.js?v=20261225-circle9" in academy, f"{lang} js cache bust"
         assert 'id="ceDirSearch"' in academy and 'id="ceDirStatus"' in academy, lang
         assert "L0" in academy and "L7" in academy, lang
         assert f'rel="canonical" href="https://carboevera.com/{lang}/learn/"' in academy, lang
