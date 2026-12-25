@@ -284,7 +284,8 @@ def lessons_page(lang):
 function run(){{var s=q.value.trim().toLowerCase(),shown=0;cards.forEach(function(c){{var lv=c.dataset.levels.split('-'),ok=(!s||c.dataset.search.indexOf(s)>-1)&&(!g.value||c.dataset.group===g.value)&&(!l.value||(+l.value>=+lv[0]&&+l.value<=+lv[1]));c.style.display=ok?'':'none';if(ok)shown++;}});
 res.innerHTML='';if(s.length>1){{BIO_INDEX.filter(function(x){{return x.t.toLowerCase().indexOf(s)>-1;}}).slice(0,12).forEach(function(x){{var li=document.createElement('li');li.innerHTML='<strong>'+x.c+'</strong> <a></a>';var a=li.querySelector('a');a.href=x.u;a.textContent=x.t;res.appendChild(li);}});}}
 empty.hidden=shown>0;}}[q,g,l].forEach(function(el){{el.addEventListener('input',run);el.addEventListener('change',run);}});}})();</script>"""
-    render(lang, "learn/biology/lessons/", u["library"], u["learning_s"], main)
+    render(lang, "learn/biology/lessons/", u["library"],
+           u["library"] + ": BIO01–BIO18, " + u["learning_s"], main)
 
 def chapter_page(lang, idx, ch):
     u = UI[lang]
