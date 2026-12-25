@@ -42,11 +42,17 @@ source and authorized redesign, test and production deploy).
   reconstruction around existing content kept verbatim, `reader.js` theme
   patch, search index generation. Runs before `apply_seo.py` so canonical,
   hreflang, sitemap and orphan checks still validate the final pages.
-- Academy `/{en,fr,vi}/learn/`: 1 Learning Paths (6 stages, age guidance,
-  themes/outcomes from registry data), 2 Explore Subjects (supplied hub
-  kept in full), 3 Subject Directory (8 subjects, real status + published
-  page counts, search/status filter), 4 How Learning Works
-  (Understand/Explore/Connect/Apply + L0–L7 ladder), 5 Start Your Journey.
+- Academy `/{en,fr,vi}/learn/` (owner simplification 2026-12-25): exactly
+  two frames. 1 Learning Journeys — professional tree with central spine,
+  numbered nodes alternating sides on desktop (single column on mobile),
+  6 stages with age guidance, themes/outcomes from registry data, stage
+  completion checkboxes + progress bar/reset stored in the existing
+  `ce-learn-v1` key (recent history preserved). 2 Explore Subjects —
+  subject directory (8 subjects, real status + published page counts,
+  search/status filter). Hero, How Learning Works, Start Your Journey and
+  the legacy radial hub are no longer rendered on the Learn page; routes
+  and anchors (`#learning-journeys`, `#learning-paths`,
+  `#explore-subjects`, `#subject-directory`) are preserved.
 - `tools/test_design_v3.py` — structural verification in the workflow.
 
 ## Preserved

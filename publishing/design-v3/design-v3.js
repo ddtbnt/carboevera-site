@@ -202,4 +202,62 @@
     if (field) field.addEventListener('change', filterDirectory);
   });
   if (cards.length) filterDirectory();
+
+  /* Learning Journeys tree progress. Same key as the legacy hub
+     (ce-learn-v1); existing fields such as recent[] are preserved. */
+  var journeyChecks = Array.prototype.slice.call(document.querySelectorAll('[data-ce-stage-check]'));
+  if (journeyChecks.length) {
+    var LEARN_KEY = 'ce-learn-v1';
+    function loadLearn() {
+      try { var v = JSON.parse(localStorage.getItem(LEARN_KEY) || 'null');
+        return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+      catch (e) { return {}; }
+    }
+    function saveLearn(v) { try { localStorage.setItem(LEARN_KEY, JSON.stringify(v)); } catch (e) {} }
+    function paintJourney() {
+      var done = journeyChecks.filter(function (box) { return box.checked; }).length;
+      journeyChecks.forEach(function (box) {
+        var node = box.closest('.ce-v3-tree-node');
+        if (node) node.classList.toggle('is-done', box.checked);
+      });
+      var fill = document.getElementById('ceJourneyFill');
+      var bar = document.getElementById('ceJourneyBar');
+      var count = document.getElementById('ceJourneyCount');
+      if (fill) fill.style.width = (done / journeyChecks.length * 100) + '%';
+      if (bar) bar.setAttribute('aria-valuenow', String(done));
+      if (count) count.textContent = done + '/' + journeyChecks.length;
+    }
+    var saved = loadLearn();
+    var completed = Array.isArray(saved.completedStages) ? saved.completedStages : [];
+    journeyChecks.forEach(function (box) {
+      box.checked = completed.indexOf(box.value) >= 0;
+      box.addEventListener('change', function () {
+        var v = loadLearn();
+        v.completedStages = journeyChecks.filter(function (b) { return b.checked; })
+          .map(function (b) { return b.value; });
+        saveLearn(v); paintJourney();
+      });
+    });
+    var reset = document.getElementById('ceJourneyReset');
+    if (reset) reset.addEventListener('click', function () {
+      journeyChecks.forEach(function (box) { box.checked = false; });
+      var v = loadLearn(); v.completedStages = []; saveLearn(v); paintJourney();
+    });
+    paintJourney();
+    /* Keep the legacy recent-learning history working from the two frames. */
+    document.addEventListener('click', function (event) {
+      var a = event.target.closest && event.target.closest('main a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href');
+      if (!/^\/(en|vi|fr)\/(learn|wiki)\//.test(h) ||
+          /^\/(en|vi|fr)\/learn\/(\?|#|$)/.test(h)) return;
+      var v = loadLearn();
+      var card = a.closest('article');
+      var hd = card && card.querySelector('h3');
+      var t = (hd ? hd.textContent : a.textContent).replace(/\s+/g, ' ').replace(/[→▶]/g, '').trim();
+      var rec = Array.isArray(v.recent) ? v.recent.filter(function (x) { return x && x.href !== h; }) : [];
+      rec.unshift({ href: h, title: t, ts: Date.now() });
+      v.recent = rec.slice(0, 6); saveLearn(v);
+    }, true);
+  }
 })();

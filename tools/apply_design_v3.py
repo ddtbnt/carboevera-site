@@ -125,11 +125,12 @@ COPY = {
         "academy_lead": "Explore the world. Build knowledge. Learn to think. Create the future. "
                         "Age is guidance, never a lock — depth runs from L0 to L7 at your own pace.",
         "academy_cta_paths": "See the learning paths", "academy_cta_dir": "Browse subjects",
-        "s1_h": "1 · Learning Paths", "s1_lead": "Six stages, each with an age guide, real themes and "
-                "outcomes, and a starting page that already exists. Move up when ready; revisit any time.",
+        "s1_h": "Learning Journeys", "s1_lead": "Six stages from first questions to independent research. "
+                "Age is guidance, never a lock; depth runs from L0 to L7 at your own pace.",
+        "journey_progress": "Journey progress", "journey_reset": "Reset", "journey_done": "Mark stage complete",
         "age": "Ages", "levels": "Depth", "start_here": "Start here", "themes": "Themes", "outcomes": "Outcomes",
-        "s2_h": "2 · Explore Subjects", "s2_lead": "The interactive subject map and stage table from the "
-                "Learning Hub, kept in full below.",
+        "s2_h": "Explore Subjects", "s2_lead": "Every subject in the registry with its real status "
+                "and published page count. Search or filter — planned subjects are labelled, never disguised.",
         "s3_h": "3 · Subject Directory", "s3_lead": "Every subject in the registry with its real status "
                 "and published page count. Search or filter — planned subjects are labelled, never disguised.",
         "dir_search": "Search subjects", "dir_status": "Status", "all": "All",
@@ -202,11 +203,12 @@ COPY = {
         "academy_lead": "Khám phá thế giới. Xây dựng tri thức. Học cách tư duy. Kiến tạo tương lai. "
                         "Tuổi là gợi ý, không phải giới hạn — độ sâu L0 tới L7 theo nhịp của bạn.",
         "academy_cta_paths": "Xem lộ trình học", "academy_cta_dir": "Xem môn học",
-        "s1_h": "1 · Lộ trình học", "s1_lead": "Sáu giai đoạn, mỗi giai đoạn có gợi ý tuổi, chủ đề và "
-                "kết quả thật, cùng trang bắt đầu đã có sẵn. Lên bậc khi sẵn sàng; quay lại bất cứ lúc nào.",
+        "s1_h": "Hành trình học tập", "s1_lead": "Sáu giai đoạn từ câu hỏi đầu tiên tới nghiên cứu độc lập. "
+                "Tuổi là gợi ý, không phải giới hạn; độ sâu L0 tới L7 theo nhịp của bạn.",
+        "journey_progress": "Tiến trình hành trình", "journey_reset": "Đặt lại", "journey_done": "Đánh dấu hoàn thành giai đoạn",
         "age": "Tuổi", "levels": "Độ sâu", "start_here": "Bắt đầu tại đây", "themes": "Chủ đề", "outcomes": "Kết quả",
-        "s2_h": "2 · Khám phá môn học", "s2_lead": "Bản đồ môn học tương tác và bảng giai đoạn của "
-                "Learning Hub, giữ nguyên đầy đủ ở dưới.",
+        "s2_h": "Khám phá môn học", "s2_lead": "Mọi môn trong sổ đăng ký với trạng thái và số trang "
+                "đã xuất bản thật. Tìm hoặc lọc — môn đang lên kế hoạch được ghi rõ, không che giấu.",
         "s3_h": "3 · Danh mục môn học", "s3_lead": "Mọi môn trong sổ đăng ký với trạng thái và số trang "
                 "đã xuất bản thật. Tìm hoặc lọc — môn đang lên kế hoạch được ghi rõ, không che giấu.",
         "dir_search": "Tìm môn học", "dir_status": "Trạng thái", "all": "Tất cả",
@@ -280,11 +282,12 @@ COPY = {
         "academy_lead": "Explorer le monde. Construire des savoirs. Apprendre à penser. Créer l'avenir. "
                         "L'âge guide, il ne limite pas — la profondeur va de L0 à L7 à votre rythme.",
         "academy_cta_paths": "Voir les parcours", "academy_cta_dir": "Parcourir les matières",
-        "s1_h": "1 · Parcours d'apprentissage", "s1_lead": "Six étapes, chacune avec un âge indicatif, "
-                "des thèmes et des résultats réels, et une page de départ qui existe déjà.",
+        "s1_h": "Parcours d’apprentissage", "s1_lead": "Six étapes, des premières questions à la recherche autonome. "
+                "L’âge guide, il ne limite pas ; la profondeur va de L0 à L7 à votre rythme.",
+        "journey_progress": "Progression du parcours", "journey_reset": "Réinitialiser", "journey_done": "Marquer l’étape comme terminée",
         "age": "Âges", "levels": "Profondeur", "start_here": "Commencer ici", "themes": "Thèmes", "outcomes": "Résultats",
-        "s2_h": "2 · Explorer les matières", "s2_lead": "La carte interactive des matières et le tableau "
-                "des étapes du Learning Hub, conservés en entier ci-dessous.",
+        "s2_h": "Explorer les matières", "s2_lead": "Chaque matière du registre avec son statut réel "
+                "et son nombre de pages publiées. Recherchez ou filtrez — les matières prévues sont étiquetées.",
         "s3_h": "3 · Annuaire des matières", "s3_lead": "Chaque matière du registre avec son statut réel "
                 "et son nombre de pages publiées. Recherchez ou filtrez — les matières prévues sont étiquetées.",
         "dir_search": "Rechercher une matière", "dir_status": "Statut", "all": "Toutes",
@@ -433,24 +436,38 @@ def home_block(site: Path, lang: str) -> str:
         f'<p class="ce-v3-legacy-note">{E(c["legacy_home"])}</p></div></section><!--/ce-v3:home-->')
 
 
-def academy_block(site: Path, lang: str, legacy_main: str) -> str:
+def academy_block(site: Path, lang: str, legacy_main: str = "") -> str:
+    """Learn page: exactly two frames — Learning Journeys tree + Explore Subjects.
+
+    The legacy hub main is intentionally not re-rendered (owner decision
+    2026-12-25: no extra sections). Stage/subject content comes from the
+    same registries, routes and progress key (ce-learn-v1) are preserved.
+    """
     c = COPY[lang]
     cfg = json.loads((ROOT / "publishing" / "learning-hub.json").read_text(encoding="utf-8"))
     stages_data = json.loads((ROOT / "publishing" / "learn" / "stages.v1.json").read_text(encoding="utf-8"))
     stage_by_journey = {s["journey_id"]: s for s in stages_data["stages"]}
-    path_cards = []
-    for journey in cfg["journeys"]:
+    tree_nodes = []
+    for index, journey in enumerate(cfg["journeys"], start=1):
         stage = stage_by_journey[journey["id"]]
         text = cfg["strings"][lang]["journey"][journey["id"]]
         themes = "".join(f"<li>{E(t)}</li>" for t in stage["themes"][lang])
         outcomes = "".join(f"<li>{E(o)}</li>" for o in stage["outcomes"][lang])
-        path_cards.append(
-            f'<article class="ce-v3-card"><p class="ce-v3-meta">{E(c["age"])} {E(stage["age_range"])} · '
+        side = "is-left" if index % 2 else "is-right"
+        tree_nodes.append(
+            f'<li class="ce-v3-tree-node {side}" data-ce-stage="{E(journey["id"])}">'
+            f'<span class="ce-v3-tree-dot" aria-hidden="true"><b>{index:02d}</b></span>'
+            f'<article class="ce-v3-card ce-v3-tree-card">'
+            f'<p class="ce-v3-meta">{E(c["age"])} {E(stage["age_range"])} · '
             f'{E(c["levels"])} {"–".join(journey["levels"])}</p>'
             f'<h3>{E(journey["icon"])} {E(text["title"])}</h3><p>{E(text["desc"])}</p>'
             f'<p class="ce-v3-meta">{E(c["themes"])}</p><ul class="ce-v3-pills">{themes}</ul>'
             f'<p class="ce-v3-meta">{E(c["outcomes"])}</p><ul>{outcomes}</ul>'
-            f'<a class="ce-v3-go" href="{href(site, "{l}/" + journey["start"], lang)}">{E(c["start_here"])} →</a></article>')
+            f'<div class="ce-v3-tree-actions">'
+            f'<label class="ce-v3-tree-check"><input type="checkbox" data-ce-stage-check '
+            f'value="{E(journey["id"])}"> {E(c["journey_done"])}</label>'
+            f'<a class="ce-v3-go" href="{href(site, "{l}/" + journey["start"], lang)}">{E(c["start_here"])} →</a>'
+            f'</div></article></li>')
     subject_cards = []
     for disc in stages_data["disciplines"]:
         slug = disc["slug"]
@@ -462,36 +479,31 @@ def academy_block(site: Path, lang: str, legacy_main: str) -> str:
             next((d["name"][lang] for d in stages_data["disciplines"]
                   if d["discipline_id"] == rid), rid)
             for rid in disc.get("related_disciplines", [])[:4])
-        search_text = " ".join([disc["name"][lang], slug, status])
+        levels = " ".join(disc.get("available_stages", []))
+        search_text = " ".join([disc["name"][lang], slug, status, levels])
         subject_cards.append(
             f'<article class="ce-v3-card" data-ce-subject data-status="{E(status)}" '
-            f'data-search="{E(search_text)}"><p class="ce-v3-meta">{E(c[status])} · {pages} {E(c["pages"])}</p>'
+            f'data-levels="{E(levels)}" data-search="{E(search_text)}">'
+            f'<p class="ce-v3-meta">{E(c[status])} · {pages} {E(c["pages"])}</p>'
             f'<h3>{E(disc["icon"])} {E(disc["name"][lang])}</h3>'
             f'<p>{E(c["related"])}: {E(related)}</p>'
             f'<a class="ce-v3-go" href="{href(site, "{l}/" + route, lang)}">{E(c["open_subject"])} →</a></article>')
-    method = "".join(f"<li><b>{E(t)}</b><p>{E(d)}</p></li>" for t, d in c["method"])
-    ladder = "".join(
-        f'<li><b>{level}</b> {E(cfg["strings"][lang]["level_names"][level][0])} — '
-        f'{E(cfg["strings"][lang]["level_names"][level][1])}</li>' for level in cfg["levels"])
-    start = "".join(
-        f'<article class="ce-v3-card"><h3>{E(t)}</h3><p>{E(d)}</p>'
-        f'<a class="ce-v3-go" href="{href(site, route, lang)}">{E(go)} →</a></article>'
-        for t, d, route, go in c["start_cards"])
     return (
-        f'<!--ce-v3:academy--><section class="ce-v3-hero"><div class="ce-v3-wrap">'
-        f'<p class="ce-v3-eyebrow">{E(c["academy_eyebrow"])}</p><h1>{E(c["academy_h1"])}</h1>'
-        f'<p class="ce-v3-lead">{E(c["academy_lead"])}</p><div class="ce-v3-ctas">'
-        f'<a class="ce-v3-btn ce-v3-btn-main" href="#learning-paths">{E(c["academy_cta_paths"])}</a>'
-        f'<a class="ce-v3-btn" href="#subject-directory">{E(c["academy_cta_dir"])}</a></div>'
+        f'<!--ce-v3:academy-->'
+        f'<section class="ce-v3-section ce-v3-learn-frame" id="learning-journeys">'
+        f'<span id="learning-paths" class="ce-v3-anchor"></span><div class="ce-v3-wrap">'
+        f'<h1 class="ce-v3-sec-h">{E(c["s1_h"])}</h1><p class="ce-v3-sec-lead">{E(c["s1_lead"])}</p>'
+        f'<div class="ce-v3-tree-progress"><span>{E(c["journey_progress"])}</span>'
+        f'<span class="ce-v3-tree-bar" role="progressbar" aria-label="{E(c["journey_progress"])}" '
+        f'aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="ceJourneyBar">'
+        f'<span id="ceJourneyFill"></span></span>'
+        f'<b id="ceJourneyCount">0/6</b>'
+        f'<button type="button" class="ce-v3-tree-reset" id="ceJourneyReset">{E(c["journey_reset"])}</button></div>'
+        f'<ol class="ce-v3-tree" id="ceJourneyTree">{"".join(tree_nodes)}</ol>'
         f'</div></section>'
-        f'<section class="ce-v3-section" id="learning-paths"><div class="ce-v3-wrap">'
-        f'<h2 class="ce-v3-sec-h">{E(c["s1_h"])}</h2><p class="ce-v3-sec-lead">{E(c["s1_lead"])}</p>'
-        f'<div class="ce-v3-grid">{"".join(path_cards)}</div></div></section>'
-        f'<section class="ce-v3-section" id="explore-subjects-v3"><div class="ce-v3-wrap">'
+        f'<section class="ce-v3-section ce-v3-learn-frame" id="explore-subjects">'
+        f'<span id="subject-directory" class="ce-v3-anchor"></span><div class="ce-v3-wrap">'
         f'<h2 class="ce-v3-sec-h">{E(c["s2_h"])}</h2><p class="ce-v3-sec-lead">{E(c["s2_lead"])}</p>'
-        f'</div><div class="ce-v3-legacy">{legacy_main}</div></section>'
-        f'<section class="ce-v3-section" id="subject-directory"><div class="ce-v3-wrap">'
-        f'<h2 class="ce-v3-sec-h">{E(c["s3_h"])}</h2><p class="ce-v3-sec-lead">{E(c["s3_lead"])}</p>'
         f'<form class="ce-v3-filters" role="search" onsubmit="return false">'
         f'<label>{E(c["dir_search"])}<input id="ceDirSearch" type="search" autocomplete="off"></label>'
         f'<label>{E(c["dir_status"])}<select id="ceDirStatus">'
@@ -499,13 +511,6 @@ def academy_block(site: Path, lang: str, legacy_main: str) -> str:
         f'<option value="framework">{E(c["framework"])}</option><option value="planned">{E(c["planned"])}</option>'
         f'</select></label><p class="ce-v3-meta" id="ceDirCount" role="status"></p></form>'
         f'<div class="ce-v3-grid">{"".join(subject_cards)}</div></div></section>'
-        f'<section class="ce-v3-section" id="how-learning-works"><div class="ce-v3-wrap">'
-        f'<h2 class="ce-v3-sec-h">{E(c["s4_h"])}</h2><p class="ce-v3-sec-lead">{E(c["s4_lead"])}</p>'
-        f'<ol class="ce-v3-steps">{method}</ol>'
-        f'<h3>{E(c["ladder_h"])}</h3><ul>{ladder}</ul></div></section>'
-        f'<section class="ce-v3-section" id="start-journey"><div class="ce-v3-wrap">'
-        f'<div class="ce-v3-band"><h2>{E(c["s5_h"])}</h2><p>{E(c["s5_lead"])}</p></div>'
-        f'<div class="ce-v3-grid" style="margin-top:14px">{start}</div></div></section>'
         f'<!--/ce-v3:academy-->')
 
 
@@ -551,18 +556,15 @@ def transform_page(site: Path, path: Path, page: str) -> str:
     # Academy reconstruction; the supplied hub main is kept verbatim inside.
     if rel in {f"{l}/learn/index.html" for l in LANGS}:
         if "<!--ce-v3:academy-->" in page:
-            legacy = re.search(r'<div class="ce-v3-legacy">(.*)</div></section>\s*'
-                               r'<section class="ce-v3-section" id="subject-directory">', page, re.S)
-            assert legacy, rel
             page = re.sub(r"<!--ce-v3:academy-->.*?<!--/ce-v3:academy-->",
-                          lambda _m: academy_block(site, lang, legacy.group(1)),
+                          lambda _m: academy_block(site, lang),
                           page, count=1, flags=re.S)
         else:
             first = re.search(r"<main\b[^>]*>", page)
             last_close = page.rfind("</main>")
             assert first and last_close > first.end(), rel
             legacy_main = demote_h1(page[first.end():last_close])
-            page = (page[:first.end()] + academy_block(site, lang, legacy_main)
+            page = (page[:first.end()] + academy_block(site, lang)
                     + page[last_close:])
     return page
 

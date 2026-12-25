@@ -3,7 +3,7 @@
 
 Run after tools/apply_design_v3.py (the Pages workflow does). Checks are
 structural: two themes only, grouped header on every header page, Academy
-five sections in three languages, homepage reconstruction, search index,
+two frames (Learning Journeys tree + Explore Subjects) in three languages, homepage reconstruction, search index,
 and that canonical/hreflang and progress keys survived untouched.
 """
 from __future__ import annotations
@@ -60,12 +60,19 @@ def main() -> None:
         academy = read(f"{lang}/learn/index.html")
         assert "<!--ce-v3:academy-->" in academy, lang
         assert len(re.findall(r"<h1\b", academy)) == 1, f"{lang} academy h1 count"
-        for anchor in ("learning-paths", "explore-subjects-v3", "subject-directory",
-                       "how-learning-works", "start-journey"):
+        for anchor in ("learning-journeys", "learning-paths", "explore-subjects",
+                       "subject-directory"):
             assert f'id="{anchor}"' in academy, f"{lang} academy missing {anchor}"
+        # Exactly two frames; no hero / method / start / legacy hub sections.
+        assert academy.count("ce-v3-learn-frame") == 2, f"{lang} learn frames"
+        for gone in ("how-learning-works", "start-journey", "explore-subjects-v3",
+                     "ce-v3-legacy", "subjects-radial-svg", "stages-table-body"):
+            assert gone not in academy, f"{lang} academy still has {gone}"
+        assert academy.count("ce-v3-tree-node") == 6, f"{lang} journey tree nodes"
+        assert academy.count("data-ce-stage-check") == 6, f"{lang} journey progress"
         assert academy.count("data-ce-subject") == 8, f"{lang} subject directory"
+        assert 'id="ceDirSearch"' in academy and 'id="ceDirStatus"' in academy, lang
         assert "L0" in academy and "L7" in academy, lang
-        assert 'id="learning-journeys"' in academy, f"{lang} legacy hub kept"
         assert f'rel="canonical" href="https://carboevera.com/{lang}/learn/"' in academy, lang
         index = json.loads(read(f"design-v3/search-{lang}.json"))
         assert len(index) > 500, (lang, len(index))
