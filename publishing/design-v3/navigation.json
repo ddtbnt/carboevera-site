@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25-read-sequential",
+  "version": "2026-12-25-read-learn-sequential",
   "menus": [
     {
       "id": "read",
@@ -267,40 +267,6 @@
             }
           },
           {
-            "id": "learning-journeys",
-            "icon": "path",
-            "route": "learn/#learning-journeys",
-            "status": "published",
-            "featured": false,
-            "title": {
-              "en": "Learning Journeys",
-              "vi": "Hành trình học tập",
-              "fr": "Parcours d’apprentissage"
-            },
-            "description": {
-              "en": "Explore six learning stages from Discover the World to Research, Create & Contribute.",
-              "vi": "Khám phá sáu giai đoạn từ Khám phá thế giới tới Nghiên cứu, Sáng tạo & Đóng góp.",
-              "fr": "Explorez six étapes, de Découvrir le monde à Rechercher, créer et contribuer."
-            }
-          },
-          {
-            "id": "roadmaps",
-            "icon": "ladder",
-            "route": "learn/roadmap/",
-            "status": "published",
-            "featured": false,
-            "title": {
-              "en": "Learning roadmaps L0 → L7",
-              "vi": "Lộ trình học L0 → L7",
-              "fr": "Parcours d’apprentissage L0 → L7"
-            },
-            "description": {
-              "en": "Follow progressive knowledge levels from foundational understanding to advanced research.",
-              "vi": "Theo các mức tri thức tiến dần từ hiểu biết nền tảng tới nghiên cứu nâng cao.",
-              "fr": "Suivez des niveaux progressifs, des fondations à la recherche avancée."
-            }
-          },
-          {
             "id": "little",
             "icon": "sprout",
             "route": "learn/little/",
@@ -316,9 +282,7 @@
               "vi": "Môi trường học nhẹ nhàng cho trẻ nhỏ và những khám phá đầu tiên.",
               "fr": "Un espace doux pour les jeunes enfants et leurs premières découvertes."
             }
-          }
-        ],
-        [
+          },
           {
             "id": "math",
             "icon": "sigma",
@@ -335,7 +299,9 @@
               "vi": "Khám phá số, quy luật, logic, hình học, mô hình và ý tưởng toán học.",
               "fr": "Explorez nombres, motifs, logique, géométrie, modélisation et idées mathématiques."
             }
-          },
+          }
+        ],
+        [
           {
             "id": "physics",
             "icon": "atom",
@@ -386,9 +352,7 @@
               "vi": "Khám phá hành tinh, sao, thiên hà, hố đen và tiến hóa của vũ trụ.",
               "fr": "Explorez planètes, étoiles, galaxies, trous noirs et évolution de l’univers."
             }
-          }
-        ],
-        [
+          },
           {
             "id": "biology",
             "icon": "leaf",
@@ -405,7 +369,9 @@
               "vi": "Hiểu hệ sống, tế bào, sinh vật, tiến hóa và đa dạng sinh học.",
               "fr": "Comprenez systèmes vivants, cellules, organismes, évolution et biodiversité."
             }
-          },
+          }
+        ],
+        [
           {
             "id": "geography",
             "icon": "globe",
@@ -455,23 +421,6 @@
               "en": "Explore language and communication resources.",
               "vi": "Khám phá tài nguyên ngôn ngữ và giao tiếp.",
               "fr": "Explorez les ressources de langue et de communication."
-            }
-          },
-          {
-            "id": "explore-subjects",
-            "icon": "network",
-            "route": "learn/explore/",
-            "status": "published",
-            "featured": false,
-            "title": {
-              "en": "Explore across subjects",
-              "vi": "Khám phá liên môn",
-              "fr": "Explorer entre les matières"
-            },
-            "description": {
-              "en": "Discover how subjects connect through interdisciplinary learning pathways.",
-              "vi": "Khám phá cách các môn kết nối qua lộ trình học liên ngành.",
-              "fr": "Découvrez comment les matières se relient par des parcours interdisciplinaires."
             }
           }
         ]
