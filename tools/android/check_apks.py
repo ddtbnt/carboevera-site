@@ -137,7 +137,12 @@ def everaoffice():
     time.sleep(3)
     picture('everaoffice-7-choose')
     # The whole name: Android 16 also has a "Preview the file …" button on each file.
-    tap(f'^{re.escape(files[0].name)}$')
+    name = f'^{re.escape(files[0].name)}$'
+    tap(name)
+    if any(re.search(name, words) for words, _, _ in screen()):
+        # Android 11's file list ignores a tap on the name, so tap the picture above it.
+        box = find(name)[1]
+        adb('shell', 'input', 'tap', (box[0] + box[2]) // 2, box[1] - 250)
     find('Study plan for December', 60)
     picture('everaoffice-8-opened')
 
