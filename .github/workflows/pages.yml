@@ -55,11 +55,13 @@ jobs:
         run: |
           python3 tools/apply_apps.py
           python3 tools/test_apps.py
-      - name: Publish the Ecliptiverse project page
-        run: |
-          python3 -m py_compile tools/publish_ecliptiverse.py
-          python3 tools/publish_ecliptiverse.py
-          python3 tools/test_ecliptiverse.py
+      # Ecliptiverse project page hidden by owner 2026-12-25: CryptoEvera introduces the
+      # game. Text, pictures and tests are kept; re-enable this step to restore the page.
+      # - name: Publish the Ecliptiverse project page
+      #   run: |
+      #     python3 -m py_compile tools/publish_ecliptiverse.py
+      #     python3 tools/publish_ecliptiverse.py
+      #     python3 tools/test_ecliptiverse.py
       - name: Publish Little Explorers (L0 playroom for young children)
         run: |
           python3 -m py_compile tools/publish_little_explorers.py
