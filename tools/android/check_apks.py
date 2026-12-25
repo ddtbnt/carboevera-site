@@ -140,9 +140,18 @@ def everaoffice():
     name = f'^{re.escape(files[0].name)}$'
     tap(name)
     if any(re.search(name, words) for words, _, _ in screen()):
-        # Android 11's file list ignores a tap on the name, so tap the picture above it.
+        # Android 11's file list ignores the taps of "adb input", which do not say that they come from
+        # a finger. The emulator's own touch screen does.
         box = find(name)[1]
-        adb('shell', 'input', 'tap', (box[0] + box[2]) // 2, box[1] - 250)
+        for pressed in (1, 0):
+            adb('emu', 'event', 'mouse', (box[0] + box[2]) // 2, box[1] - 250, 0, pressed)
+            time.sleep(.1)
+        time.sleep(3)
+    if any(re.search(name, words) for words, _, _ in screen()):
+        for key in ('TAB', 'TAB', 'TAB', 'DPAD_DOWN', 'DPAD_DOWN', 'DPAD_DOWN', 'ENTER'):
+            adb('shell', 'input', 'keyevent', key)
+            time.sleep(.3)
+        picture('everaoffice-7-keys')
     find('Study plan for December', 60)
     picture('everaoffice-8-opened')
 
