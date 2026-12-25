@@ -1,0 +1,1675 @@
+{
+  "version": "2026-12-25",
+  "note": "Navigation taxonomy. Parent links are website hierarchy, NOT a phylogenetic tree. Per-taxon source IDs pending verification; do not treat provisional/disputed placements as settled.",
+  "domains": [
+    {
+      "taxon_id": "ce:domain:bacteria",
+      "slug": "bacteria",
+      "scientific_name": "Bacteria",
+      "common_names": {
+        "vi": "Vi khuẩn",
+        "en": "Bacteria",
+        "fr": "Bactéries"
+      },
+      "rank": "domain (navigation entry)",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "description": {
+        "vi": "Vi khuẩn: đa dạng chuyển hóa và sinh thái khổng lồ, từ đất, nước đến cơ thể sinh vật khác.",
+        "en": "Bacteria: immense metabolic and ecological diversity, from soil and water to other organisms' bodies.",
+        "fr": "Bactéries : immense diversité métabolique et écologique, du sol et de l'eau au corps d'autres organismes."
+      }
+    },
+    {
+      "taxon_id": "ce:domain:archaea",
+      "slug": "archaea",
+      "scientific_name": "Archaea",
+      "common_names": {
+        "vi": "Cổ khuẩn",
+        "en": "Archaea",
+        "fr": "Archées"
+      },
+      "rank": "domain (navigation entry)",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "description": {
+        "vi": "Cổ khuẩn: nhiều dòng sống ở môi trường khắc nghiệt, nhiều dòng khác ở đất và đại dương; quan hệ sâu với sinh vật nhân thực.",
+        "en": "Archaea: many lineages in extreme environments, many others in soil and oceans; deeply related to eukaryotes.",
+        "fr": "Archées : de nombreuses lignées en milieux extrêmes, d'autres dans les sols et océans ; profondément apparentées aux eucaryotes."
+      }
+    },
+    {
+      "taxon_id": "ce:domain:eukaryota",
+      "slug": "eukaryota",
+      "scientific_name": "Eukaryota",
+      "common_names": {
+        "vi": "Sinh vật nhân thực",
+        "en": "Eukaryotes",
+        "fr": "Eucaryotes"
+      },
+      "rank": "domain (navigation entry)",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "description": {
+        "vi": "Sinh vật có tế bào nhân thực: động vật, thực vật, nấm và rất nhiều dòng đơn bào.",
+        "en": "Organisms with eukaryotic cells: animals, plants, fungi and very many unicellular lineages.",
+        "fr": "Organismes à cellules eucaryotes : animaux, plantes, champignons et de très nombreuses lignées unicellulaires."
+      }
+    }
+  ],
+  "taxa": [
+    {
+      "taxon_id": "ce:bacteria:bacillati",
+      "domain": "bacteria",
+      "slug": "bacillati",
+      "scientific_name": "Bacillati",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "kingdom (proposed)",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:pseudomonadati",
+      "domain": "bacteria",
+      "slug": "pseudomonadati",
+      "scientific_name": "Pseudomonadati",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "kingdom (proposed)",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:fusobacteriati",
+      "domain": "bacteria",
+      "slug": "fusobacteriati",
+      "scientific_name": "Fusobacteriati",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "kingdom (proposed)",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:thermotogati",
+      "domain": "bacteria",
+      "slug": "thermotogati",
+      "scientific_name": "Thermotogati",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "kingdom (proposed)",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:actinomycetota",
+      "domain": "bacteria",
+      "slug": "actinomycetota",
+      "scientific_name": "Actinomycetota",
+      "parent_taxon_id": "ce:bacteria:bacillati",
+      "parent_slug": "bacillati",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Actinobacteria"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:bacillota",
+      "domain": "bacteria",
+      "slug": "bacillota",
+      "scientific_name": "Bacillota",
+      "parent_taxon_id": "ce:bacteria:bacillati",
+      "parent_slug": "bacillati",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Firmicutes"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:pseudomonadota",
+      "domain": "bacteria",
+      "slug": "pseudomonadota",
+      "scientific_name": "Pseudomonadota",
+      "parent_taxon_id": "ce:bacteria:pseudomonadati",
+      "parent_slug": "pseudomonadati",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Proteobacteria"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:bacteroidota",
+      "domain": "bacteria",
+      "slug": "bacteroidota",
+      "scientific_name": "Bacteroidota",
+      "parent_taxon_id": "ce:bacteria:pseudomonadati",
+      "parent_slug": "pseudomonadati",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Bacteroidetes"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:cyanobacteriota",
+      "domain": "bacteria",
+      "slug": "cyanobacteriota",
+      "scientific_name": "Cyanobacteriota",
+      "parent_taxon_id": "ce:bacteria:pseudomonadati",
+      "parent_slug": "pseudomonadati",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Cyanobacteria"
+      ],
+      "common_names": {
+        "vi": "vi khuẩn lam",
+        "en": "cyanobacteria",
+        "fr": "cyanobactéries"
+      },
+      "description": {
+        "vi": "Vi khuẩn quang hợp tạo oxy; họ hàng tiến hóa của lục lạp.",
+        "en": "Oxygenic photosynthetic bacteria; evolutionary relatives of chloroplasts.",
+        "fr": "Bactéries photosynthétiques productrices d'oxygène ; parentes évolutives des chloroplastes."
+      },
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:spirochaetota",
+      "domain": "bacteria",
+      "slug": "spirochaetota",
+      "scientific_name": "Spirochaetota",
+      "parent_taxon_id": "ce:bacteria:pseudomonadati",
+      "parent_slug": "pseudomonadati",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Spirochaetes"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:fusobacteriota",
+      "domain": "bacteria",
+      "slug": "fusobacteriota",
+      "scientific_name": "Fusobacteriota",
+      "parent_taxon_id": "ce:bacteria:fusobacteriati",
+      "parent_slug": "fusobacteriati",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Fusobacteria"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:thermotogota",
+      "domain": "bacteria",
+      "slug": "thermotogota",
+      "scientific_name": "Thermotogota",
+      "parent_taxon_id": "ce:bacteria:thermotogati",
+      "parent_slug": "thermotogati",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Thermotogae"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:chloroflexota",
+      "domain": "bacteria",
+      "slug": "chloroflexota",
+      "scientific_name": "Chloroflexota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Chloroflexi"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:chlorobiota",
+      "domain": "bacteria",
+      "slug": "chlorobiota",
+      "scientific_name": "Chlorobiota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Chlorobi"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:acidobacteriota",
+      "domain": "bacteria",
+      "slug": "acidobacteriota",
+      "scientific_name": "Acidobacteriota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Acidobacteria"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:aquificota",
+      "domain": "bacteria",
+      "slug": "aquificota",
+      "scientific_name": "Aquificota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Aquificae"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:deinococcota",
+      "domain": "bacteria",
+      "slug": "deinococcota",
+      "scientific_name": "Deinococcota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Deinococcus-Thermus"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:nitrospirota",
+      "domain": "bacteria",
+      "slug": "nitrospirota",
+      "scientific_name": "Nitrospirota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Nitrospirae"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:planctomycetota",
+      "domain": "bacteria",
+      "slug": "planctomycetota",
+      "scientific_name": "Planctomycetota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Planctomycetes"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:verrucomicrobiota",
+      "domain": "bacteria",
+      "slug": "verrucomicrobiota",
+      "scientific_name": "Verrucomicrobiota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Verrucomicrobia"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:chlamydiota",
+      "domain": "bacteria",
+      "slug": "chlamydiota",
+      "scientific_name": "Chlamydiota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Chlamydiae"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:myxococcota",
+      "domain": "bacteria",
+      "slug": "myxococcota",
+      "scientific_name": "Myxococcota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:gemmatimonadota",
+      "domain": "bacteria",
+      "slug": "gemmatimonadota",
+      "scientific_name": "Gemmatimonadota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Gemmatimonadetes"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:elusimicrobiota",
+      "domain": "bacteria",
+      "slug": "elusimicrobiota",
+      "scientific_name": "Elusimicrobiota",
+      "parent_taxon_id": "ce:domain:bacteria",
+      "parent_slug": "bacteria",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Elusimicrobia"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:escherichia",
+      "domain": "bacteria",
+      "slug": "escherichia",
+      "scientific_name": "Escherichia",
+      "parent_taxon_id": "ce:bacteria:pseudomonadota",
+      "parent_slug": "pseudomonadota",
+      "rank": "genus",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:bacteria:escherichia-coli",
+      "domain": "bacteria",
+      "slug": "escherichia-coli",
+      "scientific_name": "Escherichia coli",
+      "parent_taxon_id": "ce:bacteria:escherichia",
+      "parent_slug": "escherichia",
+      "rank": "species",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {
+        "vi": "vi khuẩn E. coli",
+        "en": "E. coli",
+        "fr": "E. coli"
+      },
+      "description": {
+        "vi": "Vi khuẩn đường ruột được nghiên cứu rộng rãi; nhiều chủng vô hại, một số gây bệnh. Trang mẫu loài, chưa phải hồ sơ đầy đủ.",
+        "en": "A widely studied gut bacterium; many strains are harmless, some cause disease. Sample species page, not a full profile.",
+        "fr": "Bactérie intestinale très étudiée ; de nombreuses souches sont inoffensives, certaines pathogènes. Page d'espèce exemple, profil non exhaustif."
+      },
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:nanobdellati",
+      "domain": "archaea",
+      "slug": "nanobdellati",
+      "scientific_name": "Nanobdellati",
+      "parent_taxon_id": "ce:domain:archaea",
+      "parent_slug": "archaea",
+      "rank": "kingdom (proposed)",
+      "confidence_status": "provisional",
+      "synonyms": [
+        "DPANN (related usage)"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:thermoproteati",
+      "domain": "archaea",
+      "slug": "thermoproteati",
+      "scientific_name": "Thermoproteati",
+      "parent_taxon_id": "ce:domain:archaea",
+      "parent_slug": "archaea",
+      "rank": "kingdom (proposed)",
+      "confidence_status": "provisional",
+      "synonyms": [
+        "TACK (related usage)"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:promethearchaeati",
+      "domain": "archaea",
+      "slug": "promethearchaeati",
+      "scientific_name": "Promethearchaeati",
+      "parent_taxon_id": "ce:domain:archaea",
+      "parent_slug": "archaea",
+      "rank": "kingdom (proposed)",
+      "confidence_status": "provisional",
+      "synonyms": [
+        "Asgard (related usage)"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:methanogen-lineages",
+      "domain": "archaea",
+      "slug": "methanogen-lineages",
+      "scientific_name": "Methanogen lineages",
+      "parent_taxon_id": "ce:domain:archaea",
+      "parent_slug": "archaea",
+      "rank": "navigation group",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:nanobdellota",
+      "domain": "archaea",
+      "slug": "nanobdellota",
+      "scientific_name": "Nanobdellota",
+      "parent_taxon_id": "ce:archaea:nanobdellati",
+      "parent_slug": "nanobdellati",
+      "rank": "phylum",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:thermoproteota",
+      "domain": "archaea",
+      "slug": "thermoproteota",
+      "scientific_name": "Thermoproteota",
+      "parent_taxon_id": "ce:archaea:thermoproteati",
+      "parent_slug": "thermoproteati",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Crenarchaeota (in part)"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:nitrososphaerota",
+      "domain": "archaea",
+      "slug": "nitrososphaerota",
+      "scientific_name": "Nitrososphaerota",
+      "parent_taxon_id": "ce:archaea:thermoproteati",
+      "parent_slug": "thermoproteati",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Thaumarchaeota"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:promethearchaeota",
+      "domain": "archaea",
+      "slug": "promethearchaeota",
+      "scientific_name": "Promethearchaeota",
+      "parent_taxon_id": "ce:archaea:promethearchaeati",
+      "parent_slug": "promethearchaeati",
+      "rank": "phylum",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:asgardarchaeota",
+      "domain": "archaea",
+      "slug": "asgardarchaeota",
+      "scientific_name": "Asgardarchaeota",
+      "parent_taxon_id": "ce:archaea:promethearchaeati",
+      "parent_slug": "promethearchaeati",
+      "rank": "phylum (proposed)",
+      "confidence_status": "provisional",
+      "synonyms": [
+        "Asgard archaea"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:methanobacteriota",
+      "domain": "archaea",
+      "slug": "methanobacteriota",
+      "scientific_name": "Methanobacteriota",
+      "parent_taxon_id": "ce:archaea:methanogen-lineages",
+      "parent_slug": "methanogen-lineages",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Euryarchaeota (in part)"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:halobacteriota",
+      "domain": "archaea",
+      "slug": "halobacteriota",
+      "scientific_name": "Halobacteriota",
+      "parent_taxon_id": "ce:archaea:methanogen-lineages",
+      "parent_slug": "methanogen-lineages",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Euryarchaeota (in part)"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:hadarchaeota",
+      "domain": "archaea",
+      "slug": "hadarchaeota",
+      "scientific_name": "Hadarchaeota",
+      "parent_taxon_id": "ce:domain:archaea",
+      "parent_slug": "archaea",
+      "rank": "phylum (proposed)",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:microcaldota",
+      "domain": "archaea",
+      "slug": "microcaldota",
+      "scientific_name": "Microcaldota",
+      "parent_taxon_id": "ce:domain:archaea",
+      "parent_slug": "archaea",
+      "rank": "phylum (proposed)",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:thermoplasmatota",
+      "domain": "archaea",
+      "slug": "thermoplasmatota",
+      "scientific_name": "Thermoplasmatota",
+      "parent_taxon_id": "ce:domain:archaea",
+      "parent_slug": "archaea",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Euryarchaeota (in part)"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:sulfolobus",
+      "domain": "archaea",
+      "slug": "sulfolobus",
+      "scientific_name": "Sulfolobus",
+      "parent_taxon_id": "ce:archaea:thermoproteota",
+      "parent_slug": "thermoproteota",
+      "rank": "genus",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:archaea:sulfolobus-acidocaldarius",
+      "domain": "archaea",
+      "slug": "sulfolobus-acidocaldarius",
+      "scientific_name": "Sulfolobus acidocaldarius",
+      "parent_taxon_id": "ce:archaea:sulfolobus",
+      "parent_slug": "sulfolobus",
+      "rank": "species",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {
+        "vi": "cổ khuẩn ưa nhiệt và acid",
+        "en": "thermoacidophilic archaeon",
+        "fr": "archée thermoacidophile"
+      },
+      "description": {
+        "vi": "Cổ khuẩn sống ở suối nóng acid; sinh vật mô hình của Archaea. Trang mẫu loài, chưa phải hồ sơ đầy đủ.",
+        "en": "An archaeon from hot acidic springs; an archaeal model organism. Sample species page, not a full profile.",
+        "fr": "Archée des sources chaudes acides ; organisme modèle des archées. Page d'espèce exemple, profil non exhaustif."
+      },
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:amorphea",
+      "domain": "eukaryota",
+      "slug": "amorphea",
+      "scientific_name": "Amorphea",
+      "parent_taxon_id": "ce:domain:eukaryota",
+      "parent_slug": "eukaryota",
+      "rank": "supergroup",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:amoebozoa",
+      "domain": "eukaryota",
+      "slug": "amoebozoa",
+      "scientific_name": "Amoebozoa",
+      "parent_taxon_id": "ce:eukaryota:amorphea",
+      "parent_slug": "amorphea",
+      "rank": "supergroup",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:obazoa",
+      "domain": "eukaryota",
+      "slug": "obazoa",
+      "scientific_name": "Obazoa",
+      "parent_taxon_id": "ce:eukaryota:amorphea",
+      "parent_slug": "amorphea",
+      "rank": "clade",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:opisthokonta",
+      "domain": "eukaryota",
+      "slug": "opisthokonta",
+      "scientific_name": "Opisthokonta",
+      "parent_taxon_id": "ce:eukaryota:obazoa",
+      "parent_slug": "obazoa",
+      "rank": "supergroup",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:animalia",
+      "domain": "eukaryota",
+      "slug": "animalia",
+      "scientific_name": "Animalia",
+      "parent_taxon_id": "ce:eukaryota:opisthokonta",
+      "parent_slug": "opisthokonta",
+      "rank": "kingdom",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Metazoa"
+      ],
+      "common_names": {
+        "vi": "động vật",
+        "en": "animals",
+        "fr": "animaux"
+      },
+      "description": {
+        "vi": "Động vật đa bào; họ hàng gần của nấm trong Opisthokonta.",
+        "en": "Multicellular animals; close relatives of fungi within Opisthokonta.",
+        "fr": "Animaux multicellulaires ; proches parents des champignons au sein des Opisthokonta."
+      },
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:fungi",
+      "domain": "eukaryota",
+      "slug": "fungi",
+      "scientific_name": "Fungi",
+      "parent_taxon_id": "ce:eukaryota:opisthokonta",
+      "parent_slug": "opisthokonta",
+      "rank": "kingdom",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {
+        "vi": "nấm",
+        "en": "fungi",
+        "fr": "champignons"
+      },
+      "description": {
+        "vi": "Nấm men, nấm mốc và nấm lớn; họ hàng gần của động vật trong Opisthokonta.",
+        "en": "Yeasts, moulds and mushrooms; close relatives of animals within Opisthokonta.",
+        "fr": "Levures, moisissures et champignons ; proches parents des animaux au sein des Opisthokonta."
+      },
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:homo",
+      "domain": "eukaryota",
+      "slug": "homo",
+      "scientific_name": "Homo",
+      "parent_taxon_id": "ce:eukaryota:animalia",
+      "parent_slug": "animalia",
+      "rank": "genus",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:homo-sapiens",
+      "domain": "eukaryota",
+      "slug": "homo-sapiens",
+      "scientific_name": "Homo sapiens",
+      "parent_taxon_id": "ce:eukaryota:homo",
+      "parent_slug": "homo",
+      "rank": "species",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {
+        "vi": "con người",
+        "en": "humans",
+        "fr": "humains"
+      },
+      "description": {
+        "vi": "Loài người hiện đại, thuộc Animalia trong Opisthokonta. Trang mẫu loài, chưa phải hồ sơ đầy đủ.",
+        "en": "Modern humans, within Animalia in Opisthokonta. Sample species page, not a full profile.",
+        "fr": "Humains modernes, au sein des Animalia dans les Opisthokonta. Page d'espèce exemple, profil non exhaustif."
+      },
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:tsar",
+      "domain": "eukaryota",
+      "slug": "tsar",
+      "scientific_name": "TSAR",
+      "parent_taxon_id": "ce:domain:eukaryota",
+      "parent_slug": "eukaryota",
+      "rank": "supergroup (proposed)",
+      "confidence_status": "disputed",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:stramenopiles",
+      "domain": "eukaryota",
+      "slug": "stramenopiles",
+      "scientific_name": "Stramenopiles",
+      "parent_taxon_id": "ce:eukaryota:tsar",
+      "parent_slug": "tsar",
+      "rank": "supergroup",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Heterokonta"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:alveolata",
+      "domain": "eukaryota",
+      "slug": "alveolata",
+      "scientific_name": "Alveolata",
+      "parent_taxon_id": "ce:eukaryota:tsar",
+      "parent_slug": "tsar",
+      "rank": "supergroup",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:rhizaria",
+      "domain": "eukaryota",
+      "slug": "rhizaria",
+      "scientific_name": "Rhizaria",
+      "parent_taxon_id": "ce:eukaryota:tsar",
+      "parent_slug": "tsar",
+      "rank": "supergroup",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:telonemia",
+      "domain": "eukaryota",
+      "slug": "telonemia",
+      "scientific_name": "Telonemia",
+      "parent_taxon_id": "ce:eukaryota:tsar",
+      "parent_slug": "tsar",
+      "rank": "clade",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:archaeplastida",
+      "domain": "eukaryota",
+      "slug": "archaeplastida",
+      "scientific_name": "Archaeplastida",
+      "parent_taxon_id": "ce:domain:eukaryota",
+      "parent_slug": "eukaryota",
+      "rank": "supergroup",
+      "confidence_status": "provisional",
+      "synonyms": [
+        "Plantae sensu lato"
+      ],
+      "common_names": {
+        "vi": "thực vật và tảo liên quan",
+        "en": "plants and related algae",
+        "fr": "plantes et algues apparentées"
+      },
+      "description": {
+        "vi": "Nhóm gồm thực vật xanh, tảo đỏ và glaucophyte, gắn với nguồn gốc lục lạp sơ cấp.",
+        "en": "Green plants, red algae and glaucophytes, linked to the origin of primary plastids.",
+        "fr": "Plantes vertes, algues rouges et glaucophytes, liés à l'origine des plastes primaires."
+      },
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:chloroplastida",
+      "domain": "eukaryota",
+      "slug": "chloroplastida",
+      "scientific_name": "Chloroplastida",
+      "parent_taxon_id": "ce:eukaryota:archaeplastida",
+      "parent_slug": "archaeplastida",
+      "rank": "clade",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "Viridiplantae"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:rhodophyta",
+      "domain": "eukaryota",
+      "slug": "rhodophyta",
+      "scientific_name": "Rhodophyta",
+      "parent_taxon_id": "ce:eukaryota:archaeplastida",
+      "parent_slug": "archaeplastida",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [
+        "red algae"
+      ],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:glaucophyta",
+      "domain": "eukaryota",
+      "slug": "glaucophyta",
+      "scientific_name": "Glaucophyta",
+      "parent_taxon_id": "ce:eukaryota:archaeplastida",
+      "parent_slug": "archaeplastida",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:discoba",
+      "domain": "eukaryota",
+      "slug": "discoba",
+      "scientific_name": "Discoba",
+      "parent_taxon_id": "ce:domain:eukaryota",
+      "parent_slug": "eukaryota",
+      "rank": "supergroup",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:euglenozoa",
+      "domain": "eukaryota",
+      "slug": "euglenozoa",
+      "scientific_name": "Euglenozoa",
+      "parent_taxon_id": "ce:eukaryota:discoba",
+      "parent_slug": "discoba",
+      "rank": "phylum",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:heterolobosea",
+      "domain": "eukaryota",
+      "slug": "heterolobosea",
+      "scientific_name": "Heterolobosea",
+      "parent_taxon_id": "ce:eukaryota:discoba",
+      "parent_slug": "discoba",
+      "rank": "clade",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:jakobida",
+      "domain": "eukaryota",
+      "slug": "jakobida",
+      "scientific_name": "Jakobida",
+      "parent_taxon_id": "ce:eukaryota:discoba",
+      "parent_slug": "discoba",
+      "rank": "clade",
+      "confidence_status": "accepted",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:metamonada",
+      "domain": "eukaryota",
+      "slug": "metamonada",
+      "scientific_name": "Metamonada",
+      "parent_taxon_id": "ce:domain:eukaryota",
+      "parent_slug": "eukaryota",
+      "rank": "supergroup",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:crums",
+      "domain": "eukaryota",
+      "slug": "crums",
+      "scientific_name": "CRuMs",
+      "parent_taxon_id": "ce:domain:eukaryota",
+      "parent_slug": "eukaryota",
+      "rank": "clade (proposed)",
+      "confidence_status": "disputed",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:haptista",
+      "domain": "eukaryota",
+      "slug": "haptista",
+      "scientific_name": "Haptista",
+      "parent_taxon_id": "ce:domain:eukaryota",
+      "parent_slug": "eukaryota",
+      "rank": "clade",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:cryptista",
+      "domain": "eukaryota",
+      "slug": "cryptista",
+      "scientific_name": "Cryptista",
+      "parent_taxon_id": "ce:domain:eukaryota",
+      "parent_slug": "eukaryota",
+      "rank": "clade",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:disparia",
+      "domain": "eukaryota",
+      "slug": "disparia",
+      "scientific_name": "Disparia",
+      "parent_taxon_id": "ce:domain:eukaryota",
+      "parent_slug": "eukaryota",
+      "rank": "supergroup (proposed)",
+      "confidence_status": "disputed",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:provora",
+      "domain": "eukaryota",
+      "slug": "provora",
+      "scientific_name": "Provora",
+      "parent_taxon_id": "ce:eukaryota:disparia",
+      "parent_slug": "disparia",
+      "rank": "clade",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:hemimastigophora",
+      "domain": "eukaryota",
+      "slug": "hemimastigophora",
+      "scientific_name": "Hemimastigophora",
+      "parent_taxon_id": "ce:eukaryota:disparia",
+      "parent_slug": "disparia",
+      "rank": "clade",
+      "confidence_status": "provisional",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    },
+    {
+      "taxon_id": "ce:eukaryota:caelestes",
+      "domain": "eukaryota",
+      "slug": "caelestes",
+      "scientific_name": "Caelestes",
+      "parent_taxon_id": "ce:eukaryota:disparia",
+      "parent_slug": "disparia",
+      "rank": "clade (proposed)",
+      "confidence_status": "disputed",
+      "synonyms": [],
+      "common_names": {},
+      "description": {},
+      "source_database": "NCBI Taxonomy / LPSN / GTDB (cross-check pending per taxon)",
+      "source_taxon_id": null,
+      "source_version": "retrieved for inventory 2026-12-25; per-taxon version not yet verified",
+      "references": [
+        "https://www.ncbi.nlm.nih.gov/taxonomy",
+        "https://lpsn.dsmz.de/",
+        "https://gtdb.ecogenomic.org/"
+      ]
+    }
+  ]
+}
