@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25-three-doors",
+  "version": "2026-12-25-read-sequential",
   "menus": [
     {
       "id": "read",
@@ -63,59 +63,6 @@
             }
           },
           {
-            "id": "book-4",
-            "icon": "book",
-            "route": "ages/vol-003/",
-            "status": "published",
-            "featured": false,
-            "title": {
-              "en": "Book 4 — Proterozoic",
-              "vi": "Tập 4 — Nguyên Sinh (Proterozoic)",
-              "fr": "Livre 4 — Protérozoïque"
-            },
-            "description": {
-              "en": "Oxygen, changing cells and the emergence of increasingly complex life.",
-              "vi": "Oxy, những tế bào biến đổi và sự sống ngày càng phức tạp.",
-              "fr": "L’oxygène, des cellules qui changent et une vie de plus en plus complexe."
-            }
-          },
-          {
-            "id": "book-7",
-            "icon": "book",
-            "route": "ages/vol-006/",
-            "status": "published",
-            "featured": false,
-            "title": {
-              "en": "Book 7 — Paleogene",
-              "vi": "Tập 7 — kỷ Paleogen",
-              "fr": "Livre 7 — Paléogène"
-            },
-            "description": {
-              "en": "The recovery of ecosystems and the evolution of mammals.",
-              "vi": "Hệ sinh thái hồi phục và động vật có vú tiến hóa.",
-              "fr": "La reprise des écosystèmes et l’évolution des mammifères."
-            }
-          },
-          {
-            "id": "book-10",
-            "icon": "book",
-            "route": "ages/vol-009/",
-            "status": "published",
-            "featured": false,
-            "title": {
-              "en": "Book 10 — Humanity & Beyond",
-              "vi": "Tập 10 — Loài người và những chân trời xa",
-              "fr": "Livre 10 — L’humanité et au-delà"
-            },
-            "description": {
-              "en": "Humanity, responsibility and the possible futures of the Child of Stars.",
-              "vi": "Nhân loại, trách nhiệm và những tương lai có thể của Đứa trẻ của những vì sao.",
-              "fr": "L’humanité, la responsabilité et les futurs possibles de l’Enfant des étoiles."
-            }
-          }
-        ],
-        [
-          {
             "id": "book-2",
             "icon": "book",
             "route": "ages/vol-001/",
@@ -130,6 +77,42 @@
               "en": "Earth forms as a young, molten world and begins its earliest transformation.",
               "vi": "Trái Đất hình thành như một thế giới trẻ, nóng chảy và bắt đầu biến đổi đầu tiên.",
               "fr": "La Terre se forme, monde jeune et en fusion, et commence sa première transformation."
+            }
+          },
+          {
+            "id": "book-3",
+            "icon": "book",
+            "route": "ages/vol-002/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 3 — Archean",
+              "vi": "Tập 3 — Thái Cổ (Archean)",
+              "fr": "Livre 3 — Archéen"
+            },
+            "description": {
+              "en": "The ancient Earth, early oceans and the emergence of life.",
+              "vi": "Trái Đất cổ xưa, những đại dương đầu tiên và sự xuất hiện của sự sống.",
+              "fr": "La Terre ancienne, les premiers océans et l’émergence de la vie."
+            }
+          }
+        ],
+        [
+          {
+            "id": "book-4",
+            "icon": "book",
+            "route": "ages/vol-003/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 4 — Proterozoic",
+              "vi": "Tập 4 — Nguyên Sinh (Proterozoic)",
+              "fr": "Livre 4 — Protérozoïque"
+            },
+            "description": {
+              "en": "Oxygen, changing cells and the emergence of increasingly complex life.",
+              "vi": "Oxy, những tế bào biến đổi và sự sống ngày càng phức tạp.",
+              "fr": "L’oxygène, des cellules qui changent et une vie de plus en plus complexe."
             }
           },
           {
@@ -150,42 +133,6 @@
             }
           },
           {
-            "id": "book-8",
-            "icon": "book",
-            "route": "ages/vol-007/",
-            "status": "published",
-            "featured": false,
-            "title": {
-              "en": "Book 8 — Neogene",
-              "vi": "Tập 8 — kỷ Neogen",
-              "fr": "Livre 8 — Néogène"
-            },
-            "description": {
-              "en": "Changing environments, expanding grasslands and the evolutionary path toward humanity.",
-              "vi": "Môi trường biến đổi, đồng cỏ mở rộng và con đường tiến hóa tới loài người.",
-              "fr": "Des milieux qui changent, des prairies qui s’étendent et le chemin vers l’humanité."
-            }
-          }
-        ],
-        [
-          {
-            "id": "book-3",
-            "icon": "book",
-            "route": "ages/vol-002/",
-            "status": "published",
-            "featured": false,
-            "title": {
-              "en": "Book 3 — Archean",
-              "vi": "Tập 3 — Thái Cổ (Archean)",
-              "fr": "Livre 3 — Archéen"
-            },
-            "description": {
-              "en": "The ancient Earth, early oceans and the emergence of life.",
-              "vi": "Trái Đất cổ xưa, những đại dương đầu tiên và sự xuất hiện của sự sống.",
-              "fr": "La Terre ancienne, les premiers océans et l’émergence de la vie."
-            }
-          },
-          {
             "id": "book-6",
             "icon": "book",
             "route": "ages/vol-005/",
@@ -203,6 +150,42 @@
             }
           },
           {
+            "id": "book-7",
+            "icon": "book",
+            "route": "ages/vol-006/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 7 — Paleogene",
+              "vi": "Tập 7 — kỷ Paleogen",
+              "fr": "Livre 7 — Paléogène"
+            },
+            "description": {
+              "en": "The recovery of ecosystems and the evolution of mammals.",
+              "vi": "Hệ sinh thái hồi phục và động vật có vú tiến hóa.",
+              "fr": "La reprise des écosystèmes et l’évolution des mammifères."
+            }
+          }
+        ],
+        [
+          {
+            "id": "book-8",
+            "icon": "book",
+            "route": "ages/vol-007/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 8 — Neogene",
+              "vi": "Tập 8 — kỷ Neogen",
+              "fr": "Livre 8 — Néogène"
+            },
+            "description": {
+              "en": "Changing environments, expanding grasslands and the evolutionary path toward humanity.",
+              "vi": "Môi trường biến đổi, đồng cỏ mở rộng và con đường tiến hóa tới loài người.",
+              "fr": "Des milieux qui changent, des prairies qui s’étendent et le chemin vers l’humanité."
+            }
+          },
+          {
             "id": "book-9",
             "icon": "book",
             "route": "ages/vol-008/",
@@ -217,6 +200,23 @@
               "en": "Ice ages, human evolution and the development of human societies.",
               "vi": "Kỷ băng hà, tiến hóa loài người và sự phát triển của xã hội.",
               "fr": "Les âges glaciaires, l’évolution humaine et le développement des sociétés."
+            }
+          },
+          {
+            "id": "book-10",
+            "icon": "book",
+            "route": "ages/vol-009/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 10 — Humanity & Beyond",
+              "vi": "Tập 10 — Loài người và những chân trời xa",
+              "fr": "Livre 10 — L’humanité et au-delà"
+            },
+            "description": {
+              "en": "Humanity, responsibility and the possible futures of the Child of Stars.",
+              "vi": "Nhân loại, trách nhiệm và những tương lai có thể của Đứa trẻ của những vì sao.",
+              "fr": "L’humanité, la responsabilité et les futurs possibles de l’Enfant des étoiles."
             }
           }
         ]

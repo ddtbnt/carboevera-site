@@ -16,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 LANGS = ("en", "vi", "fr")
 GROUPS = ("read", "learn", "discovery")
-MENU_COUNTS = {"read": [5, 3, 3], "learn": [4, 4, 5], "discovery": [2, 2, 1]}
+MENU_COUNTS = {"read": [4, 4, 3], "learn": [4, 4, 5], "discovery": [2, 2, 1]}
+# Read menu reads sequentially down each column: Preface, Book 1..10.
+READ_ORDER = ["preface"] + [f"book-{n}" for n in range(1, 11)]
 
 
 def read(rel: str) -> str:
@@ -49,6 +51,8 @@ def main() -> None:
         assert page.count("ce-v3-mega-intro") == 3, rel
         assert page.count("data-ce-menu-column=") == 9, rel
         assert page.count("data-ce-menu-item=") == 29, rel
+        read_items = re.findall(r'data-ce-menu-item="(preface|book-\d+)"', page)
+        assert read_items == READ_ORDER, (rel, read_items)
         assert page.count("ce-v3-ico") >= 29, rel
         for group in ("about", "community", "resources"):
             assert f'data-ce-footer-group="{group}"' in page, (rel, group)
