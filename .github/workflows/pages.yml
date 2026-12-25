@@ -55,6 +55,11 @@ jobs:
         run: |
           python3 tools/apply_apps.py
           python3 tools/test_apps.py
+      - name: Publish the Ecliptiverse project page
+        run: |
+          python3 -m py_compile tools/publish_ecliptiverse.py
+          python3 tools/publish_ecliptiverse.py
+          python3 tools/test_ecliptiverse.py
       - name: Publish Little Explorers (L0 playroom for young children)
         run: |
           python3 -m py_compile tools/publish_little_explorers.py
