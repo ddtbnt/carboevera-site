@@ -96,6 +96,11 @@ jobs:
           python3 tools/apply_wiki_reading.py
           python3 tools/test_wiki_reading.py
           python3 tools/test_language.py
+      - name: Apply Global Design System and Learning Academy V3.0
+        run: |
+          python3 -m py_compile tools/apply_design_v3.py
+          python3 tools/apply_design_v3.py
+          python3 tools/test_design_v3.py
       - name: Apply and verify search metadata, structured data and sitemaps
         run: |
           python3 -m py_compile tools/apply_seo.py tools/publish_webapps.py
