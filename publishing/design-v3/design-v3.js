@@ -75,8 +75,28 @@
       group.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', String(open));
     });
+    if (group.classList.contains('ce-v3-group')) {
+      group.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'touch' || window.innerWidth <= 900) return;
+        closeGroups(group); group.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      });
+      group.addEventListener('pointerleave', function (event) {
+        if (event.pointerType === 'touch') return;
+        group.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+      });
+      group.addEventListener('focusin', function () {
+        closeGroups(group); group.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      });
+      group.addEventListener('focusout', function (event) {
+        if (!group.contains(event.relatedTarget)) {
+          group.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
     group.addEventListener('keydown', function (event) {
-      var links = Array.prototype.slice.call(group.querySelectorAll('.ce-v3-menu a'));
+      var links = Array.prototype.slice.call(group.querySelectorAll('.ce-v3-mega a,.ce-v3-menu a'));
       var index = links.indexOf(document.activeElement);
       if (event.key === 'Escape') { closeGroups(); btn.focus(); }
       else if (event.key === 'ArrowDown' && links.length) {

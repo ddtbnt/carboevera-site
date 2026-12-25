@@ -10,9 +10,11 @@ What it does, and only this:
     site/design-v3/ and links them on every page that has the global header;
   * exactly two themes, Light and Dark (legacy blue -> Dark, white -> Light;
     reader fields and all progress keys are preserved);
-  * replaces the global header + mobile drawer with the grouped V3 header
-    (Discover / Read / Learn / Explore / Play / Community / About), search,
-    language and theme controls, mapping only routes that already exist;
+  * replaces the global header + mobile drawer with exactly three primary
+    categories (Read / Learn / Discovery) and full-width mega-menus driven
+    by publishing/design-v3/navigation.json; About/Community live in the
+    footer; creates the localized Simulations landing pages from real
+    published simulations;
   * reconstructs the three homepages and the three Academy pages
     (/{en,fr,vi}/learn/) around their existing content, which is kept
     verbatim below / inside the new structure — nothing is compressed away;
@@ -34,51 +36,42 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("en", "vi", "fr")
 ASSETS = ROOT / "publishing" / "design-v3"
 
-# (group key, [(route template, label key, description key), ...])
-NAV = [
-    ("discover", [("{l}/", "home", "home_d"), ("{l}/preface/", "preface", "preface_d"),
-                  ("{l}/about/", "about", "about_d"), ("{l}/dashboard/", "journey", "journey_d")]),
-    ("read", [("{l}/read/", "read", "read_d"), ("{l}/preface/", "preface", "preface_d"),
-              ("{l}/ages/vol-000/", "book1", "book1_d"), ("{l}/dashboard/", "journey", "journey_d")]),
-    ("learn", [("{l}/learn/", "academy", "academy_d"), ("{l}/learn/#learning-paths", "paths", "paths_d"),
-               ("{l}/learn/roadmap/", "roadmap", "roadmap_d"), ("{l}/learn/little/", "little", "little_d"),
-               ("{l}/learn/languages/", "languages", "languages_d")]),
-    ("explore", [("{l}/wiki/", "wiki", "wiki_d"), ("{l}/observatory/", "observatory", "observatory_d"),
-                 ("{l}/learn/explore/", "explore_subjects", "explore_subjects_d"),
-                 ("{l}/learn/#subject-directory", "directory", "directory_d")]),
-    ("play", [("{l}/adventure/", "play", "play_d"), ("{l}/apps/", "apps", "apps_d")]),
-    ("community", [("{l}/feedback/", "feedback", "feedback_d"), ("{l}/dashboard/", "journey", "journey_d"),
-                   ("{l}/about/", "about", "about_d")]),
-    ("about", [("{l}/about/", "about", "about_d"), ("{l}/preface/", "preface", "preface_d"),
-               ("{l}/feedback/", "feedback", "feedback_d"), ("{l}/apps/", "apps", "apps_d")]),
-]
-# The eleven catalog games (site/adventure/games-data.js titles). They were
-# linked from the old mega menu; the Play group keeps every game reachable
-# and non-orphaned for SEO.
-GAMES = [
-    ("stardust-defender", {"en": "Stardust Defender", "vi": "Vệ Binh Vũ Trụ", "fr": "Stardust Defender — Gardien de l'univers"}),
-    ("evera-escalation-lab", {"en": "Evera Escalation Lab", "vi": "Phòng thí nghiệm leo bậc Evera", "fr": "Laboratoire d’escalade Evera"}),
-    ("stardust-flap", {"en": "Stardust Flap", "vi": "Cú nhảy bụi sao", "fr": "Vol de poussière d’étoiles"}),
-    ("orbital-saucer-breaker", {"en": "Orbital Saucer Breaker", "vi": "Tuần tra quỹ đạo", "fr": "Gardiens de l’orbite"}),
-    ("solar-flare-dash", {"en": "Solar Flare Dash", "vi": "Vượt bão Mặt Trời", "fr": "Ruée des éruptions solaires"}),
-    ("primeval-drop", {"en": "Primeval Drop", "vi": "Giọt nước nguyên thủy", "fr": "La première goutte"}),
-    ("element-fusion-2048", {"en": "Element Fusion 2048", "vi": "Hợp nhất nguyên tố 2048", "fr": "Fusion d’éléments 2048"}),
-    ("genetic-code-breaker", {"en": "Genetic Code Breaker", "vi": "Giải mã chuỗi sự sống", "fr": "Le code de la vie"}),
-    ("gravity-slingshot", {"en": "Gravity Slingshot", "vi": "Quỹ đạo hấp dẫn", "fr": "Fronde gravitationnelle"}),
-    ("biosphere-balance", {"en": "Biosphere Balance", "vi": "Cân bằng sinh quyển", "fr": "Équilibre de la biosphère"}),
-    ("cosmic-army-runner", {"en": "Cosmic Army Runner", "vi": "Đội quân vũ trụ", "fr": "Cosmic Army Runner · Armée cosmique"}),
-]
+# Centralized navigation configuration (owner spec 2026-12-25): exactly
+# three primary categories, mega-menu intro + three columns, footer groups
+# and the Simulations landing page. No menu URLs live elsewhere.
+NAVCFG = json.loads((ASSETS / "navigation.json").read_text(encoding="utf-8"))
+ICONS = {
+    "book": '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+    "spark": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/><circle cx="12" cy="12" r="2.5"/>',
+    "compass": '<circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-4 1 2-5z"/>',
+    "path": '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8 16c5-1 3-7 8-8"/>',
+    "ladder": '<path d="M7 3v18M17 3v18M7 8h10M7 13h10M7 18h10"/>',
+    "sprout": '<path d="M12 21v-8"/><path d="M12 13C12 9 9 6 5 6c0 4 3 7 7 7zM12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/>',
+    "sigma": '<path d="M18 5H8l6 7-6 7h10"/>',
+    "atom": '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"/>',
+    "flask": '<path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/>',
+    "orbit": '<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-18 12 12)"/><circle cx="20" cy="8" r="1.4"/>',
+    "leaf": '<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19c3-6 7-10 12-12"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    "code": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+    "language": '<path d="M4 6h9M8 4v2c0 4-2 7-5 9M6 9c1 3 4 6 7 7"/><path d="m13 20 4-9 4 9M14.5 16h5"/>',
+    "network": '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8 7l7.5.7M7 8.5l2 7M16 10l-4 6"/>',
+    "sliders": '<path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/>',
+    "game": '<path d="M7 8h10a5 5 0 0 1 5 5c0 2-1.5 3.5-3.5 3.5-1.2 0-2-.6-2.8-1.5H8.3C7.5 15.9 6.7 16.5 5.5 16.5 3.5 16.5 2 15 2 13a5 5 0 0 1 5-5z"/><path d="M7 11v4M5 13h4"/><circle cx="16.5" cy="11.5" r=".8"/><circle cx="19" cy="14" r=".8"/>',
+    "grid": '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    "nodes": '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.5 7 6.5 16M13.5 7l4 9M7.5 18h9"/>',
+    "feather": '<path d="M20 4c-6 0-12 5-13 12l-2 4 4-2C16 17 20 11 20 4z"/><path d="M7 17c3-5 7-9 11-11"/>',
+    "shield": '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+}
 ACTIVE_PREFIX = {
-    "discover": (), "read": ("read/", "ages/", "sagas/", "preface/"),
-    "learn": ("learn/",), "explore": ("wiki/", "observatory/"),
-    "play": ("adventure/", "apps/"), "community": ("feedback/", "dashboard/"),
-    "about": ("about/",),
+    "read": ("read/", "ages/", "sagas/", "preface/"),
+    "learn": ("learn/",),
+    "discovery": ("simulations/", "adventure/", "apps/", "wiki/", "observatory/"),
 }
 
 COPY = {
     "en": {
-        "groups": {"discover": "Discover", "read": "Read", "learn": "Learn", "explore": "Explore",
-                   "play": "Play", "community": "Community", "about": "About"},
+        "groups": {"read": "Read", "learn": "Learn", "discovery": "Discovery"},
         "home": "Home", "home_d": "Start with Carbo and the Child of Stars",
         "preface": "Preface", "preface_d": "A small story in an infinite universe — read first",
         "about": "About CarboEvera", "about_d": "The vision, the philosophy and the people",
@@ -115,9 +108,9 @@ COPY = {
                   "with a reading room that remembers your place.", "{l}/read/", "Open the reading room"),
                  ("learn", "Learn with Carbo", "Six age-guided stages, subject trees and laboratories "
                   "from first questions to research depth (L0–L7).", "{l}/learn/", "Open the Academy"),
-                 ("play", "Play & Discover", "Eleven gentle science games: fly, drop, sling, defend "
+                 ("discovery", "Play & Discover", "Eleven gentle science games: fly, drop, sling, defend "
                   "and build through the ages of Earth.", "{l}/adventure/", "Play the games"),
-                 ("explore", "Explore knowledge", "The encyclopedia and the observatory connect "
+                 ("discovery", "Explore knowledge", "The encyclopedia and the observatory connect "
                   "concepts, stories and evidence across subjects.", "{l}/wiki/", "Open the encyclopedia")],
         "legacy_home": "Everything that was here before is still here, unchanged, below.",
         "academy_eyebrow": "CarboEvera Learning Academy",
@@ -156,8 +149,7 @@ COPY = {
                          "mathematics, language and computer science.", "{l}/learn/roadmap/", "Learning roadmaps")],
     },
     "vi": {
-        "groups": {"discover": "Khám phá", "read": "Đọc", "learn": "Học", "explore": "Tìm hiểu",
-                   "play": "Chơi", "community": "Cộng đồng", "about": "Giới thiệu"},
+        "groups": {"read": "Đọc", "learn": "Học", "discovery": "Khám phá"},
         "home": "Trang chủ", "home_d": "Bắt đầu cùng Carbo và Đứa trẻ của những vì sao",
         "preface": "Lời tựa", "preface_d": "Một câu chuyện nhỏ trong vũ trụ vô hạn — đọc trước tiên",
         "about": "Về CarboEvera", "about_d": "Tầm nhìn, triết lý và con người",
@@ -194,9 +186,9 @@ COPY = {
                   "với phòng đọc nhớ chỗ bạn đang đọc.", "{l}/read/", "Mở phòng đọc"),
                  ("learn", "Học cùng Carbo", "Sáu giai đoạn theo tuổi, cây môn học và phòng thí nghiệm "
                   "từ câu hỏi đầu tiên tới độ sâu nghiên cứu (L0–L7).", "{l}/learn/", "Mở Học viện"),
-                 ("play", "Chơi & Khám phá", "Mười một trò chơi khoa học nhẹ nhàng: bay, rơi, ném, "
+                 ("discovery", "Chơi & Khám phá", "Mười một trò chơi khoa học nhẹ nhàng: bay, rơi, ném, "
                   "phòng thủ và xây dựng qua các thời đại.", "{l}/adventure/", "Chơi ngay"),
-                 ("explore", "Khám phá tri thức", "Bách khoa và đài quan sát nối khái niệm, câu chuyện "
+                 ("discovery", "Khám phá tri thức", "Bách khoa và đài quan sát nối khái niệm, câu chuyện "
                   "và bằng chứng giữa các môn.", "{l}/wiki/", "Mở bách khoa")],
         "legacy_home": "Mọi nội dung trước đây vẫn còn nguyên, không đổi, ở phía dưới.",
         "academy_eyebrow": "Học viện CarboEvera",
@@ -235,8 +227,7 @@ COPY = {
                          "ngôn ngữ và khoa học máy tính.", "{l}/learn/roadmap/", "Lộ trình học")],
     },
     "fr": {
-        "groups": {"discover": "Découvrir", "read": "Lire", "learn": "Apprendre", "explore": "Explorer",
-                   "play": "Jouer", "community": "Communauté", "about": "À propos"},
+        "groups": {"read": "Lire", "learn": "Apprendre", "discovery": "Découverte"},
         "home": "Accueil", "home_d": "Commencer avec Carbo et l'Enfant des étoiles",
         "preface": "Préface", "preface_d": "Une petite histoire dans un univers infini — à lire d'abord",
         "about": "À propos de CarboEvera", "about_d": "La vision, la philosophie et les personnes",
@@ -274,9 +265,9 @@ COPY = {
                   "avec une salle de lecture qui retient votre place.", "{l}/read/", "Ouvrir la salle de lecture"),
                  ("learn", "Apprendre avec Carbo", "Six étapes guidées par l'âge, des arbres de matières "
                   "et des laboratoires, des premières questions à la recherche (L0–L7).", "{l}/learn/", "Ouvrir l'Académie"),
-                 ("play", "Jouer et découvrir", "Onze jeux de science doux : voler, tomber, lancer, "
+                 ("discovery", "Jouer et découvrir", "Onze jeux de science doux : voler, tomber, lancer, "
                   "défendre et construire à travers les âges.", "{l}/adventure/", "Jouer"),
-                 ("explore", "Explorer les savoirs", "L'encyclopédie et l'observatoire relient notions, "
+                 ("discovery", "Explorer les savoirs", "L'encyclopédie et l'observatoire relient notions, "
                   "histoires et preuves entre matières.", "{l}/wiki/", "Ouvrir l'encyclopédie")],
         "legacy_home": "Tout ce qui était ici avant y est toujours, inchangé, ci-dessous.",
         "academy_eyebrow": "Académie CarboEvera",
@@ -326,11 +317,17 @@ THEME_INIT = ("<script>/* V3: exactly Light/Dark; blue->dark, white->light */"
 
 def route_exists(site: Path, route: str) -> bool:
     path = route.split("#", 1)[0].strip("/")
+    if path.endswith(".html"):
+        return (site / path).is_file()
     return (site / path / "index.html").is_file() if path else (site / "index.html").is_file()
 
 
 def href(site: Path, template: str, lang: str) -> str:
-    route = template.format(l=lang)
+    if template.startswith("/"):
+        route = template.lstrip("/")
+        assert route_exists(site, route), f"V3 nav route does not exist: /{route}"
+        return template
+    route = template.format(l=lang) if "{l}" in template else f"{lang}/{template}"
     assert route_exists(site, route), f"V3 nav route does not exist: /{route}"
     return "/" + route
 
@@ -349,34 +346,68 @@ def lang_href(site: Path, page_rel: str, target: str) -> str:
     return f"/{target}/"
 
 
+def icon_svg(name: str) -> str:
+    return (f'<svg class="ce-v3-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" '
+            f'aria-hidden="true" focusable="false">{ICONS[name]}</svg>')
+
+
+def menu_item_html(site: Path, lang: str, item: dict) -> str:
+    featured = " is-featured" if item.get("featured") else ""
+    return (f'<a class="ce-v3-mitem{featured}" data-ce-menu-item="{E(item["id"])}" '
+            f'href="{href(site, item["route"], lang)}">{icon_svg(item["icon"])}'
+            f'<span><b>{E(item["title"][lang])}</b>'
+            f'<small>{E(item["description"][lang])}</small></span></a>')
+
+
+def footer_html(site: Path, lang: str) -> str:
+    groups = []
+    for group in NAVCFG["footer"]:
+        links = "".join(
+            f'<a href="{href(site, item["route"], lang)}">{E(item["title"][lang])}</a>'
+            for item in group["items"])
+        groups.append(f'<nav class="ce-v3-foot-group" data-ce-footer-group="{E(group["id"])}" '
+                      f'aria-label="{E(group["heading"][lang])}">'
+                      f'<h2>{E(group["heading"][lang])}</h2>{links}</nav>')
+    return (f'<!--ce-v3:footer--><footer class="ce-v3-footer"><div class="ce-v3-wrap ce-v3-foot-grid">'
+            f'<div class="ce-v3-foot-brand"><a class="ce-v3-logo" href="/{lang}/">Carbo<span>Evera</span></a>'
+            f'<p>Science is the foundation. Curiosity is the journey.</p></div>'
+            f'{"".join(groups)}</div></footer><!--/ce-v3:footer-->')
+
+
 def header_html(site: Path, lang: str, page_rel: str) -> str:
     c = COPY[lang]
     rel = page_rel[len(lang) + 1:] if page_rel.startswith(lang + "/") else page_rel
     groups = []
     drawer = []
-    for key, items in NAV:
+    for menu in NAVCFG["menus"]:
+        key = menu["id"]
+        label = menu["label"][lang]
         active = any(rel.startswith(prefix) for prefix in ACTIVE_PREFIX[key])
-        links = "".join(
-            f'<a href="{href(site, route, lang)}"><b>{E(c[label])}</b><small>{E(c[desc])}</small></a>'
-            for route, label, desc in items)
+        columns = "".join(
+            f'<div class="ce-v3-mcol" data-ce-menu-column="{index}">'
+            + "".join(menu_item_html(site, lang, item) for item in column) + "</div>"
+            for index, column in enumerate(menu["columns"], start=1))
+        intro = menu["intro"]
         groups.append(
-            f'<div class="ce-v3-group{" is-active" if active else ""}">'
-            f'<button type="button" aria-haspopup="true" aria-expanded="false">{E(c["groups"][key])} '
-            f'<span aria-hidden="true">▾</span></button>'
-            f'<div class="ce-v3-menu" role="menu" aria-label="{E(c["groups"][key])}">{links}</div></div>')
-        if key == "play":
-            game_links = "".join(
-                f'<a href="{href(site, "adventure/games/" + slug + "/", lang)}">'
-                f'<b>{E(titles[lang])}</b></a>' for slug, titles in GAMES)
-            links += game_links
+            f'<div class="ce-v3-group{" is-active" if active else ""}" data-ce-primary="{key}">'
+            f'<a class="ce-v3-primary" href="{href(site, menu["route"], lang)}">{E(label)}</a>'
+            f'<button type="button" class="ce-v3-chevron" aria-haspopup="true" '
+            f'aria-expanded="false" aria-controls="ceMega-{key}" '
+            f'aria-label="{E(label)}"><span aria-hidden="true">▾</span></button>'
+            f'<div class="ce-v3-mega" id="ceMega-{key}" role="menu" aria-label="{E(label)}">'
+            f'<div class="ce-v3-mega-intro"><p class="ce-v3-eyebrow">{E(label)}</p>'
+            f'<h2>{E(intro["heading"][lang])}</h2><p>{E(intro["description"][lang])}</p>'
+            f'<p class="ce-v3-mega-support">{E(intro["supporting"][lang])}</p></div>'
+            f'<div class="ce-v3-mega-grid">{columns}</div></div></div>')
         drawer_links = "".join(
-            f'<a href="{href(site, route, lang)}">{E(c[label])}</a>' for route, label, _ in items)
-        if key == "play":
-            drawer_links += "".join(
-                f'<a href="{href(site, "adventure/games/" + slug + "/", lang)}">{E(titles[lang])}</a>'
-                for slug, titles in GAMES)
-        drawer.append(f'<details{" open" if active else ""}><summary>{E(c["groups"][key])}</summary>'
-                      f'<nav aria-label="{E(c["groups"][key])}">{drawer_links}</nav></details>')
+            f'<a href="{href(site, item["route"], lang)}">{icon_svg(item["icon"])}'
+            f'<span><b>{E(item["title"][lang])}</b>'
+            f'<small>{E(item["description"][lang])}</small></span></a>'
+            for column in menu["columns"] for item in column)
+        drawer.append(f'<details data-ce-primary="{key}"{" open" if active else ""}>'
+                      f'<summary>{E(label)}</summary>'
+                      f'<nav aria-label="{E(label)}">{drawer_links}</nav></details>')
     lang_links = "".join(
         f'<a href="{lang_href(site, page_rel, other)}" hreflang="{other}" data-ce-lang="{other}"'
         f'{" aria-current=\"true\"" if other == lang else ""}><b>{E(LANG_NAMES[other])}</b></a>'
@@ -410,7 +441,6 @@ def header_html(site: Path, lang: str, page_rel: str) -> str:
         f'<ul class="ce-v3-results" id="ceV3SearchResults"></ul>'
         f'<button type="button" class="ce-v3-btn" data-ce-search-close>{E(c["close"])}</button>'
         f'</div></div><!--/ce-v3:header-->')
-
 
 def demote_h1(html: str) -> str:
     html = re.sub(r"<h1(\s[^>]*)?>", r"<h2\1>", html)
@@ -559,13 +589,13 @@ def transform_page(site: Path, path: Path, page: str) -> str:
     lang = rel.split("/")[0] if rel.split("/")[0] in LANGS else "en"
     # Assets + theme normalizer, once.
     page = re.sub(r"<!--ce-v3:assets-->.*?<!--/ce-v3:assets-->", "", page, flags=re.S)
-    assets = ('<!--ce-v3:assets--><link rel="stylesheet" href="/design-v3/design-v3.css?v=20261225-circle9">'
+    assets = ('<!--ce-v3:assets--><link rel="stylesheet" href="/design-v3/design-v3.css?v=20261225-menu3">'
               + THEME_INIT + '<!--/ce-v3:assets-->')
     assert "</head>" in page, rel
     page = page.replace("</head>", assets + "</head>", 1)
     page = re.sub(r'<script src="/design-v3/design-v3\.js[^"]*"[^>]*></script>', "", page)
     assert "</body>" in page, rel
-    page = page.replace("</body>", '<script src="/design-v3/design-v3.js?v=20261225-circle9" defer></script></body>', 1)
+    page = page.replace("</body>", '<script src="/design-v3/design-v3.js?v=20261225-menu3" defer></script></body>', 1)
     # Header + drawer replacement (marked region on re-runs).
     header = header_html(site, lang, rel)
     if "<!--ce-v3:header-->" in page:
@@ -578,6 +608,31 @@ def transform_page(site: Path, path: Path, page: str) -> str:
             re.S)
         page, count = pattern.subn(lambda _m: header, page, count=1)
         assert count == 1, f"global header not found: {rel}"
+    # About/Community/Resources footer replaces the legacy footer.
+    footer = footer_html(site, lang)
+    if "<!--ce-v3:footer-->" in page:
+        page = re.sub(r"<!--ce-v3:footer-->.*?<!--/ce-v3:footer-->",
+                      lambda _m: footer, page, count=1, flags=re.S)
+    elif re.search(r"<footer\b.*?</footer>", page, re.S):
+        page = re.sub(r"<footer\b.*?</footer>", lambda _m: footer, page, count=1, flags=re.S)
+    else:
+        page = page.replace("</body>", footer + "</body>", 1)
+    # Games landing keeps every published game reachable with real links
+    # (the Discovery mega-menu lists categories only, per owner spec).
+    if rel in {f"{l}/adventure/index.html" for l in LANGS} | {"adventure/index.html"}:
+        links = "".join(
+            f'<a class="ce-v3-mitem" data-ce-game-link="{E(g["slug"])}" '
+            f'href="{href(site, "/adventure/games/" + g["slug"] + "/", lang)}">'
+            f'{icon_svg("game")}<span><b>{E(g["title"][lang])}</b></span></a>'
+            for g in NAVCFG["games"])
+        section = (f'<!--ce-v3:games--><section class="ce-v3-section"><div class="ce-v3-wrap">'
+                   f'<h2 class="ce-v3-sec-h">{E(NAVCFG["games_heading"][lang])}</h2>'
+                   f'<div class="ce-v3-mega-grid">{links}</div></div></section><!--/ce-v3:games-->')
+        if "<!--ce-v3:games-->" in page:
+            page = re.sub(r"<!--ce-v3:games-->.*?<!--/ce-v3:games-->",
+                          lambda _m: section, page, count=1, flags=re.S)
+        else:
+            page = page.replace("<!--ce-v3:footer-->", section + "<!--ce-v3:footer-->", 1)
     # Legacy theme controls elsewhere (settings panels) map to the two themes.
     page = page.replace('data-set-theme="blue"', 'data-set-theme="dark"')
     page = page.replace('data-set-theme="white"', 'data-set-theme="light"')
@@ -662,11 +717,47 @@ def build_search_index(site: Path) -> dict[str, int]:
     return counts
 
 
+def ensure_simulations_pages(site: Path) -> None:
+    """Localized Simulations landing pages from real published simulations."""
+    cfg = NAVCFG["simulations_page"]
+    for lang in LANGS:
+        cards = "".join(
+            f'<article class="ce-v3-card">{icon_svg(item["icon"])}'
+            f'<h2>{E(item["title"][lang])}</h2><p>{E(item["description"][lang])}</p>'
+            f'<a class="ce-v3-go" href="{href(site, item["route"], lang)}">'
+            f'{E(item["title"][lang])} →</a></article>'
+            for item in cfg["cards"])
+        alternates = "".join(
+            f'<link rel="alternate" hreflang="{other}" '
+            f'href="https://carboevera.com/{other}/simulations/">' for other in LANGS)
+        page = (
+            f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{E(cfg["title"][lang])} | CarboEvera</title>'
+            f'<meta name="description" content="{E(cfg["description"][lang])}">'
+            f'<link rel="canonical" href="https://carboevera.com/{lang}/simulations/">'
+            f'{alternates}<link rel="alternate" hreflang="x-default" '
+            f'href="https://carboevera.com/en/simulations/">'
+            f'<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/reader.css">'
+            f'</head><body><header class="site"></header><main id="main">'
+            f'<section class="ce-v3-section"><div class="ce-v3-wrap">'
+            f'<p class="ce-v3-eyebrow">CarboEvera · Discovery</p>'
+            f'<h1 class="ce-v3-sec-h">{E(cfg["title"][lang])}</h1>'
+            f'<p class="ce-v3-sec-lead">{E(cfg["lead"][lang])}</p>'
+            f'<div class="ce-v3-grid">{cards}</div></div></section></main>'
+            f'<footer></footer></body></html>')
+        out = site / lang / "simulations" / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if not (out.is_file() and "<!--ce-v3:header-->" in out.read_text(encoding="utf-8", errors="ignore")):
+            out.write_text(page, encoding="utf-8")
+
+
 def apply(site: Path) -> dict:
     out_dir = site / "design-v3"
     out_dir.mkdir(parents=True, exist_ok=True)
     for name in ("design-v3.css", "design-v3.js"):
         (out_dir / name).write_bytes((ASSETS / name).read_bytes())
+    ensure_simulations_pages(site)
     changed = 0
     for path in sorted(site.rglob("*.html")):
         rel = path.relative_to(site).as_posix()

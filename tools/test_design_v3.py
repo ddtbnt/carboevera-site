@@ -15,7 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 LANGS = ("en", "vi", "fr")
-GROUPS = ("Discover", "Read", "Learn", "Explore", "Play", "Community", "About")
+GROUPS = ("read", "learn", "discovery")
+MENU_COUNTS = {"read": [5, 3, 3], "learn": [4, 4, 5], "discovery": [2, 2, 1]}
 
 
 def read(rel: str) -> str:
@@ -42,14 +43,25 @@ def main() -> None:
             assert 'http-equiv="refresh"' in page or '<header class="site">' not in page, rel
             continue
         header_pages += 1
-        assert page.count("ce-v3-group") >= 7, rel
+        primaries = re.findall(r'data-ce-primary="([^"]+)"', page)
+        # Header groups + drawer sections: exactly Read/Learn/Discovery, twice.
+        assert primaries == list(GROUPS) * 2, (rel, primaries)
+        assert page.count("ce-v3-mega-intro") == 3, rel
+        assert page.count("data-ce-menu-column=") == 9, rel
+        assert page.count("data-ce-menu-item=") == 29, rel
+        assert page.count("ce-v3-ico") >= 29, rel
+        for group in ("about", "community", "resources"):
+            assert f'data-ce-footer-group="{group}"' in page, (rel, group)
         assert "/design-v3/design-v3.css" in page and "/design-v3/design-v3.js" in page, rel
         assert 'data-theme-opt="blue"' not in page and 'data-theme-opt="white"' not in page, rel
         assert 'data-set-theme="blue"' not in page and 'data-set-theme="white"' not in page, rel
-        for href in re.findall(r'class="ce-v3-menu"[^>]*>(.*?)</div>', page, re.S):
-            for route in re.findall(r'href="(/[^"#]+)(?:#[^"]*)?"', href):
-                target = SITE / route.strip("/") / "index.html" if route.strip("/") else SITE / "index.html"
-                assert target.is_file(), f"{rel}: broken V3 nav route {route}"
+        header = re.search(r"<!--ce-v3:header-->(.*?)<!--/ce-v3:header-->", page, re.S).group(1)
+        footer = re.search(r"<!--ce-v3:footer-->(.*?)<!--/ce-v3:footer-->", page, re.S).group(1)
+        for route in re.findall(r'href="(/[^"#]+)(?:#[^"]*)?"', header + footer):
+            clean = route.strip("/")
+            target = SITE / clean if clean.endswith(".html") else (
+                SITE / clean / "index.html" if clean else SITE / "index.html")
+            assert target.is_file(), f"{rel}: broken V3 nav route {route}"
     assert header_pages > 3000, header_pages
 
     for lang in LANGS:
@@ -73,11 +85,17 @@ def main() -> None:
         assert academy.count("data-ce-subject data-status") == 8, f"{lang} subject directory"
         assert academy.count("data-ce-circle-node=") == 9, f"{lang} nine-subject circle"
         assert "data-ce-subject-circle" in academy and "ceCircleTitle" in academy, lang
-        assert "design-v3.css?v=20261225-circle9" in academy, f"{lang} css cache bust"
-        assert "design-v3.js?v=20261225-circle9" in academy, f"{lang} js cache bust"
+        assert "design-v3.css?v=20261225-menu3" in academy, f"{lang} css cache bust"
+        assert "design-v3.js?v=20261225-menu3" in academy, f"{lang} js cache bust"
         assert 'id="ceDirSearch"' in academy and 'id="ceDirStatus"' in academy, lang
         assert "L0" in academy and "L7" in academy, lang
         assert f'rel="canonical" href="https://carboevera.com/{lang}/learn/"' in academy, lang
+        games_page = read("adventure/index.html" if lang == "en" else f"{lang}/adventure/index.html")
+        assert games_page.count("data-ce-game-link=") == 12, f"{lang} game links"
+        sims = read(f"{lang}/simulations/index.html")
+        assert sims.count("ce-v3-card") >= 6, f"{lang} simulations cards"
+        assert f'rel="canonical" href="https://carboevera.com/{lang}/simulations/"' in sims, lang
+        assert 'data-ce-primary="discovery"' in sims, lang
         index = json.loads(read(f"design-v3/search-{lang}.json"))
         assert len(index) > 500, (lang, len(index))
         assert all(e["url"].startswith(f"/{lang}/") and e["title"] for e in index), lang

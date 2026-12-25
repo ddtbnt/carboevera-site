@@ -1,0 +1,1009 @@
+{
+  "version": "2026-12-25-three-doors",
+  "menus": [
+    {
+      "id": "read",
+      "route": "read/",
+      "label": {
+        "en": "Read",
+        "vi": "Đọc",
+        "fr": "Lire"
+      },
+      "intro": {
+        "heading": {
+          "en": "Experience the story",
+          "vi": "Trải nghiệm câu chuyện",
+          "fr": "Vivre l’histoire"
+        },
+        "description": {
+          "en": "Ten books across 4.54 billion years — from before Earth to humanity and beyond.",
+          "vi": "Mười tập sách qua 4,54 tỷ năm — từ trước Trái Đất tới nhân loại và xa hơn.",
+          "fr": "Dix livres sur 4,54 milliards d’années — d’avant la Terre à l’humanité et au-delà."
+        },
+        "supporting": {
+          "en": "Begin with the Preface. Follow Carbo through deep time.",
+          "vi": "Hãy bắt đầu bằng Lời tựa. Theo Carbo qua thời gian sâu thẳm.",
+          "fr": "Commencez par la Préface. Suivez Carbo dans le temps profond."
+        }
+      },
+      "columns": [
+        [
+          {
+            "id": "preface",
+            "icon": "spark",
+            "route": "preface/",
+            "status": "published",
+            "featured": true,
+            "title": {
+              "en": "Preface",
+              "vi": "Lời tựa",
+              "fr": "Préface"
+            },
+            "description": {
+              "en": "A small story in an infinite universe — begin here, before the ten books.",
+              "vi": "Một câu chuyện nhỏ trong vũ trụ vô hạn — hãy bắt đầu tại đây, trước mười tập sách.",
+              "fr": "Une petite histoire dans un univers infini — commencez ici, avant les dix livres."
+            }
+          },
+          {
+            "id": "book-1",
+            "icon": "book",
+            "route": "ages/vol-000/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 1 — Before Earth",
+              "vi": "Tập 1 — Trước Trái Đất",
+              "fr": "Livre 1 — Avant la Terre"
+            },
+            "description": {
+              "en": "The universe's earliest beginnings and the origins of the materials that make worlds possible.",
+              "vi": "Khởi đầu sớm nhất của vũ trụ và nguồn gốc những vật liệu tạo nên các thế giới.",
+              "fr": "Les tout premiers commencements de l’univers et l’origine des matériaux qui rendent les mondes possibles."
+            }
+          },
+          {
+            "id": "book-4",
+            "icon": "book",
+            "route": "ages/vol-003/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 4 — Proterozoic",
+              "vi": "Tập 4 — Nguyên Sinh (Proterozoic)",
+              "fr": "Livre 4 — Protérozoïque"
+            },
+            "description": {
+              "en": "Oxygen, changing cells and the emergence of increasingly complex life.",
+              "vi": "Oxy, những tế bào biến đổi và sự sống ngày càng phức tạp.",
+              "fr": "L’oxygène, des cellules qui changent et une vie de plus en plus complexe."
+            }
+          },
+          {
+            "id": "book-7",
+            "icon": "book",
+            "route": "ages/vol-006/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 7 — Paleogene",
+              "vi": "Tập 7 — kỷ Paleogen",
+              "fr": "Livre 7 — Paléogène"
+            },
+            "description": {
+              "en": "The recovery of ecosystems and the evolution of mammals.",
+              "vi": "Hệ sinh thái hồi phục và động vật có vú tiến hóa.",
+              "fr": "La reprise des écosystèmes et l’évolution des mammifères."
+            }
+          },
+          {
+            "id": "book-10",
+            "icon": "book",
+            "route": "ages/vol-009/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 10 — Humanity & Beyond",
+              "vi": "Tập 10 — Loài người và những chân trời xa",
+              "fr": "Livre 10 — L’humanité et au-delà"
+            },
+            "description": {
+              "en": "Humanity, responsibility and the possible futures of the Child of Stars.",
+              "vi": "Nhân loại, trách nhiệm và những tương lai có thể của Đứa trẻ của những vì sao.",
+              "fr": "L’humanité, la responsabilité et les futurs possibles de l’Enfant des étoiles."
+            }
+          }
+        ],
+        [
+          {
+            "id": "book-2",
+            "icon": "book",
+            "route": "ages/vol-001/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 2 — Hadean",
+              "vi": "Tập 2 — Hỏa Thành (Hadean)",
+              "fr": "Livre 2 — Hadéen"
+            },
+            "description": {
+              "en": "Earth forms as a young, molten world and begins its earliest transformation.",
+              "vi": "Trái Đất hình thành như một thế giới trẻ, nóng chảy và bắt đầu biến đổi đầu tiên.",
+              "fr": "La Terre se forme, monde jeune et en fusion, et commence sa première transformation."
+            }
+          },
+          {
+            "id": "book-5",
+            "icon": "book",
+            "route": "ages/vol-004/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 5 — Paleozoic",
+              "vi": "Tập 5 — Cổ Sinh (Paleozoic)",
+              "fr": "Livre 5 — Paléozoïque"
+            },
+            "description": {
+              "en": "The expansion of life through ancient oceans, forests and continents.",
+              "vi": "Sự sống mở rộng qua đại dương, rừng và lục địa cổ xưa.",
+              "fr": "L’expansion de la vie dans les océans, forêts et continents anciens."
+            }
+          },
+          {
+            "id": "book-8",
+            "icon": "book",
+            "route": "ages/vol-007/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 8 — Neogene",
+              "vi": "Tập 8 — kỷ Neogen",
+              "fr": "Livre 8 — Néogène"
+            },
+            "description": {
+              "en": "Changing environments, expanding grasslands and the evolutionary path toward humanity.",
+              "vi": "Môi trường biến đổi, đồng cỏ mở rộng và con đường tiến hóa tới loài người.",
+              "fr": "Des milieux qui changent, des prairies qui s’étendent et le chemin vers l’humanité."
+            }
+          }
+        ],
+        [
+          {
+            "id": "book-3",
+            "icon": "book",
+            "route": "ages/vol-002/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 3 — Archean",
+              "vi": "Tập 3 — Thái Cổ (Archean)",
+              "fr": "Livre 3 — Archéen"
+            },
+            "description": {
+              "en": "The ancient Earth, early oceans and the emergence of life.",
+              "vi": "Trái Đất cổ xưa, những đại dương đầu tiên và sự xuất hiện của sự sống.",
+              "fr": "La Terre ancienne, les premiers océans et l’émergence de la vie."
+            }
+          },
+          {
+            "id": "book-6",
+            "icon": "book",
+            "route": "ages/vol-005/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 6 — Mesozoic",
+              "vi": "Tập 6 — Trung Sinh (Mesozoic)",
+              "fr": "Livre 6 — Mésozoïque"
+            },
+            "description": {
+              "en": "Dinosaurs, flowering plants and the transformation of life on Earth.",
+              "vi": "Khủng long, thực vật có hoa và sự biến đổi của sự sống trên Trái Đất.",
+              "fr": "Les dinosaures, les plantes à fleurs et la transformation de la vie sur Terre."
+            }
+          },
+          {
+            "id": "book-9",
+            "icon": "book",
+            "route": "ages/vol-008/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Book 9 — Quaternary",
+              "vi": "Tập 9 — kỷ Đệ Tứ",
+              "fr": "Livre 9 — Quaternaire"
+            },
+            "description": {
+              "en": "Ice ages, human evolution and the development of human societies.",
+              "vi": "Kỷ băng hà, tiến hóa loài người và sự phát triển của xã hội.",
+              "fr": "Les âges glaciaires, l’évolution humaine et le développement des sociétés."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "learn",
+      "route": "learn/",
+      "label": {
+        "en": "Learn",
+        "vi": "Học",
+        "fr": "Apprendre"
+      },
+      "intro": {
+        "heading": {
+          "en": "Start learning",
+          "vi": "Bắt đầu học",
+          "fr": "Commencer à apprendre"
+        },
+        "description": {
+          "en": "Explore science through structured learning journeys, subject pathways and knowledge levels — from first questions to independent research.",
+          "vi": "Khám phá khoa học qua hành trình học có cấu trúc, lộ trình môn học và mức tri thức — từ câu hỏi đầu tiên tới nghiên cứu độc lập.",
+          "fr": "Explorez la science par des parcours structurés, des chemins par matière et des niveaux de connaissance — des premières questions à la recherche autonome."
+        },
+        "supporting": {
+          "en": "Learn step by step. Connect ideas. Build your understanding.",
+          "vi": "Học từng bước. Kết nối ý tưởng. Xây dựng hiểu biết.",
+          "fr": "Apprendre pas à pas. Relier les idées. Construire sa compréhension."
+        }
+      },
+      "columns": [
+        [
+          {
+            "id": "start-learning",
+            "icon": "compass",
+            "route": "learn/",
+            "status": "published",
+            "featured": true,
+            "title": {
+              "en": "Start Learning",
+              "vi": "Bắt đầu học",
+              "fr": "Commencer à apprendre"
+            },
+            "description": {
+              "en": "Begin your learning journey through six stages, from early discovery to independent research.",
+              "vi": "Bắt đầu hành trình qua sáu giai đoạn, từ khám phá đầu đời tới nghiên cứu độc lập.",
+              "fr": "Commencez votre parcours en six étapes, de la première découverte à la recherche autonome."
+            }
+          },
+          {
+            "id": "learning-journeys",
+            "icon": "path",
+            "route": "learn/#learning-journeys",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Learning Journeys",
+              "vi": "Hành trình học tập",
+              "fr": "Parcours d’apprentissage"
+            },
+            "description": {
+              "en": "Explore six learning stages from Discover the World to Research, Create & Contribute.",
+              "vi": "Khám phá sáu giai đoạn từ Khám phá thế giới tới Nghiên cứu, Sáng tạo & Đóng góp.",
+              "fr": "Explorez six étapes, de Découvrir le monde à Rechercher, créer et contribuer."
+            }
+          },
+          {
+            "id": "roadmaps",
+            "icon": "ladder",
+            "route": "learn/roadmap/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Learning roadmaps L0 → L7",
+              "vi": "Lộ trình học L0 → L7",
+              "fr": "Parcours d’apprentissage L0 → L7"
+            },
+            "description": {
+              "en": "Follow progressive knowledge levels from foundational understanding to advanced research.",
+              "vi": "Theo các mức tri thức tiến dần từ hiểu biết nền tảng tới nghiên cứu nâng cao.",
+              "fr": "Suivez des niveaux progressifs, des fondations à la recherche avancée."
+            }
+          },
+          {
+            "id": "little",
+            "icon": "sprout",
+            "route": "learn/little/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Little Explorers",
+              "vi": "Bé khám phá",
+              "fr": "Petits explorateurs"
+            },
+            "description": {
+              "en": "A gentle learning environment designed for young children and early discovery.",
+              "vi": "Môi trường học nhẹ nhàng cho trẻ nhỏ và những khám phá đầu tiên.",
+              "fr": "Un espace doux pour les jeunes enfants et leurs premières découvertes."
+            }
+          }
+        ],
+        [
+          {
+            "id": "math",
+            "icon": "sigma",
+            "route": "learn/math/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Mathematics",
+              "vi": "Toán học",
+              "fr": "Mathématiques"
+            },
+            "description": {
+              "en": "Explore numbers, patterns, logic, geometry, modelling and mathematical ideas.",
+              "vi": "Khám phá số, quy luật, logic, hình học, mô hình và ý tưởng toán học.",
+              "fr": "Explorez nombres, motifs, logique, géométrie, modélisation et idées mathématiques."
+            }
+          },
+          {
+            "id": "physics",
+            "icon": "atom",
+            "route": "learn/physics/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Physics",
+              "vi": "Vật lý",
+              "fr": "Physique"
+            },
+            "description": {
+              "en": "Understand motion, forces, energy, matter, waves and the physical laws of nature.",
+              "vi": "Hiểu chuyển động, lực, năng lượng, vật chất, sóng và các định luật tự nhiên.",
+              "fr": "Comprenez mouvement, forces, énergie, matière, ondes et lois de la nature."
+            }
+          },
+          {
+            "id": "chemistry",
+            "icon": "flask",
+            "route": "learn/chemistry/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Chemistry",
+              "vi": "Hóa học",
+              "fr": "Chimie"
+            },
+            "description": {
+              "en": "Discover atoms, elements, molecules, chemical reactions and the transformations of matter.",
+              "vi": "Khám phá nguyên tử, nguyên tố, phân tử, phản ứng hóa học và biến đổi vật chất.",
+              "fr": "Découvrez atomes, éléments, molécules, réactions et transformations de la matière."
+            }
+          },
+          {
+            "id": "astronomy",
+            "icon": "orbit",
+            "route": "learn/astronomy/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Astronomy",
+              "vi": "Thiên văn học",
+              "fr": "Astronomie"
+            },
+            "description": {
+              "en": "Explore planets, stars, galaxies, black holes and the evolution of the universe.",
+              "vi": "Khám phá hành tinh, sao, thiên hà, hố đen và tiến hóa của vũ trụ.",
+              "fr": "Explorez planètes, étoiles, galaxies, trous noirs et évolution de l’univers."
+            }
+          }
+        ],
+        [
+          {
+            "id": "biology",
+            "icon": "leaf",
+            "route": "learn/biology/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Biology",
+              "vi": "Sinh học",
+              "fr": "Biologie"
+            },
+            "description": {
+              "en": "Understand living systems, cells, organisms, evolution and biodiversity.",
+              "vi": "Hiểu hệ sống, tế bào, sinh vật, tiến hóa và đa dạng sinh học.",
+              "fr": "Comprenez systèmes vivants, cellules, organismes, évolution et biodiversité."
+            }
+          },
+          {
+            "id": "geography",
+            "icon": "globe",
+            "route": "learn/geography/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Geography",
+              "vi": "Địa lý",
+              "fr": "Géographie"
+            },
+            "description": {
+              "en": "Explore Earth's places, environments, landscapes and spatial relationships.",
+              "vi": "Khám phá nơi chốn, môi trường, cảnh quan và quan hệ không gian của Trái Đất.",
+              "fr": "Explorez lieux, milieux, paysages et relations spatiales de la Terre."
+            }
+          },
+          {
+            "id": "computer-science",
+            "icon": "code",
+            "route": "learn/computer-science/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Computer Science",
+              "vi": "Khoa học máy tính",
+              "fr": "Informatique"
+            },
+            "description": {
+              "en": "Explore computing, algorithms, programming and computational thinking.",
+              "vi": "Khám phá máy tính, thuật toán, lập trình và tư duy tính toán.",
+              "fr": "Explorez informatique, algorithmes, programmation et pensée computationnelle."
+            }
+          },
+          {
+            "id": "languages",
+            "icon": "language",
+            "route": "learn/languages/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Languages",
+              "vi": "Ngôn ngữ",
+              "fr": "Langues"
+            },
+            "description": {
+              "en": "Explore language and communication resources.",
+              "vi": "Khám phá tài nguyên ngôn ngữ và giao tiếp.",
+              "fr": "Explorez les ressources de langue et de communication."
+            }
+          },
+          {
+            "id": "explore-subjects",
+            "icon": "network",
+            "route": "learn/explore/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Explore across subjects",
+              "vi": "Khám phá liên môn",
+              "fr": "Explorer entre les matières"
+            },
+            "description": {
+              "en": "Discover how subjects connect through interdisciplinary learning pathways.",
+              "vi": "Khám phá cách các môn kết nối qua lộ trình học liên ngành.",
+              "fr": "Découvrez comment les matières se relient par des parcours interdisciplinaires."
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "discovery",
+      "route": "simulations/",
+      "label": {
+        "en": "Discovery",
+        "vi": "Khám phá",
+        "fr": "Découverte"
+      },
+      "intro": {
+        "heading": {
+          "en": "Discover the universe",
+          "vi": "Khám phá vũ trụ",
+          "fr": "Découvrir l’univers"
+        },
+        "description": {
+          "en": "Explore interactive experiences, scientific knowledge, applications and stories that connect the many dimensions of the CarboEverse.",
+          "vi": "Khám phá trải nghiệm tương tác, tri thức khoa học, ứng dụng và câu chuyện nối nhiều chiều của CarboEverse.",
+          "fr": "Explorez expériences interactives, savoirs scientifiques, applications et histoires qui relient les dimensions du CarboEverse."
+        },
+        "supporting": {
+          "en": "Go beyond reading. Explore, experiment and discover.",
+          "vi": "Đi xa hơn việc đọc. Khám phá, thử nghiệm và phát hiện.",
+          "fr": "Aller au-delà de la lecture. Explorer, expérimenter, découvrir."
+        }
+      },
+      "columns": [
+        [
+          {
+            "id": "simulations",
+            "icon": "sliders",
+            "route": "simulations/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Simulations",
+              "vi": "Mô phỏng",
+              "fr": "Simulations"
+            },
+            "description": {
+              "en": "Explore scientific processes, interactive models and simulated environments.",
+              "vi": "Khám phá quá trình khoa học, mô hình tương tác và môi trường giả lập.",
+              "fr": "Explorez processus scientifiques, modèles interactifs et environnements simulés."
+            }
+          },
+          {
+            "id": "games",
+            "icon": "game",
+            "route": "adventure/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Games",
+              "vi": "Trò chơi",
+              "fr": "Jeux"
+            },
+            "description": {
+              "en": "Play interactive science games inspired by astronomy, physics, chemistry, mathematics and life on Earth.",
+              "vi": "Chơi các trò chơi khoa học tương tác lấy cảm hứng từ thiên văn, vật lý, hóa học, toán và sự sống.",
+              "fr": "Jouez à des jeux de science inspirés par l’astronomie, la physique, la chimie, les mathématiques et la vie."
+            }
+          }
+        ],
+        [
+          {
+            "id": "apps",
+            "icon": "grid",
+            "route": "apps/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Apps",
+              "vi": "Ứng dụng",
+              "fr": "Applications"
+            },
+            "description": {
+              "en": "Discover useful applications built around reading, learning, creativity and productivity.",
+              "vi": "Khám phá ứng dụng hữu ích cho đọc, học, sáng tạo và năng suất.",
+              "fr": "Découvrez des applications pour lire, apprendre, créer et travailler."
+            }
+          },
+          {
+            "id": "wiki",
+            "icon": "nodes",
+            "route": "wiki/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Wiki",
+              "vi": "Wiki",
+              "fr": "Wiki"
+            },
+            "description": {
+              "en": "Explore connected scientific concepts, established knowledge and original CarboEvera definitions.",
+              "vi": "Khám phá khái niệm khoa học liên kết, tri thức đã xác lập và định nghĩa gốc CarboEvera.",
+              "fr": "Explorez concepts scientifiques reliés, savoirs établis et définitions originales CarboEvera."
+            }
+          }
+        ],
+        [
+          {
+            "id": "miscellany",
+            "icon": "feather",
+            "route": "observatory/",
+            "status": "published",
+            "featured": false,
+            "title": {
+              "en": "Miscellany",
+              "vi": "Tản mạn",
+              "fr": "Miscellanées"
+            },
+            "description": {
+              "en": "Discover short stories, observations, questions and reflections about everyday life and the world around us.",
+              "vi": "Khám phá truyện ngắn, quan sát, câu hỏi và suy ngẫm về đời sống quanh ta.",
+              "fr": "Découvrez histoires courtes, observations, questions et réflexions sur le monde autour de nous."
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "id": "about",
+      "heading": {
+        "en": "About CarboEvera",
+        "vi": "Về CarboEvera",
+        "fr": "À propos de CarboEvera"
+      },
+      "items": [
+        {
+          "id": "about",
+          "icon": "spark",
+          "route": "about/",
+          "status": "published",
+          "featured": false,
+          "title": {
+            "en": "About CarboEvera",
+            "vi": "Giới thiệu",
+            "fr": "À propos"
+          },
+          "description": {
+            "en": "",
+            "vi": "",
+            "fr": ""
+          }
+        },
+        {
+          "id": "philosophy",
+          "icon": "compass",
+          "route": "about/",
+          "status": "published",
+          "featured": false,
+          "title": {
+            "en": "Philosophy",
+            "vi": "Triết lý",
+            "fr": "Philosophie"
+          },
+          "description": {
+            "en": "",
+            "vi": "",
+            "fr": ""
+          }
+        },
+        {
+          "id": "editorial",
+          "icon": "book",
+          "route": "about/",
+          "status": "published",
+          "featured": false,
+          "title": {
+            "en": "Editorial principles",
+            "vi": "Nguyên tắc biên tập",
+            "fr": "Principes éditoriaux"
+          },
+          "description": {
+            "en": "",
+            "vi": "",
+            "fr": ""
+          }
+        },
+        {
+          "id": "integrity",
+          "icon": "shield",
+          "route": "about/",
+          "status": "published",
+          "featured": false,
+          "title": {
+            "en": "Scientific integrity",
+            "vi": "Tính trung thực khoa học",
+            "fr": "Intégrité scientifique"
+          },
+          "description": {
+            "en": "",
+            "vi": "",
+            "fr": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "heading": {
+        "en": "Community",
+        "vi": "Cộng đồng",
+        "fr": "Communauté"
+      },
+      "items": [
+        {
+          "id": "feedback",
+          "icon": "feather",
+          "route": "feedback/",
+          "status": "published",
+          "featured": false,
+          "title": {
+            "en": "Reader feedback",
+            "vi": "Góp ý độc giả",
+            "fr": "Avis des lecteurs"
+          },
+          "description": {
+            "en": "",
+            "vi": "",
+            "fr": ""
+          }
+        },
+        {
+          "id": "contact",
+          "icon": "language",
+          "route": "feedback/",
+          "status": "published",
+          "featured": false,
+          "title": {
+            "en": "Contact",
+            "vi": "Liên hệ",
+            "fr": "Contact"
+          },
+          "description": {
+            "en": "",
+            "vi": "",
+            "fr": ""
+          }
+        },
+        {
+          "id": "community-info",
+          "icon": "network",
+          "route": "feedback/",
+          "status": "published",
+          "featured": false,
+          "title": {
+            "en": "Community information",
+            "vi": "Thông tin cộng đồng",
+            "fr": "Informations communautaires"
+          },
+          "description": {
+            "en": "",
+            "vi": "",
+            "fr": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "heading": {
+        "en": "Resources",
+        "vi": "Tài nguyên",
+        "fr": "Ressources"
+      },
+      "items": [
+        {
+          "id": "journey",
+          "icon": "path",
+          "route": "dashboard/",
+          "status": "published",
+          "featured": false,
+          "title": {
+            "en": "My Journey",
+            "vi": "Hành trình của tôi",
+            "fr": "Mon voyage"
+          },
+          "description": {
+            "en": "",
+            "vi": "",
+            "fr": ""
+          }
+        },
+        {
+          "id": "stats",
+          "icon": "sliders",
+          "route": "stats/",
+          "status": "published",
+          "featured": false,
+          "title": {
+            "en": "Site statistics",
+            "vi": "Thống kê trang web",
+            "fr": "Statistiques du site"
+          },
+          "description": {
+            "en": "",
+            "vi": "",
+            "fr": ""
+          }
+        }
+      ]
+    }
+  ],
+  "simulations_page": {
+    "title": {
+      "en": "Simulations",
+      "vi": "Mô phỏng",
+      "fr": "Simulations"
+    },
+    "description": {
+      "en": "Interactive scientific models and knowledge trees from CarboEvera: astronomy, physics, geography, biology and the science exploration universe.",
+      "vi": "Mô hình khoa học tương tác và cây tri thức của CarboEvera: thiên văn, vật lý, địa lý, sinh học và vũ trụ khám phá khoa học.",
+      "fr": "Modèles scientifiques interactifs et arbres de connaissances CarboEvera : astronomie, physique, géographie, biologie et univers d’exploration scientifique."
+    },
+    "lead": {
+      "en": "Change one thing, watch the system answer. These are the real published simulations and interactive models of CarboEvera — simplified models are labelled as models, never as measurements.",
+      "vi": "Thay đổi một yếu tố và xem hệ thống trả lời. Đây là các mô phỏng và mô hình tương tác đã xuất bản thật của CarboEvera — mô hình đơn giản hóa được ghi rõ là mô hình, không phải số đo.",
+      "fr": "Changez une chose et regardez le système répondre. Voici les simulations et modèles interactifs réellement publiés par CarboEvera — les modèles simplifiés sont étiquetés comme tels, jamais comme des mesures."
+    },
+    "cards": [
+      {
+        "id": "astronomy-sims",
+        "icon": "orbit",
+        "route": "learn/astronomy/simulations/",
+        "status": "published",
+        "featured": false,
+        "title": {
+          "en": "Astronomy simulations",
+          "vi": "Mô phỏng thiên văn",
+          "fr": "Simulations d’astronomie"
+        },
+        "description": {
+          "en": "Orbital models and interactive astronomy laboratories.",
+          "vi": "Mô hình quỹ đạo và phòng thí nghiệm thiên văn tương tác.",
+          "fr": "Modèles orbitaux et laboratoires d’astronomie interactifs."
+        }
+      },
+      {
+        "id": "physics-sims",
+        "icon": "atom",
+        "route": "learn/physics/simulations/",
+        "status": "published",
+        "featured": false,
+        "title": {
+          "en": "Physics simulations",
+          "vi": "Mô phỏng vật lý",
+          "fr": "Simulations de physique"
+        },
+        "description": {
+          "en": "Interactive models of motion, forces and energy.",
+          "vi": "Mô hình tương tác về chuyển động, lực và năng lượng.",
+          "fr": "Modèles interactifs du mouvement, des forces et de l’énergie."
+        }
+      },
+      {
+        "id": "kepler",
+        "icon": "sliders",
+        "route": "/learn/simulations/kepler-laboratory.html",
+        "status": "published",
+        "featured": false,
+        "title": {
+          "en": "Kepler Laboratory",
+          "vi": "Phòng thí nghiệm Kepler",
+          "fr": "Laboratoire Kepler"
+        },
+        "description": {
+          "en": "Vary an orbit and see Kepler's laws answer.",
+          "vi": "Thay đổi quỹ đạo và xem định luật Kepler trả lời.",
+          "fr": "Modifiez une orbite et voyez les lois de Kepler répondre."
+        }
+      },
+      {
+        "id": "orbital",
+        "icon": "orbit",
+        "route": "/learn/simulations/orbital-lab.html",
+        "status": "published",
+        "featured": false,
+        "title": {
+          "en": "Astronomy Lab — 10 standard orbits",
+          "vi": "Phòng thí nghiệm thiên văn — 10 quỹ đạo chuẩn",
+          "fr": "Laboratoire d’astronomie — 10 orbites standard"
+        },
+        "description": {
+          "en": "Compare ten standard orbits in one laboratory.",
+          "vi": "So sánh mười quỹ đạo chuẩn trong một phòng thí nghiệm.",
+          "fr": "Comparez dix orbites standard dans un même laboratoire."
+        }
+      },
+      {
+        "id": "geography",
+        "icon": "globe",
+        "route": "/learn/simulations/geography-explorer.html",
+        "status": "published",
+        "featured": false,
+        "title": {
+          "en": "Geography Explorer",
+          "vi": "Khám phá địa lý",
+          "fr": "Explorateur de géographie"
+        },
+        "description": {
+          "en": "Knowledge tree and geological history tree of Earth.",
+          "vi": "Cây tri thức và cây lịch sử địa chất của Trái Đất.",
+          "fr": "Arbre de connaissances et arbre d’histoire géologique de la Terre."
+        }
+      },
+      {
+        "id": "science-universe",
+        "icon": "network",
+        "route": "/learn/simulations/science-exploration-universe.html",
+        "status": "published",
+        "featured": false,
+        "title": {
+          "en": "Science Exploration Universe",
+          "vi": "Vũ trụ khám phá khoa học",
+          "fr": "Univers d’exploration scientifique"
+        },
+        "description": {
+          "en": "One connected map of scientific exploration.",
+          "vi": "Một bản đồ kết nối của khám phá khoa học.",
+          "fr": "Une carte reliée de l’exploration scientifique."
+        }
+      }
+    ]
+  },
+  "games": [
+    {
+      "slug": "stardust-defender",
+      "title": {
+        "en": "Stardust Defender",
+        "vi": "Vệ Binh Vũ Trụ",
+        "fr": "Stardust Defender — Gardien de l'univers"
+      }
+    },
+    {
+      "slug": "evera-escalation-lab",
+      "title": {
+        "en": "Evera Escalation Lab",
+        "vi": "Phòng thí nghiệm leo bậc Evera",
+        "fr": "Laboratoire d’escalade Evera"
+      }
+    },
+    {
+      "slug": "stardust-flap",
+      "title": {
+        "en": "Stardust Flap",
+        "vi": "Cú nhảy bụi sao",
+        "fr": "Vol de poussière d’étoiles"
+      }
+    },
+    {
+      "slug": "orbital-saucer-breaker",
+      "title": {
+        "en": "Orbital Saucer Breaker",
+        "vi": "Tuần tra quỹ đạo",
+        "fr": "Gardiens de l’orbite"
+      }
+    },
+    {
+      "slug": "solar-flare-dash",
+      "title": {
+        "en": "Solar Flare Dash",
+        "vi": "Vượt bão Mặt Trời",
+        "fr": "Ruée des éruptions solaires"
+      }
+    },
+    {
+      "slug": "primeval-drop",
+      "title": {
+        "en": "Primeval Drop",
+        "vi": "Giọt nước nguyên thủy",
+        "fr": "La première goutte"
+      }
+    },
+    {
+      "slug": "element-fusion-2048",
+      "title": {
+        "en": "Element Fusion 2048",
+        "vi": "Hợp nhất nguyên tố 2048",
+        "fr": "Fusion d’éléments 2048"
+      }
+    },
+    {
+      "slug": "genetic-code-breaker",
+      "title": {
+        "en": "Genetic Code Breaker",
+        "vi": "Giải mã chuỗi sự sống",
+        "fr": "Le code de la vie"
+      }
+    },
+    {
+      "slug": "gravity-slingshot",
+      "title": {
+        "en": "Gravity Slingshot",
+        "vi": "Quỹ đạo hấp dẫn",
+        "fr": "Fronde gravitationnelle"
+      }
+    },
+    {
+      "slug": "biosphere-balance",
+      "title": {
+        "en": "Biosphere Balance",
+        "vi": "Cân bằng sinh quyển",
+        "fr": "Équilibre de la biosphère"
+      }
+    },
+    {
+      "slug": "cosmic-army-runner",
+      "title": {
+        "en": "Cosmic Army Runner",
+        "vi": "Đội quân vũ trụ",
+        "fr": "Cosmic Army Runner · Armée cosmique"
+      }
+    },
+    {
+      "slug": "solar-system-voyage",
+      "title": {
+        "en": "Solar System Voyage",
+        "vi": "Hành trình Hệ Mặt Trời",
+        "fr": "Voyage dans le Système solaire"
+      }
+    }
+  ],
+  "games_heading": {
+    "en": "All games",
+    "vi": "Tất cả trò chơi",
+    "fr": "Tous les jeux"
+  }
+}
