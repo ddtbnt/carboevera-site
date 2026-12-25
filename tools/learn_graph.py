@@ -42,8 +42,16 @@ _CHAPTERS = {}
 
 
 def chapter_titles(lang, subj):
-    """Chapter titles as printed on the subject page (NN followed by its title)."""
+    """Chapter titles as printed on the subject page (NN followed by its title).
+
+    Biology was restructured into 18 BIO chapters (publishing/biology/
+    chapters.json); legacy NN refs resolve through that mapping.
+    """
     key = (lang, subj)
+    if key not in _CHAPTERS and subj == "biology":
+        data = jload(PUB / "biology" / "chapters.json")
+        _CHAPTERS[key] = {nn: ch["titles"][lang]
+                          for ch in data["chapters"] for nn in ch["legacy_prefixes"]}
     if key not in _CHAPTERS:
         h = (SITE / lang / "learn" / subj / "index.html").read_text(encoding="utf-8")
         h = re.sub(r"<script.*?</script>|<style.*?</style>", "", h[h.find("<main"):], flags=re.S)
