@@ -102,6 +102,28 @@
     document.body.appendChild(box);
   }
 
+
+  var PRIVACY_TEXT = {
+    vi: { h: 'Quyền riêng tư', p: 'CarboEvera dùng Google Analytics (mã đo G-16TK0KTC44) để đếm lượt truy cập và hiểu nội dung nào được đọc nhiều. Mã Google chỉ tải sau khi bạn bấm Đồng ý; từ chối hoặc tín hiệu Do Not Track / Global Privacy Control thì mã Google không chạy. Tín hiệu quảng cáo tắt, dữ liệu không được bán.', b: 'Đặt lại lựa chọn đo lường' },
+    en: { h: 'Privacy', p: 'CarboEvera uses Google Analytics (measurement ID G-16TK0KTC44) to count visits and understand which content is read most. Google code loads only after you click Accept; if you decline, or your browser sends Do Not Track / Global Privacy Control, no Google code runs. Advertising signals are off and data is not sold.', b: 'Reset measurement choice' },
+    fr: { h: 'Confidentialité', p: "CarboEvera utilise Google Analytics (identifiant G-16TK0KTC44) pour compter les visites et comprendre quels contenus sont les plus lus. Le code Google ne se charge qu'après un clic sur Accepter ; en cas de refus ou de signal Do Not Track / Global Privacy Control, aucun code Google ne s'exécute. Signaux publicitaires désactivés, données non vendues.", b: 'Réinitialiser le choix de mesure' }
+  };
+
+  function injectPrivacy() {
+    if (!/^\/(vi|en|fr)\/about\/?$/.test(location.pathname)) return;
+    if (document.querySelector('[data-ce-ga4-reset]')) return;
+    var t = PRIVACY_TEXT[locale()];
+    var sec = document.createElement('section');
+    sec.id = 'privacy';
+    var h = document.createElement('h2'); h.textContent = t.h;
+    var para = document.createElement('p'); para.textContent = t.p;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.setAttribute('data-ce-ga4-reset', ''); btn.textContent = t.b;
+    sec.appendChild(h); sec.appendChild(para); sec.appendChild(btn);
+    var main = document.querySelector('main');
+    if (main) main.appendChild(sec); else document.body.appendChild(sec);
+  }
+
   function bindReset() {
     var els = document.querySelectorAll('[data-ce-ga4-reset]');
     for (var i = 0; i < els.length; i++) {
@@ -113,6 +135,7 @@
   }
 
   function init() {
+    injectPrivacy();
     bindReset();
     if (privacySignalsOff()) return; /* DNT/GPC: no banner, no Google code */
     var choice = stored();
