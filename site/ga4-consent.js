@@ -7,16 +7,16 @@
   var KEY = 'ce-ga4-consent';
   var TEXT = {
     vi: {
-      msg: 'CarboEvera dùng Google Analytics để đếm lượt truy cập và cải thiện nội dung. Chỉ khi bạn đồng ý, mã Google mới được tải.',
-      accept: 'Đồng ý', decline: 'Từ chối', privacy: 'Quyền riêng tư'
+      msg: 'Trang này dùng cookie để cải thiện trải nghiệm của bạn.',
+      accept: 'Chấp nhận', decline: 'Từ chối', privacy: 'Chính sách riêng tư'
     },
     en: {
-      msg: 'CarboEvera uses Google Analytics to count visits and improve content. Google code loads only if you accept.',
-      accept: 'Accept', decline: 'Decline', privacy: 'Privacy'
+      msg: 'This site uses cookies to improve your experience.',
+      accept: 'Accept', decline: 'Decline', privacy: 'Privacy Policy'
     },
     fr: {
-      msg: 'CarboEvera utilise Google Analytics pour compter les visites et améliorer le contenu. Le code Google ne se charge que si vous acceptez.',
-      accept: 'Accepter', decline: 'Refuser', privacy: 'Confidentialité'
+      msg: 'Ce site utilise des cookies pour améliorer votre expérience.',
+      accept: 'Accepter', decline: 'Refuser', privacy: 'Politique de confidentialité'
     }
   };
 
@@ -70,20 +70,25 @@
     box.setAttribute('aria-label', t.privacy);
     box.innerHTML =
       '<style>' +
-      '#ce-ga4-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;max-width:640px;margin:0 auto;' +
-      'background:#fff;color:#17202a;border:1px solid rgba(0,0,0,.18);border-radius:14px;padding:16px 18px;' +
-      'box-shadow:0 10px 34px rgba(0,0,0,.25);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}' +
-      '#ce-ga4-banner p{margin:0 0 12px}' +
-      '#ce-ga4-banner .ce-ga4-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}' +
-      '#ce-ga4-banner button{border-radius:999px;padding:9px 20px;font:inherit;font-weight:600;cursor:pointer}' +
+      '#ce-ga4-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:480px;margin:0 auto;' +
+      'background:#fff;color:#17202a;border:1px solid rgba(0,0,0,.18);border-radius:12px;padding:12px 14px;' +
+      'box-shadow:0 8px 28px rgba(0,0,0,.22);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}' +
+      '#ce-ga4-banner p{margin:0 0 10px}' +
+      '#ce-ga4-banner .ce-ga4-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}' +
+      '#ce-ga4-banner button{border-radius:999px;padding:7px 16px;min-height:36px;font:inherit;font-weight:600;cursor:pointer}' +
+      '#ce-ga4-banner button:focus-visible,#ce-ga4-banner a:focus-visible{outline:2px solid #1b6cae;outline-offset:2px}' +
       '#ce-ga4-accept{background:#175f99;color:#fff;border:1px solid #175f99}' +
       '#ce-ga4-decline{background:transparent;color:inherit;border:1px solid rgba(0,0,0,.35)}' +
-      '#ce-ga4-banner a{color:#1b6cae}' +
+      '#ce-ga4-banner a{color:#1b6cae;padding:7px 2px}' +
+      '@media (max-width:480px){#ce-ga4-banner{left:10px;right:10px;bottom:10px;padding:11px 12px}}' +
       '@media (prefers-color-scheme:dark){#ce-ga4-banner{background:#16202b;color:#eef4f9;border-color:rgba(255,255,255,.22)}' +
       '#ce-ga4-decline{border-color:rgba(255,255,255,.45)}#ce-ga4-banner a{color:#7fc0f2}}' +
-      'html[data-theme="dark"] #ce-ga4-banner{background:#16202b;color:#eef4f9;border-color:rgba(255,255,255,.22)}' +
-      'html[data-theme="dark"] #ce-ga4-decline{border-color:rgba(255,255,255,.45)}' +
-      'html[data-theme="dark"] #ce-ga4-banner a{color:#7fc0f2}' +
+      'html[data-theme="dark"] #ce-ga4-banner,html[data-theme="blue"] #ce-ga4-banner{background:#16202b;color:#eef4f9;border-color:rgba(255,255,255,.22)}' +
+      'html[data-theme="dark"] #ce-ga4-decline,html[data-theme="blue"] #ce-ga4-decline{border-color:rgba(255,255,255,.45)}' +
+      'html[data-theme="dark"] #ce-ga4-banner a,html[data-theme="blue"] #ce-ga4-banner a{color:#7fc0f2}' +
+      'html[data-theme="white"] #ce-ga4-banner,html[data-theme="light"] #ce-ga4-banner{background:#fff;color:#17202a;border-color:rgba(0,0,0,.18)}' +
+      'html[data-theme="white"] #ce-ga4-decline,html[data-theme="light"] #ce-ga4-decline{border-color:rgba(0,0,0,.35)}' +
+      'html[data-theme="white"] #ce-ga4-banner a,html[data-theme="light"] #ce-ga4-banner a{color:#1b6cae}' +
       '</style>' +
       '<p></p><div class="ce-ga4-row">' +
       '<button type="button" id="ce-ga4-accept"></button>' +
@@ -104,9 +109,9 @@
 
 
   var PRIVACY_TEXT = {
-    vi: { h: 'Quyền riêng tư', p: 'CarboEvera dùng Google Analytics (mã đo G-16TK0KTC44) để đếm lượt truy cập và hiểu nội dung nào được đọc nhiều. Mã Google chỉ tải sau khi bạn bấm Đồng ý; từ chối hoặc tín hiệu Do Not Track / Global Privacy Control thì mã Google không chạy. Tín hiệu quảng cáo tắt, dữ liệu không được bán.', b: 'Đặt lại lựa chọn đo lường' },
-    en: { h: 'Privacy', p: 'CarboEvera uses Google Analytics (measurement ID G-16TK0KTC44) to count visits and understand which content is read most. Google code loads only after you click Accept; if you decline, or your browser sends Do Not Track / Global Privacy Control, no Google code runs. Advertising signals are off and data is not sold.', b: 'Reset measurement choice' },
-    fr: { h: 'Confidentialité', p: "CarboEvera utilise Google Analytics (identifiant G-16TK0KTC44) pour compter les visites et comprendre quels contenus sont les plus lus. Le code Google ne se charge qu'après un clic sur Accepter ; en cas de refus ou de signal Do Not Track / Global Privacy Control, aucun code Google ne s'exécute. Signaux publicitaires désactivés, données non vendues.", b: 'Réinitialiser le choix de mesure' }
+    vi: { h: 'Chính sách riêng tư', p: 'CarboEvera dùng Google Analytics (mã đo G-16TK0KTC44) để đếm lượt truy cập và hiểu nội dung nào được đọc nhiều. Mã Google chỉ tải sau khi bạn bấm Chấp nhận; từ chối hoặc tín hiệu Do Not Track / Global Privacy Control thì mã Google không chạy. Tín hiệu quảng cáo tắt, dữ liệu không được bán.', b: 'Đặt lại lựa chọn cookie' },
+    en: { h: 'Privacy Policy', p: 'CarboEvera uses Google Analytics (measurement ID G-16TK0KTC44) to count visits and understand which content is read most. Google code loads only after you click Accept; if you decline, or your browser sends Do Not Track / Global Privacy Control, no Google code runs. Advertising signals are off and data is not sold.', b: 'Reset cookie choice' },
+    fr: { h: 'Politique de confidentialité', p: "CarboEvera utilise Google Analytics (identifiant G-16TK0KTC44) pour compter les visites et comprendre quels contenus sont les plus lus. Le code Google ne se charge qu'après un clic sur Accepter ; en cas de refus ou de signal Do Not Track / Global Privacy Control, aucun code Google ne s'exécute. Signaux publicitaires désactivés, données non vendues.", b: 'Réinitialiser le choix des cookies' }
   };
 
   function injectPrivacy() {

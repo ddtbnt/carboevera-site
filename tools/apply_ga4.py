@@ -31,29 +31,29 @@ GA_HOSTS = {
 
 PRIVACY = {
     "vi": (
-        '<section id="privacy"><h2>Quyền riêng tư</h2>'
+        '<section id="privacy"><h2>Chính sách riêng tư</h2>'
         "<p>CarboEvera dùng Google Analytics (mã đo G-16TK0KTC44) để đếm lượt "
         "truy cập và hiểu nội dung nào được đọc nhiều, từ đó cải thiện trang. "
-        "Mã của Google chỉ được tải sau khi bạn bấm Đồng ý trên banner; nếu bạn "
+        "Mã của Google chỉ được tải sau khi bạn bấm Chấp nhận trên banner; nếu bạn "
         "từ chối, hoặc trình duyệt gửi tín hiệu Do Not Track / Global Privacy "
         "Control, mã Google không chạy. Tín hiệu quảng cáo bị tắt và dữ liệu "
         "không được bán. Bạn có thể rút lại lựa chọn bất cứ lúc nào:</p>"
-        '<p><button type="button" data-ce-ga4-reset>Đặt lại lựa chọn đo lường</button></p>'
+        '<p><button type="button" data-ce-ga4-reset>Đặt lại lựa chọn cookie</button></p>'
         "</section>"
     ),
     "en": (
-        '<section id="privacy"><h2>Privacy</h2>'
+        '<section id="privacy"><h2>Privacy Policy</h2>'
         "<p>CarboEvera uses Google Analytics (measurement ID G-16TK0KTC44) to "
         "count visits and understand which content is read most, so the site "
         "can improve. Google code loads only after you click Accept on the "
         "banner; if you decline, or your browser sends Do Not Track / Global "
         "Privacy Control, no Google code runs. Advertising signals are off "
         "and data is not sold. You can withdraw your choice at any time:</p>"
-        '<p><button type="button" data-ce-ga4-reset>Reset measurement choice</button></p>'
+        '<p><button type="button" data-ce-ga4-reset>Reset cookie choice</button></p>'
         "</section>"
     ),
     "fr": (
-        '<section id="privacy"><h2>Confidentialité</h2>'
+        '<section id="privacy"><h2>Politique de confidentialité</h2>'
         "<p>CarboEvera utilise Google Analytics (identifiant de mesure "
         "G-16TK0KTC44) pour compter les visites et comprendre quels contenus "
         "sont les plus lus, afin d'améliorer le site. Le code Google ne se "
@@ -62,7 +62,7 @@ PRIVACY = {
         "Control, aucun code Google ne s'exécute. Les signaux publicitaires "
         "sont désactivés et les données ne sont pas vendues. Vous pouvez "
         "retirer votre choix à tout moment :</p>"
-        '<p><button type="button" data-ce-ga4-reset>Réinitialiser le choix de mesure</button></p>'
+        '<p><button type="button" data-ce-ga4-reset>Réinitialiser le choix des cookies</button></p>'
         "</section>"
     ),
 }
