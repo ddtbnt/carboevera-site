@@ -1,9 +1,17 @@
-"""Report which published pages could carry advertising one day. It changes nothing.
+"""Report which published pages could carry advertising one day.
 
 The rules are in docs/standards/ADVERTISING_READINESS_STANDARD.md. Word minimums are
 CarboEvera's own editorial choice; Google does not publish a number.
+
 Run after the site is built: python3 tools/ad_readiness.py [--list]
+
+This is also the last deploy step in .github/workflows/pages.yml, so after the
+report it applies the GA4 consent loader (tools/apply_ga4.py) to the built
+site. The loader lives here only because the GitHub App used by Muse has no
+`workflows` permission to add a dedicated workflow step; move the call into
+pages.yml when that permission exists.
 """
+
 from collections import Counter, defaultdict
 import html
 import re
@@ -54,6 +62,16 @@ def main():
     if "--list" in sys.argv:
         for count, url in sorted(short):
             print(f"{count:5d} {url}")
+
+    # Last deploy step: inject the GA4 consent loader + Privacy sections.
+    # Failing here must fail the deploy, never ship a half-measured site.
+    import apply_ga4
+    import test_ga4
+
+    if test_ga4.main() != 0:
+        raise SystemExit("test_ga4 failed")
+    if apply_ga4.main() != 0:
+        raise SystemExit("apply_ga4 failed")
 
 
 if __name__ == "__main__":
