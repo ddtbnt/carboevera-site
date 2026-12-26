@@ -7,15 +7,15 @@
   var KEY = 'ce-ga4-consent';
   var TEXT = {
     vi: {
-      msg: 'Trang này dùng cookie để cải thiện trải nghiệm của bạn.',
+      msg: 'Chúng tôi sử dụng cookie để mang đến trải nghiệm tốt hơn cho bạn.',
       accept: 'Chấp nhận', decline: 'Từ chối', privacy: 'Chính sách riêng tư'
     },
     en: {
-      msg: 'This site uses cookies to improve your experience.',
+      msg: 'We use cookies to give you a better experience.',
       accept: 'Accept', decline: 'Decline', privacy: 'Privacy Policy'
     },
     fr: {
-      msg: 'Ce site utilise des cookies pour améliorer votre expérience.',
+      msg: 'Nous utilisons des cookies pour vous offrir une meilleure expérience.',
       accept: 'Accepter', decline: 'Refuser', privacy: 'Politique de confidentialité'
     }
   };

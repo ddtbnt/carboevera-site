@@ -32,11 +32,11 @@ def main() -> int:
     # VI/EN/FR copy, and no measurement/analytics wording inside the banner.
     banner = js.split("var TEXT = {", 1)[1].split("};", 1)[0]
     for text in (
-        "Trang này dùng cookie để cải thiện trải nghiệm của bạn.",
+        "Chúng tôi sử dụng cookie để mang đến trải nghiệm tốt hơn cho bạn.",
         "Chấp nhận", "Từ chối", "Chính sách riêng tư",
-        "This site uses cookies to improve your experience.",
+        "We use cookies to give you a better experience.",
         "Accept", "Decline", "Privacy Policy",
-        "Ce site utilise des cookies pour améliorer votre expérience.",
+        "Nous utilisons des cookies pour vous offrir une meilleure expérience.",
         "Accepter", "Refuser", "Politique de confidentialité",
     ):
         check(f"banner text {text}", text in banner)
