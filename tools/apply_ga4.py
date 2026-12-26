@@ -101,7 +101,7 @@ def inject_html(html: str) -> str:
 
 
 def add_privacy(html: str, locale: str) -> str:
-    if 'id="privacy"' in html:
+    if "data-ce-ga4-reset" in html:
         return html
     section = PRIVACY[locale]
     if "</main>" in html:
