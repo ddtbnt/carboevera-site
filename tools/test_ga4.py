@@ -28,8 +28,26 @@ def main() -> int:
     check("decline never loads GA", "save('denied'); box.remove();" in js)
     check("DNT/GPC respected", "doNotTrack" in js and "globalPrivacyControl" in js)
     check("ad signals denied", "ad_storage: 'denied'" in js and "allow_google_signals: false" in js)
-    for word in ("Đồng ý", "Từ chối", "Accept", "Decline", "Accepter", "Refuser"):
-        check(f"banner text {word}", word in js)
+    # Compact cookie banner wording (owner directive 2026-12-26): exact
+    # VI/EN/FR copy, and no measurement/analytics wording inside the banner.
+    banner = js.split("var TEXT = {", 1)[1].split("};", 1)[0]
+    for text in (
+        "Trang này dùng cookie để cải thiện trải nghiệm của bạn.",
+        "Chấp nhận", "Từ chối", "Chính sách riêng tư",
+        "This site uses cookies to improve your experience.",
+        "Accept", "Decline", "Privacy Policy",
+        "Ce site utilise des cookies pour améliorer votre expérience.",
+        "Accepter", "Refuser", "Politique de confidentialité",
+    ):
+        check(f"banner text {text}", text in banner)
+    for word in ("đo", "measure", "analytics", "Analytics", "Google"):
+        check(f"banner has no {word!r}", word not in banner)
+    check("banner compact width", "max-width:480px" in js)
+    check("banner dark theme", 'html[data-theme="dark"] #ce-ga4-banner' in js)
+    check("banner light theme overrides OS dark",
+          'html[data-theme="white"] #ce-ga4-banner' in js
+          and js.index('html[data-theme="white"]') > js.index("prefers-color-scheme:dark"))
+    check("banner mobile inset", "@media (max-width:480px){#ce-ga4-banner{left:10px" in js)
 
     # Injection
     page = "<html><body><main>x</main></body></html>"
