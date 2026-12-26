@@ -76,7 +76,7 @@
       '#ce-ga4-banner p{margin:0 0 12px}' +
       '#ce-ga4-banner .ce-ga4-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}' +
       '#ce-ga4-banner button{border-radius:999px;padding:9px 20px;font:inherit;font-weight:600;cursor:pointer}' +
-      '#ce-ga4-accept{background:#2583d5;color:#fff;border:1px solid #2583d5}' +
+      '#ce-ga4-accept{background:#175f99;color:#fff;border:1px solid #175f99}' +
       '#ce-ga4-decline{background:transparent;color:inherit;border:1px solid rgba(0,0,0,.35)}' +
       '#ce-ga4-banner a{color:#1b6cae}' +
       '@media (prefers-color-scheme:dark){#ce-ga4-banner{background:#16202b;color:#eef4f9;border-color:rgba(255,255,255,.22)}' +
